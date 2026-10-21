@@ -55,6 +55,7 @@
   - **Done:** Report: `status` shows 100% passed QA.
 - [ ] **M2.4b Single-file EPUB builder: Markdown chapters to one EPUB (title page, nested table of contents, chapters, numbered notes with back links, Chinese language tag and CJK-friendly CSS), then build `Chinese/<title>.epub` for each finished book** ⚠️D15 · 2h
   - **Done:** Test: the output passes `check`, the chapter count and note count match the source, links resolve; Report: INBOX tells the owner each book is public as one file.
+  - Progress 2026-10-21: builder done and tested (`scripts/mdepub.py`, `tests/test_mdepub.py`: check passes, chapter/note counts match, notes link both ways, nested TOC, zh-Hans tag and CJK CSS; PDF to Markdown to EPUB round trip on the fixture). Task stays open until the two real books are translated and built.
 - [ ] **M2.5 Sonnet review of a 3% sample per book, repair the worst batches, rebuild the EPUBs, Chinese rows in the README** · 2h
   - **Done:** Report: `reports/quality-*.md` for both books; both READMEs list the Chinese books.
 - [ ] **M2.6 Bonus: PDF edition of each Chinese book (fetch a Noto CJK font from GitHub, render the same chapters with page numbers); skip and note if it cannot be done** ⚠️D15 · 2h
