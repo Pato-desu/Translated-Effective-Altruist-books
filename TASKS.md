@@ -12,7 +12,7 @@
 | M4 Drive archive into Spanish, by QUEUE.md (release 2 proposal) | 5 | 8 |
 
 ## M0 — Foundation
-- [ ] **M0.1 Scaffold (scripts/, requirements, pytest, config.py, .gitignore) and CLI skeleton** · 1h
+- [x] **M0.1 Scaffold (scripts/, requirements, pytest, config.py, .gitignore) and CLI skeleton** · 1h
   - **Done:** Test: `python -m pytest` passes on a trivial test; `python scripts/epub.py --help` lists commands.
 - [ ] **M0.2 EPUB core: unpack, spine, repack, structural `check`** · 2h
   - **Done:** Test: round trip of the four EPUBs keeps all files, XML parses, manifest hrefs resolve, mimetype first and stored.
