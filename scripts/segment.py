@@ -297,12 +297,11 @@ class XmlDoc(Doc):
         return epubcore.serialize_xml(self.tree, self.original)
 
 
-def open_markup(data: bytes, prefix: str, strict_xml_only: bool = False) -> XmlDoc:
-    """Content document inside an EPUB (always XML, entities fixed) or a standalone HTML file."""
+def open_markup(data: bytes, prefix: str, in_epub: bool = True) -> XmlDoc:
+    """Content document. Inside an EPUB it is XML (HTML entities fixed, parser may recover).
+    A standalone file is XML only if it parses strictly, otherwise it goes through the HTML parser."""
     try:
-        tree = epubcore.parse_xml(data, lenient=True) if not strict_xml_only else None
-        if tree is not None:
-            return XmlDoc(tree, data, prefix)
+        return XmlDoc(epubcore.parse_xml(data, lenient=in_epub), data, prefix)
     except etree.XMLSyntaxError:
         pass
     tree = lhtml.document_fromstring(data).getroottree()
@@ -561,7 +560,7 @@ def open_document(path_name: str, data: bytes, prefix: str = "c000") -> Doc:
     if low.endswith((".md", ".markdown")):
         return MarkdownDoc(data, prefix)
     if low.endswith((".html", ".htm", ".xhtml")):
-        return open_markup(data, prefix)
+        return open_markup(data, prefix, in_epub=False)
     if low.endswith((".txt", ".text")):
         return PlainTextDoc(data, prefix)
     raise ValueError(f"unsupported format: {path_name}")
