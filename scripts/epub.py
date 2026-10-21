@@ -105,8 +105,20 @@ def cmd_qa(a) -> int:
 
 
 def cmd_audit(a) -> int:
-    print("audit is built in task M1.2 and is not available yet", file=sys.stderr)
-    return 2
+    import audit
+    books = [a.book] if a.book else sorted(
+        {config.slugify(p.name): p.name for p in (config.ROOT / config.SOURCE_DIR).glob("*.epub")}.values())
+    if not books:
+        print("no books to audit", file=sys.stderr)
+        return 2
+    langs = [a.lang] if a.lang else ["es"]
+    for b in books:
+        for lang in langs:
+            path, res = audit.run(b, lang, translated=a.translated, out=a.out)
+            t = audit.totals(res)
+            print(f"{_rel(path)}: {t['files']} files, {t['flagged']} flagged, "
+                  f"{t['english_share']:.1%} still in English, external links kept {t['ext_kept']:.1%}")
+    return 0
 
 
 def main(argv=None) -> int:
@@ -154,9 +166,11 @@ def main(argv=None) -> int:
     p.add_argument("lang", choices=sorted(config.LANGS))
     p.set_defaults(fn=cmd_qa)
 
-    p = sub.add_parser("audit", help="compare original and translation (task M1.2, not built yet)")
-    p.add_argument("book", nargs="?")
-    p.add_argument("lang", nargs="?")
+    p = sub.add_parser("audit", help="compare original and translated EPUB, write reports/audit-<book>-<lang>.md")
+    p.add_argument("book", nargs="?", help="default: every EPUB in 'English, Original/'")
+    p.add_argument("lang", nargs="?", choices=sorted(config.LANGS), help="default: es")
+    p.add_argument("--translated", help="path of the translated EPUB (default: found in the language folder)")
+    p.add_argument("--out", help="report path (default: reports/audit-<book>-<lang>.md)")
     p.set_defaults(fn=cmd_audit)
 
     a = ap.parse_args(argv)

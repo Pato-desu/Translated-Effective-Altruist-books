@@ -27,7 +27,7 @@
 ## M1 — Prove the routes, publishing
 - [ ] **M1.1 Map the Drive archive into QUEUE.md: Main content / book pdfs / Core EA first, then Main content mini, Non-EA, rest of Main content; fetch The Precipice PDF (7 MB) and What We Owe the Future PDF (20 MB) with the Drive connector** ⚠️D9 ⚠️D14 · 2h
   - **Done:** Report: QUEUE.md lists every file of Core EA and the mini folder (path, Drive id, format, size, status) and the tops of the others; both PDFs are saved under `inbox/` (not committed if over 25 MB, in which case the fetch is repeated per run and the way is noted) or the failure is noted with an owner item asking for `inbox/` drops (never blocks other tasks).
-- [ ] **M1.2 Audit tool and first audit reports for the two existing books** · 2h
+- [x] **M1.2 Audit tool and first audit reports for the two existing books** · 2h
   - **Done:** Report: `reports/audit-*.md` flags the Doing Good Better gaps (end of Notes, Index) and lists lost external links and untranslated spans in Rationality; I read them.
 - [ ] **M1.3 Translation briefs TRANSLATE.md (es) and TRANSLATE.zh.md, glossary seeds, and a 5-batch pilot with subagents (`model: haiku`, low effort), then the same with Sonnet** ⚠️D1 ⚠️D2 ⚠️D13 · 2.5h
   - **Done:** Report: CLAUDE.md "Environment notes" says whether the routine can start subagents (the Agent tool was added to the routine on 2026-10-21) and honours model and effort; pilot QA results and a side-by-side judgement are in `reports/pilot.md`; cost per 1,000 words recorded.
