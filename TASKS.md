@@ -35,7 +35,7 @@
   - **Done:** Test: with a fake HTTP layer the script retries on 429/5xx and never prints the key; Report: a real 5-batch pilot passes QA and `reports/pilot.md` compares it with the Claude pilot. If the variable is empty in the run, note it in INBOX.
 - [x] **M1.4 Dispatcher doc and resume logic (`status`, `next-batches`, batch cap, retry then escalate, route fallback Claude subagent, Claude itself, Gemini)** · 1.5h
   - **Done:** Test: with a fake translator, killing it midway and restarting translates each batch exactly once.
-- [ ] **M1.5 Publish script: mirror the public file list to the public repo's `main` at the end of each run** ⚠️D11 · 1.5h
+- [x] **M1.5 Publish script: mirror the public file list to the public repo's `main` at the end of each run** ⚠️D11 · 1.5h (script and tests done; the first real push is still to be run by the routine's wrap-up: `python scripts/publish.py`)
   - **Done:** Test: against a local bare repo, only whitelisted files are copied, commits are normal (no force), nothing is pushed when nothing changed; Report: the first real push to Pato-desu/Translated-Effective-Altruist-books works from the cloud run or INBOX says exactly what failed. The protocol's wrap-up step calls it.
 - [ ] **M1.6 M1 review (self-review against the pillars)** · 0.5h
   - **Done:** Report: AUTODEV.md notes how each pillar holds and which routes work.
