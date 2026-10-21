@@ -27,6 +27,7 @@
 ## M1 — Prove the routes, publishing
 - [ ] **M1.1 Map the Drive archive into QUEUE.md: Main content / book pdfs / Core EA first, then Main content mini, Non-EA, rest of Main content; fetch The Precipice PDF (7 MB) and What We Owe the Future PDF (20 MB) with the Drive connector** ⚠️D9 ⚠️D14 · 2h
   - **Done:** Report: QUEUE.md lists every file of Core EA and the mini folder (path, Drive id, format, size, status) and the tops of the others; both PDFs are saved under `inbox/` (not committed if over 25 MB, in which case the fetch is repeated per run and the way is noted) or the failure is noted with an owner item asking for `inbox/` drops (never blocks other tasks).
+  - Retry 2026-10-21 (this run): the QUEUE.md mapping of Core EA and the folders exists; `download_file_content` on the 7 MB Precipice PDF (`1jgKOSq7XW1vgsvpKOcdS93NmZ7PynG17`) closed the Drive MCP connection ("message from the server was too large"), so no file was saved. No smaller route exists (the connector has `read_file_content` for text only, which returns Google's extracted text without structure and was not tried on this PDF, see M1.6). Owner item: drop both PDFs in `inbox/`. Other tasks do not wait for it.
 - [x] **M1.2 Audit tool and first audit reports for the two existing books** · 2h
   - **Done:** Report: `reports/audit-*.md` flags the Doing Good Better gaps (end of Notes, Index) and lists lost external links and untranslated spans in Rationality; I read them.
 - [x] **M1.3 Translation briefs TRANSLATE.md (es) and TRANSLATE.zh.md, glossary seeds, and a 5-batch pilot with subagents (`model: haiku`, low effort), then the same with Sonnet** ⚠️D1 ⚠️D2 ⚠️D13 · 2.5h
@@ -37,8 +38,9 @@
   - **Done:** Test: with a fake translator, killing it midway and restarting translates each batch exactly once.
 - [x] **M1.5 Publish script: mirror the public file list to the public repo's `main` at the end of each run** ⚠️D11 · 1.5h (script and tests done; the first real push is still to be run by the routine's wrap-up: `python scripts/publish.py`)
   - **Done:** Test: against a local bare repo, only whitelisted files are copied, commits are normal (no force), nothing is pushed when nothing changed; Report: the first real push to Pato-desu/Translated-Effective-Altruist-books works from the cloud run or INBOX says exactly what failed. The protocol's wrap-up step calls it.
-- [ ] **M1.6 M1 review (self-review against the pillars)** · 0.5h
+- [x] **M1.6 M1 review (self-review against the pillars)** · 0.5h
   - **Done:** Report: AUTODEV.md notes how each pillar holds and which routes work.
+  - Evidence 2026-10-21: see AUTODEV.md, "M1 Prove the routes".
 **Checkpoint M1:** the owner knows from reports what the cloud can do (Drive, PDFs, subagents, Gemini, publishing).
 
 ## M2 — Chinese first: The Precipice, What We Owe the Future

@@ -1,11 +1,14 @@
 # EA books translation: autodev status
 Demo: none ([D5]; output is EPUBs and reports in this folder) · Branch: claude/autoautodev · Runs: see ../../PORTFOLIO.md
-Status: M0 Foundation done 2026-10-21 (M0.1 to M0.5, 64 tests green): the pipeline can split the existing books into 8,000-character batches, rebuild them unchanged, and QA translated batches for Spanish and Chinese. Nothing is translated yet. First translation job stays The Precipice and What We Owe the Future into Chinese (M1 proves the routes first, then M2).
+Status (2026-10-21, build 2 of the studio run): M1 reviewed, M2 tooling and Spanish repair done; the two Chinese translations wait for the PDFs. Earlier: M0 Foundation done 2026-10-21 (M0.1 to M0.5, 64 tests green): the pipeline can split the existing books into 8,000-character batches, rebuild them unchanged, and QA translated batches for Spanish and Chinese. Nothing is translated yet. First translation job stays The Precipice and What We Owe the Future into Chinese (M1 proves the routes first, then M2).
 ## Look at this (2 min)
-Nothing new to try yet. The two existing Spanish EPUBs are in `Español/` (your newer local copies of 2026-04-29 replaced the committed ones).
+- `Español/Hacer el bien mejor...epub`: the missing end of Notes and the Index are now in Spanish (65 passages; 8 bare reference titles stay in English by design). `reports/audit-doing-good-better-es.md` shows 0.2% English.
+- `Español/Racionalidad...epub`: 790 lost external links were put back; 97.8% of the original links are present (`reports/audit-rationality-es.md`). About two thirds of them sit on position-matched words, not the exact anchor words.
+- `reports/consistency-*.md`: term drift per chapter. Doing Good Better mixes "altruismo eficaz" and "altruismo efectivo" (30 of 49 units use "efectivo"); Rationality uses "IA amistosa".
 ## Waiting for you
 D1 (Spanish variant), D2 (how Claude translates), D6 (licences), D13 (Simplified Chinese, who checks Chinese quality), D15 (one EPUB per book, PDF as a bonus): defaults applied, review at the next gate.
 ## Owner to-do
+- Drop `Ord - Precipice.pdf` and `What We Owe Future Macaskill.pdf` into `ea-books-translation/inbox/` (the Drive connector cannot move them: a 7 MB download closes the connection). Until then M2.3 and M2.4 cannot start.
 ## Owner checks (optional)
 ## Decisions taken (for review)
 D3, D4, D5, D7, D8, D9, D10, D11 (owner: push to main), D12, D14: see DECISIONS.md.
@@ -16,8 +19,15 @@ D3, D4, D5, D7, D8, D9, D10, D11 (owner: push to main), D12, D14: see DECISIONS.
 - Evidence: identity merge of all four existing EPUBs gives a tree identical to the original (canonical XML equal, so every link, id, image and text is unchanged); re-splitting gives byte-identical batches; seeded bad outputs (dropped or extra placeholder, extra or missing id, English left, absurd length, wrong glossary term, half-width Chinese punctuation, stray English phrase) are all rejected for es and zh. Doing Good Better = 1,970 units / 68 batches; Rationality = about 11,450 units / roughly 380 batches (about 3.06M characters), so the 40-batch cap means many runs.
 - Pillars: faithful and complete (every text run becomes a unit; merge refuses missing or failed units), structure survives (placeholders; protected blocks such as `pre` and `code` are never sent), cloud only (stdlib + lxml), resumable (committed batches, merge re-validates), cheap by default (batch cap and QA belong to M1.4). Limits found: a list item that holds a nested list is split in two units around it; `alt` and `title` attributes are not translated yet; very long single paragraphs get a batch of their own; the original Rationality EPUB uses HTML entities, so `check` needs `--lenient` for it (the Spanish one is strict-clean).
 - Not done (by design, other tasks): audit (M1.2), glossary files (M2.2, M3.3), status/next-batches and the batch cap (M1.4).
+### M1 Prove the routes (2026-10-21)
+- Routes: subagents with `model: haiku` work in the coordinator session (M1.3 pilot, 3 of 3 passed QA) but the studio subagent that ran this build had no Agent tool, so it used the `self` route for 2 small batches (route ladder step 4, works). Gemini backup works for es (4 of 5 pilot batches) and poorly for zh (2 of 5). Drive: lists folders fine, but file download of a 7 MB PDF fails (connection closed), so PDFs need `inbox/` drops. Publishing script ready, run by the coordinator.
+- Pillars: faithful and complete holds (QA gate and merge refuse missing units; the patch path only changes units that were still English); cloud only holds (pypdf, pdfplumber, reportlab, lxml, pytest); cheap by default holds but is untested at scale because the cap is 40 batches per run and there is no subagent in the studio run; resumable holds (batches, dispatch.json, patch folders are committed).
+### M2 tooling (2026-10-21)
+- Built and tested: `scripts/pdfread.py` (outline chapters, headers/footers/page numbers dropped, hyphens joined, superscript digits to `[^cK-N]` markers, notes section to definitions), `scripts/mdepub.py` (single-file EPUB with nested contents, notes with back links, zh-Hans tag, CJK CSS), Chinese glossary of about 100 terms with a format test. Not verified on the real books because the PDFs are missing; the first run on the real Precipice may need heuristics tuned (paragraph breaks come from first-line indent, note numbering restarts per chapter).
+### M3 Spanish repair so far (2026-10-21)
+- M3.1 patch of Doing Good Better, M3.2 link restoration (Rationality 30% to 97.8%), M3.3 glossary and consistency reports, M3.6 README in both languages. Left: M3.4 sample review and M3.5 re-translation (need subagents), M3.7, M3.8. Rationality still has 193 passages in English, almost all bibliography entries and English chapter headings, left as they are.
 ## Feedback log
 feedback-sha:
 Last notified:
 ## Next run
-M0.1 to M0.5: scaffold, EPUB core, segmenter, merger and QA gate. Then M1.1 to M1.5 test the Drive and PDF route, subagent model and effort, Gemini and the push to the public repo from the cloud; then M2 translates the two Chinese books.
+If the PDFs are in `inbox/`: `python scripts/pdfread.py inbox/<pdf>`, check chapters and notes against the book's contents, `epub.py split` the Markdown for zh, then M2.3 in batches of 40 per run. Otherwise M3.4 and M3.5 with subagents. Earlier plan: M0.1 to M0.5: scaffold, EPUB core, segmenter, merger and QA gate. Then M1.1 to M1.5 test the Drive and PDF route, subagent model and effort, Gemini and the push to the public repo from the cloud; then M2 translates the two Chinese books.
