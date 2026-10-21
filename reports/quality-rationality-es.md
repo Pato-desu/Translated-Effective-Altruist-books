@@ -59,3 +59,7 @@ Batch 1 (OPF and NCX labels only) is not ranked; the 378 contents entries read w
 - Fix the "Virgin Birth" unit (done in M3.5 if the cap allows).
 - Re-translate chapter files with merged dialogue (batches 226, 248, 155, 156, 158, 152, 199) from the source structure: needs a file-level replace tool; about 7 batches, 14 to 20 in the next run.
 - Not planned: tu/usted (D1), heading case, quote style, chapter `<title>` text.
+
+## After the repair (M3.5, 2026-10-21)
+
+Only the factual error was repaired inside this run's cap: batch 54, c070u0019 ("Virgin Birth" now "nacimiento virginal", both occurrences), through `patch.py ... --name redo` (`work/rationality/es-redo/`, QA passed). The merged-dialogue batches (248, 158, 152, 226, 156, 199, 155) need a file-level re-translation from the source structure and were not started: left in TASKS.md as follow-up M3.5b.

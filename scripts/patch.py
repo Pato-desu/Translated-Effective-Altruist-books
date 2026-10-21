@@ -23,16 +23,25 @@ import qa as qamod  # noqa: E402
 import segment  # noqa: E402
 
 
-def patch_dir(slug: str, lang: str) -> Path:
-    return config.ROOT / "work" / slug / f"{lang}-patch"
+def patch_dir(slug: str, lang: str, name: str = "patch") -> Path:
+    return config.ROOT / "work" / slug / f"{lang}-{name}"
 
 
-def split(book: str, lang: str, budget: int = config.BATCH_CHARS) -> dict:
+def split(book: str, lang: str, budget: int = config.BATCH_CHARS, ids: list[str] | None = None,
+          name: str = "patch") -> dict:
+    """Batches of the units of the translated EPUB that are still in the source language, or of the given unit
+    ids (`--ids`, folder `<lang>-<name>`): the quality review's way to redo single units."""
     slug, src = config.resolve_book(book)
     _, tr = audit.find_pair(book, lang)
     s = batches.Source(tr)
-    units = [u for u in s.units() if segment.has_letters(u.src) and audit.is_untranslated(u.src, lang)]
-    wdir = patch_dir(slug, lang)
+    if ids is not None:
+        want = set(ids)
+        units = [u for u in s.units() if u.id in want]
+        if len(units) != len(want):
+            raise SystemExit(f"unit ids not found in the translated EPUB: {sorted(want - {u.id for u in units})[:5]}")
+    else:
+        units = [u for u in s.units() if segment.has_letters(u.src) and audit.is_untranslated(u.src, lang)]
+    wdir = patch_dir(slug, lang, name)
     wdir.mkdir(parents=True, exist_ok=True)
     flat = [{"id": u.id, "text": u.src, **({"tag": u.tag} if u.tag not in ("", "p") else {})} for u in units]
     groups = batches.build_batches(flat, budget)
@@ -48,10 +57,10 @@ def split(book: str, lang: str, budget: int = config.BATCH_CHARS) -> dict:
     return index
 
 
-def apply(book: str, lang: str, out: Path | None = None, glossary: Path | None = None) -> dict:
+def apply(book: str, lang: str, out: Path | None = None, glossary: Path | None = None, name: str = "patch") -> dict:
     slug, _ = config.resolve_book(book)
     _, tr = audit.find_pair(book, lang)
-    wdir = patch_dir(slug, lang)
+    wdir = patch_dir(slug, lang, name)
     index = batches.load_index(wdir)
     s = batches.Source(tr)
     if s.sha != index["source_sha256"]:
@@ -95,12 +104,16 @@ def main(argv=None) -> int:
         p.add_argument("book")
         p.add_argument("lang", choices=sorted(config.LANGS))
     sub.choices["apply"].add_argument("--out")
+    for name in ("split", "apply"):
+        sub.choices[name].add_argument("--name", default="patch", help="work folder suffix: work/<book>/<lang>-<name>")
+    sub.choices["split"].add_argument("--ids", help="file with a JSON list of unit ids to redo (instead of the untranslated ones)")
     a = ap.parse_args(argv)
     if a.cmd == "split":
-        i = split(a.book, a.lang)
-        print(f"{i['unit_count']} untranslated units in {len(i['batches'])} batches -> {patch_dir(i['book'], a.lang)}")
+        ids = json.loads(Path(a.ids).read_text(encoding="utf-8")) if a.ids else None
+        i = split(a.book, a.lang, ids=ids, name=a.name)
+        print(f"{i['unit_count']} units in {len(i['batches'])} batches -> {patch_dir(i['book'], a.lang, a.name)}")
     else:
-        print(apply(a.book, a.lang, Path(a.out) if a.out else None))
+        print(apply(a.book, a.lang, Path(a.out) if a.out else None, name=a.name))
     return 0
 
 

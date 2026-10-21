@@ -50,3 +50,15 @@ Batches 1, 30 and 31 are ranked below the notes because their defect is lost ita
 
 - Re-translate the 14 English note units in batches 63, 64, 65, 54, 61, 52 and the Index note line, QA them, apply them in place (done in M3.5, see TASKS.md).
 - Not planned inside the per-run cap: tu/usted unification (needs the owner's answer to D1), "cola pesada" term (add to `glossary.es.tsv`), lost italics (would need a re-translation of about 20 batches).
+
+## After the repair (M3.5, 2026-10-21)
+
+17 units redone by the run itself (route `self`, cap 15 batches: 1 batch used) through `python scripts/patch.py split "doing good" es --ids F --name redo` and `apply --name redo` (`work/doing-good-better/es-redo/`, QA passed before applying): the note lead-ins and explanations c023u0316 to 0355 and the Index note c024u0004. Auto score (QA gate on the aligned text) before and after:
+
+| Batch | English units | Glossary misses | Points |
+|---:|---:|---:|---:|
+| 63 | 3 to 0 | 0 | 13.0 to 4.0 |
+| 64 | 6 to 0 | 2 to 0 | 20.0 to 0.0 |
+| 65 | 17 to 14 (all Index entries, D4) | 2 to 1 | 53.3 to 43.3 |
+
+Not redone: batches 52, 54, 61 (one or two flagged units each, which are reference titles) and the stylistic items.
