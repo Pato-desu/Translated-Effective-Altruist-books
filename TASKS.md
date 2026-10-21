@@ -65,10 +65,12 @@
 **Checkpoint M2:** two Chinese books in the public repo, each one single file.
 
 ## M3 — Finish Doing Good Better, quality, README
-- [ ] **M3.1 Translate Doing Good Better's missing parts and rebuild the EPUB** ⚠️D4 · 2h
+- [x] **M3.1 Translate Doing Good Better's missing parts and rebuild the EPUB** ⚠️D4 · 2h
   - **Done:** Report: the audit shows no untranslated English apart from proper nouns, URLs and the index; the EPUB passes `check`.
-- [ ] **M3.2 Restore lost external links by text position** · 2h
+  - Evidence 2026-10-21: `scripts/patch.py` splits only the still-English units of a translated EPUB (`work/<book>/es-patch/`, `epub.py ... --patch`) and applies QA-passed outputs back. Doing Good Better: 65 units in 2 batches translated by the run itself (the studio subagent had no Agent tool, route `self`), both passed QA (8 bare reference titles in qa-accept.txt), applied; audit now 0.2% English (7 reference titles), `check` OK.
+- [x] **M3.2 Restore lost external links by text position** · 2h
   - **Done:** Test: on fixtures and on both books, at least 95% of original external links are present; audit confirms.
+  - Evidence 2026-10-21: `scripts/links.py` (unit alignment, with a DP fallback when the translation merged or split units; link goes back on the verbatim anchor text, else on the words at the same relative position) with `tests/test_links.py`. Rationality external links 30.0% -> 97.8% kept (1,103 of 1,128), Doing Good Better 100%; both EPUBs pass `check`. Limit: about two thirds of the restored Rationality links sit on position-matched words, not exact anchor words.
 - [ ] **M3.3 Glossary from the existing Spanish translations and a consistency report** · 2h
   - **Done:** Report: `glossary.es.tsv` has the fixed terms; `reports/consistency-*.md` lists term drift per chapter.
 - [ ] **M3.4 Sonnet review of a 3% sample per Spanish book, `reports/quality-*.md`** · 2h
