@@ -121,6 +121,85 @@ def cmd_audit(a) -> int:
     return 0
 
 
+def _state(a):
+    import dispatch
+    slug, _ = config.resolve_book(a.book)
+    return dispatch.State(config.work_dir(slug, a.lang), a.lang)
+
+
+def cmd_begin(a) -> int:
+    run = _state(a).begin(a.run)
+    print(f"run {run}: cap counters reset")
+    return 0
+
+
+def cmd_status(a) -> int:
+    import dispatch
+    if a.book:
+        targets = [(a.book, a.lang)]
+    else:
+        targets = []
+        for idx in sorted((config.ROOT / "work").glob("*/*/index.json")):
+            targets.append((str(idx.parent.parent.name), idx.parent.name))
+    if not targets:
+        print("nothing split yet: run `epub.py split <book> <lang>` first")
+        return 0
+    for book, lang in targets:
+        if book and lang is None:
+            lang = "es"
+        if a.book:
+            st = _state(argparse.Namespace(book=book, lang=lang))
+        else:
+            st = dispatch.State(config.ROOT / "work" / book / lang, lang)
+        s = st.status(a.cap)
+        print(f"{s['book']}/{s['lang']}: {s['done']}/{s['total']} batches passed QA ({s['percent_done']}% of batches, "
+              f"{s['percent_chars_done']}% of text); {s['retry']} to retry, {s['pending']} pending, {s['stuck']} stuck")
+        print(f"  run {s['run']}: {s['run_attempts']}/{s['cap']} attempts used (self route {s['self_attempts']}/{s['self_cap']})")
+        if s["next_step_counts"]:
+            print("  next steps:", ", ".join(f"{k} x{v}" for k, v in s["next_step_counts"].items()))
+        if s["stuck_batches"]:
+            print("  stuck batches:", ", ".join(map(str, s["stuck_batches"][:20])))
+        if s["disabled_routes"]:
+            print("  disabled routes:", "; ".join(f"{r} ({why})" for r, why in s["disabled_routes"].items()))
+    return 0
+
+
+def cmd_next_batches(a) -> int:
+    import json
+    st = _state(a)
+    routes = a.routes.split(",") if a.routes else None
+    todo = st.next_batches(cap=a.cap, routes=routes, claim=a.claim, limit=a.limit)
+    if a.json:
+        print(json.dumps(todo, indent=1))
+    else:
+        for t in todo:
+            print(f"{t['n']:>4} {t['file']} -> {t['out']}  {t['route']}:{t['model']}{' (retry)' if t['retry'] else ''}")
+        if not todo:
+            print("nothing to do within the cap")
+    return 0
+
+
+def cmd_collect(a) -> int:
+    st = _state(a)
+    done = st.collect()
+    ok = sum(1 for _, x in done if x["ok"])
+    print(f"judged {len(done)} new outputs: {ok} passed, {len(done) - ok} failed QA")
+    for n, x in done:
+        if not x["ok"]:
+            print(f"  batch {n} failed ({x['errors']} errors); see {batches.batch_name(n, 'qa')}")
+    return 0
+
+
+def cmd_route(a) -> int:
+    st = _state(a)
+    if a.action == "disable":
+        st.disable_route(a.route, a.reason or "disabled by the run")
+    else:
+        st.enable_route(a.route)
+    print(f"route {a.route}: {a.action}d; disabled now: {sorted(st.data['disabled_routes']) or 'none'}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="epub.py", description="EA books translation pipeline (no Calibre).")
     sub = ap.add_subparsers(dest="cmd", required=True, metavar="command")
@@ -172,6 +251,40 @@ def main(argv=None) -> int:
     p.add_argument("--translated", help="path of the translated EPUB (default: found in the language folder)")
     p.add_argument("--out", help="report path (default: reports/audit-<book>-<lang>.md)")
     p.set_defaults(fn=cmd_audit)
+
+    def book_lang(p, optional=False):
+        p.add_argument("book", nargs="?" if optional else None, help="path, or part of a file name in 'English, Original/' or inbox/")
+        p.add_argument("lang", nargs="?" if optional else None, choices=sorted(config.LANGS))
+
+    p = sub.add_parser("begin", help="start a run: resets the per-run batch counters")
+    book_lang(p)
+    p.add_argument("--run", help="run id (default: the current time)")
+    p.set_defaults(fn=cmd_begin)
+
+    p = sub.add_parser("status", help="progress of the translation: batches passed, pending, to retry, stuck")
+    book_lang(p, optional=True)
+    p.add_argument("--cap", type=int, default=None, help=f"batches per run (default {config.MAX_BATCHES_PER_RUN})")
+    p.set_defaults(fn=cmd_status)
+
+    p = sub.add_parser("next-batches", help="the batches to translate now, with route and model, within the run cap")
+    book_lang(p)
+    p.add_argument("--cap", type=int, default=None, help=f"batches per run (default {config.MAX_BATCHES_PER_RUN})")
+    p.add_argument("--limit", type=int, default=None, help="return at most this many")
+    p.add_argument("--routes", help="comma list of routes available now: subagent,self,gemini")
+    p.add_argument("--claim", action="store_true", help="mark the returned batches in flight (counts toward the cap)")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_next_batches)
+
+    p = sub.add_parser("collect", help="QA new .out.json files and record the attempts")
+    book_lang(p)
+    p.set_defaults(fn=cmd_collect)
+
+    p = sub.add_parser("route", help="disable or enable a translation route (subagent, self, gemini)")
+    p.add_argument("action", choices=["disable", "enable"])
+    p.add_argument("route", choices=["subagent", "self", "gemini"])
+    book_lang(p)
+    p.add_argument("--reason")
+    p.set_defaults(fn=cmd_route)
 
     a = ap.parse_args(argv)
     return a.fn(a)

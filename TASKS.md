@@ -33,7 +33,7 @@
   - **Done:** Report: CLAUDE.md "Environment notes" says whether the routine can start subagents (the Agent tool was added to the routine on 2026-10-21) and honours model and effort; pilot QA results and a side-by-side judgement are in `reports/pilot.md`; cost per 1,000 words recorded.
 - [ ] **M1.3b Gemini backup: `scripts/translate_gemini.py` reading `GEMINI_API_KEY_TRANSLATIONS`, list models, pick the cheapest Flash-Lite, 5-batch pilot for es and zh** ⚠️D2 · 1.5h
   - **Done:** Test: with a fake HTTP layer the script retries on 429/5xx and never prints the key; Report: a real 5-batch pilot passes QA and `reports/pilot.md` compares it with the Claude pilot. If the variable is empty in the run, note it in INBOX.
-- [ ] **M1.4 Dispatcher doc and resume logic (`status`, `next-batches`, batch cap, retry then escalate, route fallback Claude subagent, Claude itself, Gemini)** · 1.5h
+- [x] **M1.4 Dispatcher doc and resume logic (`status`, `next-batches`, batch cap, retry then escalate, route fallback Claude subagent, Claude itself, Gemini)** · 1.5h
   - **Done:** Test: with a fake translator, killing it midway and restarting translates each batch exactly once.
 - [ ] **M1.5 Publish script: mirror the public file list to the public repo's `main` at the end of each run** ⚠️D11 · 1.5h
   - **Done:** Test: against a local bare repo, only whitelisted files are copied, commits are normal (no force), nothing is pushed when nothing changed; Report: the first real push to Pato-desu/Translated-Effective-Altruist-books works from the cloud run or INBOX says exactly what failed. The protocol's wrap-up step calls it.
