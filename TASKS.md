@@ -78,8 +78,9 @@
   - **Done:** Report: sampled batches, issues found, and a ranked list of the worst batches.
 - [ ] **M3.5 Re-translate the worst batches within the per-run cap, merge, rebuild** · 2h
   - **Done:** Report: before and after QA scores for the batches redone; EPUBs pass `check`.
-- [ ] **M3.6 README and README.es: new methodology, commands, licences, Chinese books, how to add a book** ⚠️D6 ⚠️D10 · 1h
+- [x] **M3.6 README and README.es: new methodology, commands, licences, Chinese books, how to add a book** ⚠️D6 ⚠️D10 · 1h
   - **Done:** Test: every command in the README runs; both languages say the same.
+  - Evidence 2026-10-21: both READMEs got Commands, Chinese books (in progress), Licences and attribution, How to add a book; the table notes were updated (gaps filled, links restored); `sources.md` created. `--help` of every listed script runs; `test_readme_commands_exist` checks both languages list the same scripts. Chinese rows come with M2.5.
 - [ ] **M3.7 Release candidate: final audits** · 1h
   - **Done:** Report: AUTODEV.md lists what is complete, what is partial and what costs how much.
 - [ ] **M3.8 M3 review** · 0.5h

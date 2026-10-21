@@ -1,0 +1,10 @@
+# Sources and licence notes
+
+One line per book: where the source came from and what is known about its licence ([D6]).
+
+| Book | Source | Licence | Target |
+|---|---|---|---|
+| Rationality: From AI to Zombies (Yudkowsky) | owner's EPUB in `English, Original/` | CC BY-NC-SA 3.0 | es |
+| Doing Good Better (MacAskill) | owner's EPUB in `English, Original/` | published book, rights with author and publisher | es |
+| The Precipice (Ord) | EA Archive, Main content / book pdfs / Core EA, Drive id 1jgKOSq7XW1vgsvpKOcdS93NmZ7PynG17 | published book, rights with author and publisher; PDF still to be dropped in `inbox/` | zh |
+| What We Owe the Future (MacAskill) | EA Archive, Main content / book pdfs / Core EA, Drive id 1PvUXgSNsXMFa52IqZVshiVnq28xUyHRY | published book, rights with author and publisher; PDF still to be dropped in `inbox/` | zh |
