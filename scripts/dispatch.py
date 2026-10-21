@@ -228,7 +228,7 @@ class State:
         return out
 
     def next_batches(self, cap: int | None = None, routes: list[str] | None = None, claim: bool = False,
-                     limit: int | None = None, reclaim: bool = False) -> list[dict]:
+                     limit: int | None = None, reclaim: bool = False, only: set[int] | None = None) -> list[dict]:
         """Work to do now, retries first then pending in order, within the run cap.
         With claim=True each returned batch is marked in flight (counts toward the cap) and is not offered
         again until it has an output or `reclaim=True` says the claims of this run are dead (after a crash)."""
@@ -241,6 +241,8 @@ class State:
         for n in cls["retry"] + cls["pending"]:
             if limit is not None and len(chosen) >= limit:
                 break
+            if only is not None and n not in only:
+                continue
             # a claim of this run without output (a killed translator) is redone, not counted twice
             stale = self.entry(n).get("inflight")
             if stale and stale.get("run") != self.run:
@@ -318,7 +320,8 @@ Translator = Callable[[dict, str], object]   # (batch json, model) -> out json; 
 
 
 def run_batches(st: State, translators: dict[str, Translator], cap: int | None = None,
-                routes: list[str] | None = None) -> dict:
+                routes: list[str] | None = None, max_batches: int | None = None,
+                only: set[int] | None = None) -> dict:
     """Translate what next_batches says, one batch at a time, until nothing is left or the cap is hit.
     Safe to kill at any point and call again: a batch that has a passing output is never translated again,
     an output written but not yet judged is judged on the next call, and a claim without output is redone
@@ -327,7 +330,9 @@ def run_batches(st: State, translators: dict[str, Translator], cap: int | None =
     avail = [r for r in (routes or list(translators)) if r in translators]
     log = {"translated": 0, "failed": 0, "disabled": []}
     while True:
-        todo = st.next_batches(cap=cap, routes=avail, claim=True, limit=1, reclaim=True)
+        if max_batches is not None and log["translated"] >= max_batches:
+            break
+        todo = st.next_batches(cap=cap, routes=avail, claim=True, limit=1, reclaim=True, only=only)
         if not todo:
             break
         t = todo[0]

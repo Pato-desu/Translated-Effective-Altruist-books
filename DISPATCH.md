@@ -13,8 +13,8 @@ has an `.out.json` that passes QA, and then `epub.py merge` builds the file.
 3. `python scripts/epub.py next-batches <book> <lang> --claim --json [--limit N] [--routes subagent,self,gemini]`
    returns the work for now: retries first, then pending batches in order, each with the `route`, `model`
    and `step` to use. It stops at the run cap (40 attempts, `config.MAX_BATCHES_PER_RUN`; retries count).
-   `--claim` marks them in flight so a second call does not hand them out again. After a crash use `--reclaim`
-   semantics (`reclaim=True` in Python): claims of this run without output are redone and not counted twice.
+   `--claim` marks them in flight so a second call does not hand them out again. After a crash add `--reclaim`:
+   claims of this run that never got an output are offered again and not counted twice. `--only 1-5` restricts the choice.
 4. Do the translation (routes below). Every translator writes `work/<book>/<lang>/batch-NNNN.out.json`,
    atomically (write a temp file, rename), as `{"units":[{"id","text"}]}`.
 5. `python scripts/epub.py collect <book> <lang>` runs QA on every new output and records the attempt (pass or
@@ -57,9 +57,14 @@ Read the batch file, translate, write the output file with the same rules. Use o
 or for escalations; the cap of 15 applies.
 
 ## Route 3: Gemini
-`python scripts/translate_gemini.py <book> <lang> [--limit N]` takes the batches that `next-batches --routes gemini`
-returns, writes outputs atomically and records the attempts (the key is read from the environment and never
-printed). Its fake-HTTP tests prove retries on 429/5xx.
+`python scripts/translate_gemini.py run <book> <lang> [--limit N] [--batches 1-5]` takes the batches that
+`next-batches --routes gemini` would return, writes outputs atomically and records the attempts (the key is read
+from the environment and never printed; exit code 3 and a one-line message when it is empty). `list-models --pick`
+lists the Flash models and saves the newest Flash-Lite and Flash to `work/gemini-models.json` (the aliases
+`flash-lite` and `flash` in the ladder resolve through it). `pilot <book> <lang> --batches 1-5` translates into a
+separate folder, runs QA and touches no dispatcher state. A failed request is retried with back-off on 429 and
+5xx; a bad answer becomes an empty output that fails QA and moves the batch up the ladder; a refused key or an
+exhausted quota disables the route. Fake-HTTP tests: `tests/test_gemini.py`.
 
 ## In Python
 `dispatch.State(work_dir, lang)` offers `status()`, `next_batches()`, `collect()`, `begin()`, `disable_route()`,

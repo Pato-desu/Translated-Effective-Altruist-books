@@ -168,7 +168,11 @@ def cmd_next_batches(a) -> int:
     import json
     st = _state(a)
     routes = a.routes.split(",") if a.routes else None
-    todo = st.next_batches(cap=a.cap, routes=routes, claim=a.claim, limit=a.limit)
+    only = None
+    if a.only:
+        import translate_gemini
+        only = translate_gemini.parse_batches(a.only)
+    todo = st.next_batches(cap=a.cap, routes=routes, claim=a.claim, limit=a.limit, reclaim=a.reclaim, only=only)
     if a.json:
         print(json.dumps(todo, indent=1))
     else:
@@ -272,6 +276,8 @@ def main(argv=None) -> int:
     p.add_argument("--limit", type=int, default=None, help="return at most this many")
     p.add_argument("--routes", help="comma list of routes available now: subagent,self,gemini")
     p.add_argument("--claim", action="store_true", help="mark the returned batches in flight (counts toward the cap)")
+    p.add_argument("--reclaim", action="store_true", help="after a crash: offer again the batches this run claimed without output")
+    p.add_argument("--only", help="only these batches, e.g. 1-5,9")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_next_batches)
 
