@@ -158,3 +158,18 @@ def test_batch_not_mutated():
     snapshot = copy.deepcopy(BATCH)
     qa.check_batch(BATCH, out_of("es"), "es")
     assert BATCH == snapshot
+
+
+def test_zh_glossary_file_is_well_formed():
+    from pathlib import Path
+    seen = {}
+    for n, line in enumerate((Path(__file__).resolve().parent.parent / "glossary.zh.tsv").read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        cols = line.split("\t")
+        assert len(cols) >= 2 and cols[0].strip() and cols[1].strip(), f"line {n}"
+        assert cols[0].lower() not in seen, f"duplicate term {cols[0]} (line {n})"
+        seen[cols[0].lower()] = n
+        assert all(r.strip() for r in cols[1].split("|")), f"empty alternative, line {n}"
+    gl = qa.load_glossary(Path(__file__).resolve().parent.parent / "glossary.zh.tsv")
+    assert len(gl) >= 80
