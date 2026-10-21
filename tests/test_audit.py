@@ -79,8 +79,9 @@ def test_real_doing_good_better_gaps():
     res = audit.audit_epubs(REAL["dgb"], REAL["dgb_es"], "es")
     by = {f.path: f for f in res["files"]}
     notes, index = by["text/part0021.html"], by["text/part0022.html"]
-    assert notes.english_units > 10 and index.english_units > 10
-    assert any(f.english_share > 0.5 for f in res["files"])   # the back-cover blurb
+    # after the M3.1 patch the notes are Spanish (reference titles stay English); the index keeps English terms [D4]
+    assert notes.english_units < 10 and index.english_units < 10
+    assert audit.totals(res)["english_units"] < 30
 
 
 @pytest.mark.skipif(not (REAL["rat"].exists() and REAL["rat_es"].exists()), reason="real books missing")
