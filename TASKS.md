@@ -16,7 +16,7 @@
   - **Done:** Test: `python -m pytest` passes on a trivial test; `python scripts/epub.py --help` lists commands.
 - [x] **M0.2 EPUB core: unpack, spine, repack, structural `check`** · 2h
   - **Done:** Test: round trip of the four EPUBs keeps all files, XML parses, manifest hrefs resolve, mimetype first and stored.
-- [ ] **M0.3 Segmenter: XHTML/HTML/Markdown/plain text to units with inline placeholders; batch builder (8,000 chars, language-aware)** ⚠️D8 · 2h
+- [x] **M0.3 Segmenter: XHTML/HTML/Markdown/plain text to units with inline placeholders; batch builder (8,000 chars, language-aware)** ⚠️D8 · 2h
   - **Done:** Test: nested inline tags, footnote links, images and entities survive; re-splitting an unchanged book gives identical batches.
 - [ ] **M0.4 Merger: apply translated units back, write the file or EPUB** · 1.5h
   - **Done:** Test: identity translation reproduces the original text content and every link and id on both existing books and on a Markdown fixture.

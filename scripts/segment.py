@@ -390,6 +390,9 @@ _MD_PROTECT = re.compile("|".join([
 ]))
 
 
+_MD_PROTECT_TABLE = re.compile(_MD_PROTECT.pattern + r"|\|")
+
+
 class MarkdownDoc(_LineDoc):
     kind = "md"
 
@@ -435,12 +438,15 @@ class MarkdownDoc(_LineDoc):
             in_list = bool(_LIST.match(line) or _FOOTDEF.match(line))
 
     def _starts_block(self, line: str) -> bool:
-        return bool(_HEADING.match(line) or _LIST.match(line) or _FENCE.match(line) or _HR.match(line)
+        return bool(line.lstrip().startswith("|") or _HEADING.match(line) or _LIST.match(line) or _FENCE.match(line) or _HR.match(line)
                     or _FOOTDEF.match(line) or _SETEXT.match(line) or _HTMLBLOCK.match(line))
 
     def _block(self, lines: list[str], i: int, n: int) -> int:
         line = lines[i]
         pre, body_lines, tag, quote = "", [line], "p", False
+        if line.lstrip().startswith("|"):                # table row: cells translate, pipes are protected
+            self._unit("", [line], "", "td", i, n, 1, table=True)
+            return i + 1
         m = _HEADING.match(line)
         if m:
             pre, body, post = m.group(1), m.group(2), m.group(3) or ""
@@ -473,7 +479,7 @@ class MarkdownDoc(_LineDoc):
         return j
 
     def _unit(self, pre: str, body_lines: list[str], post: str, tag: str, i: int, n: int, nlines: int,
-              post_lit: str = "", per_line_prefix: str | None = None) -> None:
+              post_lit: str = "", per_line_prefix: str | None = None, table: bool = False) -> None:
         body = "\n".join(body_lines)
         end_nl = "\n" if i + nlines - 1 < n - 1 else ""
         if not has_letters(body):
@@ -482,7 +488,7 @@ class MarkdownDoc(_LineDoc):
         # protect inline code, URLs and link targets as opaque placeholders
         protected: dict[int, str] = {}
         out, pos = [], 0
-        for m in _MD_PROTECT.finditer(body):
+        for m in (_MD_PROTECT_TABLE if table else _MD_PROTECT).finditer(body):
             out.append(esc(body[pos:m.start()]))
             protected[len(protected) + 1] = m.group(0)
             out.append(f"<{len(protected)}/>")
