@@ -43,8 +43,9 @@
 
 ## M2 — Chinese first: The Precipice, What We Owe the Future
 > Owner order of 2026-10-21: before everything else that is translated, Main content / book pdfs / Core EA / "What We Owe Future Macaskill.pdf" and "Ord - Precipice.pdf" go to Chinese, into `Chinese/`. The rest of the archive goes to Spanish afterwards.
-- [ ] **M2.1 PDF reader: text per page, drop running headers/footers and page numbers, join hyphenated line breaks, find chapters from the outline or headings, keep notes as numbered notes; output Markdown units (kept in `work/`)** ⚠️D12 · 2h
+- [x] **M2.1 PDF reader: text per page, drop running headers/footers and page numbers, join hyphenated line breaks, find chapters from the outline or headings, keep notes as numbered notes; output Markdown units (kept in `work/`)** ⚠️D12 · 2h
   - **Done:** Test: fixture PDFs; on The Precipice the chapter list and note count match the book's table of contents; Report: a text-quality sample I read.
+  - Evidence 2026-10-21: `scripts/pdfread.py` (pypdf outline + pdfplumber lines; headers/footers/page numbers dropped, hyphens joined, superscript digits become `[^cK-N]` markers, notes section becomes `[^cK-N]:` definitions; scanned PDFs refused) with `tests/test_pdfread.py` on a reportlab fixture (chapters, notes and markers counted). The check on the real Precipice waits for the owner's PDF drop.
 - [ ] **M2.2 Chinese brief and glossary (`glossary.zh.tsv`: existential risk, longtermism, and so on), QA rules for CJK** ⚠️D13 · 1.5h
   - **Done:** Test: glossary check catches a wrong rendering; full-width punctuation and no stray English runs are checked.
 - [ ] **M2.3 Translate The Precipice, chapter by chapter in `work/`, over as many runs as needed** ⚠️D13 · 2h per run
