@@ -20,7 +20,7 @@
   - **Done:** Test: nested inline tags, footnote links, images and entities survive; re-splitting an unchanged book gives identical batches.
 - [x] **M0.4 Merger: apply translated units back, write the file or EPUB** · 1.5h
   - **Done:** Test: identity translation reproduces the original text content and every link and id on both existing books and on a Markdown fixture.
-- [ ] **M0.5 QA gate per target language (ids, placeholders, length ratio, untranslated source language, glossary; CJK rules for Chinese)** · 1.5h
+- [x] **M0.5 QA gate per target language (ids, placeholders, length ratio, untranslated source language, glossary; CJK rules for Chinese)** · 1.5h
   - **Done:** Test: seeded bad outputs (dropped placeholder, extra id, source language left, absurd length ratio) are all rejected for es and zh; good output passes.
 **Checkpoint M0:** the pipeline can split and rebuild the existing books without changing them.
 
