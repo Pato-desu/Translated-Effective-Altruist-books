@@ -7,7 +7,7 @@
 |---|---|---|
 | M0 Foundation | 5 | 8 |
 | M1 Prove the routes, publishing | 7 | 11 |
-| M2 Chinese first: The Precipice, What We Owe the Future | 6 | 14 |
+| M2 Chinese first: The Precipice, What We Owe the Future | 8 | 18 |
 | M3 Finish Doing Good Better, quality, README | 8 | 13 |
 | M4 Drive archive into Spanish, by QUEUE.md (release 2 proposal) | 5 | 8 |
 
@@ -43,19 +43,23 @@
 
 ## M2 — Chinese first: The Precipice, What We Owe the Future
 > Owner order of 2026-10-21: before everything else that is translated, Main content / book pdfs / Core EA / "What We Owe Future Macaskill.pdf" and "Ord - Precipice.pdf" go to Chinese, into `Chinese/`. The rest of the archive goes to Spanish afterwards.
-- [ ] **M2.1 PDF reader: text per page, drop running headers/footers and page numbers, join hyphenated line breaks, find chapters from the outline or headings, keep notes as numbered notes; output Markdown units** ⚠️D12 · 2h
+- [ ] **M2.1 PDF reader: text per page, drop running headers/footers and page numbers, join hyphenated line breaks, find chapters from the outline or headings, keep notes as numbered notes; output Markdown units (kept in `work/`)** ⚠️D12 · 2h
   - **Done:** Test: fixture PDFs; on The Precipice the chapter list and note count match the book's table of contents; Report: a text-quality sample I read.
 - [ ] **M2.2 Chinese brief and glossary (`glossary.zh.tsv`: existential risk, longtermism, and so on), QA rules for CJK** ⚠️D13 · 1.5h
   - **Done:** Test: glossary check catches a wrong rendering; full-width punctuation and no stray English runs are checked.
-- [ ] **M2.3 Translate The Precipice into `Chinese/The Precipice.zh/` (one Markdown file per chapter), over as many runs as needed** ⚠️D13 · 2h per run
-  - **Done:** Report: `status` shows 100% of batches passed QA; INBOX tells the owner it is public.
+- [ ] **M2.3 Translate The Precipice, chapter by chapter in `work/`, over as many runs as needed** ⚠️D13 · 2h per run
+  - **Done:** Report: `status` shows 100% of batches passed QA.
 - [ ] **M2.4 Translate What We Owe the Future the same way** · 2h per run
   - **Done:** Report: `status` shows 100% passed QA.
-- [ ] **M2.5 Sonnet review of a 3% sample per book, repair the worst batches, Chinese rows in the README** · 2h
+- [ ] **M2.4b Single-file EPUB builder: Markdown chapters to one EPUB (title page, nested table of contents, chapters, numbered notes with back links, Chinese language tag and CJK-friendly CSS), then build `Chinese/<title>.epub` for each finished book** ⚠️D15 · 2h
+  - **Done:** Test: the output passes `check`, the chapter count and note count match the source, links resolve; Report: INBOX tells the owner each book is public as one file.
+- [ ] **M2.5 Sonnet review of a 3% sample per book, repair the worst batches, rebuild the EPUBs, Chinese rows in the README** · 2h
   - **Done:** Report: `reports/quality-*.md` for both books; both READMEs list the Chinese books.
-- [ ] **M2.6 M2 review** · 0.5h
+- [ ] **M2.6 Bonus: PDF edition of each Chinese book (fetch a Noto CJK font from GitHub, render the same chapters with page numbers); skip and note if it cannot be done** ⚠️D15 · 2h
+  - **Done:** Report: `Chinese/<title>.pdf` opens with correct glyphs in a headless render I look at, or `reports/pdf-note.md` says why not.
+- [ ] **M2.7 M2 review** · 0.5h
   - **Done:** Report: AUTODEV.md notes what is complete and what it cost.
-**Checkpoint M2:** two Chinese books in the public repo.
+**Checkpoint M2:** two Chinese books in the public repo, each one single file.
 
 ## M3 — Finish Doing Good Better, quality, README
 - [ ] **M3.1 Translate Doing Good Better's missing parts and rebuild the EPUB** ⚠️D4 · 2h
@@ -91,4 +95,4 @@
 ## Blocked (owner)
 ## Stuck
 ## Parked
-- Anthropic API backend; more languages; Markdown/HTML correction flow; EPUB output from Markdown; comparison reading page.
+- Anthropic API backend; more languages; Markdown/HTML correction flow; EPUB editions of archive items; comparison reading page.

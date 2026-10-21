@@ -4,7 +4,7 @@ Status: Adopted 2026-10-21 from Pato-desu/Translated-Effective-Altruist-books (h
 ## Look at this (2 min)
 Nothing new to try yet. The two existing Spanish EPUBs are in `Español/` (your newer local copies of 2026-04-29 replaced the committed ones).
 ## Waiting for you
-D1 (Spanish variant), D2 (how Claude translates), D6 (licences), D13 (Simplified Chinese, Markdown output, who checks Chinese quality): defaults applied, review at the next gate.
+D1 (Spanish variant), D2 (how Claude translates), D6 (licences), D13 (Simplified Chinese, who checks Chinese quality), D15 (one EPUB per book, PDF as a bonus): defaults applied, review at the next gate.
 ## Owner to-do
 ## Owner checks (optional)
 ## Decisions taken (for review)

@@ -3,7 +3,7 @@ Tracked list of what to translate, in order. Runs take the first open item (`[ ]
 
 Drive root `1CSKOlo2nE9JtD1u8fUssMyTqOoJEeYMQ` (EA Archive 1.3). Format of a line: `[ ] <target> · <path> · <Drive id> · <size> · <format> · <notes>`
 
-## Priority 0 (owner, 2026-10-21): to Chinese, folder `Chinese/` ([D13])
+## Priority 0 (owner, 2026-10-21): to Chinese, folder `Chinese/`, one EPUB per book ([D13], [D15])
 - [ ] zh · Main content / book pdfs / Core EA / Ord - Precipice.pdf · 1jgKOSq7XW1vgsvpKOcdS93NmZ7PynG17 · 7 MB · pdf · The Precipice
 - [ ] zh · Main content / book pdfs / Core EA / What We Owe Future Macaskill.pdf · 1PvUXgSNsXMFa52IqZVshiVnq28xUyHRY · 20 MB · pdf · What We Owe the Future
 
