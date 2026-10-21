@@ -84,8 +84,8 @@ def test_real_doing_good_better_gaps():
 
 
 @pytest.mark.skipif(not (REAL["rat"].exists() and REAL["rat_es"].exists()), reason="real books missing")
-def test_real_rationality_loses_links():
+def test_real_rationality_links_restored():
     res = audit.audit_epubs(REAL["rat"], REAL["rat_es"], "es")
     t = audit.totals(res)
-    assert t["ext_links"] > 500 and t["ext_kept"] < 0.5
+    assert t["ext_links"] > 500 and t["ext_kept"] >= 0.95      # restored by scripts/links.py (M3.2)
     assert t["english_units"] > 50

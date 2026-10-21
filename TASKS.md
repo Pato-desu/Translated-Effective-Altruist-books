@@ -71,8 +71,9 @@
 - [x] **M3.2 Restore lost external links by text position** · 2h
   - **Done:** Test: on fixtures and on both books, at least 95% of original external links are present; audit confirms.
   - Evidence 2026-10-21: `scripts/links.py` (unit alignment, with a DP fallback when the translation merged or split units; link goes back on the verbatim anchor text, else on the words at the same relative position) with `tests/test_links.py`. Rationality external links 30.0% -> 97.8% kept (1,103 of 1,128), Doing Good Better 100%; both EPUBs pass `check`. Limit: about two thirds of the restored Rationality links sit on position-matched words, not exact anchor words.
-- [ ] **M3.3 Glossary from the existing Spanish translations and a consistency report** · 2h
+- [x] **M3.3 Glossary from the existing Spanish translations and a consistency report** · 2h
   - **Done:** Report: `glossary.es.tsv` has the fixed terms; `reports/consistency-*.md` lists term drift per chapter.
+  - Evidence 2026-10-21: `scripts/consistency.py` (aligned units, glossary check per chapter, `--mine N` candidate pairs). `glossary.es.tsv` 57 -> about 75 terms, with the renderings the existing books really use as accepted alternatives. Drift after the update: Doing Good Better 28 of 477 term occurrences without a listed rendering, Rationality 33 of 751 (95.6% consistent). Finding: Doing Good Better mixes altruismo eficaz and altruismo efectivo (and tratabilidad), Rationality uses IA amistosa; both are accepted and flagged for M3.5. Reports: `reports/consistency-doing-good-better-es.md`, `reports/consistency-rationality-es.md`.
 - [ ] **M3.4 Sonnet review of a 3% sample per Spanish book, `reports/quality-*.md`** · 2h
   - **Done:** Report: sampled batches, issues found, and a ranked list of the worst batches.
 - [ ] **M3.5 Re-translate the worst batches within the per-run cap, merge, rebuild** · 2h
