@@ -9,13 +9,14 @@ EPUB translations of Effective Altruism and Rationality books, made by Claude in
 - `scripts/` the pipeline (Python 3, `requirements.txt`). `work/<book>/<lang>/` batches, translated batches and QA results, committed so a run can resume and so they act as translation memory. `reports/` generated audit and quality reports. `glossary.<lang>.tsv` fixed term pairs. `inbox/` source EPUBs the owner drops in for new books.
 - `TRANSLATE.md` is the brief every translating subagent receives.
 ## Tech
-- Python 3.11, stdlib plus lxml and pytest. No Calibre, no GUI, no API key needed.
+- Python 3.11, stdlib plus lxml and pytest. No Calibre, no GUI. The Claude route needs no key; the Gemini backup uses the environment variable `GEMINI_API_KEY_TRANSLATIONS` ([D2]), never printed, logged, committed or passed on a command line.
 - Commands (run in this folder): `python -m pytest` · `python scripts/epub.py audit <book> <lang>` · `python scripts/epub.py split <book> <lang>` · `python scripts/epub.py merge <book> <lang>`. Update when they change.
 - Translating: the run hands batch files to subagents with `model: haiku` and low effort ([D2]); each writes its `.out.json`; `scripts/epub.py qa` checks it before merge. Never put translated text into the repo that skipped QA.
-- Network: translating needs none. New books come only from the existing folders, `inbox/`, or the EA Archive Google Drive linked in the README, one named file at a time, through the routine's read-only Drive connector or a public download if the network allows ([D9]); never the whole archive. Record each in `sources.md`. No other web scraping.
+- Network: the Claude route needs none; Gemini calls go to generativelanguage.googleapis.com. New material comes only from the existing folders, `inbox/`, or the EA Archive Google Drive (root `1CSKOlo2nE9JtD1u8fUssMyTqOoJEeYMQ`) through the routine's read-only Drive connector, in the owner's folder order: Main content mini, Non-EA, Main content ([D9]); never the whole archive zip. Record each file in `sources.md`. No other web scraping. Plain text and HTML stay in their format ([D12]); PDFs are skipped.
+- Publishing: finished work is mirrored to the public repo on a `claude/publish` branch only ([D11]); never push to its `main` unless the owner authorized it in the routine prompt.
 ## Definition of done
 - pytest passes; every EPUB in `Español/` unzips, parses and passes `scripts/epub.py check`; the audit report is current; the README table matches reality.
 ## Environment notes
-- Cloud runs: Linux VM, Trusted network (PyPI reachable for lxml and pytest). Whether subagents accept a model and effort setting inside the routine is verified by task M1.3; record the result here.
+- Cloud runs: Linux VM, Trusted network (PyPI reachable for lxml and pytest). The routine's allowed tools (checked 2026-10-21) have no subagent tool, so subagent translation may be unavailable; M1.3 verifies and records the result here.
 ## Owner
 - Writes in English and Spanish. Commits end with: Co-Authored-By: Claude <noreply@anthropic.com>
