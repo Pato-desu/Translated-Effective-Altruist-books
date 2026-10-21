@@ -19,6 +19,6 @@ EPUB translations of Effective Altruism and Rationality books, made by Claude in
 ## Definition of done
 - pytest passes; every EPUB in `Español/` unzips, parses and passes `scripts/epub.py check`; the audit report is current; the README table matches reality.
 ## Environment notes
-- Cloud runs: Linux VM, Trusted network (PyPI reachable for lxml and pytest). The routine's allowed tools lacked a subagent tool until 2026-10-21, when `Agent` was added; M1.3 verifies subagents work and honour model and effort, and records the result here.
+- Cloud runs: Linux VM, Trusted network (PyPI reachable for lxml and pytest). The routine's allowed tools lacked a subagent tool until 2026-10-21, when `Agent` was added; Verified 2026-10-21 (M1.3): subagents start and accept `model: haiku`; effort cannot be set per agent; 3 of 3 pilot batches passed QA (reports/pilot.md). PDF fetch: the Drive connector returns file bytes as base64 in the reply, too big for 7-20 MB PDFs, so the P0 PDFs need an owner drop into inbox/.
 ## Owner
 - Writes in English and Spanish. Commits end with: Co-Authored-By: Claude <noreply@anthropic.com>
