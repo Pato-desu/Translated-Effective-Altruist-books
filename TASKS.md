@@ -14,7 +14,7 @@
 ## M0 — Foundation
 - [x] **M0.1 Scaffold (scripts/, requirements, pytest, config.py, .gitignore) and CLI skeleton** · 1h
   - **Done:** Test: `python -m pytest` passes on a trivial test; `python scripts/epub.py --help` lists commands.
-- [ ] **M0.2 EPUB core: unpack, spine, repack, structural `check`** · 2h
+- [x] **M0.2 EPUB core: unpack, spine, repack, structural `check`** · 2h
   - **Done:** Test: round trip of the four EPUBs keeps all files, XML parses, manifest hrefs resolve, mimetype first and stored.
 - [ ] **M0.3 Segmenter: XHTML/HTML/Markdown/plain text to units with inline placeholders; batch builder (8,000 chars, language-aware)** ⚠️D8 · 2h
   - **Done:** Test: nested inline tags, footnote links, images and entities survive; re-splitting an unchanged book gives identical batches.

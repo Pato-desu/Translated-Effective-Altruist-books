@@ -48,7 +48,7 @@ def fix_entities(data: bytes) -> bytes:
 def parse_xml(data: bytes, lenient: bool = False) -> etree._ElementTree:
     """Strict XML parse. With lenient=True, HTML entities are fixed first and, as a last resort,
     the parser recovers. Raises etree.XMLSyntaxError when strict parsing fails."""
-    parser = etree.XMLParser(resolve_entities=False, remove_blank_text=False, huge_tree=True,
+    parser = etree.XMLParser(resolve_entities=True, remove_blank_text=False, huge_tree=True,
                              recover=False, load_dtd=False, no_network=True)
     try:
         return etree.ElementTree(etree.fromstring(data, parser))
@@ -58,7 +58,7 @@ def parse_xml(data: bytes, lenient: bool = False) -> etree._ElementTree:
     try:
         return etree.ElementTree(etree.fromstring(fix_entities(data), parser))
     except etree.XMLSyntaxError:
-        rec = etree.XMLParser(resolve_entities=False, recover=True, huge_tree=True, no_network=True)
+        rec = etree.XMLParser(resolve_entities=True, recover=True, huge_tree=True, no_network=True)
         root = etree.fromstring(fix_entities(data), rec)
         if root is None:
             raise
