@@ -27,6 +27,7 @@ D3, D4, D5, D7, D8, D9, D10, D11 (owner: push to main), D12, D14: see DECISIONS.
 ### M3 Spanish repair so far (2026-10-21)
 - M3.1 patch of Doing Good Better, M3.2 link restoration (Rationality 30% to 97.8%), M3.3 glossary and consistency reports, M3.6 README in both languages. Left: M3.4 sample review and M3.5 re-translation (need subagents), M3.7, M3.8. Rationality still has 193 passages in English, almost all bibliography entries and English chapter headings, left as they are.
 ## Feedback log
+- 2026-10-22: D1 A and D2 A locked; D15 EPUB only, M2.6 dropped.
 feedback-sha:
 Last notified:
 ## Next run

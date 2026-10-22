@@ -60,8 +60,7 @@
   - Progress 2026-10-21: builder done and tested (`scripts/mdepub.py`, `tests/test_mdepub.py`: check passes, chapter/note counts match, notes link both ways, nested TOC, zh-Hans tag and CJK CSS; PDF to Markdown to EPUB round trip on the fixture). Task stays open until the two real books are translated and built.
 - [ ] **M2.5 Sonnet review of a 3% sample per book, repair the worst batches, rebuild the EPUBs, Chinese rows in the README** · 2h
   - **Done:** Report: `reports/quality-*.md` for both books; both READMEs list the Chinese books.
-- [ ] **M2.6 Bonus: PDF edition of each Chinese book (fetch a Noto CJK font from GitHub, render the same chapters with page numbers); skip and note if it cannot be done** ⚠️D15 · 2h
-  - **Done:** Report: `Chinese/<title>.pdf` opens with correct glyphs in a headless render I look at, or `reports/pdf-note.md` says why not.
+- [x] **M2.6 ~~Bonus PDF edition~~ dropped by the owner (D15, 2026-10-22): EPUB only**
 - [ ] **M2.7 M2 review** · 0.5h
   - **Done:** Report: AUTODEV.md notes what is complete and what it cost.
 **Checkpoint M2:** two Chinese books in the public repo, each one single file.
