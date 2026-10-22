@@ -31,4 +31,5 @@ D3, D4, D5, D7, D8, D9, D10, D11 (owner: push to main), D12, D14: see DECISIONS.
 feedback-sha:
 Last notified:
 ## Next run
+Precipice PDF read and checked (M2.3 progress in TASKS.md). Next: `python scripts/pdfread.py` to work/, `epub.py split ... zh`, `begin`, then batches (cap 40, self route cap 15 without Agent). The 2026-10-22 slice had no Agent tool and did not start the full-book translation.
 If the PDFs are in `inbox/`: `python scripts/pdfread.py inbox/<pdf>`, check chapters and notes against the book's contents, `epub.py split` the Markdown for zh, then M2.3 in batches of 40 per run. Otherwise M3.4 and M3.5 with subagents. Earlier plan: M0.1 to M0.5: scaffold, EPUB core, segmenter, merger and QA gate. Then M1.1 to M1.5 test the Drive and PDF route, subagent model and effort, Gemini and the push to the public repo from the cloud; then M2 translates the two Chinese books.

@@ -52,6 +52,7 @@
   - **Done:** Test: glossary check catches a wrong rendering; full-width punctuation and no stray English runs are checked.
   - Evidence 2026-10-21: TRANSLATE.zh.md (M1.3) and the CJK QA tests already existed; `glossary.zh.tsv` grown from 38 to about 100 terms (risk, longtermism, moral change, animal welfare, AI, biosecurity); `test_zh_glossary_file_is_well_formed` checks format, duplicates and alternatives; the wrong-rendering and punctuation tests are in tests/test_qa.py.
 - [ ] **M2.3 Translate The Precipice, chapter by chapter in `work/`, over as many runs as needed** ⚠️D13 · 2h per run
+  - Progress 2026-10-22: pdfread run on the real Precipice (451 pages): 19 chapter units with Part, chapter and section headings in outline order, 672 notes against 665 markers, per-chapter marker/note counts equal except chapter 5 (109/110) and the appendices (49/55). Fixes: same-page outline entries kept as headings, K counts chapters that carry markers, notes restart per chapter, small-caps title debris dropped. Translation batches not started this slice (see AUTODEV.md).
   - **Done:** Report: `status` shows 100% of batches passed QA.
 - [ ] **M2.4 Translate What We Owe the Future the same way** · 2h per run
   - **Done:** Report: `status` shows 100% passed QA.

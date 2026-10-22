@@ -114,23 +114,33 @@ def _ends_para(cur: str, longest: int) -> bool:
     return False
 
 
-def _chapters_from_outline(reader) -> list[tuple[str, int]]:
+def _chapters_from_outline(reader) -> list[tuple[str, int, int, bool]]:
+    """Outline entries as (title, page, depth, has_children), in outline order (stable for equal pages)."""
     res = []
 
-    def walk(items):
+    def walk(items, depth):
+        last = None
         for it in items:
             if isinstance(it, list):
-                walk(it)
+                if last is not None:
+                    res[last] = res[last][:3] + (True,)
+                walk(it, depth + 1)
             else:
                 try:
-                    res.append((str(it.title).strip(), reader.get_destination_page_number(it)))
+                    res.append((str(it.title).strip(), reader.get_destination_page_number(it), depth, False))
+                    last = len(res) - 1
                 except Exception:
-                    pass
+                    last = None
     try:
-        walk(reader.outline)
+        walk(reader.outline, 0)
     except Exception:
         pass
-    return sorted(set(res), key=lambda x: x[1])
+    seen, out = set(), []
+    for r in res:
+        if (r[0], r[1]) not in seen:
+            seen.add((r[0], r[1]))
+            out.append(r)
+    return sorted(out, key=lambda x: x[1])  # sorted() is stable: outline order kept per page
 
 
 _SKIP_TITLES = re.compile(r"^(cover|title page|copyright|contents|table of contents|dedication|also by|about the author)$", re.I)
@@ -154,71 +164,97 @@ def convert(pdf_path: Path, title: str | None = None) -> tuple[str, dict]:
         raise PdfError("no usable text layer (scanned PDF?); skipped")
     pages = strip_running(raw)
 
-    outline = [(t, p) for t, p in _chapters_from_outline(reader)]
+    outline = _chapters_from_outline(reader)
     if len(outline) < 2:  # fall back to "Chapter N" headings at the top of a page
         outline = []
         for i, lines in enumerate(pages):
             if lines and re.match(r"^(chapter|part)\s+(\d+|[ivxl]+|one|two|three|four|five|six|seven|eight|nine|ten)\b", lines[0]["text"], re.I):
-                outline.append((lines[0]["text"] + (" " + lines[1]["text"] if len(lines) > 1 and lines[1]["size"] >= lines[0]["size"] * 0.9 else ""), i))
+                outline.append((lines[0]["text"] + (" " + lines[1]["text"] if len(lines) > 1 and lines[1]["size"] >= lines[0]["size"] * 0.9 else ""), i, 0, False))
     if not outline:
-        outline = [(title or pdf_path.stem, 0)]
-    # chapters: (title, start, end)
-    spans = []
-    for k, (t, s) in enumerate(outline):
+        outline = [(title or pdf_path.stem, 0, 0, False)]
+    # entries: (title, start, end, depth, is_unit). A unit is a chapter: a depth-1 entry, or a
+    # depth-0 entry without children; Parts (depth 0 with children) and sections are headings only.
+    # Entries sharing a start page get an empty span (heading only); the last one takes the text.
+    entries = []
+    for k, (t, s, d, kids) in enumerate(outline):
         e = outline[k + 1][1] if k + 1 < len(outline) else npages
-        if e > s:
-            spans.append((t, s, e))
-    body, notes_spans = [], []
-    for t, s, e in spans:
-        if _SKIP_TITLES.match(t):
+        if _SKIP_TITLES.match(t) or (e <= s and k + 1 >= len(outline)):
             continue
-        (notes_spans if _NOTES_TITLE.match(t) else body).append((t, s, e))
+        entries.append((t, s, max(e, s), d, d == 1 or (d == 0 and not kids)))
+    body, notes_spans = [], []
+    for ent in entries:
+        (notes_spans if _NOTES_TITLE.match(ent[0]) else body).append(ent)
     md = ["---", f"title: {title or pdf_path.stem}", "---", ""]
     stats = {"pages": npages, "chapters": 0, "notes": 0, "markers": 0, "paragraphs": 0}
-    chapter_titles = []
-    for k, (t, s, e) in enumerate(body, 1):
+    # chapter number K = order among units that carry note markers, so it matches the notes section
+    prepared = []
+    for t, s, e, d, unit in body:
         pg = pages[s:e]
-        # drop the chapter title line from the first page if it repeats the outline title
-        if pg and pg[0] and _norm(pg[0][0]["text"]) in _norm(t):
+        # drop the title line and small-caps/all-caps decoration from the top of the first page
+        while pg and pg[0] and pg[0][0]["text"] and (
+                _norm(pg[0][0]["text"]) in _norm(t) or
+                (len(pg[0][0]["text"]) < 45 and not re.search(r"[a-z]", pg[0][0]["text"]) and re.search(r"[A-Z]", pg[0][0]["text"]))):
             pg[0] = pg[0][1:]
-        paras = lines_to_paragraphs(pg)
-        md += [f"# {t}", ""]
+        prepared.append([t, d, unit, lines_to_paragraphs(pg)])
+    # group = a unit and the headings/sections after it; K counts the groups that carry markers
+    group_of, g = [], -1
+    for t, d, unit, paras in prepared:
+        if unit or g < 0:
+            g += 1
+        group_of.append(g)
+    has = {}
+    for (t, d, unit, paras), gi in zip(prepared, group_of):
+        has[gi] = has.get(gi, False) or any("\x00" in p for p in paras)
+    knum, c = {}, 0
+    for gi in sorted(has):
+        if has[gi]:
+            c += 1
+            knum[gi] = c
+    for (t, d, unit, paras), gi in zip(prepared, group_of):
+        k = knum.get(gi, 0)
+        md += ["#" * min(d + 1, 3) + f" {t}", ""]
         for p in paras:
             md += [_md_esc(re.sub(r"\[\^(\d+)\]", rf"[^c{k}-\1]", _md_esc(p))), ""]
         stats["paragraphs"] += len(paras)
         stats["markers"] += "\n".join(paras).count("\x00")
-        chapter_titles.append(t)
-        stats["chapters"] += 1
-    # notes
-    note_lines = [ln for t, s, e in notes_spans for pg in pages[s:e] for ln in pg]
+        stats["chapters"] += 1 if unit else 0
+    # notes: numbering restarts at 1 in each chapter; a chapter header line (all caps) or a restart
+    # moves to the next chapter number
+    note_lines = [ln for t, s, e, d, u in notes_spans for pg in pages[s:e] for ln in pg]
     if note_lines:
         md += ["# Notes", ""]
-        k, cur, buf = 0, None, ""
-        entries: list[tuple[int, int, str]] = []
+        nk, cur, buf = 1, None, ""
+        entries_n: list[tuple[int, int, str]] = []
 
         def flush():
             nonlocal buf
             if cur is not None and buf:
-                entries.append((k, cur, buf.strip()))
+                entries_n.append((nk, cur, buf.strip()))
             buf = ""
 
         for ln in note_lines:
             t = ln["text"].replace("\x00", "").replace("\x01", "")
-            hit = next((i for i, ct in enumerate(chapter_titles, 1) if _norm(t) == _norm(ct)), None)
-            if hit:
+            head = re.fullmatch(r"(\d{1,2}\s+)?([A-Z][A-Z0-9 ,&:'’\-]{5,})", t.strip())
+            if head and not re.search(r"[a-z]", t):
                 flush()
-                k, cur = hit, None
+                if cur is not None:
+                    nk += 1
+                cur = None
                 continue
             m = re.match(r"^(\d{1,3})[.\s]\s*(.+)$", t)
-            if m and k and (cur is None and int(m.group(1)) == 1 or cur is not None and int(m.group(1)) == cur + 1):
+            if m and (cur is None and int(m.group(1)) == 1 or cur is not None and int(m.group(1)) == cur + 1):
                 flush()
                 cur, buf = int(m.group(1)), m.group(2)
+            elif m and cur is not None and int(m.group(1)) == 1 and cur > 1 and ln["x0"] < 100:
+                flush()  # numbering restarted without a header line
+                nk += 1
+                cur, buf = 1, m.group(2)
             elif cur is not None:
                 buf = _para_join(buf, t)
         flush()
-        for kk, nn, text in entries:
+        for kk, nn, text in entries_n:
             md += [f"[^c{kk}-{nn}]: {text}", ""]
-        stats["notes"] = len(entries)
+        stats["notes"] = len(entries_n)
     return "\n".join(md).rstrip() + "\n", stats
 
 
