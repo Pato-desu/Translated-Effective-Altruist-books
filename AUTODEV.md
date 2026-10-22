@@ -28,6 +28,7 @@ D3, D4, D5, D7, D8, D9, D10, D11 (owner: push to main), D12, D14: see DECISIONS.
 - M3.1 patch of Doing Good Better, M3.2 link restoration (Rationality 30% to 97.8%), M3.3 glossary and consistency reports, M3.6 README in both languages. Left: M3.4 sample review and M3.5 re-translation (need subagents), M3.7, M3.8. Rationality still has 193 passages in English, almost all bibliography entries and English chapter headings, left as they are.
 ## Feedback log
 - 2026-10-22: owner said "D13 go" in session: Chinese translations of Precipice and WWOTF go ahead and publish. Precipice split into 76 batches (work/precipice/zh, source work/precipice/precipice.md from pdfread); Gemini route 26/76 passed QA after the 40-attempt run cap. Next run: `epub.py begin` then `translate_gemini.py run work/precipice/precipice.md zh --limit 40`, then mdepub, then WWOTF.
+- 2026-10-22 (afternoon): Precipice zh 63/76 batches passed QA via haiku subagents; run cap (40) reached. Next run: `epub.py begin`, retry batches 62, 68, 70, 74 (glossary and punctuation errors), then 9 pending, then mdepub.
 - 2026-10-22: D1 A and D2 A locked; D15 EPUB only, M2.6 dropped.
 feedback-sha:
 Last notified:
