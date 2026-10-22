@@ -29,9 +29,11 @@ D3, D4, D5, D7, D8, D9, D10, D11 (owner: push to main), D12, D14: see DECISIONS.
 ## Feedback log
 - 2026-10-22: owner said "D13 go" in session: Chinese translations of Precipice and WWOTF go ahead and publish. Precipice split into 76 batches (work/precipice/zh, source work/precipice/precipice.md from pdfread); Gemini route 26/76 passed QA after the 40-attempt run cap. Next run: `epub.py begin` then `translate_gemini.py run work/precipice/precipice.md zh --limit 40`, then mdepub, then WWOTF.
 - 2026-10-22 (afternoon): Precipice zh 63/76 batches passed QA via haiku subagents; run cap (40) reached. Next run: `epub.py begin`, retry batches 62, 68, 70, 74 (glossary and punctuation errors), then 9 pending, then mdepub.
+- 2026-10-22 (evening): Precipice zh 76/76 passed QA, EPUB built.
 - 2026-10-22: D1 A and D2 A locked; D15 EPUB only, M2.6 dropped.
 feedback-sha:
 Last notified:
 ## Next run
+Precipice zh finished and built (Chinese/危崖 The Precipice.epub). The Precipice PDF text came from work/precipice/precipice.md. Next: What We Owe the Future needs the owner's PDF in inbox/ (see Owner to-do); until then M3.5b, M3.7. Older notes:
 Precipice PDF read and checked (M2.3 progress in TASKS.md). Next: `python scripts/pdfread.py` to work/, `epub.py split ... zh`, `begin`, then batches (cap 40, self route cap 15 without Agent). The 2026-10-22 slice had no Agent tool and did not start the full-book translation.
 If the PDFs are in `inbox/`: `python scripts/pdfread.py inbox/<pdf>`, check chapters and notes against the book's contents, `epub.py split` the Markdown for zh, then M2.3 in batches of 40 per run. Otherwise M3.4 and M3.5 with subagents. Earlier plan: M0.1 to M0.5: scaffold, EPUB core, segmenter, merger and QA gate. Then M1.1 to M1.5 test the Drive and PDF route, subagent model and effort, Gemini and the push to the public repo from the cloud; then M2 translates the two Chinese books.
