@@ -23,6 +23,15 @@ class PdfError(Exception):
     pass
 
 
+_LIGATURES = {"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl", "ﬅ": "st", "ﬆ": "st"}
+
+
+def fix_ligatures(text: str) -> str:
+    """Some PDFs hold each ligature twice (glyph plus fallback text): ﬁﬁ -> fi, ﬃﬃﬃ -> ffi."""
+    text = re.sub(r"([ﬀ-ﬆ])\1+", r"\1", text)
+    return re.sub(r"[ﬀ-ﬆ]", lambda m: _LIGATURES[m.group(0)], text)
+
+
 def _norm(s: str) -> str:
     return re.sub(r"\d+", "#", re.sub(r"\s+", " ", s.strip().lower()))
 
@@ -255,7 +264,7 @@ def convert(pdf_path: Path, title: str | None = None) -> tuple[str, dict]:
         for kk, nn, text in entries_n:
             md += [f"[^c{kk}-{nn}]: {text}", ""]
         stats["notes"] = len(entries_n)
-    return "\n".join(md).rstrip() + "\n", stats
+    return fix_ligatures("\n".join(md).rstrip() + "\n"), stats
 
 
 def main(argv=None) -> int:

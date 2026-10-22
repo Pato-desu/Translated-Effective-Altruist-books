@@ -38,3 +38,8 @@ def test_markdown_output_segments(tmp_path):
 def test_dehyphenate():
     assert pdfread._para_join("an exam-", "ple of it") == "an example of it"
     assert pdfread._para_join("a long-", "Term") == "a long- Term"
+
+
+def test_fix_ligatures_doubled_glyphs():
+    import pdfread
+    assert pdfread.fix_ligatures("ﬁﬁrst diﬀﬀerent ﬃﬃﬃce ﬂﬂow") == "first different ffice flow"
