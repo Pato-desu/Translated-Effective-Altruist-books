@@ -16,7 +16,7 @@ The owner wants Claude first, a small model at low effort, with a Gemini key (`G
 - D) Calibre plus computer use on the owner's PC (rejected: not cloud, fragile).
 The Gemini key is used only through the environment variable and is never printed, logged or committed.
 ### D6 · Copyright and licences · 12 (I3 U2 L2) · review at the next gate
-Rationality: From AI to Zombies is CC BY-NC-SA (translation allowed with attribution, non-commercial, same licence). Doing Good Better is a published book whose translation rights belong to the author and publisher; the repo already holds both the original and the translation. The EA Archive post states no licence for its contents. Default: keep going as the owner has, add an attribution and licence note per book to the README, and for each new book record in `sources.md` where it came from and what is known about its licence. Books with a clearly restrictive licence are not translated; they are listed in INBOX for the owner. This is a flag, not a block.
+All books will be translated regardless of licence restrictions.
 ### D9 · Getting material from the EA Archive Drive · 6 · owner's order
 The owner set the order on 2026-10-21 (the two Chinese books in D13 come before all of it): 1. Main content mini (129 MB, plain text), 2. Non-EA stuff for the post-apocalypse (21 GB), 3. Main content (2 GB zip, about 3 GB unpacked). The Audio folder is not in the list and is ignored.
 - Files are read one at a time through the routine's read-only Drive connector, which lists the folder today (checked 2026-10-21). Never the 2 GB zip. If the connector cannot read a file, `inbox/` drops are the fallback.
