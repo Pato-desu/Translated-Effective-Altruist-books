@@ -147,7 +147,11 @@ class State:
             return None
         sha, sig = sha_of(outp), sig_of(outp)
         e = self.entry(n)
-        if e["attempts"] and e["attempts"][-1].get("out_sig") == sig:
+        last = e["attempts"][-1] if e["attempts"] else None
+        if last and last.get("out_sig") == sig:
+            return None
+        # a fresh checkout changes mtimes: identical bytes with no claim in flight are not a new attempt
+        if last and last.get("out_sha") == sha and not e.get("inflight"):
             return None
         batch = json.loads(self.batch_path(n).read_text(encoding="utf-8"))
         try:
