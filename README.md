@@ -52,9 +52,14 @@ python scripts/pdfread.py <file.pdf>                    # text PDF -> Markdown c
 python scripts/mdepub.py <book.md> --out <file.epub> --lang zh-Hans   # Markdown chapters -> one EPUB
 ```
 
-## 🇨🇳 Chinese books (in progress)
+## 🇨🇳 Chinese books
 
-*The Precipice* and *What We Owe the Future* are being translated into Simplified Chinese first, one EPUB each in `Chinese/`. The PDF reader, the Chinese brief, the glossary (`glossary.zh.tsv`), the quality gate and the EPUB builder are ready; the translation starts as soon as the two source PDFs are available in `inbox/`. This table gets their rows when they are done.
+| Book | File | Notes |
+|---|---|---|
+| *The Precipice* (Toby Ord) | `Chinese/危崖 The Precipice.epub` | Translated from the PDF text; 672 notes linked both ways. |
+| *What We Owe the Future* (William MacAskill) | `Chinese/未来的亏欠 What We Owe the Future.epub` | Translated from the PDF text; 798 notes, a few gaps where the PDF text lost a note (see `reports/`). |
+
+Both are machine translations by Claude (Haiku, with Sonnet for retries), checked by the quality gate and a sampled review (`reports/quality-*-zh.md`). One file per book, EPUB only.
 
 ## ⚖️ Licences and attribution
 

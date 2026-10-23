@@ -52,9 +52,14 @@ python scripts/pdfread.py <archivo.pdf>                 # PDF de texto -> capít
 python scripts/mdepub.py <libro.md> --out <archivo.epub> --lang zh-Hans   # capítulos en Markdown -> un EPUB
 ```
 
-## 🇨🇳 Libros en chino (en curso)
+## 🇨🇳 Libros en chino
 
-*The Precipice* y *What We Owe the Future* se traducen primero al chino simplificado, un EPUB por libro en `Chinese/`. El lector de PDF, el encargo en chino, el glosario (`glossary.zh.tsv`), el control de calidad y el generador de EPUB están listos; la traducción empieza en cuanto los dos PDF de origen estén en `inbox/`. Esta tabla recibirá sus filas cuando terminen.
+| Libro | Archivo | Notas |
+|---|---|---|
+| *The Precipice* (Toby Ord) | `Chinese/危崖 The Precipice.epub` | Traducido desde el texto del PDF; 672 notas enlazadas en ambos sentidos. |
+| *What We Owe the Future* (William MacAskill) | `Chinese/未来的亏欠 What We Owe the Future.epub` | Traducido desde el texto del PDF; 798 notas, con algunos huecos donde el PDF perdió una nota (ver `reports/`). |
+
+Ambos son traducciones automáticas de Claude (Haiku, con Sonnet para los reintentos), revisadas con el control de calidad y una muestra revisada a mano (`reports/quality-*-zh.md`). Un archivo por libro, solo EPUB.
 
 ## ⚖️ Licencias y atribución
 
