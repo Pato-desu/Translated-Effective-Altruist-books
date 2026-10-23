@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Per-language GitHub releases and the README download block of the public repo ([D11], [D16]).
+
+    python scripts/release.py readme            # rewrite the downloads block in README.md and README.es.md
+    python scripts/release.py publish [--dry-run]   # one rolling release per language, EPUBs as assets (needs gh)
+
+Each language gets one release with a fixed tag (`es-latest`, `zh-latest`), so its link never changes. Its assets are the
+EPUBs of that language folder; they are re-uploaded only when their content changed (a hash is kept in the release notes).
+Never deletes a release, never touches other repositories. Exit 0 also when nothing changed or gh is unavailable."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from config import LANGS, ROOT
+
+REPO = "Pato-desu/Translated-Effective-Altruist-books"
+START, END = "<!-- downloads:start -->", "<!-- downloads:end -->"
+HASH_RX = re.compile(r"content-hash: ([0-9a-f]{16})")
+TEXT = {
+    "README.md": ("Downloads by language", "Each language has its own release, so you can download only the books you need.",
+                  "files", "release"),
+    "README.es.md": ("Descargas por idioma", "Cada idioma tiene su propia release, para descargar solo los libros que necesitas.",
+                     "archivos", "release"),
+}
+
+
+def epubs(lang: str, root: Path = ROOT) -> list[Path]:
+    d = root / LANGS[lang]["folder"]
+    return sorted(d.glob("*.epub")) if d.is_dir() else []
+
+
+def tag(lang: str) -> str:
+    return f"{LANGS[lang]['tag'].split('-')[0]}-latest"
+
+
+def content_hash(files: list[Path]) -> str:
+    h = hashlib.sha256()
+    for p in files:
+        h.update(p.name.encode())
+        h.update(p.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def block(readme: str, root: Path = ROOT) -> str:
+    title, intro, _, _ = TEXT[readme]
+    rows = [f"{START}", f"### {title}", "", intro, ""]
+    for lang, cfg in LANGS.items():
+        files = epubs(lang, root)
+        if not files:
+            continue
+        rows.append(f"- **{cfg['name']}**: [release `{tag(lang)}`](https://github.com/{REPO}/releases/tag/{tag(lang)}), "
+                    f"{len(files)} EPUB" + ("s" if len(files) != 1 else ""))
+        for p in files:
+            rows.append(f"  - `{p.name}` ({p.stat().st_size / 1e6:.1f} MB)")
+    rows.append(END)
+    return "\n".join(rows)
+
+
+def update_readmes(root: Path = ROOT) -> list[str]:
+    """Insert or refresh the downloads block (right before the first '## ' heading after the intro). Returns changed files."""
+    changed = []
+    for name in TEXT:
+        p = root / name
+        if not p.is_file():
+            continue
+        text = p.read_text(encoding="utf-8")
+        new = block(name, root)
+        if START in text and END in text:
+            out = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: new, text, flags=re.S)
+        else:
+            m = re.search(r"^## ", text, flags=re.M)
+            i = m.start() if m else len(text)
+            out = text[:i] + new + "\n\n" + text[i:]
+        if out != text:
+            p.write_text(out, encoding="utf-8")
+            changed.append(name)
+    return changed
+
+
+def gh(*args: str, check: bool = False) -> subprocess.CompletedProcess:
+    return subprocess.run(["gh", *args], capture_output=True, text=True, check=check)
+
+
+def sync_releases(root: Path = ROOT, dry_run: bool = False, log=print) -> int:
+    if not shutil.which("gh") or gh("auth", "status").returncode != 0:
+        log("release: gh missing or not signed in, releases skipped")
+        return 0
+    rc = 0
+    for lang, cfg in LANGS.items():
+        files = epubs(lang, root)
+        if not files:
+            continue
+        t, h = tag(lang), content_hash(files)
+        view = gh("release", "view", t, "--repo", REPO, "--json", "body", "-q", ".body")
+        exists = view.returncode == 0
+        if exists and (m := HASH_RX.search(view.stdout)) and m.group(1) == h:
+            log(f"release {t}: up to date")
+            continue
+        notes = (f"All {cfg['name']} EPUBs of this repository, {len(files)} file(s). Replaced with the newest versions "
+                 f"whenever a translation changes.\n\n" + "\n".join(f"- {p.name}" for p in files) + f"\n\ncontent-hash: {h}")
+        if dry_run:
+            log(f"release {t}: would {'update' if exists else 'create'} with {len(files)} files")
+            continue
+        paths = [str(p) for p in files]
+        if exists:
+            r = gh("release", "upload", t, *paths, "--clobber", "--repo", REPO)
+            if r.returncode == 0:
+                r = gh("release", "edit", t, "--notes", notes, "--repo", REPO)
+        else:
+            r = gh("release", "create", t, *paths, "--title", f"{cfg['name']} translations",
+                   "--notes", notes, "--target", "main", "--repo", REPO)
+        if r.returncode:
+            log(f"release {t}: failed: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.returncode}")
+            rc = 1
+        else:
+            log(f"release {t}: {'updated' if exists else 'created'} ({len(files)} files)")
+    return rc
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=["readme", "publish"])
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    if a.cmd == "readme":
+        print("updated: " + (", ".join(update_readmes()) or "nothing changed"))
+        return 0
+    return sync_releases(dry_run=a.dry_run)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

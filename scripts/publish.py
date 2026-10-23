@@ -6,6 +6,7 @@
 
 Only the whitelist below is ever copied. Nothing else in the clone is touched (without --prune nothing is deleted).
 Commits are normal; there is no force push anywhere. When nothing changed, nothing is committed or pushed.
+After the push, release.py keeps one GitHub release per language (es-latest, zh-latest) with that language's EPUBs.
 A file that looks like it holds a secret stops the whole publication. Exit codes: 0 done or nothing to do,
 1 failed, 2 refused because of a possible secret."""
 from __future__ import annotations
@@ -252,8 +253,14 @@ def main(argv=None) -> int:
     if not clone:
         print("publish: no clone of the public repo found; pass its path", file=sys.stderr)
         return 1
-    return publish(clone, branch=a.branch, remote=a.remote, message=a.message, dry_run=a.dry_run,
-                   push=not a.no_push, prune=a.prune)
+    import release
+    if not a.dry_run:
+        release.update_readmes()          # keep the download block of both READMEs current before copying them
+    rc = publish(clone, branch=a.branch, remote=a.remote, message=a.message, dry_run=a.dry_run,
+                 push=not a.no_push, prune=a.prune)
+    if rc == 0 and not a.no_push:
+        rc = release.sync_releases(dry_run=a.dry_run)   # one release per language, after main has the files
+    return rc
 
 
 if __name__ == "__main__":
