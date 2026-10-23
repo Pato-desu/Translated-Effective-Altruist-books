@@ -89,10 +89,12 @@
 - [x] **M3.6 README and README.es: new methodology, commands, licences, Chinese books, how to add a book** ⚠️D6 ⚠️D10 · 1h
   - **Done:** Test: every command in the README runs; both languages say the same.
   - Evidence 2026-10-21: both READMEs got Commands, Chinese books (in progress), Licences and attribution, How to add a book; the table notes were updated (gaps filled, links restored); `sources.md` created. `--help` of every listed script runs; `test_readme_commands_exist` checks both languages list the same scripts. Chinese rows come with M2.5.
-- [ ] **M3.7 Release candidate: final audits** · 1h
+- [x] **M3.7 Release candidate: final audits** · 1h
   - **Done:** Report: AUTODEV.md lists what is complete, what is partial and what costs how much.
-- [ ] **M3.8 M3 review** · 0.5h
+  - Evidence 2026-10-23: M3.5b done (`patch.py refile-split/refile-apply`: 13 original chapter files of Rationality re-translated from the source structure, 15 haiku batches, all passed QA; audit 0.6% English; 120 tests pass; both Spanish EPUBs and both Chinese EPUBs pass `check`). See AUTODEV.md "M3 review".
+- [x] **M3.8 M3 review** · 0.5h
   - **Done:** Report: pillars check.
+  - Evidence 2026-10-23: AUTODEV.md "M3 review".
 **Checkpoint M3 (release candidate):** both Spanish books audited, links restored, worst batches redone, README current.
 
 ## M4 — Drive archive into Spanish, by QUEUE.md (release 2, proposal)

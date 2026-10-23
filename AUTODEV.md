@@ -26,6 +26,13 @@ D3, D4, D5, D7, D8, D9, D10, D11 (owner: push to main), D12, D14: see DECISIONS.
 - Built and tested: `scripts/pdfread.py` (outline chapters, headers/footers/page numbers dropped, hyphens joined, superscript digits to `[^cK-N]` markers, notes section to definitions), `scripts/mdepub.py` (single-file EPUB with nested contents, notes with back links, zh-Hans tag, CJK CSS), Chinese glossary of about 100 terms with a format test. Not verified on the real books because the PDFs are missing; the first run on the real Precipice may need heuristics tuned (paragraph breaks come from first-line indent, note numbering restarts per chapter).
 ### M3 Spanish repair so far (2026-10-21)
 - M3.1 patch of Doing Good Better, M3.2 link restoration (Rationality 30% to 97.8%), M3.3 glossary and consistency reports, M3.6 README in both languages. Left: M3.4 sample review and M3.5 re-translation (need subagents), M3.7, M3.8. Rationality still has 193 passages in English, almost all bibliography entries and English chapter headings, left as they are.
+### M3 review (2026-10-23)
+- Complete: Doing Good Better (gaps patched, 0.2% English), Rationality (links 98.8% kept, 13 merged-dialogue chapter files redone from the source structure via `patch.py refile-split/refile-apply`; audit 0.6% English, the rest bibliography and titles by design), both Chinese books. 120 tests pass; all four EPUBs pass `check`.
+- Partial: the redone chapter files still reference a stylesheet (`../Styles/SEQUENCES.css`) that the original EPUB also lacks (harmless warning). Style items (tu/usted, quote style) stay as D1 A allows. Only ~3% of Rationality batches were read by a reviewer.
+- Pillars hold: faithful (QA gate on every redo), one EPUB per book, cloud only, resumable (work/ committed).
+- Cost: M3.5b was 15 Haiku batches in one slice.
+- Next: M4 (Drive archive to Spanish) starts with M4.1.
+
 ## Feedback log
 - 2026-10-22: owner said "D13 go" in session: Chinese translations of Precipice and WWOTF go ahead and publish. Precipice split into 76 batches (work/precipice/zh, source work/precipice/precipice.md from pdfread); Gemini route 26/76 passed QA after the 40-attempt run cap. Next run: `epub.py begin` then `translate_gemini.py run work/precipice/precipice.md zh --limit 40`, then mdepub, then WWOTF.
 - 2026-10-22 (afternoon): Precipice zh 63/76 batches passed QA via haiku subagents; run cap (40) reached. Next run: `epub.py begin`, retry batches 62, 68, 70, 74 (glossary and punctuation errors), then 9 pending, then mdepub.
