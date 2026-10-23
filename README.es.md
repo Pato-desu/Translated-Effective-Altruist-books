@@ -12,8 +12,9 @@ Cada idioma tiene su propia release, para descargar solo los libros que necesita
 - **Spanish**: [release `es-latest`](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest), 2 EPUBs
   - `Hacer el bien mejor_ Como el Altruismo Eficaz puede hacer la diferencia - William MacAskill.epub` (1.0 MB)
   - `Racionalidad_ de la A a la Z - Eliezer Yudkowsky.epub` (3.9 MB)
-- **Chinese (Simplified)**: [release `zh-latest`](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest), 1 EPUB
+- **Chinese (Simplified)**: [release `zh-latest`](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest), 2 EPUBs
   - `危崖 The Precipice.epub` (0.4 MB)
+  - `未来的亏欠 What We Owe the Future.epub` (0.3 MB)
 <!-- downloads:end -->
 
 ## 📋 Traducciones Disponibles
