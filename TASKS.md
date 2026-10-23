@@ -100,8 +100,9 @@
 ## M4 — Drive archive into Spanish, by QUEUE.md (release 2, proposal)
 - [ ] **M4.1 Confirm the order inside each folder and the licence notes in QUEUE.md; show the next 10 in INBOX** ⚠️D6 ⚠️D9 ⚠️D14 · 1h
   - **Done:** Report: INBOX lists the next 10 files so the owner can veto.
-- [ ] **M4.2 Plain-text, HTML and PDF-to-Markdown path into `Español/archive/`** ⚠️D12 · 2.5h
+- [x] **M4.2 Plain-text, HTML and PDF-to-Markdown path into `Español/archive/`** ⚠️D12 · 2.5h
   - **Done:** Test: one plain-text, one HTML and one PDF file translate with a fake translator and rebuild with identical structure.
+  - Evidence 2026-10-23: `scripts/archive.py` (prepare/finish; PDF to Markdown to EPUB, others keep their format) with `tests/test_archive.py`; 123 tests pass.
 - [ ] **M4.3 Translate Main content mini across runs, file by file, ticking QUEUE.md** · 2h per run
   - **Done:** Report: QUEUE.md shows the share of files done and passed.
 - [ ] **M4.4 Non-EA stuff, then the rest of Main content, in QUEUE.md order** · 2h per run
