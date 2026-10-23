@@ -71,9 +71,12 @@ def cmd_merge(a) -> int:
     wdir = config.work_dir(slug, a.lang)
     out = Path(a.out) if a.out else config.ROOT / config.lang_cfg(a.lang)["folder"] / src.name
     gl = config.ROOT / config.lang_cfg(a.lang)["glossary"]
+    ap = wdir / "qa-accept.txt"
+    accept = [x.strip() for x in ap.read_text().splitlines() if x.strip() and not x.startswith("#")] if ap.is_file() else []
     try:
         r = batches.merge_source(src, wdir, a.lang, out, force=a.force, use_qa=not a.no_qa,
-                                 allow_missing=a.allow_missing, identity=a.identity, glossary_path=gl)
+                                 allow_missing=a.allow_missing, identity=a.identity, glossary_path=gl,
+                                 accept_ids=accept)
     except segment.MergeError as e:
         print("merge failed:", e, file=sys.stderr)
         return 1

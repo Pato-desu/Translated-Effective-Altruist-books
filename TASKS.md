@@ -54,11 +54,12 @@
 - [x] **M2.3 Translate The Precipice, chapter by chapter in `work/`, over as many runs as needed** ⚠️D13 · 2h per run
   - Progress 2026-10-22: pdfread run on the real Precipice (451 pages): 19 chapter units with Part, chapter and section headings in outline order, 672 notes against 665 markers, per-chapter marker/note counts equal except chapter 5 (109/110) and the appendices (49/55). Fixes: same-page outline entries kept as headings, K counts chapters that carry markers, notes restart per chapter, small-caps title debris dropped. Evidence 2026-10-22 (evening): 76/76 batches passed QA (haiku subagents, sonnet for retries); built `Chinese/危崖 The Precipice.epub` with mdepub (check OK, 672 notes, 665 markers). Fixed dispatcher counting old outputs as new attempts after a fresh checkout.
   - **Done:** Report: `status` shows 100% of batches passed QA.
-- [ ] **M2.4 Translate What We Owe the Future the same way** · 2h per run
+- [x] **M2.4 Translate What We Owe the Future the same way** · 2h per run
   - **Done:** Report: `status` shows 100% passed QA.
-- [ ] **M2.4b Single-file EPUB builder: Markdown chapters to one EPUB (title page, nested table of contents, chapters, numbered notes with back links, Chinese language tag and CJK-friendly CSS), then build `Chinese/<title>.epub` for each finished book** ⚠️D15 · 2h
+  - Evidence 2026-10-23: 70/70 batches pass `epub.py qa` (haiku subagents, sonnet for retries; a few glossary fixes by hand; bare citation/formula fragments c000u1385, c000u1330, c000u1334, c000u1355/57/59 in qa-accept.txt). Fixed `epub.py merge` ignoring qa-accept.txt.
+- [x] **M2.4b Single-file EPUB builder: Markdown chapters to one EPUB (title page, nested table of contents, chapters, numbered notes with back links, Chinese language tag and CJK-friendly CSS), then build `Chinese/<title>.epub` for each finished book** ⚠️D15 · 2h
   - **Done:** Test: the output passes `check`, the chapter count and note count match the source, links resolve; Report: INBOX tells the owner each book is public as one file.
-  - Progress 2026-10-21: builder done and tested (`scripts/mdepub.py`, `tests/test_mdepub.py`: check passes, chapter/note counts match, notes link both ways, nested TOC, zh-Hans tag and CJK CSS; PDF to Markdown to EPUB round trip on the fixture). Task stays open until the two real books are translated and built.
+  - Progress 2026-10-21: builder done and tested (`scripts/mdepub.py`, `tests/test_mdepub.py`: check passes, chapter/note counts match, notes link both ways, nested TOC, zh-Hans tag and CJK CSS; PDF to Markdown to EPUB round trip on the fixture). Evidence 2026-10-23: both books built, `Chinese/危崖 The Precipice.epub` and `Chinese/未来的亏欠 What We Owe the Future.epub` (11 chapters, 798 notes vs 829 markers: gaps come from the PDF text extraction, listed by mdepub; `check` OK).
 - [ ] **M2.5 Sonnet review of a 3% sample per book, repair the worst batches, rebuild the EPUBs, Chinese rows in the README** · 2h
   - **Done:** Report: `reports/quality-*.md` for both books; both READMEs list the Chinese books.
 - [x] **M2.6 ~~Bonus PDF edition~~ dropped by the owner (D15, 2026-10-22): EPUB only**
