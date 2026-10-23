@@ -60,11 +60,13 @@
 - [x] **M2.4b Single-file EPUB builder: Markdown chapters to one EPUB (title page, nested table of contents, chapters, numbered notes with back links, Chinese language tag and CJK-friendly CSS), then build `Chinese/<title>.epub` for each finished book** ⚠️D15 · 2h
   - **Done:** Test: the output passes `check`, the chapter count and note count match the source, links resolve; Report: INBOX tells the owner each book is public as one file.
   - Progress 2026-10-21: builder done and tested (`scripts/mdepub.py`, `tests/test_mdepub.py`: check passes, chapter/note counts match, notes link both ways, nested TOC, zh-Hans tag and CJK CSS; PDF to Markdown to EPUB round trip on the fixture). Evidence 2026-10-23: both books built, `Chinese/危崖 The Precipice.epub` and `Chinese/未来的亏欠 What We Owe the Future.epub` (11 chapters, 798 notes vs 829 markers: gaps come from the PDF text extraction, listed by mdepub; `check` OK).
-- [ ] **M2.5 Sonnet review of a 3% sample per book, repair the worst batches, rebuild the EPUBs, Chinese rows in the README** · 2h
+- [x] **M2.5 Sonnet review of a 3% sample per book, repair the worst batches, rebuild the EPUBs, Chinese rows in the README** · 2h
   - **Done:** Report: `reports/quality-*.md` for both books; both READMEs list the Chinese books.
+  - Evidence 2026-10-23: `reports/quality-precipice-zh.md`, `reports/quality-wwotf-zh.md` (5 and 4 batches read by hand; both good). Fixed Precipice batch 20 (a 'one in 2,000 per century' mistranslation) and WWOTF batch 50 ('solar systems' as galaxies); EPUBs rebuilt; READMEs list both books.
 - [x] **M2.6 ~~Bonus PDF edition~~ dropped by the owner (D15, 2026-10-22): EPUB only**
-- [ ] **M2.7 M2 review** · 0.5h
+- [x] **M2.7 M2 review** · 0.5h
   - **Done:** Report: AUTODEV.md notes what is complete and what it cost.
+  - Evidence 2026-10-23: see AUTODEV.md, "M2 Chinese first".
 **Checkpoint M2:** two Chinese books in the public repo, each one single file.
 
 ## M3 — Finish Doing Good Better, quality, README

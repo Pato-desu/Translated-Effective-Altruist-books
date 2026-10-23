@@ -39,3 +39,9 @@ Precipice PDF read and checked (M2.3 progress in TASKS.md). Next: `python script
 If the PDFs are in `inbox/`: `python scripts/pdfread.py inbox/<pdf>`, check chapters and notes against the book's contents, `epub.py split` the Markdown for zh, then M2.3 in batches of 40 per run. Otherwise M3.4 and M3.5 with subagents. Earlier plan: M0.1 to M0.5: scaffold, EPUB core, segmenter, merger and QA gate. Then M1.1 to M1.5 test the Drive and PDF route, subagent model and effort, Gemini and the push to the public repo from the cloud; then M2 translates the two Chinese books.
 - 2026-10-23 (run 2): WWOTF zh 70/70 batches passed QA, EPUB built (Chinese/未来的亏欠 What We Owe the Future.epub). Next: M2.5 Sonnet review of a 3% sample of both Chinese books, README rows, then M3.5.
 - 2026-10-23: WWOTF zh 45/70 batches passed QA (subagents; run cap 40 reached). Next run: `epub.py begin work/wwotf/wwotf.md zh`, retries first, then pending, then mdepub.
+
+## M2 Chinese first (reviewed 2026-10-23)
+- Complete: *The Precipice* (76 batches) and *What We Owe the Future* (70 batches) are translated to Simplified Chinese, each one EPUB in `Chinese/`, both pass `check`; the READMEs list them; sampled quality reviews in `reports/quality-*-zh.md` (verdict good, 2 batches repaired).
+- Pillars: faithful translation (sampled), one file per book, EPUB only, no key needed (Claude route). Honest limits: both come from PDF text, so some notes lost their definition or marker (Precipice 672 notes/665 markers, WWOTF 798/829) and a few bare formula or citation fragments stay in English; only about 5% of batches were read by a person-like reviewer, the rest passed the automatic gate only.
+- Cost: about 150 Haiku/Sonnet subagent batches over three runs, no Gemini needed for WWOTF; the run cap (40 attempts) means one book per run is realistic.
+- Fixed on the way: `epub.py merge` now honours `qa-accept.txt`; dispatcher state of batches fixed by hand needs a `collect` run.
