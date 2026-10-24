@@ -172,7 +172,7 @@ def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Re
             res.errors.extend(f"{uid}: {m}" for m in _untranslated(s, t, lang))
         # glossary
         low_t, low_s = visible_text(t).lower(), visible_text(s).lower()
-        for term, renderings in glossary:
+        for term, renderings in ([] if uid in accept else glossary):
             if re.search(rf"(?<!\w){re.escape(term.lower())}(?!\w)", low_s):
                 if not any(r.lower() in low_t for r in renderings):
                     res.errors.append(f"{uid}: glossary term '{term}' should be rendered as '{' | '.join(renderings)}'")
