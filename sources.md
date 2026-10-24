@@ -8,3 +8,4 @@ One line per book: where the source came from and what is known about its licenc
 | Doing Good Better (MacAskill) | owner's EPUB in `English, Original/` | published book, rights with author and publisher | es |
 | The Precipice (Ord) | EA Archive, Main content / book pdfs / Core EA, Drive id 1jgKOSq7XW1vgsvpKOcdS93NmZ7PynG17 | published book, rights with author and publisher; PDF still to be dropped in `inbox/` | zh |
 | What We Owe the Future (MacAskill) | EA Archive, Main content / book pdfs / Core EA, Drive id 1PvUXgSNsXMFa52IqZVshiVnq28xUyHRY | published book, rights with author and publisher; PDF still to be dropped in `inbox/` | zh |
+| The Hedonistic Imperative (Pearce) | EA Archive, Main content / book pdfs / Core EA, Drive id 1hYBUZGxhmKrrY7RMw6pfE6ri7t8DzVbg, PDF dropped in `inbox/` | web text by David Pearce; licence not stated in the file, check before wider use | es (`Español/archive/`) |

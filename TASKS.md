@@ -105,6 +105,7 @@
   - Evidence 2026-10-23: `scripts/archive.py` (prepare/finish; PDF to Markdown to EPUB, others keep their format) with `tests/test_archive.py`; 123 tests pass.
 - [ ] **M4.3 Translate Main content mini across runs, file by file, ticking QUEUE.md** · 2h per run
   - **Done:** Report: QUEUE.md shows the share of files done and passed.
+  - Progress 2026-10-24: Drive txt files are too large to pull through the connector, so Core EA PDFs already in `inbox/` go first. The Hedonistic Imperative: 45/45 batches pass QA (haiku subagents), `Español/archive/hedonistic imperative.epub` passes `check`. Next: suffering-focused-ethics.pdf (about 90 batches).
 - [ ] **M4.4 Non-EA stuff, then the rest of Main content, in QUEUE.md order** · 2h per run
   - **Done:** Report: QUEUE.md shows progress.
 - [ ] **M4.5 Quality sample and repair as M3.4 and M3.5, README rows** · 1.5h
