@@ -172,6 +172,10 @@ def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Re
             res.errors.extend(f"{uid}: {m}" for m in _untranslated(s, t, lang))
         # glossary
         low_t, low_s = visible_text(t).lower(), visible_text(s).lower()
+        # names kept as they are (Open Philanthropy) hide the shorter terms inside them (philanthropy)
+        for term, renderings in glossary:
+            if term.lower() in (r.lower() for r in renderings) and term.lower() in low_t:
+                low_s = re.sub(r"\s+".join(map(re.escape, term.lower().split())), " ", low_s)
         for term, renderings in ([] if uid in accept else glossary):
             if re.search(rf"(?<!\w){re.escape(term.lower())}(?!\w)", low_s):
                 if not any(r.lower() in low_t for r in renderings):

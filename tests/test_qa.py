@@ -173,3 +173,13 @@ def test_zh_glossary_file_is_well_formed():
         assert all(r.strip() for r in cols[1].split("|")), f"empty alternative, line {n}"
     gl = qa.load_glossary(Path(__file__).resolve().parent.parent / "glossary.zh.tsv")
     assert len(gl) >= 80
+
+
+def test_kept_name_hides_shorter_glossary_term():
+    gl = [("philanthropy", ["filantropía"]), ("Open Philanthropy", ["Open Philanthropy"])]
+    batch = {"units": [{"id": "a", "text": "A report by Open Philanthropy staff on economic growth and its long history."}]}
+    out = {"units": [{"id": "a", "text": "Un informe del equipo de Open Philanthropy sobre el crecimiento económico y su larga historia."}]}
+    res = qa.check_batch(batch, out, "es", glossary=gl)
+    assert not [e for e in res.errors if "glossary" in e]
+    out2 = {"units": [{"id": "a", "text": "Un informe del equipo de Open Filantropía sobre el crecimiento económico y su larga historia."}]}
+    assert [e for e in qa.check_batch(batch, out2, "es", glossary=gl).errors if "glossary" in e]
