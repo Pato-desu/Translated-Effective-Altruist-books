@@ -102,7 +102,7 @@ def find_secrets(files: list[Path], root: Path = ROOT, environ=os.environ) -> li
 def git(clone: Path, *args: str, check: bool = True, env_extra: dict | None = None) -> subprocess.CompletedProcess:
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
     env.update(env_extra or {})
-    r = subprocess.run(["git", "-C", str(clone), *args], capture_output=True, text=True, env=env)
+    r = subprocess.run(["git", "-C", str(clone), *args], capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     if check and r.returncode != 0:
         # never echo remote URLs with credentials: only the first line of stderr, scrubbed
         msg = re.sub(r"https?://[^@\s]*@", "https://***@", r.stderr.strip().splitlines()[0] if r.stderr.strip() else "")
@@ -123,7 +123,7 @@ def find_clone(start: Path = ROOT) -> Path | None:
         seen.add(base)
         for d in sorted(base.iterdir()):
             if d.is_dir() and (d / ".git").exists() and d.resolve() != here:
-                r = subprocess.run(["git", "-C", str(d), "remote", "get-url", "origin"], capture_output=True, text=True)
+                r = subprocess.run(["git", "-C", str(d), "remote", "get-url", "origin"], capture_output=True, text=True, encoding="utf-8", errors="replace")
                 if r.returncode == 0 and PUBLIC_REPO_NAME.lower() in r.stdout.lower():
                     return d
     return None

@@ -84,7 +84,7 @@ def update_readmes(root: Path = ROOT) -> list[str]:
 
 
 def gh(*args: str, check: bool = False) -> subprocess.CompletedProcess:
-    return subprocess.run(["gh", *args], capture_output=True, text=True, check=check)
+    return subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8", errors="replace", check=check)
 
 
 def sync_releases(root: Path = ROOT, dry_run: bool = False, log=print) -> int:
@@ -99,7 +99,7 @@ def sync_releases(root: Path = ROOT, dry_run: bool = False, log=print) -> int:
         t, h = tag(lang), content_hash(files)
         view = gh("release", "view", t, "--repo", REPO, "--json", "body", "-q", ".body")
         exists = view.returncode == 0
-        if exists and (m := HASH_RX.search(view.stdout)) and m.group(1) == h:
+        if exists and (m := HASH_RX.search(view.stdout or "")) and m.group(1) == h:
             log(f"release {t}: up to date")
             continue
         notes = (f"All {cfg['name']} EPUBs of this repository, {len(files)} file(s). Replaced with the newest versions "
