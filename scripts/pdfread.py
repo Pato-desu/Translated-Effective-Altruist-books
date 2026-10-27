@@ -32,6 +32,24 @@ def fix_ligatures(text: str) -> str:
     return re.sub(r"[ﬀ-ﬆ]", lambda m: _LIGATURES[m.group(0)], text)
 
 
+# Fonts embedded without a ToUnicode map come out of pdfplumber as "(cid:N)". In the PDFs seen so far
+# (Most important century) the glyph ids are the standard TrueType Mac order: printable ASCII at N + 29,
+# and a few ligatures and quotes at fixed ids.
+_CID = re.compile(r"\(cid:(\d+)\)")
+_CID_SPECIAL = {120: "—", 171: "—", 179: "“", 180: "”", 181: "‘", 182: "’",
+                191: "fi", 192: "fl", 314: "→", 611: "ff", 612: "ffi", 3445: "ff", 3446: "ffi"}
+
+
+def decode_cid(text: str) -> str:
+    """Map "(cid:N)" glyph codes to text; unknown codes are dropped."""
+    def one(m):
+        n = int(m.group(1))
+        if 3 <= n <= 97:
+            return chr(n + 29)
+        return _CID_SPECIAL.get(n, "")
+    return _CID.sub(one, text)
+
+
 def _norm(s: str) -> str:
     return re.sub(r"\d+", "#", re.sub(r"\s+", " ", s.strip().lower()))
 
@@ -40,13 +58,16 @@ def page_lines(page) -> list[dict]:
     """Lines of a page: text (with [^m] markers for superscript digits), x0, top, size."""
     out = []
     for ln in page.extract_text_lines(layout=False, strip=True, return_chars=True):
-        chars = ln["chars"]
+        # pdfplumber lists a char once per character of its text, so "(cid:72)" shows up 8 times in a row
+        chars = [c for i, c in enumerate(ln["chars"]) if i == 0 or c is not ln["chars"][i - 1]]
         sizes = sorted(c.get("size", 0) for c in chars if c["text"].strip())
         if not sizes:
             continue
         body = sizes[len(sizes) // 2]
         parts, sup, prev = [], "", None
         for c in chars:
+            if "(cid:" in c["text"]:
+                c = dict(c, text=decode_cid(c["text"]))
             if not c["text"].strip():
                 continue
             gap = prev is not None and c["x0"] - prev["x1"] > 0.18 * body

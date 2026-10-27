@@ -43,3 +43,18 @@ def test_dehyphenate():
 def test_fix_ligatures_doubled_glyphs():
     import pdfread
     assert pdfread.fix_ligatures("ﬁﬁrst diﬀﬀerent ﬃﬃﬃce ﬂﬂow") == "first different ffice flow"
+
+
+def test_decode_cid_maps_glyph_ids_to_text():
+    assert pdfread.decode_cid("(cid:72)(cid:68)(cid:70)(cid:75)(cid:3)(cid:83)(cid:76)(cid:72)(cid:70)(cid:72)") == "each piece"
+    assert pdfread.decode_cid("(cid:191)(cid:87)(cid:86)") == "fits"
+    assert pdfread.decode_cid("di(cid:611)erent (cid:9999)x") == "different x"
+
+
+def test_page_lines_counts_each_cid_char_once():
+    class Page:
+        def extract_text_lines(self, **kw):
+            a = {"text": "(cid:75)", "x0": 0, "x1": 5, "size": 10}
+            b = {"text": "(cid:76)", "x0": 5, "x1": 8, "size": 10}
+            return [{"chars": [a] * 8 + [b] * 8, "x0": 0, "top": 0}]
+    assert pdfread.page_lines(Page())[0]["text"] == "hi"
