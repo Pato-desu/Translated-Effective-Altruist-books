@@ -163,7 +163,7 @@ def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Re
         ls, lt = _vlen(s, lang), _vlen(t, lang)
         tot_src += ls
         tot_out += lt
-        if ls >= 40 and lt:
+        if ls >= 40 and lt and uid not in accept:
             r = lt / ls
             if not (lo * slo <= r <= hi * shi):
                 res.errors.append(f"{uid}: length ratio {r:.2f} is implausible (expected about {lo}-{hi})")
