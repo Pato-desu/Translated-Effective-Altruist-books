@@ -23,16 +23,21 @@ REPO = "Pato-desu/Translated-Effective-Altruist-books"
 START, END = "<!-- downloads:start -->", "<!-- downloads:end -->"
 HASH_RX = re.compile(r"content-hash: ([0-9a-f]{16})")
 TEXT = {
-    "README.md": ("Downloads by language", "Each language has its own release, so you can download only the books you need.",
-                  "files", "release"),
-    "README.es.md": ("Descargas por idioma", "Cada idioma tiene su propia release, para descargar solo los libros que necesitas.",
-                     "archivos", "release"),
+    "README.md": {"title": "Download everything in one language",
+                  "intro": "Each language has one release with all its books as files. To get a single book, use its link in the table below.",
+                  "names": {"es": "Spanish", "zh": "Chinese"}, "one": "book", "many": "books", "link": "download all"},
+    "README.es.md": {"title": "Descargar todo un idioma",
+                     "intro": "Cada idioma tiene una release con todos sus libros. Para un solo libro, usa su enlace en la tabla de abajo.",
+                     "names": {"es": "Español", "zh": "Chino"}, "one": "libro", "many": "libros", "link": "descargar todos"},
+    "README.zh.md": {"title": "按语言整体下载",
+                     "intro": "每种语言有一个发布版本（release），包含该语言的全部书籍。只想下载一本书，请用下方表格里的链接。",
+                     "names": {"es": "西班牙语", "zh": "中文"}, "one": "本", "many": "本", "link": "全部下载"},
 }
 
 
 def epubs(lang: str, root: Path = ROOT) -> list[Path]:
     d = root / LANGS[lang]["folder"]
-    return sorted(d.glob("*.epub")) if d.is_dir() else []
+    return sorted(d.rglob("*.epub")) if d.is_dir() else []
 
 
 def tag(lang: str) -> str:
@@ -48,16 +53,15 @@ def content_hash(files: list[Path]) -> str:
 
 
 def block(readme: str, root: Path = ROOT) -> str:
-    title, intro, _, _ = TEXT[readme]
-    rows = [f"{START}", f"### {title}", "", intro, ""]
-    for lang, cfg in LANGS.items():
+    t = TEXT[readme]
+    rows = [START, f"### {t['title']}", "", t["intro"], ""]
+    for lang in LANGS:
         files = epubs(lang, root)
         if not files:
             continue
-        rows.append(f"- **{cfg['name']}**: [release `{tag(lang)}`](https://github.com/{REPO}/releases/tag/{tag(lang)}), "
-                    f"{len(files)} EPUB" + ("s" if len(files) != 1 else ""))
-        for p in files:
-            rows.append(f"  - `{p.name}` ({p.stat().st_size / 1e6:.1f} MB)")
+        n = len(files)
+        rows.append(f"- **{t['names'][lang]}**: {n} {t['one'] if n == 1 else t['many']}, "
+                    f"[{t['link']}](https://github.com/{REPO}/releases/tag/{tag(lang)})")
     rows.append(END)
     return "\n".join(rows)
 

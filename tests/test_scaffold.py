@@ -25,7 +25,7 @@ def test_readme_commands_exist():
     import re
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
-    for fn in ("README.md", "README.es.md"):
+    for fn in ("README.md",):  # the command list lives only in the English README; the others link to it
         text = (root / fn).read_text(encoding="utf-8")
         scripts = set(re.findall(r"python scripts/(\w+\.py)", text))
         assert {"epub.py", "patch.py", "links.py", "consistency.py", "pdfread.py", "mdepub.py"} <= scripts, fn
