@@ -142,7 +142,8 @@ def test_route_fallback_when_subagents_unavailable(tmp_path):
     assert state(wdir).status()["done"] == n
 
 
-def test_self_cap_moves_work_to_gemini(tmp_path):
+def test_self_cap_moves_work_to_gemini(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "MAX_BATCHES_SELF", 15)
     wdir = make_book(tmp_path, paras=120, budget=200)
     st = state(wdir)
     st.disable_route("subagent", "test")

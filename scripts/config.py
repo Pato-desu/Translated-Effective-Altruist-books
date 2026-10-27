@@ -8,11 +8,11 @@ ROOT = Path(__file__).resolve().parent.parent  # the project folder
 
 # --- numbers from SPEC section 5 ---
 BATCH_CHARS = 8000          # [D7] character budget of one batch
-MAX_BATCHES_PER_RUN = 40    # a run stops translating after this many batches
+MAX_BATCHES_PER_RUN = 10**6  # no cap: a run translates until the work is done or the usage limit cuts it off (owner, 2026-10-27)
 MODEL = "haiku"             # [D2] first route
 EFFORT = "low"
 ESCALATE_MODEL = "sonnet"
-MAX_BATCHES_SELF = 15       # lower cap when the run translates with its own model (route 2, [D2])
+MAX_BATCHES_SELF = 10**6    # no cap on the self route either (was 15)
 GEMINI_MODEL = "flash-lite"          # alias: translate_gemini.py lists the models and picks the newest Flash-Lite (the cheapest)
 GEMINI_ESCALATE_MODEL = "flash"      # alias: the newest Flash, for batches Flash-Lite failed twice
 SAMPLE_RATE = 0.03

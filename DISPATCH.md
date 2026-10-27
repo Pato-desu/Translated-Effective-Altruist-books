@@ -12,14 +12,14 @@ has an `.out.json` that passes QA, and then `epub.py merge` builds the file.
    against the cap and disabled routes.
 3. `python scripts/epub.py next-batches <book> <lang> --claim --json [--limit N] [--routes subagent,self,gemini]`
    returns the work for now: retries first, then pending batches in order, each with the `route`, `model`
-   and `step` to use. It stops at the run cap (40 attempts, `config.MAX_BATCHES_PER_RUN`; retries count).
+   and `step` to use. There is no run cap (`config.MAX_BATCHES_PER_RUN` is 10**6): keep going in waves until nothing is left or the plan's usage limit cuts the run off. Retries still use their ladder steps.
    `--claim` marks them in flight so a second call does not hand them out again. After a crash add `--reclaim`:
    claims of this run that never got an output are offered again and not counted twice. `--only 1-5` restricts the choice.
 4. Do the translation (routes below). Every translator writes `work/<book>/<lang>/batch-NNNN.out.json`,
    atomically (write a temp file, rename), as `{"units":[{"id","text"}]}`.
 5. `python scripts/epub.py collect <book> <lang>` runs QA on every new output and records the attempt (pass or
    fail, route, model). `next-batches` does this too before it answers. Never copy a failing output anywhere.
-6. Repeat 3 to 5 until `next-batches` says nothing is left within the cap. Commit `work/` and push.
+6. Repeat 3 to 5 until `next-batches` says nothing is left. After every wave (about 20 batches) commit `work/` (explicit paths) and push, because the usage limit can end the run at any moment and pushed work is never lost. Do not stop early to save usage.
 7. When `status` shows 100% passed, `epub.py merge`, `check`, `audit`.
 
 ## Retry, escalate, fall back
@@ -43,8 +43,7 @@ Route fallback is by availability, not only by failure:
   `next-batches` hands out step 4 onwards. `route enable` undoes it. Python translators raise
   `dispatch.RouteUnavailable` and `run_batches` disables the route by itself.
 - Gemini needs `GEMINI_API_KEY_TRANSLATIONS` in the environment; without it disable the `gemini` route.
-- The cap on one run is 40 attempts across routes, and at most 15 on the `self` route. Work above the cap
-  waits for the next run (`begin` resets the counters).
+- There is no cap per run. `--cap N` still exists to set one by hand.
 
 ## Route 1: subagents
 For each batch from `next-batches`, start one subagent (several in parallel are fine) with the `model` from the
