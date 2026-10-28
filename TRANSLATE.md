@@ -23,7 +23,7 @@ Inline markup (links, italics, footnote marks, spans, images) was replaced by nu
 - Proper names of fictional characters, places and brands stay.
 
 ## Spanish
-- Neutral Latin American Spanish, no voseo and no Spain-only vocabulary (not "vosotros", "coger" or "ordenador"; write "computadora", "tomar", "ahora"). Address the reader as "usted" or with impersonal forms; avoid "tú" and "vos".
+- Neutral Latin American Spanish, no voseo and no Spain-only vocabulary (not "vosotros", "coger" or "ordenador"; write "computadora", "tomar", "ahora"). Address the reader as "usted" or with impersonal forms; avoid "tú" and "vos". This holds for workbooks and self-help text that say "you" all the time: "usted puede", "su", "le", never "puedes", "tu", "te". "Tú" is only for quoted dialogue between people who would use it.
 - Natural, literate prose: rebuild a sentence when the English word order sounds foreign, but never change the meaning, the tone or the amount of content. Keep the author's voice (Yudkowsky is informal and sharp; MacAskill is clear and warm).
 - Opening question and exclamation marks (¿ ¡). Quotation marks as the source markup shows them; typographic quotes “ ” for quotes you write yourself. Em dash for dialogue and asides as in the source.
 - Capitalisation as Spanish uses it: sentence case in titles ("El riesgo existencial"), lower-case days and months, nationalities and languages in lower case.
