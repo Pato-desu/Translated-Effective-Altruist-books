@@ -9,7 +9,7 @@ AI-generated EPUB translations of key books on **Effective Altruism** and **Rati
 
 Each language has one release with all its books as files. To get a single book, use its link in the table below.
 
-- **Spanish**: 11 books, [download all](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
+- **Spanish**: 12 books, [download all](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
 - **Chinese**: 2 books, [download all](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest)
 <!-- downloads:end -->
 
@@ -25,6 +25,7 @@ Click a title's file link to download that EPUB. All files open in any e-reader.
 | **Superintelligence** | Nick Bostrom | Spanish | [EPUB](Espa%C3%B1ol/archive/Bostrom%20-%20Superintelligence%20Paths%2C%20Dangers%2C%20Strategies%20%28PDFDrive%29.epub) | Translated with Claude from the PDF text. Some PDF debris remains; index and bibliography entries stay in English. |
 | **The Scout Mindset** | Julia Galef | Spanish | [EPUB](Espa%C3%B1ol/archive/Galef%20-%20The%20Scout%20Mindset.epub) | Translated with Claude from the PDF text. Some PDF debris remains; index and bibliography entries stay in English. |
 | **The Most Important Century** (Cold Takes series) | Holden Karnofsky | Spanish | [EPUB](Espa%C3%B1ol/archive/Most%20important%20century.epub) | Translated with Claude from the PDF text of the blog series. Some line-break debris from the PDF remains. |
+| **CFAR Handbook** (2021) | Center for Applied Rationality | Spanish | [EPUB](Espa%C3%B1ol/archive/CFAR_Handbook_2021.epub) | Translated with Claude from the PDF text. Some running headers and table layout from the PDF remain. |
 | **The Most Good You Can Do** | Peter Singer | Spanish | [EPUB](Espa%C3%B1ol/archive/Singer%20-%20Most%20Good%20You%20Can%20Do.epub) | Translated with Claude from the PDF text. Some PDF debris remains; index and bibliography entries stay in English. |
 | **Avoiding the Worst** | Tobias Baumann | Spanish | [EPUB](Espa%C3%B1ol/archive/baumann-avoiding-the-worst.epub) | Translated with Claude from the PDF text. Some PDF debris remains; index and bibliography entries stay in English. |
 | **The Hedonistic Imperative** | David Pearce | Spanish | [EPUB](Espa%C3%B1ol/archive/hedonistic%20imperative.epub) | Translated with Claude from the PDF text. Some PDF debris remains; index and bibliography entries stay in English. |

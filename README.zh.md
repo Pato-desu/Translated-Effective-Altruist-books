@@ -9,7 +9,7 @@
 
 每种语言有一个发布版本（release），包含该语言的全部书籍。只想下载一本书，请用下方表格里的链接。
 
-- **西班牙语**: 11 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
+- **西班牙语**: 12 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
 - **中文**: 2 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest)
 <!-- downloads:end -->
 
@@ -25,6 +25,7 @@
 | **Superintelligence** | Nick Bostrom | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Bostrom%20-%20Superintelligence%20Paths%2C%20Dangers%2C%20Strategies%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。仍有 PDF 提取残留；索引和参考文献条目保留英文。 |
 | **The Scout Mindset** | Julia Galef | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Galef%20-%20The%20Scout%20Mindset.epub) | 由 Claude 根据 PDF 文本翻译。仍有 PDF 提取残留；索引和参考文献条目保留英文。 |
 | **The Most Important Century**（Cold Takes 系列） | Holden Karnofsky | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Most%20important%20century.epub) | 由 Claude 根据该博客系列的 PDF 文本翻译。仍有少量 PDF 断行残留。 |
+| **CFAR Handbook** (2021) | Center for Applied Rationality | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/CFAR_Handbook_2021.epub) | 由 Claude 根据 PDF 文本翻译。仍有部分 PDF 页眉和表格版式残留。 |
 | **The Most Good You Can Do** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Singer%20-%20Most%20Good%20You%20Can%20Do.epub) | 由 Claude 根据 PDF 文本翻译。仍有 PDF 提取残留；索引和参考文献条目保留英文。 |
 | **Avoiding the Worst** | Tobias Baumann | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/baumann-avoiding-the-worst.epub) | 由 Claude 根据 PDF 文本翻译。仍有 PDF 提取残留；索引和参考文献条目保留英文。 |
 | **The Hedonistic Imperative** | David Pearce | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/hedonistic%20imperative.epub) | 由 Claude 根据 PDF 文本翻译。仍有 PDF 提取残留；索引和参考文献条目保留英文。 |
