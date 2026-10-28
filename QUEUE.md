@@ -25,12 +25,12 @@ Folder ids: Main content mini `1bldzosR5QaYwO5pmDQbgCgCleMlT0DpE` (129 MB, plain
 - Fetch note: the Drive connector's download returns file bytes as base64 inside the reply, too large to handle for 7-20 MB PDFs. Until a way is found (M1.1 retry), the two Priority 0 PDFs need dropping into `inbox/` by the owner.
 
 - [x] reasoned-politics.pdf · local inbox · 2.2 MB · pdf · es done 2026-10-25 (89/89 batches, `Español/archive/reasoned-politics.epub`; bibliography titles kept in English via qa-accept.txt)
-- [x] Baumann - Avoiding Worst final.pdf · local inbox · 2.2 MB · pdf · es done 2026-10-24 (25/25 batches, `Español/archive/baumann-avoiding-the-worst.epub`)
+- [x] Baumann - Avoiding Worst final.pdf · local inbox · 2.2 MB · pdf · es done 2026-10-24, redone 2026-10-28 (24/24 batches after the pdfread "tt" ligature fix, `Español/archive/baumann-avoiding-the-worst.epub`)
 - [x] Singer - Most Good You Can Do.pdf · local inbox · 0.8 MB · pdf · es done 2026-10-26 (43/43 batches, `Español/archive/Singer - Most Good You Can Do.epub`; index and bibliography ids kept in English via qa-accept.txt)
 - [x] Animal Liberation (PDFDrive).pdf · local inbox · pdf · es done 2026-10-27 (87/87 batches, `Español/archive/Animal Liberation (PDFDrive).epub`; index entries kept in English via qa-accept.txt)
 - [-] Singer - Life You Can Save.pdf · local inbox · scanned PDF, no text layer (prepare refuses); needs OCR or a text copy
 - [x] Most important century.pdf · local inbox · pdf · es done 2026-10-28 (49/49 batches, `Español/archive/Most important century.epub`, passes `check`; source heading "Why Talk About 10,000 Years From No" is truncated in the PDF)
-- [x] Galef - The Scout Mindset.pdf · local inbox · pdf · es done 2026-10-27 (53/53 batches, `Español/archive/Galef - The Scout Mindset.epub`, passes `check`; extraction artifacts `[^` remain in a few units, repair in M4.5)
+- [x] Galef - The Scout Mindset.pdf · local inbox · pdf · es done 2026-10-27 (53/53 batches, `Español/archive/Galef - The Scout Mindset.epub`, passes `check`; re-extracted and re-translated 2026-10-28 after the pdfread NUL-glyph fix; the first words of some chapters (unmapped small caps) are lost)
 - [x] Bostrom - Superintelligence (PDFDrive).pdf · local inbox · 3.5 MB · pdf · es done 2026-10-27 (118/118 batches, `Español/archive/Bostrom - Superintelligence Paths, Dangers, Strategies (PDFDrive).epub`, passes `check`; index and bibliography ids kept in English via qa-accept.txt)
 
 ## Main content mini (mapped 2026-10-23, M4.1 partial)

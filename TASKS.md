@@ -121,6 +121,7 @@
   - **Done:** Report: QUEUE.md shows progress.
 - [ ] **M4.5 Quality sample and repair as M3.4 and M3.5, README rows** · 1.5h
   - **Done:** Report: quality report for the archive items done so far.
+  - Progress 2026-10-28: root cause of the `[^` debris found: some PDFs emit a raw NUL for unmapped glyphs, which clashed with pdfread's note sentinel. `pdfread._fix_nul` maps NUL between lower-case letters to the "tt" ligature (Baumann: matters, attention, https) and drops it elsewhere (Galef small-caps chapter openings, not recoverable without OCR). Baumann and Galef re-extracted and re-translated; both EPUBs pass `check` with 0 `[^` left. Still open: a quality report for the archive items.
 
 ## Blocked (owner)
 ## Stuck
