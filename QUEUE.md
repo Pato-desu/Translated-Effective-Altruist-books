@@ -4,16 +4,16 @@ Tracked list of what to translate, in order. Runs take the first open item (`[ ]
 Drive root `1CSKOlo2nE9JtD1u8fUssMyTqOoJEeYMQ` (EA Archive 1.3). Format of a line: `[ ] <target> · <path> · <Drive id> · <size> · <format> · <notes>`
 
 ## Priority 0 (owner, 2026-10-21): to Chinese, folder `Chinese/`, one EPUB per book ([D13], [D15])
-- [ ] zh · Main content / book pdfs / Core EA / Ord - Precipice.pdf · 1jgKOSq7XW1vgsvpKOcdS93NmZ7PynG17 · 7 MB · pdf · The Precipice
-- [ ] zh · Main content / book pdfs / Core EA / What We Owe Future Macaskill.pdf · 1PvUXgSNsXMFa52IqZVshiVnq28xUyHRY · 20 MB · pdf · What We Owe the Future
+- [x] zh · Main content / book pdfs / Core EA / Ord - Precipice.pdf · 1jgKOSq7XW1vgsvpKOcdS93NmZ7PynG17 · 7 MB · pdf · The Precipice
+- [x] zh · Main content / book pdfs / Core EA / What We Owe Future Macaskill.pdf · 1PvUXgSNsXMFa52IqZVshiVnq28xUyHRY · 20 MB · pdf · What We Owe the Future
 
 ## Priority 1: existing Spanish books, repair
-- [ ] es · Doing Good Better, missing end of Notes and Index (see the audit) · local EPUB
-- [ ] es · Rationality: From AI to Zombies, worst batches found by the quality sample · local EPUB
+- [x] es · Doing Good Better, missing end of Notes and Index (see the audit) · local EPUB · done in M3.1
+- [x] es · Rationality: From AI to Zombies, worst batches found by the quality sample · local EPUB · done in M3.5/M3.5b
 
 ## Priority 2: the rest of the archive, to Spanish, in the owner's folder order ([D9])
 Folder ids: Main content mini `1bldzosR5QaYwO5pmDQbgCgCleMlT0DpE` (129 MB, plain text) · Non-EA stuff `1gtrAZkQ3Uj_f9M8AeTMMjefD-F5FdCDx` (21 GB) · Main content `1U0GWA2IUe11K8jzWTPATIhazn-FPzAQC` (about 3 GB; subfolders seen: book pdfs `1v9PP1Cx4WlOWdtU6iT7E5wUjxIVr0dLw`, charity entrepreneurship, chai, all OWID data, allfed, and more). The Audio folder is ignored.
-- [ ] es · Main content mini · 1bldzosR5QaYwO5pmDQbgCgCleMlT0DpE · expand into files (M1.1 / M4.1)
+- [~] es · Main content mini · 1bldzosR5QaYwO5pmDQbgCgCleMlT0DpE · expand into files (M1.1 / M4.1) · 2 of the 2 visible files done 2026-10-28; the connector lists only files the owner has opened, so the rest of the folder is not visible yet
 - [ ] es · Non-EA stuff for the post-apocalypse · 1gtrAZkQ3Uj_f9M8AeTMMjefD-F5FdCDx · expand into files later
 - [ ] es · Main content, everything else (the rest of book pdfs first) · 1U0GWA2IUe11K8jzWTPATIhazn-FPzAQC · expand into files later
 

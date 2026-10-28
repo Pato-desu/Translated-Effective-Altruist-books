@@ -8,7 +8,8 @@ Status (2026-10-21, build 2 of the studio run): M1 reviewed, M2 tooling and Span
 ## Waiting for you
 D1 (Spanish variant), D2 (how Claude translates), D6 (licences), D13 (Simplified Chinese, who checks Chinese quality), D15 (one EPUB per book, PDF as a bonus): defaults applied, review at the next gate.
 ## Owner to-do
-- Drop `Ord - Precipice.pdf` and `What We Owe Future Macaskill.pdf` into `ea-books-translation/inbox/` (the Drive connector cannot move them: a 7 MB download closes the connection). Until then M2.3 and M2.4 cannot start.
+- Make more of the EA Archive visible (~5 min): the Drive connector only lists archive files you have opened, so its folders look almost empty (Main content mini shows 3 files of 129 MB; wild animal initiative and animal charity evaluators show none). Either open the Main content mini subfolders and the book pdfs folders once in Drive, or drop the next files into `projects/ea-books-translation/inbox/` (text, HTML or text PDFs; up to about 100 KB of text per file works through the connector, bigger files need the drop). Unblocks M4.3/M4.4.
+- Optional: a text copy or OCR of `Singer - Life You Can Save.pdf` (scanned, no text layer) into `inbox/` (~5 min).
 ## Owner checks (optional)
 ## Decisions taken (for review)
 D3, D4, D5, D7, D8, D9, D10, D11 (owner: push to main), D12, D14: see DECISIONS.md.
