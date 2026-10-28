@@ -58,3 +58,11 @@ def test_page_lines_counts_each_cid_char_once():
             b = {"text": "(cid:76)", "x0": 5, "x1": 8, "size": 10}
             return [{"chars": [a] * 8 + [b] * 8, "x0": 0, "top": 0}]
     assert pdfread.page_lines(Page())[0]["text"] == "hi"
+
+
+def test_page_lines_nul_glyph_is_tt_ligature_or_dropped():
+    class Page:
+        def extract_text_lines(self, **kw):
+            chars = [{"text": t, "x0": i * 5, "x1": i * 5 + 5, "size": 10} for i, t in enumerate("ma\x00ers I\x00")]
+            return [{"chars": chars, "x0": 0, "top": 0}]
+    assert pdfread.page_lines(Page())[0]["text"] == "matters I"

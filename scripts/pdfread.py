@@ -54,12 +54,29 @@ def _norm(s: str) -> str:
     return re.sub(r"\d+", "#", re.sub(r"\s+", " ", s.strip().lower()))
 
 
+def _fix_nul(chars: list[dict]) -> list[dict]:
+    """Some PDFs emit a raw NUL for a glyph with no Unicode mapping, which clashed with our note sentinel.
+    Between two lower-case letters it is the "tt" ligature (ma_ers, a_ention, h_ps); elsewhere (unmapped
+    small caps) the glyph cannot be recovered and is dropped."""
+    out = []
+    for i, c in enumerate(chars):
+        if c["text"] != "\x00":
+            out.append(c)
+            continue
+        prev = chars[i - 1]["text"] if i else ""
+        nxt = chars[i + 1]["text"] if i + 1 < len(chars) else ""
+        if prev.isalpha() and prev.islower() and nxt.isalpha() and nxt.islower():
+            out.append(dict(c, text="tt"))
+    return out
+
+
 def page_lines(page) -> list[dict]:
     """Lines of a page: text (with [^m] markers for superscript digits), x0, top, size."""
     out = []
     for ln in page.extract_text_lines(layout=False, strip=True, return_chars=True):
         # pdfplumber lists a char once per character of its text, so "(cid:72)" shows up 8 times in a row
         chars = [c for i, c in enumerate(ln["chars"]) if i == 0 or c is not ln["chars"][i - 1]]
+        chars = _fix_nul(chars)
         sizes = sorted(c.get("size", 0) for c in chars if c["text"].strip())
         if not sizes:
             continue
