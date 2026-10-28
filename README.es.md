@@ -9,7 +9,7 @@ Traducciones en EPUB, hechas con IA, de libros clave sobre **Altruismo Eficaz** 
 
 Cada idioma tiene una release con todos sus libros. Para un solo libro, usa su enlace en la tabla de abajo.
 
-- **Español**: 10 libros, [descargar todos](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
+- **Español**: 11 libros, [descargar todos](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
 - **Chino**: 2 libros, [descargar todos](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest)
 <!-- downloads:end -->
 
@@ -24,6 +24,7 @@ Haz clic en el enlace del archivo para descargar ese EPUB. Todos se abren en cua
 | **Animal Liberation** | Peter Singer | Español | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | Traducido con Claude a partir del texto del PDF. Quedan restos del PDF; el índice y la bibliografía siguen en inglés. |
 | **Superintelligence** | Nick Bostrom | Español | [EPUB](Espa%C3%B1ol/archive/Bostrom%20-%20Superintelligence%20Paths%2C%20Dangers%2C%20Strategies%20%28PDFDrive%29.epub) | Traducido con Claude a partir del texto del PDF. Quedan restos del PDF; el índice y la bibliografía siguen en inglés. |
 | **The Scout Mindset** | Julia Galef | Español | [EPUB](Espa%C3%B1ol/archive/Galef%20-%20The%20Scout%20Mindset.epub) | Traducido con Claude a partir del texto del PDF. Quedan restos del PDF; el índice y la bibliografía siguen en inglés. |
+| **The Most Important Century** (serie de Cold Takes) | Holden Karnofsky | Español | [EPUB](Espa%C3%B1ol/archive/Most%20important%20century.epub) | Traducido con Claude a partir del texto del PDF de la serie del blog. Quedan algunos cortes de línea del PDF. |
 | **The Most Good You Can Do** | Peter Singer | Español | [EPUB](Espa%C3%B1ol/archive/Singer%20-%20Most%20Good%20You%20Can%20Do.epub) | Traducido con Claude a partir del texto del PDF. Quedan restos del PDF; el índice y la bibliografía siguen en inglés. |
 | **Avoiding the Worst** | Tobias Baumann | Español | [EPUB](Espa%C3%B1ol/archive/baumann-avoiding-the-worst.epub) | Traducido con Claude a partir del texto del PDF. Quedan restos del PDF; el índice y la bibliografía siguen en inglés. |
 | **The Hedonistic Imperative** | David Pearce | Español | [EPUB](Espa%C3%B1ol/archive/hedonistic%20imperative.epub) | Traducido con Claude a partir del texto del PDF. Quedan restos del PDF; el índice y la bibliografía siguen en inglés. |
