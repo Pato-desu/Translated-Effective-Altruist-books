@@ -9,6 +9,7 @@ AI-generated EPUB translations of key books on **Effective Altruism** and **Rati
 
 Each language has one release with all its books as files. To get a single book, use its link in the table below.
 
+- **English (originals)**: 2 books, [download all](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
 - **Spanish**: 13 books, [download all](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
 - **Chinese**: 2 books, [download all](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest)
 <!-- downloads:end -->
@@ -19,6 +20,8 @@ Click a title's file link to download that EPUB. All files open in any e-reader.
 
 | Book | Author | Language | Download | Notes |
 | :--- | :--- | :--- | :--- | :--- |
+| **Doing Good Better** | William MacAskill | English | [EPUB](English%2C%20Original/Doing%20Good%20Better_%20How%20Effective%20Altruism%20can%20make%20the%20difference%20-%20William%20MacAskill.epub) | The original English edition, kept as the source of the translations. |
+| **Rationality: From AI to Zombies** | Eliezer Yudkowsky | English | [EPUB](English%2C%20Original/Rationality_%20From%20AI%20to%20Zombies%20-%20Eliezer%20Yudkowsky.epub) | The original English edition, kept as the source of the translations. |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | Spanish | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | Translated with Gemini; external links restored with Claude. Basic review pending. |
 | **Doing Good Better** | William MacAskill | Spanish | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | Translated with Gemini; the missing end of the notes and the index were filled in with Claude. Basic review pending. |
 | **Animal Liberation** | Peter Singer | Spanish | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | Translated with Claude from the PDF text. The first words of some chapters (small caps in the PDF) are missing; index and bibliography entries stay in English. |

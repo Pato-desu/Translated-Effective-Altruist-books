@@ -10,6 +10,8 @@ def _published_epubs():
     out = []
     for folder in ("Español", "Chinese"):
         out += sorted((ROOT / folder).rglob("*.epub"))
+    # the English originals are a library too: every book file (EPUB, PDF, TXT) needs a README row
+    out += sorted(p for p in (ROOT / "English, Original").rglob("*") if p.is_file() and p.suffix.lower() in {".epub", ".pdf", ".txt"})
     return out
 
 

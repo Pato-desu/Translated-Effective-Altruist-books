@@ -4,8 +4,8 @@
     python scripts/release.py readme            # rewrite the downloads block in README.md and README.es.md
     python scripts/release.py publish [--dry-run]   # one rolling release per language, EPUBs as assets (needs gh)
 
-Each language gets one release with a fixed tag (`es-latest`, `zh-latest`), so its link never changes. Its assets are the
-EPUBs of that language folder; they are re-uploaded only when their content changed (a hash is kept in the release notes).
+Each language gets one release with a fixed tag (`en-latest` for the English originals, `es-latest`, `zh-latest`), so its link never changes. Its assets are the
+EPUBs of that language folder (every book file for English: EPUB, PDF, TXT); they are re-uploaded only when their content changed (a hash is kept in the release notes).
 Never deletes a release, never touches other repositories. Exit 0 also when nothing changed or gh is unavailable."""
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from config import LANGS, ROOT
+from config import LANGS, ROOT, SOURCE_DIR
 
 REPO = "Pato-desu/Translated-Effective-Altruist-books"
 START, END = "<!-- downloads:start -->", "<!-- downloads:end -->"
@@ -25,23 +25,32 @@ HASH_RX = re.compile(r"content-hash: ([0-9a-f]{16})")
 TEXT = {
     "README.md": {"title": "Download everything in one language",
                   "intro": "Each language has one release with all its books as files. To get a single book, use its link in the table below.",
-                  "names": {"es": "Spanish", "zh": "Chinese"}, "one": "book", "many": "books", "link": "download all"},
+                  "names": {"en": "English (originals)", "es": "Spanish", "zh": "Chinese"}, "one": "book", "many": "books", "link": "download all"},
     "README.es.md": {"title": "Descargar todo un idioma",
                      "intro": "Cada idioma tiene una release con todos sus libros. Para un solo libro, usa su enlace en la tabla de abajo.",
-                     "names": {"es": "Español", "zh": "Chino"}, "one": "libro", "many": "libros", "link": "descargar todos"},
+                     "names": {"en": "Inglés (originales)", "es": "Español", "zh": "Chino"}, "one": "libro", "many": "libros", "link": "descargar todos"},
     "README.zh.md": {"title": "按语言整体下载",
                      "intro": "每种语言有一个发布版本（release），包含该语言的全部书籍。只想下载一本书，请用下方表格里的链接。",
-                     "names": {"es": "西班牙语", "zh": "中文"}, "one": "本", "many": "本", "link": "全部下载"},
+                     "names": {"en": "英语（原版）", "es": "西班牙语", "zh": "中文"}, "one": "本", "many": "本", "link": "全部下载"},
 }
 
 
+# The English originals are a library like the translated ones: same folder layout, README rows, release.
+LIBRARIES = {"en": {"name": "English (original)", "folder": SOURCE_DIR, "tag": "en", "suffixes": {".epub", ".pdf", ".txt"}},
+             **{k: {**v, "suffixes": {".epub"}} for k, v in LANGS.items()}}
+
+
 def epubs(lang: str, root: Path = ROOT) -> list[Path]:
-    d = root / LANGS[lang]["folder"]
-    return sorted(d.rglob("*.epub")) if d.is_dir() else []
+    """Release assets of a library: EPUBs for a translation, every book file for the English originals."""
+    cfg = LIBRARIES[lang]
+    d = root / cfg["folder"]
+    if not d.is_dir():
+        return []
+    return sorted(p for p in d.rglob("*") if p.is_file() and p.suffix.lower() in cfg["suffixes"] and not p.name.startswith("."))
 
 
 def tag(lang: str) -> str:
-    return f"{LANGS[lang]['tag'].split('-')[0]}-latest"
+    return f"{LIBRARIES[lang]['tag'].split('-')[0]}-latest"
 
 
 def content_hash(files: list[Path]) -> str:
@@ -55,7 +64,7 @@ def content_hash(files: list[Path]) -> str:
 def block(readme: str, root: Path = ROOT) -> str:
     t = TEXT[readme]
     rows = [START, f"### {t['title']}", "", t["intro"], ""]
-    for lang in LANGS:
+    for lang in LIBRARIES:
         files = epubs(lang, root)
         if not files:
             continue
@@ -96,7 +105,7 @@ def sync_releases(root: Path = ROOT, dry_run: bool = False, log=print) -> int:
         log("release: gh missing or not signed in, releases skipped")
         return 0
     rc = 0
-    for lang, cfg in LANGS.items():
+    for lang, cfg in LIBRARIES.items():
         files = epubs(lang, root)
         if not files:
             continue
@@ -106,7 +115,7 @@ def sync_releases(root: Path = ROOT, dry_run: bool = False, log=print) -> int:
         if exists and (m := HASH_RX.search(view.stdout or "")) and m.group(1) == h:
             log(f"release {t}: up to date")
             continue
-        notes = (f"All {cfg['name']} EPUBs of this repository, {len(files)} file(s). Replaced with the newest versions "
+        notes = (f"All {cfg['name']} book files of this repository, {len(files)} file(s). Replaced with the newest versions "
                  f"whenever a translation changes.\n\n" + "\n".join(f"- {p.name}" for p in files) + f"\n\ncontent-hash: {h}")
         if dry_run:
             log(f"release {t}: would {'update' if exists else 'create'} with {len(files)} files")
@@ -117,7 +126,7 @@ def sync_releases(root: Path = ROOT, dry_run: bool = False, log=print) -> int:
             if r.returncode == 0:
                 r = gh("release", "edit", t, "--notes", notes, "--repo", REPO)
         else:
-            r = gh("release", "create", t, *paths, "--title", f"{cfg['name']} translations",
+            r = gh("release", "create", t, *paths, "--title", (f"{cfg['name']} books" if lang == "en" else f"{cfg['name']} translations"),
                    "--notes", notes, "--target", "main", "--repo", REPO)
         if r.returncode:
             log(f"release {t}: failed: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.returncode}")
