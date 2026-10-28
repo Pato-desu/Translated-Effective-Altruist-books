@@ -10,6 +10,7 @@ published result is one EPUB ([D12], [D15]). Scanned PDFs are refused by pdfread
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -54,6 +55,11 @@ def prepare(src: Path, root: Path = config.ROOT) -> Path:
     return md
 
 
+def strip_cid(md: str) -> str:
+    """Glyph codes pdfread could not decode, copied through by the translators: (cid:129) is a bullet, the rest go."""
+    return re.sub(r"\(cid:\d+\)", "", md.replace("(cid:129)", "•"))
+
+
 def finish(src: Path, lang: str, root: Path = config.ROOT, *, force: bool = False, allow_missing: bool = False) -> Path:
     """Merge the translated batches of the prepared file and write the final file (an EPUB for a PDF)."""
     src = Path(src)
@@ -72,7 +78,7 @@ def finish(src: Path, lang: str, root: Path = config.ROOT, *, force: bool = Fals
     translated = wdir / f"{prepared.stem}.{lang}.md"
     batches.merge_source(prepared, wdir, lang, translated, force=True, allow_missing=allow_missing,
                          glossary_path=gl, accept_ids=accept)
-    mdepub.build(translated.read_text(encoding="utf-8"), out, config.lang_cfg(lang)["tag"])
+    mdepub.build(strip_cid(translated.read_text(encoding="utf-8")), out, config.lang_cfg(lang)["tag"])
     return out
 
 

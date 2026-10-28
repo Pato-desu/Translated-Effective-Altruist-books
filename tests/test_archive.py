@@ -56,3 +56,8 @@ def test_pdf_becomes_epub(tmp_path):
     assert epubcore.check(out).ok
     nav = epubcore.Epub.open(out).entries["OEBPS/nav.xhtml"].decode()
     assert "Introduction" in nav and "The Risks" in nav
+
+
+def test_strip_cid_keeps_bullets_drops_other_codes():
+    import archive
+    assert archive.strip_cid("(cid:129) uno (cid:3)dos") == "• uno dos"

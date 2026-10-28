@@ -121,7 +121,7 @@
   - **Done:** Report: QUEUE.md shows progress.
 - [ ] **M4.5 Quality sample and repair as M3.4 and M3.5, README rows** · 1.5h
   - **Done:** Report: quality report for the archive items done so far.
-  - Progress 2026-10-28: root cause of the `[^` debris found: some PDFs emit a raw NUL for unmapped glyphs, which clashed with pdfread's note sentinel. `pdfread._fix_nul` maps NUL between lower-case letters to the "tt" ligature (Baumann: matters, attention, https) and drops it elsewhere (Galef small-caps chapter openings, not recoverable without OCR). Baumann and Galef re-extracted and re-translated; both EPUBs pass `check` with 0 `[^` left. Still open: a quality report for the archive items.
+  - Progress 2026-10-28: root cause of the `[^` debris found: some PDFs emit a raw NUL for unmapped glyphs, which clashed with pdfread's note sentinel. `pdfread._fix_nul` maps NUL between lower-case letters to the "tt" ligature (Baumann: matters, attention, https) and drops it elsewhere (Galef small-caps chapter openings, not recoverable without OCR). Baumann and Galef re-extracted and re-translated; both EPUBs pass `check` with 0 `[^` left. Quality report `reports/quality-archive-es.md` (Sonnet, 2 batches per book): good overall, one meaning error (Hedonistic Imperative "pharmacotherapies", fixed) and reader address in tú in CFAR, Galef, Singer and SFE: 43 batches re-translated in usted and TRANSLATE.md now says so for workbook "you". `archive.finish` strips leftover `(cid:N)` codes ((cid:129) becomes a bullet). All 10 archive EPUBs rebuilt and pass `check`.
 
 ## Blocked (owner)
 ## Stuck
