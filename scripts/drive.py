@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read the public EA Archive on Google Drive with the owner's API key ([D17]).
+"""Read the public EA Archive on Google Drive with the owner's API key ([D18]).
 
     python scripts/drive.py check                         # does the key work? (lists the archive root)
     python scripts/drive.py list <folder id> [--depth N] [--out F]   # tree as TSV: path, id, bytes, mime

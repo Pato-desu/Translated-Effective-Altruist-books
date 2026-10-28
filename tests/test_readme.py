@@ -10,6 +10,8 @@ def _published_epubs():
     out = []
     for folder in ("Español", "Chinese"):
         out += sorted((ROOT / folder).rglob("*.epub"))
+    # the English originals are a library too: every book file (EPUB, PDF, TXT) needs a README row
+    out += sorted(p for p in (ROOT / "English, Original").rglob("*") if p.is_file() and p.suffix.lower() in {".epub", ".pdf", ".txt"})
     return out
 
 
@@ -22,13 +24,3 @@ def test_every_epub_is_listed_in_all_readmes():
                 missing.append(f"{name}: {epub.relative_to(ROOT)}")
     assert not missing, "Add these books to the README (table or archive section):\n" + "\n".join(missing)
 
-
-def test_every_english_original_is_listed_in_all_readmes():
-    """English originals are published like the translations: each one gets its link in the book table."""
-    missing = []
-    for name in README_FILES:
-        text = (ROOT / name).read_text(encoding="utf-8")
-        for f in sorted((ROOT / "English, Original").rglob("*")):
-            if f.is_file() and not f.name.startswith(".") and quote(f.relative_to(ROOT).as_posix()) not in text:
-                missing.append(f"{name}: {f.relative_to(ROOT)}")
-    assert not missing, "Link these originals in the README table:\n" + "\n".join(missing)
