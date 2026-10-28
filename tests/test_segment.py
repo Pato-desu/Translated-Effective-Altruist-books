@@ -131,3 +131,11 @@ def test_real_books_resplit_identical(key, tmp_path):
     assert all((tmp_path / "a" / n).read_bytes() == (tmp_path / "b" / n).read_bytes() for n in names)
     ids = [u["id"] for n in names if n.startswith("batch-") for u in json.loads((tmp_path / "a" / n).read_text(encoding="utf-8"))["units"]]
     assert len(ids) == len(set(ids)) == i1["unit_count"]
+
+
+def test_plain_text_without_blank_lines_splits_by_line():
+    text = "\n".join(f"Line number {i} of a scraped page." for i in range(200)) + "\n"
+    doc = segment.PlainTextDoc(text.encode(), "c000")
+    assert len(doc.units) == 200 and doc.units[5].src == "Line number 5 of a scraped page."
+    assert doc.render({}).decode() == text
+    assert doc.render({doc.units[0].id: "Línea"}).decode().startswith("Línea\nLine number 1 ")

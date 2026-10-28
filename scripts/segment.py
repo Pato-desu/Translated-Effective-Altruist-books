@@ -348,6 +348,9 @@ class _LineDoc(Doc):
         return (b"\xef\xbb\xbf" if self.bom else b"") + out.encode("utf-8")
 
 
+LONG_TEXT_PARA = 2000   # chars; a longer plain-text "paragraph" with line breaks is split by line
+
+
 class PlainTextDoc(_LineDoc):
     kind = "txt"
 
@@ -357,6 +360,16 @@ class PlainTextDoc(_LineDoc):
         for i, part in enumerate(parts):
             if i % 2 == 1 or not has_letters(part):
                 self._literal(part)
+                continue
+            if len(part) > LONG_TEXT_PARA and "\n" in part:
+                # files without blank lines (scraped pages) would be one huge unit: one unit per line
+                for j, line in enumerate(part.split("\n")):
+                    if j:
+                        self._literal("\n")
+                    if has_letters(line):
+                        self._add(line)
+                    else:
+                        self._literal(line)
                 continue
             self._add(part)
 
