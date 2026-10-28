@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_REPO_NAME = "Translated-Effective-Altruist-books"
-TRAILER = "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+TRAILER = "Co-Authored-By: Claude <noreply@anthropic.com>"
 
 # What is public ([D11], CLAUDE.md "Publishing"). Directory entries take every file below them.
 PUBLIC_DIRS = ["English, Original", "Español", "Chinese", "reports"]

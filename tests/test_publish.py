@@ -73,7 +73,7 @@ def test_normal_commit_on_top_of_history_with_trailer(world):
     log = sh("git", "log", "--format=%H %P", "main", cwd=world["bare"]).splitlines()
     assert len(log) == 2 and log[0].split()[1] == before
     body = sh("git", "log", "-1", "--format=%B", "main", cwd=world["bare"])
-    assert "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" in body
+    assert "Co-Authored-By: Claude <noreply@anthropic.com>" in body
 
 
 def test_nothing_changed_nothing_pushed(world):
