@@ -16,3 +16,5 @@ One line per book: where the source came from and what is known about its licenc
 | Avoiding the Worst (Baumann) | Core EA PDF in `inbox/` | published book; licence not stated in the file | es (`Español/archive/`) |
 | Reasoned Politics (Vinding) | Core EA PDF in `inbox/` | published book; licence not stated in the file | es (`Español/archive/`) |
 | Suffering-Focused Ethics (Vinding) | Core EA PDF in `inbox/` | published book; licence not stated in the file | es (`Español/archive/`) |
+| Mapping the Political Economy of Reinforcement Learning Systems (Gilbert, Simons Institute) | EA Archive, Main content mini / chai, Drive id 17NTCeibxtMWvwDOjh2OXq3SMpMePX6yT, via the Drive connector | web page; licence not stated | es (`Español/archive/`) |
+| Synthetic fat from petroleum as a resilient food (García Martínez, Alvarado, Denkenberger; ALLFED) | EA Archive, Main content mini / allfed, Drive id 1dGAKyRQa9uJ-zo_YCCUlwx0U9EQFOvQh, via the Drive connector | journal article preprint; licence not stated | es (`Español/archive/`) |

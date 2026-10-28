@@ -35,6 +35,7 @@ Folder ids: Main content mini `1bldzosR5QaYwO5pmDQbgCgCleMlT0DpE` (129 MB, plain
 
 ## Main content mini (mapped 2026-10-23, M4.1 partial)
 Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiative `1JnXiI77_p1z9FiNvoAkRaOB4vtXy5uRw`, animal charity evaluators `13AtxJZnwbcT_vMcTmASUGNlWrxLKYXe3`, allfed `1-EQxSARRkBU6FGl73BOo_Cdd9h-o6RRa`. A combined parent query returned only 3 files (the listing looks capped; query one folder at a time next run).
-- synthetic.pdf.txt · 1dGAKyRQa9uJ-zo_YCCUlwx0U9EQFOvQh · 99 KB · txt · allfed
-- mapping-political-economy-reinforcement-learning-systems-case-autonomous-vehicles.txt · 17NTCeibxtMWvwDOjh2OXq3SMpMePX6yT · 42 KB · txt · chai
+- [x] synthetic.pdf.txt · 1dGAKyRQa9uJ-zo_YCCUlwx0U9EQFOvQh · 99 KB · txt · allfed · es done 2026-10-28 (13/13 batches, `Español/archive/synthetic.pdf.txt`; the file was a PDF dump with one word per line, reflowed into paragraphs before splitting; the connector cut the last ~0.9 KB of the references)
+- [x] mapping-political-economy-reinforcement-learning-systems-case-autonomous-vehicles.txt · 17NTCeibxtMWvwDOjh2OXq3SMpMePX6yT · 42 KB · txt · chai · es done 2026-10-28 (6/6 batches, `Español/archive/mapping-political-economy-reinforcement-learning-systems-case-autonomous-vehicles.txt`; scraped web page, menus included)
 - (a 1 KB Google Scholar citation page in chai, skip)
+- Fetch route (2026-10-28): `read_file_content` returns text files up to about 120 KB as Markdown-escaped text (undo `\[`, `\_`, `\!`...); a subagent saves it from the tool-result file. Searches of the wild animal initiative and animal charity evaluators folders return nothing, so the folder listing looks incomplete (only files already opened show up).

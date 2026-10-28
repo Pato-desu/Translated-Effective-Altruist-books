@@ -26,6 +26,8 @@
 | **The Scout Mindset** | Julia Galef | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Galef%20-%20The%20Scout%20Mindset.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
 | **The Most Important Century**（Cold Takes 系列） | Holden Karnofsky | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Most%20important%20century.epub) | 由 Claude 根据该博客系列的 PDF 文本翻译。仍有少量 PDF 断行残留。 |
 | **CFAR Handbook** (2021) | Center for Applied Rationality | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/CFAR_Handbook_2021.epub) | 由 Claude 根据 PDF 文本翻译。仍有部分 PDF 页眉和表格版式残留。 |
+| **Mapping the Political Economy of Reinforcement Learning Systems**（白皮书） | Thomas Krendl Gilbert | 西班牙语 | [TXT](Espa%C3%B1ol/archive/mapping-political-economy-reinforcement-learning-systems-case-autonomous-vehicles.txt) | 纯文本，与存档一致（保存的网页，含菜单）。 |
+| **Synthetic fat from petroleum as a resilient food for global catastrophes**（论文） | J. B. García Martínez, K. A. Alvarado, D. C. Denkenberger | 西班牙语 | [TXT](Espa%C3%B1ol/archive/synthetic.pdf.txt) | PDF 转出的纯文本；参考文献末尾缺失。 |
 | **The Most Good You Can Do** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Singer%20-%20Most%20Good%20You%20Can%20Do.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
 | **Avoiding the Worst** | Tobias Baumann | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/baumann-avoiding-the-worst.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
 | **The Hedonistic Imperative** | David Pearce | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/hedonistic%20imperative.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
