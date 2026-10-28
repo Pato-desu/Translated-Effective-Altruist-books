@@ -119,7 +119,7 @@
   - Progress 2026-10-28: Most important century done (49/49, `Español/archive/Most important century.epub`). CFAR Handbook prepared and done in the same run (58/58, `Español/archive/CFAR_Handbook_2021.epub`, passes `check`, 9 back-link warnings from the PDF notes). Every text PDF in `inbox/Main Content/book pdfs/Core EA/` is now done; Life You Can Save stays skipped (scanned). Pass the prepared Markdown as `<book>` to `epub.py` and the PDF to `archive.py finish`. pip also needs `cffi cryptography`.
 - [ ] **M4.4 Non-EA stuff, then the rest of Main content, in QUEUE.md order** · 2h per run
   - **Done:** Report: QUEUE.md shows progress.
-- [ ] **M4.5 Quality sample and repair as M3.4 and M3.5, README rows** · 1.5h
+- [x] **M4.5 Quality sample and repair as M3.4 and M3.5, README rows** · 1.5h
   - **Done:** Report: quality report for the archive items done so far.
   - Progress 2026-10-28: root cause of the `[^` debris found: some PDFs emit a raw NUL for unmapped glyphs, which clashed with pdfread's note sentinel. `pdfread._fix_nul` maps NUL between lower-case letters to the "tt" ligature (Baumann: matters, attention, https) and drops it elsewhere (Galef small-caps chapter openings, not recoverable without OCR). Baumann and Galef re-extracted and re-translated; both EPUBs pass `check` with 0 `[^` left. Quality report `reports/quality-archive-es.md` (Sonnet, 2 batches per book): good overall, one meaning error (Hedonistic Imperative "pharmacotherapies", fixed) and reader address in tú in CFAR, Galef, Singer and SFE: 43 batches re-translated in usted and TRANSLATE.md now says so for workbook "you". `archive.finish` strips leftover `(cid:N)` codes ((cid:129) becomes a bullet). All 10 archive EPUBs rebuilt and pass `check`.
 
