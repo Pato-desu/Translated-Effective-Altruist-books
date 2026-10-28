@@ -126,7 +126,7 @@
 
 - [x] **M4.6 Drive API reader, originals published (owner request 2026-10-28, [D17], [D18])** · 1.5h
   - **Done:** Test: `tests/test_drive.py` (fake HTTP: tree listing, download into `inbox/<Drive path>/`, Docs exported as text, the key never in a URL or error) and `tests/test_readme.py` (every file in `English, Original/` linked in all three READMEs); 14 translated originals moved from `inbox/` to `English, Original/archive/`; `inbox/` git-ignored.
-  - Evidence 2026-10-28: `scripts/drive.py check|list|fetch`, `archive.finish` keeps the original, `config.resolve_book` searches subfolders; 138 tests pass. The key was added after this session started, so the first live call is M4.7.
+  - Evidence 2026-10-28: `scripts/drive.py check|list|fetch`, `archive.finish` keeps the original, `config.resolve_book` searches subfolders; 137 tests pass. The key was added after this session started, so the first live call is M4.7.
 - [ ] **M4.7 First run with the key: check, map the archive, fill QUEUE.md** · 1.5h
   - **Done:** Report: `python scripts/drive.py check` passes; `drive.py list` of Main content mini, Non-EA and Main content (book pdfs first) saved to `work/drive-tree.tsv`; QUEUE.md expanded into file lines (short first, owner's folder order, [D9]/[D14]) with Drive ids and sizes; A Rationalist's Tale PDF fetched into `English, Original/archive/` and linked in the READMEs. If `check` fails (key missing or Drive API not enabled), the exact error goes to INBOX with the fix, and runs fall back to the connector.
 
