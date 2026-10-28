@@ -61,3 +61,22 @@ def test_pdf_becomes_epub(tmp_path):
 def test_strip_cid_keeps_bullets_drops_other_codes():
     import archive
     assert archive.strip_cid("(cid:129) uno (cid:3)dos") == "• uno dos"
+
+
+def test_finish_keeps_the_english_original(tmp_path):
+    src = tmp_path / "inbox" / "Main content mini" / "memo.txt"
+    src.parent.mkdir(parents=True)
+    src.write_text(TXT, encoding="utf-8")
+    run(src, tmp_path)
+    kept = tmp_path / "English, Original" / "archive" / "memo.txt"
+    assert kept.read_text(encoding="utf-8") == TXT
+    assert archive.keep_original(kept, tmp_path) == kept.resolve()     # already there: left in place
+
+
+def test_resolve_book_looks_in_subfolders(tmp_path):
+    f = tmp_path / "English, Original" / "archive" / "Some Book.pdf"
+    f.parent.mkdir(parents=True)
+    f.write_bytes(b"%PDF")
+    (tmp_path / "inbox").mkdir()
+    (tmp_path / "inbox" / "Some Book.pdf.part").write_bytes(b"half")
+    assert config.resolve_book("some book", tmp_path)[1] == f.resolve()

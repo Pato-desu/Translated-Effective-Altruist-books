@@ -59,7 +59,7 @@ def slugify(name: str) -> str:
 
 def resolve_book(book: str, root: Path = ROOT) -> tuple[str, Path]:
     """Return (slug, source path). `book` is a path, or part of a file name in
-    `English, Original/` or `inbox/` (case-insensitive)."""
+    `English, Original/` or `inbox/`, subfolders included (case-insensitive)."""
     p = Path(book)
     if p.is_file():
         return slugify(p.name), p.resolve()
@@ -70,7 +70,8 @@ def resolve_book(book: str, root: Path = ROOT) -> tuple[str, Path]:
     for d in (SOURCE_DIR, INBOX_DIR):
         folder = root / d
         if folder.is_dir():
-            hits += [f for f in sorted(folder.iterdir()) if f.is_file() and needle in f.name.lower()]
+            hits += [f for f in sorted(folder.rglob("*")) if f.is_file() and needle in f.name.lower()
+                     and not f.name.endswith(".part")]
     if len(hits) == 1:
         return slugify(hits[0].name), hits[0].resolve()
     if not hits:

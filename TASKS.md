@@ -9,7 +9,7 @@
 | M1 Prove the routes, publishing | 7 | 11 |
 | M2 Chinese first: The Precipice, What We Owe the Future | 8 | 18 |
 | M3 Finish Doing Good Better, quality, README | 8 | 13 |
-| M4 Drive archive into Spanish, by QUEUE.md (release 2 proposal) | 5 | 8 |
+| M4 Drive archive into Spanish, by QUEUE.md (release 2 proposal) | 7 | 11 |
 
 ## M0 — Foundation
 - [x] **M0.1 Scaffold (scripts/, requirements, pytest, config.py, .gitignore) and CLI skeleton** · 1h
@@ -119,10 +119,16 @@
   - Progress 2026-10-28: Most important century done (49/49, `Español/archive/Most important century.epub`). CFAR Handbook prepared and done in the same run (58/58, `Español/archive/CFAR_Handbook_2021.epub`, passes `check`, 9 back-link warnings from the PDF notes). Every text PDF in `inbox/Main Content/book pdfs/Core EA/` is now done; Life You Can Save stays skipped (scanned). Pass the prepared Markdown as `<book>` to `epub.py` and the PDF to `archive.py finish`. pip also needs `cffi cryptography`.
 - [ ] **M4.4 Non-EA stuff, then the rest of Main content, in QUEUE.md order** · 2h per run
   - **Done:** Report: QUEUE.md shows progress.
-  - Progress 2026-10-28 (second run): the owner opened the Non-EA and Main content folders in Drive. Connector limits found: `download_file_content` refuses files over 10 MB and a 6.5 MB PDF already breaks the connection; `read_file_content` returns Drive's own text of a PDF (clean, ligatures need fixing) but stops after about 65-90 pages. Non-EA: every visible file is a 12-71 MB survival PDF (or a blank placeholder), so nothing fits. Main content: A Rationalist's Tale (LessWrong) done via the text reader (post only, cleaned by hand into `work/a-rationalist-s-tale/`, 2/2 batches, EPUB passes `check`); Mill's Utilitarianism skipped (truncated text). Books need owner drops into `inbox/`.
+  - Progress 2026-10-28 (second run): the owner opened the Non-EA and Main content folders in Drive. Connector limits found: `download_file_content` refuses files over 10 MB and a 6.5 MB PDF already breaks the connection; `read_file_content` returns Drive's own text of a PDF (clean, ligatures need fixing) but stops after about 65-90 pages. Non-EA: every visible file is a 12-71 MB survival PDF (or a blank placeholder), so nothing fits. Main content: A Rationalist's Tale (LessWrong) done via the text reader (post only, cleaned by hand into `work/a-rationalist-s-tale/`, 2/2 batches, EPUB passes `check`); Mill's Utilitarianism skipped (truncated text). Books need owner drops into `inbox/`. 2026-10-28 (owner session): replaced by the Drive API key ([D17], M4.6/M4.7); no more drops needed.
 - [x] **M4.5 Quality sample and repair as M3.4 and M3.5, README rows** · 1.5h
   - **Done:** Report: quality report for the archive items done so far.
   - Progress 2026-10-28: root cause of the `[^` debris found: some PDFs emit a raw NUL for unmapped glyphs, which clashed with pdfread's note sentinel. `pdfread._fix_nul` maps NUL between lower-case letters to the "tt" ligature (Baumann: matters, attention, https) and drops it elsewhere (Galef small-caps chapter openings, not recoverable without OCR). Baumann and Galef re-extracted and re-translated; both EPUBs pass `check` with 0 `[^` left. Quality report `reports/quality-archive-es.md` (Sonnet, 2 batches per book): good overall, one meaning error (Hedonistic Imperative "pharmacotherapies", fixed) and reader address in tú in CFAR, Galef, Singer and SFE: 43 batches re-translated in usted and TRANSLATE.md now says so for workbook "you". `archive.finish` strips leftover `(cid:N)` codes ((cid:129) becomes a bullet). All 10 archive EPUBs rebuilt and pass `check`.
+
+- [x] **M4.6 Drive API reader, originals published (owner request 2026-10-28, [D17])** · 1.5h
+  - **Done:** Test: `tests/test_drive.py` (fake HTTP: tree listing, download into `inbox/<Drive path>/`, Docs exported as text, the key never in a URL or error) and `tests/test_readme.py` (every file in `English, Original/` linked in all three READMEs); 14 translated originals moved from `inbox/` to `English, Original/archive/`; `inbox/` git-ignored.
+  - Evidence 2026-10-28: `scripts/drive.py check|list|fetch`, `archive.finish` keeps the original, `config.resolve_book` searches subfolders; 138 tests pass. The key was added after this session started, so the first live call is M4.7.
+- [ ] **M4.7 First run with the key: check, map the archive, fill QUEUE.md** · 1.5h
+  - **Done:** Report: `python scripts/drive.py check` passes; `drive.py list` of Main content mini, Non-EA and Main content (book pdfs first) saved to `work/drive-tree.tsv`; QUEUE.md expanded into file lines (short first, owner's folder order, [D9]/[D14]) with Drive ids and sizes; A Rationalist's Tale PDF fetched into `English, Original/archive/` and linked in the READMEs. If `check` fails (key missing or Drive API not enabled), the exact error goes to INBOX with the fix, and runs fall back to the connector.
 
 ## Blocked (owner)
 ## Stuck

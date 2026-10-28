@@ -8,7 +8,7 @@ Status (2026-10-21, build 2 of the studio run): M1 reviewed, M2 tooling and Span
 ## Waiting for you
 D1 (Spanish variant), D2 (how Claude translates), D6 (licences), D13 (Simplified Chinese, who checks Chinese quality), D15 (one EPUB per book, PDF as a bonus): defaults applied, review at the next gate.
 ## Owner to-do
-- Drop archive books into `inbox/` (~5 min per batch of files): thanks for opening the folders; the connector now lists them, but it can only fetch files of a few MB (a 6.5 MB PDF already breaks it) and its text reader stops after about 70 pages. So whole books need a drop: put them in `projects/ea-books-translation/inbox/<Drive folder path>/` and push (or upload in GitHub). Next in the owner's order: `Main content/book pdfs/Philosophy/Utilitarianism.pdf` (Mill), then the Non-EA survival PDFs (`Survive! A guide to survival in any situation.pdf`, `FEMA nuclear guide 2022.pdf`, `2002 USG Survival.pdf`, `Nuclear war survival.pdf`). Opening more Main content subfolders (LessWrong top posts, EA Forum top posts, 80000 Hours, ...) also helps: short posts under ~70 pages come through the connector. Unblocks M4.3/M4.4.
+- None for the archive: the Drive API key is in the cloud environment (2026-10-28, [D17]); runs fetch every file themselves.
 - Optional: a text copy or OCR of `Singer - Life You Can Save.pdf` (scanned, no text layer) into `inbox/` (~5 min).
 ## Owner checks (optional)
 ## Decisions taken (for review)
@@ -35,6 +35,7 @@ D3, D4, D5, D7, D8, D9, D10, D11 (owner: push to main), D12, D14: see DECISIONS.
 - Next: M4 (Drive archive to Spanish) starts with M4.1.
 
 ## Feedback log
+- 2026-10-28 (owner session): opening the Drive folders was not enough (the connector lists only files the owner opened, and caps downloads at ~10 MB). The owner added `GOOGLE_DRIVE_API_KEY` to the cloud environment: `scripts/drive.py` reads the archive directly ([D17], M4.6). Owner also asked that English originals be published like the translations: 14 originals moved from `inbox/` to `English, Original/archive/`, README tables got an Original column, `inbox/` is now a git-ignored download cache. Gate ended; next run does M4.7 (first live call, map the archive into QUEUE.md) and then M4.3/M4.4.
 - 2026-10-22: owner said "D13 go" in session: Chinese translations of Precipice and WWOTF go ahead and publish. Precipice split into 76 batches (work/precipice/zh, source work/precipice/precipice.md from pdfread); Gemini route 26/76 passed QA after the 40-attempt run cap. Next run: `epub.py begin` then `translate_gemini.py run work/precipice/precipice.md zh --limit 40`, then mdepub, then WWOTF.
 - 2026-10-22 (afternoon): Precipice zh 63/76 batches passed QA via haiku subagents; run cap (40) reached. Next run: `epub.py begin`, retry batches 62, 68, 70, 74 (glossary and punctuation errors), then 9 pending, then mdepub.
 - 2026-10-22 (evening): Precipice zh 76/76 passed QA, EPUB built.

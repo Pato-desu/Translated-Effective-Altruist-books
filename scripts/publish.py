@@ -31,7 +31,7 @@ PUBLIC_GLOBS = ["glossary.*.tsv", "*.epub"]          # matched at the top level 
 EXCLUDE_NAMES = {"__pycache__", ".DS_Store", "Thumbs.db"}
 EXCLUDE_GLOBS = ["*.tmp", "*.pyc", ".*"]
 MAX_BYTES = 95 * 1024 * 1024                        # GitHub refuses files over 100 MB
-SECRET_ENV = ["GEMINI_API_KEY_TRANSLATIONS", "BUTLER_API_KEY", "GEMINI_API_KEY_ALIEN_LIES", "GEMINI_API_KEY_DECIMULATIONS"]
+SECRET_ENV = ["GEMINI_API_KEY_TRANSLATIONS", "GOOGLE_DRIVE_API_KEY", "DRIVE_API_KEY", "BUTLER_API_KEY", "GEMINI_API_KEY_ALIEN_LIES", "GEMINI_API_KEY_DECIMULATIONS"]
 SECRET_PATTERNS = [
     re.compile(rb"AIza[0-9A-Za-z_\-]{35}"),                  # Google API key
     re.compile(rb"(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-]{32,}"),                  # generic secret key

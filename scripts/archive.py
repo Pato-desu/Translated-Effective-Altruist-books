@@ -6,11 +6,13 @@
 Between the two, translate as for any book: `epub.py split|begin|next-batches|collect|qa <prepared file> <lang>`.
 Text, HTML and Markdown stay in their format ([D12]); a PDF is read as text into Markdown chapters and the
 published result is one EPUB ([D12], [D15]). Scanned PDFs are refused by pdfread and skipped in QUEUE.md.
+`finish` also keeps the English original in `English, Original/archive/`, which is published with the translations.
 """
 from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -60,6 +62,20 @@ def strip_cid(md: str) -> str:
     return re.sub(r"\(cid:\d+\)", "", md.replace("(cid:129)", "•"))
 
 
+def keep_original(src: Path, root: Path = config.ROOT) -> Path:
+    """Copy the English original into `English, Original/archive/` (published like the translations).
+    A file already under `English, Original/` stays where it is."""
+    src = Path(src).resolve()
+    originals = (root / config.SOURCE_DIR).resolve()
+    if originals in src.parents:
+        return src
+    dst = originals / "archive" / src.name
+    if not (dst.is_file() and dst.stat().st_size == src.stat().st_size):
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+    return dst
+
+
 def finish(src: Path, lang: str, root: Path = config.ROOT, *, force: bool = False, allow_missing: bool = False) -> Path:
     """Merge the translated batches of the prepared file and write the final file (an EPUB for a PDF)."""
     src = Path(src)
@@ -72,6 +88,7 @@ def finish(src: Path, lang: str, root: Path = config.ROOT, *, force: bool = Fals
     if src.suffix.lower() != ".pdf":
         batches.merge_source(prepared, wdir, lang, out, force=force, allow_missing=allow_missing,
                              glossary_path=gl, accept_ids=accept)
+        keep_original(src, root)
         return out
     if out.exists() and not force:
         raise segment.MergeError(f"{out} exists; use --force to overwrite")
@@ -79,6 +96,7 @@ def finish(src: Path, lang: str, root: Path = config.ROOT, *, force: bool = Fals
     batches.merge_source(prepared, wdir, lang, translated, force=True, allow_missing=allow_missing,
                          glossary_path=gl, accept_ids=accept)
     mdepub.build(strip_cid(translated.read_text(encoding="utf-8")), out, config.lang_cfg(lang)["tag"])
+    keep_original(src, root)
     return out
 
 
