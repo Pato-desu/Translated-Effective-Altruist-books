@@ -299,6 +299,33 @@
 | **picturesaudionotes-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique** | givewell | 英语 | [TXT](English%2C%20Original/archive/picturesaudionotes-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **unitus-and-room-for-more-funding** | givewell | 英语 | [TXT](English%2C%20Original/archive/unitus-and-room-for-more-funding.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **haiti-room-for-more-funding-at-the-organization-level-not-enough-information** | givewell | 英语 | [TXT](English%2C%20Original/archive/haiti-room-for-more-funding-at-the-organization-level-not-enough-information.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **80000 Hours 31** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/80000%20Hours%2031.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **unitus** | givewell | 英语 | [TXT](English%2C%20Original/archive/unitus.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **slow-spending** | givewell | 英语 | [TXT](English%2C%20Original/archive/slow-spending.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **haiti-earthquake-relief-seems-less-cost-effective-than-everyday-international-aid** | givewell | 英语 | [TXT](English%2C%20Original/archive/haiti-earthquake-relief-seems-less-cost-effective-than-everyday-international-aid.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **review-of-due-diligence-by-david-roodman** | givewell | 英语 | [TXT](English%2C%20Original/archive/review-of-due-diligence-by-david-roodman.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **assessing-disaster-relief-organizations** | givewell | 英语 | [TXT](English%2C%20Original/archive/assessing-disaster-relief-organizations.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **guest-post-from-john-beale-at-villagereach** | givewell | 英语 | [TXT](English%2C%20Original/archive/guest-post-from-john-beale-at-villagereach.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-gates-foundations-grant-for-japan-relief** | givewell | 英语 | [TXT](English%2C%20Original/archive/the-gates-foundations-grant-for-japan-relief.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **thoughts-on-moonshine-or-the-kids** | givewell | 英语 | [TXT](English%2C%20Original/archive/thoughts-on-moonshine-or-the-kids.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **global-fund-best-failure-disclosure-weve-seen-yet** | givewell | 英语 | [TXT](English%2C%20Original/archive/global-fund-best-failure-disclosure-weve-seen-yet.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **strategic-cause-selection** | givewell | 英语 | [TXT](English%2C%20Original/archive/strategic-cause-selection.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **accountability-in-philanthropy** | givewell | 英语 | [TXT](English%2C%20Original/archive/accountability-in-philanthropy.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **health-system-strengthening-sustainability-accountability** | givewell | 英语 | [TXT](English%2C%20Original/archive/health-system-strengthening-sustainability-accountability.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **deciding-between-two-outstanding-charities** | givewell | 英语 | [TXT](English%2C%20Original/archive/deciding-between-two-outstanding-charities.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **how-to-help-givewell** | givewell | 英语 | [TXT](English%2C%20Original/archive/how-to-help-givewell.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **haiti-earthquake-donations** | givewell | 英语 | [TXT](English%2C%20Original/archive/haiti-earthquake-donations.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **new-evidence-that-cleaner-water-less-diarrhea** | givewell | 英语 | [TXT](English%2C%20Original/archive/new-evidence-that-cleaner-water-less-diarrhea.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **self-evaluation-givewell-as-a-donor-resource-2** | givewell | 英语 | [TXT](English%2C%20Original/archive/self-evaluation-givewell-as-a-donor-resource-2.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **can-choosing-the-right-charity-double-your-impact** | givewell | 英语 | [TXT](English%2C%20Original/archive/can-choosing-the-right-charity-double-your-impact.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **why-givewell-labs** | givewell | 英语 | [TXT](English%2C%20Original/archive/why-givewell-labs.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewell-annual-review-for-2012-details-on-givewells-money-moved-and-web-traffic** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewell-annual-review-for-2012-details-on-givewells-money-moved-and-web-traffic.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **japan-earthquaketsunami-disaster-relief-donations** | givewell | 英语 | [TXT](English%2C%20Original/archive/japan-earthquaketsunami-disaster-relief-donations.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **how-much-money-has-been-given-for-haiti-earthquake-relief-putting-the-numbers-in-perspective** | givewell | 英语 | [TXT](English%2C%20Original/archive/how-much-money-has-been-given-for-haiti-earthquake-relief-putting-the-numbers-in-perspective.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **self-evaluation-givewell-as-a-project** | givewell | 英语 | [TXT](English%2C%20Original/archive/self-evaluation-givewell-as-a-project.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **self-evaluation-givewell-as-a-donor-resource** | givewell | 英语 | [TXT](English%2C%20Original/archive/self-evaluation-givewell-as-a-donor-resource.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **singularity-summit** | givewell | 英语 | [TXT](English%2C%20Original/archive/singularity-summit.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **philanthropy-vouchers** | givewell | 英语 | [TXT](English%2C%20Original/archive/philanthropy-vouchers.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -577,6 +604,33 @@
 | **picturesaudionotes-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/picturesaudionotes-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **unitus-and-room-for-more-funding** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/unitus-and-room-for-more-funding.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **haiti-room-for-more-funding-at-the-organization-level-not-enough-information** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/haiti-room-for-more-funding-at-the-organization-level-not-enough-information.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **80000 Hours 31** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/80000%20Hours%2031.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **unitus** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/unitus.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **slow-spending** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/slow-spending.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **haiti-earthquake-relief-seems-less-cost-effective-than-everyday-international-aid** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/haiti-earthquake-relief-seems-less-cost-effective-than-everyday-international-aid.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **review-of-due-diligence-by-david-roodman** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/review-of-due-diligence-by-david-roodman.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **assessing-disaster-relief-organizations** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/assessing-disaster-relief-organizations.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **guest-post-from-john-beale-at-villagereach** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/guest-post-from-john-beale-at-villagereach.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-gates-foundations-grant-for-japan-relief** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-gates-foundations-grant-for-japan-relief.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **thoughts-on-moonshine-or-the-kids** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/thoughts-on-moonshine-or-the-kids.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **global-fund-best-failure-disclosure-weve-seen-yet** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/global-fund-best-failure-disclosure-weve-seen-yet.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **strategic-cause-selection** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/strategic-cause-selection.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **accountability-in-philanthropy** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/accountability-in-philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **health-system-strengthening-sustainability-accountability** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/health-system-strengthening-sustainability-accountability.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **deciding-between-two-outstanding-charities** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/deciding-between-two-outstanding-charities.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **how-to-help-givewell** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-to-help-givewell.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **haiti-earthquake-donations** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/haiti-earthquake-donations.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **new-evidence-that-cleaner-water-less-diarrhea** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/new-evidence-that-cleaner-water-less-diarrhea.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **self-evaluation-givewell-as-a-donor-resource-2** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/self-evaluation-givewell-as-a-donor-resource-2.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **can-choosing-the-right-charity-double-your-impact** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/can-choosing-the-right-charity-double-your-impact.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **why-givewell-labs** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/why-givewell-labs.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewell-annual-review-for-2012-details-on-givewells-money-moved-and-web-traffic** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewell-annual-review-for-2012-details-on-givewells-money-moved-and-web-traffic.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **japan-earthquaketsunami-disaster-relief-donations** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/japan-earthquaketsunami-disaster-relief-donations.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **how-much-money-has-been-given-for-haiti-earthquake-relief-putting-the-numbers-in-perspective** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-much-money-has-been-given-for-haiti-earthquake-relief-putting-the-numbers-in-perspective.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **self-evaluation-givewell-as-a-project** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/self-evaluation-givewell-as-a-project.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **self-evaluation-givewell-as-a-donor-resource** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/self-evaluation-givewell-as-a-donor-resource.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **singularity-summit** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/singularity-summit.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **philanthropy-vouchers** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/philanthropy-vouchers.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 

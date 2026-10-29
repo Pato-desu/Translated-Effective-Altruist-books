@@ -216,7 +216,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 80000 Hours / All the best advice we could find on how to get a job - 80,000 Hours.txt · 1zfJZgWdW90rWmj9t-uUn6ye0wyFwWZS9 · 28 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/All the best advice we could find on how to get a job - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / 64.txt · 1iAB3cerSyloD7GucFl-7G9l29uslq0Et · 28 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/80000 Hours 64.txt`)
 - [x] es · 80000 Hours / 38.txt · 1V52UHtVpRwXydtrC-YR_TxVGjfw1IqRv · 30 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/80000 Hours 38.txt`)
-- [ ] es · 80000 Hours / 31.txt · 1s2BtLZ-dOrxkMlFTle-cbqf_ZTRvU7w1 · 33 KB · txt
+- [x] es · 80000 Hours / 31.txt · 1s2BtLZ-dOrxkMlFTle-cbqf_ZTRvU7w1 · 33 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/80000 Hours 31.txt`)
 - [x] es · 80000 Hours / 28.txt · 1JDuyHRgmUc0QzDscC5_pHKuxl5-H3u0k · 36 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/80000 Hours 28.txt`)
 - [x] es · 80000 Hours / 67.txt · 1aIpNO5Jy-fxVz2-egqA_X0wQJ7kYy1O7 · 40 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/80000 Hours 67.txt`)
 - [x] es · 80000 Hours / 65.txt · 1GFQTaVGaWO5TFCnjOPXzceSRuIaf2zx0 · 44 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/80000 Hours 65.txt`)
@@ -260,7 +260,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / blog-design.txt · 1sD22cXDFn2vBphW6IsNcv1X593xHQMRW · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/blog-design.txt`)
 - [x] es · givewell / picturesaudionotes-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique.txt · 1YdtWAjL0k8m0Xf29oW_buQOkCT2q2ueA · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/picturesaudionotes-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique.txt`)
 - [x] es · givewell / joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst.txt · 1qrON4YiuvZ8M6hf8rMXuQJBUEmXVfuQP · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst.txt`)
-- [ ] es · givewell / unitus.txt · 1y6zmdKVzzjKXxQTb7GZy9tlOuOYQE4D- · 6 KB · txt
+- [x] es · givewell / unitus.txt · 1y6zmdKVzzjKXxQTb7GZy9tlOuOYQE4D- · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/unitus.txt`)
 - [x] es · givewell / the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure.txt · 1GmwjpkiZoI3BRe4XKqs_-3QZ1DgBo2wR · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure.txt`)
 - [x] es · givewell / economic-empowerment-grants-awarded.txt · 1PbWDNi-U7AEi4DsUVy0gO-BsWswjsDKG · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/economic-empowerment-grants-awarded.txt`)
 - [x] es · givewell / update-on-givewell_E2_80_99s-web-traffic-money-moved-q1-2012.txt · 1bSl_4ctLWJ-g12Vv7RL7TqkqPzJTvXzk · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/update-on-givewell_E2_80_99s-web-traffic-money-moved-q1-2012.txt`)
@@ -279,7 +279,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / kiva-suspends-partnership-with-large-criticized-partner-lapo.txt · 1mES7gQcBTwBED1re98PWsstaZXUrNSXE · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/kiva-suspends-partnership-with-large-criticized-partner-lapo.txt`)
 - [x] es · givewell / update-on-givewells-web-traffic-money-moved-q1-2011.txt · 1sLDetFGKkmWcQBpiqA_l-D1nEO6TO_WM · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/update-on-givewells-web-traffic-money-moved-q1-2011.txt`)
 - [x] es · givewell / takeaction-guidestar.txt · 1tHZQPfIUCJdUrP9m1fDP_atje5J_1bvu · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/takeaction-guidestar.txt`)
-- [ ] es · givewell / slow-spending.txt · 1EFnK7putNc2IjfgyzhPLGzn-IbP_e1p0 · 8 KB · txt
+- [x] es · givewell / slow-spending.txt · 1EFnK7putNc2IjfgyzhPLGzn-IbP_e1p0 · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/slow-spending.txt`)
 - [x] es · givewell / recent-conversation-with-bill-easterly.txt · 1juyrAnpIXlHyNRG3l6wE60d4hV7ut3HK · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/recent-conversation-with-bill-easterly.txt`)
 - [x] es · givewell / givewell-will-be-moving-to-mumbai-india-for-3-months.txt · 1Q6E7wafIAUeVFC6T4FUZUwnZZFgKPSfH · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/givewell-will-be-moving-to-mumbai-india-for-3-months.txt`)
 - [x] es · givewell / kipp-houston-update.txt · 1lvEOWm2hje7JO-DndEpr0l2Wvi1CcT-4 · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/kipp-houston-update.txt`)
@@ -292,34 +292,34 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / against-promise-neighborhoods.txt · 1kb0xKaUI0zHIKe-V-HKK8Yv2K7Mb4SyX · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/against-promise-neighborhoods.txt`)
 - [x] es · givewell / economic-empowerment-grant-mistakes-lessons-learned-and-steps-taken.txt · 1Z-38oQH_hstDw0hIPEPflWsebekXgGs- · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/economic-empowerment-grant-mistakes-lessons-learned-and-steps-taken.txt`)
 - [x] es · givewell / givewells-plan-for-2012-top-level-priorities.txt · 1LOLY-gUOOF2uiPz1EQ33brtqKQfpQFWV · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewells-plan-for-2012-top-level-priorities.txt`)
-- [ ] es · givewell / haiti-earthquake-relief-seems-less-cost-effective-than-everyday-international-aid.txt · 1_hVDacWkcbvVovd8VAQtQ4JDZZAU4FSL · 9 KB · txt
+- [x] es · givewell / haiti-earthquake-relief-seems-less-cost-effective-than-everyday-international-aid.txt · 1_hVDacWkcbvVovd8VAQtQ4JDZZAU4FSL · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/haiti-earthquake-relief-seems-less-cost-effective-than-everyday-international-aid.txt`)
 - [x] es · givewell / elies-general-notes-from-living-in-india.txt · 1Q_IemogVZ8C2VGqVT926JwgW3EgPQoYc · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/elies-general-notes-from-living-in-india.txt`)
-- [ ] es · givewell / review-of-due-diligence-by-david-roodman.txt · 1SBjf2t9YwnizxWqCfFMibSe1YYhdtrAK · 9 KB · txt
+- [x] es · givewell / review-of-due-diligence-by-david-roodman.txt · 1SBjf2t9YwnizxWqCfFMibSe1YYhdtrAK · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/review-of-due-diligence-by-david-roodman.txt`)
 - [x] es · givewell / how-much-time-do-charities-spend-participating-in-givewells-process.txt · 1v8Mn2YGOWzvyl6DvrVyi16VlFPNYJCr3 · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-much-time-do-charities-spend-participating-in-givewells-process.txt`)
 - [x] es · givewell / givewells-progress-in-2011.txt · 1c9kDKB5mFqSJWTzkjwjn0EmcpXsdbcqs · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewells-progress-in-2011.txt`)
-- [ ] es · givewell / assessing-disaster-relief-organizations.txt · 1JcG2JPtGm07J1uL4WbmIkDl7H3L3V0Ev · 9 KB · txt
-- [ ] es · givewell / guest-post-from-john-beale-at-villagereach.txt · 17i1FQppYVeO5Vqh8kRa4n7LbK8tbuwhb · 10 KB · txt
+- [x] es · givewell / assessing-disaster-relief-organizations.txt · 1JcG2JPtGm07J1uL4WbmIkDl7H3L3V0Ev · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/assessing-disaster-relief-organizations.txt`)
+- [x] es · givewell / guest-post-from-john-beale-at-villagereach.txt · 17i1FQppYVeO5Vqh8kRa4n7LbK8tbuwhb · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/guest-post-from-john-beale-at-villagereach.txt`)
 - [ ] es · givewell / new-content-new-research-report-new-ratings-system-diy-guide-and-self-evaluation.txt · 13IuBiP8YjerFdPwxdw1DZ-f8HJLfz4x8 · 10 KB · txt
-- [ ] es · givewell / the-gates-foundations-grant-for-japan-relief.txt · 15h87iC6g6Q03LZOCs9zRbFFQaLRsFikF · 10 KB · txt
+- [x] es · givewell / the-gates-foundations-grant-for-japan-relief.txt · 15h87iC6g6Q03LZOCs9zRbFFQaLRsFikF · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/the-gates-foundations-grant-for-japan-relief.txt`)
 - [x] es · givewell / nurse-family-partnership-and-room-for-more-funding.txt · 1WMXMBqMjXMMSxdXI1THHwLu1CWelfHMO · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/nurse-family-partnership-and-room-for-more-funding.txt`)
 - [x] es · givewell / evaluating-givewell-by-finding-the-best-charity.txt · 17kXv_HEggyrV7cr5xN67cDx50wwyTyfX · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/evaluating-givewell-by-finding-the-best-charity.txt`)
 - [x] es · givewell / villagereach-update.txt · 1Eeivnq7MHQK9inIrHjT6w6uQLBHY3fSY · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/villagereach-update.txt`)
 - [x] es · givewell / psis-ratings-change.txt · 1qj6jKj6ebTf6rghOvsOwRfs8MamH8iTv · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/psis-ratings-change.txt`)
-- [ ] es · givewell / thoughts-on-moonshine-or-the-kids.txt · 1JtGQVkeK8uKViQ8GDW0zWvia_J4_i8Oi · 10 KB · txt
+- [x] es · givewell / thoughts-on-moonshine-or-the-kids.txt · 1JtGQVkeK8uKViQ8GDW0zWvia_J4_i8Oi · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/thoughts-on-moonshine-or-the-kids.txt`)
 - [x] es · givewell / 6-tips-for-giving-like-a-pro.txt · 10TftpNFm_EfLZaXlrt-_S9_uiEj567AU · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/6-tips-for-giving-like-a-pro.txt`)
 - [x] es · givewell / are-great-charities-made-or-born.txt · 1S87s-CvIW3oECpLUN8_KnQXxnYLfOJVj · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/are-great-charities-made-or-born.txt`)
 - [x] es · givewell / giving-to-givewells-recommended-charities-helps-givewell.txt · 1T_hzWlFwS6IWQxsUD4_YVCePu7gpqPXR · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/giving-to-givewells-recommended-charities-helps-givewell.txt`)
-- [ ] es · givewell / global-fund-best-failure-disclosure-weve-seen-yet.txt · 1vSmbDbuB5uwPzOg1rLrAO9Kk--UD5UZR · 10 KB · txt
+- [x] es · givewell / global-fund-best-failure-disclosure-weve-seen-yet.txt · 1vSmbDbuB5uwPzOg1rLrAO9Kk--UD5UZR · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/global-fund-best-failure-disclosure-weve-seen-yet.txt`)
 - [x] es · givewell / givewells-plan-top-level-priorities.txt · 1cRQNIJVAP8vFNhKeDdzhogWyNJKgiM0e · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewells-plan-top-level-priorities.txt`)
 - [x] es · givewell / update-on-the-against-malaria-foundation-our-current-1-ranked-charity.txt · 1nl4Y4qcswHaXgH1cgZiGQ12rk2XUALUY · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/update-on-the-against-malaria-foundation-our-current-1-ranked-charity.txt`)
 - [x] es · givewell / givewell-annual-review-details-on-givewells-money-moved-and-web-traffic.txt · 1nRccCAFULOzMR_Y0jp7DlA1V0nX9j_wQ · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewell-annual-review-details-on-givewells-money-moved-and-web-traffic.txt`)
 - [x] es · givewell / givewells-plan-specifics-of-research.txt · 1wvnVSOWBS5K4XKeJKWDckN8_DQxwes8N · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewells-plan-specifics-of-research.txt`)
-- [ ] es · givewell / strategic-cause-selection.txt · 1gkNArQc82n5624zRsIJ_CEAw-LNgWAkS · 10 KB · txt
-- [ ] es · givewell / accountability-in-philanthropy.txt · 1PDs5fUQWoscyrT8gI2sQkFM-XdymfW5M · 10 KB · txt
-- [ ] es · givewell / health-system-strengthening-sustainability-accountability.txt · 1S4oogz_1msEQ0G6cNnjfP4PFPoIgv0QV · 11 KB · txt
+- [x] es · givewell / strategic-cause-selection.txt · 1gkNArQc82n5624zRsIJ_CEAw-LNgWAkS · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/strategic-cause-selection.txt`)
+- [x] es · givewell / accountability-in-philanthropy.txt · 1PDs5fUQWoscyrT8gI2sQkFM-XdymfW5M · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/accountability-in-philanthropy.txt`)
+- [x] es · givewell / health-system-strengthening-sustainability-accountability.txt · 1S4oogz_1msEQ0G6cNnjfP4PFPoIgv0QV · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/health-system-strengthening-sustainability-accountability.txt`)
 - [x] es · givewell / after-extraordinary-and-unorthodox-comes-the-valley-of-death.txt · 1ezppEIIevXafabIzNBelvsQ0C1PvAqxb · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/after-extraordinary-and-unorthodox-comes-the-valley-of-death.txt`)
 - [x] es · givewell / our-advice-re-donations-for-pakistan-flood.txt · 1dqKWw1yrihKuS7nazHCSAdxA9ltGhpKt · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/our-advice-re-donations-for-pakistan-flood.txt`)
-- [ ] es · givewell / deciding-between-two-outstanding-charities.txt · 1OctSe-zfbm_1iEmb6P5QSExRhSmb28Zx · 11 KB · txt
+- [x] es · givewell / deciding-between-two-outstanding-charities.txt · 1OctSe-zfbm_1iEmb6P5QSExRhSmb28Zx · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/deciding-between-two-outstanding-charities.txt`)
 - [x] es · givewell / my-favorite-cause-for-individual-donors-global-health-and-nutrition.txt · 1WorsI4Fd1CUW-KVkJxK3r8soS1CFGN0l · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/my-favorite-cause-for-individual-donors-global-health-and-nutrition.txt`)
 - [x] es · givewell / a-good-volunteer-is-hard-to-find.txt · 1QuD504qxoP8AK2twrqKrQCMKfrr35EfV · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/a-good-volunteer-is-hard-to-find.txt`)
 - [x] es · givewell / near-term-grantmaking.txt · 1VlW5sUQuaTw0FrMeGtsoVsWK95ZQrYPR · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/near-term-grantmaking.txt`)
@@ -333,11 +333,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / announcing-givewell-labs.txt · 1vmSXYqVI2krHazFyREF4_-3m3vqhCnfs · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/announcing-givewell-labs.txt`)
 - [x] es · givewell / givewells-issues-log-villagereach-analysis.txt · 15uPoF2-tO2WQEB133sL31sDSzStyylN2 · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewells-issues-log-villagereach-analysis.txt`)
 - [x] es · givewell / revisiting-the-2011-japan-disaster-relief-effort.txt · 1YplFkEqDmdhQZXkXu3Y11g1R_OZUPOBT · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/revisiting-the-2011-japan-disaster-relief-effort.txt`)
-- [ ] es · givewell / how-to-help-givewell.txt · 1_OiZKo75YxwWOJdXuEyMr1s179YI4L4c · 12 KB · txt
+- [x] es · givewell / how-to-help-givewell.txt · 1_OiZKo75YxwWOJdXuEyMr1s179YI4L4c · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-to-help-givewell.txt`)
 - [x] es · givewell / new-research-and-recommendations-for-microfinance.txt · 11JO3xkP8dIK8KyFkSQwdAzTthP-3m7nG · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/new-research-and-recommendations-for-microfinance.txt`)
-- [ ] es · givewell / haiti-earthquake-donations.txt · 1UbzcPytBe70-T3GzhHSXamZEduI3Jv8- · 12 KB · txt
+- [x] es · givewell / haiti-earthquake-donations.txt · 1UbzcPytBe70-T3GzhHSXamZEduI3Jv8- · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/haiti-earthquake-donations.txt`)
 - [x] es · givewell / self-evaluation-givewell-as-a-project-3.txt · 1H-zktNy2BUJxS0V-vgSp7Z0ajQ7mvw1X · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/self-evaluation-givewell-as-a-project-3.txt`)
-- [ ] es · givewell / new-evidence-that-cleaner-water-less-diarrhea.txt · 19AtFORH7b3yaWCmoytUDZlZxXXlihhhO · 12 KB · txt
+- [x] es · givewell / new-evidence-that-cleaner-water-less-diarrhea.txt · 19AtFORH7b3yaWCmoytUDZlZxXXlihhhO · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/new-evidence-that-cleaner-water-less-diarrhea.txt`)
 - [x] es · givewell / more-on-the-microfinance-repayment-rate.txt · 1EwjA0EU_kIpLS6q2QAdvlio1pUBiUvy_ · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/more-on-the-microfinance-repayment-rate.txt`)
 - [x] es · givewell / thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-iii.txt · 1_m-NuXRnTZpDw6ShJwsSXzbXJ02GRnAK · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-iii.txt`)
 - [x] es · givewell / holdens-general-notes-from-living-in-india.txt · 12aC1CWKZ8EuuiOb4RKRxBgI-300FxH9N · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/holdens-general-notes-from-living-in-india.txt`)
@@ -346,15 +346,15 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / free-legal-services-helpful-or-harmful.txt · 1LZWO2VmPjsNtUEgkUM4YlnHlIR_LKrfD · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/free-legal-services-helpful-or-harmful.txt`)
 - [x] es · givewell / thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-i.txt · 1L6-I-UFux0mx0B6w8A1gdSZz4jwgqkBZ · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-i.txt`)
 - [x] es · givewell / why-we-should-expect-good-giving-to-be-hard.txt · 1INDc5eLPVVi9ma00xwMniMNTMXhGgCnC · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/why-we-should-expect-good-giving-to-be-hard.txt`)
-- [ ] es · givewell / self-evaluation-givewell-as-a-donor-resource-2.txt · 1DOMagcb-erOUcU3eWQhB8bvgV0wi2Xku · 13 KB · txt
-- [ ] es · givewell / can-choosing-the-right-charity-double-your-impact.txt · 1w6qwwz0EVfPjnj21yW9LC6_0P1eAZZZA · 13 KB · txt
-- [ ] es · givewell / why-givewell-labs.txt · 1Sbr0wO8hQowlppUsXrGzxKZimO8-0RPm · 13 KB · txt
-- [ ] es · givewell / givewell-annual-review-for-2012-details-on-givewells-money-moved-and-web-traffic.txt · 1OeeK4kGgD-l990NEpnHC1iZUhqkB-up6 · 13 KB · txt
+- [x] es · givewell / self-evaluation-givewell-as-a-donor-resource-2.txt · 1DOMagcb-erOUcU3eWQhB8bvgV0wi2Xku · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/self-evaluation-givewell-as-a-donor-resource-2.txt`)
+- [x] es · givewell / can-choosing-the-right-charity-double-your-impact.txt · 1w6qwwz0EVfPjnj21yW9LC6_0P1eAZZZA · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/can-choosing-the-right-charity-double-your-impact.txt`)
+- [x] es · givewell / why-givewell-labs.txt · 1Sbr0wO8hQowlppUsXrGzxKZimO8-0RPm · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/why-givewell-labs.txt`)
+- [x] es · givewell / givewell-annual-review-for-2012-details-on-givewells-money-moved-and-web-traffic.txt · 1OeeK4kGgD-l990NEpnHC1iZUhqkB-up6 · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewell-annual-review-for-2012-details-on-givewells-money-moved-and-web-traffic.txt`)
 - [x] es · givewell / self-evaluation-givewell-as-a-donor-resource-3.txt · 1at_mETQDzym9NDHLed0SGOGjpm9N8SdM · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/self-evaluation-givewell-as-a-donor-resource-3.txt`)
 - [x] es · givewell / needed-from-major-funders-more-great-organizations.txt · 1dS_5-trdUlq83W5L4y3Ttgy5djLFdsay · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/needed-from-major-funders-more-great-organizations.txt`)
 - [x] es · givewell / helping-farmers-is-harder-than-youve-heard.txt · 1Y1b3Rt1l7vlggN2a5qzOwa9R58czyR4c · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/helping-farmers-is-harder-than-youve-heard.txt`)
 - [x] es · givewell / recent-board-meeting-on-givewells-evolution.txt · 1Pkglr4cQ6qyE2L3XWIw9iV5qPSxPCFc4 · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/recent-board-meeting-on-givewells-evolution.txt`)
-- [ ] es · givewell / japan-earthquaketsunami-disaster-relief-donations.txt · 1tfe7W7cIINCrz82CYUY8EwDpYZ3S6xWJ · 15 KB · txt
+- [x] es · givewell / japan-earthquaketsunami-disaster-relief-donations.txt · 1tfe7W7cIINCrz82CYUY8EwDpYZ3S6xWJ · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/japan-earthquaketsunami-disaster-relief-donations.txt`)
 - [ ] es · givewell / more-than-good-intentions-by-dean-karlan-and-jacob-appel-our-review.txt · 1A69ppBvNvo3u_SCXz7aUR73ryOUdee2u · 15 KB · txt
 - [x] es · givewell / microfinances-failure-to-reach-the-poorest.txt · 18l0-1g8u0cIwhA6_R5QGWA9U0FGg55JY · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/microfinances-failure-to-reach-the-poorest.txt`)
 - [x] es · givewell / self-evaluation-givewell-as-a-project-2.txt · 1OasAcBu4EUUlw3kabz4VgpnkPzapWNX2 · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/self-evaluation-givewell-as-a-project-2.txt`)
@@ -365,12 +365,12 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / microfinance-and-cookstoves.txt · 1b7HOVW9Bl7W5oYTFNz-MkHXdoe9xhuIn · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/microfinance-and-cookstoves.txt`)
 - [ ] es · givewell / a-proposal-for-donors-interested-in-causescharities-we-havent-covered.txt · 16ZIcO_qedNO2QlDozqxnDkESHnKrZK4k · 16 KB · txt
 - [x] es · givewell / kipp-houston-has-a-14-million-dollar-shortfall-how-did-this-happen.txt · 12K4YBhaQ6abNT7PNNIsVGIK6inQytjS8 · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/kipp-houston-has-a-14-million-dollar-shortfall-how-did-this-happen.txt`)
-- [ ] es · givewell / how-much-money-has-been-given-for-haiti-earthquake-relief-putting-the-numbers-in-perspective.txt · 1CzQR4UDC_yHKkEgc2aEO-A9qa4lc5qQ6 · 16 KB · txt
+- [x] es · givewell / how-much-money-has-been-given-for-haiti-earthquake-relief-putting-the-numbers-in-perspective.txt · 1CzQR4UDC_yHKkEgc2aEO-A9qa4lc5qQ6 · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-much-money-has-been-given-for-haiti-earthquake-relief-putting-the-numbers-in-perspective.txt`)
 - [ ] es · givewell / update-on-givewells-plans-for-2013.txt · 1UMFRgbHkfh6YEVbt4msv5bc8LA7NN6uJ · 16 KB · txt
 - [ ] es · givewell / does-haiti-earthquake-relief-have-room-for-more-funding.txt · 1qbGgqG_2aMjb_CGVZ03cqvmdGbo6U1VI · 16 KB · txt
 - [x] es · givewell / more-errors-in-widely-cited-figures-the-case-of-mothers2mothers.txt · 1CL4swgdARb6jHm7law_XTGNhImqyn0wb · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/more-errors-in-widely-cited-figures-the-case-of-mothers2mothers.txt`)
-- [ ] es · givewell / self-evaluation-givewell-as-a-project.txt · 1aNQH3BkDlofjcpt5rRtcrLcjozhMgQZ- · 17 KB · txt
-- [ ] es · givewell / self-evaluation-givewell-as-a-donor-resource.txt · 1miGSar-ZNWlY-D4vjF8REmVZ3Q6F7wSR · 17 KB · txt
+- [x] es · givewell / self-evaluation-givewell-as-a-project.txt · 1aNQH3BkDlofjcpt5rRtcrLcjozhMgQZ- · 17 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/self-evaluation-givewell-as-a-project.txt`)
+- [x] es · givewell / self-evaluation-givewell-as-a-donor-resource.txt · 1miGSar-ZNWlY-D4vjF8REmVZ3Q6F7wSR · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/self-evaluation-givewell-as-a-donor-resource.txt`)
 - [x] es · givewell / thoughts-from-dharavi-tour.txt · 17fbYRd4vqHUAIjFKMd_BF7HnSfHqhR27 · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/thoughts-from-dharavi-tour.txt`)
 - [x] es · givewell / givewell-labs-our-criteria-for-giving-opportunities.txt · 1qI5o5IX-Ht3Z6UthWFnaToVEU-439xzq · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/givewell-labs-our-criteria-for-giving-opportunities.txt`)
 - [x] es · givewell / who-needs-in-kind-donations-more-the-recipients-or-the-givers.txt · 1DBn8n-2DwEcJwmS3fKMevJgsvbNMXbaD · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/who-needs-in-kind-donations-more-the-recipients-or-the-givers.txt`)
@@ -380,7 +380,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / why-i-didnt-give-to-the-schistosomiasis-control-initiative-last-year.txt · 1YN4_dq0cMm57M0E9nSHtiXb4VONwGraQ · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/why-i-didnt-give-to-the-schistosomiasis-control-initiative-last-year.txt`)
 - [ ] es · givewell / our-principles-for-assessing-evidence.txt · 1cEhPsPpXuUvFf9LbDa9z614JodM6LyXN · 19 KB · txt
 - [x] es · givewell / microfinance-interest-rates.txt · 1VDdfiKh3Fafi_3wCYSsUyzWA2AD1xHaO · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/microfinance-interest-rates.txt`)
-- [ ] es · givewell / singularity-summit.txt · 1lJ2kp0UnsQ0WxiyLaJTCzjaGR3eGbxel · 19 KB · txt
+- [x] es · givewell / singularity-summit.txt · 1lJ2kp0UnsQ0WxiyLaJTCzjaGR3eGbxel · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/singularity-summit.txt`)
 - [x] es · givewell / empowerment-and-catastrophic-risk.txt · 11XoAo9d-p9fG0pYH4bDuphCyHOLLntXW · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/empowerment-and-catastrophic-risk.txt`)
 - [x] es · givewell / philanthropys-success-stories.txt · 1chORDwBD_4btAVkmRF3T2ivjpmw9dUcw · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/philanthropys-success-stories.txt`)
 - [x] es · givewell / no-interest-rate-is-too-high.txt · 1lEONfPdA5F15ZM0wJvi-_UQx8W5u2j9y · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/no-interest-rate-is-too-high.txt`)
@@ -392,7 +392,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / the-best-charity-that-no-one-has-heard-of-response-roundup.txt · 1uA9lpO5mrh8IUdnFi5m2CFUMSAB4s6RQ · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/the-best-charity-that-no-one-has-heard-of-response-roundup.txt`)
 - [x] es · givewell / evaluating-people.txt · 1e7qRwoV_2N1T1G-Qga9urS47ur7qi2yN · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/evaluating-people.txt`)
 - [x] es · givewell / givewells-annual-self-evaluation-and-plan-a-big-picture-change-in-priorities.txt · 1Ja3-6DZH6n8La1CzrNhNW5-KuMceuNiT · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/givewells-annual-self-evaluation-and-plan-a-big-picture-change-in-priorities.txt`)
-- [ ] es · givewell / philanthropy-vouchers.txt · 1rMCvFT-w3voPKBOxFWuoHIdaWfmuUesh · 21 KB · txt
+- [x] es · givewell / philanthropy-vouchers.txt · 1rMCvFT-w3voPKBOxFWuoHIdaWfmuUesh · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/philanthropy-vouchers.txt`)
 - [x] es · givewell / neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world.txt · 1IBK1BNo_kTjEQMc0FPS2ckdfR6k5ET2V · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world.txt`)
 - [x] es · givewell / japan-update-41311.txt · 1XA_szhb5o9lgPkvWSFTInSgwfsGuiQql · 22 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/japan-update-41311.txt`)
 - [x] es · givewell / some-considerations-against-more-investment-in-cost-effectiveness-estimates.txt · 1ePVGhjbPKS8ZuaYesI75y7WY-YQ6jOX5 · 23 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/some-considerations-against-more-investment-in-cost-effectiveness-estimates.txt`)
