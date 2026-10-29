@@ -418,6 +418,29 @@
 | **how-to-present-statistics-to-donors-part-i-framing** | gwwc | 英语 | [TXT](English%2C%20Original/archive/how-to-present-statistics-to-donors-part-i-framing.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
 | **should-you-only-donate-to-one-charity** | gwwc | 英语 | [TXT](English%2C%20Original/archive/should-you-only-donate-to-one-charity.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
 | **migration-as-a-possible-way-of-helping-the-poor** | gwwc | 英语 | [TXT](English%2C%20Original/archive/migration-as-a-possible-way-of-helping-the-poor.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **cost-effectiveness-of-nets-vs-deworming-vs-cash-transfers** | givewell | 英语 | [TXT](English%2C%20Original/archive/cost-effectiveness-of-nets-vs-deworming-vs-cash-transfers.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **maximizing-cost-effectiveness-via-critical-inquiry** | givewell | 英语 | [TXT](English%2C%20Original/archive/maximizing-cost-effectiveness-via-critical-inquiry.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **update-on-how-to-help-japan-march-24** | givewell | 英语 | [TXT](English%2C%20Original/archive/update-on-how-to-help-japan-march-24.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **cost-effectiveness-estimates-inside-the-sausage-factory** | givewell | 英语 | [TXT](English%2C%20Original/archive/cost-effectiveness-estimates-inside-the-sausage-factory.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **animal-welfare-charities** | givewell | 英语 | [TXT](English%2C%20Original/archive/animal-welfare-charities.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **why-we-continue-to-recommend-the-against-malaria-foundation** | gwwc | 英语 | [TXT](English%2C%20Original/archive/why-we-continue-to-recommend-the-against-malaria-foundation.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **can-schistosomiasis-be-eliminated-lessons-coca-cola-and-other-stories** | gwwc | 英语 | [TXT](English%2C%20Original/archive/can-schistosomiasis-be-eliminated-lessons-coca-cola-and-other-stories.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-daly-illusion-part-i-comparing-improvements** | gwwc | 英语 | [TXT](English%2C%20Original/archive/the-daly-illusion-part-i-comparing-improvements.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **how-make-most-tax-deductibility-in-us** | gwwc | 英语 | [TXT](English%2C%20Original/archive/how-make-most-tax-deductibility-in-us.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **failures-foreign-aid-and-some-potential-solutions-part-2** | gwwc | 英语 | [TXT](English%2C%20Original/archive/failures-foreign-aid-and-some-potential-solutions-part-2.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **some-general-concerns-about-givewell** | gwwc | 英语 | [TXT](English%2C%20Original/archive/some-general-concerns-about-givewell.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **giving-what-we-cans-plans** | gwwc | 英语 | [TXT](English%2C%20Original/archive/giving-what-we-cans-plans.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **interview-with-givewell-should-we-be-funding-research** | gwwc | 英语 | [TXT](English%2C%20Original/archive/interview-with-givewell-should-we-be-funding-research.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **blindness-opportunity-effective-giving** | gwwc | 英语 | [TXT](English%2C%20Original/archive/blindness-opportunity-effective-giving.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **donating-in-face-corruption** | gwwc | 英语 | [TXT](English%2C%20Original/archive/donating-in-face-corruption.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewells-recommendation-of-givedirectly** | gwwc | 英语 | [TXT](English%2C%20Original/archive/givewells-recommendation-of-givedirectly.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **what-you-need-know-about-school-based-deworming-sci** | gwwc | 英语 | [TXT](English%2C%20Original/archive/what-you-need-know-about-school-based-deworming-sci.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **long-run-effects-microcredit-first-glimpse** | gwwc | 英语 | [TXT](English%2C%20Original/archive/long-run-effects-microcredit-first-glimpse.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **how-giving-games-can-spread-the-word-about-smarter-charity-choices-0** | gwwc | 英语 | [TXT](English%2C%20Original/archive/how-giving-games-can-spread-the-word-about-smarter-charity-choices-0.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **tax-efficient-giving-guide-uk-donors** | gwwc | 英语 | [TXT](English%2C%20Original/archive/tax-efficient-giving-guide-uk-donors.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **how-valuable-medical-research** | gwwc | 英语 | [TXT](English%2C%20Original/archive/how-valuable-medical-research.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **interview-with-the-world-health-organisation** | gwwc | 英语 | [TXT](English%2C%20Original/archive/interview-with-the-world-health-organisation.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewell-interview-on-causes-outside-global-health-givewell-labs-and-fundraising** | gwwc | 英语 | [TXT](English%2C%20Original/archive/givewell-interview-on-causes-outside-global-health-givewell-labs-and-fundraising.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -815,6 +838,29 @@
 | **how-to-present-statistics-to-donors-part-i-framing** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-to-present-statistics-to-donors-part-i-framing.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **should-you-only-donate-to-one-charity** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/should-you-only-donate-to-one-charity.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **migration-as-a-possible-way-of-helping-the-poor** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/migration-as-a-possible-way-of-helping-the-poor.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **cost-effectiveness-of-nets-vs-deworming-vs-cash-transfers** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/cost-effectiveness-of-nets-vs-deworming-vs-cash-transfers.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **maximizing-cost-effectiveness-via-critical-inquiry** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/maximizing-cost-effectiveness-via-critical-inquiry.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **update-on-how-to-help-japan-march-24** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/update-on-how-to-help-japan-march-24.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **cost-effectiveness-estimates-inside-the-sausage-factory** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/cost-effectiveness-estimates-inside-the-sausage-factory.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **animal-welfare-charities** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/animal-welfare-charities.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **why-we-continue-to-recommend-the-against-malaria-foundation** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/why-we-continue-to-recommend-the-against-malaria-foundation.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **can-schistosomiasis-be-eliminated-lessons-coca-cola-and-other-stories** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/can-schistosomiasis-be-eliminated-lessons-coca-cola-and-other-stories.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-daly-illusion-part-i-comparing-improvements** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-daly-illusion-part-i-comparing-improvements.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **how-make-most-tax-deductibility-in-us** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-make-most-tax-deductibility-in-us.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **failures-foreign-aid-and-some-potential-solutions-part-2** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/failures-foreign-aid-and-some-potential-solutions-part-2.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **some-general-concerns-about-givewell** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/some-general-concerns-about-givewell.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **giving-what-we-cans-plans** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/giving-what-we-cans-plans.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **interview-with-givewell-should-we-be-funding-research** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/interview-with-givewell-should-we-be-funding-research.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **blindness-opportunity-effective-giving** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/blindness-opportunity-effective-giving.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **donating-in-face-corruption** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/donating-in-face-corruption.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewells-recommendation-of-givedirectly** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-recommendation-of-givedirectly.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **what-you-need-know-about-school-based-deworming-sci** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/what-you-need-know-about-school-based-deworming-sci.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **long-run-effects-microcredit-first-glimpse** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/long-run-effects-microcredit-first-glimpse.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **how-giving-games-can-spread-the-word-about-smarter-charity-choices-0** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-giving-games-can-spread-the-word-about-smarter-charity-choices-0.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **tax-efficient-giving-guide-uk-donors** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/tax-efficient-giving-guide-uk-donors.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **how-valuable-medical-research** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-valuable-medical-research.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **interview-with-the-world-health-organisation** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/interview-with-the-world-health-organisation.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewell-interview-on-causes-outside-global-health-givewell-labs-and-fundraising** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewell-interview-on-causes-outside-global-health-givewell-labs-and-fundraising.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
