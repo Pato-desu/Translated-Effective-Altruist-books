@@ -9,7 +9,7 @@
 
 每种语言有一个发布版本（release），包含该语言的全部书籍。只想下载一本书，请用下方表格里的链接。
 
-- **英语（原版）**: 641 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
+- **英语（原版）**: 691 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
 - **西班牙语**: 13 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
 - **中文**: 2 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest)
 <!-- downloads:end -->
@@ -661,6 +661,56 @@
 | **Memetic Tribalism** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Memetic%20Tribalism%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
 | **Free research help, editing and article downloads for LessWrong** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Free%20research%20help%2C%20editing%20and%20article%20downloads%20for%20LessWrong%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
 | **The Cognitive Science of Rationality** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/The%20Cognitive%20Science%20of%20Rationality%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 641** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20641.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 612** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20612.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 617** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20617.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 497** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20497.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 364** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20364.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 552** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20552.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 458** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20458.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 462** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20462.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 599** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20599.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 658** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20658.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 550** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20550.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 653** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20653.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 594** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20594.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 597** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20597.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 534** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20534.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 607** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20607.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 551** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20551.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 502** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20502.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 587** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20587.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 490** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20490.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 567** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20567.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 537** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20537.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 525** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20525.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 672** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20672.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 446** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20446.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 581** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20581.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 648** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20648.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 450** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20450.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 620** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20620.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 628** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20628.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 579** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20579.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 559** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20559.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 367** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20367.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 664** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20664.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 463** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20463.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 588** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20588.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 584** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20584.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 631** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20631.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 574** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20574.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 639** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20639.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 593** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20593.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 510** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20510.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 533** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20533.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 623** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20623.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 629** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20629.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 598** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20598.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 654** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20654.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 491** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20491.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 645** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20645.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 670** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20670.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -1301,6 +1351,56 @@
 | **Memetic Tribalism** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Memetic%20Tribalism%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Free research help, editing and article downloads for LessWrong** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Free%20research%20help%2C%20editing%20and%20article%20downloads%20for%20LessWrong%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Cognitive Science of Rationality** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/The%20Cognitive%20Science%20of%20Rationality%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 641** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20641.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 612** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20612.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 617** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20617.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 497** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20497.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 364** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20364.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 552** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20552.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 458** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20458.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 462** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20462.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 599** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20599.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 658** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20658.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 550** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20550.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 653** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20653.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 594** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20594.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 597** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20597.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 534** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20534.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 607** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20607.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 551** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20551.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 502** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20502.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 587** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20587.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 490** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20490.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 567** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20567.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 537** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20537.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 525** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20525.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 672** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20672.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 446** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20446.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 581** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20581.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 648** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20648.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 450** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20450.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 620** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20620.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 628** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20628.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 579** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20579.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 559** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20559.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 367** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20367.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 664** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20664.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 463** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20463.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 588** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20588.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 584** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20584.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 631** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20631.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 574** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20574.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 639** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20639.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 593** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20593.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 510** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20510.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 533** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20533.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 623** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20623.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 629** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20629.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 598** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20598.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 654** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20654.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 491** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20491.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 645** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20645.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 670** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20670.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
