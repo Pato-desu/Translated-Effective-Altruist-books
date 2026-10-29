@@ -992,7 +992,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Forum top 1600ish posts / 661.txt · 1Od2Va8qOuG9Pz7xKQGA0VSx2J8t_C9R1 · 57 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/EA Forum top 1600ish posts 661.txt`)
 - [x] es · EA Forum top 1600ish posts / 520.txt · 1uxJCqVDZL_dkQsFpXM-JRK5M1Ecc5lR7 · 57 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/EA Forum top 1600ish posts 520.txt`)
 - [ ] es · EA Forum top 1600ish posts / 616.txt · 1CUsWdMgQOqsJNNXSt--WW7QLavn6AzLV · 57 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 505.txt · 1oibHRvTDxHAzi_Zc9G5xnRKB2OmEkIV0 · 57 KB · txt
+- [x] es · EA Forum top 1600ish posts / 505.txt · 1oibHRvTDxHAzi_Zc9G5xnRKB2OmEkIV0 · 57 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/EA Forum top 1600ish posts 505.txt`)
 - [ ] es · EA Forum top 1600ish posts / 649.txt · 18IsZfPB3VzjC_hBRVbGCdVGp8qh8Tf8n · 61 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 470.txt · 1jPyTY1ZT40yTSrkDvFAwehOlhBfweNWf · 62 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 577.txt · 1wPRh2CSEEmQAMZIjp_MxARU7SBd8eL3T · 63 KB · txt
@@ -1009,10 +1009,10 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · Slate Star Codex and ACX / 2013-12-28-meetup-southeast-michigan-.txt · 1SHpXghYALbSHtEG0npvalOodmXUiTUno · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Slate Star Codex and ACX / 2013-05-15-overheard-in-the-box-part-ii-.txt · 1xvmHmD30tq4FXGxcjQKaeEXWL0Eg0U_6 · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Slate Star Codex and ACX / 2013-05-15-index-posts-on-raikoth-.txt · 11T7obsmUC8XcWmo2EL88pSet8ipkDSu8 · 1 KB · txt · under 2 KB: empty page or stub
-- [ ] es · Slate Star Codex and ACX / 2013-05-12-overheard-in-the-box-.txt · 1q96tIKGuWgNw-pUUfeNMAsN69asXkBpV · 4 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-03-10-fermats-last-stand-game-rosters-.txt · 1OiX5wDLefKzS9g2QK49mjoRpqNJrGxj- · 4 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-04-24-product-recommendation-fb-purity-.txt · 1Uq2CxeciRkMSU_EVpW0pB2_YtxQoFzp9 · 4 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-03-08-hitting-below-the-bible-belt-.txt · 1xNdAJlLhuVCXpN-xm0Z-PYijOmIyRHU- · 7 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-05-12-overheard-in-the-box-.txt · 1q96tIKGuWgNw-pUUfeNMAsN69asXkBpV · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/2013-05-12-overheard-in-the-box-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-03-10-fermats-last-stand-game-rosters-.txt · 1OiX5wDLefKzS9g2QK49mjoRpqNJrGxj- · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/2013-03-10-fermats-last-stand-game-rosters-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-04-24-product-recommendation-fb-purity-.txt · 1Uq2CxeciRkMSU_EVpW0pB2_YtxQoFzp9 · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/2013-04-24-product-recommendation-fb-purity-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-03-08-hitting-below-the-bible-belt-.txt · 1xNdAJlLhuVCXpN-xm0Z-PYijOmIyRHU- · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/2013-03-08-hitting-below-the-bible-belt-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-12-02-more-fictional-drugs-banned-by-the-fda-.txt · 168AU3Kt0eo1aqHmSgMO6nljCFb7rj7N7 · 7 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-11-21-november-housekeeping-post-.txt · 1blLVTAoSIwz6k8t6mzh1ZIRFSKWA0wye · 8 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-06-19-a-new-chapter-in-the-codex-.txt · 1EpbzKwz1B2KILH-JZ0v9ICpmJyRrCvMu · 8 KB · txt
