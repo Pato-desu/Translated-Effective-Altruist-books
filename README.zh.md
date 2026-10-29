@@ -104,6 +104,7 @@
 | **Istheworldgettingbetteror worse?By Benjamin Hilton · Published February 9th, 2023** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/73.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
 | **Framework worksheet - 80,000 Hours** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/Framework%20worksheet%20-%2080%2C000%20Hours.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
 | **Six Month Review of 80,000 Hours June - Nov 2012 - 80,000 Hours** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/Six%20Month%20Review%20of%2080%2C000%20Hours%20June%20-%20Nov%202012%20-%2080%2C000%20Hours.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **All Possible Views About Humanity_s Future Are Wild** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/All%20Possible%20Views%20About%20Humanity_s%20Future%20Are%20Wild%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -187,6 +188,7 @@
 | **Istheworldgettingbetteror worse?By Benjamin Hilton · Published February 9th, 2023** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/73.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Framework worksheet - 80,000 Hours** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Framework%20worksheet%20-%2080%2C000%20Hours.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Six Month Review of 80,000 Hours June - Nov 2012 - 80,000 Hours** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Six%20Month%20Review%20of%2080%2C000%20Hours%20June%20-%20Nov%202012%20-%2080%2C000%20Hours.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **All Possible Views About Humanity_s Future Are Wild** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/All%20Possible%20Views%20About%20Humanity_s%20Future%20Are%20Wild%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 

@@ -129,7 +129,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · EA Handbook / This Can_t Go On - EA Forum.txt · 1KXaBGguSBwAYJEnxE6RsSWI-DmW65851 · 44 KB · txt
 - [ ] es · EA Handbook / Notes on Effective Altruism - EA Forum.txt · 1cH1MvB-xeql4GQ236UmiFao1QHIOzaH7 · 48 KB · txt
 - [ ] es · EA Handbook / What We Owe the Future, Chapter 1 - EA Forum.txt · 1MZYenxVeF0x1cKTQmzRN_XMKLfnoWvTv · 52 KB · txt
-- [ ] es · EA Handbook / All Possible Views About Humanity_s Future Are Wild - EA Forum.txt · 1hcgi7nKFhBljSjKJroEJhSwm7BtJBsfY · 52 KB · txt
+- [x] es · EA Handbook / All Possible Views About Humanity_s Future Are Wild - EA Forum.txt · 1hcgi7nKFhBljSjKJroEJhSwm7BtJBsfY · 52 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/All Possible Views About Humanity_s Future Are Wild - EA Forum.txt`)
 - [ ] es · EA Handbook / Climate change - 80,000 Hours - EA Forum.txt · 12qK9DEwIyR3R5LdT9g67hNFsGGvUYl5n · 65 KB · txt
 - [ ] es · EA Handbook / Why I am probably not a longtermist - EA Forum.txt · 1pxorTDsKUP4HWViWQfjb39iuXKywCi1R · 75 KB · txt
 - [ ] es · EA Handbook / My current impressions on career choice for longtermists - EA Forum.txt · 1tzk9fKEvIlGP9J69gp54hn9b-TLxz8RY · 103 KB · txt
