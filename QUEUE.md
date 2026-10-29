@@ -409,7 +409,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / should-i-give-out-cash-in-mumbai.txt · 1NdVenovdmQraQyiGzQUw-_aiBzFV33eW · 27 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/should-i-give-out-cash-in-mumbai.txt`)
 - [x] es · givewell / our-landscape-of-the-open-science-community.txt · 1tXrLJ8MRQ7cvaFhh_2vUWTcSqRytnCS8 · 28 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/our-landscape-of-the-open-science-community.txt`)
 - [x] es · givewell / new-cochrane-review-of-the-effectiveness-of-deworming.txt · 1LU5wE9NjVUK9C5K-ecUBj65ILVYU36GY · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/new-cochrane-review-of-the-effectiveness-of-deworming.txt`)
-- [ ] es · givewell / meta-research.txt · 1bdmEgZZSIokIn46oOft5y7WJ_7hzMEbE · 29 KB · txt
+- [x] es · givewell / meta-research.txt · 1bdmEgZZSIokIn46oOft5y7WJ_7hzMEbE · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/meta-research.txt`)
 - [x] es · givewell / stats-on-givewells-money-moved-and-web-traffic.txt · 1iAg0VivGpp2M6PySvf0s_JI6zlRlGk6U · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/stats-on-givewells-money-moved-and-web-traffic.txt`)
 - [x] es · givewell / why-charity-ratings-dont-work-as-of-now.txt · 12Dnw2-J3JjAAwegnuiLK0u9Fq3979aew · 33 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/why-charity-ratings-dont-work-as-of-now.txt`)
 - [x] es · givewell / the-best-charity-that-no-one-has-heard-of-how-would-you-tell-its-story.txt · 1GJIh2IUh9h3j8TVYq_4aGt_Ho8Q3Uode · 34 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/the-best-charity-that-no-one-has-heard-of-how-would-you-tell-its-story.txt`)
@@ -461,76 +461,76 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gwwc / our-recommended-charities-year.txt · 1ShzQ234sXAF8xDqDLqomWQDe1n7J1ZYc · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/our-recommended-charities-year.txt`)
 - [x] es · gwwc / welcome-our-new-website.txt · 1T7PjAund220Eo_ulR3inotwteX4iFkRJ · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/welcome-our-new-website.txt`)
 - [x] es · gwwc / should-we-fund-nutrient-fortification-for-kids-in-the-developing-world.txt · 16z_uHUSVHJ0XD3kd93tU9xVA9L8rW6nt · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/should-we-fund-nutrient-fortification-for-kids-in-the-developing-world.txt`)
-- [ ] es · gwwc / why-i-give-lee-bishop.txt · 1kJQVKih9FOsTOr6ayfybWv1Kz5ePAKAz · 5 KB · txt
+- [x] es · gwwc / why-i-give-lee-bishop.txt · 1kJQVKih9FOsTOr6ayfybWv1Kz5ePAKAz · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/why-i-give-lee-bishop.txt`)
 - [ ] es · gwwc / what-live-below-line-did-ben-clifford.txt · 18t_ws0WQ4aUWObLDQUev5qeUs4KbBbmm · 5 KB · txt
-- [ ] es · gwwc / living-on-125-a-day-what-does-that-mean.txt · 1Y7bOeB17xlMUcY1uoZ2ZcelaFyoOvPpG · 5 KB · txt
+- [x] es · gwwc / living-on-125-a-day-what-does-that-mean.txt · 1Y7bOeB17xlMUcY1uoZ2ZcelaFyoOvPpG · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/living-on-125-a-day-what-does-that-mean.txt`)
 - [ ] es · gwwc / the-way-it-was.txt · 1he-wzUwmozXDJsV_PIAUvbz673C0V67e · 5 KB · txt
 - [ ] es · gwwc / christmas-gifts-goats-and-cash-transfer-charities.txt · 115fnJuChOTRyf3V3Cc_hILA8TFt9mzCv · 5 KB · txt
-- [ ] es · gwwc / arms-tobacco-and-comic-relief.txt · 13YEdkF5Fm7wLMD6JRSF6PNzjYGjnI7sj · 5 KB · txt
-- [ ] es · gwwc / where-do-extremely-poor-work.txt · 1JOwrmN0Sso3mB71F_xnSsUwsSMamMOoS · 5 KB · txt
-- [ ] es · gwwc / what-uks-most-generous-town.txt · 12iipw1vL61X9GF6j5VlewlIGjMGL3st- · 5 KB · txt
-- [ ] es · gwwc / new-years-resolutions-and-giving.txt · 1tsWc2564YkqQDt82W_aGuewN2A08rXnR · 5 KB · txt
-- [ ] es · gwwc / christianity-and-giving.txt · 17d43_YBsKcKXFbfYR2XF7-ULW5gOoYwI · 5 KB · txt
+- [x] es · gwwc / arms-tobacco-and-comic-relief.txt · 13YEdkF5Fm7wLMD6JRSF6PNzjYGjnI7sj · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/arms-tobacco-and-comic-relief.txt`)
+- [x] es · gwwc / where-do-extremely-poor-work.txt · 1JOwrmN0Sso3mB71F_xnSsUwsSMamMOoS · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/where-do-extremely-poor-work.txt`)
+- [x] es · gwwc / what-uks-most-generous-town.txt · 12iipw1vL61X9GF6j5VlewlIGjMGL3st- · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/what-uks-most-generous-town.txt`)
+- [x] es · gwwc / new-years-resolutions-and-giving.txt · 1tsWc2564YkqQDt82W_aGuewN2A08rXnR · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/new-years-resolutions-and-giving.txt`)
+- [x] es · gwwc / christianity-and-giving.txt · 17d43_YBsKcKXFbfYR2XF7-ULW5gOoYwI · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/christianity-and-giving.txt`)
 - [ ] es · gwwc / 80000-hours-seeking-head-research-2.txt · 161tpb77NOVzuq3rPXFhG1Zizunihv26x · 5 KB · txt
-- [ ] es · gwwc / why-i-give.txt · 1coM0uu8iPXhcuTJSo8a4vHDkF3uPsArj · 5 KB · txt
-- [ ] es · gwwc / interning-at-giving-what-we-can-the-peoples-perspective.txt · 1hpDI3sD9gPKduugi6mDm_c0_LrhXX_Fn · 5 KB · txt
-- [ ] es · gwwc / ineffective-altruist-doing-good-when-youre-student.txt · 1KHqsjtfHkbAUddrqyshwS7zIzHaoYbcY · 5 KB · txt
-- [ ] es · gwwc / living-through-malaria.txt · 11G15HmSutVwzV-AejU35M4L8jiDAFNeV · 5 KB · txt
-- [ ] es · gwwc / when-is-your-help-special.txt · 14x6v6HGXITzlm3W1weI5e1vwlDRAl2Vj · 5 KB · txt
-- [ ] es · gwwc / giving-what-we-can-2014-year-in-review.txt · 1mLjvBuqopYwRrNRy1pHSDg-tSNWAhmf0 · 5 KB · txt
-- [ ] es · gwwc / living-below-the-line.txt · 1potSU1gyZqeVMQrHqjHLZJE4jXeeASsX · 5 KB · txt
-- [ ] es · gwwc / g8-keeping-promises-health.txt · 1iv9Ksa76VfMdfw0pEi3Xwz-YvjJ2IQ52 · 5 KB · txt
-- [ ] es · gwwc / halfway-through-living-below-the-line.txt · 1sbaCikM1WJEBsS3HXQSQTiy3r8azIQQe · 5 KB · txt
-- [ ] es · gwwc / new-updates-to-education-research.txt · 1juBNfTHJ6NOppeJnHsxobkdzPPael_Pb · 6 KB · txt
-- [ ] es · gwwc / malaria-in-the-news.txt · 1EC5SkO89e25r8j5wyeI65OU9XphQxJev · 6 KB · txt
-- [ ] es · gwwc / why-i-finally-took-pledge.txt · 1X_MHL_OhzXosa40QZw_kxrj__EGK19hu · 6 KB · txt
-- [ ] es · gwwc / how-to-present-statistics-to-donors-part-ii-representation.txt · 12_PiPZh93c4tTtTCl6xsovHSTFgo2Jr7 · 6 KB · txt
-- [ ] es · gwwc / making-most-seasonal-giving.txt · 1C2nMmKjdph2CgGKTi4Hs2EIxtTa0cNFn · 6 KB · txt
-- [ ] es · gwwc / the-copenhagen-challenge-paper-for-education-what-does-it-mean-for-fighting-poverty.txt · 1ub9dO124DBgxhFZLbfE3XIEI02LU9AjN · 6 KB · txt
-- [ ] es · gwwc / why-give-now.txt · 17pjkVBGI04MQz1JOeDCM2yL5DFvFmiFv · 6 KB · txt
-- [ ] es · gwwc / toby-ord-and-dcp3.txt · 1aqtwfHEDfGURZrchwRulwtTa0tRGi_3j · 6 KB · txt
+- [x] es · gwwc / why-i-give.txt · 1coM0uu8iPXhcuTJSo8a4vHDkF3uPsArj · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/why-i-give.txt`)
+- [x] es · gwwc / interning-at-giving-what-we-can-the-peoples-perspective.txt · 1hpDI3sD9gPKduugi6mDm_c0_LrhXX_Fn · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/interning-at-giving-what-we-can-the-peoples-perspective.txt`)
+- [x] es · gwwc / ineffective-altruist-doing-good-when-youre-student.txt · 1KHqsjtfHkbAUddrqyshwS7zIzHaoYbcY · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/ineffective-altruist-doing-good-when-youre-student.txt`)
+- [x] es · gwwc / living-through-malaria.txt · 11G15HmSutVwzV-AejU35M4L8jiDAFNeV · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/living-through-malaria.txt`)
+- [x] es · gwwc / when-is-your-help-special.txt · 14x6v6HGXITzlm3W1weI5e1vwlDRAl2Vj · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/when-is-your-help-special.txt`)
+- [x] es · gwwc / giving-what-we-can-2014-year-in-review.txt · 1mLjvBuqopYwRrNRy1pHSDg-tSNWAhmf0 · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/giving-what-we-can-2014-year-in-review.txt`)
+- [x] es · gwwc / living-below-the-line.txt · 1potSU1gyZqeVMQrHqjHLZJE4jXeeASsX · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/living-below-the-line.txt`)
+- [x] es · gwwc / g8-keeping-promises-health.txt · 1iv9Ksa76VfMdfw0pEi3Xwz-YvjJ2IQ52 · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/g8-keeping-promises-health.txt`)
+- [x] es · gwwc / halfway-through-living-below-the-line.txt · 1sbaCikM1WJEBsS3HXQSQTiy3r8azIQQe · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/halfway-through-living-below-the-line.txt`)
+- [x] es · gwwc / new-updates-to-education-research.txt · 1juBNfTHJ6NOppeJnHsxobkdzPPael_Pb · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/new-updates-to-education-research.txt`)
+- [x] es · gwwc / malaria-in-the-news.txt · 1EC5SkO89e25r8j5wyeI65OU9XphQxJev · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/malaria-in-the-news.txt`)
+- [x] es · gwwc / why-i-finally-took-pledge.txt · 1X_MHL_OhzXosa40QZw_kxrj__EGK19hu · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/why-i-finally-took-pledge.txt`)
+- [x] es · gwwc / how-to-present-statistics-to-donors-part-ii-representation.txt · 12_PiPZh93c4tTtTCl6xsovHSTFgo2Jr7 · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/how-to-present-statistics-to-donors-part-ii-representation.txt`)
+- [x] es · gwwc / making-most-seasonal-giving.txt · 1C2nMmKjdph2CgGKTi4Hs2EIxtTa0cNFn · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/making-most-seasonal-giving.txt`)
+- [x] es · gwwc / the-copenhagen-challenge-paper-for-education-what-does-it-mean-for-fighting-poverty.txt · 1ub9dO124DBgxhFZLbfE3XIEI02LU9AjN · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/the-copenhagen-challenge-paper-for-education-what-does-it-mean-for-fighting-poverty.txt`)
+- [x] es · gwwc / why-give-now.txt · 17pjkVBGI04MQz1JOeDCM2yL5DFvFmiFv · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/why-give-now.txt`)
+- [x] es · gwwc / toby-ord-and-dcp3.txt · 1aqtwfHEDfGURZrchwRulwtTa0tRGi_3j · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/toby-ord-and-dcp3.txt`)
 - [ ] es · gwwc / giving-what-we-can-seeking-director-research.txt · 1N41-L3Q1RBk-_bsRbHPbvLG5coG5YQd7 · 6 KB · txt
-- [ ] es · gwwc / death-by-info-graphic.txt · 13U8ifeZBUcH8b1kf93NjJQ4G-LJPq9uf · 6 KB · txt
-- [ ] es · gwwc / what-do-extremely-poor-buy.txt · 1JUkV-VlwmrngmRxwVWpD1-bB7En9PwCW · 6 KB · txt
+- [x] es · gwwc / death-by-info-graphic.txt · 13U8ifeZBUcH8b1kf93NjJQ4G-LJPq9uf · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/death-by-info-graphic.txt`)
+- [x] es · gwwc / what-do-extremely-poor-buy.txt · 1JUkV-VlwmrngmRxwVWpD1-bB7En9PwCW · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/what-do-extremely-poor-buy.txt`)
 - [ ] es · gwwc / giving-what-we-can-seeking-director-communications.txt · 134qi3bZ6eu6XVp6Ce8VJkHNtB-UKR5Xk · 6 KB · txt
-- [ ] es · gwwc / should-you-donate-now-or-in-the-future-here-is-how-to-do-both.txt · 10MtcPR6goj8GHeHbbNw6qzSYfDVFgr5K · 6 KB · txt
-- [ ] es · gwwc / why-i-joined-giving-what-we-can-student.txt · 1BhxZdNPHi9-atvXnG2jQuIl_HtdduoOS · 6 KB · txt
+- [x] es · gwwc / should-you-donate-now-or-in-the-future-here-is-how-to-do-both.txt · 10MtcPR6goj8GHeHbbNw6qzSYfDVFgr5K · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/should-you-donate-now-or-in-the-future-here-is-how-to-do-both.txt`)
+- [x] es · gwwc / why-i-joined-giving-what-we-can-student.txt · 1BhxZdNPHi9-atvXnG2jQuIl_HtdduoOS · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/why-i-joined-giving-what-we-can-student.txt`)
 - [ ] es · gwwc / running-sci-support-new-journey.txt · 1KWDiTOAFOnP5kaEkGEZ6dpH2KfwGJroF · 6 KB · txt
 - [ ] es · gwwc / female-genital-mutilation.txt · 1TSFWqTFNhzBSAsszraAdVG-aZ3OIq4Pi · 6 KB · txt
 - [ ] es · gwwc / just-try-giving.txt · 1_C7x9IPAifoQah3tg82gEFDe8RdAIrOe · 7 KB · txt
-- [ ] es · gwwc / is-it-good-to-campaign-for-increased-government-aid-to-cost-effective-interventions.txt · 121L4TJtDiB9sPB6OJOBQs-_mlaZPmEij · 7 KB · txt
-- [ ] es · gwwc / gwwc-birmingham-launch.txt · 1GKWnmvyEbF3tyeuvQWC9tOFITU38p4WF · 7 KB · txt
-- [ ] es · gwwc / does-oxfam-help.txt · 1wvA6zJ6OPzDMm2XKAbsu9Ivh6JJN469Q · 7 KB · txt
-- [ ] es · gwwc / was-tutankhamun-a-billion-times-more-important-than-you.txt · 10xTtLdgFIyQqvvhjGsOrYmINKTyZHOY9 · 7 KB · txt
+- [x] es · gwwc / is-it-good-to-campaign-for-increased-government-aid-to-cost-effective-interventions.txt · 121L4TJtDiB9sPB6OJOBQs-_mlaZPmEij · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/is-it-good-to-campaign-for-increased-government-aid-to-cost-effective-interventions.txt`)
+- [x] es · gwwc / gwwc-birmingham-launch.txt · 1GKWnmvyEbF3tyeuvQWC9tOFITU38p4WF · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/gwwc-birmingham-launch.txt`)
+- [x] es · gwwc / does-oxfam-help.txt · 1wvA6zJ6OPzDMm2XKAbsu9Ivh6JJN469Q · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/does-oxfam-help.txt`)
+- [x] es · gwwc / was-tutankhamun-a-billion-times-more-important-than-you.txt · 10xTtLdgFIyQqvvhjGsOrYmINKTyZHOY9 · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/was-tutankhamun-a-billion-times-more-important-than-you.txt`)
 - [ ] es · gwwc / failures-foreign-aid-and-some-potential-fixes-part-1.txt · 1B023otRe1Aw_lL-4aBgzLauzyv2B7TVn · 7 KB · txt
-- [ ] es · gwwc / tips-starting-warm-winter-conversations-about-effective-giving.txt · 117MrYLFh2iKv30v9J9q1WaLRkK2aFCzF · 7 KB · txt
+- [x] es · gwwc / tips-starting-warm-winter-conversations-about-effective-giving.txt · 117MrYLFh2iKv30v9J9q1WaLRkK2aFCzF · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/tips-starting-warm-winter-conversations-about-effective-giving.txt`)
 - [ ] es · gwwc / what-weve-been-reading.txt · 1Gbb1ngN4SlkQ67peCsAHU020OBaZX38- · 7 KB · txt
-- [ ] es · gwwc / centre-effective-altruism-seeking-chief-operating-officer.txt · 1a510i0svPJjYkwcSwGZ14A3h4KufS1_d · 7 KB · txt
+- [x] es · gwwc / centre-effective-altruism-seeking-chief-operating-officer.txt · 1a510i0svPJjYkwcSwGZ14A3h4KufS1_d · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/centre-effective-altruism-seeking-chief-operating-officer.txt`)
 - [ ] es · gwwc / can-we-evaluate-political-advocacy.txt · 1Ou4uNs77pEjydLd-3R0jYOt_1Iu_qqVF · 7 KB · txt
 - [ ] es · gwwc / cost-violence-ii-what-can-we-do.txt · 12ZC6eqGyjen0c2ymlMnZftRC8cX5DaiH · 7 KB · txt
 - [ ] es · gwwc / how-do-extremely-poor-live.txt · 1kW8qpxe-iSbsRoVNYqrYwd1i7ROUm7gG · 7 KB · txt
-- [ ] es · gwwc / giving-what-we-can-in-2014.txt · 1ElI-KHjfJXxwP6wICQbX4wQEDYpErK5S · 7 KB · txt
-- [ ] es · gwwc / integration-neglected-tropical-disease-control-how-eliminate-schistosomiasis-tight.txt · 1WH5H-ojj-9hJZ0B0B6y3L1MtocEQBBT0 · 7 KB · txt
-- [ ] es · gwwc / why-i-spent-months-wages-charity-not-engagement-ring.txt · 1vJKTq5sf9HtU_9oaVt86SnnPO-bYCBea · 7 KB · txt
+- [x] es · gwwc / giving-what-we-can-in-2014.txt · 1ElI-KHjfJXxwP6wICQbX4wQEDYpErK5S · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/giving-what-we-can-in-2014.txt`)
+- [x] es · gwwc / integration-neglected-tropical-disease-control-how-eliminate-schistosomiasis-tight.txt · 1WH5H-ojj-9hJZ0B0B6y3L1MtocEQBBT0 · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/integration-neglected-tropical-disease-control-how-eliminate-schistosomiasis-tight.txt`)
+- [x] es · gwwc / why-i-spent-months-wages-charity-not-engagement-ring.txt · 1vJKTq5sf9HtU_9oaVt86SnnPO-bYCBea · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/why-i-spent-months-wages-charity-not-engagement-ring.txt`)
 - [ ] es · gwwc / tuberculosis-potential-cost-effective-intervention.txt · 1sPGMZnAWrfsfm1SYcRvSmhz6PN9CAfJ2 · 8 KB · txt
-- [ ] es · gwwc / best-charitable-campaigns-2014.txt · 1hJpjnEO080TgZlqPt-VMCZ-fNBFdVTPa · 8 KB · txt
+- [x] es · gwwc / best-charitable-campaigns-2014.txt · 1hJpjnEO080TgZlqPt-VMCZ-fNBFdVTPa · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/best-charitable-campaigns-2014.txt`)
 - [ ] es · gwwc / where-money-in-development-spending.txt · 1103CVgeAd698vVp7-Ad5gn82JLCuh19m · 8 KB · txt
-- [ ] es · gwwc / how-to-run-the-most-effective-charity-in-the-world.txt · 1a5R35oE9z9ubrstnThdnhsbvN9LatHB- · 8 KB · txt
-- [ ] es · gwwc / giving-what-we-cans-six-month-review.txt · 19DkYTD6SbIwK1dvqVxpR1RoNvYDVK5BC · 8 KB · txt
-- [ ] es · gwwc / why-havent-you-set-chapter-yet.txt · 1bDvxn8RsTNHPSMHgyQ3UqI--EXrLsWki · 8 KB · txt
-- [ ] es · gwwc / film-review-i-am.txt · 1Wu5vbWYUYQadl-Lbuhu6ktny5vOTQdpr · 8 KB · txt
+- [x] es · gwwc / how-to-run-the-most-effective-charity-in-the-world.txt · 1a5R35oE9z9ubrstnThdnhsbvN9LatHB- · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/how-to-run-the-most-effective-charity-in-the-world.txt`)
+- [x] es · gwwc / giving-what-we-cans-six-month-review.txt · 19DkYTD6SbIwK1dvqVxpR1RoNvYDVK5BC · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/giving-what-we-cans-six-month-review.txt`)
+- [x] es · gwwc / why-havent-you-set-chapter-yet.txt · 1bDvxn8RsTNHPSMHgyQ3UqI--EXrLsWki · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/why-havent-you-set-chapter-yet.txt`)
+- [x] es · gwwc / film-review-i-am.txt · 1Wu5vbWYUYQadl-Lbuhu6ktny5vOTQdpr · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/film-review-i-am.txt`)
 - [ ] es · gwwc / should-we-be-blind-to-the-economic-burden-of-onchocerciasis.txt · 1v2BOXq57ZSk_qZAyIcEee7pNGqZhu_ZY · 8 KB · txt
-- [ ] es · gwwc / how-can-we-model-vaccine-development.txt · 1WAV5_PUGcj4h7G3EdCYEyi-pFaCJYTw_ · 8 KB · txt
-- [ ] es · gwwc / the-contagiousness-modifier.txt · 1uF7lWDuqgjVGZtfdmkIsZVFzoNmf152j · 8 KB · txt
-- [ ] es · gwwc / how-to-present-statistics-to-donors-part-i-framing.txt · 13NZVK5U5bFPVmb8H8st6PItlSt-TEVwF · 8 KB · txt
-- [ ] es · gwwc / should-you-only-donate-to-one-charity.txt · 1hHF8llSerwdowcU7flOiu5W0K2dDjqX1 · 8 KB · txt
+- [x] es · gwwc / how-can-we-model-vaccine-development.txt · 1WAV5_PUGcj4h7G3EdCYEyi-pFaCJYTw_ · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/how-can-we-model-vaccine-development.txt`)
+- [x] es · gwwc / the-contagiousness-modifier.txt · 1uF7lWDuqgjVGZtfdmkIsZVFzoNmf152j · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/the-contagiousness-modifier.txt`)
+- [x] es · gwwc / how-to-present-statistics-to-donors-part-i-framing.txt · 13NZVK5U5bFPVmb8H8st6PItlSt-TEVwF · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-to-present-statistics-to-donors-part-i-framing.txt`)
+- [x] es · gwwc / should-you-only-donate-to-one-charity.txt · 1hHF8llSerwdowcU7flOiu5W0K2dDjqX1 · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/should-you-only-donate-to-one-charity.txt`)
 - [ ] es · gwwc / our-research-goals-for-the-next-few-months.txt · 1unjVVzc4yd823HFZCzb_XaGAQrLt3t7w · 8 KB · txt
 - [ ] es · gwwc / data-revolution-whats-behind-barricades.txt · 18Frbl5ea_1Ie1Iju7eFhEl8TJCejSX2o · 8 KB · txt
 - [ ] es · gwwc / the-new-york-times-putting-charities-to-the-test.txt · 1Ch0VCGNhpQ9nF-y4S9H5I0HxY-r1Pb7W · 8 KB · txt
 - [ ] es · gwwc / eight-ways-you-can-use-your-time-improve-world.txt · 1iPQu7watXYvlDJNpV2md3PwFE87M3_8e · 8 KB · txt
 - [ ] es · gwwc / medecins-sans-frontieres-brief-review.txt · 1AGzN0wz_-UiND7eCYNpMPRxpphEQtooF · 8 KB · txt
 - [ ] es · gwwc / effective-altruists-nobel-peace-prizes.txt · 19habkvKqs1SSrEAH4g4RFtGhjfA_qS5z · 9 KB · txt
-- [ ] es · gwwc / migration-as-a-possible-way-of-helping-the-poor.txt · 1EbSGz_fC_eOLq6KGMW0d8PYR9AQmoXNi · 9 KB · txt
+- [x] es · gwwc / migration-as-a-possible-way-of-helping-the-poor.txt · 1EbSGz_fC_eOLq6KGMW0d8PYR9AQmoXNi · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/migration-as-a-possible-way-of-helping-the-poor.txt`)
 - [ ] es · gwwc / evidence-action-in-last-quarter-2014.txt · 1vi9lu8HTk-xVt2kNWqa3Y6rJ6RwJZpqC · 9 KB · txt
 - [ ] es · gwwc / why-we-continue-to-recommend-the-against-malaria-foundation.txt · 1ens_fMyzztB4IYwPq3pMvt-viQ9jpJy9 · 9 KB · txt
 - [ ] es · gwwc / a-world-without-antibiotics.txt · 1xIWBzd6Syu2lClB8YcF8oQ-syZic5Xqp · 9 KB · txt
