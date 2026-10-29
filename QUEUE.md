@@ -113,7 +113,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · EA Handbook / Longtermism and animal advocacy - EA Forum.txt · 1SuCKCD43H5mF_xiMZbZJDbszVWFbKDsq · 15 KB · txt
 - [x] es · EA Handbook / Radical empathy - EA Forum.txt · 150e_XpqBDLyVKDFDZ71UNsYo50SyrC7c · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Radical empathy - EA Forum.txt`)
 - [x] es · EA Handbook / Amy Huang﹕ How students will lead the alternative protein revolution - EA Forum.txt · 19QWRpknvTbt6i5c2dfW1dQRKwXpbSc1b · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Amy Huang﹕ How students will lead the alternative protein revolution - EA Forum.txt`)
-- [ ] es · EA Handbook / The Moral Imperative Towards Cost-effectiveness - EA Forum.txt · 1Nxdd-WRlfenXPIak7gzDHpQT3bjBIgHo · 21 KB · txt
+- [x] es · EA Handbook / The Moral Imperative Towards Cost-effectiveness - EA Forum.txt · 1Nxdd-WRlfenXPIak7gzDHpQT3bjBIgHo · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/The Moral Imperative Towards Cost-effectiveness - EA Forum.txt`)
 - [ ] es · EA Handbook / Introducing LEEP﹕ Lead Exposure Elimination Project - EA Forum.txt · 1KU-FmTfNeoprhSjbzCQQykaGWeGAvrml · 22 KB · txt
 - [x] es · EA Handbook / Why I find longtermism hard, and what keeps me motivated - EA Forum.txt · 1-eDQc6tDwK_nuSml3_b-XbcKg8URrbOa · 24 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Why I find longtermism hard, and what keeps me motivated - EA Forum.txt`)
 - [x] es · EA Handbook / On Caring - EA Forum.txt · 1INxNqxet1bS4Q20qsWpVH9HYRBAH554O · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/On Caring - EA Forum.txt`)
@@ -124,7 +124,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Handbook / Why AI alignment could be hard with modern deep learning - EA Forum.txt · 1d79Yi9KDMFm-Iq5UKZuO18mYYN8f0jeV · 35 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Why AI alignment could be hard with modern deep learning - EA Forum.txt`)
 - [x] es · EA Handbook / Why s-risks are the worst existential risks, and how to prevent them - EA Forum.txt · 1ctaPsitget6tvP-2MHD-g2RSAvVG2_sC · 38 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/Why s-risks are the worst existential risks, and how to prevent them - EA Forum.txt`)
 - [x] es · EA Handbook / South Asian Air Quality Cause Investigation - EA Forum.txt · 1LkC6Xzg28TjdKRr_-M0NPfCCXbt7sHtT · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/South Asian Air Quality Cause Investigation - EA Forum.txt`)
-- [ ] es · EA Handbook / Hits-based Giving - EA Forum.txt · 1Mc7K3CNd_xOSPCoru2EowNCjzC74cEJ0 · 40 KB · txt
+- [x] es · EA Handbook / Hits-based Giving - EA Forum.txt · 1Mc7K3CNd_xOSPCoru2EowNCjzC74cEJ0 · 40 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Hits-based Giving - EA Forum.txt`)
 - [x] es · EA Handbook / Introduction to Effective Altruism - EA Forum.txt · 19oMZtx9PsP6MDCt8ELUdB-42USYpuVHC · 42 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Introduction to Effective Altruism - EA Forum.txt`)
 - [ ] es · EA Handbook / This Can_t Go On - EA Forum.txt · 1KXaBGguSBwAYJEnxE6RsSWI-DmW65851 · 44 KB · txt
 - [ ] es · EA Handbook / Notes on Effective Altruism - EA Forum.txt · 1cH1MvB-xeql4GQ236UmiFao1QHIOzaH7 · 48 KB · txt
@@ -150,28 +150,28 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 80000 Hours / Guide to effective holiday giving in 2017 - 80,000 Hours.txt · 1wMY4bMmz9TnVnKomP8pQdu7OWxNjZZvg · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Guide to effective holiday giving in 2017 - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Systemic change becomes non-systemic change and vice versa - 80,000 Hours.txt · 12cA6IqWCGYxzOgGWN2C_0WMEtND-ZhWF · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Systemic change becomes non-systemic change and vice versa - 80,000 Hours.txt`)
 - [ ] es · 80000 Hours / 4 reasons working at a foundation is better than you think - 80,000 Hours.txt · 1BfJgvwXR3vsWNhCLHUCD7kxiYPg9vgCW · 3 KB · txt
-- [ ] es · 80000 Hours / Heuristics for a good life - 80,000 Hours.txt · 1IOEXp9ByBU1WDNrF1OvENHE_lWH4GlO0 · 3 KB · txt
-- [ ] es · 80000 Hours / Non-technical roles in leading AI labs - Career review.txt · 18TaNg-c4NeRGRDtwRhW8tstNP4tPrsZA · 3 KB · txt
-- [ ] es · 80000 Hours / 17.txt · 1xlJ8vE7EfJ-YyjW3eioW-9xc7G_7mKDY · 3 KB · txt
-- [ ] es · 80000 Hours / What people miss about career capital﹕ exceptional achievements - 80,000 Hours.txt · 1Ir8Kl5AphvnY2dDBb5qKT8PoSD6FymB- · 4 KB · txt
-- [ ] es · 80000 Hours / 70.txt · 17ApbC934il3zycx4mZ83WQPS05URRNBV · 4 KB · txt
-- [ ] es · 80000 Hours / Even if we can_t lower catastrophic risks now, we should do something now so we can do more later - 80,000 Hours.txt · 1fKFKXo5UisshOoLOQwltaJ3ndK3hMx-z · 4 KB · txt
-- [ ] es · 80000 Hours / Christmas gifts, goats and cash-transfer charities - 80,000 Hours.txt · 1kZgs0sl5JiqKsI__9QAcU8pOfMDa0Msq · 4 KB · txt
-- [ ] es · 80000 Hours / 12.txt · 1CZuh2IJmHiMxXFTALrS0n5dh8FGqGH7_ · 4 KB · txt
-- [ ] es · 80000 Hours / Expert in AI hardware - Career review.txt · 1AOYUPWpHBBXROw3Gvj4hMBAUF7MyboHY · 4 KB · txt
-- [ ] es · 80000 Hours / The high impact PA﹕ how anyone can bring about ground-breaking research - 80,000 Hours.txt · 1qCJ3UpRMmTreboUKzCBTW8F13vqU1Nde · 4 KB · txt
-- [ ] es · 80000 Hours / Effective Altruism﹕ An Introduction — ten curated episodes from The 80,000 Hours Podcast - 80,000 Hours.txt · 1pBwUWUtJcn0P8EPJd6FB53bP-6ilT0OK · 4 KB · txt
-- [ ] es · 80000 Hours / Lots of new content released to the site - 80,000 Hours.txt · 1Pz8psm4GwGdpo7ix7qrytMlCrYHwfQuM · 4 KB · txt
+- [x] es · 80000 Hours / Heuristics for a good life - 80,000 Hours.txt · 1IOEXp9ByBU1WDNrF1OvENHE_lWH4GlO0 · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Heuristics for a good life - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Non-technical roles in leading AI labs - Career review.txt · 18TaNg-c4NeRGRDtwRhW8tstNP4tPrsZA · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Non-technical roles in leading AI labs - Career review.txt`)
+- [x] es · 80000 Hours / 17.txt · 1xlJ8vE7EfJ-YyjW3eioW-9xc7G_7mKDY · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/17.txt`)
+- [x] es · 80000 Hours / What people miss about career capital﹕ exceptional achievements - 80,000 Hours.txt · 1Ir8Kl5AphvnY2dDBb5qKT8PoSD6FymB- · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/What people miss about career capital﹕ exceptional achievements - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / 70.txt · 17ApbC934il3zycx4mZ83WQPS05URRNBV · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/70.txt`)
+- [x] es · 80000 Hours / Even if we can_t lower catastrophic risks now, we should do something now so we can do more later - 80,000 Hours.txt · 1fKFKXo5UisshOoLOQwltaJ3ndK3hMx-z · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Even if we can_t lower catastrophic risks now, we should do something now so we can do more later - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Christmas gifts, goats and cash-transfer charities - 80,000 Hours.txt · 1kZgs0sl5JiqKsI__9QAcU8pOfMDa0Msq · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Christmas gifts, goats and cash-transfer charities - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / 12.txt · 1CZuh2IJmHiMxXFTALrS0n5dh8FGqGH7_ · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/12.txt`)
+- [x] es · 80000 Hours / Expert in AI hardware - Career review.txt · 1AOYUPWpHBBXROw3Gvj4hMBAUF7MyboHY · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Expert in AI hardware - Career review.txt`)
+- [x] es · 80000 Hours / The high impact PA﹕ how anyone can bring about ground-breaking research - 80,000 Hours.txt · 1qCJ3UpRMmTreboUKzCBTW8F13vqU1Nde · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/The high impact PA﹕ how anyone can bring about ground-breaking research - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Effective Altruism﹕ An Introduction — ten curated episodes from The 80,000 Hours Podcast - 80,000 Hours.txt · 1pBwUWUtJcn0P8EPJd6FB53bP-6ilT0OK · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Effective Altruism﹕ An Introduction — ten curated episodes from The 80,000 Hours Podcast - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Lots of new content released to the site - 80,000 Hours.txt · 1Pz8psm4GwGdpo7ix7qrytMlCrYHwfQuM · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Lots of new content released to the site - 80,000 Hours.txt`)
 - [ ] es · 80000 Hours / 15.txt · 1xYK_yVUdbM9ZQw6QbVR1BSv0MMo1X3gw · 4 KB · txt
-- [ ] es · 80000 Hours / How to create the world_s most effective charity - 80,000 Hours.txt · 1vQ8BEu-vz4706epoxbRyAQPG1a5w7jrg · 4 KB · txt
+- [x] es · 80000 Hours / How to create the world_s most effective charity - 80,000 Hours.txt · 1vQ8BEu-vz4706epoxbRyAQPG1a5w7jrg · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/How to create the world_s most effective charity - 80,000 Hours.txt`)
 - [ ] es · 80000 Hours / 24.txt · 1M3W5vfyR-PWXC73hDiNp2HEHIIvQa0wi · 5 KB · txt
-- [ ] es · 80000 Hours / 6.txt · 1A_-Fnfh7gZMVjEEq5wPNkCAqguv3dCXb · 5 KB · txt
-- [ ] es · 80000 Hours / Some causes are better than others - 80,000 Hours.txt · 1XmK3m3uB_hPwrni7cfgUeGahnzTf5DaR · 5 KB · txt
-- [ ] es · 80000 Hours / Biases in career choice﹕ Don_t be misled by the category _high impact career_ when deciding between careers - 80,000 Hours.txt · 1PV578jAeqK9cbbZlJrf2c3YUCbmPeEXr · 5 KB · txt
-- [ ] es · 80000 Hours / The coronavirus crisis and our new review of how to prevent the worst possible pandemics - 80,000 Hours.txt · 12wsFsNEigfyYiunEgbbkugZ3Fmfwe0wx · 5 KB · txt
-- [ ] es · 80000 Hours / 73.txt · 18hQKQBO3S_ev1r5kZSmS2JHzksTkXbHM · 5 KB · txt
-- [ ] es · 80000 Hours / Framework worksheet - 80,000 Hours.txt · 17qJBQZ2800bmPRqzrbsJMGWlEiY0Yixi · 5 KB · txt
-- [ ] es · 80000 Hours / Six Month Review of 80,000 Hours June - Nov 2012 - 80,000 Hours.txt · 1AyJ_GIkThFqHL7aQm7osR4EzZy5OR-en · 6 KB · txt
+- [x] es · 80000 Hours / 6.txt · 1A_-Fnfh7gZMVjEEq5wPNkCAqguv3dCXb · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/6.txt`)
+- [x] es · 80000 Hours / Some causes are better than others - 80,000 Hours.txt · 1XmK3m3uB_hPwrni7cfgUeGahnzTf5DaR · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Some causes are better than others - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Biases in career choice﹕ Don_t be misled by the category _high impact career_ when deciding between careers - 80,000 Hours.txt · 1PV578jAeqK9cbbZlJrf2c3YUCbmPeEXr · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Biases in career choice﹕ Don_t be misled by the category _high impact career_ when deciding between careers - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / The coronavirus crisis and our new review of how to prevent the worst possible pandemics - 80,000 Hours.txt · 12wsFsNEigfyYiunEgbbkugZ3Fmfwe0wx · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/The coronavirus crisis and our new review of how to prevent the worst possible pandemics - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / 73.txt · 18hQKQBO3S_ev1r5kZSmS2JHzksTkXbHM · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/73.txt`)
+- [x] es · 80000 Hours / Framework worksheet - 80,000 Hours.txt · 17qJBQZ2800bmPRqzrbsJMGWlEiY0Yixi · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Framework worksheet - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Six Month Review of 80,000 Hours June - Nov 2012 - 80,000 Hours.txt · 1AyJ_GIkThFqHL7aQm7osR4EzZy5OR-en · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Six Month Review of 80,000 Hours June - Nov 2012 - 80,000 Hours.txt`)
 - [ ] es · 80000 Hours / Open position﹕ Operations specialist - 80,000 Hours.txt · 11elDaD9aiGPLbMSWcgYJHttCwVT5EAE2 · 6 KB · txt
 - [ ] es · 80000 Hours / Health vs education - 80,000 Hours.txt · 1J4kN-naQB1kOo2nK-XXlvZgg8c3-6wHW · 6 KB · txt
 - [ ] es · 80000 Hours / The difference between true and tangible impact - 80,000 Hours.txt · 1TaOmz7fpmVLFiUqykQJi0eIBmTVLtd-H · 6 KB · txt

@@ -69,6 +69,18 @@ def title_of(name: str) -> str:
     return re.sub(r"(^|\s)_(.+?)_(?=\s|$|[,.:;])", r"\1'\2'", t).replace("﹕", ":").strip()
 
 
+def title_for(src: Path) -> str:
+    """The README title: from the file name, or for numbered scrapes (`15.txt`) from the first text line."""
+    t = title_of(src.name)
+    if not re.fullmatch(r"[\d\s_-]+", t):
+        return t
+    for line in src.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = " ".join(line.split())
+        if len(line) > 3:
+            return (line[:90].rsplit(" ", 1)[0] + "…") if len(line) > 90 else line
+    return t
+
+
 def cmd_next(files: int, max_kb: float) -> list[dict]:
     state = load()
     busy = {f["id"] for f in state["files"]}
@@ -82,12 +94,17 @@ def cmd_next(files: int, max_kb: float) -> list[dict]:
         if q["id"] in busy:
             continue
         name = q["path"].split(" / ")[-1]
+        if re.fullmatch(r"[\d\s_-]+", Path(name).stem):  # numbered scrapes (13.txt) repeat across folders
+            name = f"{q['path'].split(' / ')[0]} {name}"
         slug = config.slugify(name)
         if slug in taken or (ROOT / "work" / slug).exists() or (ROOT / "Español" / "archive" / name).exists():
             print(f"mini: skip {name}: slug {slug} or output already used", file=sys.stderr)
             continue
         sh("scripts/drive.py", "fetch", q["id"])
         src = ROOT / "inbox" / name
+        fetched = ROOT / "inbox" / q["path"].split(" / ")[-1]
+        if not src.is_file() and fetched.is_file() and fetched != src:
+            fetched.rename(src)
         if not src.is_file():
             hits = list((ROOT / "inbox").rglob(name))
             if not hits:
@@ -161,10 +178,11 @@ def cmd_finish() -> list[str]:
         out = sh("scripts/archive.py", "finish", f["src"], "es", "--force").strip()
         name = Path(f["src"]).name
         folder = f["path"].split(" / ")[0]
-        add_rows(f"English, Original/archive/{name}", f"Español/archive/{name}", folder, title_of(name))
+        title = title_for(ROOT / f["src"])
+        add_rows(f"English, Original/archive/{name}", f"Español/archive/{name}", folder, title)
         tick(f["id"], f"es done {today} ({n}/{n} batches, `Español/archive/{name}`)")
         with (ROOT / "sources.md").open("a", encoding="utf-8") as fh:
-            fh.write(f"| {title_of(name)} | EA Archive, Main content mini / {f['path'].rsplit(' / ', 1)[0]}, Drive id {f['id']}, "
+            fh.write(f"| {title} | EA Archive, Main content mini / {f['path'].rsplit(' / ', 1)[0]}, Drive id {f['id']}, "
                      f"via scripts/drive.py, original in `English, Original/archive/` | web page text; licence not stated | es (`Español/archive/`) |\n")
         f["done"] = today
         done.append(out)
