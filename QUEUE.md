@@ -974,7 +974,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Forum top 1600ish posts / 651.txt · 1oEaa8zWAaQhEWReagP2aOhjcNcy1ggHl · 44 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/EA Forum top 1600ish posts 651.txt`)
 - [x] es · EA Forum top 1600ish posts / 504.txt · 1Jz1wRjoXsrhnAKTo0pZtryFKq4GhiTJ3 · 44 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 504.txt`)
 - [x] es · EA Forum top 1600ish posts / 375.txt · 1M9WXR9FMeAO-qQD9cIZAf9J8ktCSupwh · 45 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 375.txt`)
-- [ ] es · EA Forum top 1600ish posts / 459.txt · 1_CyZqrd1ONLe9Z6rSH1RDe7o9oYmKFUm · 45 KB · txt
+- [x] es · EA Forum top 1600ish posts / 459.txt · 1_CyZqrd1ONLe9Z6rSH1RDe7o9oYmKFUm · 45 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 459.txt`)
 - [x] es · EA Forum top 1600ish posts / 610.txt · 1aOcdrvRq1fgxz-c_xy0k6MuEkR-I-U-p · 45 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/EA Forum top 1600ish posts 610.txt`)
 - [x] es · EA Forum top 1600ish posts / 379.txt · 1c_kKB3oXEwmQIFD_BmozkO1qnW_Q-d2Z · 45 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/EA Forum top 1600ish posts 379.txt`)
 - [x] es · EA Forum top 1600ish posts / 499.txt · 1G7WILsHG8x5RmGw-poYjr9VICE-iU-tl · 45 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/EA Forum top 1600ish posts 499.txt`)
@@ -1025,8 +1025,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-02-26-fermats-last-stand-coordination-thread-.txt · 1f6MYzzwsLYdxyqnYXTc4i9n_fKSQ6vIF · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-02-26-fermats-last-stand-coordination-thread-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-11-28-the-story-of-thanksgiving-is-a-science-fiction-story-.txt · 1hbgwtFAqzLgqIwQ-SlbOsuf5TIjIBS-U · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-11-28-the-story-of-thanksgiving-is-a-science-fiction-story-.txt`)
 - [x] es · Slate Star Codex and ACX / 2014-01-12-areteaus-on-bipolar-disorder-.txt · 1iSQ_Sqy-jgN9KDzoc3UNfV42vhMitT-Y · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2014-01-12-areteaus-on-bipolar-disorder-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-12-24-repost-a-christmas-poem-.txt · 1iSqi8ZPUdQp9L37JNzl2aDbIa1pjtcWu · 15 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-.txt · 1mJJn_o5AgjpIJJia4zV3Ft9Ibcf3rjTV · 16 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-12-24-repost-a-christmas-poem-.txt · 1iSqi8ZPUdQp9L37JNzl2aDbIa1pjtcWu · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-12-24-repost-a-christmas-poem-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-.txt · 1mJJn_o5AgjpIJJia4zV3Ft9Ibcf3rjTV · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-24-the-hospital-orientation-.txt · 17qmiP58KZxHBH8PFWWCoZXZ-7ec3qMmB · 16 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2013-06-24-the-hospital-orientation-.txt`)
 - [x] es · Slate Star Codex and ACX / 2014-01-02-two-dark-side-statistics-papers-.txt · 1mjgerCYAoV5Ur1XuiTUAVqVi6A8AgqUk · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2014-01-02-two-dark-side-statistics-papers-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-11-03-the-witching-hour-.txt · 1FWDsgtbSgVrqSBoFvCZ72itTUwn-xYG- · 16 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2013-11-03-the-witching-hour-.txt`)
@@ -1050,7 +1050,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-04-22-implicit-association-tests-and-suicidality-.txt · 1SF_KTZfgeibDcnvHDBUjjJM_wUj2qZfD · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-04-22-implicit-association-tests-and-suicidality-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-05-11-raikoth-symbolic-beads-.txt · 1KnMzOGdmTij23Ca-7sX9NHp5ewJQiUu_ · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-05-11-raikoth-symbolic-beads-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-07-31-holocaust-good-for-you-research-finds-but-frequent-taunting-causes-cancer-in-rats-.txt · 1nCeRG5tlXN4b89vjhmkukiIbREYkYNj_ · 29 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-07-31-holocaust-good-for-you-research-finds-but-frequent-taunting-causes-cancer-in-rats-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt · 1j2d0p_XYwc97bVzR65R8ZJHdix5Sd9Xq · 30 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt · 1j2d0p_XYwc97bVzR65R8ZJHdix5Sd9Xq · 30 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-03-28-thank-you-for-doing-something-ambiguously-between-smoking-and-not-smoking-.txt · 1-fe0yNI7gwT396mobVTDNrjF2GV2ozqp · 30 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-03-28-thank-you-for-doing-something-ambiguously-between-smoking-and-not-smoking-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-09-30-links-for-octember-.txt · 1y-qhNzkaYDfnBkLnna09Kto_s70wHkn8 · 30 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-07-29-links-for-july-.txt · 1GVSiYCSxuxCqc5atueKNNUB__H7kCvV_ · 31 KB · txt

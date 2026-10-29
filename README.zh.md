@@ -825,6 +825,10 @@
 | **2013-07-09-i-atent-dead-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-07-09-i-atent-dead-.txt) · [英语 TXT](English%2C%20Original/archive/2013-07-09-i-atent-dead-.txt) |
 | **2013-04-30-utility-weight-results-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-04-30-utility-weight-results-.txt) · [英语 TXT](English%2C%20Original/archive/2013-04-30-utility-weight-results-.txt) |
 | **2013-05-11-raikoth-symbolic-beads-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-05-11-raikoth-symbolic-beads-.txt) · [英语 TXT](English%2C%20Original/archive/2013-05-11-raikoth-symbolic-beads-.txt) |
+| **EA Forum top 1600ish posts 459** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20459.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20459.txt) |
+| **2013-12-24-repost-a-christmas-poem-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-12-24-repost-a-christmas-poem-.txt) · [英语 TXT](English%2C%20Original/archive/2013-12-24-repost-a-christmas-poem-.txt) |
+| **2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-.txt) · [英语 TXT](English%2C%20Original/archive/2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-.txt) |
+| **2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt) · [英语 TXT](English%2C%20Original/archive/2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt) |
 | **A Rationalist's Tale**（LessWrong 文章） | Luke Muehlhauser (lukeprog) | 西班牙语 | [西班牙语 EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## 制作方式与质量
