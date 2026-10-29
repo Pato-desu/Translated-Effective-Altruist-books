@@ -780,6 +780,7 @@
 | **EA Forum top 1600ish posts 661** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20661.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20661.txt) |
 | **2013-02-16-google-correlate-does-not-imply-google-causation-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-02-16-google-correlate-does-not-imply-google-causation-.txt) · [英语 TXT](English%2C%20Original/archive/2013-02-16-google-correlate-does-not-imply-google-causation-.txt) |
 | **2013-11-04-list-of-reasons-why-gunpowder-treason-should-be-forgot-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-11-04-list-of-reasons-why-gunpowder-treason-should-be-forgot-.txt) · [英语 TXT](English%2C%20Original/archive/2013-11-04-list-of-reasons-why-gunpowder-treason-should-be-forgot-.txt) |
+| **EA Forum top 1600ish posts 520** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20520.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20520.txt) |
 | **A Rationalist's Tale**（LessWrong 文章） | Luke Muehlhauser (lukeprog) | 西班牙语 | [西班牙语 EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## 制作方式与质量
