@@ -9,7 +9,7 @@
 
 每种语言有一个发布版本（release），包含该语言的全部书籍。只想下载一本书，请用下方表格里的链接。
 
-- **英语（原版）**: 601 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
+- **英语（原版）**: 641 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
 - **西班牙语**: 13 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
 - **中文**: 2 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest)
 <!-- downloads:end -->
@@ -621,6 +621,46 @@
 | **If a tree falls on Sleeping Beauty...** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/If%20a%20tree%20falls%20on%20Sleeping%20Beauty...%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
 | **Turning the Technical Crank** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Turning%20the%20Technical%20Crank%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
 | **Avoid misinterpreting your emotions** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Avoid%20misinterpreting%20your%20emotions%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Just another day in utopia** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Just%20another%20day%20in%20utopia%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Diplomacy as a Game Theory Laboratory** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Diplomacy%20as%20a%20Game%20Theory%20Laboratory%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Forum participation as a research strategy** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Forum%20participation%20as%20a%20research%20strategy%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **A Parable On Obsolete Ideologies** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/A%20Parable%20On%20Obsolete%20Ideologies%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **How I Am Productive** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/How%20I%20Am%20Productive%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **MetaMed: Evidence-Based Healthcare** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/MetaMed%EF%B9%95%20Evidence-Based%20Healthcare%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Confidence levels inside and outside an argument** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Confidence%20levels%20inside%20and%20outside%20an%20argument%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Neuroscience basics for LessWrongians** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Neuroscience%20basics%20for%20LessWrongians%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **I attempted the AI Box Experiment again! (And won - Twice!)** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/I%20attempted%20the%20AI%20Box%20Experiment%20again%21%20%28And%20won%20-%20Twice%21%29%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Rationalists Are Less Credulous But Better At Taking Ideas Seriously** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Rationalists%20Are%20Less%20Credulous%20But%20Better%20At%20Taking%20Ideas%20Seriously%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Use curiosity** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Use%20curiosity%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **A Return to Discussion** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/A%20Return%20to%20Discussion%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 465** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20465.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 466** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20466.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 506** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20506.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 663** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20663.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 585** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20585.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 444** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20444.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 608** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20608.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 555** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20555.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 604** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20604.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 606** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20606.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 640** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20640.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 370** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20370.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 568** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20568.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 613** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20613.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 625** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20625.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 451** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20451.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 571** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20571.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 378** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20378.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **EA Forum top 1600ish posts 455** | EA Forum top 1600ish posts | 英语 | [TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20455.txt) | EA Archive（EA Forum top 1600ish posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **How to Fix Science** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/How%20to%20Fix%20Science%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Negative and Positive Selection** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Negative%20and%20Positive%20Selection%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **New report: Intelligence Explosion Microeconomics** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/New%20report%EF%B9%95%20Intelligence%20Explosion%20Microeconomics%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Harper_s Magazine article on LW MIRI CFAR and Ethereum** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Harper_s%20Magazine%20article%20on%20LW%20MIRI%20CFAR%20and%20Ethereum%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **What 2026 looks like** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/What%202026%20looks%20like%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Humans provide an untapped wealth of evidence about alignment** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Humans%20provide%20an%20untapped%20wealth%20of%20evidence%20about%20alignment%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Memetic Tribalism** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Memetic%20Tribalism%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Free research help, editing and article downloads for LessWrong** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Free%20research%20help%2C%20editing%20and%20article%20downloads%20for%20LessWrong%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **The Cognitive Science of Rationality** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/The%20Cognitive%20Science%20of%20Rationality%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -1221,6 +1261,46 @@
 | **If a tree falls on Sleeping Beauty...** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/If%20a%20tree%20falls%20on%20Sleeping%20Beauty...%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Turning the Technical Crank** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Turning%20the%20Technical%20Crank%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Avoid misinterpreting your emotions** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Avoid%20misinterpreting%20your%20emotions%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Just another day in utopia** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Just%20another%20day%20in%20utopia%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Diplomacy as a Game Theory Laboratory** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Diplomacy%20as%20a%20Game%20Theory%20Laboratory%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Forum participation as a research strategy** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Forum%20participation%20as%20a%20research%20strategy%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **A Parable On Obsolete Ideologies** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/A%20Parable%20On%20Obsolete%20Ideologies%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **How I Am Productive** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/How%20I%20Am%20Productive%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **MetaMed: Evidence-Based Healthcare** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/MetaMed%EF%B9%95%20Evidence-Based%20Healthcare%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Confidence levels inside and outside an argument** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Confidence%20levels%20inside%20and%20outside%20an%20argument%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Neuroscience basics for LessWrongians** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Neuroscience%20basics%20for%20LessWrongians%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **I attempted the AI Box Experiment again! (And won - Twice!)** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/I%20attempted%20the%20AI%20Box%20Experiment%20again%21%20%28And%20won%20-%20Twice%21%29%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Rationalists Are Less Credulous But Better At Taking Ideas Seriously** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Rationalists%20Are%20Less%20Credulous%20But%20Better%20At%20Taking%20Ideas%20Seriously%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Use curiosity** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Use%20curiosity%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **A Return to Discussion** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/A%20Return%20to%20Discussion%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 465** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20465.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 466** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20466.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 506** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20506.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 663** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20663.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 585** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20585.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 444** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20444.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 608** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20608.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 555** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20555.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 604** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20604.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 606** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20606.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 640** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20640.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 370** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20370.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 568** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20568.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 613** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20613.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 625** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20625.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 451** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20451.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 571** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20571.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 378** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20378.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **EA Forum top 1600ish posts 455** | EA Forum top 1600ish posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20455.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **How to Fix Science** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/How%20to%20Fix%20Science%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Negative and Positive Selection** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Negative%20and%20Positive%20Selection%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **New report: Intelligence Explosion Microeconomics** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/New%20report%EF%B9%95%20Intelligence%20Explosion%20Microeconomics%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Harper_s Magazine article on LW MIRI CFAR and Ethereum** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Harper_s%20Magazine%20article%20on%20LW%20MIRI%20CFAR%20and%20Ethereum%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **What 2026 looks like** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/What%202026%20looks%20like%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Humans provide an untapped wealth of evidence about alignment** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Humans%20provide%20an%20untapped%20wealth%20of%20evidence%20about%20alignment%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Memetic Tribalism** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Memetic%20Tribalism%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Free research help, editing and article downloads for LessWrong** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Free%20research%20help%2C%20editing%20and%20article%20downloads%20for%20LessWrong%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **The Cognitive Science of Rationality** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/The%20Cognitive%20Science%20of%20Rationality%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 

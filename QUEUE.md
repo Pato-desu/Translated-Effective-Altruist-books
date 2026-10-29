@@ -810,27 +810,27 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · LessWrong top posts / Call For Distillers - LessWrong.txt · 1wfPKIHK1nlXx4J9BbPrwgUmeAqTDJq1- · 38 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Call For Distillers - LessWrong.txt`)
 - [x] es · LessWrong top posts / Matt Botvinick on the spontaneous emergence of learning algorithms - LessWrong.txt · 1Yf1ADUpI_MslHw9QrGFXM5fY3LKtw88R · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Matt Botvinick on the spontaneous emergence of learning algorithms - LessWrong.txt`)
 - [x] es · LessWrong top posts / If a tree falls on Sleeping Beauty... - LessWrong.txt · 1Uc65p-GJ9wXbys2MFLp_mgr7Vtg2f3Od · 39 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/If a tree falls on Sleeping Beauty... - LessWrong.txt`)
-- [ ] es · LessWrong top posts / Just another day in utopia - LessWrong.txt · 19r0MDpUxh0RT_CRKOup8xHCzX0HLeAYr · 39 KB · txt
-- [ ] es · LessWrong top posts / Diplomacy as a Game Theory Laboratory - LessWrong.txt · 13GlRqRwFrNfZvfS8Mzk2W75TYBzD4uqc · 40 KB · txt
-- [ ] es · LessWrong top posts / How to Fix Science - LessWrong.txt · 1M0LkwDi2bgMfNwEc8hJkALsRqF2IrNIg · 40 KB · txt
-- [ ] es · LessWrong top posts / Forum participation as a research strategy - LessWrong.txt · 1Wkm4-GE1tUti_e-mUa3wUQXCfgUiY5kf · 41 KB · txt
-- [ ] es · LessWrong top posts / Humans provide an untapped wealth of evidence about alignment - LessWrong.txt · 1ndeJIWI2XjlJlYAjNd1_sb2SWy6UlnMa · 43 KB · txt
-- [ ] es · LessWrong top posts / A Parable On Obsolete Ideologies - LessWrong.txt · 1UFnOs4TOi8DH0UhMPqL29HxPy6i5Rjit · 44 KB · txt
-- [ ] es · LessWrong top posts / How I Am Productive - LessWrong.txt · 1IaTpgPe_FNyHufrd5q9Kk-QGVpSnDyDp · 44 KB · txt
-- [ ] es · LessWrong top posts / Memetic Tribalism - LessWrong.txt · 1fbkTDNPmDxXtkBGsOxsw74I3e3ZE3ZH- · 46 KB · txt
-- [ ] es · LessWrong top posts / MetaMed﹕ Evidence-Based Healthcare - LessWrong.txt · 1j8ioD_jz_1hqKc1GFHK7gUEljHvi6gIp · 46 KB · txt
-- [ ] es · LessWrong top posts / Negative and Positive Selection - LessWrong.txt · 1XpecBa5d1bAUoOpyAsvHyzx9svCaX7At · 47 KB · txt
-- [ ] es · LessWrong top posts / Confidence levels inside and outside an argument - LessWrong.txt · 13ZAPrvRlF0vWQbS5ABmAl_IOwVTjzXJV · 49 KB · txt
-- [ ] es · LessWrong top posts / Neuroscience basics for LessWrongians - LessWrong.txt · 1yFu1bUtlhDiT-33Kc1RrZ4LCw1gLm5GZ · 49 KB · txt
-- [ ] es · LessWrong top posts / I attempted the AI Box Experiment again! (And won - Twice!) - LessWrong.txt · 1ryOYBoiw0OFX8uxJC-W7Rfb4wyQRKv2j · 50 KB · txt
-- [ ] es · LessWrong top posts / Free research help, editing and article downloads for LessWrong - LessWrong.txt · 1FN7it21Dv8xxDWh1KzfBjh5ljTVv-sde · 50 KB · txt
-- [ ] es · LessWrong top posts / Rationalists Are Less Credulous But Better At Taking Ideas Seriously - LessWrong.txt · 1o-_nn7kwqFRgX_FZy-NqIvocsNnJIqOL · 52 KB · txt
-- [ ] es · LessWrong top posts / New report﹕ Intelligence Explosion Microeconomics - LessWrong.txt · 1vW7jP-vNYQBDjSGGQRjnO_VH-QwXl7mT · 53 KB · txt
-- [ ] es · LessWrong top posts / Harper_s Magazine article on LW MIRI CFAR and Ethereum - LessWrong.txt · 1G0gpgqvU2Hq1JEwlaHARNEIdJB6X01Ai · 55 KB · txt
-- [ ] es · LessWrong top posts / The Cognitive Science of Rationality - LessWrong.txt · 1mWzoJ76XnbRHKgCRc-mqFFsJBYYJE88u · 56 KB · txt
-- [ ] es · LessWrong top posts / Use curiosity - LessWrong.txt · 1vKTolv2QHIQDwyjjKJe7Tr2SMwI6ODKw · 56 KB · txt
-- [ ] es · LessWrong top posts / What 2026 looks like - LessWrong.txt · 1nBTOvHt-qmMkzCYpySEcZrE8CVTf557V · 58 KB · txt
-- [ ] es · LessWrong top posts / A Return to Discussion - LessWrong.txt · 1DuZEyr93aXQbahvOZ0sgf9dfcP2YZ0y1 · 59 KB · txt
+- [x] es · LessWrong top posts / Just another day in utopia - LessWrong.txt · 19r0MDpUxh0RT_CRKOup8xHCzX0HLeAYr · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Just another day in utopia - LessWrong.txt`)
+- [x] es · LessWrong top posts / Diplomacy as a Game Theory Laboratory - LessWrong.txt · 13GlRqRwFrNfZvfS8Mzk2W75TYBzD4uqc · 40 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Diplomacy as a Game Theory Laboratory - LessWrong.txt`)
+- [x] es · LessWrong top posts / How to Fix Science - LessWrong.txt · 1M0LkwDi2bgMfNwEc8hJkALsRqF2IrNIg · 40 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/How to Fix Science - LessWrong.txt`)
+- [x] es · LessWrong top posts / Forum participation as a research strategy - LessWrong.txt · 1Wkm4-GE1tUti_e-mUa3wUQXCfgUiY5kf · 41 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Forum participation as a research strategy - LessWrong.txt`)
+- [x] es · LessWrong top posts / Humans provide an untapped wealth of evidence about alignment - LessWrong.txt · 1ndeJIWI2XjlJlYAjNd1_sb2SWy6UlnMa · 43 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Humans provide an untapped wealth of evidence about alignment - LessWrong.txt`)
+- [x] es · LessWrong top posts / A Parable On Obsolete Ideologies - LessWrong.txt · 1UFnOs4TOi8DH0UhMPqL29HxPy6i5Rjit · 44 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/A Parable On Obsolete Ideologies - LessWrong.txt`)
+- [x] es · LessWrong top posts / How I Am Productive - LessWrong.txt · 1IaTpgPe_FNyHufrd5q9Kk-QGVpSnDyDp · 44 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/How I Am Productive - LessWrong.txt`)
+- [x] es · LessWrong top posts / Memetic Tribalism - LessWrong.txt · 1fbkTDNPmDxXtkBGsOxsw74I3e3ZE3ZH- · 46 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Memetic Tribalism - LessWrong.txt`)
+- [x] es · LessWrong top posts / MetaMed﹕ Evidence-Based Healthcare - LessWrong.txt · 1j8ioD_jz_1hqKc1GFHK7gUEljHvi6gIp · 46 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/MetaMed﹕ Evidence-Based Healthcare - LessWrong.txt`)
+- [x] es · LessWrong top posts / Negative and Positive Selection - LessWrong.txt · 1XpecBa5d1bAUoOpyAsvHyzx9svCaX7At · 47 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Negative and Positive Selection - LessWrong.txt`)
+- [x] es · LessWrong top posts / Confidence levels inside and outside an argument - LessWrong.txt · 13ZAPrvRlF0vWQbS5ABmAl_IOwVTjzXJV · 49 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/Confidence levels inside and outside an argument - LessWrong.txt`)
+- [x] es · LessWrong top posts / Neuroscience basics for LessWrongians - LessWrong.txt · 1yFu1bUtlhDiT-33Kc1RrZ4LCw1gLm5GZ · 49 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/Neuroscience basics for LessWrongians - LessWrong.txt`)
+- [x] es · LessWrong top posts / I attempted the AI Box Experiment again! (And won - Twice!) - LessWrong.txt · 1ryOYBoiw0OFX8uxJC-W7Rfb4wyQRKv2j · 50 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/I attempted the AI Box Experiment again! (And won - Twice!) - LessWrong.txt`)
+- [x] es · LessWrong top posts / Free research help, editing and article downloads for LessWrong - LessWrong.txt · 1FN7it21Dv8xxDWh1KzfBjh5ljTVv-sde · 50 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/Free research help, editing and article downloads for LessWrong - LessWrong.txt`)
+- [x] es · LessWrong top posts / Rationalists Are Less Credulous But Better At Taking Ideas Seriously - LessWrong.txt · 1o-_nn7kwqFRgX_FZy-NqIvocsNnJIqOL · 52 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/Rationalists Are Less Credulous But Better At Taking Ideas Seriously - LessWrong.txt`)
+- [x] es · LessWrong top posts / New report﹕ Intelligence Explosion Microeconomics - LessWrong.txt · 1vW7jP-vNYQBDjSGGQRjnO_VH-QwXl7mT · 53 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/New report﹕ Intelligence Explosion Microeconomics - LessWrong.txt`)
+- [x] es · LessWrong top posts / Harper_s Magazine article on LW MIRI CFAR and Ethereum - LessWrong.txt · 1G0gpgqvU2Hq1JEwlaHARNEIdJB6X01Ai · 55 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/Harper_s Magazine article on LW MIRI CFAR and Ethereum - LessWrong.txt`)
+- [x] es · LessWrong top posts / The Cognitive Science of Rationality - LessWrong.txt · 1mWzoJ76XnbRHKgCRc-mqFFsJBYYJE88u · 56 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/The Cognitive Science of Rationality - LessWrong.txt`)
+- [x] es · LessWrong top posts / Use curiosity - LessWrong.txt · 1vKTolv2QHIQDwyjjKJe7Tr2SMwI6ODKw · 56 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/Use curiosity - LessWrong.txt`)
+- [x] es · LessWrong top posts / What 2026 looks like - LessWrong.txt · 1nBTOvHt-qmMkzCYpySEcZrE8CVTf557V · 58 KB · txt · es done 2026-10-29 (9/9 batches, `Español/archive/What 2026 looks like - LessWrong.txt`)
+- [x] es · LessWrong top posts / A Return to Discussion - LessWrong.txt · 1DuZEyr93aXQbahvOZ0sgf9dfcP2YZ0y1 · 59 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/A Return to Discussion - LessWrong.txt`)
 - [ ] es · LessWrong top posts / A Second Year of Spaced Repetition Software in the Classroom - LessWrong.txt · 1U2v8MpG0NLSiZDj3Jy4es5BxAEDFfL-l · 61 KB · txt
 - [ ] es · LessWrong top posts / On saving the world - LessWrong.txt · 1szw4LtUGNArbFxNDPKlFpSEYEWHDwVKN · 61 KB · txt
 - [ ] es · LessWrong top posts / Unifying Bargaining Notions(1 of 2) - LessWrong.txt · 1E857_mVZ9aZvPb9k0FAbvjMgEgruLQxi · 70 KB · txt
@@ -849,25 +849,25 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · EA Forum top 1600ish posts / 659.txt · 1ylpzzxY0wiz3j6J-ChjsfsrLcq_IR_Dj · 2 KB · txt · under 2 KB: empty page or stub
 - [-] es · EA Forum top 1600ish posts / 635.txt · 1QYsCyAt4rucmW3G5xTRhiy5mPxTr5EEU · 2 KB · txt · under 2 KB: empty page or stub
 - [-] es · EA Forum top 1600ish posts / 632.txt · 1QWB38kXg1yj5YrlDLDKTF1bGvjkzniRL · 2 KB · txt · under 2 KB: empty page or stub
-- [ ] es · EA Forum top 1600ish posts / 465.txt · 1X21jnuSMfwz_sPg1Bj926lr4pf6NsFJW · 3 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 466.txt · 1PI91Y2aXwJSksHXgn3fR-t2gMDHjVfgv · 3 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 506.txt · 1XTpJe9Jy-fZ2m6Auc5ENUPOqWkNd9Jhi · 4 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 663.txt · 11c1GSF8SSddqTAC8MHBCHUUePCSn5n0G · 4 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 585.txt · 1v8Q3J8hfntJWoHPcnrNw_WXKTxIRp39f · 4 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 444.txt · 1kQ4G2Ghz0TynxEYfPdbA8IT_QYgZIaO0 · 4 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 608.txt · 1tuEuRVTd6Nc7Wjk1ioVIYDvn5RZ2bOEe · 4 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 555.txt · 1WtWLRJtQDkkYL3z1RpV-Is-je9wPSJB9 · 4 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 604.txt · 16t9mn-OsrmACJ2-b50RDJfIRlXs4L11b · 5 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 606.txt · 1jPdbrgCtJyfb1RLgA4Noug9NHRBydLkr · 5 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 640.txt · 1OleJ2BuZ2pB3Xb-M89KzT4RUWCWICw2d · 5 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 370.txt · 1iEN4EMB9J1Tn6Eti-e4-2D5ntVHrAf3u · 5 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 568.txt · 117Wj6XlutPKY_Oy1a2x6bNsBkHRo5MAZ · 5 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 613.txt · 1yJxJLQ7hVCBvbW6Gpr1R9Kwlh9KZMIwx · 5 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 625.txt · 1HBTKNmPcChuVnj4L6UlunBUQLnHMl_b1 · 6 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 451.txt · 1ZxkhSCy0pJ_qrzMHb51ID_iJvSQljeYX · 6 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 571.txt · 1jpskTyWTpSP_1wy6MRjPZTEn9xM3QHdD · 7 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 378.txt · 1kR1XYoMjk-m0vqJMnOQIKxJHHJumq7UF · 7 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 455.txt · 1P6nIvRvOKLgRYWid8DF0ov_LVQ6QXdIl · 7 KB · txt
+- [x] es · EA Forum top 1600ish posts / 465.txt · 1X21jnuSMfwz_sPg1Bj926lr4pf6NsFJW · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 465.txt`)
+- [x] es · EA Forum top 1600ish posts / 466.txt · 1PI91Y2aXwJSksHXgn3fR-t2gMDHjVfgv · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 466.txt`)
+- [x] es · EA Forum top 1600ish posts / 506.txt · 1XTpJe9Jy-fZ2m6Auc5ENUPOqWkNd9Jhi · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 506.txt`)
+- [x] es · EA Forum top 1600ish posts / 663.txt · 11c1GSF8SSddqTAC8MHBCHUUePCSn5n0G · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 663.txt`)
+- [x] es · EA Forum top 1600ish posts / 585.txt · 1v8Q3J8hfntJWoHPcnrNw_WXKTxIRp39f · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 585.txt`)
+- [x] es · EA Forum top 1600ish posts / 444.txt · 1kQ4G2Ghz0TynxEYfPdbA8IT_QYgZIaO0 · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 444.txt`)
+- [x] es · EA Forum top 1600ish posts / 608.txt · 1tuEuRVTd6Nc7Wjk1ioVIYDvn5RZ2bOEe · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 608.txt`)
+- [x] es · EA Forum top 1600ish posts / 555.txt · 1WtWLRJtQDkkYL3z1RpV-Is-je9wPSJB9 · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 555.txt`)
+- [x] es · EA Forum top 1600ish posts / 604.txt · 16t9mn-OsrmACJ2-b50RDJfIRlXs4L11b · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 604.txt`)
+- [x] es · EA Forum top 1600ish posts / 606.txt · 1jPdbrgCtJyfb1RLgA4Noug9NHRBydLkr · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 606.txt`)
+- [x] es · EA Forum top 1600ish posts / 640.txt · 1OleJ2BuZ2pB3Xb-M89KzT4RUWCWICw2d · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 640.txt`)
+- [x] es · EA Forum top 1600ish posts / 370.txt · 1iEN4EMB9J1Tn6Eti-e4-2D5ntVHrAf3u · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 370.txt`)
+- [x] es · EA Forum top 1600ish posts / 568.txt · 117Wj6XlutPKY_Oy1a2x6bNsBkHRo5MAZ · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 568.txt`)
+- [x] es · EA Forum top 1600ish posts / 613.txt · 1yJxJLQ7hVCBvbW6Gpr1R9Kwlh9KZMIwx · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 613.txt`)
+- [x] es · EA Forum top 1600ish posts / 625.txt · 1HBTKNmPcChuVnj4L6UlunBUQLnHMl_b1 · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 625.txt`)
+- [x] es · EA Forum top 1600ish posts / 451.txt · 1ZxkhSCy0pJ_qrzMHb51ID_iJvSQljeYX · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 451.txt`)
+- [x] es · EA Forum top 1600ish posts / 571.txt · 1jpskTyWTpSP_1wy6MRjPZTEn9xM3QHdD · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 571.txt`)
+- [x] es · EA Forum top 1600ish posts / 378.txt · 1kR1XYoMjk-m0vqJMnOQIKxJHHJumq7UF · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 378.txt`)
+- [x] es · EA Forum top 1600ish posts / 455.txt · 1P6nIvRvOKLgRYWid8DF0ov_LVQ6QXdIl · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/EA Forum top 1600ish posts 455.txt`)
 - [ ] es · EA Forum top 1600ish posts / 641.txt · 18WnA6JRGD4OkFH4zXP_rShwU2tIw3UfS · 7 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 612.txt · 1TAku9q--1ZGENGcyDvzKMGJz-skTosyU · 7 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 617.txt · 1sUMfrGgMMSH3NPOXjGZBuu8swQI-AaEH · 8 KB · txt
