@@ -761,6 +761,11 @@
 | **EA Forum top 1600ish posts 369** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20369.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20369.txt) |
 | **EA Forum top 1600ish posts 633** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20633.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20633.txt) |
 | **EA Forum top 1600ish posts 372** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20372.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20372.txt) |
+| **EA Forum top 1600ish posts 461** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20461.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20461.txt) |
+| **EA Forum top 1600ish posts 636** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20636.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20636.txt) |
+| **EA Forum top 1600ish posts 651** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20651.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20651.txt) |
+| **EA Forum top 1600ish posts 504** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20504.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20504.txt) |
+| **EA Forum top 1600ish posts 375** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20375.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20375.txt) |
 | **A Rationalist's Tale**（LessWrong 文章） | Luke Muehlhauser (lukeprog) | 西班牙语 | [西班牙语 EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## 制作方式与质量
