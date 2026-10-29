@@ -325,7 +325,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / near-term-grantmaking.txt · 1VlW5sUQuaTw0FrMeGtsoVsWK95ZQrYPR · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/near-term-grantmaking.txt`)
 - [x] es · givewell / what-is-the-situation-in-haiti-a-year-after-the-earthquake-what-have-and-havent-charities-accomplished-so-far.txt · 1LxT2AU-keaduwftjewzSVyhQzUGSY28r · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/what-is-the-situation-in-haiti-a-year-after-the-earthquake-what-have-and-havent-charities-accomplished-so-far.txt`)
 - [x] es · givewell / givewells-plan-for-2011-top-level-priorities.txt · 1N5l7ZpihctskVDTTanPMvSU5gKWDAdG- · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewells-plan-for-2011-top-level-priorities.txt`)
-- [ ] es · givewell / natalies-general-notes-from-living-in-india.txt · 1jFbsurbpac2uIIZSR2DwquNwYj8iVvuU · 12 KB · txt
+- [x] es · givewell / natalies-general-notes-from-living-in-india.txt · 1jFbsurbpac2uIIZSR2DwquNwYj8iVvuU · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/natalies-general-notes-from-living-in-india.txt`)
 - [x] es · givewell / assorted-links-4511.txt · 1MfmPFDfll-X5nBxuloH4tCgbY0kXWB78 · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/assorted-links-4511.txt`)
 - [x] es · givewell / nothing-wrong-with-selfish-giving-just-dont-call-it-philanthropy.txt · 1U09Z2BTtD43l05T5f0X1AH0c4Lv8VpRq · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/nothing-wrong-with-selfish-giving-just-dont-call-it-philanthropy.txt`)
 - [x] es · givewell / givewell-and-good-ventures.txt · 1eog2iZKUdP1Y24salQ3YWhbewUxT9bpG · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewell-and-good-ventures.txt`)
@@ -363,7 +363,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / internal-debate-on-the-goals-of-giving-to-charity.txt · 1Qq5TATEl3PNzakhq6gUsed1hN57R-yf8 · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/internal-debate-on-the-goals-of-giving-to-charity.txt`)
 - [x] es · givewell / evaluating-local-charities-in-india.txt · 1K1DFv17Yx5oaCstJ2tyiQu6yHagz9QDG · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/evaluating-local-charities-in-india.txt`)
 - [x] es · givewell / microfinance-and-cookstoves.txt · 1b7HOVW9Bl7W5oYTFNz-MkHXdoe9xhuIn · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/microfinance-and-cookstoves.txt`)
-- [ ] es · givewell / a-proposal-for-donors-interested-in-causescharities-we-havent-covered.txt · 16ZIcO_qedNO2QlDozqxnDkESHnKrZK4k · 16 KB · txt
+- [x] es · givewell / a-proposal-for-donors-interested-in-causescharities-we-havent-covered.txt · 16ZIcO_qedNO2QlDozqxnDkESHnKrZK4k · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/a-proposal-for-donors-interested-in-causescharities-we-havent-covered.txt`)
 - [x] es · givewell / kipp-houston-has-a-14-million-dollar-shortfall-how-did-this-happen.txt · 12K4YBhaQ6abNT7PNNIsVGIK6inQytjS8 · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/kipp-houston-has-a-14-million-dollar-shortfall-how-did-this-happen.txt`)
 - [x] es · givewell / how-much-money-has-been-given-for-haiti-earthquake-relief-putting-the-numbers-in-perspective.txt · 1CzQR4UDC_yHKkEgc2aEO-A9qa4lc5qQ6 · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-much-money-has-been-given-for-haiti-earthquake-relief-putting-the-numbers-in-perspective.txt`)
 - [x] es · givewell / update-on-givewells-plans-for-2013.txt · 1UMFRgbHkfh6YEVbt4msv5bc8LA7NN6uJ · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/update-on-givewells-plans-for-2013.txt`)
@@ -496,8 +496,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gwwc / should-you-donate-now-or-in-the-future-here-is-how-to-do-both.txt · 10MtcPR6goj8GHeHbbNw6qzSYfDVFgr5K · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/should-you-donate-now-or-in-the-future-here-is-how-to-do-both.txt`)
 - [x] es · gwwc / why-i-joined-giving-what-we-can-student.txt · 1BhxZdNPHi9-atvXnG2jQuIl_HtdduoOS · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/why-i-joined-giving-what-we-can-student.txt`)
 - [x] es · gwwc / running-sci-support-new-journey.txt · 1KWDiTOAFOnP5kaEkGEZ6dpH2KfwGJroF · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/running-sci-support-new-journey.txt`)
-- [ ] es · gwwc / female-genital-mutilation.txt · 1TSFWqTFNhzBSAsszraAdVG-aZ3OIq4Pi · 6 KB · txt
-- [ ] es · gwwc / just-try-giving.txt · 1_C7x9IPAifoQah3tg82gEFDe8RdAIrOe · 7 KB · txt
+- [x] es · gwwc / female-genital-mutilation.txt · 1TSFWqTFNhzBSAsszraAdVG-aZ3OIq4Pi · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/female-genital-mutilation.txt`)
+- [x] es · gwwc / just-try-giving.txt · 1_C7x9IPAifoQah3tg82gEFDe8RdAIrOe · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/just-try-giving.txt`)
 - [x] es · gwwc / is-it-good-to-campaign-for-increased-government-aid-to-cost-effective-interventions.txt · 121L4TJtDiB9sPB6OJOBQs-_mlaZPmEij · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/is-it-good-to-campaign-for-increased-government-aid-to-cost-effective-interventions.txt`)
 - [x] es · gwwc / gwwc-birmingham-launch.txt · 1GKWnmvyEbF3tyeuvQWC9tOFITU38p4WF · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/gwwc-birmingham-launch.txt`)
 - [x] es · gwwc / does-oxfam-help.txt · 1wvA6zJ6OPzDMm2XKAbsu9Ivh6JJN469Q · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/does-oxfam-help.txt`)
@@ -507,37 +507,37 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gwwc / what-weve-been-reading.txt · 1Gbb1ngN4SlkQ67peCsAHU020OBaZX38- · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/what-weve-been-reading.txt`)
 - [x] es · gwwc / centre-effective-altruism-seeking-chief-operating-officer.txt · 1a510i0svPJjYkwcSwGZ14A3h4KufS1_d · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/centre-effective-altruism-seeking-chief-operating-officer.txt`)
 - [x] es · gwwc / can-we-evaluate-political-advocacy.txt · 1Ou4uNs77pEjydLd-3R0jYOt_1Iu_qqVF · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/can-we-evaluate-political-advocacy.txt`)
-- [ ] es · gwwc / cost-violence-ii-what-can-we-do.txt · 12ZC6eqGyjen0c2ymlMnZftRC8cX5DaiH · 7 KB · txt
+- [x] es · gwwc / cost-violence-ii-what-can-we-do.txt · 12ZC6eqGyjen0c2ymlMnZftRC8cX5DaiH · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/cost-violence-ii-what-can-we-do.txt`)
 - [x] es · gwwc / how-do-extremely-poor-live.txt · 1kW8qpxe-iSbsRoVNYqrYwd1i7ROUm7gG · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/how-do-extremely-poor-live.txt`)
 - [x] es · gwwc / giving-what-we-can-in-2014.txt · 1ElI-KHjfJXxwP6wICQbX4wQEDYpErK5S · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/giving-what-we-can-in-2014.txt`)
 - [x] es · gwwc / integration-neglected-tropical-disease-control-how-eliminate-schistosomiasis-tight.txt · 1WH5H-ojj-9hJZ0B0B6y3L1MtocEQBBT0 · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/integration-neglected-tropical-disease-control-how-eliminate-schistosomiasis-tight.txt`)
 - [x] es · gwwc / why-i-spent-months-wages-charity-not-engagement-ring.txt · 1vJKTq5sf9HtU_9oaVt86SnnPO-bYCBea · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/why-i-spent-months-wages-charity-not-engagement-ring.txt`)
-- [ ] es · gwwc / tuberculosis-potential-cost-effective-intervention.txt · 1sPGMZnAWrfsfm1SYcRvSmhz6PN9CAfJ2 · 8 KB · txt
+- [x] es · gwwc / tuberculosis-potential-cost-effective-intervention.txt · 1sPGMZnAWrfsfm1SYcRvSmhz6PN9CAfJ2 · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/tuberculosis-potential-cost-effective-intervention.txt`)
 - [x] es · gwwc / best-charitable-campaigns-2014.txt · 1hJpjnEO080TgZlqPt-VMCZ-fNBFdVTPa · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/best-charitable-campaigns-2014.txt`)
-- [ ] es · gwwc / where-money-in-development-spending.txt · 1103CVgeAd698vVp7-Ad5gn82JLCuh19m · 8 KB · txt
+- [x] es · gwwc / where-money-in-development-spending.txt · 1103CVgeAd698vVp7-Ad5gn82JLCuh19m · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/where-money-in-development-spending.txt`)
 - [x] es · gwwc / how-to-run-the-most-effective-charity-in-the-world.txt · 1a5R35oE9z9ubrstnThdnhsbvN9LatHB- · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/how-to-run-the-most-effective-charity-in-the-world.txt`)
 - [x] es · gwwc / giving-what-we-cans-six-month-review.txt · 19DkYTD6SbIwK1dvqVxpR1RoNvYDVK5BC · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/giving-what-we-cans-six-month-review.txt`)
 - [x] es · gwwc / why-havent-you-set-chapter-yet.txt · 1bDvxn8RsTNHPSMHgyQ3UqI--EXrLsWki · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/why-havent-you-set-chapter-yet.txt`)
 - [x] es · gwwc / film-review-i-am.txt · 1Wu5vbWYUYQadl-Lbuhu6ktny5vOTQdpr · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/film-review-i-am.txt`)
-- [ ] es · gwwc / should-we-be-blind-to-the-economic-burden-of-onchocerciasis.txt · 1v2BOXq57ZSk_qZAyIcEee7pNGqZhu_ZY · 8 KB · txt
+- [x] es · gwwc / should-we-be-blind-to-the-economic-burden-of-onchocerciasis.txt · 1v2BOXq57ZSk_qZAyIcEee7pNGqZhu_ZY · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/should-we-be-blind-to-the-economic-burden-of-onchocerciasis.txt`)
 - [x] es · gwwc / how-can-we-model-vaccine-development.txt · 1WAV5_PUGcj4h7G3EdCYEyi-pFaCJYTw_ · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/how-can-we-model-vaccine-development.txt`)
 - [x] es · gwwc / the-contagiousness-modifier.txt · 1uF7lWDuqgjVGZtfdmkIsZVFzoNmf152j · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/the-contagiousness-modifier.txt`)
 - [x] es · gwwc / how-to-present-statistics-to-donors-part-i-framing.txt · 13NZVK5U5bFPVmb8H8st6PItlSt-TEVwF · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-to-present-statistics-to-donors-part-i-framing.txt`)
 - [x] es · gwwc / should-you-only-donate-to-one-charity.txt · 1hHF8llSerwdowcU7flOiu5W0K2dDjqX1 · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/should-you-only-donate-to-one-charity.txt`)
 - [x] es · gwwc / our-research-goals-for-the-next-few-months.txt · 1unjVVzc4yd823HFZCzb_XaGAQrLt3t7w · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/our-research-goals-for-the-next-few-months.txt`)
-- [ ] es · gwwc / data-revolution-whats-behind-barricades.txt · 18Frbl5ea_1Ie1Iju7eFhEl8TJCejSX2o · 8 KB · txt
-- [ ] es · gwwc / the-new-york-times-putting-charities-to-the-test.txt · 1Ch0VCGNhpQ9nF-y4S9H5I0HxY-r1Pb7W · 8 KB · txt
+- [x] es · gwwc / data-revolution-whats-behind-barricades.txt · 18Frbl5ea_1Ie1Iju7eFhEl8TJCejSX2o · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/data-revolution-whats-behind-barricades.txt`)
+- [x] es · gwwc / the-new-york-times-putting-charities-to-the-test.txt · 1Ch0VCGNhpQ9nF-y4S9H5I0HxY-r1Pb7W · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/the-new-york-times-putting-charities-to-the-test.txt`)
 - [x] es · gwwc / eight-ways-you-can-use-your-time-improve-world.txt · 1iPQu7watXYvlDJNpV2md3PwFE87M3_8e · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/eight-ways-you-can-use-your-time-improve-world.txt`)
-- [ ] es · gwwc / medecins-sans-frontieres-brief-review.txt · 1AGzN0wz_-UiND7eCYNpMPRxpphEQtooF · 8 KB · txt
-- [ ] es · gwwc / effective-altruists-nobel-peace-prizes.txt · 19habkvKqs1SSrEAH4g4RFtGhjfA_qS5z · 9 KB · txt
+- [x] es · gwwc / medecins-sans-frontieres-brief-review.txt · 1AGzN0wz_-UiND7eCYNpMPRxpphEQtooF · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/medecins-sans-frontieres-brief-review.txt`)
+- [x] es · gwwc / effective-altruists-nobel-peace-prizes.txt · 19habkvKqs1SSrEAH4g4RFtGhjfA_qS5z · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/effective-altruists-nobel-peace-prizes.txt`)
 - [x] es · gwwc / migration-as-a-possible-way-of-helping-the-poor.txt · 1EbSGz_fC_eOLq6KGMW0d8PYR9AQmoXNi · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/migration-as-a-possible-way-of-helping-the-poor.txt`)
 - [x] es · gwwc / evidence-action-in-last-quarter-2014.txt · 1vi9lu8HTk-xVt2kNWqa3Y6rJ6RwJZpqC · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/evidence-action-in-last-quarter-2014.txt`)
 - [x] es · gwwc / why-we-continue-to-recommend-the-against-malaria-foundation.txt · 1ens_fMyzztB4IYwPq3pMvt-viQ9jpJy9 · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/why-we-continue-to-recommend-the-against-malaria-foundation.txt`)
-- [ ] es · gwwc / a-world-without-antibiotics.txt · 1xIWBzd6Syu2lClB8YcF8oQ-syZic5Xqp · 9 KB · txt
-- [ ] es · gwwc / problems-are-in-eye-beholder.txt · 1S_IFblRyCVBBvFB8xqxaHuytw8FiVp8j · 9 KB · txt
-- [ ] es · gwwc / first-glance-development-media-international.txt · 1-Et0ZwaODV30X0V0Q5dplUFHBsSd60cK · 9 KB · txt
-- [ ] es · gwwc / cost-violence-i-what-should-our-priorities-be.txt · 1aYT-DqCs-tjW0UMQCBMAopG2JRBGby98 · 9 KB · txt
-- [ ] es · gwwc / child-marriage-why-does-it-happen-and-what-can-we-do.txt · 104OE4O5hG7tjOzdYI4dvDxIF5aa5l455 · 9 KB · txt
+- [x] es · gwwc / a-world-without-antibiotics.txt · 1xIWBzd6Syu2lClB8YcF8oQ-syZic5Xqp · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/a-world-without-antibiotics.txt`)
+- [x] es · gwwc / problems-are-in-eye-beholder.txt · 1S_IFblRyCVBBvFB8xqxaHuytw8FiVp8j · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/problems-are-in-eye-beholder.txt`)
+- [x] es · gwwc / first-glance-development-media-international.txt · 1-Et0ZwaODV30X0V0Q5dplUFHBsSd60cK · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/first-glance-development-media-international.txt`)
+- [x] es · gwwc / cost-violence-i-what-should-our-priorities-be.txt · 1aYT-DqCs-tjW0UMQCBMAopG2JRBGby98 · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/cost-violence-i-what-should-our-priorities-be.txt`)
+- [x] es · gwwc / child-marriage-why-does-it-happen-and-what-can-we-do.txt · 104OE4O5hG7tjOzdYI4dvDxIF5aa5l455 · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/child-marriage-why-does-it-happen-and-what-can-we-do.txt`)
 - [x] es · gwwc / can-schistosomiasis-be-eliminated-lessons-coca-cola-and-other-stories.txt · 1tUq_qA4V-AxZAbUhYPlEya1qK4yJXAkQ · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/can-schistosomiasis-be-eliminated-lessons-coca-cola-and-other-stories.txt`)
 - [x] es · gwwc / the-daly-illusion-part-i-comparing-improvements.txt · 11Sp8vB1jX1EWhN9Mc5A0rXHmz_VY701q · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/the-daly-illusion-part-i-comparing-improvements.txt`)
 - [x] es · gwwc / how-make-most-tax-deductibility-in-us.txt · 1PMog6GvGf7IS_r4H_RmpYZN-855GqEtW · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-make-most-tax-deductibility-in-us.txt`)
@@ -546,48 +546,48 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gwwc / some-general-concerns-about-givewell.txt · 1MDHnx42BsODRniZ6_NVMIaYrmHKfI5xy · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/some-general-concerns-about-givewell.txt`)
 - [x] es · gwwc / giving-what-we-cans-plans.txt · 1cFg-8G8tzJ_3rYTTo0Lzg1X8ogSuJKNs · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/giving-what-we-cans-plans.txt`)
 - [x] es · gwwc / interview-with-givewell-should-we-be-funding-research.txt · 1DXOTanmmI-ZLQBQyt3Sor_ww1voTOxu6 · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/interview-with-givewell-should-we-be-funding-research.txt`)
-- [ ] es · gwwc / the-economic-impact-of-cysticercosis.txt · 1LrQKNPTPQdCAXOCvpP84kK7LyhkMa-k3 · 10 KB · txt
+- [x] es · gwwc / the-economic-impact-of-cysticercosis.txt · 1LrQKNPTPQdCAXOCvpP84kK7LyhkMa-k3 · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/the-economic-impact-of-cysticercosis.txt`)
 - [x] es · gwwc / endgame-polio.txt · 14eOEKCVQzaIB1vvzpdYu-LHI4QmdaFbp · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/endgame-polio.txt`)
 - [x] es · gwwc / some-questions-cognitive-benefits-deworming.txt · 1NQeKlNODhxi8hJ8bjOmPQStTCZk6AjMh · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/some-questions-cognitive-benefits-deworming.txt`)
 - [x] es · gwwc / blindness-opportunity-effective-giving.txt · 18XMcdKjTqoHMafwF8qyhfPgydJ6NT4_4 · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/blindness-opportunity-effective-giving.txt`)
-- [ ] es · gwwc / good-reads-6-books-poems-and-essays-inspiring-thoughtful-giving.txt · 1FDSGvEeCK18NmieMhSRveYXDS07DBCBa · 10 KB · txt
-- [ ] es · gwwc / maternal-nutrition-who-pulls-strings-maternal-mortality.txt · 1sQ950-2vWXTogOrOzQ24nJkQ9xUlBlVA · 11 KB · txt
-- [ ] es · gwwc / how-combat-mistrust-western-health-workers.txt · 18nou0J0bQfQrU2dZ54YbTjt_ySXSMtfp · 11 KB · txt
+- [x] es · gwwc / good-reads-6-books-poems-and-essays-inspiring-thoughtful-giving.txt · 1FDSGvEeCK18NmieMhSRveYXDS07DBCBa · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/good-reads-6-books-poems-and-essays-inspiring-thoughtful-giving.txt`)
+- [x] es · gwwc / maternal-nutrition-who-pulls-strings-maternal-mortality.txt · 1sQ950-2vWXTogOrOzQ24nJkQ9xUlBlVA · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/maternal-nutrition-who-pulls-strings-maternal-mortality.txt`)
+- [x] es · gwwc / how-combat-mistrust-western-health-workers.txt · 18nou0J0bQfQrU2dZ54YbTjt_ySXSMtfp · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-combat-mistrust-western-health-workers.txt`)
 - [x] es · gwwc / without-kind-work-we-could-make-fantastically-wrong-predictions-interview-eva-vivalt.txt · 1yIbOZO8t42eqc45O2URwP8W91RCpZZVU · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/without-kind-work-we-could-make-fantastically-wrong-predictions-interview-eva-vivalt.txt`)
 - [x] es · gwwc / donating-in-face-corruption.txt · 1xJHNYcyIXIycF4vf93HmYuuLB5EZfpA4 · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/donating-in-face-corruption.txt`)
 - [x] es · gwwc / givewells-recommendation-of-givedirectly.txt · 1MT8VtyogC_tXb-0nFDSUOu27eSn9Y6Mh · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewells-recommendation-of-givedirectly.txt`)
-- [ ] es · gwwc / book-review-it-aint-what-you-give-its-the-way-you-give-it.txt · 1jMUDiKC63wJl9MJY6GGXZaKfpge9WKko · 11 KB · txt
+- [x] es · gwwc / book-review-it-aint-what-you-give-its-the-way-you-give-it.txt · 1jMUDiKC63wJl9MJY6GGXZaKfpge9WKko · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/book-review-it-aint-what-you-give-its-the-way-you-give-it.txt`)
 - [x] es · gwwc / what-you-need-know-about-school-based-deworming-sci.txt · 10amW1L1T3BMZo2eETwr7j9pYeGxliawD · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/what-you-need-know-about-school-based-deworming-sci.txt`)
 - [x] es · gwwc / giving-games-an-interview-with-jon-behar.txt · 1sz7AecXTsShSwqocYppDRWTkBQZYMaSv · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/giving-games-an-interview-with-jon-behar.txt`)
 - [x] es · gwwc / long-run-effects-microcredit-first-glimpse.txt · 1csXfYytnLYvl7IB9kEVdSF9OLwz4Wr0h · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/long-run-effects-microcredit-first-glimpse.txt`)
-- [ ] es · gwwc / promise-safe-childbirth-checklist.txt · 1xA1NfjFCjfE3pGr7HFnH1h_uk6kRPTvU · 11 KB · txt
+- [x] es · gwwc / promise-safe-childbirth-checklist.txt · 1xA1NfjFCjfE3pGr7HFnH1h_uk6kRPTvU · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/promise-safe-childbirth-checklist.txt`)
 - [x] es · gwwc / look-capital-flight-developing-world.txt · 16b29fduGa2M09Ujwri6GwjOoNBQbqLtg · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/look-capital-flight-developing-world.txt`)
-- [ ] es · gwwc / use-and-interpretation-evidence.txt · 18wkKJGhS_jp7IZv2W1qVKdWeIos20XQF · 11 KB · txt
-- [ ] es · gwwc / what-values-do-we-need-keep-in-mind-about-daly-part-i.txt · 17ap-8MnoWcQ5mrSBlc_HHKt-awJ72VIt · 11 KB · txt
+- [x] es · gwwc / use-and-interpretation-evidence.txt · 18wkKJGhS_jp7IZv2W1qVKdWeIos20XQF · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/use-and-interpretation-evidence.txt`)
+- [x] es · gwwc / what-values-do-we-need-keep-in-mind-about-daly-part-i.txt · 17ap-8MnoWcQ5mrSBlc_HHKt-awJ72VIt · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/what-values-do-we-need-keep-in-mind-about-daly-part-i.txt`)
 - [x] es · gwwc / how-giving-games-can-spread-the-word-about-smarter-charity-choices-0.txt · 1-9VAhC991Ltw0HXs0Cc-YBeSWP_2Re_B · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-giving-games-can-spread-the-word-about-smarter-charity-choices-0.txt`)
-- [ ] es · gwwc / should-we-tell-people-that-giving-makes-them-happier.txt · 1o9_5NlMPvW4T_EV2Ykcv1t5JdEsPpLME · 11 KB · txt
+- [x] es · gwwc / should-we-tell-people-that-giving-makes-them-happier.txt · 1o9_5NlMPvW4T_EV2Ykcv1t5JdEsPpLME · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/should-we-tell-people-that-giving-makes-them-happier.txt`)
 - [x] es · gwwc / tax-efficient-giving-guide-uk-donors.txt · 1AnLvZj-qOzZFoPOzl2VmFuRXkj3pYho1 · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/tax-efficient-giving-guide-uk-donors.txt`)
 - [x] es · gwwc / how-valuable-medical-research.txt · 1rrr4XnyuTQSHECUzO4AgeLLApCO03iqC · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-valuable-medical-research.txt`)
-- [ ] es · gwwc / aids-free-generation-summary-discussion-held-guardian-development-blog.txt · 1-97YOilwpxBIDeIVQSKZHMGPOrZ7ZbjD · 12 KB · txt
+- [x] es · gwwc / aids-free-generation-summary-discussion-held-guardian-development-blog.txt · 1-97YOilwpxBIDeIVQSKZHMGPOrZ7ZbjD · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/aids-free-generation-summary-discussion-held-guardian-development-blog.txt`)
 - [x] es · gwwc / interview-with-the-world-health-organisation.txt · 1uT3BtCMmufeKX-0K371BfdZyyb2NM1PL · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/interview-with-the-world-health-organisation.txt`)
-- [ ] es · gwwc / the-community-that-stays-together-gives-together.txt · 1CSxG1fohgTLpAtrkBJ5P86csnREqcIuv · 12 KB · txt
+- [x] es · gwwc / the-community-that-stays-together-gives-together.txt · 1CSxG1fohgTLpAtrkBJ5P86csnREqcIuv · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/the-community-that-stays-together-gives-together.txt`)
 - [x] es · gwwc / givewell-interview-on-causes-outside-global-health-givewell-labs-and-fundraising.txt · 1BiWncJDkBMdhHJmLdq3w--q9ztXEZQJx · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewell-interview-on-causes-outside-global-health-givewell-labs-and-fundraising.txt`)
 - [x] es · gwwc / whose-fault-it-attributing-responsibility-solving-social-problems-0.txt · 1TdomKG2WaQV2lU2UbYK-OiBvBJoLL548 · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/whose-fault-it-attributing-responsibility-solving-social-problems-0.txt`)
 - [x] es · gwwc / what-values-do-we-need-keep-in-mind-about-daly-part-ii.txt · 13PhYA5TOuH68-zeGggPtnyScxcZmwJvB · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/what-values-do-we-need-keep-in-mind-about-daly-part-ii.txt`)
 - [x] es · gwwc / interview-with-givewell-giving-to-learn-research-methods-and-the-added-value-of-amf.txt · 1O5h4cUWIUpIBYnO5WY1KUmp3iqIuuJvV · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/interview-with-givewell-giving-to-learn-research-methods-and-the-added-value-of-amf.txt`)
-- [ ] es · gwwc / in-giving-it-pays-to-precommit.txt · 1Wff-gOaPjV5X3PPWy4SqZv303N9jngVK · 13 KB · txt
+- [x] es · gwwc / in-giving-it-pays-to-precommit.txt · 1Wff-gOaPjV5X3PPWy4SqZv303N9jngVK · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/in-giving-it-pays-to-precommit.txt`)
 - [x] es · gwwc / researching-what-we-should.txt · 1mTLePOP4lVDp8z1X39SYgfVi5wnwJhMn · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/researching-what-we-should.txt`)
 - [x] es · gwwc / brief-update-ebola-are-there-any-effective-interventions-in-sight.txt · 1X3w0Dbt1Iy3jvrZCfXlkCPKvfV07eJ81 · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/brief-update-ebola-are-there-any-effective-interventions-in-sight.txt`)
 - [x] es · gwwc / neglected-tropical-diseases-are-they-cost-effective-to-treat.txt · 1hU4UeWQhnMepSVtW1VyDqHkSVUUvt4Wm · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/neglected-tropical-diseases-are-they-cost-effective-to-treat.txt`)
-- [ ] es · gwwc / agricultural-research-and-development.txt · 1trhZHaqvERK34MUSyW5IUn4Djdqn_B8U · 14 KB · txt
+- [x] es · gwwc / agricultural-research-and-development.txt · 1trhZHaqvERK34MUSyW5IUn4Djdqn_B8U · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/agricultural-research-and-development.txt`)
 - [x] es · gwwc / apples-and-oranges-some-initial-thoughts-comparing-diverse-benefits.txt · 15Lplg7ccNR6nA9r1MAjLajwemftKB6wH · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/apples-and-oranges-some-initial-thoughts-comparing-diverse-benefits.txt`)
-- [ ] es · gwwc / road-traffic-injuries-how-effective-prevention.txt · 1nGZmjjEOmI4ZOMg6om7X9QmGRPin-kBh · 15 KB · txt
+- [x] es · gwwc / road-traffic-injuries-how-effective-prevention.txt · 1nGZmjjEOmI4ZOMg6om7X9QmGRPin-kBh · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/road-traffic-injuries-how-effective-prevention.txt`)
 - [x] es · gwwc / who-choice-look-effectiveness-different-health-interventions.txt · 131JPxPy_iDbMKP3iqAJctOPxBELcDvdq · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/who-choice-look-effectiveness-different-health-interventions.txt`)
 - [x] es · gwwc / interview-with-peter-singer-part-i.txt · 1SsfIOBbQSmVF6AmEfZ8S5Arod2UPzKQz · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/interview-with-peter-singer-part-i.txt`)
 - [x] es · gwwc / project-healthy-children-a-promising-opportunity-for-leverage.txt · 11m59Cl6Cm7bZBr20Xkdi5RtVSZyLySrS · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/project-healthy-children-a-promising-opportunity-for-leverage.txt`)
 - [x] es · gwwc / how-i-organise-growing-chapter-in-big-city-in-less-30-minutes-month.txt · 1ke0gpDAPxiEslUjNJccqR82nY5prqkkz · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-i-organise-growing-chapter-in-big-city-in-less-30-minutes-month.txt`)
 - [x] es · gwwc / real-world-evaluations-randomising-on-a-national-scale.txt · 1ljkUlvj0DL5cBIwYQez2CYRPcSvcAErW · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/real-world-evaluations-randomising-on-a-national-scale.txt`)
-- [ ] es · gwwc / most-cost-effective-health-intervention-killing-parasitic-worms-malaria-mosquitos.txt · 1wX5P-0b-BJwJWeZ8uy8iX0HZ7vwFNcHg · 21 KB · txt
+- [x] es · gwwc / most-cost-effective-health-intervention-killing-parasitic-worms-malaria-mosquitos.txt · 1wX5P-0b-BJwJWeZ8uy8iX0HZ7vwFNcHg · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/most-cost-effective-health-intervention-killing-parasitic-worms-malaria-mosquitos.txt`)
 - [-] es · Open Philanthropy / .DS_Store.txt · 11CMS4IeyVhU4mzZ5DkXXUFuMLLZgUUrK · 1 KB · txt · macOS metadata, not a text
 - [-] es · Open Philanthropy / Carolina Macedo, Director of Farm Animal Campaigns, Fórum Nacional de Proteção e Defesa Animal - Open Philanthropy.pdf.txt · 1dR60jvoTYZrd0bJ3-YQ5q3WRT6fohyY1 · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Open Philanthropy / Dr. João Breda, Programme Manager, Nutrition, Physical Activity and Obesity, World Health Organization Regional Office for Europe - Open Philanthropy.pdf.txt · 1L4Rnb4V8g6t_xEV8u7UINGrFgla8c8-e · 1 KB · txt · under 2 KB: empty page or stub
@@ -683,7 +683,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Open Philanthropy / 16.txt · 1zvfTvyxWnaZS3QqlqwKeMo5OYdpigYha · 22 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Open Philanthropy 16.txt`)
 - [x] es · Open Philanthropy / Suggestions for Individual Donors from Open Philanthropy Project Staff - Open Philanthropy.txt · 1Mo7VCnTmqw4FZJtQQOIGbonE7Np0ZgnW · 23 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Suggestions for Individual Donors from Open Philanthropy Project Staff - Open Philanthropy.txt`)
 - [ ] es · Open Philanthropy / Deterrence Is De Minimis - Open Philanthropy.txt · 1Z45Ff4koHh6EQHWz9SbSYpMaFxZ7E3lj · 25 KB · txt
-- [ ] es · Open Philanthropy / Labor Mobility - Open Philanthropy.txt · 1jri1ZX1f4ZZEGC1fQIjmMHa7HNr75nWE · 33 KB · txt
+- [x] es · Open Philanthropy / Labor Mobility - Open Philanthropy.txt · 1jri1ZX1f4ZZEGC1fQIjmMHa7HNr75nWE · 33 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Labor Mobility - Open Philanthropy.txt`)
 - [x] es · Open Philanthropy / Attendance of Selective Colleges amongst High-Performing, Low-Income Students - Open Philanthropy.txt · 1ZCArySJp9zTVKLHsPilz6zLC5iUgaW-0 · 35 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Attendance of Selective Colleges amongst High-Performing, Low-Income Students - Open Philanthropy.txt`)
 - [x] es · Open Philanthropy / Alcohol Taxation - Open Philanthropy.txt · 1Ow6eV-tzpPfQJ-ghIkzNOhbtOwhOWtjN · 35 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/Alcohol Taxation - Open Philanthropy.txt`)
 - [ ] es · Open Philanthropy / Nuclear Weapons Policy - Open Philanthropy.txt · 11ntLQHIS76t9uMH9uwtHPJmI3D5tiVf3 · 95 KB · txt
@@ -711,40 +711,40 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · charity entrepreneurship / A High-level Review of our Thoughts on Interventions.txt · 1dBzCXjFsg-G2rj1pV5s5JntXp3s2ljId · 2 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/A High-level Review of our Thoughts on Interventions.txt`)
 - [x] es · charity entrepreneurship / What people overvalue when hiring.txt · 1X05k2iibFuCI2kBaQzCpqFjFiyU7ibk0 · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/What people overvalue when hiring.txt`)
 - [x] es · charity entrepreneurship / Progress update and prioritization change.txt · 10wuBSziOkZq94d4GEkdTwr7MiFgWJSia · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Progress update and prioritization change.txt`)
-- [ ] es · charity entrepreneurship / Charity Entrepreneurship Update 2017.txt · 1FMjedsi217oKri6AEVbrCSZxE0D_TFwe · 4 KB · txt
-- [ ] es · charity entrepreneurship / Thoughts on living in the developing world.txt · 1UvWH96KC2o3xWS9dOqbRG4ow1eeEJAaD · 4 KB · txt
+- [x] es · charity entrepreneurship / Charity Entrepreneurship Update 2017.txt · 1FMjedsi217oKri6AEVbrCSZxE0D_TFwe · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Charity Entrepreneurship Update 2017.txt`)
+- [x] es · charity entrepreneurship / Thoughts on living in the developing world.txt · 1UvWH96KC2o3xWS9dOqbRG4ow1eeEJAaD · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Thoughts on living in the developing world.txt`)
 - [ ] es · charity entrepreneurship / Introduction to Effective Altruism.txt · 1BC2-zbcKjg0wP6UlIgcrlWcdPFUQGkgS · 4 KB · txt
-- [ ] es · charity entrepreneurship / Stronger Together_ Suvita and CSH Team up to Fight COVID-19 in India.txt · 14YZUsGcso6LYmz_ZfWC0cWIFdsmh41RA · 4 KB · txt
-- [ ] es · charity entrepreneurship / Some mixed views on the treatment of animals in India.txt · 1_B7C_Efi4_SI99MdFu-73AOt-dwIUhy3 · 5 KB · txt
-- [ ] es · charity entrepreneurship / How do you pick what research to do within animal advocacy_.txt · 12LahNS84eyCCIEUmShYrbcc9f1frGAQ- · 5 KB · txt
-- [ ] es · charity entrepreneurship / Region-Specific Impactful Charity Groundwork - a New Way to Join the CE Incubation Program.txt · 1MZfV8QTIkkRHENizgg6Nu4QAnqypnlMR · 5 KB · txt
-- [ ] es · charity entrepreneurship / How Your Team Benefits from Charity Entrepreneurship.txt · 1q7BiWIU4KYzS3wSC6NbtWVhI3GapUse- · 6 KB · txt
-- [ ] es · charity entrepreneurship / Update on Evidence Base for Conditional Cash Transfers.txt · 1fHwf1rF2pTvJbQVDrU6fGKtim9GZlj6d · 6 KB · txt
-- [ ] es · charity entrepreneurship / How charities are actually wasting your money (video and infographic).txt · 1qzYkwsJfm7t2KjSCmaa4Nb6pLh19dH9b · 6 KB · txt
-- [ ] es · charity entrepreneurship / Lessons learned from India.txt · 1pL2tV7nB7wgzeQSAGvXszxuPXFy9Pf92 · 6 KB · txt
-- [ ] es · charity entrepreneurship / What are DALYs and are they a good metric_.txt · 1eQea8ngUI4ItfAuwoIb7GpPo4ECgrAy4 · 6 KB · txt
-- [ ] es · charity entrepreneurship / The importance of being flexible.txt · 13oMiTWYofzH9z9TKm34T2bF2TpBrknyM · 7 KB · txt
-- [ ] es · charity entrepreneurship / Five Ways To Cut Costs.txt · 1xS8Z0qXHMM_FmmcMveCaDLHYeoSNjXTh · 7 KB · txt
-- [ ] es · charity entrepreneurship / Cluster Approach Thinking Applied to Selecting Fundraising Methods.txt · 1ktyEzdbtV54atTx7KTltB-u5P9q4-MKt · 7 KB · txt
-- [ ] es · charity entrepreneurship / 2023 Top Charity Ideas.txt · 1n7F58dUYdIYY0hhFceiGO7WU0Ndt21Gj · 7 KB · txt
-- [ ] es · charity entrepreneurship / Top EA Meta Charity Ideas for the 2021 Incubation Program.txt · 1ueIA9djomX1ckBynGmWS_91s0XrONZtZ · 7 KB · txt
-- [ ] es · charity entrepreneurship / Unique timing - Targeting new and growing areas in factory farming.txt · 1tMXTUFzymF0m6cgtiPMNO_BHgkJp4oCo · 7 KB · txt
-- [ ] es · charity entrepreneurship / The Importance of Time Capping.txt · 1NZUMucOaCH1UsuVs72vQUUACfX095FpF · 7 KB · txt
-- [ ] es · charity entrepreneurship / The Impact of Charity Entrepreneurship on the NGO Sector.txt · 12wVR3WGCwl5Aj9uShQw-3buKIYdFrzHR · 9 KB · txt
-- [ ] es · charity entrepreneurship / Application Process for the 2019 Charity Entrepreneurship Incubation Program.txt · 13Ft6S-GcYVFrH4TkXu5jgsexiF1mgwV6 · 10 KB · txt
+- [x] es · charity entrepreneurship / Stronger Together_ Suvita and CSH Team up to Fight COVID-19 in India.txt · 14YZUsGcso6LYmz_ZfWC0cWIFdsmh41RA · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Stronger Together_ Suvita and CSH Team up to Fight COVID-19 in India.txt`)
+- [x] es · charity entrepreneurship / Some mixed views on the treatment of animals in India.txt · 1_B7C_Efi4_SI99MdFu-73AOt-dwIUhy3 · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Some mixed views on the treatment of animals in India.txt`)
+- [x] es · charity entrepreneurship / How do you pick what research to do within animal advocacy_.txt · 12LahNS84eyCCIEUmShYrbcc9f1frGAQ- · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/How do you pick what research to do within animal advocacy_.txt`)
+- [x] es · charity entrepreneurship / Region-Specific Impactful Charity Groundwork - a New Way to Join the CE Incubation Program.txt · 1MZfV8QTIkkRHENizgg6Nu4QAnqypnlMR · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Region-Specific Impactful Charity Groundwork - a New Way to Join the CE Incubation Program.txt`)
+- [x] es · charity entrepreneurship / How Your Team Benefits from Charity Entrepreneurship.txt · 1q7BiWIU4KYzS3wSC6NbtWVhI3GapUse- · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/How Your Team Benefits from Charity Entrepreneurship.txt`)
+- [x] es · charity entrepreneurship / Update on Evidence Base for Conditional Cash Transfers.txt · 1fHwf1rF2pTvJbQVDrU6fGKtim9GZlj6d · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Update on Evidence Base for Conditional Cash Transfers.txt`)
+- [x] es · charity entrepreneurship / How charities are actually wasting your money (video and infographic).txt · 1qzYkwsJfm7t2KjSCmaa4Nb6pLh19dH9b · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/How charities are actually wasting your money (video and infographic).txt`)
+- [x] es · charity entrepreneurship / Lessons learned from India.txt · 1pL2tV7nB7wgzeQSAGvXszxuPXFy9Pf92 · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Lessons learned from India.txt`)
+- [x] es · charity entrepreneurship / What are DALYs and are they a good metric_.txt · 1eQea8ngUI4ItfAuwoIb7GpPo4ECgrAy4 · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/What are DALYs and are they a good metric_.txt`)
+- [x] es · charity entrepreneurship / The importance of being flexible.txt · 13oMiTWYofzH9z9TKm34T2bF2TpBrknyM · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/The importance of being flexible.txt`)
+- [x] es · charity entrepreneurship / Five Ways To Cut Costs.txt · 1xS8Z0qXHMM_FmmcMveCaDLHYeoSNjXTh · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Five Ways To Cut Costs.txt`)
+- [x] es · charity entrepreneurship / Cluster Approach Thinking Applied to Selecting Fundraising Methods.txt · 1ktyEzdbtV54atTx7KTltB-u5P9q4-MKt · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Cluster Approach Thinking Applied to Selecting Fundraising Methods.txt`)
+- [x] es · charity entrepreneurship / 2023 Top Charity Ideas.txt · 1n7F58dUYdIYY0hhFceiGO7WU0Ndt21Gj · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/2023 Top Charity Ideas.txt`)
+- [x] es · charity entrepreneurship / Top EA Meta Charity Ideas for the 2021 Incubation Program.txt · 1ueIA9djomX1ckBynGmWS_91s0XrONZtZ · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Top EA Meta Charity Ideas for the 2021 Incubation Program.txt`)
+- [x] es · charity entrepreneurship / Unique timing - Targeting new and growing areas in factory farming.txt · 1tMXTUFzymF0m6cgtiPMNO_BHgkJp4oCo · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Unique timing - Targeting new and growing areas in factory farming.txt`)
+- [x] es · charity entrepreneurship / The Importance of Time Capping.txt · 1NZUMucOaCH1UsuVs72vQUUACfX095FpF · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/The Importance of Time Capping.txt`)
+- [x] es · charity entrepreneurship / The Impact of Charity Entrepreneurship on the NGO Sector.txt · 12wVR3WGCwl5Aj9uShQw-3buKIYdFrzHR · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/The Impact of Charity Entrepreneurship on the NGO Sector.txt`)
+- [x] es · charity entrepreneurship / Application Process for the 2019 Charity Entrepreneurship Incubation Program.txt · 13Ft6S-GcYVFrH4TkXu5jgsexiF1mgwV6 · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Application Process for the 2019 Charity Entrepreneurship Incubation Program.txt`)
 - [ ] es · charity entrepreneurship / Why charity entrepreneurship_.txt · 1QQCsn9tO9hPJABP-D2-MMWNLForXZIIP · 11 KB · txt
 - [ ] es · charity entrepreneurship / How to come to better conclusions by playing steelman solitaire.txt · 1M9raVcE61j1dwrP2KsRygSqoQYU5KT_o · 11 KB · txt
-- [ ] es · charity entrepreneurship / Should we minimize the suffering felt next year or speed up neglected welfare improvements_.txt · 1Qu927VOMeJvYsSlvLR7IRPDSJDHi_sxT · 11 KB · txt
-- [ ] es · charity entrepreneurship / Tobacco Taxation.txt · 1ddpaCwHx02KfQI6koP4DRpsGe83963Bg · 11 KB · txt
-- [ ] es · charity entrepreneurship / How to Excel at Remote Work.txt · 16Lt2OvZ9M-js8yUR9Blg0JDvb-uAs6DG · 11 KB · txt
-- [ ] es · charity entrepreneurship / Six Examples of Measuring Incomplete Metrics ...and How to Fix Them.txt · 1QyZYjhDxHdxGUgAtHjSgm2ZIcYPNaTjx · 12 KB · txt
-- [ ] es · charity entrepreneurship / Charity Entrepreneurship’s 2020 Research Plans.txt · 1iShBuMeKRADEymgUF3ASsl4inU0JhHTh · 12 KB · txt
-- [ ] es · charity entrepreneurship / Poverty Research Organization.txt · 1saxdAUdGvM2OnMMMlpsE5GnihVCspMeW · 13 KB · txt
-- [ ] es · charity entrepreneurship / How Logistics Will Influence Which Intervention You Pick.txt · 1cPgm9StaU41RfxeFz5daVZzyISb5Gg6B · 13 KB · txt
-- [ ] es · charity entrepreneurship / How to Strengthen Your Co-Founder Relationship.txt · 1F_0cpgRM3w1QQ7bA1i02x0_TkOXNoBf2 · 14 KB · txt
-- [ ] es · charity entrepreneurship / Conditional Cash Transfers.txt · 1brJCWZMbjfr1Tr0P2u15MkYUI5N_7YDF · 14 KB · txt
+- [x] es · charity entrepreneurship / Should we minimize the suffering felt next year or speed up neglected welfare improvements_.txt · 1Qu927VOMeJvYsSlvLR7IRPDSJDHi_sxT · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Should we minimize the suffering felt next year or speed up neglected welfare improvements_.txt`)
+- [x] es · charity entrepreneurship / Tobacco Taxation.txt · 1ddpaCwHx02KfQI6koP4DRpsGe83963Bg · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Tobacco Taxation.txt`)
+- [x] es · charity entrepreneurship / How to Excel at Remote Work.txt · 16Lt2OvZ9M-js8yUR9Blg0JDvb-uAs6DG · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/How to Excel at Remote Work.txt`)
+- [x] es · charity entrepreneurship / Six Examples of Measuring Incomplete Metrics ...and How to Fix Them.txt · 1QyZYjhDxHdxGUgAtHjSgm2ZIcYPNaTjx · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Six Examples of Measuring Incomplete Metrics ...and How to Fix Them.txt`)
+- [x] es · charity entrepreneurship / Charity Entrepreneurship’s 2020 Research Plans.txt · 1iShBuMeKRADEymgUF3ASsl4inU0JhHTh · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Charity Entrepreneurship’s 2020 Research Plans.txt`)
+- [x] es · charity entrepreneurship / Poverty Research Organization.txt · 1saxdAUdGvM2OnMMMlpsE5GnihVCspMeW · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Poverty Research Organization.txt`)
+- [x] es · charity entrepreneurship / How Logistics Will Influence Which Intervention You Pick.txt · 1cPgm9StaU41RfxeFz5daVZzyISb5Gg6B · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/How Logistics Will Influence Which Intervention You Pick.txt`)
+- [x] es · charity entrepreneurship / How to Strengthen Your Co-Founder Relationship.txt · 1F_0cpgRM3w1QQ7bA1i02x0_TkOXNoBf2 · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/How to Strengthen Your Co-Founder Relationship.txt`)
+- [x] es · charity entrepreneurship / Conditional Cash Transfers.txt · 1brJCWZMbjfr1Tr0P2u15MkYUI5N_7YDF · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Conditional Cash Transfers.txt`)
 - [ ] es · charity entrepreneurship / Summaries on areas we are no longer researching.txt · 1M2OUe6mXy2sNld9GCtxZi4Ol0q0EPxSp · 15 KB · txt
-- [ ] es · charity entrepreneurship / What_s so great about increasing IQ_.txt · 184GqyzJu5I0wmf9E-yoRdEF8fXhLa0ew · 18 KB · txt
+- [x] es · charity entrepreneurship / What_s so great about increasing IQ_.txt · 184GqyzJu5I0wmf9E-yoRdEF8fXhLa0ew · 18 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/What_s so great about increasing IQ_.txt`)
 - [ ] es · charity entrepreneurship / Weighted Factor Modelling_ Six Examples For How to Use a Spreadsheet to Make Good Decisions.txt · 1A4bjHRFd27liDmZLZ3C78gvvy0MgXhGG · 20 KB · txt
 - [ ] es · charity entrepreneurship / The Management Conundrum. Why Management Is Harder Than You Think – and How to Go About It.txt · 15i7dfgBTW8Pvht9ioSfYNcr2PDveAPps · 26 KB · txt
 - [ ] es · charity entrepreneurship / 9475db_5bb71c0641bf445c8a51be0a2ea1df8e.txt · 1NEgFAv0xufwFvZbx7jriZYqL80kzwFRf · 33 KB · txt
@@ -763,7 +763,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · LessWrong top posts / Planes are still decades away from displacing most bird jobs - LessWrong.txt · 1e9aenZgGVqmTPwI-htnL9SlIA04E6vSA · 9 KB · txt
 - [ ] es · LessWrong top posts / How to Run a Successful Less Wrong Meetup - LessWrong.txt · 1bNfNkvagtSIQx_X2DoT3uXicF5gKVn5f · 10 KB · txt
 - [ ] es · LessWrong top posts / Crony Beliefs - LessWrong.txt · 1-ZWVkM0v-Lrz-t2_SL08nu39ev3ZpzOG · 11 KB · txt
-- [ ] es · LessWrong top posts / Paper-Reading for Gears - LessWrong.txt · 19t-G6IutkDVpzTAwIm-R7_dNDlyHBl4p · 11 KB · txt
+- [x] es · LessWrong top posts / Paper-Reading for Gears - LessWrong.txt · 19t-G6IutkDVpzTAwIm-R7_dNDlyHBl4p · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Paper-Reading for Gears - LessWrong.txt`)
 - [ ] es · LessWrong top posts / Less Wrong Karma Chart Website - LessWrong.txt · 1SYzjyqRqjSi6bt9binPBVJqZFKGpDXDh · 12 KB · txt
 - [ ] es · LessWrong top posts / The Yudkowsky Ambition Scale - LessWrong.txt · 1lt63HeQlgr2hfTd3dZg1A5fu1uVW9zlb · 13 KB · txt
 - [ ] es · LessWrong top posts / The Sally-Anne fallacy - LessWrong.txt · 1LHx4CJN3D2b3TbD_dBFMOI9rGXpqproA · 14 KB · txt
