@@ -175,6 +175,17 @@
 | **more-on-charity-ratings-and-givewells-mission** | givewell | 英语 | [TXT](English%2C%20Original/archive/more-on-charity-ratings-and-givewells-mission.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **aid-is-not-the-only-thing-that-reduces-poverty** | givewell | 英语 | [TXT](English%2C%20Original/archive/aid-is-not-the-only-thing-that-reduces-poverty.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **how-not-to-be-a-white-in-shining-armor** | givewell | 英语 | [TXT](English%2C%20Original/archive/how-not-to-be-a-white-in-shining-armor.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **update-on-givewell_E2_80_99s-web-traffic-money-moved-q1-2012** | givewell | 英语 | [TXT](English%2C%20Original/archive/update-on-givewell_E2_80_99s-web-traffic-money-moved-q1-2012.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **donating-to-the-somalia-famine-a-brief-update** | givewell | 英语 | [TXT](English%2C%20Original/archive/donating-to-the-somalia-famine-a-brief-update.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **kipp-houston-update** | givewell | 英语 | [TXT](English%2C%20Original/archive/kipp-houston-update.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **working-for-givewell** | givewell | 英语 | [TXT](English%2C%20Original/archive/working-for-givewell.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **gavi-appears-to-be-out-of-room-for-more-funding-good-news** | givewell | 英语 | [TXT](English%2C%20Original/archive/gavi-appears-to-be-out-of-room-for-more-funding-good-news.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **how-much-time-do-charities-spend-participating-in-givewells-process** | givewell | 英语 | [TXT](English%2C%20Original/archive/how-much-time-do-charities-spend-participating-in-givewells-process.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewells-progress-in-2011** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewells-progress-in-2011.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **nurse-family-partnership-and-room-for-more-funding** | givewell | 英语 | [TXT](English%2C%20Original/archive/nurse-family-partnership-and-room-for-more-funding.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **giving-to-givewells-recommended-charities-helps-givewell** | givewell | 英语 | [TXT](English%2C%20Original/archive/giving-to-givewells-recommended-charities-helps-givewell.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **after-extraordinary-and-unorthodox-comes-the-valley-of-death** | givewell | 英语 | [TXT](English%2C%20Original/archive/after-extraordinary-and-unorthodox-comes-the-valley-of-death.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **assorted-links-4511** | givewell | 英语 | [TXT](English%2C%20Original/archive/assorted-links-4511.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -329,6 +340,17 @@
 | **more-on-charity-ratings-and-givewells-mission** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/more-on-charity-ratings-and-givewells-mission.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **aid-is-not-the-only-thing-that-reduces-poverty** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/aid-is-not-the-only-thing-that-reduces-poverty.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **how-not-to-be-a-white-in-shining-armor** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-not-to-be-a-white-in-shining-armor.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **update-on-givewell_E2_80_99s-web-traffic-money-moved-q1-2012** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/update-on-givewell_E2_80_99s-web-traffic-money-moved-q1-2012.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **donating-to-the-somalia-famine-a-brief-update** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/donating-to-the-somalia-famine-a-brief-update.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **kipp-houston-update** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/kipp-houston-update.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **working-for-givewell** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/working-for-givewell.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **gavi-appears-to-be-out-of-room-for-more-funding-good-news** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/gavi-appears-to-be-out-of-room-for-more-funding-good-news.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **how-much-time-do-charities-spend-participating-in-givewells-process** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-much-time-do-charities-spend-participating-in-givewells-process.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewells-progress-in-2011** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-progress-in-2011.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **nurse-family-partnership-and-room-for-more-funding** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/nurse-family-partnership-and-room-for-more-funding.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **giving-to-givewells-recommended-charities-helps-givewell** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/giving-to-givewells-recommended-charities-helps-givewell.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **after-extraordinary-and-unorthodox-comes-the-valley-of-death** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/after-extraordinary-and-unorthodox-comes-the-valley-of-death.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **assorted-links-4511** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/assorted-links-4511.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
