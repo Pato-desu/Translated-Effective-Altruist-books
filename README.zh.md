@@ -326,6 +326,50 @@
 | **self-evaluation-givewell-as-a-donor-resource** | givewell | 英语 | [TXT](English%2C%20Original/archive/self-evaluation-givewell-as-a-donor-resource.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **singularity-summit** | givewell | 英语 | [TXT](English%2C%20Original/archive/singularity-summit.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **philanthropy-vouchers** | givewell | 英语 | [TXT](English%2C%20Original/archive/philanthropy-vouchers.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **new-content-new-research-report-new-ratings-system-diy-guide-and-self-evaluation** | givewell | 英语 | [TXT](English%2C%20Original/archive/new-content-new-research-report-new-ratings-system-diy-guide-and-self-evaluation.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewell-and-good-ventures** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewell-and-good-ventures.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **more-than-good-intentions-by-dean-karlan-and-jacob-appel-our-review** | givewell | 英语 | [TXT](English%2C%20Original/archive/more-than-good-intentions-by-dean-karlan-and-jacob-appel-our-review.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **update-on-givewells-plans-for-2013** | givewell | 英语 | [TXT](English%2C%20Original/archive/update-on-givewells-plans-for-2013.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **does-haiti-earthquake-relief-have-room-for-more-funding** | givewell | 英语 | [TXT](English%2C%20Original/archive/does-haiti-earthquake-relief-have-room-for-more-funding.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **our-principles-for-assessing-evidence** | givewell | 英语 | [TXT](English%2C%20Original/archive/our-principles-for-assessing-evidence.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **update-on-how-to-help-japan-funding-is-not-needed-we-recommend-giving-to-doctors-without-borders-to-promote-better-disaster-relief-in-general** | givewell | 英语 | [TXT](English%2C%20Original/archive/update-on-how-to-help-japan-funding-is-not-needed-we-recommend-giving-to-doctors-without-borders-to-promote-better-disaster-relief-in-general.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **new-cochrane-review-of-the-effectiveness-of-deworming** | givewell | 英语 | [TXT](English%2C%20Original/archive/new-cochrane-review-of-the-effectiveness-of-deworming.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **why-charity-ratings-dont-work-as-of-now** | givewell | 英语 | [TXT](English%2C%20Original/archive/why-charity-ratings-dont-work-as-of-now.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **responses-to-objections-on-cash-transfers** | givewell | 英语 | [TXT](English%2C%20Original/archive/responses-to-objections-on-cash-transfers.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **microlending-debate-an-example-of-why-academic-research-should-be-used-with-caution** | givewell | 英语 | [TXT](English%2C%20Original/archive/microlending-debate-an-example-of-why-academic-research-should-be-used-with-caution.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **three-myths-about-charity-you-should-be-aware-of** | gwwc | 英语 | [TXT](English%2C%20Original/archive/three-myths-about-charity-you-should-be-aware-of.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **good-done-right-conference-effective-altruism** | gwwc | 英语 | [TXT](English%2C%20Original/archive/good-done-right-conference-effective-altruism.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **estimating-the-effectiveness-of-dcp2-post-2** | gwwc | 英语 | [TXT](English%2C%20Original/archive/estimating-the-effectiveness-of-dcp2-post-2.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **we-are-recruiting** | gwwc | 英语 | [TXT](English%2C%20Original/archive/we-are-recruiting.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **toby-ord-on-morality-and-helping-others** | gwwc | 英语 | [TXT](English%2C%20Original/archive/toby-ord-on-morality-and-helping-others.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **y-the-freud-not** | gwwc | 英语 | [TXT](English%2C%20Original/archive/y-the-freud-not.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-nightmare-is-real** | gwwc | 英语 | [TXT](English%2C%20Original/archive/the-nightmare-is-real.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **difficult-decisions-how-im-using-my-life-help-others** | gwwc | 英语 | [TXT](English%2C%20Original/archive/difficult-decisions-how-im-using-my-life-help-others.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **you-give-ten-thousand-pounds-and-well-give-ten-thousand-pounds** | gwwc | 英语 | [TXT](English%2C%20Original/archive/you-give-ten-thousand-pounds-and-well-give-ten-thousand-pounds.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **what-do-you-get-when-30000-people-rally-in-londons-hyde-park** | gwwc | 英语 | [TXT](English%2C%20Original/archive/what-do-you-get-when-30000-people-rally-in-londons-hyde-park.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-best-gift-youll-give-this-year** | gwwc | 英语 | [TXT](English%2C%20Original/archive/the-best-gift-youll-give-this-year.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **sci-matching-donations-at-the-big-give-tomorrow-and-saturday** | gwwc | 英语 | [TXT](English%2C%20Original/archive/sci-matching-donations-at-the-big-give-tomorrow-and-saturday.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **rooting-for-your-home-team** | gwwc | 英语 | [TXT](English%2C%20Original/archive/rooting-for-your-home-team.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **g8-keeping-promises-aid-and-aid-effectiveness** | gwwc | 英语 | [TXT](English%2C%20Original/archive/g8-keeping-promises-aid-and-aid-effectiveness.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-sunday-times-oxford-don-sparks-floods-of-charity-cash** | gwwc | 英语 | [TXT](English%2C%20Original/archive/the-sunday-times-oxford-don-sparks-floods-of-charity-cash.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **world-malaria-day** | gwwc | 英语 | [TXT](English%2C%20Original/archive/world-malaria-day.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **should-we-fund-nutrient-fortification-for-kids-in-the-developing-world-part-2** | gwwc | 英语 | [TXT](English%2C%20Original/archive/should-we-fund-nutrient-fortification-for-kids-in-the-developing-world-part-2.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **quadruple-your-donation-amf-in-praise-donation-matching** | gwwc | 英语 | [TXT](English%2C%20Original/archive/quadruple-your-donation-amf-in-praise-donation-matching.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **a-good-weekend-for-a-top-charity** | gwwc | 英语 | [TXT](English%2C%20Original/archive/a-good-weekend-for-a-top-charity.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **promising-news-deworming** | gwwc | 英语 | [TXT](English%2C%20Original/archive/promising-news-deworming.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **animal-charity-evaluators-hiring-researcher-position-available** | gwwc | 英语 | [TXT](English%2C%20Original/archive/animal-charity-evaluators-hiring-researcher-position-available.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **thought-the-question-of-the-most-effective-charity-was-settled-there-are-always-more** | gwwc | 英语 | [TXT](English%2C%20Original/archive/thought-the-question-of-the-most-effective-charity-was-settled-there-are-always-more.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **how-double-your-donation-amf** | gwwc | 英语 | [TXT](English%2C%20Original/archive/how-double-your-donation-amf.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **welcome-to-the-giving-what-we-can-blog** | gwwc | 英语 | [TXT](English%2C%20Original/archive/welcome-to-the-giving-what-we-can-blog.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **announcement-the-september-internship-programme** | gwwc | 英语 | [TXT](English%2C%20Original/archive/announcement-the-september-internship-programme.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **stop-the-myth-today** | gwwc | 英语 | [TXT](English%2C%20Original/archive/stop-the-myth-today.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **letting-myself-care** | gwwc | 英语 | [TXT](English%2C%20Original/archive/letting-myself-care.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **struggle-survival** | gwwc | 英语 | [TXT](English%2C%20Original/archive/struggle-survival.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **conversation-alix-zwane-evidence-action** | gwwc | 英语 | [TXT](English%2C%20Original/archive/conversation-alix-zwane-evidence-action.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **what-typhoon-haiyan-can-teach-us-about-compassion** | gwwc | 英语 | [TXT](English%2C%20Original/archive/what-typhoon-haiyan-can-teach-us-about-compassion.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **our-recommended-charities-year** | gwwc | 英语 | [TXT](English%2C%20Original/archive/our-recommended-charities-year.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **welcome-our-new-website** | gwwc | 英语 | [TXT](English%2C%20Original/archive/welcome-our-new-website.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **should-we-fund-nutrient-fortification-for-kids-in-the-developing-world** | gwwc | 英语 | [TXT](English%2C%20Original/archive/should-we-fund-nutrient-fortification-for-kids-in-the-developing-world.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -631,6 +675,50 @@
 | **self-evaluation-givewell-as-a-donor-resource** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/self-evaluation-givewell-as-a-donor-resource.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **singularity-summit** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/singularity-summit.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **philanthropy-vouchers** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/philanthropy-vouchers.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **new-content-new-research-report-new-ratings-system-diy-guide-and-self-evaluation** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/new-content-new-research-report-new-ratings-system-diy-guide-and-self-evaluation.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewell-and-good-ventures** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewell-and-good-ventures.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **more-than-good-intentions-by-dean-karlan-and-jacob-appel-our-review** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/more-than-good-intentions-by-dean-karlan-and-jacob-appel-our-review.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **update-on-givewells-plans-for-2013** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/update-on-givewells-plans-for-2013.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **does-haiti-earthquake-relief-have-room-for-more-funding** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/does-haiti-earthquake-relief-have-room-for-more-funding.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **our-principles-for-assessing-evidence** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/our-principles-for-assessing-evidence.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **update-on-how-to-help-japan-funding-is-not-needed-we-recommend-giving-to-doctors-without-borders-to-promote-better-disaster-relief-in-general** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/update-on-how-to-help-japan-funding-is-not-needed-we-recommend-giving-to-doctors-without-borders-to-promote-better-disaster-relief-in-general.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **new-cochrane-review-of-the-effectiveness-of-deworming** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/new-cochrane-review-of-the-effectiveness-of-deworming.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **why-charity-ratings-dont-work-as-of-now** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/why-charity-ratings-dont-work-as-of-now.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **responses-to-objections-on-cash-transfers** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/responses-to-objections-on-cash-transfers.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **microlending-debate-an-example-of-why-academic-research-should-be-used-with-caution** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/microlending-debate-an-example-of-why-academic-research-should-be-used-with-caution.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **three-myths-about-charity-you-should-be-aware-of** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/three-myths-about-charity-you-should-be-aware-of.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **good-done-right-conference-effective-altruism** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/good-done-right-conference-effective-altruism.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **estimating-the-effectiveness-of-dcp2-post-2** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/estimating-the-effectiveness-of-dcp2-post-2.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **we-are-recruiting** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/we-are-recruiting.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **toby-ord-on-morality-and-helping-others** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/toby-ord-on-morality-and-helping-others.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **y-the-freud-not** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/y-the-freud-not.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-nightmare-is-real** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-nightmare-is-real.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **difficult-decisions-how-im-using-my-life-help-others** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/difficult-decisions-how-im-using-my-life-help-others.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **you-give-ten-thousand-pounds-and-well-give-ten-thousand-pounds** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/you-give-ten-thousand-pounds-and-well-give-ten-thousand-pounds.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **what-do-you-get-when-30000-people-rally-in-londons-hyde-park** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/what-do-you-get-when-30000-people-rally-in-londons-hyde-park.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-best-gift-youll-give-this-year** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-best-gift-youll-give-this-year.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **sci-matching-donations-at-the-big-give-tomorrow-and-saturday** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/sci-matching-donations-at-the-big-give-tomorrow-and-saturday.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **rooting-for-your-home-team** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/rooting-for-your-home-team.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **g8-keeping-promises-aid-and-aid-effectiveness** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/g8-keeping-promises-aid-and-aid-effectiveness.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-sunday-times-oxford-don-sparks-floods-of-charity-cash** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-sunday-times-oxford-don-sparks-floods-of-charity-cash.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **world-malaria-day** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/world-malaria-day.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **should-we-fund-nutrient-fortification-for-kids-in-the-developing-world-part-2** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/should-we-fund-nutrient-fortification-for-kids-in-the-developing-world-part-2.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **quadruple-your-donation-amf-in-praise-donation-matching** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/quadruple-your-donation-amf-in-praise-donation-matching.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **a-good-weekend-for-a-top-charity** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/a-good-weekend-for-a-top-charity.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **promising-news-deworming** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/promising-news-deworming.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **animal-charity-evaluators-hiring-researcher-position-available** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/animal-charity-evaluators-hiring-researcher-position-available.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **thought-the-question-of-the-most-effective-charity-was-settled-there-are-always-more** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/thought-the-question-of-the-most-effective-charity-was-settled-there-are-always-more.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **how-double-your-donation-amf** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-double-your-donation-amf.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **welcome-to-the-giving-what-we-can-blog** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/welcome-to-the-giving-what-we-can-blog.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **announcement-the-september-internship-programme** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/announcement-the-september-internship-programme.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **stop-the-myth-today** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/stop-the-myth-today.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **letting-myself-care** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/letting-myself-care.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **struggle-survival** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/struggle-survival.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **conversation-alix-zwane-evidence-action** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/conversation-alix-zwane-evidence-action.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **what-typhoon-haiyan-can-teach-us-about-compassion** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/what-typhoon-haiyan-can-teach-us-about-compassion.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **our-recommended-charities-year** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/our-recommended-charities-year.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **welcome-our-new-website** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/welcome-our-new-website.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **should-we-fund-nutrient-fortification-for-kids-in-the-developing-world** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/should-we-fund-nutrient-fortification-for-kids-in-the-developing-world.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 

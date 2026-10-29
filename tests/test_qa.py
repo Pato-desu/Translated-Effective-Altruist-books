@@ -183,3 +183,19 @@ def test_kept_name_hides_shorter_glossary_term():
     assert not [e for e in res.errors if "glossary" in e]
     out2 = {"units": [{"id": "a", "text": "Un informe del equipo de Open Filantropía sobre el crecimiento económico y su larga historia."}]}
     assert [e for e in qa.check_batch(batch, out2, "es", glossary=gl).errors if "glossary" in e]
+
+
+def test_kept_name_is_not_english_left_behind():
+    gl = [("Giving What We Can", ["Giving What We Can"])]
+    batch = {"units": [{"id": "a", "text": "Donate to Giving What We Can"}]}
+    out = {"units": [{"id": "a", "text": "Donar a Giving What We Can"}]}
+    assert not qa.check_batch(batch, out, "es", glossary=gl).errors
+    batch2 = {"units": [{"id": "a", "text": "Please donate to Giving What We Can today"}]}
+    assert qa.check_batch(batch2, batch2, "es", glossary=gl).errors
+
+
+def test_glossary_term_inside_url_is_ignored():
+    gl = [("philanthropy", ["filantropía"])]
+    batch = {"units": [{"id": "a", "text": "https://blogs.kent.ac.uk/philanthropy/"}]}
+    out = {"units": [{"id": "a", "text": "https://blogs.kent.ac.uk/philanthropy/"}]}
+    assert not [e for e in qa.check_batch(batch, out, "es", glossary=gl).errors if "glossary" in e]

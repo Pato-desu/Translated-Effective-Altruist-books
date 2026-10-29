@@ -169,9 +169,13 @@ def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Re
                 res.errors.append(f"{uid}: length ratio {r:.2f} is implausible (expected about {lo}-{hi})")
         # source language left in the output
         if uid not in accept:
-            res.errors.extend(f"{uid}: {m}" for m in _untranslated(s, t, lang))
-        # glossary
-        low_t, low_s = visible_text(t).lower(), visible_text(s).lower()
+            s_u, t_u = s, t
+            for term, renderings in glossary:  # kept names (Giving What We Can) are not English left behind
+                if term.lower() in (r.lower() for r in renderings) and term in t_u:
+                    s_u, t_u = s_u.replace(term, " "), t_u.replace(term, " ")
+            res.errors.extend(f"{uid}: {m}" for m in _untranslated(s_u, t_u, lang))
+        # glossary (terms inside URLs do not count)
+        low_t, low_s = visible_text(t).lower(), _URL.sub(" ", visible_text(s)).lower()
         # names kept as they are (Open Philanthropy) hide the shorter terms inside them (philanthropy)
         for term, renderings in glossary:
             if term.lower() in (r.lower() for r in renderings) and term.lower() in low_t:
