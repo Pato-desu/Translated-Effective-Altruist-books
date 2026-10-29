@@ -1029,8 +1029,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Slate Star Codex and ACX / 2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-.txt · 1mJJn_o5AgjpIJJia4zV3Ft9Ibcf3rjTV · 16 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-06-24-the-hospital-orientation-.txt · 17qmiP58KZxHBH8PFWWCoZXZ-7ec3qMmB · 16 KB · txt
 - [x] es · Slate Star Codex and ACX / 2014-01-02-two-dark-side-statistics-papers-.txt · 1mjgerCYAoV5Ur1XuiTUAVqVi6A8AgqUk · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2014-01-02-two-dark-side-statistics-papers-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-11-03-the-witching-hour-.txt · 1FWDsgtbSgVrqSBoFvCZ72itTUwn-xYG- · 16 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-11-01-links-for-november-.txt · 1vTeQwXKMYkGE3WAKBnCCgd4_eDNTvKfp · 17 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-11-03-the-witching-hour-.txt · 1FWDsgtbSgVrqSBoFvCZ72itTUwn-xYG- · 16 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2013-11-03-the-witching-hour-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-11-01-links-for-november-.txt · 1vTeQwXKMYkGE3WAKBnCCgd4_eDNTvKfp · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2013-11-01-links-for-november-.txt`)
 - [x] es · Slate Star Codex and ACX / 2014-01-19-genetic-testing-and-self-fulfilling-prophecies-.txt · 1sAWtiJ21POha-88ZOhtzoKnpqseVj0BY · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2014-01-19-genetic-testing-and-self-fulfilling-prophecies-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-04-30-utility-weight-results-.txt · 1zUP7g29QV6I9AJ1XsnLa5S6gXUJtxOfb · 17 KB · txt
 - [x] es · Slate Star Codex and ACX / 2013-02-24-links-for-february-2013-.txt · 1QecKRxdPyrJtMEINuTFKxcJUjGxAl2eV · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2013-02-24-links-for-february-2013-.txt`)
@@ -1041,17 +1041,17 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Slate Star Codex and ACX / 2014-01-28-predictions-for-2014-.txt · 1i_JQl011sZJ6p-bu7nV0vKyMWLKKbT9e · 22 KB · txt
 - [x] es · Slate Star Codex and ACX / 2013-05-05-ambijectivity-.txt · 1-ejV3ShCb43kxDLXFDkv5-l-P_enDXaB · 22 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2013-05-05-ambijectivity-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-05-04-selection-bias-and-atheist-stereotypes-.txt · 13MqPtxRoxfek8fQSkq_EqRqaWt4FLGYu · 23 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-11-10-highlights-from-my-notes-from-a-forensic-psychiatry-conference-last-week-.txt · 1lJqkZISL1zYTPp7AbWZ2saqFdhx9udnO · 25 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-11-10-highlights-from-my-notes-from-a-forensic-psychiatry-conference-last-week-.txt · 1lJqkZISL1zYTPp7AbWZ2saqFdhx9udnO · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-11-10-highlights-from-my-notes-from-a-forensic-psychiatry-conference-last-week-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-12-17-statistical-literacy-among-doctors-now-lower-than-chance-.txt · 1p8HT7qNSUU7rJ2T7G0L6in4UVVga1boM · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-12-17-statistical-literacy-among-doctors-now-lower-than-chance-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-08-14-extreme-mnemonics-.txt · 1AfR_cBa2_daBbvaSmFmvbQbv6DahIGDK · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-08-14-extreme-mnemonics-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-09-28-sleep-now-by-prescription-.txt · 17mf5fsIgKY5S-msecc8jnPS1Z5smxPk- · 27 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-09-28-sleep-now-by-prescription-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-07-09-i-atent-dead-.txt · 1X-f_vGvfQG_BD_uQ47SDaSeIBSJNTsWt · 28 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-09-12-the-life-cycle-of-medical-ideas-.txt · 1M-0qu5Uposkl38w8sgTPvdepJ_PXZtYM · 28 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-09-12-the-life-cycle-of-medical-ideas-.txt · 1M-0qu5Uposkl38w8sgTPvdepJ_PXZtYM · 28 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-09-12-the-life-cycle-of-medical-ideas-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-04-22-implicit-association-tests-and-suicidality-.txt · 1SF_KTZfgeibDcnvHDBUjjJM_wUj2qZfD · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-04-22-implicit-association-tests-and-suicidality-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-05-11-raikoth-symbolic-beads-.txt · 1KnMzOGdmTij23Ca-7sX9NHp5ewJQiUu_ · 29 KB · txt
 - [x] es · Slate Star Codex and ACX / 2013-07-31-holocaust-good-for-you-research-finds-but-frequent-taunting-causes-cancer-in-rats-.txt · 1nCeRG5tlXN4b89vjhmkukiIbREYkYNj_ · 29 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-07-31-holocaust-good-for-you-research-finds-but-frequent-taunting-causes-cancer-in-rats-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt · 1j2d0p_XYwc97bVzR65R8ZJHdix5Sd9Xq · 30 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-03-28-thank-you-for-doing-something-ambiguously-between-smoking-and-not-smoking-.txt · 1-fe0yNI7gwT396mobVTDNrjF2GV2ozqp · 30 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-03-28-thank-you-for-doing-something-ambiguously-between-smoking-and-not-smoking-.txt · 1-fe0yNI7gwT396mobVTDNrjF2GV2ozqp · 30 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-03-28-thank-you-for-doing-something-ambiguously-between-smoking-and-not-smoking-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-09-30-links-for-octember-.txt · 1y-qhNzkaYDfnBkLnna09Kto_s70wHkn8 · 30 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-07-29-links-for-july-.txt · 1GVSiYCSxuxCqc5atueKNNUB__H7kCvV_ · 31 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-12-13-more-links-for-december-.txt · 15GtgYTAL9RbqJy3QTMFR17N0PWslGfkK · 31 KB · txt
