@@ -230,6 +230,35 @@
 | **internal-debate-on-the-goals-of-giving-to-charity** | givewell | 英语 | [TXT](English%2C%20Original/archive/internal-debate-on-the-goals-of-giving-to-charity.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **empowerment-and-catastrophic-risk** | givewell | 英语 | [TXT](English%2C%20Original/archive/empowerment-and-catastrophic-risk.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **rethinking-villagereachs-pilot-project** | givewell | 英语 | [TXT](English%2C%20Original/archive/rethinking-villagereachs-pilot-project.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **The Effective Altruism Handbook** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/The%20Effective%20Altruism%20Handbook%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **A framework for comparing global problems in terms of expected impact** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/A%20framework%20for%20comparing%20global%20problems%20in%20terms%20of%20expected%20impact%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **Notes on Effective Altruism** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Notes%20on%20Effective%20Altruism%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **Earning to give in a high-paying role, such as quantitative trading - Career review** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/Earning%20to%20give%20in%20a%20high-paying%20role%2C%20such%20as%20quantitative%20trading%20-%20Career%20review.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **Organisation-buildingBy Benjamin Todd · Published April 3rd, 2023** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/46.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **charity-reviews-vs-movie-reviews** | givewell | 英语 | [TXT](English%2C%20Original/archive/charity-reviews-vs-movie-reviews.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **against-promise-neighborhoods** | givewell | 英语 | [TXT](English%2C%20Original/archive/against-promise-neighborhoods.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **economic-empowerment-grant-mistakes-lessons-learned-and-steps-taken** | givewell | 英语 | [TXT](English%2C%20Original/archive/economic-empowerment-grant-mistakes-lessons-learned-and-steps-taken.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewells-plan-for-2012-top-level-priorities** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewells-plan-for-2012-top-level-priorities.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **are-great-charities-made-or-born** | givewell | 英语 | [TXT](English%2C%20Original/archive/are-great-charities-made-or-born.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **nothing-wrong-with-selfish-giving-just-dont-call-it-philanthropy** | givewell | 英语 | [TXT](English%2C%20Original/archive/nothing-wrong-with-selfish-giving-just-dont-call-it-philanthropy.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-i** | givewell | 英语 | [TXT](English%2C%20Original/archive/thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-i.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **self-evaluation-givewell-as-a-project-2** | givewell | 英语 | [TXT](English%2C%20Original/archive/self-evaluation-givewell-as-a-project-2.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **microfinance-the-multi-billion-dollar-aid-sector-that-were-just-starting-to-learn-about** | givewell | 英语 | [TXT](English%2C%20Original/archive/microfinance-the-multi-billion-dollar-aid-sector-that-were-just-starting-to-learn-about.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **evaluating-local-charities-in-india** | givewell | 英语 | [TXT](English%2C%20Original/archive/evaluating-local-charities-in-india.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **microfinance-and-cookstoves** | givewell | 英语 | [TXT](English%2C%20Original/archive/microfinance-and-cookstoves.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **kipp-houston-has-a-14-million-dollar-shortfall-how-did-this-happen** | givewell | 英语 | [TXT](English%2C%20Original/archive/kipp-houston-has-a-14-million-dollar-shortfall-how-did-this-happen.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **no-interest-rate-is-too-high** | givewell | 英语 | [TXT](English%2C%20Original/archive/no-interest-rate-is-too-high.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **guest-post-from-jason-fehr** | givewell | 英语 | [TXT](English%2C%20Original/archive/guest-post-from-jason-fehr.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-case-against-disaster-relief** | givewell | 英语 | [TXT](English%2C%20Original/archive/the-case-against-disaster-relief.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **high-quality-study-of-head-start-early-childhood-care-program** | givewell | 英语 | [TXT](English%2C%20Original/archive/high-quality-study-of-head-start-early-childhood-care-program.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-best-charity-that-no-one-has-heard-of-response-roundup** | givewell | 英语 | [TXT](English%2C%20Original/archive/the-best-charity-that-no-one-has-heard-of-response-roundup.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **evaluating-people** | givewell | 英语 | [TXT](English%2C%20Original/archive/evaluating-people.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewells-annual-self-evaluation-and-plan-a-big-picture-change-in-priorities** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewells-annual-self-evaluation-and-plan-a-big-picture-change-in-priorities.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **some-considerations-against-more-investment-in-cost-effectiveness-estimates** | givewell | 英语 | [TXT](English%2C%20Original/archive/some-considerations-against-more-investment-in-cost-effectiveness-estimates.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **objections-and-concerns-about-our-new-direction** | givewell | 英语 | [TXT](English%2C%20Original/archive/objections-and-concerns-about-our-new-direction.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **meta-research-update** | givewell | 英语 | [TXT](English%2C%20Original/archive/meta-research-update.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **my-donation-for-2009-guest-post-from-dario-amodei** | givewell | 英语 | [TXT](English%2C%20Original/archive/my-donation-for-2009-guest-post-from-dario-amodei.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **millennium-villages-project** | givewell | 英语 | [TXT](English%2C%20Original/archive/millennium-villages-project.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -439,6 +468,35 @@
 | **internal-debate-on-the-goals-of-giving-to-charity** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/internal-debate-on-the-goals-of-giving-to-charity.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **empowerment-and-catastrophic-risk** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/empowerment-and-catastrophic-risk.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **rethinking-villagereachs-pilot-project** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/rethinking-villagereachs-pilot-project.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **The Effective Altruism Handbook** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/The%20Effective%20Altruism%20Handbook%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **A framework for comparing global problems in terms of expected impact** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/A%20framework%20for%20comparing%20global%20problems%20in%20terms%20of%20expected%20impact%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Notes on Effective Altruism** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Notes%20on%20Effective%20Altruism%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Earning to give in a high-paying role, such as quantitative trading - Career review** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Earning%20to%20give%20in%20a%20high-paying%20role%2C%20such%20as%20quantitative%20trading%20-%20Career%20review.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Organisation-buildingBy Benjamin Todd · Published April 3rd, 2023** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/46.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **charity-reviews-vs-movie-reviews** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/charity-reviews-vs-movie-reviews.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **against-promise-neighborhoods** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/against-promise-neighborhoods.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **economic-empowerment-grant-mistakes-lessons-learned-and-steps-taken** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/economic-empowerment-grant-mistakes-lessons-learned-and-steps-taken.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewells-plan-for-2012-top-level-priorities** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-plan-for-2012-top-level-priorities.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **are-great-charities-made-or-born** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/are-great-charities-made-or-born.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **nothing-wrong-with-selfish-giving-just-dont-call-it-philanthropy** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/nothing-wrong-with-selfish-giving-just-dont-call-it-philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-i** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-i.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **self-evaluation-givewell-as-a-project-2** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/self-evaluation-givewell-as-a-project-2.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **microfinance-the-multi-billion-dollar-aid-sector-that-were-just-starting-to-learn-about** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/microfinance-the-multi-billion-dollar-aid-sector-that-were-just-starting-to-learn-about.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **evaluating-local-charities-in-india** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/evaluating-local-charities-in-india.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **microfinance-and-cookstoves** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/microfinance-and-cookstoves.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **kipp-houston-has-a-14-million-dollar-shortfall-how-did-this-happen** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/kipp-houston-has-a-14-million-dollar-shortfall-how-did-this-happen.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **no-interest-rate-is-too-high** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/no-interest-rate-is-too-high.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **guest-post-from-jason-fehr** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/guest-post-from-jason-fehr.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-case-against-disaster-relief** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-case-against-disaster-relief.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **high-quality-study-of-head-start-early-childhood-care-program** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/high-quality-study-of-head-start-early-childhood-care-program.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-best-charity-that-no-one-has-heard-of-response-roundup** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-best-charity-that-no-one-has-heard-of-response-roundup.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **evaluating-people** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/evaluating-people.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewells-annual-self-evaluation-and-plan-a-big-picture-change-in-priorities** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-annual-self-evaluation-and-plan-a-big-picture-change-in-priorities.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **some-considerations-against-more-investment-in-cost-effectiveness-estimates** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/some-considerations-against-more-investment-in-cost-effectiveness-estimates.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **objections-and-concerns-about-our-new-direction** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/objections-and-concerns-about-our-new-direction.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **meta-research-update** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/meta-research-update.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **my-donation-for-2009-guest-post-from-dario-amodei** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/my-donation-for-2009-guest-post-from-dario-amodei.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **millennium-villages-project** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/millennium-villages-project.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
