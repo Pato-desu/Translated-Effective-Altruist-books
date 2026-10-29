@@ -829,6 +829,12 @@
 | **2013-12-24-repost-a-christmas-poem-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-12-24-repost-a-christmas-poem-.txt) · [英语 TXT](English%2C%20Original/archive/2013-12-24-repost-a-christmas-poem-.txt) |
 | **2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-.txt) · [英语 TXT](English%2C%20Original/archive/2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-.txt) |
 | **2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt) · [英语 TXT](English%2C%20Original/archive/2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt) |
+| **2013-09-30-links-for-octember-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-09-30-links-for-octember-.txt) · [英语 TXT](English%2C%20Original/archive/2013-09-30-links-for-octember-.txt) |
+| **2013-12-13-more-links-for-december-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-12-13-more-links-for-december-.txt) · [英语 TXT](English%2C%20Original/archive/2013-12-13-more-links-for-december-.txt) |
+| **2013-11-08-lies-damned-lies-and-facebook-part-4-of-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-11-08-lies-damned-lies-and-facebook-part-4-of-.txt) · [英语 TXT](English%2C%20Original/archive/2013-11-08-lies-damned-lies-and-facebook-part-4-of-.txt) |
+| **2013-06-04-links-for-june-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-06-04-links-for-june-.txt) · [英语 TXT](English%2C%20Original/archive/2013-06-04-links-for-june-.txt) |
+| **2013-05-31-hansonian-optimism-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-05-31-hansonian-optimism-.txt) · [英语 TXT](English%2C%20Original/archive/2013-05-31-hansonian-optimism-.txt) |
+| **2013-09-18-inefficient-hot-dogs-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-09-18-inefficient-hot-dogs-.txt) · [英语 TXT](English%2C%20Original/archive/2013-09-18-inefficient-hot-dogs-.txt) |
 | **A Rationalist's Tale**（LessWrong 文章） | Luke Muehlhauser (lukeprog) | 西班牙语 | [西班牙语 EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## 制作方式与质量
