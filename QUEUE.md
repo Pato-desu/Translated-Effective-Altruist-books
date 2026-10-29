@@ -360,7 +360,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · givewell / self-evaluation-givewell-as-a-project-2.txt · 1OasAcBu4EUUlw3kabz4VgpnkPzapWNX2 · 15 KB · txt
 - [ ] es · givewell / microfinance-the-multi-billion-dollar-aid-sector-that-were-just-starting-to-learn-about.txt · 1ITIRBMbz65oZA_mIVZOtc5hGgMJcziIG · 15 KB · txt
 - [x] es · givewell / update-on-against-malaria-foundations-costs.txt · 17i5EEYZfLvKkzeR0hWJ6hTd3bcA9b2G- · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/update-on-against-malaria-foundations-costs.txt`)
-- [ ] es · givewell / internal-debate-on-the-goals-of-giving-to-charity.txt · 1Qq5TATEl3PNzakhq6gUsed1hN57R-yf8 · 15 KB · txt
+- [x] es · givewell / internal-debate-on-the-goals-of-giving-to-charity.txt · 1Qq5TATEl3PNzakhq6gUsed1hN57R-yf8 · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/internal-debate-on-the-goals-of-giving-to-charity.txt`)
 - [ ] es · givewell / evaluating-local-charities-in-india.txt · 1K1DFv17Yx5oaCstJ2tyiQu6yHagz9QDG · 16 KB · txt
 - [ ] es · givewell / microfinance-and-cookstoves.txt · 1b7HOVW9Bl7W5oYTFNz-MkHXdoe9xhuIn · 16 KB · txt
 - [ ] es · givewell / a-proposal-for-donors-interested-in-causescharities-we-havent-covered.txt · 16ZIcO_qedNO2QlDozqxnDkESHnKrZK4k · 16 KB · txt
@@ -381,7 +381,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · givewell / our-principles-for-assessing-evidence.txt · 1cEhPsPpXuUvFf9LbDa9z614JodM6LyXN · 19 KB · txt
 - [x] es · givewell / microfinance-interest-rates.txt · 1VDdfiKh3Fafi_3wCYSsUyzWA2AD1xHaO · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/microfinance-interest-rates.txt`)
 - [ ] es · givewell / singularity-summit.txt · 1lJ2kp0UnsQ0WxiyLaJTCzjaGR3eGbxel · 19 KB · txt
-- [ ] es · givewell / empowerment-and-catastrophic-risk.txt · 11XoAo9d-p9fG0pYH4bDuphCyHOLLntXW · 20 KB · txt
+- [x] es · givewell / empowerment-and-catastrophic-risk.txt · 11XoAo9d-p9fG0pYH4bDuphCyHOLLntXW · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/empowerment-and-catastrophic-risk.txt`)
 - [ ] es · givewell / philanthropys-success-stories.txt · 1chORDwBD_4btAVkmRF3T2ivjpmw9dUcw · 20 KB · txt
 - [ ] es · givewell / no-interest-rate-is-too-high.txt · 1lEONfPdA5F15ZM0wJvi-_UQx8W5u2j9y · 20 KB · txt
 - [ ] es · givewell / guest-post-from-jason-fehr.txt · 1QzQ5QF6F2fFFXANrhnzZjxHgBMZiTv6N · 20 KB · txt
@@ -396,7 +396,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · givewell / neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world.txt · 1IBK1BNo_kTjEQMc0FPS2ckdfR6k5ET2V · 21 KB · txt
 - [ ] es · givewell / japan-update-41311.txt · 1XA_szhb5o9lgPkvWSFTInSgwfsGuiQql · 22 KB · txt
 - [ ] es · givewell / some-considerations-against-more-investment-in-cost-effectiveness-estimates.txt · 1ePVGhjbPKS8ZuaYesI75y7WY-YQ6jOX5 · 23 KB · txt
-- [ ] es · givewell / rethinking-villagereachs-pilot-project.txt · 1pmIpe7IrYinMsx39sJfB2xywQLlNlDem · 23 KB · txt
+- [x] es · givewell / rethinking-villagereachs-pilot-project.txt · 1pmIpe7IrYinMsx39sJfB2xywQLlNlDem · 23 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/rethinking-villagereachs-pilot-project.txt`)
 - [ ] es · givewell / objections-and-concerns-about-our-new-direction.txt · 18RuU6xgXEGWFKA46rEqDpXLZSnZ-fVC9 · 24 KB · txt
 - [ ] es · givewell / meta-research-update.txt · 1Oe4lVJMiW-mS--qWhA6w2vfDzggNuqIw · 24 KB · txt
 - [ ] es · givewell / my-donation-for-2009-guest-post-from-dario-amodei.txt · 1q8lptoaj_8rCiWOTxO15FgPD528px0vc · 25 KB · txt

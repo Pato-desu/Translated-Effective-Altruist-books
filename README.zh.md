@@ -227,6 +227,9 @@
 | **givewells-plan-for-2011-specifics-of-research** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewells-plan-for-2011-specifics-of-research.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **why-i-didnt-give-to-the-schistosomiasis-control-initiative-last-year** | givewell | 英语 | [TXT](English%2C%20Original/archive/why-i-didnt-give-to-the-schistosomiasis-control-initiative-last-year.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **microfinance-interest-rates** | givewell | 英语 | [TXT](English%2C%20Original/archive/microfinance-interest-rates.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **internal-debate-on-the-goals-of-giving-to-charity** | givewell | 英语 | [TXT](English%2C%20Original/archive/internal-debate-on-the-goals-of-giving-to-charity.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **empowerment-and-catastrophic-risk** | givewell | 英语 | [TXT](English%2C%20Original/archive/empowerment-and-catastrophic-risk.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **rethinking-villagereachs-pilot-project** | givewell | 英语 | [TXT](English%2C%20Original/archive/rethinking-villagereachs-pilot-project.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -433,6 +436,9 @@
 | **givewells-plan-for-2011-specifics-of-research** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-plan-for-2011-specifics-of-research.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **why-i-didnt-give-to-the-schistosomiasis-control-initiative-last-year** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/why-i-didnt-give-to-the-schistosomiasis-control-initiative-last-year.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **microfinance-interest-rates** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/microfinance-interest-rates.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **internal-debate-on-the-goals-of-giving-to-charity** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/internal-debate-on-the-goals-of-giving-to-charity.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **empowerment-and-catastrophic-risk** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/empowerment-and-catastrophic-risk.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **rethinking-villagereachs-pilot-project** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/rethinking-villagereachs-pilot-project.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
