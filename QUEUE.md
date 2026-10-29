@@ -1016,8 +1016,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Slate Star Codex and ACX / 2013-12-02-more-fictional-drugs-banned-by-the-fda-.txt · 168AU3Kt0eo1aqHmSgMO6nljCFb7rj7N7 · 7 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-11-21-november-housekeeping-post-.txt · 1blLVTAoSIwz6k8t6mzh1ZIRFSKWA0wye · 8 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-06-19-a-new-chapter-in-the-codex-.txt · 1EpbzKwz1B2KILH-JZ0v9ICpmJyRrCvMu · 8 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-02-16-google-correlate-does-not-imply-google-causation-.txt · 1LGDqb9j8zJv42xZk6QeSLxasspipVtmb · 9 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-11-04-list-of-reasons-why-gunpowder-treason-should-be-forgot-.txt · 1cL-RMhWfFfS-wLTIXgAweTz_eccGc23x · 10 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-02-16-google-correlate-does-not-imply-google-causation-.txt · 1LGDqb9j8zJv42xZk6QeSLxasspipVtmb · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-02-16-google-correlate-does-not-imply-google-causation-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-11-04-list-of-reasons-why-gunpowder-treason-should-be-forgot-.txt · 1cL-RMhWfFfS-wLTIXgAweTz_eccGc23x · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-11-04-list-of-reasons-why-gunpowder-treason-should-be-forgot-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-06-12-biodjinnetics-.txt · 1Mu0S9Twsoh00Ol3Rrzt_P4jAJdabspND · 11 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-03-06-yet-another-parable-on-the-importance-of-controlling-your-experiments-.txt · 1Y88z7-O3LAKQWZbBoTJ9Uw-erutNnDAH · 12 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-08-10-science-medicine-links-for-august-.txt · 1LqjjS3FSBEGIn__SiwcooYpfjKIVzbs4 · 12 KB · txt
