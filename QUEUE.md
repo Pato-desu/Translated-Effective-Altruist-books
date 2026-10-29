@@ -172,48 +172,48 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 80000 Hours / 73.txt · 18hQKQBO3S_ev1r5kZSmS2JHzksTkXbHM · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/73.txt`)
 - [x] es · 80000 Hours / Framework worksheet - 80,000 Hours.txt · 17qJBQZ2800bmPRqzrbsJMGWlEiY0Yixi · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Framework worksheet - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Six Month Review of 80,000 Hours June - Nov 2012 - 80,000 Hours.txt · 1AyJ_GIkThFqHL7aQm7osR4EzZy5OR-en · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Six Month Review of 80,000 Hours June - Nov 2012 - 80,000 Hours.txt`)
-- [ ] es · 80000 Hours / Open position﹕ Operations specialist - 80,000 Hours.txt · 11elDaD9aiGPLbMSWcgYJHttCwVT5EAE2 · 6 KB · txt
-- [ ] es · 80000 Hours / Health vs education - 80,000 Hours.txt · 1J4kN-naQB1kOo2nK-XXlvZgg8c3-6wHW · 6 KB · txt
-- [ ] es · 80000 Hours / The difference between true and tangible impact - 80,000 Hours.txt · 1TaOmz7fpmVLFiUqykQJi0eIBmTVLtd-H · 6 KB · txt
+- [x] es · 80000 Hours / Open position﹕ Operations specialist - 80,000 Hours.txt · 11elDaD9aiGPLbMSWcgYJHttCwVT5EAE2 · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Open position﹕ Operations specialist - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Health vs education - 80,000 Hours.txt · 1J4kN-naQB1kOo2nK-XXlvZgg8c3-6wHW · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Health vs education - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / The difference between true and tangible impact - 80,000 Hours.txt · 1TaOmz7fpmVLFiUqykQJi0eIBmTVLtd-H · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/The difference between true and tangible impact - 80,000 Hours.txt`)
 - [ ] es · 80000 Hours / 69.txt · 15KNS7wH8b8NS5_XiTzSPEZEB1JaLr_Ke · 6 KB · txt
-- [ ] es · 80000 Hours / 14.txt · 1FnaTNkwxv5ECfzGftTUSzGccVzLFhXS0 · 7 KB · txt
-- [ ] es · 80000 Hours / Government and policy in an area relevant to a top problem - 80,000 Hours.txt · 1V3sqR-CXEdHG_cln3EI5WwyMdduJcDPp · 8 KB · txt
-- [ ] es · 80000 Hours / 30.txt · 1dEzOQxl7ziOYCGRy-gxdU9ikUoGsz8rv · 8 KB · txt
-- [ ] es · 80000 Hours / 19.txt · 1YzdcNOM_oJQuXDwQOFJdvdUeH5l7F2Pe · 8 KB · txt
-- [ ] es · 80000 Hours / 59.txt · 1TzHaSz40lbWe6bQZiqlTar8PgOszrnHB · 9 KB · txt
-- [ ] es · 80000 Hours / Don_t go with your gut instinct - 80,000 Hours.txt · 1eHLN947bg021Um1erZ5SmTPw43UHNF_s · 10 KB · txt
-- [ ] es · 80000 Hours / How to judge your chances of success - 80,000 Hours.txt · 1DIdzt1pza7ngUkyx88Bsm73k6wpIIoMd · 10 KB · txt
-- [ ] es · 80000 Hours / 63.txt · 1HD5kiLU34Jygj1_2wCAUkjtoWAc3kpKs · 10 KB · txt
-- [ ] es · 80000 Hours / Forecasting and related research and implementation - Career review.txt · 1llrsTYuVg-C2fzwKvj1pZ9QdaO4j_C6T · 10 KB · txt
-- [ ] es · 80000 Hours / Encourage discussion, not defensiveness - 80,000 Hours.txt · 1gnxNcQuU-iLf6ExJNUvjoGSjamPNuNLa · 11 KB · txt
-- [ ] es · 80000 Hours / The advocate - 80,000 Hours.txt · 18EdmW_MT6ZoflTlr8aybzaNqlxqEo_gC · 11 KB · txt
-- [ ] es · 80000 Hours / Part 4﹕ Clarify your strategic focus - 80,000 Hours.txt · 1ga1BFbms3tLHOIrObxnGL5ZcdGFimwEV · 11 KB · txt
+- [x] es · 80000 Hours / 14.txt · 1FnaTNkwxv5ECfzGftTUSzGccVzLFhXS0 · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/14.txt`)
+- [x] es · 80000 Hours / Government and policy in an area relevant to a top problem - 80,000 Hours.txt · 1V3sqR-CXEdHG_cln3EI5WwyMdduJcDPp · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Government and policy in an area relevant to a top problem - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / 30.txt · 1dEzOQxl7ziOYCGRy-gxdU9ikUoGsz8rv · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/30.txt`)
+- [x] es · 80000 Hours / 19.txt · 1YzdcNOM_oJQuXDwQOFJdvdUeH5l7F2Pe · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/19.txt`)
+- [x] es · 80000 Hours / 59.txt · 1TzHaSz40lbWe6bQZiqlTar8PgOszrnHB · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/59.txt`)
+- [x] es · 80000 Hours / Don_t go with your gut instinct - 80,000 Hours.txt · 1eHLN947bg021Um1erZ5SmTPw43UHNF_s · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Don_t go with your gut instinct - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / How to judge your chances of success - 80,000 Hours.txt · 1DIdzt1pza7ngUkyx88Bsm73k6wpIIoMd · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/How to judge your chances of success - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / 63.txt · 1HD5kiLU34Jygj1_2wCAUkjtoWAc3kpKs · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/63.txt`)
+- [x] es · 80000 Hours / Forecasting and related research and implementation - Career review.txt · 1llrsTYuVg-C2fzwKvj1pZ9QdaO4j_C6T · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Forecasting and related research and implementation - Career review.txt`)
+- [x] es · 80000 Hours / Encourage discussion, not defensiveness - 80,000 Hours.txt · 1gnxNcQuU-iLf6ExJNUvjoGSjamPNuNLa · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Encourage discussion, not defensiveness - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / The advocate - 80,000 Hours.txt · 18EdmW_MT6ZoflTlr8aybzaNqlxqEo_gC · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/The advocate - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Part 4﹕ Clarify your strategic focus - 80,000 Hours.txt · 1ga1BFbms3tLHOIrObxnGL5ZcdGFimwEV · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Part 4﹕ Clarify your strategic focus - 80,000 Hours.txt`)
 - [ ] es · 80000 Hours / 48.txt · 1ILcSkZFf0hNuBskAiVVil_j6UG5ZlnOF · 12 KB · txt
 - [ ] es · 80000 Hours / 29.txt · 1jjWmtr8Ytw7d_NKK5Pg-1I79vCmGsCmK · 12 KB · txt
 - [ ] es · 80000 Hours / This is your most important decision - 80,000 Hours.txt · 1RySslrgpkVsYmZCq66Z9vuJIQUpccgL0 · 12 KB · txt
-- [ ] es · 80000 Hours / Smoking in the developing world - 80,000 Hours.txt · 1t_oEGpEumfU-jSmSTU_31OUtlNMs3bzS · 13 KB · txt
-- [ ] es · 80000 Hours / Marketing (for skill-building & earning to give) - Career review.txt · 1zLsTPlrp51eFEFydzmmGIbkL4Xcga9zQ · 13 KB · txt
-- [ ] es · 80000 Hours / ML engineering for AI safety & robustness﹕ a Google Brain engineer_s guide to entering the field - 80,000 Hours.txt · 10I9EHo2GcP887BFvQX19ilVb9z7N7E5Q · 13 KB · txt
-- [ ] es · 80000 Hours / Why and how to earn to give - 80,000 Hours.txt · 1UXrDYZVYkpGR8sKzqIp4dOqeqN26G_ds · 14 KB · txt
+- [x] es · 80000 Hours / Smoking in the developing world - 80,000 Hours.txt · 1t_oEGpEumfU-jSmSTU_31OUtlNMs3bzS · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Smoking in the developing world - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Marketing (for skill-building & earning to give) - Career review.txt · 1zLsTPlrp51eFEFydzmmGIbkL4Xcga9zQ · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Marketing (for skill-building & earning to give) - Career review.txt`)
+- [x] es · 80000 Hours / ML engineering for AI safety & robustness﹕ a Google Brain engineer_s guide to entering the field - 80,000 Hours.txt · 10I9EHo2GcP887BFvQX19ilVb9z7N7E5Q · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/ML engineering for AI safety & robustness﹕ a Google Brain engineer_s guide to entering the field - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Why and how to earn to give - 80,000 Hours.txt · 1UXrDYZVYkpGR8sKzqIp4dOqeqN26G_ds · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Why and how to earn to give - 80,000 Hours.txt`)
 - [ ] es · 80000 Hours / Earning to give in a high-paying role, such as quantitative trading - Career review.txt · 1lqCwN8ZjCyoX8WkxK5kVP_ItdAQ7LC7J · 14 KB · txt
-- [ ] es · 80000 Hours / 32.txt · 1QxLpaJN6eBGYV_Uv1PIzlaW2KRJ3PgSm · 15 KB · txt
+- [x] es · 80000 Hours / 32.txt · 1QxLpaJN6eBGYV_Uv1PIzlaW2KRJ3PgSm · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/32.txt`)
 - [ ] es · 80000 Hours / 46.txt · 1RqKv1zoerjX0VPJKs6R8HbhKxgwFA5pb · 15 KB · txt
-- [ ] es · 80000 Hours / 33.txt · 1Cp_heU9RTSRPawSWMuNgxzZ1m6t81_0a · 16 KB · txt
-- [ ] es · 80000 Hours / Evaluation of 80,000 Hours as Project - 80,000 Hours.txt · 1bKKesG0FzwBRyIiDCbQdsHjJYK4eNwxX · 17 KB · txt
-- [ ] es · 80000 Hours / 21.txt · 10XEEMgaKmub2_Gdq0FBhwAHzDtLqCIQ5 · 18 KB · txt
-- [ ] es · 80000 Hours / 60.txt · 1_PhZTcJDjhzkjIG26xVJ_5B0iGvKN5-m · 19 KB · txt
-- [ ] es · 80000 Hours / 27.txt · 1SQS6lllPWyZ4u6850VpMNMgxgkrBW45c · 20 KB · txt
-- [ ] es · 80000 Hours / A comparison of medical research and earning to give - 80,000 Hours.txt · 1fU4ELQR8Ab7xPdSNmHJtxJwCBCr4V6hI · 20 KB · txt
-- [ ] es · 80000 Hours / Advice for undergraduates - 80,000 Hours.txt · 1GvjJSELpCenifxHm8c2P3VPXirBVokUo · 21 KB · txt
-- [ ] es · 80000 Hours / 62.txt · 168qwvKNm9qWhpFeYECt0-x_yIfQdAOyd · 21 KB · txt
-- [ ] es · 80000 Hours / Notes on good judgement and how to develop it - 80,000 Hours.txt · 1FnQcqCVhhgOKgm2cV5e7FpooeieAdAhn · 21 KB · txt
-- [ ] es · 80000 Hours / Case study﹕ choosing between working at effective altruist organisations, earning to give, and graduate school - 80,000 Hours.txt · 1N4-xI6RRn6JyMdFuIT3C32NUqgrAmw82 · 22 KB · txt
-- [ ] es · 80000 Hours / Communication careers - 80,000 Hours.txt · 1_f8irrn_Qmh_t4q7cp4Qw7mF3hbUJVxU · 22 KB · txt
-- [ ] es · 80000 Hours / 26.txt · 1yc0DqVjADAnELAf14-7MrNuWOvOJ2tcI · 22 KB · txt
+- [x] es · 80000 Hours / 33.txt · 1Cp_heU9RTSRPawSWMuNgxzZ1m6t81_0a · 16 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/33.txt`)
+- [x] es · 80000 Hours / Evaluation of 80,000 Hours as Project - 80,000 Hours.txt · 1bKKesG0FzwBRyIiDCbQdsHjJYK4eNwxX · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Evaluation of 80,000 Hours as Project - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / 21.txt · 10XEEMgaKmub2_Gdq0FBhwAHzDtLqCIQ5 · 18 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/21.txt`)
+- [x] es · 80000 Hours / 60.txt · 1_PhZTcJDjhzkjIG26xVJ_5B0iGvKN5-m · 19 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/60.txt`)
+- [x] es · 80000 Hours / 27.txt · 1SQS6lllPWyZ4u6850VpMNMgxgkrBW45c · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/27.txt`)
+- [x] es · 80000 Hours / A comparison of medical research and earning to give - 80,000 Hours.txt · 1fU4ELQR8Ab7xPdSNmHJtxJwCBCr4V6hI · 20 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/A comparison of medical research and earning to give - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Advice for undergraduates - 80,000 Hours.txt · 1GvjJSELpCenifxHm8c2P3VPXirBVokUo · 21 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Advice for undergraduates - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / 62.txt · 168qwvKNm9qWhpFeYECt0-x_yIfQdAOyd · 21 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/62.txt`)
+- [x] es · 80000 Hours / Notes on good judgement and how to develop it - 80,000 Hours.txt · 1FnQcqCVhhgOKgm2cV5e7FpooeieAdAhn · 21 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Notes on good judgement and how to develop it - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Case study﹕ choosing between working at effective altruist organisations, earning to give, and graduate school - 80,000 Hours.txt · 1N4-xI6RRn6JyMdFuIT3C32NUqgrAmw82 · 22 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Case study﹕ choosing between working at effective altruist organisations, earning to give, and graduate school - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Communication careers - 80,000 Hours.txt · 1_f8irrn_Qmh_t4q7cp4Qw7mF3hbUJVxU · 22 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Communication careers - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / 26.txt · 1yc0DqVjADAnELAf14-7MrNuWOvOJ2tcI · 22 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/26.txt`)
 - [ ] es · 80000 Hours / 10.txt · 11k7iMz2Ro4H7qWx1D1aKd646L84CZdl4 · 24 KB · txt
 - [ ] es · 80000 Hours / Common investing mistakes in the effective altruism community - 80,000 Hours.txt · 14PRA_AgaGbJROq_mLRMoKoXbBl2wT9YQ · 26 KB · txt
 - [ ] es · 80000 Hours / 37.txt · 1JzZXvnY3Rwwvx1JWG6_XIhfw8ew8pMwc · 26 KB · txt
-- [ ] es · 80000 Hours / All the best advice we could find on how to get a job - 80,000 Hours.txt · 1zfJZgWdW90rWmj9t-uUn6ye0wyFwWZS9 · 28 KB · txt
+- [x] es · 80000 Hours / All the best advice we could find on how to get a job - 80,000 Hours.txt · 1zfJZgWdW90rWmj9t-uUn6ye0wyFwWZS9 · 28 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/All the best advice we could find on how to get a job - 80,000 Hours.txt`)
 - [ ] es · 80000 Hours / 64.txt · 1iAB3cerSyloD7GucFl-7G9l29uslq0Et · 28 KB · txt
 - [ ] es · 80000 Hours / 38.txt · 1V52UHtVpRwXydtrC-YR_TxVGjfw1IqRv · 30 KB · txt
 - [ ] es · 80000 Hours / 31.txt · 1s2BtLZ-dOrxkMlFTle-cbqf_ZTRvU7w1 · 33 KB · txt
