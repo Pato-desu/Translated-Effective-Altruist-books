@@ -975,7 +975,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Forum top 1600ish posts / 504.txt · 1Jz1wRjoXsrhnAKTo0pZtryFKq4GhiTJ3 · 44 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 504.txt`)
 - [x] es · EA Forum top 1600ish posts / 375.txt · 1M9WXR9FMeAO-qQD9cIZAf9J8ktCSupwh · 45 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 375.txt`)
 - [ ] es · EA Forum top 1600ish posts / 459.txt · 1_CyZqrd1ONLe9Z6rSH1RDe7o9oYmKFUm · 45 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 610.txt · 1aOcdrvRq1fgxz-c_xy0k6MuEkR-I-U-p · 45 KB · txt
+- [x] es · EA Forum top 1600ish posts / 610.txt · 1aOcdrvRq1fgxz-c_xy0k6MuEkR-I-U-p · 45 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/EA Forum top 1600ish posts 610.txt`)
 - [x] es · EA Forum top 1600ish posts / 379.txt · 1c_kKB3oXEwmQIFD_BmozkO1qnW_Q-d2Z · 45 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/EA Forum top 1600ish posts 379.txt`)
 - [x] es · EA Forum top 1600ish posts / 499.txt · 1G7WILsHG8x5RmGw-poYjr9VICE-iU-tl · 45 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/EA Forum top 1600ish posts 499.txt`)
 - [x] es · EA Forum top 1600ish posts / 624.txt · 1IOUxk8OFEzhAJ2aGsvuwZEOym57LOGIH · 46 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 624.txt`)
@@ -985,13 +985,13 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Forum top 1600ish posts / 643.txt · 1uhkrjQJoT9-oyFbRYpEG4rG3Rtse5x9U · 49 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 643.txt`)
 - [x] es · EA Forum top 1600ish posts / 615.txt · 1Jhl-D5sZMFp8bykhISX48roI4v00JoAg · 49 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 615.txt`)
 - [x] es · EA Forum top 1600ish posts / 454.txt · 1DFT-sUSHNTGT0kXGioglaREOKsv8QRa_ · 50 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 454.txt`)
-- [ ] es · EA Forum top 1600ish posts / 557.txt · 1y3jHT8812XS8kgZSy1RWx41FkTBmi0EY · 52 KB · txt
+- [x] es · EA Forum top 1600ish posts / 557.txt · 1y3jHT8812XS8kgZSy1RWx41FkTBmi0EY · 52 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 557.txt`)
 - [x] es · EA Forum top 1600ish posts / 449.txt · 1qM7uNyVmOF-9O0LPWKPzwXFeZQs9sPm5 · 52 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 449.txt`)
-- [ ] es · EA Forum top 1600ish posts / 673.txt · 17MyXXET54NRcS9_nVzDkJgWTG2869lL3 · 53 KB · txt
+- [x] es · EA Forum top 1600ish posts / 673.txt · 17MyXXET54NRcS9_nVzDkJgWTG2869lL3 · 53 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/EA Forum top 1600ish posts 673.txt`)
 - [x] es · EA Forum top 1600ish posts / 496.txt · 1xH1dVnbPtnQgfiGK7CfWsEaXDm2t_sdZ · 54 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/EA Forum top 1600ish posts 496.txt`)
 - [x] es · EA Forum top 1600ish posts / 661.txt · 1Od2Va8qOuG9Pz7xKQGA0VSx2J8t_C9R1 · 57 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/EA Forum top 1600ish posts 661.txt`)
 - [x] es · EA Forum top 1600ish posts / 520.txt · 1uxJCqVDZL_dkQsFpXM-JRK5M1Ecc5lR7 · 57 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/EA Forum top 1600ish posts 520.txt`)
-- [ ] es · EA Forum top 1600ish posts / 616.txt · 1CUsWdMgQOqsJNNXSt--WW7QLavn6AzLV · 57 KB · txt
+- [x] es · EA Forum top 1600ish posts / 616.txt · 1CUsWdMgQOqsJNNXSt--WW7QLavn6AzLV · 57 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/EA Forum top 1600ish posts 616.txt`)
 - [x] es · EA Forum top 1600ish posts / 505.txt · 1oibHRvTDxHAzi_Zc9G5xnRKB2OmEkIV0 · 57 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/EA Forum top 1600ish posts 505.txt`)
 - [ ] es · EA Forum top 1600ish posts / 649.txt · 18IsZfPB3VzjC_hBRVbGCdVGp8qh8Tf8n · 61 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 470.txt · 1jPyTY1ZT40yTSrkDvFAwehOlhBfweNWf · 62 KB · txt
@@ -1028,28 +1028,28 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Slate Star Codex and ACX / 2013-12-24-repost-a-christmas-poem-.txt · 1iSqi8ZPUdQp9L37JNzl2aDbIa1pjtcWu · 15 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-.txt · 1mJJn_o5AgjpIJJia4zV3Ft9Ibcf3rjTV · 16 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-06-24-the-hospital-orientation-.txt · 17qmiP58KZxHBH8PFWWCoZXZ-7ec3qMmB · 16 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2014-01-02-two-dark-side-statistics-papers-.txt · 1mjgerCYAoV5Ur1XuiTUAVqVi6A8AgqUk · 16 KB · txt
+- [x] es · Slate Star Codex and ACX / 2014-01-02-two-dark-side-statistics-papers-.txt · 1mjgerCYAoV5Ur1XuiTUAVqVi6A8AgqUk · 16 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2014-01-02-two-dark-side-statistics-papers-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-11-03-the-witching-hour-.txt · 1FWDsgtbSgVrqSBoFvCZ72itTUwn-xYG- · 16 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-11-01-links-for-november-.txt · 1vTeQwXKMYkGE3WAKBnCCgd4_eDNTvKfp · 17 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2014-01-19-genetic-testing-and-self-fulfilling-prophecies-.txt · 1sAWtiJ21POha-88ZOhtzoKnpqseVj0BY · 17 KB · txt
+- [x] es · Slate Star Codex and ACX / 2014-01-19-genetic-testing-and-self-fulfilling-prophecies-.txt · 1sAWtiJ21POha-88ZOhtzoKnpqseVj0BY · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2014-01-19-genetic-testing-and-self-fulfilling-prophecies-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-04-30-utility-weight-results-.txt · 1zUP7g29QV6I9AJ1XsnLa5S6gXUJtxOfb · 17 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-02-24-links-for-february-2013-.txt · 1QecKRxdPyrJtMEINuTFKxcJUjGxAl2eV · 19 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-02-24-links-for-february-2013-.txt · 1QecKRxdPyrJtMEINuTFKxcJUjGxAl2eV · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2013-02-24-links-for-february-2013-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-09-02-links-for-september-.txt · 1zW85k32tXyAvdSSPyY09xmuke76Ik3eN · 19 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-03-10-good-vibrations-and-subjective-temporal-granularity-.txt · 1Rdg5eRzcnBYgFC-W5OXBtM-lsbtIGnJG · 19 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-06-13-arguments-from-my-opponent-believes-something-.txt · 1Xe6f29EsTYmEagvHR8Qr6iL2M1GC17Kt · 20 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-02-15-you-cannot-serve-both-god-and-mammon-but-you-can-serve-mammon-by-predicting-who-will-serve-god-.txt · 14BjVhz9HguXcyBenU7pRet-M7no_efXl · 21 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-02-15-you-cannot-serve-both-god-and-mammon-but-you-can-serve-mammon-by-predicting-who-will-serve-god-.txt · 14BjVhz9HguXcyBenU7pRet-M7no_efXl · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2013-02-15-you-cannot-serve-both-god-and-mammon-but-you-can-serve-mammon-by-predicting-who-will-serve-god-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2014-01-28-predictions-for-2014-.txt · 1i_JQl011sZJ6p-bu7nV0vKyMWLKKbT9e · 22 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-05-05-ambijectivity-.txt · 1-ejV3ShCb43kxDLXFDkv5-l-P_enDXaB · 22 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-05-05-ambijectivity-.txt · 1-ejV3ShCb43kxDLXFDkv5-l-P_enDXaB · 22 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/2013-05-05-ambijectivity-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-05-04-selection-bias-and-atheist-stereotypes-.txt · 13MqPtxRoxfek8fQSkq_EqRqaWt4FLGYu · 23 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-11-10-highlights-from-my-notes-from-a-forensic-psychiatry-conference-last-week-.txt · 1lJqkZISL1zYTPp7AbWZ2saqFdhx9udnO · 25 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-12-17-statistical-literacy-among-doctors-now-lower-than-chance-.txt · 1p8HT7qNSUU7rJ2T7G0L6in4UVVga1boM · 26 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-08-14-extreme-mnemonics-.txt · 1AfR_cBa2_daBbvaSmFmvbQbv6DahIGDK · 26 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-09-28-sleep-now-by-prescription-.txt · 17mf5fsIgKY5S-msecc8jnPS1Z5smxPk- · 27 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-12-17-statistical-literacy-among-doctors-now-lower-than-chance-.txt · 1p8HT7qNSUU7rJ2T7G0L6in4UVVga1boM · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-12-17-statistical-literacy-among-doctors-now-lower-than-chance-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-08-14-extreme-mnemonics-.txt · 1AfR_cBa2_daBbvaSmFmvbQbv6DahIGDK · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-08-14-extreme-mnemonics-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-09-28-sleep-now-by-prescription-.txt · 17mf5fsIgKY5S-msecc8jnPS1Z5smxPk- · 27 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-09-28-sleep-now-by-prescription-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-07-09-i-atent-dead-.txt · 1X-f_vGvfQG_BD_uQ47SDaSeIBSJNTsWt · 28 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-09-12-the-life-cycle-of-medical-ideas-.txt · 1M-0qu5Uposkl38w8sgTPvdepJ_PXZtYM · 28 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-04-22-implicit-association-tests-and-suicidality-.txt · 1SF_KTZfgeibDcnvHDBUjjJM_wUj2qZfD · 29 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-04-22-implicit-association-tests-and-suicidality-.txt · 1SF_KTZfgeibDcnvHDBUjjJM_wUj2qZfD · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-04-22-implicit-association-tests-and-suicidality-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-05-11-raikoth-symbolic-beads-.txt · 1KnMzOGdmTij23Ca-7sX9NHp5ewJQiUu_ · 29 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-07-31-holocaust-good-for-you-research-finds-but-frequent-taunting-causes-cancer-in-rats-.txt · 1nCeRG5tlXN4b89vjhmkukiIbREYkYNj_ · 29 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-07-31-holocaust-good-for-you-research-finds-but-frequent-taunting-causes-cancer-in-rats-.txt · 1nCeRG5tlXN4b89vjhmkukiIbREYkYNj_ · 29 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-07-31-holocaust-good-for-you-research-finds-but-frequent-taunting-causes-cancer-in-rats-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt · 1j2d0p_XYwc97bVzR65R8ZJHdix5Sd9Xq · 30 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-03-28-thank-you-for-doing-something-ambiguously-between-smoking-and-not-smoking-.txt · 1-fe0yNI7gwT396mobVTDNrjF2GV2ozqp · 30 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-09-30-links-for-octember-.txt · 1y-qhNzkaYDfnBkLnna09Kto_s70wHkn8 · 30 KB · txt
@@ -1281,7 +1281,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · happier lives / 1688148035_.txt · 1UgMZvPSGZkLxFZr8EW85Dlcr4cJEyvFr · 2 KB · txt · under 2 KB: empty page or stub
 - [-] es · happier lives / 1688148083_.txt · 1HN6e1yZCPkF1xG3_6f1MxJX6FopT_jAe · 2 KB · txt · under 2 KB: empty page or stub
 - [-] es · happier lives / 1688148065_.txt · 1DhaJzmNT-pKSg_VVodxark5zLR_8eGQR · 2 KB · txt · under 2 KB: empty page or stub
-- [ ] es · happier lives / 1688148070_.txt · 1bIyX2pQAPEetHZaXx49osyu_G7gEKJXz · 2 KB · txt
+- [x] es · happier lives / 1688148070_.txt · 1bIyX2pQAPEetHZaXx49osyu_G7gEKJXz · 2 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/happier lives 1688148070_.txt`)
 - [ ] es · happier lives / 1688148062_.txt · 1V3UaaO_D6Rjj2C9yp2NFVVhN9PrmTrRo · 2 KB · txt
 - [ ] es · happier lives / 1688148097_.txt · 1k0pEzvm-6iHytoDTuu7I1dvjgq3Dksjp · 3 KB · txt
 - [ ] es · happier lives / 1688148049_.txt · 1qmiC3RdQOKqKQIU2g9Y9em7YZyTSv_7x · 4 KB · txt
