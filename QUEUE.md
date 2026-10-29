@@ -923,7 +923,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Forum top 1600ish posts / 614.txt · 1KTdFlO9sX5YskIds5e5FS9JFmz7Vdsdx · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 614.txt`)
 - [x] es · EA Forum top 1600ish posts / 495.txt · 1zFyK3zbPC5FGg8Y1pNRrVbuTb7ayaqXJ · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 495.txt`)
 - [x] es · EA Forum top 1600ish posts / 669.txt · 1SWdwLFSPIY_RWAXay8do2ajJAC53tb5Z · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 669.txt`)
-- [ ] es · EA Forum top 1600ish posts / 647.txt · 1YsA1oKQaeoJUYmLCvFHP83DtP96ZnHB6 · 21 KB · txt
+- [x] es · EA Forum top 1600ish posts / 647.txt · 1YsA1oKQaeoJUYmLCvFHP83DtP96ZnHB6 · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 647.txt`)
 - [x] es · EA Forum top 1600ish posts / 655.txt · 1BGVAb5_Y8tSQO3aPykDmDOify9X0KZ4h · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 655.txt`)
 - [x] es · EA Forum top 1600ish posts / 646.txt · 1yuk8A5g85xXJI_5lcg57ouDZi7Wc1xQv · 23 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 646.txt`)
 - [x] es · EA Forum top 1600ish posts / 368.txt · 1BzCX-mrUu7Hh-NdG5EpEDSjvhZQfuXCE · 23 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 368.txt`)
@@ -1022,9 +1022,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-03-06-yet-another-parable-on-the-importance-of-controlling-your-experiments-.txt · 1Y88z7-O3LAKQWZbBoTJ9Uw-erutNnDAH · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-03-06-yet-another-parable-on-the-importance-of-controlling-your-experiments-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-08-10-science-medicine-links-for-august-.txt · 1LqjjS3FSBEGIn__SiwcooYpfjKIVzbs4 · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-08-10-science-medicine-links-for-august-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-10-25-list-of-fictional-drugs-banned-by-the-fda-.txt · 1-RmaA_XoKUGff1Z66Yq0TvZX7-8SricC · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-10-25-list-of-fictional-drugs-banned-by-the-fda-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-02-26-fermats-last-stand-coordination-thread-.txt · 1f6MYzzwsLYdxyqnYXTc4i9n_fKSQ6vIF · 13 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-11-28-the-story-of-thanksgiving-is-a-science-fiction-story-.txt · 1hbgwtFAqzLgqIwQ-SlbOsuf5TIjIBS-U · 14 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2014-01-12-areteaus-on-bipolar-disorder-.txt · 1iSQ_Sqy-jgN9KDzoc3UNfV42vhMitT-Y · 15 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-02-26-fermats-last-stand-coordination-thread-.txt · 1f6MYzzwsLYdxyqnYXTc4i9n_fKSQ6vIF · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-02-26-fermats-last-stand-coordination-thread-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-11-28-the-story-of-thanksgiving-is-a-science-fiction-story-.txt · 1hbgwtFAqzLgqIwQ-SlbOsuf5TIjIBS-U · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-11-28-the-story-of-thanksgiving-is-a-science-fiction-story-.txt`)
+- [x] es · Slate Star Codex and ACX / 2014-01-12-areteaus-on-bipolar-disorder-.txt · 1iSQ_Sqy-jgN9KDzoc3UNfV42vhMitT-Y · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2014-01-12-areteaus-on-bipolar-disorder-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-12-24-repost-a-christmas-poem-.txt · 1iSqi8ZPUdQp9L37JNzl2aDbIa1pjtcWu · 15 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-02-25-people-it-turns-out-capitalism-is-actually-a-thing-.txt · 1mJJn_o5AgjpIJJia4zV3Ft9Ibcf3rjTV · 16 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-06-24-the-hospital-orientation-.txt · 17qmiP58KZxHBH8PFWWCoZXZ-7ec3qMmB · 16 KB · txt
