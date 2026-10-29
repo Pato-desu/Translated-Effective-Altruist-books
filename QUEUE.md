@@ -682,7 +682,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Open Philanthropy / Broadband Policy - Open Philanthropy.txt · 1iAJynWCBUbu3TzjRyrPni7uYXEA2I-lS · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Broadband Policy - Open Philanthropy.txt`)
 - [x] es · Open Philanthropy / 16.txt · 1zvfTvyxWnaZS3QqlqwKeMo5OYdpigYha · 22 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Open Philanthropy 16.txt`)
 - [x] es · Open Philanthropy / Suggestions for Individual Donors from Open Philanthropy Project Staff - Open Philanthropy.txt · 1Mo7VCnTmqw4FZJtQQOIGbonE7Np0ZgnW · 23 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Suggestions for Individual Donors from Open Philanthropy Project Staff - Open Philanthropy.txt`)
-- [ ] es · Open Philanthropy / Deterrence Is De Minimis - Open Philanthropy.txt · 1Z45Ff4koHh6EQHWz9SbSYpMaFxZ7E3lj · 25 KB · txt
+- [x] es · Open Philanthropy / Deterrence Is De Minimis - Open Philanthropy.txt · 1Z45Ff4koHh6EQHWz9SbSYpMaFxZ7E3lj · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Deterrence Is De Minimis - Open Philanthropy.txt`)
 - [x] es · Open Philanthropy / Labor Mobility - Open Philanthropy.txt · 1jri1ZX1f4ZZEGC1fQIjmMHa7HNr75nWE · 33 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Labor Mobility - Open Philanthropy.txt`)
 - [x] es · Open Philanthropy / Attendance of Selective Colleges amongst High-Performing, Low-Income Students - Open Philanthropy.txt · 1ZCArySJp9zTVKLHsPilz6zLC5iUgaW-0 · 35 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Attendance of Selective Colleges amongst High-Performing, Low-Income Students - Open Philanthropy.txt`)
 - [x] es · Open Philanthropy / Alcohol Taxation - Open Philanthropy.txt · 1Ow6eV-tzpPfQJ-ghIkzNOhbtOwhOWtjN · 35 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/Alcohol Taxation - Open Philanthropy.txt`)
@@ -732,8 +732,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · charity entrepreneurship / The Importance of Time Capping.txt · 1NZUMucOaCH1UsuVs72vQUUACfX095FpF · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/The Importance of Time Capping.txt`)
 - [x] es · charity entrepreneurship / The Impact of Charity Entrepreneurship on the NGO Sector.txt · 12wVR3WGCwl5Aj9uShQw-3buKIYdFrzHR · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/The Impact of Charity Entrepreneurship on the NGO Sector.txt`)
 - [x] es · charity entrepreneurship / Application Process for the 2019 Charity Entrepreneurship Incubation Program.txt · 13Ft6S-GcYVFrH4TkXu5jgsexiF1mgwV6 · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Application Process for the 2019 Charity Entrepreneurship Incubation Program.txt`)
-- [ ] es · charity entrepreneurship / Why charity entrepreneurship_.txt · 1QQCsn9tO9hPJABP-D2-MMWNLForXZIIP · 11 KB · txt
-- [ ] es · charity entrepreneurship / How to come to better conclusions by playing steelman solitaire.txt · 1M9raVcE61j1dwrP2KsRygSqoQYU5KT_o · 11 KB · txt
+- [x] es · charity entrepreneurship / Why charity entrepreneurship_.txt · 1QQCsn9tO9hPJABP-D2-MMWNLForXZIIP · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Why charity entrepreneurship_.txt`)
+- [x] es · charity entrepreneurship / How to come to better conclusions by playing steelman solitaire.txt · 1M9raVcE61j1dwrP2KsRygSqoQYU5KT_o · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/How to come to better conclusions by playing steelman solitaire.txt`)
 - [x] es · charity entrepreneurship / Should we minimize the suffering felt next year or speed up neglected welfare improvements_.txt · 1Qu927VOMeJvYsSlvLR7IRPDSJDHi_sxT · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Should we minimize the suffering felt next year or speed up neglected welfare improvements_.txt`)
 - [x] es · charity entrepreneurship / Tobacco Taxation.txt · 1ddpaCwHx02KfQI6koP4DRpsGe83963Bg · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Tobacco Taxation.txt`)
 - [x] es · charity entrepreneurship / How to Excel at Remote Work.txt · 16Lt2OvZ9M-js8yUR9Blg0JDvb-uAs6DG · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/How to Excel at Remote Work.txt`)
@@ -743,12 +743,12 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · charity entrepreneurship / How Logistics Will Influence Which Intervention You Pick.txt · 1cPgm9StaU41RfxeFz5daVZzyISb5Gg6B · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/How Logistics Will Influence Which Intervention You Pick.txt`)
 - [x] es · charity entrepreneurship / How to Strengthen Your Co-Founder Relationship.txt · 1F_0cpgRM3w1QQ7bA1i02x0_TkOXNoBf2 · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/How to Strengthen Your Co-Founder Relationship.txt`)
 - [x] es · charity entrepreneurship / Conditional Cash Transfers.txt · 1brJCWZMbjfr1Tr0P2u15MkYUI5N_7YDF · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Conditional Cash Transfers.txt`)
-- [ ] es · charity entrepreneurship / Summaries on areas we are no longer researching.txt · 1M2OUe6mXy2sNld9GCtxZi4Ol0q0EPxSp · 15 KB · txt
+- [x] es · charity entrepreneurship / Summaries on areas we are no longer researching.txt · 1M2OUe6mXy2sNld9GCtxZi4Ol0q0EPxSp · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Summaries on areas we are no longer researching.txt`)
 - [x] es · charity entrepreneurship / What_s so great about increasing IQ_.txt · 184GqyzJu5I0wmf9E-yoRdEF8fXhLa0ew · 18 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/What_s so great about increasing IQ_.txt`)
-- [ ] es · charity entrepreneurship / Weighted Factor Modelling_ Six Examples For How to Use a Spreadsheet to Make Good Decisions.txt · 1A4bjHRFd27liDmZLZ3C78gvvy0MgXhGG · 20 KB · txt
-- [ ] es · charity entrepreneurship / The Management Conundrum. Why Management Is Harder Than You Think – and How to Go About It.txt · 15i7dfgBTW8Pvht9ioSfYNcr2PDveAPps · 26 KB · txt
-- [ ] es · charity entrepreneurship / 9475db_5bb71c0641bf445c8a51be0a2ea1df8e.txt · 1NEgFAv0xufwFvZbx7jriZYqL80kzwFRf · 33 KB · txt
-- [ ] es · charity entrepreneurship / Why charity entrepreneurship is one of the highest-impact things you can do.txt · 1isHvIIlF8PeRZLxF_0gyxTniOpI7oC1z · 36 KB · txt
+- [x] es · charity entrepreneurship / Weighted Factor Modelling_ Six Examples For How to Use a Spreadsheet to Make Good Decisions.txt · 1A4bjHRFd27liDmZLZ3C78gvvy0MgXhGG · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Weighted Factor Modelling_ Six Examples For How to Use a Spreadsheet to Make Good Decisions.txt`)
+- [x] es · charity entrepreneurship / The Management Conundrum. Why Management Is Harder Than You Think – and How to Go About It.txt · 15i7dfgBTW8Pvht9ioSfYNcr2PDveAPps · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/The Management Conundrum. Why Management Is Harder Than You Think – and How to Go About It.txt`)
+- [x] es · charity entrepreneurship / 9475db_5bb71c0641bf445c8a51be0a2ea1df8e.txt · 1NEgFAv0xufwFvZbx7jriZYqL80kzwFRf · 33 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/9475db_5bb71c0641bf445c8a51be0a2ea1df8e.txt`)
+- [x] es · charity entrepreneurship / Why charity entrepreneurship is one of the highest-impact things you can do.txt · 1isHvIIlF8PeRZLxF_0gyxTniOpI7oC1z · 36 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Why charity entrepreneurship is one of the highest-impact things you can do.txt`)
 - [ ] es · charity entrepreneurship / 9475db_a1f6dde1f00e4e768b807327dd17a13e.txt · 1Xbp_nrLMd8_6PQfFWEuEH5njE6DF4Obk · 65 KB · txt
 - [ ] es · charity entrepreneurship / 26c75f_9fabb713c4c245f4beab12d0b0ca491d.txt · 18mtf-QlMqBSpfuET279Z2x02GVEc-HLp · 67 KB · txt
 - [ ] es · charity entrepreneurship / 9475db_eb7241bc20dd485ea5a58b064a7ac7cf.txt · 1pY3gHQkCpijNI4qd3tsGnFkPC5Wozt4o · 70 KB · txt
@@ -757,29 +757,29 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · LessWrong top posts / There_s No Fire Alarm for Artificial General Intelligence - LessWrong.txt · 1jU_5Cqq70yEpMABYqIPYuzOA4WMCOxkP · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · LessWrong top posts / web archive.txt · 11-DoysMPkWvmW6LmlySplRhOjyjkmeKp · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · LessWrong top posts / A Child_s Petrov Day Speech - LessWrong.txt · 1ss2G1K9WGmyHwm8gnSr6Man88htum7H2 · 2 KB · txt · under 2 KB: empty page or stub
-- [ ] es · LessWrong top posts / New cognitive bias articles on wikipedia (update) - LessWrong.txt · 1-LWVX4sSOTJhqIsbPnrDJPweKFGRNqPC · 4 KB · txt
-- [ ] es · LessWrong top posts / Posting to Main currently disabled - LessWrong.txt · 1VtA7l4rKNLJJWhcbkje-5O465-KPyNz8 · 5 KB · txt
-- [ ] es · LessWrong top posts / The Singularity Institute needs remote researchers (writing skill not required) - LessWrong.txt · 1mpNL7HB1DWtczmIfwrQUJjGfjeOs8Gdi · 6 KB · txt
-- [ ] es · LessWrong top posts / Planes are still decades away from displacing most bird jobs - LessWrong.txt · 1e9aenZgGVqmTPwI-htnL9SlIA04E6vSA · 9 KB · txt
-- [ ] es · LessWrong top posts / How to Run a Successful Less Wrong Meetup - LessWrong.txt · 1bNfNkvagtSIQx_X2DoT3uXicF5gKVn5f · 10 KB · txt
-- [ ] es · LessWrong top posts / Crony Beliefs - LessWrong.txt · 1-ZWVkM0v-Lrz-t2_SL08nu39ev3ZpzOG · 11 KB · txt
+- [x] es · LessWrong top posts / New cognitive bias articles on wikipedia (update) - LessWrong.txt · 1-LWVX4sSOTJhqIsbPnrDJPweKFGRNqPC · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/New cognitive bias articles on wikipedia (update) - LessWrong.txt`)
+- [x] es · LessWrong top posts / Posting to Main currently disabled - LessWrong.txt · 1VtA7l4rKNLJJWhcbkje-5O465-KPyNz8 · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Posting to Main currently disabled - LessWrong.txt`)
+- [x] es · LessWrong top posts / The Singularity Institute needs remote researchers (writing skill not required) - LessWrong.txt · 1mpNL7HB1DWtczmIfwrQUJjGfjeOs8Gdi · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/The Singularity Institute needs remote researchers (writing skill not required) - LessWrong.txt`)
+- [x] es · LessWrong top posts / Planes are still decades away from displacing most bird jobs - LessWrong.txt · 1e9aenZgGVqmTPwI-htnL9SlIA04E6vSA · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Planes are still decades away from displacing most bird jobs - LessWrong.txt`)
+- [x] es · LessWrong top posts / How to Run a Successful Less Wrong Meetup - LessWrong.txt · 1bNfNkvagtSIQx_X2DoT3uXicF5gKVn5f · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/How to Run a Successful Less Wrong Meetup - LessWrong.txt`)
+- [x] es · LessWrong top posts / Crony Beliefs - LessWrong.txt · 1-ZWVkM0v-Lrz-t2_SL08nu39ev3ZpzOG · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Crony Beliefs - LessWrong.txt`)
 - [x] es · LessWrong top posts / Paper-Reading for Gears - LessWrong.txt · 19t-G6IutkDVpzTAwIm-R7_dNDlyHBl4p · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Paper-Reading for Gears - LessWrong.txt`)
-- [ ] es · LessWrong top posts / Less Wrong Karma Chart Website - LessWrong.txt · 1SYzjyqRqjSi6bt9binPBVJqZFKGpDXDh · 12 KB · txt
-- [ ] es · LessWrong top posts / The Yudkowsky Ambition Scale - LessWrong.txt · 1lt63HeQlgr2hfTd3dZg1A5fu1uVW9zlb · 13 KB · txt
-- [ ] es · LessWrong top posts / The Sally-Anne fallacy - LessWrong.txt · 1LHx4CJN3D2b3TbD_dBFMOI9rGXpqproA · 14 KB · txt
-- [ ] es · LessWrong top posts / Cardiologists and Chinese Robbers - LessWrong.txt · 147R5hu8ZN3fiSYCp3CZCBQXjVyfhdm-3 · 14 KB · txt
-- [ ] es · LessWrong top posts / The Costs of Reliability - LessWrong.txt · 1wDbhIGI0sURDGQ-Tq07KemWxklXWg_2C · 14 KB · txt
-- [ ] es · LessWrong top posts / Updates from Boston - LessWrong.txt · 1bVNfGmueHbkPWsafnWkew0sxl9wgrGh3 · 15 KB · txt
-- [ ] es · LessWrong top posts / Announcing the Complice Less Wrong Study Hall - LessWrong.txt · 1HvlICxpr3EYfpae8y9Dpg99qox9Nbmoh · 15 KB · txt
-- [ ] es · LessWrong top posts / Soft Skills for Running Meetups for Beginners - LessWrong.txt · 1pJPENM9cNQt77ewHtyuM9rz7f9q8AawZ · 16 KB · txt
-- [ ] es · LessWrong top posts / Consistently Inconsistent - LessWrong.txt · 13TA4JfqVbYe4NF-pX2udHHZCFnpuLeS_ · 17 KB · txt
-- [ ] es · LessWrong top posts / The Power of Agency - LessWrong.txt · 1bokLrBszv7A16YTgwiKPsIJwxZS0Cq4z · 17 KB · txt
-- [ ] es · LessWrong top posts / Your inner Google - LessWrong.txt · 1hbhc90PWi9pEQ3urlWGGWDnVMAe5EXv7 · 18 KB · txt
-- [ ] es · LessWrong top posts / In praise of fake frameworks - LessWrong.txt · 1sBB-_FpTwSwdnJFoF1vkejM04acGlTyq · 18 KB · txt
-- [ ] es · LessWrong top posts / Announcement﹕ The Sequences eBook will be released in mid-March - LessWrong.txt · 1qaksyg1mtMwYj-N8MagdzQkWXgtVHGJI · 18 KB · txt
-- [ ] es · LessWrong top posts / A Marriage Ceremony for Aspiring Rationalists - LessWrong.txt · 1qk5ueLv3yTtLw5xG1Ec-veLd3FmqwI_5 · 19 KB · txt
-- [ ] es · LessWrong top posts / Things that can kill you quickly﹕ What everyone should know about first aid - LessWrong.txt · 1yeU8TpLMt0WaHbDN99hzGkMbxmzwi6HE · 19 KB · txt
-- [ ] es · LessWrong top posts / The Pyramid And The Garden - LessWrong.txt · 1inyq5g5Ga-s2fPG9W6AX5COS1L1usJDP · 21 KB · txt
+- [x] es · LessWrong top posts / Less Wrong Karma Chart Website - LessWrong.txt · 1SYzjyqRqjSi6bt9binPBVJqZFKGpDXDh · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Less Wrong Karma Chart Website - LessWrong.txt`)
+- [x] es · LessWrong top posts / The Yudkowsky Ambition Scale - LessWrong.txt · 1lt63HeQlgr2hfTd3dZg1A5fu1uVW9zlb · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/The Yudkowsky Ambition Scale - LessWrong.txt`)
+- [x] es · LessWrong top posts / The Sally-Anne fallacy - LessWrong.txt · 1LHx4CJN3D2b3TbD_dBFMOI9rGXpqproA · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/The Sally-Anne fallacy - LessWrong.txt`)
+- [x] es · LessWrong top posts / Cardiologists and Chinese Robbers - LessWrong.txt · 147R5hu8ZN3fiSYCp3CZCBQXjVyfhdm-3 · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Cardiologists and Chinese Robbers - LessWrong.txt`)
+- [x] es · LessWrong top posts / The Costs of Reliability - LessWrong.txt · 1wDbhIGI0sURDGQ-Tq07KemWxklXWg_2C · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/The Costs of Reliability - LessWrong.txt`)
+- [x] es · LessWrong top posts / Updates from Boston - LessWrong.txt · 1bVNfGmueHbkPWsafnWkew0sxl9wgrGh3 · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Updates from Boston - LessWrong.txt`)
+- [x] es · LessWrong top posts / Announcing the Complice Less Wrong Study Hall - LessWrong.txt · 1HvlICxpr3EYfpae8y9Dpg99qox9Nbmoh · 15 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Announcing the Complice Less Wrong Study Hall - LessWrong.txt`)
+- [x] es · LessWrong top posts / Soft Skills for Running Meetups for Beginners - LessWrong.txt · 1pJPENM9cNQt77ewHtyuM9rz7f9q8AawZ · 16 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Soft Skills for Running Meetups for Beginners - LessWrong.txt`)
+- [x] es · LessWrong top posts / Consistently Inconsistent - LessWrong.txt · 13TA4JfqVbYe4NF-pX2udHHZCFnpuLeS_ · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Consistently Inconsistent - LessWrong.txt`)
+- [x] es · LessWrong top posts / The Power of Agency - LessWrong.txt · 1bokLrBszv7A16YTgwiKPsIJwxZS0Cq4z · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/The Power of Agency - LessWrong.txt`)
+- [x] es · LessWrong top posts / Your inner Google - LessWrong.txt · 1hbhc90PWi9pEQ3urlWGGWDnVMAe5EXv7 · 18 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Your inner Google - LessWrong.txt`)
+- [x] es · LessWrong top posts / In praise of fake frameworks - LessWrong.txt · 1sBB-_FpTwSwdnJFoF1vkejM04acGlTyq · 18 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/In praise of fake frameworks - LessWrong.txt`)
+- [x] es · LessWrong top posts / Announcement﹕ The Sequences eBook will be released in mid-March - LessWrong.txt · 1qaksyg1mtMwYj-N8MagdzQkWXgtVHGJI · 18 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Announcement﹕ The Sequences eBook will be released in mid-March - LessWrong.txt`)
+- [x] es · LessWrong top posts / A Marriage Ceremony for Aspiring Rationalists - LessWrong.txt · 1qk5ueLv3yTtLw5xG1Ec-veLd3FmqwI_5 · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/A Marriage Ceremony for Aspiring Rationalists - LessWrong.txt`)
+- [x] es · LessWrong top posts / Things that can kill you quickly﹕ What everyone should know about first aid - LessWrong.txt · 1yeU8TpLMt0WaHbDN99hzGkMbxmzwi6HE · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Things that can kill you quickly﹕ What everyone should know about first aid - LessWrong.txt`)
+- [x] es · LessWrong top posts / The Pyramid And The Garden - LessWrong.txt · 1inyq5g5Ga-s2fPG9W6AX5COS1L1usJDP · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/The Pyramid And The Garden - LessWrong.txt`)
 - [ ] es · LessWrong top posts / Recent site changes - LessWrong.txt · 1uBYBGzO0OsG6wt4crIL0dF6dsklAmKON · 23 KB · txt
 - [ ] es · LessWrong top posts / Imitation is the Sincerest Form of Argument - LessWrong.txt · 1Bz3CWtAkuCjpbq-g9uahJ5zgN926iCj3 · 23 KB · txt
 - [ ] es · LessWrong top posts / Epistemic Effort - LessWrong.txt · 1xrhKFmZgDprcLpzNBTt2x9oyucgb3G8L · 23 KB · txt
