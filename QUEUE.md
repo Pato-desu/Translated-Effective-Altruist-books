@@ -1062,7 +1062,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-09-18-inefficient-hot-dogs-.txt · 1_PVwU3-Nue1VAM8VC44HbWshgyN_vttE · 34 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-09-18-inefficient-hot-dogs-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-06-14-the-virtue-of-silence-.txt · 1qvn_dPckotdk5DGQCPYTjkLKFZhVy6Sq · 34 KB · txt
 - [x] es · Slate Star Codex and ACX / 2013-12-23-we-are-all-msscribe-.txt · 1CHyA3ZGRjB9-lPUBc8ZnK42dHroFLfAG · 36 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-12-23-we-are-all-msscribe-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-.txt · 1ZLpzE64WIsM5qGPeviSim99A46WpN0dX · 37 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-.txt · 1ZLpzE64WIsM5qGPeviSim99A46WpN0dX · 37 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-04-15-things-i-learned-by-spending-five-thousand-years-in-an-alternate-universe-.txt · 1COO1qSzi6jeXU7TslRadJMHoktqq2XQz · 37 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-09-21-the-thin-blue-line-that-stays-bizarrely-horizontal-.txt · 1wfPUE_fKUyItCpvMXAsVIFZ1W-Ko0cL5 · 38 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-08-30-military-strikes-are-an-extremely-cheap-way-to-help-foreigners-.txt · 1p2_lchNXddw-vEBTgEj5LRA-SME5vklr · 38 KB · txt
