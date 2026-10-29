@@ -572,20 +572,20 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gwwc / interview-with-the-world-health-organisation.txt · 1uT3BtCMmufeKX-0K371BfdZyyb2NM1PL · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/interview-with-the-world-health-organisation.txt`)
 - [ ] es · gwwc / the-community-that-stays-together-gives-together.txt · 1CSxG1fohgTLpAtrkBJ5P86csnREqcIuv · 12 KB · txt
 - [x] es · gwwc / givewell-interview-on-causes-outside-global-health-givewell-labs-and-fundraising.txt · 1BiWncJDkBMdhHJmLdq3w--q9ztXEZQJx · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/givewell-interview-on-causes-outside-global-health-givewell-labs-and-fundraising.txt`)
-- [ ] es · gwwc / whose-fault-it-attributing-responsibility-solving-social-problems-0.txt · 1TdomKG2WaQV2lU2UbYK-OiBvBJoLL548 · 13 KB · txt
-- [ ] es · gwwc / what-values-do-we-need-keep-in-mind-about-daly-part-ii.txt · 13PhYA5TOuH68-zeGggPtnyScxcZmwJvB · 13 KB · txt
-- [ ] es · gwwc / interview-with-givewell-giving-to-learn-research-methods-and-the-added-value-of-amf.txt · 1O5h4cUWIUpIBYnO5WY1KUmp3iqIuuJvV · 13 KB · txt
+- [x] es · gwwc / whose-fault-it-attributing-responsibility-solving-social-problems-0.txt · 1TdomKG2WaQV2lU2UbYK-OiBvBJoLL548 · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/whose-fault-it-attributing-responsibility-solving-social-problems-0.txt`)
+- [x] es · gwwc / what-values-do-we-need-keep-in-mind-about-daly-part-ii.txt · 13PhYA5TOuH68-zeGggPtnyScxcZmwJvB · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/what-values-do-we-need-keep-in-mind-about-daly-part-ii.txt`)
+- [x] es · gwwc / interview-with-givewell-giving-to-learn-research-methods-and-the-added-value-of-amf.txt · 1O5h4cUWIUpIBYnO5WY1KUmp3iqIuuJvV · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/interview-with-givewell-giving-to-learn-research-methods-and-the-added-value-of-amf.txt`)
 - [ ] es · gwwc / in-giving-it-pays-to-precommit.txt · 1Wff-gOaPjV5X3PPWy4SqZv303N9jngVK · 13 KB · txt
-- [ ] es · gwwc / researching-what-we-should.txt · 1mTLePOP4lVDp8z1X39SYgfVi5wnwJhMn · 14 KB · txt
-- [ ] es · gwwc / brief-update-ebola-are-there-any-effective-interventions-in-sight.txt · 1X3w0Dbt1Iy3jvrZCfXlkCPKvfV07eJ81 · 14 KB · txt
+- [x] es · gwwc / researching-what-we-should.txt · 1mTLePOP4lVDp8z1X39SYgfVi5wnwJhMn · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/researching-what-we-should.txt`)
+- [x] es · gwwc / brief-update-ebola-are-there-any-effective-interventions-in-sight.txt · 1X3w0Dbt1Iy3jvrZCfXlkCPKvfV07eJ81 · 14 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/brief-update-ebola-are-there-any-effective-interventions-in-sight.txt`)
 - [ ] es · gwwc / neglected-tropical-diseases-are-they-cost-effective-to-treat.txt · 1hU4UeWQhnMepSVtW1VyDqHkSVUUvt4Wm · 14 KB · txt
 - [ ] es · gwwc / agricultural-research-and-development.txt · 1trhZHaqvERK34MUSyW5IUn4Djdqn_B8U · 14 KB · txt
-- [ ] es · gwwc / apples-and-oranges-some-initial-thoughts-comparing-diverse-benefits.txt · 15Lplg7ccNR6nA9r1MAjLajwemftKB6wH · 15 KB · txt
+- [x] es · gwwc / apples-and-oranges-some-initial-thoughts-comparing-diverse-benefits.txt · 15Lplg7ccNR6nA9r1MAjLajwemftKB6wH · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/apples-and-oranges-some-initial-thoughts-comparing-diverse-benefits.txt`)
 - [ ] es · gwwc / road-traffic-injuries-how-effective-prevention.txt · 1nGZmjjEOmI4ZOMg6om7X9QmGRPin-kBh · 15 KB · txt
-- [ ] es · gwwc / who-choice-look-effectiveness-different-health-interventions.txt · 131JPxPy_iDbMKP3iqAJctOPxBELcDvdq · 15 KB · txt
-- [ ] es · gwwc / interview-with-peter-singer-part-i.txt · 1SsfIOBbQSmVF6AmEfZ8S5Arod2UPzKQz · 15 KB · txt
-- [ ] es · gwwc / project-healthy-children-a-promising-opportunity-for-leverage.txt · 11m59Cl6Cm7bZBr20Xkdi5RtVSZyLySrS · 15 KB · txt
-- [ ] es · gwwc / how-i-organise-growing-chapter-in-big-city-in-less-30-minutes-month.txt · 1ke0gpDAPxiEslUjNJccqR82nY5prqkkz · 15 KB · txt
+- [x] es · gwwc / who-choice-look-effectiveness-different-health-interventions.txt · 131JPxPy_iDbMKP3iqAJctOPxBELcDvdq · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/who-choice-look-effectiveness-different-health-interventions.txt`)
+- [x] es · gwwc / interview-with-peter-singer-part-i.txt · 1SsfIOBbQSmVF6AmEfZ8S5Arod2UPzKQz · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/interview-with-peter-singer-part-i.txt`)
+- [x] es · gwwc / project-healthy-children-a-promising-opportunity-for-leverage.txt · 11m59Cl6Cm7bZBr20Xkdi5RtVSZyLySrS · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/project-healthy-children-a-promising-opportunity-for-leverage.txt`)
+- [x] es · gwwc / how-i-organise-growing-chapter-in-big-city-in-less-30-minutes-month.txt · 1ke0gpDAPxiEslUjNJccqR82nY5prqkkz · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/how-i-organise-growing-chapter-in-big-city-in-less-30-minutes-month.txt`)
 - [ ] es · gwwc / real-world-evaluations-randomising-on-a-national-scale.txt · 1ljkUlvj0DL5cBIwYQez2CYRPcSvcAErW · 20 KB · txt
 - [ ] es · gwwc / most-cost-effective-health-intervention-killing-parasitic-worms-malaria-mosquitos.txt · 1wX5P-0b-BJwJWeZ8uy8iX0HZ7vwFNcHg · 21 KB · txt
 - [-] es · Open Philanthropy / .DS_Store.txt · 11CMS4IeyVhU4mzZ5DkXXUFuMLLZgUUrK · 1 KB · txt · macOS metadata, not a text
@@ -661,20 +661,20 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · Open Philanthropy / Change in our Fundraising Policy for the Open Philanthropy Project - Open Philanthropy.txt · 1YXbbjv1kyRcx7Rb7obCVfg9aWp2g19lE · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Open Philanthropy / Research Reports - Open Philanthropy.txt · 1gFOvzqhaDG6mhXKqj3cwHetvJrEBWXD_ · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Open Philanthropy / 14.txt · 1O5RHmI_LMqX3jrBEMagbxbbm0rXyEQHJ · 2 KB · txt · under 2 KB: empty page or stub
-- [ ] es · Open Philanthropy / New Report on Consciousness and Moral Patienthood - Open Philanthropy.txt · 1pzBVzCsifqzyTR4IajfhGwTvZMu_3kD6 · 3 KB · txt
+- [x] es · Open Philanthropy / New Report on Consciousness and Moral Patienthood - Open Philanthropy.txt · 1pzBVzCsifqzyTR4IajfhGwTvZMu_3kD6 · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/New Report on Consciousness and Moral Patienthood - Open Philanthropy.txt`)
 - [ ] es · Open Philanthropy / Announcing GiveWell Labs - Open Philanthropy.txt · 1koWtHx32NjA7UT_oKee9xgxh92G9DkE4 · 4 KB · txt
-- [ ] es · Open Philanthropy / Supporting the Launch of the Alliance for Safety and Justice - Open Philanthropy.txt · 1BvWCy4Nu0ApY0ZCfjmC7redvq2nrh117 · 4 KB · txt
+- [x] es · Open Philanthropy / Supporting the Launch of the Alliance for Safety and Justice - Open Philanthropy.txt · 1BvWCy4Nu0ApY0ZCfjmC7redvq2nrh117 · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Supporting the Launch of the Alliance for Safety and Justice - Open Philanthropy.txt`)
 - [ ] es · Open Philanthropy / History of Philanthropy Case Study﹕ Clinton Health Access Initiative’s Role in Global Price Drops for Antiretroviral Drugs - Open Philanthropy.txt · 1WP40kkvmVFnry67IBdorKJkx0v0J6hqt · 5 KB · txt
-- [ ] es · Open Philanthropy / Update on Open Philanthropy Project - Open Philanthropy.txt · 14L6HTp3ndgKo8_dxOGjvqTEmz5MyP7Mn · 6 KB · txt
-- [ ] es · Open Philanthropy / Evidence for common oral hygiene practices - Open Philanthropy.txt · 1iOIDuIrMIyNfPJlkSV-QPR_Hc40VBY_n · 6 KB · txt
-- [ ] es · Open Philanthropy / 19.txt · 1YDO3oK3GTAqATlRwM4PQxuWhXvbOv4Gv · 7 KB · txt
+- [x] es · Open Philanthropy / Update on Open Philanthropy Project - Open Philanthropy.txt · 14L6HTp3ndgKo8_dxOGjvqTEmz5MyP7Mn · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Update on Open Philanthropy Project - Open Philanthropy.txt`)
+- [x] es · Open Philanthropy / Evidence for common oral hygiene practices - Open Philanthropy.txt · 1iOIDuIrMIyNfPJlkSV-QPR_Hc40VBY_n · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Evidence for common oral hygiene practices - Open Philanthropy.txt`)
+- [x] es · Open Philanthropy / 19.txt · 1YDO3oK3GTAqATlRwM4PQxuWhXvbOv4Gv · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Open Philanthropy 19.txt`)
 - [ ] es · Open Philanthropy / Empowerment and Catastrophic Risk - Open Philanthropy.txt · 1KHx-7f_zE0_7vd_1_3laW_lwkuYwbXl1 · 7 KB · txt
 - [ ] es · Open Philanthropy / Grant to Center for Global Development (CGD) - Open Philanthropy.txt · 1YBA0Bhxs1CzZKMfgI25YTJMuRmTxY3jC · 7 KB · txt
-- [ ] es · Open Philanthropy / 6.txt · 1Be7tXQYATR2HvwSvcBwoXF8S3-7dfUsW · 8 KB · txt
-- [ ] es · Open Philanthropy / Update on Partnerships with External Donors - Open Philanthropy.txt · 1c1OrJ_f5kJhY9BqvWye5S_kCBUBe932Z · 10 KB · txt
-- [ ] es · Open Philanthropy / 15.txt · 1-77zlqRZpRL765-BdDCUTPLqTJMsUTXe · 10 KB · txt
-- [ ] es · Open Philanthropy / 10.txt · 1yHfpOnlfY6hzqdLZ-bpiY3MnyCdhpjNH · 12 KB · txt
-- [ ] es · Open Philanthropy / Open Philanthropy Project Update﹕ Global Catastrophic Risks - Open Philanthropy.txt · 1iPaz4ml7iiiolpTCG2bvXY0VqHgjIfQ_ · 13 KB · txt
+- [x] es · Open Philanthropy / 6.txt · 1Be7tXQYATR2HvwSvcBwoXF8S3-7dfUsW · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Open Philanthropy 6.txt`)
+- [x] es · Open Philanthropy / Update on Partnerships with External Donors - Open Philanthropy.txt · 1c1OrJ_f5kJhY9BqvWye5S_kCBUBe932Z · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Update on Partnerships with External Donors - Open Philanthropy.txt`)
+- [x] es · Open Philanthropy / 15.txt · 1-77zlqRZpRL765-BdDCUTPLqTJMsUTXe · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Open Philanthropy 15.txt`)
+- [x] es · Open Philanthropy / 10.txt · 1yHfpOnlfY6hzqdLZ-bpiY3MnyCdhpjNH · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Open Philanthropy 10.txt`)
+- [x] es · Open Philanthropy / Open Philanthropy Project Update﹕ Global Catastrophic Risks - Open Philanthropy.txt · 1iPaz4ml7iiiolpTCG2bvXY0VqHgjIfQ_ · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Open Philanthropy Project Update﹕ Global Catastrophic Risks - Open Philanthropy.txt`)
 - [ ] es · Open Philanthropy / Narrowing down U.S. Policy Areas - Open Philanthropy.txt · 1r02BuIlo1oEPQU0dXwImLjtfoNhXoIUE · 13 KB · txt
 - [ ] es · Open Philanthropy / Science Policy and Infrastructure - Open Philanthropy.txt · 1qjO_X1nADl86Mpp_CSSOjyfhWtwxNmvA · 14 KB · txt
 - [ ] es · Open Philanthropy / Challenges of Transparency - Open Philanthropy.txt · 1S1XxYYSR798VRYJRDkRU60CXdgpbdvjq · 14 KB · txt
