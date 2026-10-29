@@ -918,38 +918,38 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Forum top 1600ish posts / 593.txt · 1e3bMTHlO1JuuncyMPKKDC4PQIFW8OON9 · 18 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 593.txt`)
 - [x] es · EA Forum top 1600ish posts / 510.txt · 1Ivrfdzq6hpcVxC61JlVr9m6Q45eK5VqH · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 510.txt`)
 - [x] es · EA Forum top 1600ish posts / 533.txt · 1i9DnAP2dbOA5aAQQ45SiviZHnyOP0JUp · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 533.txt`)
-- [ ] es · EA Forum top 1600ish posts / 456.txt · 1P17v5wryUhC808Qp3_oQGphG8GQ13GOj · 19 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 524.txt · 1_mB4022PEZD5Y1AVrodxiTQtv5NlHpC- · 20 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 614.txt · 1KTdFlO9sX5YskIds5e5FS9JFmz7Vdsdx · 20 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 495.txt · 1zFyK3zbPC5FGg8Y1pNRrVbuTb7ayaqXJ · 21 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 669.txt · 1SWdwLFSPIY_RWAXay8do2ajJAC53tb5Z · 21 KB · txt
+- [x] es · EA Forum top 1600ish posts / 456.txt · 1P17v5wryUhC808Qp3_oQGphG8GQ13GOj · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 456.txt`)
+- [x] es · EA Forum top 1600ish posts / 524.txt · 1_mB4022PEZD5Y1AVrodxiTQtv5NlHpC- · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 524.txt`)
+- [x] es · EA Forum top 1600ish posts / 614.txt · 1KTdFlO9sX5YskIds5e5FS9JFmz7Vdsdx · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 614.txt`)
+- [x] es · EA Forum top 1600ish posts / 495.txt · 1zFyK3zbPC5FGg8Y1pNRrVbuTb7ayaqXJ · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 495.txt`)
+- [x] es · EA Forum top 1600ish posts / 669.txt · 1SWdwLFSPIY_RWAXay8do2ajJAC53tb5Z · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 669.txt`)
 - [ ] es · EA Forum top 1600ish posts / 647.txt · 1YsA1oKQaeoJUYmLCvFHP83DtP96ZnHB6 · 21 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 655.txt · 1BGVAb5_Y8tSQO3aPykDmDOify9X0KZ4h · 21 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 646.txt · 1yuk8A5g85xXJI_5lcg57ouDZi7Wc1xQv · 23 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 368.txt · 1BzCX-mrUu7Hh-NdG5EpEDSjvhZQfuXCE · 23 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 605.txt · 1KDICL9OU31RWOd9lxjdCWTHNO7MKWzaf · 23 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 507.txt · 1x_xm3U9rMgxr4R3NgRrGA4Pn-rKa1_yh · 24 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 638.txt · 1RMEG4BnxeFuGZ9OoaM8PN90iOJOMJRFJ · 24 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 365.txt · 1QWseilQANSKiAY5yHksFn53CR9qzwYBh · 24 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 657.txt · 1tE2gErFoj7DZVwQolJMU6i7sn3oypEUK · 24 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 650.txt · 1kiWmyPOmLHt5Rdvqrfvt1_OpBhRRzN_l · 25 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 447.txt · 1Kv8PrGyW_cil6BrjMxGze6c5dyxzErZj · 25 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 452.txt · 1uswvqWLjt9VpcYwUndfmw_9dxdVj1vTy · 25 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 508.txt · 1HdxaoPFbLhHoK1_rFMRANIbEThR-tBaK · 25 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 589.txt · 10kyLlN4illSNr9xCZB5csYZyPsV-6_R2 · 26 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 634.txt · 1lHK8ewFhflcDwyJ00dk3GRXuJpfboa1N · 26 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 626.txt · 19Rs7VhBIYgccg_jyOhaNr8dwf0_7XqmL · 26 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 656.txt · 1yirm9zm52hfleGItvX5yPGerLYhU4P95 · 26 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 621.txt · 1oYZjwxkp5oPCd99yGHvkPwDNGzI5e5Fd · 26 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 467.txt · 13Mei_62bTmIqDCxI8OqPYtJZ6ZtTijGQ · 26 KB · txt
+- [x] es · EA Forum top 1600ish posts / 655.txt · 1BGVAb5_Y8tSQO3aPykDmDOify9X0KZ4h · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 655.txt`)
+- [x] es · EA Forum top 1600ish posts / 646.txt · 1yuk8A5g85xXJI_5lcg57ouDZi7Wc1xQv · 23 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/EA Forum top 1600ish posts 646.txt`)
+- [x] es · EA Forum top 1600ish posts / 368.txt · 1BzCX-mrUu7Hh-NdG5EpEDSjvhZQfuXCE · 23 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 368.txt`)
+- [x] es · EA Forum top 1600ish posts / 605.txt · 1KDICL9OU31RWOd9lxjdCWTHNO7MKWzaf · 23 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 605.txt`)
+- [x] es · EA Forum top 1600ish posts / 507.txt · 1x_xm3U9rMgxr4R3NgRrGA4Pn-rKa1_yh · 24 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 507.txt`)
+- [x] es · EA Forum top 1600ish posts / 638.txt · 1RMEG4BnxeFuGZ9OoaM8PN90iOJOMJRFJ · 24 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 638.txt`)
+- [x] es · EA Forum top 1600ish posts / 365.txt · 1QWseilQANSKiAY5yHksFn53CR9qzwYBh · 24 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 365.txt`)
+- [x] es · EA Forum top 1600ish posts / 657.txt · 1tE2gErFoj7DZVwQolJMU6i7sn3oypEUK · 24 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 657.txt`)
+- [x] es · EA Forum top 1600ish posts / 650.txt · 1kiWmyPOmLHt5Rdvqrfvt1_OpBhRRzN_l · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 650.txt`)
+- [x] es · EA Forum top 1600ish posts / 447.txt · 1Kv8PrGyW_cil6BrjMxGze6c5dyxzErZj · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 447.txt`)
+- [x] es · EA Forum top 1600ish posts / 452.txt · 1uswvqWLjt9VpcYwUndfmw_9dxdVj1vTy · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 452.txt`)
+- [x] es · EA Forum top 1600ish posts / 508.txt · 1HdxaoPFbLhHoK1_rFMRANIbEThR-tBaK · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 508.txt`)
+- [x] es · EA Forum top 1600ish posts / 589.txt · 10kyLlN4illSNr9xCZB5csYZyPsV-6_R2 · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 589.txt`)
+- [x] es · EA Forum top 1600ish posts / 634.txt · 1lHK8ewFhflcDwyJ00dk3GRXuJpfboa1N · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 634.txt`)
+- [x] es · EA Forum top 1600ish posts / 626.txt · 19Rs7VhBIYgccg_jyOhaNr8dwf0_7XqmL · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 626.txt`)
+- [x] es · EA Forum top 1600ish posts / 656.txt · 1yirm9zm52hfleGItvX5yPGerLYhU4P95 · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 656.txt`)
+- [x] es · EA Forum top 1600ish posts / 621.txt · 1oYZjwxkp5oPCd99yGHvkPwDNGzI5e5Fd · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 621.txt`)
+- [x] es · EA Forum top 1600ish posts / 467.txt · 13Mei_62bTmIqDCxI8OqPYtJZ6ZtTijGQ · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 467.txt`)
 - [ ] es · EA Forum top 1600ish posts / 480.txt · 1M6eJM8yBxe5JdGs9Z5q-icKP4uKNkmD9 · 27 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 644.txt · 1_gMRsnoHsryPiY-bnQyA48HD77QqTHjJ · 27 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 440.txt · 1rTHDdOSmaSAIOnPr2Qjq0pei35nV05QA · 27 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 553.txt · 1BI22GbOXbhv50-6XlxT2svjoOnGO1rLC · 27 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 671.txt · 1xyVf-DZHLOgx2_JVkMOsUJMoMq44NPHb · 28 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 627.txt · 1_bDrqch_sbkjLB8jcXaZ-OurzSmEqnlq · 28 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 600.txt · 1p8Ax-Ea105g3lgfz8zwN_Y_F8myoUNmn · 29 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 578.txt · 1OzNVDwTVzJQrK3DpPM5gkpxW1gTxGthq · 29 KB · txt
+- [x] es · EA Forum top 1600ish posts / 644.txt · 1_gMRsnoHsryPiY-bnQyA48HD77QqTHjJ · 27 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 644.txt`)
+- [x] es · EA Forum top 1600ish posts / 440.txt · 1rTHDdOSmaSAIOnPr2Qjq0pei35nV05QA · 27 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 440.txt`)
+- [x] es · EA Forum top 1600ish posts / 553.txt · 1BI22GbOXbhv50-6XlxT2svjoOnGO1rLC · 27 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 553.txt`)
+- [x] es · EA Forum top 1600ish posts / 671.txt · 1xyVf-DZHLOgx2_JVkMOsUJMoMq44NPHb · 28 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 671.txt`)
+- [x] es · EA Forum top 1600ish posts / 627.txt · 1_bDrqch_sbkjLB8jcXaZ-OurzSmEqnlq · 28 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 627.txt`)
+- [x] es · EA Forum top 1600ish posts / 600.txt · 1p8Ax-Ea105g3lgfz8zwN_Y_F8myoUNmn · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 600.txt`)
+- [x] es · EA Forum top 1600ish posts / 578.txt · 1OzNVDwTVzJQrK3DpPM5gkpxW1gTxGthq · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/EA Forum top 1600ish posts 578.txt`)
 - [ ] es · EA Forum top 1600ish posts / 503.txt · 1sKIBDwtF-EZptmt1aOlgOj2321Z7lFOY · 30 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 602.txt · 1fU0KMCGvSsbJAsfXV64PlKrM0pl89v4n · 31 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 665.txt · 1B9OKz4VbeP60-hX198tNm4djZgnNM_d- · 32 KB · txt
@@ -961,7 +961,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · EA Forum top 1600ish posts / 549.txt · 1FD_LBjFPnggcEt331a6KwVOFKEntTx4E · 36 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 558.txt · 13ugmRm6D5uvnaZlaXGJ21eZU_6d8-LG4 · 36 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 642.txt · 12HB1bAxsA10fBGf7cwIbe3cGlxEMzzIu · 37 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 667.txt · 1peUGma4IkzfpkNvxza8q4SOhv3hFwwcu · 38 KB · txt
+- [x] es · EA Forum top 1600ish posts / 667.txt · 1peUGma4IkzfpkNvxza8q4SOhv3hFwwcu · 38 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/EA Forum top 1600ish posts 667.txt`)
 - [ ] es · EA Forum top 1600ish posts / 501.txt · 1IwxVAd6OTRsjn2kSKcOuxXYcakiEkQBW · 39 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 618.txt · 1D0eAiMhh4fmss6jvAcyww4gFT9MeSjuY · 39 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 619.txt · 1d6X9kQWqrCGZwkWdvNwpHxFwlLD4T8xs · 39 KB · txt

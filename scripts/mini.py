@@ -25,13 +25,10 @@ STATE = ROOT / "work" / "mini-run.json"
 QUEUE = ROOT / "QUEUE.md"
 LINE = re.compile(r"^- \[ \] es · (?P<path>.+?) · (?P<id>[0-9A-Za-z_-]{25,}) · (?P<size>[\d.]+ (?:KB|MB)) · (?P<fmt>txt|md|html|htm)\b")
 SITE = re.compile(r"\s+-\s+(EA Forum|LessWrong|AI Alignment Forum|Effective Altruism Forum)$")
-LABELS = {
-    "README.md": ("English", "Spanish", "Original English text from the EA Archive ({folder}), source of the Spanish translation.",
-                  "Plain text, as in the archive (a saved web page, so menus and page furniture are included)."),
-    "README.es.md": ("Inglés", "Español", "Original en inglés (texto) del Archivo EA ({folder}), fuente de la traducción española.",
-                     "Texto plano, como en el archivo (una página web guardada, con menús y restos de la página)."),
-    "README.zh.md": ("英语", "西班牙语", "EA Archive（{folder}）中的英文原文（文本），西班牙语译本的来源。",
-                     "纯文本，与存档相同（保存的网页，包含菜单等页面元素）。"),
+LABELS = {  # README, (Spanish label, English label, header of the language column check)
+    "README.md": ("Spanish", "English"),
+    "README.es.md": ("Español", "Inglés"),
+    "README.zh.md": ("西班牙语", "英语"),
 }
 
 
@@ -151,20 +148,16 @@ def _claim(f: dict, reclaim: bool = False) -> list[dict]:
 
 
 def add_rows(name_en: str, name_es: str, folder: str, title: str) -> None:
-    for readme, (en, es, note_en, note_es) in LABELS.items():
+    """One README row per book: `Spanish, English` in the language column, both files in the download cell."""
+    for readme, (es, en) in LABELS.items():
         p = ROOT / readme
         text = p.read_text(encoding="utf-8")
-        rows = []
-        for lang, rel, note in ((en, name_en, note_en.format(folder=folder)), (es, name_es, note_es)):
-            if quote(rel) in text:
-                continue
-            rows.append((lang, f"| **{title}** | {folder} | {lang} | [TXT]({quote(rel)}) | {note} |"))
+        if quote(name_es) in text and quote(name_en) in text:
+            continue
+        row = (f"| **{title}** | {folder} | {es}, {en} | [{es} TXT]({quote(name_es)}) · [{en} TXT]({quote(name_en)}) |")
         lines = text.splitlines()
-        for lang, row in rows:
-            last = max((i for i, l in enumerate(lines) if l.startswith("|") and f"| {lang} |" in l), default=None)
-            if last is None:
-                last = max(i for i, l in enumerate(lines) if l.startswith("|"))
-            lines.insert(last + 1, row)
+        last = max(i for i, l in enumerate(lines) if l.startswith("|") and f"| {es}, {en} |" in l or (l.startswith("| **") and "| English |" in l))
+        lines.insert(last + 1, row)
         p.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
