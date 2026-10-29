@@ -110,15 +110,15 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Handbook / Health in poor countries problem profile - EA Forum.txt · 1Z_Ydd4mpYpGKTT01f6C9QrnEuPr2HPcT · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Health in poor countries problem profile - EA Forum.txt`)
 - [x] es · EA Handbook / Biosecurity needs engineers and materials scientists - EA Forum.txt · 1688fY2204OkyXNZ1Erx_KdON1zz5dvyt · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Biosecurity needs engineers and materials scientists - EA Forum.txt`)
 - [x] es · EA Handbook / The Possibility of an Ongoing Moral Catastrophe (Summary) - EA Forum.txt · 1ZE_FlkNoLUWJcb4Qw18Eq51bAzOkieHY · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/The Possibility of an Ongoing Moral Catastrophe (Summary) - EA Forum.txt`)
-- [ ] es · EA Handbook / Longtermism and animal advocacy - EA Forum.txt · 1SuCKCD43H5mF_xiMZbZJDbszVWFbKDsq · 15 KB · txt
+- [x] es · EA Handbook / Longtermism and animal advocacy - EA Forum.txt · 1SuCKCD43H5mF_xiMZbZJDbszVWFbKDsq · 15 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Longtermism and animal advocacy - EA Forum.txt`)
 - [x] es · EA Handbook / Radical empathy - EA Forum.txt · 150e_XpqBDLyVKDFDZ71UNsYo50SyrC7c · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Radical empathy - EA Forum.txt`)
 - [x] es · EA Handbook / Amy Huang﹕ How students will lead the alternative protein revolution - EA Forum.txt · 19QWRpknvTbt6i5c2dfW1dQRKwXpbSc1b · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Amy Huang﹕ How students will lead the alternative protein revolution - EA Forum.txt`)
 - [x] es · EA Handbook / The Moral Imperative Towards Cost-effectiveness - EA Forum.txt · 1Nxdd-WRlfenXPIak7gzDHpQT3bjBIgHo · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/The Moral Imperative Towards Cost-effectiveness - EA Forum.txt`)
-- [ ] es · EA Handbook / Introducing LEEP﹕ Lead Exposure Elimination Project - EA Forum.txt · 1KU-FmTfNeoprhSjbzCQQykaGWeGAvrml · 22 KB · txt
+- [x] es · EA Handbook / Introducing LEEP﹕ Lead Exposure Elimination Project - EA Forum.txt · 1KU-FmTfNeoprhSjbzCQQykaGWeGAvrml · 22 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Introducing LEEP﹕ Lead Exposure Elimination Project - EA Forum.txt`)
 - [x] es · EA Handbook / Why I find longtermism hard, and what keeps me motivated - EA Forum.txt · 1-eDQc6tDwK_nuSml3_b-XbcKg8URrbOa · 24 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Why I find longtermism hard, and what keeps me motivated - EA Forum.txt`)
 - [x] es · EA Handbook / On Caring - EA Forum.txt · 1INxNqxet1bS4Q20qsWpVH9HYRBAH554O · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/On Caring - EA Forum.txt`)
 - [x] es · EA Handbook / Preventing an AI-related catastrophe - Problem profile - EA Forum.txt · 1nCBivkuu9YHW1XLcCe6Su8-qNWH2gLVN · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Preventing an AI-related catastrophe - Problem profile - EA Forum.txt`)
-- [ ] es · EA Handbook / You have more than one goal, and that_s fine - EA Forum.txt · 1jzhb-usjjbY_JFEnQWUXldKURgUij7Jg · 31 KB · txt
+- [x] es · EA Handbook / You have more than one goal, and that_s fine - EA Forum.txt · 1jzhb-usjjbY_JFEnQWUXldKURgUij7Jg · 31 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/You have more than one goal, and that_s fine - EA Forum.txt`)
 - [x] es · EA Handbook / Concrete Biosecurity Projects (some of which could be big) - EA Forum.txt · 1mpEqgkyS4B6jPHTAlV0bC1K6hbODTXpA · 31 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Concrete Biosecurity Projects (some of which could be big) - EA Forum.txt`)
 - [x] es · EA Handbook / A framework for comparing global problems in terms of expected impact - EA Forum.txt · 126jp8QbP2FH4zpw8gFIz24Of5AJ1FTye · 33 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/A framework for comparing global problems in terms of expected impact - EA Forum.txt`)
 - [x] es · EA Handbook / Why AI alignment could be hard with modern deep learning - EA Forum.txt · 1d79Yi9KDMFm-Iq5UKZuO18mYYN8f0jeV · 35 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Why AI alignment could be hard with modern deep learning - EA Forum.txt`)
@@ -126,9 +126,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Handbook / South Asian Air Quality Cause Investigation - EA Forum.txt · 1LkC6Xzg28TjdKRr_-M0NPfCCXbt7sHtT · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/South Asian Air Quality Cause Investigation - EA Forum.txt`)
 - [x] es · EA Handbook / Hits-based Giving - EA Forum.txt · 1Mc7K3CNd_xOSPCoru2EowNCjzC74cEJ0 · 40 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Hits-based Giving - EA Forum.txt`)
 - [x] es · EA Handbook / Introduction to Effective Altruism - EA Forum.txt · 19oMZtx9PsP6MDCt8ELUdB-42USYpuVHC · 42 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Introduction to Effective Altruism - EA Forum.txt`)
-- [ ] es · EA Handbook / This Can_t Go On - EA Forum.txt · 1KXaBGguSBwAYJEnxE6RsSWI-DmW65851 · 44 KB · txt
+- [x] es · EA Handbook / This Can_t Go On - EA Forum.txt · 1KXaBGguSBwAYJEnxE6RsSWI-DmW65851 · 44 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/This Can_t Go On - EA Forum.txt`)
 - [x] es · EA Handbook / Notes on Effective Altruism - EA Forum.txt · 1cH1MvB-xeql4GQ236UmiFao1QHIOzaH7 · 48 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/Notes on Effective Altruism - EA Forum.txt`)
-- [ ] es · EA Handbook / What We Owe the Future, Chapter 1 - EA Forum.txt · 1MZYenxVeF0x1cKTQmzRN_XMKLfnoWvTv · 52 KB · txt
+- [x] es · EA Handbook / What We Owe the Future, Chapter 1 - EA Forum.txt · 1MZYenxVeF0x1cKTQmzRN_XMKLfnoWvTv · 52 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/What We Owe the Future, Chapter 1 - EA Forum.txt`)
 - [x] es · EA Handbook / All Possible Views About Humanity_s Future Are Wild - EA Forum.txt · 1hcgi7nKFhBljSjKJroEJhSwm7BtJBsfY · 52 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/All Possible Views About Humanity_s Future Are Wild - EA Forum.txt`)
 - [ ] es · EA Handbook / Climate change - 80,000 Hours - EA Forum.txt · 12qK9DEwIyR3R5LdT9g67hNFsGGvUYl5n · 65 KB · txt
 - [ ] es · EA Handbook / Why I am probably not a longtermist - EA Forum.txt · 1pxorTDsKUP4HWViWQfjb39iuXKywCi1R · 75 KB · txt
@@ -149,7 +149,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 80000 Hours / 80,000 Hours is hiring﹕ careers analyst job available - 80,000 Hours.txt · 1mygxp4fcRBrfghm5G1WfdjUS0FIbH-dM · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/80,000 Hours is hiring﹕ careers analyst job available - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Guide to effective holiday giving in 2017 - 80,000 Hours.txt · 1wMY4bMmz9TnVnKomP8pQdu7OWxNjZZvg · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Guide to effective holiday giving in 2017 - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Systemic change becomes non-systemic change and vice versa - 80,000 Hours.txt · 12cA6IqWCGYxzOgGWN2C_0WMEtND-ZhWF · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Systemic change becomes non-systemic change and vice versa - 80,000 Hours.txt`)
-- [ ] es · 80000 Hours / 4 reasons working at a foundation is better than you think - 80,000 Hours.txt · 1BfJgvwXR3vsWNhCLHUCD7kxiYPg9vgCW · 3 KB · txt
+- [x] es · 80000 Hours / 4 reasons working at a foundation is better than you think - 80,000 Hours.txt · 1BfJgvwXR3vsWNhCLHUCD7kxiYPg9vgCW · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/4 reasons working at a foundation is better than you think - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Heuristics for a good life - 80,000 Hours.txt · 1IOEXp9ByBU1WDNrF1OvENHE_lWH4GlO0 · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Heuristics for a good life - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Non-technical roles in leading AI labs - Career review.txt · 18TaNg-c4NeRGRDtwRhW8tstNP4tPrsZA · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Non-technical roles in leading AI labs - Career review.txt`)
 - [x] es · 80000 Hours / 17.txt · 1xlJ8vE7EfJ-YyjW3eioW-9xc7G_7mKDY · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/17.txt`)
@@ -162,9 +162,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 80000 Hours / The high impact PA﹕ how anyone can bring about ground-breaking research - 80,000 Hours.txt · 1qCJ3UpRMmTreboUKzCBTW8F13vqU1Nde · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/The high impact PA﹕ how anyone can bring about ground-breaking research - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Effective Altruism﹕ An Introduction — ten curated episodes from The 80,000 Hours Podcast - 80,000 Hours.txt · 1pBwUWUtJcn0P8EPJd6FB53bP-6ilT0OK · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Effective Altruism﹕ An Introduction — ten curated episodes from The 80,000 Hours Podcast - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Lots of new content released to the site - 80,000 Hours.txt · 1Pz8psm4GwGdpo7ix7qrytMlCrYHwfQuM · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Lots of new content released to the site - 80,000 Hours.txt`)
-- [ ] es · 80000 Hours / 15.txt · 1xYK_yVUdbM9ZQw6QbVR1BSv0MMo1X3gw · 4 KB · txt
+- [x] es · 80000 Hours / 15.txt · 1xYK_yVUdbM9ZQw6QbVR1BSv0MMo1X3gw · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/15.txt`)
 - [x] es · 80000 Hours / How to create the world_s most effective charity - 80,000 Hours.txt · 1vQ8BEu-vz4706epoxbRyAQPG1a5w7jrg · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/How to create the world_s most effective charity - 80,000 Hours.txt`)
-- [ ] es · 80000 Hours / 24.txt · 1M3W5vfyR-PWXC73hDiNp2HEHIIvQa0wi · 5 KB · txt
+- [x] es · 80000 Hours / 24.txt · 1M3W5vfyR-PWXC73hDiNp2HEHIIvQa0wi · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/24.txt`)
 - [x] es · 80000 Hours / 6.txt · 1A_-Fnfh7gZMVjEEq5wPNkCAqguv3dCXb · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/6.txt`)
 - [x] es · 80000 Hours / Some causes are better than others - 80,000 Hours.txt · 1XmK3m3uB_hPwrni7cfgUeGahnzTf5DaR · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Some causes are better than others - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Biases in career choice﹕ Don_t be misled by the category _high impact career_ when deciding between careers - 80,000 Hours.txt · 1PV578jAeqK9cbbZlJrf2c3YUCbmPeEXr · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Biases in career choice﹕ Don_t be misled by the category _high impact career_ when deciding between careers - 80,000 Hours.txt`)
@@ -175,7 +175,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 80000 Hours / Open position﹕ Operations specialist - 80,000 Hours.txt · 11elDaD9aiGPLbMSWcgYJHttCwVT5EAE2 · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Open position﹕ Operations specialist - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Health vs education - 80,000 Hours.txt · 1J4kN-naQB1kOo2nK-XXlvZgg8c3-6wHW · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Health vs education - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / The difference between true and tangible impact - 80,000 Hours.txt · 1TaOmz7fpmVLFiUqykQJi0eIBmTVLtd-H · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/The difference between true and tangible impact - 80,000 Hours.txt`)
-- [ ] es · 80000 Hours / 69.txt · 15KNS7wH8b8NS5_XiTzSPEZEB1JaLr_Ke · 6 KB · txt
+- [x] es · 80000 Hours / 69.txt · 15KNS7wH8b8NS5_XiTzSPEZEB1JaLr_Ke · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/69.txt`)
 - [x] es · 80000 Hours / 14.txt · 1FnaTNkwxv5ECfzGftTUSzGccVzLFhXS0 · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/14.txt`)
 - [x] es · 80000 Hours / Government and policy in an area relevant to a top problem - 80,000 Hours.txt · 1V3sqR-CXEdHG_cln3EI5WwyMdduJcDPp · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Government and policy in an area relevant to a top problem - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / 30.txt · 1dEzOQxl7ziOYCGRy-gxdU9ikUoGsz8rv · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/30.txt`)
@@ -188,9 +188,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 80000 Hours / Encourage discussion, not defensiveness - 80,000 Hours.txt · 1gnxNcQuU-iLf6ExJNUvjoGSjamPNuNLa · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Encourage discussion, not defensiveness - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / The advocate - 80,000 Hours.txt · 18EdmW_MT6ZoflTlr8aybzaNqlxqEo_gC · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/The advocate - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Part 4﹕ Clarify your strategic focus - 80,000 Hours.txt · 1ga1BFbms3tLHOIrObxnGL5ZcdGFimwEV · 11 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Part 4﹕ Clarify your strategic focus - 80,000 Hours.txt`)
-- [ ] es · 80000 Hours / 48.txt · 1ILcSkZFf0hNuBskAiVVil_j6UG5ZlnOF · 12 KB · txt
-- [ ] es · 80000 Hours / 29.txt · 1jjWmtr8Ytw7d_NKK5Pg-1I79vCmGsCmK · 12 KB · txt
-- [ ] es · 80000 Hours / This is your most important decision - 80,000 Hours.txt · 1RySslrgpkVsYmZCq66Z9vuJIQUpccgL0 · 12 KB · txt
+- [x] es · 80000 Hours / 48.txt · 1ILcSkZFf0hNuBskAiVVil_j6UG5ZlnOF · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/48.txt`)
+- [x] es · 80000 Hours / 29.txt · 1jjWmtr8Ytw7d_NKK5Pg-1I79vCmGsCmK · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/29.txt`)
+- [x] es · 80000 Hours / This is your most important decision - 80,000 Hours.txt · 1RySslrgpkVsYmZCq66Z9vuJIQUpccgL0 · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/This is your most important decision - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Smoking in the developing world - 80,000 Hours.txt · 1t_oEGpEumfU-jSmSTU_31OUtlNMs3bzS · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Smoking in the developing world - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Marketing (for skill-building & earning to give) - Career review.txt · 1zLsTPlrp51eFEFydzmmGIbkL4Xcga9zQ · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Marketing (for skill-building & earning to give) - Career review.txt`)
 - [x] es · 80000 Hours / ML engineering for AI safety & robustness﹕ a Google Brain engineer_s guide to entering the field - 80,000 Hours.txt · 10I9EHo2GcP887BFvQX19ilVb9z7N7E5Q · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/ML engineering for AI safety & robustness﹕ a Google Brain engineer_s guide to entering the field - 80,000 Hours.txt`)
@@ -210,7 +210,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 80000 Hours / Case study﹕ choosing between working at effective altruist organisations, earning to give, and graduate school - 80,000 Hours.txt · 1N4-xI6RRn6JyMdFuIT3C32NUqgrAmw82 · 22 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Case study﹕ choosing between working at effective altruist organisations, earning to give, and graduate school - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Communication careers - 80,000 Hours.txt · 1_f8irrn_Qmh_t4q7cp4Qw7mF3hbUJVxU · 22 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Communication careers - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / 26.txt · 1yc0DqVjADAnELAf14-7MrNuWOvOJ2tcI · 22 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/26.txt`)
-- [ ] es · 80000 Hours / 10.txt · 11k7iMz2Ro4H7qWx1D1aKd646L84CZdl4 · 24 KB · txt
+- [x] es · 80000 Hours / 10.txt · 11k7iMz2Ro4H7qWx1D1aKd646L84CZdl4 · 24 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/10.txt`)
 - [x] es · 80000 Hours / Common investing mistakes in the effective altruism community - 80,000 Hours.txt · 14PRA_AgaGbJROq_mLRMoKoXbBl2wT9YQ · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Common investing mistakes in the effective altruism community - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / 37.txt · 1JzZXvnY3Rwwvx1JWG6_XIhfw8ew8pMwc · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/37.txt`)
 - [x] es · 80000 Hours / All the best advice we could find on how to get a job - 80,000 Hours.txt · 1zfJZgWdW90rWmj9t-uUn6ye0wyFwWZS9 · 28 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/All the best advice we could find on how to get a job - 80,000 Hours.txt`)
@@ -218,14 +218,14 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 80000 Hours / 38.txt · 1V52UHtVpRwXydtrC-YR_TxVGjfw1IqRv · 30 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/80000 Hours 38.txt`)
 - [ ] es · 80000 Hours / 31.txt · 1s2BtLZ-dOrxkMlFTle-cbqf_ZTRvU7w1 · 33 KB · txt
 - [x] es · 80000 Hours / 28.txt · 1JDuyHRgmUc0QzDscC5_pHKuxl5-H3u0k · 36 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/80000 Hours 28.txt`)
-- [ ] es · 80000 Hours / 67.txt · 1aIpNO5Jy-fxVz2-egqA_X0wQJ7kYy1O7 · 40 KB · txt
+- [x] es · 80000 Hours / 67.txt · 1aIpNO5Jy-fxVz2-egqA_X0wQJ7kYy1O7 · 40 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/80000 Hours 67.txt`)
 - [x] es · 80000 Hours / 65.txt · 1GFQTaVGaWO5TFCnjOPXzceSRuIaf2zx0 · 44 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/80000 Hours 65.txt`)
-- [ ] es · 80000 Hours / Why operations management is one of the biggest needs in effective altruism - 80,000 Hours.txt · 1qMyZ0K_Eo0KsUmVkZZ56ZgmtBZu-YhmY · 47 KB · txt
+- [x] es · 80000 Hours / Why operations management is one of the biggest needs in effective altruism - 80,000 Hours.txt · 1qMyZ0K_Eo0KsUmVkZZ56ZgmtBZu-YhmY · 47 KB · txt · es done 2026-10-29 (9/9 batches, `Español/archive/Why operations management is one of the biggest needs in effective altruism - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / Working at effective altruist organisations - Career review.txt · 1l2bA3V3LA4QyBytdLe7-HRJ7LvqVlDjo · 48 KB · txt · es done 2026-10-29 (9/9 batches, `Español/archive/Working at effective altruist organisations - Career review.txt`)
 - [x] es · 80000 Hours / 36.txt · 1Af_94IDeINAVWyLuZ7JyUdJeGskQZbF5 · 50 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/80000 Hours 36.txt`)
-- [ ] es · 80000 Hours / 35.txt · 13ia71eilAqolrpZLmrSZwjRRgJdeG8Zd · 55 KB · txt
-- [ ] es · 80000 Hours / 5.txt · 1gIDJRfjemznpWKQ3Twb-4krC9VaIC4Wl · 56 KB · txt
-- [ ] es · 80000 Hours / 80,000 Hours annual review Dec 2016 - 80,000 Hours.txt · 13D3cKWQ0OMa35pa_-LMa_geIHSuiSU5a · 57 KB · txt
+- [x] es · 80000 Hours / 35.txt · 13ia71eilAqolrpZLmrSZwjRRgJdeG8Zd · 55 KB · txt · es done 2026-10-29 (9/9 batches, `Español/archive/80000 Hours 35.txt`)
+- [x] es · 80000 Hours / 5.txt · 1gIDJRfjemznpWKQ3Twb-4krC9VaIC4Wl · 56 KB · txt · es done 2026-10-29 (9/9 batches, `Español/archive/80000 Hours 5.txt`)
+- [x] es · 80000 Hours / 80,000 Hours annual review Dec 2016 - 80,000 Hours.txt · 13D3cKWQ0OMa35pa_-LMa_geIHSuiSU5a · 57 KB · txt · es done 2026-10-29 (10/10 batches, `Español/archive/80,000 Hours annual review Dec 2016 - 80,000 Hours.txt`)
 - [ ] es · 80000 Hours / Prof Allan Dafoe on trying to prepare the world for the possibility that AI will destabilise global politics - 80,000 Hours.txt · 1NSzTwSwbdNDGqEVltqXO_r8kmpBopRy1 · 61 KB · txt
 - [ ] es · 80000 Hours / 2.txt · 17222XL-X2dZKW_LeNDO86u3Q5U0LFIsg · 69 KB · txt
 - [ ] es · 80000 Hours / Reducing global catastrophic biological risks - 80,000 Hours.txt · 1aTpOQfLQv2IFrQB3pHr9UBkJRjtBY_zf · 72 KB · txt
@@ -254,11 +254,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / quick-update-new-way-to-follow-givewells-research-progress.txt · 1HF4dhmlmjRHghlkNBHx3iM_0RvCua3HP · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/quick-update-new-way-to-follow-givewells-research-progress.txt`)
 - [ ] es · givewell / think-before-you-give-a-new-podcast-with-elie-hassenfeld-and-saundra-schimmelpfenig.txt · 1Hd7-LPBWnoheMYtxjUFdvozzC1bIcy_o · 5 KB · txt
 - [x] es · givewell / giving-season-update.txt · 1zBAtXPn8pi0vaVXT1NNkNEOnBoELTy7u · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/giving-season-update.txt`)
-- [ ] es · givewell / room-for-more-funding-and-fungibility-from-the-horses-mouth.txt · 1D_e6wLJSPXTo9RM1uAJHcu8QududXH3c · 5 KB · txt
+- [x] es · givewell / room-for-more-funding-and-fungibility-from-the-horses-mouth.txt · 1D_e6wLJSPXTo9RM1uAJHcu8QududXH3c · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/room-for-more-funding-and-fungibility-from-the-horses-mouth.txt`)
 - [x] es · givewell / alliance-for-effective-social-investing-survey.txt · 1DjBObrOGUxv0bCZpOz62-JIwGU0OkhYz · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/alliance-for-effective-social-investing-survey.txt`)
 - [x] es · givewell / if-youre-worried-about-high-interest-rates-you-should-be-worried-about-any-microfinance-institution.txt · 1JWSmZoqgBLLuBvUpyKps3bCWfxt0-U6r · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/if-youre-worried-about-high-interest-rates-you-should-be-worried-about-any-microfinance-institution.txt`)
 - [x] es · givewell / blog-design.txt · 1sD22cXDFn2vBphW6IsNcv1X593xHQMRW · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/blog-design.txt`)
-- [ ] es · givewell / picturesaudionotes-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique.txt · 1YdtWAjL0k8m0Xf29oW_buQOkCT2q2ueA · 5 KB · txt
+- [x] es · givewell / picturesaudionotes-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique.txt · 1YdtWAjL0k8m0Xf29oW_buQOkCT2q2ueA · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/picturesaudionotes-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique.txt`)
 - [x] es · givewell / joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst.txt · 1qrON4YiuvZ8M6hf8rMXuQJBUEmXVfuQP · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst.txt`)
 - [ ] es · givewell / unitus.txt · 1y6zmdKVzzjKXxQTb7GZy9tlOuOYQE4D- · 6 KB · txt
 - [x] es · givewell / the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure.txt · 1GmwjpkiZoI3BRe4XKqs_-3QZ1DgBo2wR · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure.txt`)
@@ -270,11 +270,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / disaster-relief-report-published-doctors-without-borders-partners-in-health-and-direct-relief-international-stand-out.txt · 1nD1yi6wvNqzpM57VnDzkah6B4Q5j4kNt · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/disaster-relief-report-published-doctors-without-borders-partners-in-health-and-direct-relief-international-stand-out.txt`)
 - [x] es · givewell / givewell-is-aiming-to-have-a-new-1-charity-by-december.txt · 12e25lxbcfkE7cnyn4eRIQyFZglMRo5rA · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/givewell-is-aiming-to-have-a-new-1-charity-by-december.txt`)
 - [x] es · givewell / charity-reviews-vs-movie-reviews.txt · 1RgI8VVp0Hg6NlS1OX-uGdk6xqvH-qQmg · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/charity-reviews-vs-movie-reviews.txt`)
-- [ ] es · givewell / unitus-and-room-for-more-funding.txt · 10CSekgQz4JBoJ69mPFCi_HhELPW0bGFL · 7 KB · txt
+- [x] es · givewell / unitus-and-room-for-more-funding.txt · 10CSekgQz4JBoJ69mPFCi_HhELPW0bGFL · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/unitus-and-room-for-more-funding.txt`)
 - [x] es · givewell / invest-in-kids.txt · 1zEUv36aBt_0Wpg4BHN8CR_dP2F2qkVhG · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/invest-in-kids.txt`)
 - [x] es · givewell / a-good-response-re-diversion-of-skilled-labor.txt · 1SmoYehj3-4aW1QX8ub8U9BJczOE45eMR · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/a-good-response-re-diversion-of-skilled-labor.txt`)
 - [x] es · givewell / conference-call-discussing-our-top-charities-dec-8-7p-eastern.txt · 1HYKbRFbo4_HGzjamADhU52QdStlg4Znl · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/conference-call-discussing-our-top-charities-dec-8-7p-eastern.txt`)
-- [ ] es · givewell / haiti-room-for-more-funding-at-the-organization-level-not-enough-information.txt · 10Q3vz42OsqL-7K831A50PeZ9y3FgGcCo · 7 KB · txt
+- [x] es · givewell / haiti-room-for-more-funding-at-the-organization-level-not-enough-information.txt · 10Q3vz42OsqL-7K831A50PeZ9y3FgGcCo · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/haiti-room-for-more-funding-at-the-organization-level-not-enough-information.txt`)
 - [x] es · givewell / the-money-for-good-study.txt · 16KuWHWDioT-SohoPZNrnOlFnYa0DfoRN · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/the-money-for-good-study.txt`)
 - [x] es · givewell / kiva-suspends-partnership-with-large-criticized-partner-lapo.txt · 1mES7gQcBTwBED1re98PWsstaZXUrNSXE · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/kiva-suspends-partnership-with-large-criticized-partner-lapo.txt`)
 - [x] es · givewell / update-on-givewells-web-traffic-money-moved-q1-2011.txt · 1sLDetFGKkmWcQBpiqA_l-D1nEO6TO_WM · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/update-on-givewells-web-traffic-money-moved-q1-2011.txt`)
