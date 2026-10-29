@@ -1075,19 +1075,19 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-06-01-literally-inconceivable-contraceptives-and-abortion-rates-.txt · 1ntmXbBWrsJtjgv7YiNTelUOw7i5n5I54 · 42 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-06-01-literally-inconceivable-contraceptives-and-abortion-rates-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-05-02-if-its-worth-doing-its-worth-doing-with-made-up-statistics-.txt · 1WS1MfLzFVqwXdvEv6yAiS0VAqg_cHAJx · 43 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-05-02-if-its-worth-doing-its-worth-doing-with-made-up-statistics-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-12-04-the-logician-and-the-god-emperor-.txt · 1MK80dc6BmaKlJHJS7Zjo_gsCNgtkab6W · 43 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-12-04-the-logician-and-the-god-emperor-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2014-01-12-a-response-to-apophemi-on-triggers-.txt · 1hzyB1NWuw8cqygqvkcDIRMhIxf8pa94d · 43 KB · txt
+- [x] es · Slate Star Codex and ACX / 2014-01-12-a-response-to-apophemi-on-triggers-.txt · 1hzyB1NWuw8cqygqvkcDIRMhIxf8pa94d · 43 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2014-01-12-a-response-to-apophemi-on-triggers-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-12-01-links-for-december-.txt · 17zxJe70dKNiIoMLyS4rXB0tIK6GBzdpR · 46 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-12-01-links-for-december-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-11-medical-and-psychological-studies-for-june-.txt · 153nALYcsVAhFmLey0iUEYxRUfRTaal-T · 47 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-06-11-medical-and-psychological-studies-for-june-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-08-29-fake-euthanasia-statistics-.txt · 1cngbmMnPns-fBptTMJ_4WKguqiMPjASk · 47 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-08-29-fake-euthanasia-statistics-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-09-25-the-trend-evaluation-of-all-values-.txt · 1T0dBn6BH-vxYx2GNPobLzyL4JFGrlc_- · 47 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-09-25-the-trend-evaluation-of-all-values-.txt · 1T0dBn6BH-vxYx2GNPobLzyL4JFGrlc_- · 47 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-09-25-the-trend-evaluation-of-all-values-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-06-25-nature-is-not-a-slate-its-a-series-of-levers-.txt · 1XpvhqcKeozaDlgOzCtsZrThV5kEp4l_f · 50 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-07-25-i-myself-am-a-scientismist-.txt · 1-bLS-oPZfEPqWP0AtrLKBMZuwuTcOAbM · 50 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2014-01-25-beware-mass-produced-medical-recommendations-.txt · 1XBkuGaHGtDnkLNdMI7M86zaHImQnAmZV · 51 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-09-14-giving-and-accepting-apologies-.txt · 14Fqp6smVk8mmAQsJEepbHXKXknfrqzcN · 52 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-07-25-i-myself-am-a-scientismist-.txt · 1-bLS-oPZfEPqWP0AtrLKBMZuwuTcOAbM · 50 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/2013-07-25-i-myself-am-a-scientismist-.txt`)
+- [x] es · Slate Star Codex and ACX / 2014-01-25-beware-mass-produced-medical-recommendations-.txt · 1XBkuGaHGtDnkLNdMI7M86zaHImQnAmZV · 51 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/2014-01-25-beware-mass-produced-medical-recommendations-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-09-14-giving-and-accepting-apologies-.txt · 14Fqp6smVk8mmAQsJEepbHXKXknfrqzcN · 52 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/2013-09-14-giving-and-accepting-apologies-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-06-22-social-psychology-is-a-flamethrower-.txt · 1SFSI3NIDuoZELEIO-I_5yDxb6hgcay0f · 52 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-12-12-papal-pr-.txt · 1BwVRIQi3wY5wSc_RRVYPga7eR2eHIUJ0 · 54 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-12-12-papal-pr-.txt · 1BwVRIQi3wY5wSc_RRVYPga7eR2eHIUJ0 · 54 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/2013-12-12-papal-pr-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-12-29-the-spirit-of-the-first-amendment-.txt · 16oR-KhYjeB55msF75BpXdFoIeJZcoV5f · 60 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt · 1mPgUeFGG_OuSIWoBYm_tp6sVdbJMZwno · 60 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt · 1mPgUeFGG_OuSIWoBYm_tp6sVdbJMZwno · 60 KB · txt · es done 2026-10-29 (9/9 batches, `Español/archive/2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-11-26-a-letter-i-will-probably-send-to-the-fda-.txt · 1R3d5Qa49fseDqTWKPytZD7pWSHrXzria · 62 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2014-01-26-more-links-for-january-.txt · 1YTapV4x2lbTlC8kz1Cx1X8MkpMGUyG8g · 65 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-08-25-fake-consensualism-.txt · 1SHORBOxwdWI1kihk6FAF4LrZLYq2-GhW · 69 KB · txt
