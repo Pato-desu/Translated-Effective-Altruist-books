@@ -36,6 +36,25 @@
 | **Suffering-Focused Ethics** | Magnus Vinding | 英语 | [PDF](English%2C%20Original/archive/suffering-focused-ethics.pdf) | EA Archive 中的英文原文（PDF），西班牙语译本的来源。 |
 | **The Precipice** | Toby Ord | 英语 | [PDF](English%2C%20Original/archive/Ord%20-%20Precipice.pdf) | EA Archive 中的英文原文（PDF），中文译本的来源。 |
 | **What We Owe the Future** | William MacAskill | 英语 | [PDF](English%2C%20Original/archive/What%20We%20Owe%20Future%20Macaskill.pdf) | EA Archive 中的英文原文（PDF），中文译本的来源。 |
+| **Exercise for 'Putting it into Practice'** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Exercise%20for%20_Putting%20it%20into%20Practice_%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **More to explore on 'Radical Empathy'** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/More%20to%20explore%20on%20_Radical%20Empathy_%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **More to explore on 'The Effectiveness Mindset'** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/More%20to%20explore%20on%20_The%20Effectiveness%20Mindset_%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **Moral Progress and Cause X** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Moral%20Progress%20and%20Cause%20X%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **What cognitive biases feel like from the inside** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/What%20cognitive%20biases%20feel%20like%20from%20the%20inside%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **Making beliefs pay rent** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Making%20beliefs%20pay%20rent%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **All Animals Are Equal** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/All%20Animals%20Are%20Equal%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **More to explore on 'Putting it into Practice'** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/More%20to%20explore%20on%20_Putting%20it%20into%20Practice_%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **More to explore on 'Risks from Artificial Intelligence'** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/More%20to%20explore%20on%20_Risks%20from%20Artificial%20Intelligence_%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **More to explore on 'Our Final Century'** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/More%20to%20explore%20on%20_Our%20Final%20Century_%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **Exercise for 'Radical Empathy'** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Exercise%20for%20_Radical%20Empathy_%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **Summary of 80,000 Hours’ key ideas** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Summary%20of%2080%2C000%20Hours%E2%80%99%20key%20ideas%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **Exercise for 'Differences in Impact'** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Exercise%20for%20_Differences%20in%20Impact_%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **Direct effects of marine plastic pollution on some wild animals seem small** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Direct%20effects%20of%20marine%20plastic%20pollution%20on%20some%20wild%20animals%20seem%20small%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **About this handbook** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/About%20this%20handbook%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **Call to Vigilance** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Call%20to%20Vigilance%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **The case for reducing existential risk** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/The%20case%20for%20reducing%20existential%20risk%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **Superforecasting in a nutshell** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Superforecasting%20in%20a%20nutshell%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **The world is much better. The world is awful. The world can be much better.** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/The%20world%20is%20much%20better.%20The%20world%20is%20awful.%20The%20world%20can%20be%20much%20better.%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -51,6 +70,25 @@
 | **The Hedonistic Imperative** | David Pearce | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/hedonistic%20imperative.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
 | **Reasoned Politics** | Magnus Vinding | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/reasoned-politics.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
 | **Suffering-Focused Ethics** | Magnus Vinding | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/suffering-focused-ethics.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
+| **Exercise for 'Putting it into Practice'** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Exercise%20for%20_Putting%20it%20into%20Practice_%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **More to explore on 'Radical Empathy'** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/More%20to%20explore%20on%20_Radical%20Empathy_%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **More to explore on 'The Effectiveness Mindset'** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/More%20to%20explore%20on%20_The%20Effectiveness%20Mindset_%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Moral Progress and Cause X** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Moral%20Progress%20and%20Cause%20X%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **What cognitive biases feel like from the inside** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/What%20cognitive%20biases%20feel%20like%20from%20the%20inside%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Making beliefs pay rent** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Making%20beliefs%20pay%20rent%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **All Animals Are Equal** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/All%20Animals%20Are%20Equal%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **More to explore on 'Putting it into Practice'** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/More%20to%20explore%20on%20_Putting%20it%20into%20Practice_%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **More to explore on 'Risks from Artificial Intelligence'** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/More%20to%20explore%20on%20_Risks%20from%20Artificial%20Intelligence_%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **More to explore on 'Our Final Century'** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/More%20to%20explore%20on%20_Our%20Final%20Century_%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Exercise for 'Radical Empathy'** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Exercise%20for%20_Radical%20Empathy_%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Summary of 80,000 Hours’ key ideas** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Summary%20of%2080%2C000%20Hours%E2%80%99%20key%20ideas%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Exercise for 'Differences in Impact'** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Exercise%20for%20_Differences%20in%20Impact_%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Direct effects of marine plastic pollution on some wild animals seem small** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Direct%20effects%20of%20marine%20plastic%20pollution%20on%20some%20wild%20animals%20seem%20small%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **About this handbook** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/About%20this%20handbook%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Call to Vigilance** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Call%20to%20Vigilance%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **The case for reducing existential risk** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/The%20case%20for%20reducing%20existential%20risk%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Superforecasting in a nutshell** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Superforecasting%20in%20a%20nutshell%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **The world is much better. The world is awful. The world can be much better.** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/The%20world%20is%20much%20better.%20The%20world%20is%20awful.%20The%20world%20can%20be%20much%20better.%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 

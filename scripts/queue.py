@@ -32,6 +32,8 @@ SUBFOLDER_ORDER = [
     "arxiv papers (rough)", "misc",
 ]
 LAST = "2024 additions"
+# Main content (30,000+ files) is listed per subfolder until the queue reaches it; these subfolders are listed file by file
+SUMMARISED = {"Main content": {"book pdfs"}}
 TRANSLATABLE = {".txt", ".md", ".html", ".htm", ".pdf"}
 
 
@@ -88,6 +90,26 @@ def lines_for(rows: list[dict], marks: dict[str, str]) -> list[str]:
     return out
 
 
+def summary_lines(rows: list[dict], full: set[str], marks: dict[str, str]) -> list[str]:
+    """One line per subfolder (files, size); subfolders in `full` get their file lines."""
+    groups: dict[str, list[dict]] = {}
+    for r in rows:
+        groups.setdefault(r["path"].split("/")[0] if "/" in r["path"] else "", []).append(r)
+    out = []
+    for sub in sorted(groups, key=_rank):
+        files = [r for r in groups[sub] if not r["mime"].endswith("folder")]
+        if not files:
+            continue
+        if sub in full:
+            out += lines_for(groups[sub], marks)
+            continue
+        n = sum(int(r["bytes"] or 0) for r in files)
+        exts = sorted({Path(r["path"]).suffix.lower().lstrip(".") or "other" for r in files})
+        out.append(f"- [ ] es · {sub or '(top level)'} · {len(files)} files · {_size(n)} · {', '.join(exts[:6])}"
+                   f" · expanded into file lines when the queue reaches it (`work/drive-tree.tsv` has them)")
+    return out
+
+
 def build(tree: Path) -> int:
     rows = read_tree(tree)
     text = QUEUE.read_text(encoding="utf-8")
@@ -100,12 +122,15 @@ def build(tree: Path) -> int:
     body = [BEGIN, ""]
     total = 0
     for _, name in TOP:
-        ls = lines_for(by_top[name], marks)
+        ls = (summary_lines(by_top[name], SUMMARISED[name], marks) if name in SUMMARISED
+              else lines_for(by_top[name], marks))
         if not ls:
             continue
         open_ = sum(1 for x in ls if x.startswith("- [ ]"))
         done = sum(1 for x in ls if x.startswith("- [x]"))
-        body += [f"### {name}: {len(ls)} files, {done} done, {open_} open", ""] + ls + [""]
+        head = (f"### {name}: {len(ls)} lines (book pdfs file by file, other subfolders one line each)" if name in SUMMARISED
+                else f"### {name}: {len(ls)} files, {done} done, {open_} open")
+        body += [head, ""] + ls + [""]
         total += len(ls)
     body.append(END)
     block = "\n".join(body)
