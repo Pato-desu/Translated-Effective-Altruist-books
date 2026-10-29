@@ -55,6 +55,7 @@
 | **The case for reducing existential risk** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/The%20case%20for%20reducing%20existential%20risk%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
 | **Superforecasting in a nutshell** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/Superforecasting%20in%20a%20nutshell%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
 | **The world is much better. The world is awful. The world can be much better.** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/The%20world%20is%20much%20better.%20The%20world%20is%20awful.%20The%20world%20can%20be%20much%20better.%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
+| **More to explore on 'Differences in Impact'** | EA Handbook | 英语 | [TXT](English%2C%20Original/archive/More%20to%20explore%20on%20_Differences%20in%20Impact_%20-%20EA%20Forum.txt) | EA Archive（EA Handbook）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -89,6 +90,7 @@
 | **The case for reducing existential risk** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/The%20case%20for%20reducing%20existential%20risk%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Superforecasting in a nutshell** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Superforecasting%20in%20a%20nutshell%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The world is much better. The world is awful. The world can be much better.** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/The%20world%20is%20much%20better.%20The%20world%20is%20awful.%20The%20world%20can%20be%20much%20better.%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **More to explore on 'Differences in Impact'** | EA Handbook | 西班牙语 | [TXT](Espa%C3%B1ol/archive/More%20to%20explore%20on%20_Differences%20in%20Impact_%20-%20EA%20Forum.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
