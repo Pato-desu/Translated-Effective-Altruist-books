@@ -81,13 +81,28 @@ def title_for(src: Path) -> str:
     return t
 
 
+def _ensure_src(f: dict) -> bool:
+    """inbox/ is not committed: a fresh checkout refetches the source of an in-flight file."""
+    src = ROOT / f["src"]
+    if src.is_file():
+        return True
+    sh("scripts/drive.py", "fetch", f["id"])
+    name = f["path"].split(" / ")[-1]
+    hits = [h for h in (ROOT / "inbox").rglob(name) if h.is_file()]
+    if not src.is_file() and hits:
+        src.parent.mkdir(parents=True, exist_ok=True)
+        hits[0].rename(src)
+    return src.is_file()
+
+
 def cmd_next(files: int, max_kb: float) -> list[dict]:
     state = load()
     busy = {f["id"] for f in state["files"]}
     taken = {config.slugify(Path(f["src"]).name) for f in state["files"]}
     jobs = []
     for f in state["files"]:  # resume: claims of an earlier run that never got an output
-        jobs += _claim(f, reclaim=True)
+        if not f.get("done") and _ensure_src(f):
+            jobs += _claim(f, reclaim=True)
     for q in open_lines(max_kb):
         if len([f for f in state["files"] if not f.get("done")]) >= files:
             break
@@ -166,7 +181,7 @@ def cmd_finish() -> list[str]:
     done = []
     today = dt.date.today().isoformat()
     for f in state["files"]:
-        if f.get("done"):
+        if f.get("done") or not _ensure_src(f):
             continue
         idx = json.loads((ROOT / "work" / f["slug"] / "es" / "index.json").read_text())
         n = len(idx.get("batches", idx)) if isinstance(idx, (dict, list)) else 0
