@@ -9,7 +9,7 @@
 
 每种语言有一个发布版本（release），包含该语言的全部书籍。只想下载一本书，请用下方表格里的链接。
 
-- **英语（原版）**: 571 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
+- **英语（原版）**: 601 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
 - **西班牙语**: 13 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
 - **中文**: 2 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest)
 <!-- downloads:end -->
@@ -591,6 +591,36 @@
 | **The Management Conundrum. Why Management Is Harder Than You Think – and How to Go About It** | charity entrepreneurship | 英语 | [TXT](English%2C%20Original/archive/The%20Management%20Conundrum.%20Why%20Management%20Is%20Harder%20Than%20You%20Think%20%E2%80%93%20and%20How%20to%20Go%20About%20It.txt) | EA Archive（charity entrepreneurship）中的英文原文（文本），西班牙语译本的来源。 |
 | **Updates from Boston** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Updates%20from%20Boston%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
 | **Consistently Inconsistent** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Consistently%20Inconsistent%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Recent site changes** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Recent%20site%20changes%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Imitation is the Sincerest Form of Argument** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Imitation%20is%20the%20Sincerest%20Form%20of%20Argument%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Epistemic Effort** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Epistemic%20Effort%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **On Saying the Obvious** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/On%20Saying%20the%20Obvious%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **The topic is not the content** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/The%20topic%20is%20not%20the%20content%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Buying happiness** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Buying%20happiness%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Let_s split the cake, lengthwise, upwise and slantwise** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Let_s%20split%20the%20cake%2C%20lengthwise%2C%20upwise%20and%20slantwise%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **The Library of Scott Alexandria** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/The%20Library%20of%20Scott%20Alexandria%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **From Personal to Prison Gangs: Enforcing Prosocial Behavior** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/From%20Personal%20to%20Prison%20Gangs%EF%B9%95%20Enforcing%20Prosocial%20Behavior%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Six Plausible Meta-Ethical Alternatives** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Six%20Plausible%20Meta-Ethical%20Alternatives%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **A List of Nuances** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/A%20List%20of%20Nuances%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **From First Principles** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/From%20First%20Principles%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Backward Reasoning Over Decision Trees** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Backward%20Reasoning%20Over%20Decision%20Trees%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Final Words** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Final%20Words%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Your intuitions are not magic** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Your%20intuitions%20are%20not%20magic%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **OpenAI makes humanity less safe** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/OpenAI%20makes%20humanity%20less%20safe%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Project Hufflepuff: Planting the Flag** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Project%20Hufflepuff%EF%B9%95%20Planting%20the%20Flag%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **On learning difficult things** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/On%20learning%20difficult%20things%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Lies Told To Children** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Lies%20Told%20To%20Children%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Being a teacher** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Being%20a%20teacher%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **DeepMind: Generally capable agents emerge from open-ended play** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/DeepMind%EF%B9%95%20Generally%20capable%20agents%20emerge%20from%20open-ended%20play%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Urges vs. Goals: The analogy to anticipation and belief** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Urges%20vs.%20Goals%EF%B9%95%20The%20analogy%20to%20anticipation%20and%20belief%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **How and Why to Granularize** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/How%20and%20Why%20to%20Granularize%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **It Looks Like You_re Trying To Take Over The World** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/It%20Looks%20Like%20You_re%20Trying%20To%20Take%20Over%20The%20World%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Some Thoughts on My Psychiatry Practice** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Some%20Thoughts%20on%20My%20Psychiatry%20Practice%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Call For Distillers** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Call%20For%20Distillers%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Matt Botvinick on the spontaneous emergence of learning algorithms** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Matt%20Botvinick%20on%20the%20spontaneous%20emergence%20of%20learning%20algorithms%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **If a tree falls on Sleeping Beauty...** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/If%20a%20tree%20falls%20on%20Sleeping%20Beauty...%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Turning the Technical Crank** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Turning%20the%20Technical%20Crank%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
+| **Avoid misinterpreting your emotions** | LessWrong top posts | 英语 | [TXT](English%2C%20Original/archive/Avoid%20misinterpreting%20your%20emotions%20-%20LessWrong.txt) | EA Archive（LessWrong top posts）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -1161,6 +1191,36 @@
 | **The Management Conundrum. Why Management Is Harder Than You Think – and How to Go About It** | charity entrepreneurship | 西班牙语 | [TXT](Espa%C3%B1ol/archive/The%20Management%20Conundrum.%20Why%20Management%20Is%20Harder%20Than%20You%20Think%20%E2%80%93%20and%20How%20to%20Go%20About%20It.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Updates from Boston** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Updates%20from%20Boston%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Consistently Inconsistent** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Consistently%20Inconsistent%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Recent site changes** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Recent%20site%20changes%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Imitation is the Sincerest Form of Argument** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Imitation%20is%20the%20Sincerest%20Form%20of%20Argument%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Epistemic Effort** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Epistemic%20Effort%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **On Saying the Obvious** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/On%20Saying%20the%20Obvious%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **The topic is not the content** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/The%20topic%20is%20not%20the%20content%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Buying happiness** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Buying%20happiness%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Let_s split the cake, lengthwise, upwise and slantwise** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Let_s%20split%20the%20cake%2C%20lengthwise%2C%20upwise%20and%20slantwise%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **The Library of Scott Alexandria** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/The%20Library%20of%20Scott%20Alexandria%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **From Personal to Prison Gangs: Enforcing Prosocial Behavior** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/From%20Personal%20to%20Prison%20Gangs%EF%B9%95%20Enforcing%20Prosocial%20Behavior%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Six Plausible Meta-Ethical Alternatives** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Six%20Plausible%20Meta-Ethical%20Alternatives%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **A List of Nuances** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/A%20List%20of%20Nuances%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **From First Principles** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/From%20First%20Principles%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Backward Reasoning Over Decision Trees** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Backward%20Reasoning%20Over%20Decision%20Trees%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Final Words** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Final%20Words%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Your intuitions are not magic** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Your%20intuitions%20are%20not%20magic%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **OpenAI makes humanity less safe** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/OpenAI%20makes%20humanity%20less%20safe%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Project Hufflepuff: Planting the Flag** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Project%20Hufflepuff%EF%B9%95%20Planting%20the%20Flag%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **On learning difficult things** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/On%20learning%20difficult%20things%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Lies Told To Children** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Lies%20Told%20To%20Children%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Being a teacher** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Being%20a%20teacher%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **DeepMind: Generally capable agents emerge from open-ended play** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/DeepMind%EF%B9%95%20Generally%20capable%20agents%20emerge%20from%20open-ended%20play%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Urges vs. Goals: The analogy to anticipation and belief** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Urges%20vs.%20Goals%EF%B9%95%20The%20analogy%20to%20anticipation%20and%20belief%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **How and Why to Granularize** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/How%20and%20Why%20to%20Granularize%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **It Looks Like You_re Trying To Take Over The World** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/It%20Looks%20Like%20You_re%20Trying%20To%20Take%20Over%20The%20World%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Some Thoughts on My Psychiatry Practice** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Some%20Thoughts%20on%20My%20Psychiatry%20Practice%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Call For Distillers** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Call%20For%20Distillers%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Matt Botvinick on the spontaneous emergence of learning algorithms** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Matt%20Botvinick%20on%20the%20spontaneous%20emergence%20of%20learning%20algorithms%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **If a tree falls on Sleeping Beauty...** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/If%20a%20tree%20falls%20on%20Sleeping%20Beauty...%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Turning the Technical Crank** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Turning%20the%20Technical%20Crank%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Avoid misinterpreting your emotions** | LessWrong top posts | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Avoid%20misinterpreting%20your%20emotions%20-%20LessWrong.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 

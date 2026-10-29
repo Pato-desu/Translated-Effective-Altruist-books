@@ -780,36 +780,36 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · LessWrong top posts / A Marriage Ceremony for Aspiring Rationalists - LessWrong.txt · 1qk5ueLv3yTtLw5xG1Ec-veLd3FmqwI_5 · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/A Marriage Ceremony for Aspiring Rationalists - LessWrong.txt`)
 - [x] es · LessWrong top posts / Things that can kill you quickly﹕ What everyone should know about first aid - LessWrong.txt · 1yeU8TpLMt0WaHbDN99hzGkMbxmzwi6HE · 19 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Things that can kill you quickly﹕ What everyone should know about first aid - LessWrong.txt`)
 - [x] es · LessWrong top posts / The Pyramid And The Garden - LessWrong.txt · 1inyq5g5Ga-s2fPG9W6AX5COS1L1usJDP · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/The Pyramid And The Garden - LessWrong.txt`)
-- [ ] es · LessWrong top posts / Recent site changes - LessWrong.txt · 1uBYBGzO0OsG6wt4crIL0dF6dsklAmKON · 23 KB · txt
-- [ ] es · LessWrong top posts / Imitation is the Sincerest Form of Argument - LessWrong.txt · 1Bz3CWtAkuCjpbq-g9uahJ5zgN926iCj3 · 23 KB · txt
-- [ ] es · LessWrong top posts / Epistemic Effort - LessWrong.txt · 1xrhKFmZgDprcLpzNBTt2x9oyucgb3G8L · 23 KB · txt
-- [ ] es · LessWrong top posts / On Saying the Obvious - LessWrong.txt · 1YmTpFLIn10A6XkaMVjT-r5rTCV60stBf · 24 KB · txt
-- [ ] es · LessWrong top posts / The topic is not the content - LessWrong.txt · 1Nk207MoRc8PlBLc7XbpU01wWyvkcoyiZ · 24 KB · txt
-- [ ] es · LessWrong top posts / Buying happiness - LessWrong.txt · 1CJeK5KXkKVGChRMA8mzbuazgu7_gptxs · 24 KB · txt
-- [ ] es · LessWrong top posts / Let_s split the cake, lengthwise, upwise and slantwise - LessWrong.txt · 1tTDhyFIDnPStbrWmtV3s4khFjQFkEfox · 25 KB · txt
-- [ ] es · LessWrong top posts / The Library of Scott Alexandria - LessWrong.txt · 1KGKpISQPFzTB_cziCovNW8DgPvfAZxTS · 25 KB · txt
-- [ ] es · LessWrong top posts / From Personal to Prison Gangs﹕ Enforcing Prosocial Behavior - LessWrong.txt · 1b2l_YzThiQfP2ygzjP1YFD62qGollqxJ · 25 KB · txt
-- [ ] es · LessWrong top posts / Six Plausible Meta-Ethical Alternatives - LessWrong.txt · 1QqCVtQSgudoBso3GoK4Y1BeAftDPw9eB · 26 KB · txt
-- [ ] es · LessWrong top posts / A List of Nuances - LessWrong.txt · 1Lrz5RtqeyI7I6MIX8HkpdIbq7yzK0piQ · 27 KB · txt
-- [ ] es · LessWrong top posts / From First Principles - LessWrong.txt · 1A-XTpPj5s8Kl3R5P-L-EzBrgiPiNRt9f · 29 KB · txt
-- [ ] es · LessWrong top posts / Backward Reasoning Over Decision Trees - LessWrong.txt · 139bd7D9Xf52uyebVVeLtUZlq7MMtNve6 · 31 KB · txt
-- [ ] es · LessWrong top posts / Final Words - LessWrong.txt · 1x53vNyhv0rbxSzPA6nV0UlCboCQAkc1s · 31 KB · txt
-- [ ] es · LessWrong top posts / Your intuitions are not magic - LessWrong.txt · 1rwTo6Q4pOyfmSR9GODNPcxWDo9Trm4oQ · 32 KB · txt
-- [ ] es · LessWrong top posts / Turning the Technical Crank - LessWrong.txt · 1xrFwllHCK8rDEIpYfNK_5uRtzOJbQdew · 32 KB · txt
-- [ ] es · LessWrong top posts / OpenAI makes humanity less safe - LessWrong.txt · 1CRXqQeDN4nhwiJiQzZ74WlGRsjMNS6yf · 33 KB · txt
-- [ ] es · LessWrong top posts / Project Hufflepuff﹕ Planting the Flag - LessWrong.txt · 1Y5rhMe3_2sRYTFupV30syMjeRw-RWyYp · 33 KB · txt
-- [ ] es · LessWrong top posts / On learning difficult things - LessWrong.txt · 1vC-gvL90yeLZ3Ps2XTJ1xYNIY6LobQDo · 33 KB · txt
-- [ ] es · LessWrong top posts / Lies Told To Children - LessWrong.txt · 1kfuGRtu7Re8BgdLRcnmrutRy6yHHLVc1 · 33 KB · txt
-- [ ] es · LessWrong top posts / Being a teacher - LessWrong.txt · 1qcVb0kq7zwi4x_4RPt8YajJ86IeJRuzf · 34 KB · txt
-- [ ] es · LessWrong top posts / DeepMind﹕ Generally capable agents emerge from open-ended play - LessWrong.txt · 1p9miql3eyN47bcJnwgIaUyYnAuDfNsCm · 34 KB · txt
-- [ ] es · LessWrong top posts / Urges vs. Goals﹕ The analogy to anticipation and belief - LessWrong.txt · 1wmgJHxOxbnYM53-ftr_e1i-ksUSF-VEN · 34 KB · txt
-- [ ] es · LessWrong top posts / How and Why to Granularize - LessWrong.txt · 1p3DYcGsEexPmZ3I8juG5lgsITwZuc_BN · 34 KB · txt
-- [ ] es · LessWrong top posts / Avoid misinterpreting your emotions - LessWrong.txt · 12nZ9gUWNYV2T21qMxYeepyqjwkPDMrAw · 34 KB · txt
-- [ ] es · LessWrong top posts / It Looks Like You_re Trying To Take Over The World - LessWrong.txt · 1L13lJK-TL9-vnxkihUyK22_izpUGH7am · 37 KB · txt
-- [ ] es · LessWrong top posts / Some Thoughts on My Psychiatry Practice - LessWrong.txt · 1RJmtqcGUuzeLTEHbv1wLGzrcp94SC9Es · 38 KB · txt
-- [ ] es · LessWrong top posts / Call For Distillers - LessWrong.txt · 1wfPKIHK1nlXx4J9BbPrwgUmeAqTDJq1- · 38 KB · txt
-- [ ] es · LessWrong top posts / Matt Botvinick on the spontaneous emergence of learning algorithms - LessWrong.txt · 1Yf1ADUpI_MslHw9QrGFXM5fY3LKtw88R · 39 KB · txt
-- [ ] es · LessWrong top posts / If a tree falls on Sleeping Beauty... - LessWrong.txt · 1Uc65p-GJ9wXbys2MFLp_mgr7Vtg2f3Od · 39 KB · txt
+- [x] es · LessWrong top posts / Recent site changes - LessWrong.txt · 1uBYBGzO0OsG6wt4crIL0dF6dsklAmKON · 23 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Recent site changes - LessWrong.txt`)
+- [x] es · LessWrong top posts / Imitation is the Sincerest Form of Argument - LessWrong.txt · 1Bz3CWtAkuCjpbq-g9uahJ5zgN926iCj3 · 23 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Imitation is the Sincerest Form of Argument - LessWrong.txt`)
+- [x] es · LessWrong top posts / Epistemic Effort - LessWrong.txt · 1xrhKFmZgDprcLpzNBTt2x9oyucgb3G8L · 23 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Epistemic Effort - LessWrong.txt`)
+- [x] es · LessWrong top posts / On Saying the Obvious - LessWrong.txt · 1YmTpFLIn10A6XkaMVjT-r5rTCV60stBf · 24 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/On Saying the Obvious - LessWrong.txt`)
+- [x] es · LessWrong top posts / The topic is not the content - LessWrong.txt · 1Nk207MoRc8PlBLc7XbpU01wWyvkcoyiZ · 24 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/The topic is not the content - LessWrong.txt`)
+- [x] es · LessWrong top posts / Buying happiness - LessWrong.txt · 1CJeK5KXkKVGChRMA8mzbuazgu7_gptxs · 24 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Buying happiness - LessWrong.txt`)
+- [x] es · LessWrong top posts / Let_s split the cake, lengthwise, upwise and slantwise - LessWrong.txt · 1tTDhyFIDnPStbrWmtV3s4khFjQFkEfox · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Let_s split the cake, lengthwise, upwise and slantwise - LessWrong.txt`)
+- [x] es · LessWrong top posts / The Library of Scott Alexandria - LessWrong.txt · 1KGKpISQPFzTB_cziCovNW8DgPvfAZxTS · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/The Library of Scott Alexandria - LessWrong.txt`)
+- [x] es · LessWrong top posts / From Personal to Prison Gangs﹕ Enforcing Prosocial Behavior - LessWrong.txt · 1b2l_YzThiQfP2ygzjP1YFD62qGollqxJ · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/From Personal to Prison Gangs﹕ Enforcing Prosocial Behavior - LessWrong.txt`)
+- [x] es · LessWrong top posts / Six Plausible Meta-Ethical Alternatives - LessWrong.txt · 1QqCVtQSgudoBso3GoK4Y1BeAftDPw9eB · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Six Plausible Meta-Ethical Alternatives - LessWrong.txt`)
+- [x] es · LessWrong top posts / A List of Nuances - LessWrong.txt · 1Lrz5RtqeyI7I6MIX8HkpdIbq7yzK0piQ · 27 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/A List of Nuances - LessWrong.txt`)
+- [x] es · LessWrong top posts / From First Principles - LessWrong.txt · 1A-XTpPj5s8Kl3R5P-L-EzBrgiPiNRt9f · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/From First Principles - LessWrong.txt`)
+- [x] es · LessWrong top posts / Backward Reasoning Over Decision Trees - LessWrong.txt · 139bd7D9Xf52uyebVVeLtUZlq7MMtNve6 · 31 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Backward Reasoning Over Decision Trees - LessWrong.txt`)
+- [x] es · LessWrong top posts / Final Words - LessWrong.txt · 1x53vNyhv0rbxSzPA6nV0UlCboCQAkc1s · 31 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Final Words - LessWrong.txt`)
+- [x] es · LessWrong top posts / Your intuitions are not magic - LessWrong.txt · 1rwTo6Q4pOyfmSR9GODNPcxWDo9Trm4oQ · 32 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Your intuitions are not magic - LessWrong.txt`)
+- [x] es · LessWrong top posts / Turning the Technical Crank - LessWrong.txt · 1xrFwllHCK8rDEIpYfNK_5uRtzOJbQdew · 32 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Turning the Technical Crank - LessWrong.txt`)
+- [x] es · LessWrong top posts / OpenAI makes humanity less safe - LessWrong.txt · 1CRXqQeDN4nhwiJiQzZ74WlGRsjMNS6yf · 33 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/OpenAI makes humanity less safe - LessWrong.txt`)
+- [x] es · LessWrong top posts / Project Hufflepuff﹕ Planting the Flag - LessWrong.txt · 1Y5rhMe3_2sRYTFupV30syMjeRw-RWyYp · 33 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Project Hufflepuff﹕ Planting the Flag - LessWrong.txt`)
+- [x] es · LessWrong top posts / On learning difficult things - LessWrong.txt · 1vC-gvL90yeLZ3Ps2XTJ1xYNIY6LobQDo · 33 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/On learning difficult things - LessWrong.txt`)
+- [x] es · LessWrong top posts / Lies Told To Children - LessWrong.txt · 1kfuGRtu7Re8BgdLRcnmrutRy6yHHLVc1 · 33 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Lies Told To Children - LessWrong.txt`)
+- [x] es · LessWrong top posts / Being a teacher - LessWrong.txt · 1qcVb0kq7zwi4x_4RPt8YajJ86IeJRuzf · 34 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Being a teacher - LessWrong.txt`)
+- [x] es · LessWrong top posts / DeepMind﹕ Generally capable agents emerge from open-ended play - LessWrong.txt · 1p9miql3eyN47bcJnwgIaUyYnAuDfNsCm · 34 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/DeepMind﹕ Generally capable agents emerge from open-ended play - LessWrong.txt`)
+- [x] es · LessWrong top posts / Urges vs. Goals﹕ The analogy to anticipation and belief - LessWrong.txt · 1wmgJHxOxbnYM53-ftr_e1i-ksUSF-VEN · 34 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Urges vs. Goals﹕ The analogy to anticipation and belief - LessWrong.txt`)
+- [x] es · LessWrong top posts / How and Why to Granularize - LessWrong.txt · 1p3DYcGsEexPmZ3I8juG5lgsITwZuc_BN · 34 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/How and Why to Granularize - LessWrong.txt`)
+- [x] es · LessWrong top posts / Avoid misinterpreting your emotions - LessWrong.txt · 12nZ9gUWNYV2T21qMxYeepyqjwkPDMrAw · 34 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Avoid misinterpreting your emotions - LessWrong.txt`)
+- [x] es · LessWrong top posts / It Looks Like You_re Trying To Take Over The World - LessWrong.txt · 1L13lJK-TL9-vnxkihUyK22_izpUGH7am · 37 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/It Looks Like You_re Trying To Take Over The World - LessWrong.txt`)
+- [x] es · LessWrong top posts / Some Thoughts on My Psychiatry Practice - LessWrong.txt · 1RJmtqcGUuzeLTEHbv1wLGzrcp94SC9Es · 38 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Some Thoughts on My Psychiatry Practice - LessWrong.txt`)
+- [x] es · LessWrong top posts / Call For Distillers - LessWrong.txt · 1wfPKIHK1nlXx4J9BbPrwgUmeAqTDJq1- · 38 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Call For Distillers - LessWrong.txt`)
+- [x] es · LessWrong top posts / Matt Botvinick on the spontaneous emergence of learning algorithms - LessWrong.txt · 1Yf1ADUpI_MslHw9QrGFXM5fY3LKtw88R · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Matt Botvinick on the spontaneous emergence of learning algorithms - LessWrong.txt`)
+- [x] es · LessWrong top posts / If a tree falls on Sleeping Beauty... - LessWrong.txt · 1Uc65p-GJ9wXbys2MFLp_mgr7Vtg2f3Od · 39 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/If a tree falls on Sleeping Beauty... - LessWrong.txt`)
 - [ ] es · LessWrong top posts / Just another day in utopia - LessWrong.txt · 19r0MDpUxh0RT_CRKOup8xHCzX0HLeAYr · 39 KB · txt
 - [ ] es · LessWrong top posts / Diplomacy as a Game Theory Laboratory - LessWrong.txt · 13GlRqRwFrNfZvfS8Mzk2W75TYBzD4uqc · 40 KB · txt
 - [ ] es · LessWrong top posts / How to Fix Science - LessWrong.txt · 1M0LkwDi2bgMfNwEc8hJkALsRqF2IrNIg · 40 KB · txt
