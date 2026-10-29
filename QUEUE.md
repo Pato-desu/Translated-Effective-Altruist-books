@@ -97,35 +97,35 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Handbook / Making beliefs pay rent - EA Forum.txt · 1uqiiRKny-WhIt_l2MnOHQlSe6rPlHAIC · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Making beliefs pay rent - EA Forum.txt`)
 - [x] es · EA Handbook / All Animals Are Equal - EA Forum.txt · 1gM5Jk2nQuAK3HWggfUxWKXqhJ6kgvmLw · 8 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/All Animals Are Equal - EA Forum.txt`)
 - [x] es · EA Handbook / The world is much better. The world is awful. The world can be much better. - EA Forum.txt · 1sxvPSnXV40LEKJivkOatAMtETuY0w0hi · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/The world is much better. The world is awful. The world can be much better. - EA Forum.txt`)
-- [ ] es · EA Handbook / Purchase fuzzies and utilons separately - EA Forum.txt · 1OC3q6nladEomCgZ0CMAVWcDrhIIAUf5F · 9 KB · txt
-- [ ] es · EA Handbook / Effective altruism as the most exciting cause in the world - EA Forum.txt · 1Oas4rGIBuGtz0fwAiPJQC1KQpHoCGmBi · 10 KB · txt
-- [ ] es · EA Handbook / 500 Million, But Not A Single One More - EA Forum.txt · 1uh9TdxyfiHePQUI9VuKxPdqYRDs_Hr-b · 10 KB · txt
-- [ ] es · EA Handbook / Independent impressions - EA Forum.txt · 1HWBpIz1sq-ELciwG3bWEQPHxaCeqqf-I · 12 KB · txt
-- [ ] es · EA Handbook / AI Safety researcher career review - EA Forum.txt · 1JXS9RImkRIj-wIUjlXEiJXv8twyoo5KI · 12 KB · txt
+- [x] es · EA Handbook / Purchase fuzzies and utilons separately - EA Forum.txt · 1OC3q6nladEomCgZ0CMAVWcDrhIIAUf5F · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Purchase fuzzies and utilons separately - EA Forum.txt`)
+- [x] es · EA Handbook / Effective altruism as the most exciting cause in the world - EA Forum.txt · 1Oas4rGIBuGtz0fwAiPJQC1KQpHoCGmBi · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Effective altruism as the most exciting cause in the world - EA Forum.txt`)
+- [x] es · EA Handbook / 500 Million, But Not A Single One More - EA Forum.txt · 1uh9TdxyfiHePQUI9VuKxPdqYRDs_Hr-b · 10 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/500 Million, But Not A Single One More - EA Forum.txt`)
+- [x] es · EA Handbook / Independent impressions - EA Forum.txt · 1HWBpIz1sq-ELciwG3bWEQPHxaCeqqf-I · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Independent impressions - EA Forum.txt`)
+- [x] es · EA Handbook / AI Safety researcher career review - EA Forum.txt · 1JXS9RImkRIj-wIUjlXEiJXv8twyoo5KI · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/AI Safety researcher career review - EA Forum.txt`)
 - [ ] es · EA Handbook / The Effective Altruism Handbook - EA Forum.txt · 1195RPCxyyStmjYav4LDzlG8mvR0CRxGd · 12 KB · txt
-- [ ] es · EA Handbook / We are in triage every second of every day - EA Forum.txt · 1-vv3BE4-vDZz4zjMSnDUZYV0DgFwklyu · 12 KB · txt
-- [ ] es · EA Handbook / Four Ideas You Already Agree With - EA Forum.txt · 1soCVnTB3D6k6jl1Yy5gAug0VYVG9YX3R · 13 KB · txt
-- [ ] es · EA Handbook / Scope insensitivity﹕ failing to appreciate the numbers of those who need our help - EA Forum.txt · 1g8pC-jgvEXDp0_MZA3UTu038tKUhc1bx · 13 KB · txt
-- [ ] es · EA Handbook / Global economic inequality - EA Forum.txt · 1vT2mFkoIM9FC4Vy_VCeIlhVipba2qxFq · 13 KB · txt
-- [ ] es · EA Handbook / Health in poor countries problem profile - EA Forum.txt · 1Z_Ydd4mpYpGKTT01f6C9QrnEuPr2HPcT · 13 KB · txt
-- [ ] es · EA Handbook / Biosecurity needs engineers and materials scientists - EA Forum.txt · 1688fY2204OkyXNZ1Erx_KdON1zz5dvyt · 13 KB · txt
-- [ ] es · EA Handbook / The Possibility of an Ongoing Moral Catastrophe (Summary) - EA Forum.txt · 1ZE_FlkNoLUWJcb4Qw18Eq51bAzOkieHY · 15 KB · txt
+- [x] es · EA Handbook / We are in triage every second of every day - EA Forum.txt · 1-vv3BE4-vDZz4zjMSnDUZYV0DgFwklyu · 12 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/We are in triage every second of every day - EA Forum.txt`)
+- [x] es · EA Handbook / Four Ideas You Already Agree With - EA Forum.txt · 1soCVnTB3D6k6jl1Yy5gAug0VYVG9YX3R · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Four Ideas You Already Agree With - EA Forum.txt`)
+- [x] es · EA Handbook / Scope insensitivity﹕ failing to appreciate the numbers of those who need our help - EA Forum.txt · 1g8pC-jgvEXDp0_MZA3UTu038tKUhc1bx · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Scope insensitivity﹕ failing to appreciate the numbers of those who need our help - EA Forum.txt`)
+- [x] es · EA Handbook / Global economic inequality - EA Forum.txt · 1vT2mFkoIM9FC4Vy_VCeIlhVipba2qxFq · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Global economic inequality - EA Forum.txt`)
+- [x] es · EA Handbook / Health in poor countries problem profile - EA Forum.txt · 1Z_Ydd4mpYpGKTT01f6C9QrnEuPr2HPcT · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Health in poor countries problem profile - EA Forum.txt`)
+- [x] es · EA Handbook / Biosecurity needs engineers and materials scientists - EA Forum.txt · 1688fY2204OkyXNZ1Erx_KdON1zz5dvyt · 13 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/Biosecurity needs engineers and materials scientists - EA Forum.txt`)
+- [x] es · EA Handbook / The Possibility of an Ongoing Moral Catastrophe (Summary) - EA Forum.txt · 1ZE_FlkNoLUWJcb4Qw18Eq51bAzOkieHY · 15 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/The Possibility of an Ongoing Moral Catastrophe (Summary) - EA Forum.txt`)
 - [ ] es · EA Handbook / Longtermism and animal advocacy - EA Forum.txt · 1SuCKCD43H5mF_xiMZbZJDbszVWFbKDsq · 15 KB · txt
-- [ ] es · EA Handbook / Radical empathy - EA Forum.txt · 150e_XpqBDLyVKDFDZ71UNsYo50SyrC7c · 17 KB · txt
-- [ ] es · EA Handbook / Amy Huang﹕ How students will lead the alternative protein revolution - EA Forum.txt · 19QWRpknvTbt6i5c2dfW1dQRKwXpbSc1b · 20 KB · txt
+- [x] es · EA Handbook / Radical empathy - EA Forum.txt · 150e_XpqBDLyVKDFDZ71UNsYo50SyrC7c · 17 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Radical empathy - EA Forum.txt`)
+- [x] es · EA Handbook / Amy Huang﹕ How students will lead the alternative protein revolution - EA Forum.txt · 19QWRpknvTbt6i5c2dfW1dQRKwXpbSc1b · 20 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/Amy Huang﹕ How students will lead the alternative protein revolution - EA Forum.txt`)
 - [ ] es · EA Handbook / The Moral Imperative Towards Cost-effectiveness - EA Forum.txt · 1Nxdd-WRlfenXPIak7gzDHpQT3bjBIgHo · 21 KB · txt
 - [ ] es · EA Handbook / Introducing LEEP﹕ Lead Exposure Elimination Project - EA Forum.txt · 1KU-FmTfNeoprhSjbzCQQykaGWeGAvrml · 22 KB · txt
-- [ ] es · EA Handbook / Why I find longtermism hard, and what keeps me motivated - EA Forum.txt · 1-eDQc6tDwK_nuSml3_b-XbcKg8URrbOa · 24 KB · txt
-- [ ] es · EA Handbook / On Caring - EA Forum.txt · 1INxNqxet1bS4Q20qsWpVH9HYRBAH554O · 25 KB · txt
-- [ ] es · EA Handbook / Preventing an AI-related catastrophe - Problem profile - EA Forum.txt · 1nCBivkuu9YHW1XLcCe6Su8-qNWH2gLVN · 26 KB · txt
+- [x] es · EA Handbook / Why I find longtermism hard, and what keeps me motivated - EA Forum.txt · 1-eDQc6tDwK_nuSml3_b-XbcKg8URrbOa · 24 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Why I find longtermism hard, and what keeps me motivated - EA Forum.txt`)
+- [x] es · EA Handbook / On Caring - EA Forum.txt · 1INxNqxet1bS4Q20qsWpVH9HYRBAH554O · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/On Caring - EA Forum.txt`)
+- [x] es · EA Handbook / Preventing an AI-related catastrophe - Problem profile - EA Forum.txt · 1nCBivkuu9YHW1XLcCe6Su8-qNWH2gLVN · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Preventing an AI-related catastrophe - Problem profile - EA Forum.txt`)
 - [ ] es · EA Handbook / You have more than one goal, and that_s fine - EA Forum.txt · 1jzhb-usjjbY_JFEnQWUXldKURgUij7Jg · 31 KB · txt
-- [ ] es · EA Handbook / Concrete Biosecurity Projects (some of which could be big) - EA Forum.txt · 1mpEqgkyS4B6jPHTAlV0bC1K6hbODTXpA · 31 KB · txt
+- [x] es · EA Handbook / Concrete Biosecurity Projects (some of which could be big) - EA Forum.txt · 1mpEqgkyS4B6jPHTAlV0bC1K6hbODTXpA · 31 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Concrete Biosecurity Projects (some of which could be big) - EA Forum.txt`)
 - [ ] es · EA Handbook / A framework for comparing global problems in terms of expected impact - EA Forum.txt · 126jp8QbP2FH4zpw8gFIz24Of5AJ1FTye · 33 KB · txt
-- [ ] es · EA Handbook / Why AI alignment could be hard with modern deep learning - EA Forum.txt · 1d79Yi9KDMFm-Iq5UKZuO18mYYN8f0jeV · 35 KB · txt
-- [ ] es · EA Handbook / Why s-risks are the worst existential risks, and how to prevent them - EA Forum.txt · 1ctaPsitget6tvP-2MHD-g2RSAvVG2_sC · 38 KB · txt
-- [ ] es · EA Handbook / South Asian Air Quality Cause Investigation - EA Forum.txt · 1LkC6Xzg28TjdKRr_-M0NPfCCXbt7sHtT · 39 KB · txt
+- [x] es · EA Handbook / Why AI alignment could be hard with modern deep learning - EA Forum.txt · 1d79Yi9KDMFm-Iq5UKZuO18mYYN8f0jeV · 35 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/Why AI alignment could be hard with modern deep learning - EA Forum.txt`)
+- [x] es · EA Handbook / Why s-risks are the worst existential risks, and how to prevent them - EA Forum.txt · 1ctaPsitget6tvP-2MHD-g2RSAvVG2_sC · 38 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/Why s-risks are the worst existential risks, and how to prevent them - EA Forum.txt`)
+- [x] es · EA Handbook / South Asian Air Quality Cause Investigation - EA Forum.txt · 1LkC6Xzg28TjdKRr_-M0NPfCCXbt7sHtT · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/South Asian Air Quality Cause Investigation - EA Forum.txt`)
 - [ ] es · EA Handbook / Hits-based Giving - EA Forum.txt · 1Mc7K3CNd_xOSPCoru2EowNCjzC74cEJ0 · 40 KB · txt
-- [ ] es · EA Handbook / Introduction to Effective Altruism - EA Forum.txt · 19oMZtx9PsP6MDCt8ELUdB-42USYpuVHC · 42 KB · txt
+- [x] es · EA Handbook / Introduction to Effective Altruism - EA Forum.txt · 19oMZtx9PsP6MDCt8ELUdB-42USYpuVHC · 42 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/Introduction to Effective Altruism - EA Forum.txt`)
 - [ ] es · EA Handbook / This Can_t Go On - EA Forum.txt · 1KXaBGguSBwAYJEnxE6RsSWI-DmW65851 · 44 KB · txt
 - [ ] es · EA Handbook / Notes on Effective Altruism - EA Forum.txt · 1cH1MvB-xeql4GQ236UmiFao1QHIOzaH7 · 48 KB · txt
 - [ ] es · EA Handbook / What We Owe the Future, Chapter 1 - EA Forum.txt · 1MZYenxVeF0x1cKTQmzRN_XMKLfnoWvTv · 52 KB · txt
@@ -145,10 +145,10 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · 80000 Hours / 80,000 Hours Mentioned in TED - 80,000 Hours.txt · 1HE0JxqdKukLTv0Qk7rAsjL6ihbIN441n · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · 80000 Hours / Opportunity to intern with 80,000 Hours - 80,000 Hours.txt · 1G4QziXEPe-urBqNJaY6SlTFWJ9IEj5Dq · 2 KB · txt · under 2 KB: empty page or stub
 - [-] es · 80000 Hours / Our Worst Subjects - 80,000 Hours.txt · 1CQgHWtyvoSmDgbimH-jjTttsLWJVH8tJ · 2 KB · txt · under 2 KB: empty page or stub
-- [ ] es · 80000 Hours / 13.txt · 1WmBz2Zdg_d1CebFPlWj6L4dUt5eXfwuo · 2 KB · txt
-- [ ] es · 80000 Hours / 80,000 Hours is hiring﹕ careers analyst job available - 80,000 Hours.txt · 1mygxp4fcRBrfghm5G1WfdjUS0FIbH-dM · 3 KB · txt
-- [ ] es · 80000 Hours / Guide to effective holiday giving in 2017 - 80,000 Hours.txt · 1wMY4bMmz9TnVnKomP8pQdu7OWxNjZZvg · 3 KB · txt
-- [ ] es · 80000 Hours / Systemic change becomes non-systemic change and vice versa - 80,000 Hours.txt · 12cA6IqWCGYxzOgGWN2C_0WMEtND-ZhWF · 3 KB · txt
+- [x] es · 80000 Hours / 13.txt · 1WmBz2Zdg_d1CebFPlWj6L4dUt5eXfwuo · 2 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/13.txt`)
+- [x] es · 80000 Hours / 80,000 Hours is hiring﹕ careers analyst job available - 80,000 Hours.txt · 1mygxp4fcRBrfghm5G1WfdjUS0FIbH-dM · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/80,000 Hours is hiring﹕ careers analyst job available - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Guide to effective holiday giving in 2017 - 80,000 Hours.txt · 1wMY4bMmz9TnVnKomP8pQdu7OWxNjZZvg · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Guide to effective holiday giving in 2017 - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / Systemic change becomes non-systemic change and vice versa - 80,000 Hours.txt · 12cA6IqWCGYxzOgGWN2C_0WMEtND-ZhWF · 3 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/Systemic change becomes non-systemic change and vice versa - 80,000 Hours.txt`)
 - [ ] es · 80000 Hours / 4 reasons working at a foundation is better than you think - 80,000 Hours.txt · 1BfJgvwXR3vsWNhCLHUCD7kxiYPg9vgCW · 3 KB · txt
 - [ ] es · 80000 Hours / Heuristics for a good life - 80,000 Hours.txt · 1IOEXp9ByBU1WDNrF1OvENHE_lWH4GlO0 · 3 KB · txt
 - [ ] es · 80000 Hours / Non-technical roles in leading AI labs - Career review.txt · 18TaNg-c4NeRGRDtwRhW8tstNP4tPrsZA · 3 KB · txt
