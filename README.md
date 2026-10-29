@@ -851,6 +851,7 @@ Click a title's file link to download that EPUB. All files open in any e-reader.
 | **2013-09-19-scientific-freud-** | Slate Star Codex and ACX | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/2013-09-19-scientific-freud-.txt) · [English TXT](English%2C%20Original/archive/2013-09-19-scientific-freud-.txt) |
 | **2013-12-01-links-for-december-** | Slate Star Codex and ACX | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/2013-12-01-links-for-december-.txt) · [English TXT](English%2C%20Original/archive/2013-12-01-links-for-december-.txt) |
 | **2013-06-11-medical-and-psychological-studies-for-june-** | Slate Star Codex and ACX | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/2013-06-11-medical-and-psychological-studies-for-june-.txt) · [English TXT](English%2C%20Original/archive/2013-06-11-medical-and-psychological-studies-for-june-.txt) |
+| **2013-08-29-fake-euthanasia-statistics-** | Slate Star Codex and ACX | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/2013-08-29-fake-euthanasia-statistics-.txt) · [English TXT](English%2C%20Original/archive/2013-08-29-fake-euthanasia-statistics-.txt) |
 | **A Rationalist's Tale** (LessWrong post) | Luke Muehlhauser (lukeprog) | Spanish | [Spanish EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## How they were made and how good they are

@@ -1078,7 +1078,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Slate Star Codex and ACX / 2014-01-12-a-response-to-apophemi-on-triggers-.txt · 1hzyB1NWuw8cqygqvkcDIRMhIxf8pa94d · 43 KB · txt
 - [x] es · Slate Star Codex and ACX / 2013-12-01-links-for-december-.txt · 17zxJe70dKNiIoMLyS4rXB0tIK6GBzdpR · 46 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-12-01-links-for-december-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-11-medical-and-psychological-studies-for-june-.txt · 153nALYcsVAhFmLey0iUEYxRUfRTaal-T · 47 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-06-11-medical-and-psychological-studies-for-june-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-08-29-fake-euthanasia-statistics-.txt · 1cngbmMnPns-fBptTMJ_4WKguqiMPjASk · 47 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-08-29-fake-euthanasia-statistics-.txt · 1cngbmMnPns-fBptTMJ_4WKguqiMPjASk · 47 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-08-29-fake-euthanasia-statistics-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-09-25-the-trend-evaluation-of-all-values-.txt · 1T0dBn6BH-vxYx2GNPobLzyL4JFGrlc_- · 47 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-06-25-nature-is-not-a-slate-its-a-series-of-levers-.txt · 1XpvhqcKeozaDlgOzCtsZrThV5kEp4l_f · 50 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-07-25-i-myself-am-a-scientismist-.txt · 1-bLS-oPZfEPqWP0AtrLKBMZuwuTcOAbM · 50 KB · txt

@@ -851,6 +851,7 @@
 | **2013-09-19-scientific-freud-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-09-19-scientific-freud-.txt) · [英语 TXT](English%2C%20Original/archive/2013-09-19-scientific-freud-.txt) |
 | **2013-12-01-links-for-december-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-12-01-links-for-december-.txt) · [英语 TXT](English%2C%20Original/archive/2013-12-01-links-for-december-.txt) |
 | **2013-06-11-medical-and-psychological-studies-for-june-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-06-11-medical-and-psychological-studies-for-june-.txt) · [英语 TXT](English%2C%20Original/archive/2013-06-11-medical-and-psychological-studies-for-june-.txt) |
+| **2013-08-29-fake-euthanasia-statistics-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-08-29-fake-euthanasia-statistics-.txt) · [英语 TXT](English%2C%20Original/archive/2013-08-29-fake-euthanasia-statistics-.txt) |
 | **A Rationalist's Tale**（LessWrong 文章） | Luke Muehlhauser (lukeprog) | 西班牙语 | [西班牙语 EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## 制作方式与质量
