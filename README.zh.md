@@ -776,6 +776,8 @@
 | **EA Forum top 1600ish posts 454** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20454.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20454.txt) |
 | **EA Forum top 1600ish posts 449** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20449.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20449.txt) |
 | **EA Forum top 1600ish posts 496** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20496.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20496.txt) |
+| **EA Forum top 1600ish posts 615** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20615.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20615.txt) |
+| **EA Forum top 1600ish posts 661** | EA Forum top 1600ish posts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20661.txt) · [英语 TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20661.txt) |
 | **A Rationalist's Tale**（LessWrong 文章） | Luke Muehlhauser (lukeprog) | 西班牙语 | [西班牙语 EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## 制作方式与质量

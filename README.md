@@ -776,6 +776,8 @@ Click a title's file link to download that EPUB. All files open in any e-reader.
 | **EA Forum top 1600ish posts 454** | EA Forum top 1600ish posts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20454.txt) · [English TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20454.txt) |
 | **EA Forum top 1600ish posts 449** | EA Forum top 1600ish posts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20449.txt) · [English TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20449.txt) |
 | **EA Forum top 1600ish posts 496** | EA Forum top 1600ish posts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20496.txt) · [English TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20496.txt) |
+| **EA Forum top 1600ish posts 615** | EA Forum top 1600ish posts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20615.txt) · [English TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20615.txt) |
+| **EA Forum top 1600ish posts 661** | EA Forum top 1600ish posts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/EA%20Forum%20top%201600ish%20posts%20661.txt) · [English TXT](English%2C%20Original/archive/EA%20Forum%20top%201600ish%20posts%20661.txt) |
 | **A Rationalist's Tale** (LessWrong post) | Luke Muehlhauser (lukeprog) | Spanish | [Spanish EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## How they were made and how good they are
