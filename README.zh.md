@@ -839,6 +839,7 @@
 | **2013-05-24-going-from-california-with-an-aching-in-my-heart-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt) · [英语 TXT](English%2C%20Original/archive/2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt) |
 | **2013-12-23-we-are-all-msscribe-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-12-23-we-are-all-msscribe-.txt) · [英语 TXT](English%2C%20Original/archive/2013-12-23-we-are-all-msscribe-.txt) |
 | **2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-.txt) · [英语 TXT](English%2C%20Original/archive/2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-.txt) |
+| **2013-04-29-yellow-journalism-in-the-war-on-science-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-04-29-yellow-journalism-in-the-war-on-science-.txt) · [英语 TXT](English%2C%20Original/archive/2013-04-29-yellow-journalism-in-the-war-on-science-.txt) |
 | **A Rationalist's Tale**（LessWrong 文章） | Luke Muehlhauser (lukeprog) | 西班牙语 | [西班牙语 EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## 制作方式与质量

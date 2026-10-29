@@ -839,6 +839,7 @@ Click a title's file link to download that EPUB. All files open in any e-reader.
 | **2013-05-24-going-from-california-with-an-aching-in-my-heart-** | Slate Star Codex and ACX | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt) · [English TXT](English%2C%20Original/archive/2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt) |
 | **2013-12-23-we-are-all-msscribe-** | Slate Star Codex and ACX | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/2013-12-23-we-are-all-msscribe-.txt) · [English TXT](English%2C%20Original/archive/2013-12-23-we-are-all-msscribe-.txt) |
 | **2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-** | Slate Star Codex and ACX | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-.txt) · [English TXT](English%2C%20Original/archive/2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-.txt) |
+| **2013-04-29-yellow-journalism-in-the-war-on-science-** | Slate Star Codex and ACX | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/2013-04-29-yellow-journalism-in-the-war-on-science-.txt) · [English TXT](English%2C%20Original/archive/2013-04-29-yellow-journalism-in-the-war-on-science-.txt) |
 | **A Rationalist's Tale** (LessWrong post) | Luke Muehlhauser (lukeprog) | Spanish | [Spanish EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## How they were made and how good they are

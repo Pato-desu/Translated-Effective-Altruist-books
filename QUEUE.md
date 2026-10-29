@@ -1066,7 +1066,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Slate Star Codex and ACX / 2013-04-15-things-i-learned-by-spending-five-thousand-years-in-an-alternate-universe-.txt · 1COO1qSzi6jeXU7TslRadJMHoktqq2XQz · 37 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-09-21-the-thin-blue-line-that-stays-bizarrely-horizontal-.txt · 1wfPUE_fKUyItCpvMXAsVIFZ1W-Ko0cL5 · 38 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-08-30-military-strikes-are-an-extremely-cheap-way-to-help-foreigners-.txt · 1p2_lchNXddw-vEBTgEj5LRA-SME5vklr · 38 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-04-29-yellow-journalism-in-the-war-on-science-.txt · 1TlwzckqpCvSAgHrullnHHTCL9e1ExknX · 38 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-04-29-yellow-journalism-in-the-war-on-science-.txt · 1TlwzckqpCvSAgHrullnHHTCL9e1ExknX · 38 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-04-29-yellow-journalism-in-the-war-on-science-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-12-22-public-awareness-campaigns-.txt · 1eVP1yqjyPePZXkbJQYPHKApV8xfjobPD · 39 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-12-28-a-comment-i-posted-on-what-would-jt-do-.txt · 1VgATogEEU2BtJT4F2dc_PXgFLBT5ORCf · 39 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-06-11-lies-damned-lies-and-facebook-part-3-of-.txt · 1A3I_GQLmnL4KVefK5gRESfrjvw4nxOwV · 39 KB · txt
