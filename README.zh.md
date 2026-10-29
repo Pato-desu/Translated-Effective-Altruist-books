@@ -215,6 +215,18 @@
 | **free-legal-services-helpful-or-harmful** | givewell | 英语 | [TXT](English%2C%20Original/archive/free-legal-services-helpful-or-harmful.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **why-we-should-expect-good-giving-to-be-hard** | givewell | 英语 | [TXT](English%2C%20Original/archive/why-we-should-expect-good-giving-to-be-hard.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **recent-board-meeting-on-givewells-evolution** | givewell | 英语 | [TXT](English%2C%20Original/archive/recent-board-meeting-on-givewells-evolution.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **self-evaluation-givewell-as-a-donor-resource-3** | givewell | 英语 | [TXT](English%2C%20Original/archive/self-evaluation-givewell-as-a-donor-resource-3.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **needed-from-major-funders-more-great-organizations** | givewell | 英语 | [TXT](English%2C%20Original/archive/needed-from-major-funders-more-great-organizations.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **helping-farmers-is-harder-than-youve-heard** | givewell | 英语 | [TXT](English%2C%20Original/archive/helping-farmers-is-harder-than-youve-heard.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **microfinances-failure-to-reach-the-poorest** | givewell | 英语 | [TXT](English%2C%20Original/archive/microfinances-failure-to-reach-the-poorest.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **update-on-against-malaria-foundations-costs** | givewell | 英语 | [TXT](English%2C%20Original/archive/update-on-against-malaria-foundations-costs.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **thoughts-from-dharavi-tour** | givewell | 英语 | [TXT](English%2C%20Original/archive/thoughts-from-dharavi-tour.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewell-labs-our-criteria-for-giving-opportunities** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewell-labs-our-criteria-for-giving-opportunities.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **who-needs-in-kind-donations-more-the-recipients-or-the-givers** | givewell | 英语 | [TXT](English%2C%20Original/archive/who-needs-in-kind-donations-more-the-recipients-or-the-givers.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **top-charities-for-holiday-season-2011-against-malaria-foundation-and-schistosomiasis-control-initiative** | givewell | 英语 | [TXT](English%2C%20Original/archive/top-charities-for-holiday-season-2011-against-malaria-foundation-and-schistosomiasis-control-initiative.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewells-plan-for-2011-specifics-of-research** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewells-plan-for-2011-specifics-of-research.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **why-i-didnt-give-to-the-schistosomiasis-control-initiative-last-year** | givewell | 英语 | [TXT](English%2C%20Original/archive/why-i-didnt-give-to-the-schistosomiasis-control-initiative-last-year.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **microfinance-interest-rates** | givewell | 英语 | [TXT](English%2C%20Original/archive/microfinance-interest-rates.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -409,6 +421,18 @@
 | **free-legal-services-helpful-or-harmful** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/free-legal-services-helpful-or-harmful.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **why-we-should-expect-good-giving-to-be-hard** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/why-we-should-expect-good-giving-to-be-hard.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **recent-board-meeting-on-givewells-evolution** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/recent-board-meeting-on-givewells-evolution.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **self-evaluation-givewell-as-a-donor-resource-3** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/self-evaluation-givewell-as-a-donor-resource-3.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **needed-from-major-funders-more-great-organizations** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/needed-from-major-funders-more-great-organizations.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **helping-farmers-is-harder-than-youve-heard** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/helping-farmers-is-harder-than-youve-heard.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **microfinances-failure-to-reach-the-poorest** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/microfinances-failure-to-reach-the-poorest.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **update-on-against-malaria-foundations-costs** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/update-on-against-malaria-foundations-costs.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **thoughts-from-dharavi-tour** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/thoughts-from-dharavi-tour.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewell-labs-our-criteria-for-giving-opportunities** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewell-labs-our-criteria-for-giving-opportunities.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **who-needs-in-kind-donations-more-the-recipients-or-the-givers** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/who-needs-in-kind-donations-more-the-recipients-or-the-givers.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **top-charities-for-holiday-season-2011-against-malaria-foundation-and-schistosomiasis-control-initiative** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/top-charities-for-holiday-season-2011-against-malaria-foundation-and-schistosomiasis-control-initiative.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewells-plan-for-2011-specifics-of-research** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-plan-for-2011-specifics-of-research.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **why-i-didnt-give-to-the-schistosomiasis-control-initiative-last-year** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/why-i-didnt-give-to-the-schistosomiasis-control-initiative-last-year.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **microfinance-interest-rates** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/microfinance-interest-rates.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
