@@ -823,6 +823,8 @@ Haz clic en el enlace del archivo para descargar ese EPUB. Todos se abren en cua
 | **2014-01-28-predictions-for-2014-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2014-01-28-predictions-for-2014-.txt) · [Inglés TXT](English%2C%20Original/archive/2014-01-28-predictions-for-2014-.txt) |
 | **2013-05-04-selection-bias-and-atheist-stereotypes-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2013-05-04-selection-bias-and-atheist-stereotypes-.txt) · [Inglés TXT](English%2C%20Original/archive/2013-05-04-selection-bias-and-atheist-stereotypes-.txt) |
 | **2013-07-09-i-atent-dead-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2013-07-09-i-atent-dead-.txt) · [Inglés TXT](English%2C%20Original/archive/2013-07-09-i-atent-dead-.txt) |
+| **2013-04-30-utility-weight-results-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2013-04-30-utility-weight-results-.txt) · [Inglés TXT](English%2C%20Original/archive/2013-04-30-utility-weight-results-.txt) |
+| **2013-05-11-raikoth-symbolic-beads-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2013-05-11-raikoth-symbolic-beads-.txt) · [Inglés TXT](English%2C%20Original/archive/2013-05-11-raikoth-symbolic-beads-.txt) |
 | **A Rationalist's Tale** (entrada de LessWrong) | Luke Muehlhauser (lukeprog) | Español | [Español EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## Cómo se hicieron y qué calidad tienen
