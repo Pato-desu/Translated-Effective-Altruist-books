@@ -1053,15 +1053,15 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt · 1j2d0p_XYwc97bVzR65R8ZJHdix5Sd9Xq · 30 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-02-22-dungeons-and-discourse-third-edition-the-dialectic-continues-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-03-28-thank-you-for-doing-something-ambiguously-between-smoking-and-not-smoking-.txt · 1-fe0yNI7gwT396mobVTDNrjF2GV2ozqp · 30 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/2013-03-28-thank-you-for-doing-something-ambiguously-between-smoking-and-not-smoking-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-09-30-links-for-octember-.txt · 1y-qhNzkaYDfnBkLnna09Kto_s70wHkn8 · 30 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-09-30-links-for-octember-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-07-29-links-for-july-.txt · 1GVSiYCSxuxCqc5atueKNNUB__H7kCvV_ · 31 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-07-29-links-for-july-.txt · 1GVSiYCSxuxCqc5atueKNNUB__H7kCvV_ · 31 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-07-29-links-for-july-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-12-13-more-links-for-december-.txt · 15GtgYTAL9RbqJy3QTMFR17N0PWslGfkK · 31 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-12-13-more-links-for-december-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-11-08-lies-damned-lies-and-facebook-part-4-of-.txt · 1aALx7PBc-QcPuvp9ZJfXkCuT8mOXMQx4 · 32 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-11-08-lies-damned-lies-and-facebook-part-4-of-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-04-links-for-june-.txt · 10JdAoLnDpesyGp98p7Z-iF1cEKNQiHbT · 32 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-06-04-links-for-june-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-05-31-hansonian-optimism-.txt · 1Zy2l7xkJnSPcAlObOLI7mL6_gPNVGCv_ · 32 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-05-31-hansonian-optimism-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt · 1GutzYJ7CUlDY2dxtsVx7YZfqBdGwc_9t · 33 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt · 1GutzYJ7CUlDY2dxtsVx7YZfqBdGwc_9t · 33 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-09-18-inefficient-hot-dogs-.txt · 1_PVwU3-Nue1VAM8VC44HbWshgyN_vttE · 34 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-09-18-inefficient-hot-dogs-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-06-14-the-virtue-of-silence-.txt · 1qvn_dPckotdk5DGQCPYTjkLKFZhVy6Sq · 34 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-12-23-we-are-all-msscribe-.txt · 1CHyA3ZGRjB9-lPUBc8ZnK42dHroFLfAG · 36 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-12-23-we-are-all-msscribe-.txt · 1CHyA3ZGRjB9-lPUBc8ZnK42dHroFLfAG · 36 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-12-23-we-are-all-msscribe-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-.txt · 1ZLpzE64WIsM5qGPeviSim99A46WpN0dX · 37 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-04-15-things-i-learned-by-spending-five-thousand-years-in-an-alternate-universe-.txt · 1COO1qSzi6jeXU7TslRadJMHoktqq2XQz · 37 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-09-21-the-thin-blue-line-that-stays-bizarrely-horizontal-.txt · 1wfPUE_fKUyItCpvMXAsVIFZ1W-Ko0cL5 · 38 KB · txt

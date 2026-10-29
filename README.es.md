@@ -835,6 +835,9 @@ Haz clic en el enlace del archivo para descargar ese EPUB. Todos se abren en cua
 | **2013-06-04-links-for-june-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2013-06-04-links-for-june-.txt) · [Inglés TXT](English%2C%20Original/archive/2013-06-04-links-for-june-.txt) |
 | **2013-05-31-hansonian-optimism-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2013-05-31-hansonian-optimism-.txt) · [Inglés TXT](English%2C%20Original/archive/2013-05-31-hansonian-optimism-.txt) |
 | **2013-09-18-inefficient-hot-dogs-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2013-09-18-inefficient-hot-dogs-.txt) · [Inglés TXT](English%2C%20Original/archive/2013-09-18-inefficient-hot-dogs-.txt) |
+| **2013-07-29-links-for-july-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2013-07-29-links-for-july-.txt) · [Inglés TXT](English%2C%20Original/archive/2013-07-29-links-for-july-.txt) |
+| **2013-05-24-going-from-california-with-an-aching-in-my-heart-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt) · [Inglés TXT](English%2C%20Original/archive/2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt) |
+| **2013-12-23-we-are-all-msscribe-** | Slate Star Codex and ACX | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2013-12-23-we-are-all-msscribe-.txt) · [Inglés TXT](English%2C%20Original/archive/2013-12-23-we-are-all-msscribe-.txt) |
 | **A Rationalist's Tale** (entrada de LessWrong) | Luke Muehlhauser (lukeprog) | Español | [Español EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## Cómo se hicieron y qué calidad tienen
