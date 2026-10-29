@@ -461,6 +461,42 @@
 | **Open Philanthropy 15** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Open%20Philanthropy%2015.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
 | **Open Philanthropy 10** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Open%20Philanthropy%2010.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
 | **Open Philanthropy Project Update: Global Catastrophic Risks - Open Philanthropy** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Open%20Philanthropy%20Project%20Update%EF%B9%95%20Global%20Catastrophic%20Risks%20-%20Open%20Philanthropy.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **think-before-you-give-a-new-podcast-with-elie-hassenfeld-and-saundra-schimmelpfenig** | givewell | 英语 | [TXT](English%2C%20Original/archive/think-before-you-give-a-new-podcast-with-elie-hassenfeld-and-saundra-schimmelpfenig.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **futility-of-standardized-metrics-an-example** | givewell | 英语 | [TXT](English%2C%20Original/archive/futility-of-standardized-metrics-an-example.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **what-live-below-line-did-ben-clifford** | gwwc | 英语 | [TXT](English%2C%20Original/archive/what-live-below-line-did-ben-clifford.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-way-it-was** | gwwc | 英语 | [TXT](English%2C%20Original/archive/the-way-it-was.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **80000-hours-seeking-head-research-2** | gwwc | 英语 | [TXT](English%2C%20Original/archive/80000-hours-seeking-head-research-2.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **giving-what-we-can-seeking-director-research** | gwwc | 英语 | [TXT](English%2C%20Original/archive/giving-what-we-can-seeking-director-research.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **giving-what-we-can-seeking-director-communications** | gwwc | 英语 | [TXT](English%2C%20Original/archive/giving-what-we-can-seeking-director-communications.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **running-sci-support-new-journey** | gwwc | 英语 | [TXT](English%2C%20Original/archive/running-sci-support-new-journey.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **failures-foreign-aid-and-some-potential-fixes-part-1** | gwwc | 英语 | [TXT](English%2C%20Original/archive/failures-foreign-aid-and-some-potential-fixes-part-1.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **what-weve-been-reading** | gwwc | 英语 | [TXT](English%2C%20Original/archive/what-weve-been-reading.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **can-we-evaluate-political-advocacy** | gwwc | 英语 | [TXT](English%2C%20Original/archive/can-we-evaluate-political-advocacy.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **how-do-extremely-poor-live** | gwwc | 英语 | [TXT](English%2C%20Original/archive/how-do-extremely-poor-live.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **our-research-goals-for-the-next-few-months** | gwwc | 英语 | [TXT](English%2C%20Original/archive/our-research-goals-for-the-next-few-months.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **eight-ways-you-can-use-your-time-improve-world** | gwwc | 英语 | [TXT](English%2C%20Original/archive/eight-ways-you-can-use-your-time-improve-world.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **evidence-action-in-last-quarter-2014** | gwwc | 英语 | [TXT](English%2C%20Original/archive/evidence-action-in-last-quarter-2014.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **dispensers-for-safe-water** | gwwc | 英语 | [TXT](English%2C%20Original/archive/dispensers-for-safe-water.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **endgame-polio** | gwwc | 英语 | [TXT](English%2C%20Original/archive/endgame-polio.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **some-questions-cognitive-benefits-deworming** | gwwc | 英语 | [TXT](English%2C%20Original/archive/some-questions-cognitive-benefits-deworming.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **without-kind-work-we-could-make-fantastically-wrong-predictions-interview-eva-vivalt** | gwwc | 英语 | [TXT](English%2C%20Original/archive/without-kind-work-we-could-make-fantastically-wrong-predictions-interview-eva-vivalt.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **giving-games-an-interview-with-jon-behar** | gwwc | 英语 | [TXT](English%2C%20Original/archive/giving-games-an-interview-with-jon-behar.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **look-capital-flight-developing-world** | gwwc | 英语 | [TXT](English%2C%20Original/archive/look-capital-flight-developing-world.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **neglected-tropical-diseases-are-they-cost-effective-to-treat** | gwwc | 英语 | [TXT](English%2C%20Original/archive/neglected-tropical-diseases-are-they-cost-effective-to-treat.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **real-world-evaluations-randomising-on-a-national-scale** | gwwc | 英语 | [TXT](English%2C%20Original/archive/real-world-evaluations-randomising-on-a-national-scale.txt) | EA Archive（gwwc）中的英文原文（文本），西班牙语译本的来源。 |
+| **History of Philanthropy Case Study: Clinton Health Access Initiative’s Role in Global Price Drops for Antiretroviral Drugs - Open Philanthropy** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/History%20of%20Philanthropy%20Case%20Study%EF%B9%95%20Clinton%20Health%20Access%20Initiative%E2%80%99s%20Role%20in%20Global%20Price%20Drops%20for%20Antiretroviral%20Drugs%20-%20Open%20Philanthropy.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **Narrowing down U.S. Policy Areas - Open Philanthropy** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Narrowing%20down%20U.S.%20Policy%20Areas%20-%20Open%20Philanthropy.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **Science Policy and Infrastructure - Open Philanthropy** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Science%20Policy%20and%20Infrastructure%20-%20Open%20Philanthropy.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **Challenges of Transparency - Open Philanthropy** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Challenges%20of%20Transparency%20-%20Open%20Philanthropy.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **Open Philanthropy 8** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Open%20Philanthropy%208.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **Broadband Policy - Open Philanthropy** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Broadband%20Policy%20-%20Open%20Philanthropy.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **Open Philanthropy 16** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Open%20Philanthropy%2016.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **Suggestions for Individual Donors from Open Philanthropy Project Staff - Open Philanthropy** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Suggestions%20for%20Individual%20Donors%20from%20Open%20Philanthropy%20Project%20Staff%20-%20Open%20Philanthropy.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **Attendance of Selective Colleges amongst High-Performing, Low-Income Students - Open Philanthropy** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Attendance%20of%20Selective%20Colleges%20amongst%20High-Performing%2C%20Low-Income%20Students%20-%20Open%20Philanthropy.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **Alcohol Taxation - Open Philanthropy** | Open Philanthropy | 英语 | [TXT](English%2C%20Original/archive/Alcohol%20Taxation%20-%20Open%20Philanthropy.txt) | EA Archive（Open Philanthropy）中的英文原文（文本），西班牙语译本的来源。 |
+| **A High-level Review of our Thoughts on Interventions** | charity entrepreneurship | 英语 | [TXT](English%2C%20Original/archive/A%20High-level%20Review%20of%20our%20Thoughts%20on%20Interventions.txt) | EA Archive（charity entrepreneurship）中的英文原文（文本），西班牙语译本的来源。 |
+| **What people overvalue when hiring** | charity entrepreneurship | 英语 | [TXT](English%2C%20Original/archive/What%20people%20overvalue%20when%20hiring.txt) | EA Archive（charity entrepreneurship）中的英文原文（文本），西班牙语译本的来源。 |
+| **Progress update and prioritization change** | charity entrepreneurship | 英语 | [TXT](English%2C%20Original/archive/Progress%20update%20and%20prioritization%20change.txt) | EA Archive（charity entrepreneurship）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -901,6 +937,42 @@
 | **Open Philanthropy 15** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Open%20Philanthropy%2015.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Open Philanthropy 10** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Open%20Philanthropy%2010.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Open Philanthropy Project Update: Global Catastrophic Risks - Open Philanthropy** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Open%20Philanthropy%20Project%20Update%EF%B9%95%20Global%20Catastrophic%20Risks%20-%20Open%20Philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **think-before-you-give-a-new-podcast-with-elie-hassenfeld-and-saundra-schimmelpfenig** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/think-before-you-give-a-new-podcast-with-elie-hassenfeld-and-saundra-schimmelpfenig.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **futility-of-standardized-metrics-an-example** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/futility-of-standardized-metrics-an-example.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **what-live-below-line-did-ben-clifford** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/what-live-below-line-did-ben-clifford.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-way-it-was** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-way-it-was.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **80000-hours-seeking-head-research-2** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/80000-hours-seeking-head-research-2.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **giving-what-we-can-seeking-director-research** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/giving-what-we-can-seeking-director-research.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **giving-what-we-can-seeking-director-communications** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/giving-what-we-can-seeking-director-communications.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **running-sci-support-new-journey** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/running-sci-support-new-journey.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **failures-foreign-aid-and-some-potential-fixes-part-1** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/failures-foreign-aid-and-some-potential-fixes-part-1.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **what-weve-been-reading** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/what-weve-been-reading.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **can-we-evaluate-political-advocacy** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/can-we-evaluate-political-advocacy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **how-do-extremely-poor-live** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-do-extremely-poor-live.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **our-research-goals-for-the-next-few-months** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/our-research-goals-for-the-next-few-months.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **eight-ways-you-can-use-your-time-improve-world** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/eight-ways-you-can-use-your-time-improve-world.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **evidence-action-in-last-quarter-2014** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/evidence-action-in-last-quarter-2014.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **dispensers-for-safe-water** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/dispensers-for-safe-water.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **endgame-polio** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/endgame-polio.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **some-questions-cognitive-benefits-deworming** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/some-questions-cognitive-benefits-deworming.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **without-kind-work-we-could-make-fantastically-wrong-predictions-interview-eva-vivalt** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/without-kind-work-we-could-make-fantastically-wrong-predictions-interview-eva-vivalt.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **giving-games-an-interview-with-jon-behar** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/giving-games-an-interview-with-jon-behar.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **look-capital-flight-developing-world** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/look-capital-flight-developing-world.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **neglected-tropical-diseases-are-they-cost-effective-to-treat** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/neglected-tropical-diseases-are-they-cost-effective-to-treat.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **real-world-evaluations-randomising-on-a-national-scale** | gwwc | 西班牙语 | [TXT](Espa%C3%B1ol/archive/real-world-evaluations-randomising-on-a-national-scale.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **History of Philanthropy Case Study: Clinton Health Access Initiative’s Role in Global Price Drops for Antiretroviral Drugs - Open Philanthropy** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/History%20of%20Philanthropy%20Case%20Study%EF%B9%95%20Clinton%20Health%20Access%20Initiative%E2%80%99s%20Role%20in%20Global%20Price%20Drops%20for%20Antiretroviral%20Drugs%20-%20Open%20Philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Narrowing down U.S. Policy Areas - Open Philanthropy** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Narrowing%20down%20U.S.%20Policy%20Areas%20-%20Open%20Philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Science Policy and Infrastructure - Open Philanthropy** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Science%20Policy%20and%20Infrastructure%20-%20Open%20Philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Challenges of Transparency - Open Philanthropy** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Challenges%20of%20Transparency%20-%20Open%20Philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Open Philanthropy 8** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Open%20Philanthropy%208.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Broadband Policy - Open Philanthropy** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Broadband%20Policy%20-%20Open%20Philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Open Philanthropy 16** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Open%20Philanthropy%2016.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Suggestions for Individual Donors from Open Philanthropy Project Staff - Open Philanthropy** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Suggestions%20for%20Individual%20Donors%20from%20Open%20Philanthropy%20Project%20Staff%20-%20Open%20Philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Attendance of Selective Colleges amongst High-Performing, Low-Income Students - Open Philanthropy** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Attendance%20of%20Selective%20Colleges%20amongst%20High-Performing%2C%20Low-Income%20Students%20-%20Open%20Philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Alcohol Taxation - Open Philanthropy** | Open Philanthropy | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Alcohol%20Taxation%20-%20Open%20Philanthropy.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **A High-level Review of our Thoughts on Interventions** | charity entrepreneurship | 西班牙语 | [TXT](Espa%C3%B1ol/archive/A%20High-level%20Review%20of%20our%20Thoughts%20on%20Interventions.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **What people overvalue when hiring** | charity entrepreneurship | 西班牙语 | [TXT](Espa%C3%B1ol/archive/What%20people%20overvalue%20when%20hiring.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Progress update and prioritization change** | charity entrepreneurship | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Progress%20update%20and%20prioritization%20change.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
