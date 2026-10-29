@@ -138,6 +138,43 @@
 | **Communication careers - 80,000 Hours** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/Communication%20careers%20-%2080%2C000%20Hours.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
 | **Part 3:No matter your job, here’s 3 evidence-basedways anyone can have a real impactBy…** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/26.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
 | **All the best advice we could find on how to get a job - 80,000 Hours** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/All%20the%20best%20advice%20we%20could%20find%20on%20how%20to%20get%20a%20job%20-%2080%2C000%20Hours.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **Common investing mistakes in the effective altruism community - 80,000 Hours** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/Common%20investing%20mistakes%20in%20the%20effective%20altruism%20community%20-%2080%2C000%20Hours.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **Part 10:How to make your career planBy Benjamin Todd · Published August 2014 · Last…** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/37.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **80000 Hours 64** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/80000%20Hours%2064.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **80000 Hours 38** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/80000%20Hours%2038.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **80000 Hours 28** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/80000%20Hours%2028.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **80000 Hours 65** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/80000%20Hours%2065.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **Working at effective altruist organisations - Career review** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/Working%20at%20effective%20altruist%20organisations%20-%20Career%20review.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **80000 Hours 36** | 80000 Hours | 英语 | [TXT](English%2C%20Original/archive/80000%20Hours%2036.txt) | EA Archive（80000 Hours）中的英文原文（文本），西班牙语译本的来源。 |
+| **responses-to-blog-comments** | givewell | 英语 | [TXT](English%2C%20Original/archive/responses-to-blog-comments.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **please-take-3-minutes-to-help-us-set-priorities** | givewell | 英语 | [TXT](English%2C%20Original/archive/please-take-3-minutes-to-help-us-set-priorities.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewells-annual-self-evaluation-and-plan-summary** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewells-annual-self-evaluation-and-plan-summary.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **conference-call-to-discuss-givewells-annual-review-and-plan** | givewell | 英语 | [TXT](English%2C%20Original/archive/conference-call-to-discuss-givewells-annual-review-and-plan.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **quick-update-new-way-to-follow-givewells-research-progress** | givewell | 英语 | [TXT](English%2C%20Original/archive/quick-update-new-way-to-follow-givewells-research-progress.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **giving-season-update** | givewell | 英语 | [TXT](English%2C%20Original/archive/giving-season-update.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **alliance-for-effective-social-investing-survey** | givewell | 英语 | [TXT](English%2C%20Original/archive/alliance-for-effective-social-investing-survey.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **if-youre-worried-about-high-interest-rates-you-should-be-worried-about-any-microfinance-institution** | givewell | 英语 | [TXT](English%2C%20Original/archive/if-youre-worried-about-high-interest-rates-you-should-be-worried-about-any-microfinance-institution.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **blog-design** | givewell | 英语 | [TXT](English%2C%20Original/archive/blog-design.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst** | givewell | 英语 | [TXT](English%2C%20Original/archive/joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure** | givewell | 英语 | [TXT](English%2C%20Original/archive/the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **economic-empowerment-grants-awarded** | givewell | 英语 | [TXT](English%2C%20Original/archive/economic-empowerment-grants-awarded.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **engineers-without-borders-earns-notable-distinction** | givewell | 英语 | [TXT](English%2C%20Original/archive/engineers-without-borders-earns-notable-distinction.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **update-on-givewell_E2_80_99s-web-traffic-money-moved-q2-2011** | givewell | 英语 | [TXT](English%2C%20Original/archive/update-on-givewell_E2_80_99s-web-traffic-money-moved-q2-2011.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **disaster-relief-report-published-doctors-without-borders-partners-in-health-and-direct-relief-international-stand-out** | givewell | 英语 | [TXT](English%2C%20Original/archive/disaster-relief-report-published-doctors-without-borders-partners-in-health-and-direct-relief-international-stand-out.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewell-is-aiming-to-have-a-new-1-charity-by-december** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewell-is-aiming-to-have-a-new-1-charity-by-december.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **invest-in-kids** | givewell | 英语 | [TXT](English%2C%20Original/archive/invest-in-kids.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **a-good-response-re-diversion-of-skilled-labor** | givewell | 英语 | [TXT](English%2C%20Original/archive/a-good-response-re-diversion-of-skilled-labor.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **conference-call-discussing-our-top-charities-dec-8-7p-eastern** | givewell | 英语 | [TXT](English%2C%20Original/archive/conference-call-discussing-our-top-charities-dec-8-7p-eastern.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-money-for-good-study** | givewell | 英语 | [TXT](English%2C%20Original/archive/the-money-for-good-study.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **kiva-suspends-partnership-with-large-criticized-partner-lapo** | givewell | 英语 | [TXT](English%2C%20Original/archive/kiva-suspends-partnership-with-large-criticized-partner-lapo.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **update-on-givewells-web-traffic-money-moved-q1-2011** | givewell | 英语 | [TXT](English%2C%20Original/archive/update-on-givewells-web-traffic-money-moved-q1-2011.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **takeaction-guidestar** | givewell | 英语 | [TXT](English%2C%20Original/archive/takeaction-guidestar.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **recent-conversation-with-bill-easterly** | givewell | 英语 | [TXT](English%2C%20Original/archive/recent-conversation-with-bill-easterly.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewell-will-be-moving-to-mumbai-india-for-3-months** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewell-will-be-moving-to-mumbai-india-for-3-months.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **what-it-takes-to-evaluate-impact** | givewell | 英语 | [TXT](English%2C%20Original/archive/what-it-takes-to-evaluate-impact.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **more-on-charity-ratings-and-givewells-mission** | givewell | 英语 | [TXT](English%2C%20Original/archive/more-on-charity-ratings-and-givewells-mission.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **aid-is-not-the-only-thing-that-reduces-poverty** | givewell | 英语 | [TXT](English%2C%20Original/archive/aid-is-not-the-only-thing-that-reduces-poverty.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **how-not-to-be-a-white-in-shining-armor** | givewell | 英语 | [TXT](English%2C%20Original/archive/how-not-to-be-a-white-in-shining-armor.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -255,6 +292,43 @@
 | **Communication careers - 80,000 Hours** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Communication%20careers%20-%2080%2C000%20Hours.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **Part 3:No matter your job, here’s 3 evidence-basedways anyone can have a real impactBy…** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/26.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **All the best advice we could find on how to get a job - 80,000 Hours** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/All%20the%20best%20advice%20we%20could%20find%20on%20how%20to%20get%20a%20job%20-%2080%2C000%20Hours.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Common investing mistakes in the effective altruism community - 80,000 Hours** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Common%20investing%20mistakes%20in%20the%20effective%20altruism%20community%20-%2080%2C000%20Hours.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Part 10:How to make your career planBy Benjamin Todd · Published August 2014 · Last…** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/37.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **80000 Hours 64** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/80000%20Hours%2064.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **80000 Hours 38** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/80000%20Hours%2038.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **80000 Hours 28** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/80000%20Hours%2028.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **80000 Hours 65** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/80000%20Hours%2065.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **Working at effective altruist organisations - Career review** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/Working%20at%20effective%20altruist%20organisations%20-%20Career%20review.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **80000 Hours 36** | 80000 Hours | 西班牙语 | [TXT](Espa%C3%B1ol/archive/80000%20Hours%2036.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **responses-to-blog-comments** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/responses-to-blog-comments.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **please-take-3-minutes-to-help-us-set-priorities** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/please-take-3-minutes-to-help-us-set-priorities.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewells-annual-self-evaluation-and-plan-summary** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-annual-self-evaluation-and-plan-summary.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **conference-call-to-discuss-givewells-annual-review-and-plan** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/conference-call-to-discuss-givewells-annual-review-and-plan.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **quick-update-new-way-to-follow-givewells-research-progress** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/quick-update-new-way-to-follow-givewells-research-progress.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **giving-season-update** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/giving-season-update.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **alliance-for-effective-social-investing-survey** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/alliance-for-effective-social-investing-survey.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **if-youre-worried-about-high-interest-rates-you-should-be-worried-about-any-microfinance-institution** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/if-youre-worried-about-high-interest-rates-you-should-be-worried-about-any-microfinance-institution.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **blog-design** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/blog-design.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **economic-empowerment-grants-awarded** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/economic-empowerment-grants-awarded.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **engineers-without-borders-earns-notable-distinction** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/engineers-without-borders-earns-notable-distinction.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **update-on-givewell_E2_80_99s-web-traffic-money-moved-q2-2011** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/update-on-givewell_E2_80_99s-web-traffic-money-moved-q2-2011.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **disaster-relief-report-published-doctors-without-borders-partners-in-health-and-direct-relief-international-stand-out** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/disaster-relief-report-published-doctors-without-borders-partners-in-health-and-direct-relief-international-stand-out.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewell-is-aiming-to-have-a-new-1-charity-by-december** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewell-is-aiming-to-have-a-new-1-charity-by-december.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **invest-in-kids** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/invest-in-kids.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **a-good-response-re-diversion-of-skilled-labor** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/a-good-response-re-diversion-of-skilled-labor.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **conference-call-discussing-our-top-charities-dec-8-7p-eastern** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/conference-call-discussing-our-top-charities-dec-8-7p-eastern.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-money-for-good-study** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-money-for-good-study.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **kiva-suspends-partnership-with-large-criticized-partner-lapo** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/kiva-suspends-partnership-with-large-criticized-partner-lapo.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **update-on-givewells-web-traffic-money-moved-q1-2011** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/update-on-givewells-web-traffic-money-moved-q1-2011.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **takeaction-guidestar** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/takeaction-guidestar.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **recent-conversation-with-bill-easterly** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/recent-conversation-with-bill-easterly.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewell-will-be-moving-to-mumbai-india-for-3-months** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewell-will-be-moving-to-mumbai-india-for-3-months.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **what-it-takes-to-evaluate-impact** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/what-it-takes-to-evaluate-impact.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **more-on-charity-ratings-and-givewells-mission** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/more-on-charity-ratings-and-givewells-mission.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **aid-is-not-the-only-thing-that-reduces-poverty** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/aid-is-not-the-only-thing-that-reduces-poverty.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **how-not-to-be-a-white-in-shining-armor** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/how-not-to-be-a-white-in-shining-armor.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 

@@ -211,18 +211,18 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 80000 Hours / Communication careers - 80,000 Hours.txt · 1_f8irrn_Qmh_t4q7cp4Qw7mF3hbUJVxU · 22 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Communication careers - 80,000 Hours.txt`)
 - [x] es · 80000 Hours / 26.txt · 1yc0DqVjADAnELAf14-7MrNuWOvOJ2tcI · 22 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/26.txt`)
 - [ ] es · 80000 Hours / 10.txt · 11k7iMz2Ro4H7qWx1D1aKd646L84CZdl4 · 24 KB · txt
-- [ ] es · 80000 Hours / Common investing mistakes in the effective altruism community - 80,000 Hours.txt · 14PRA_AgaGbJROq_mLRMoKoXbBl2wT9YQ · 26 KB · txt
-- [ ] es · 80000 Hours / 37.txt · 1JzZXvnY3Rwwvx1JWG6_XIhfw8ew8pMwc · 26 KB · txt
+- [x] es · 80000 Hours / Common investing mistakes in the effective altruism community - 80,000 Hours.txt · 14PRA_AgaGbJROq_mLRMoKoXbBl2wT9YQ · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/Common investing mistakes in the effective altruism community - 80,000 Hours.txt`)
+- [x] es · 80000 Hours / 37.txt · 1JzZXvnY3Rwwvx1JWG6_XIhfw8ew8pMwc · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/37.txt`)
 - [x] es · 80000 Hours / All the best advice we could find on how to get a job - 80,000 Hours.txt · 1zfJZgWdW90rWmj9t-uUn6ye0wyFwWZS9 · 28 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/All the best advice we could find on how to get a job - 80,000 Hours.txt`)
-- [ ] es · 80000 Hours / 64.txt · 1iAB3cerSyloD7GucFl-7G9l29uslq0Et · 28 KB · txt
-- [ ] es · 80000 Hours / 38.txt · 1V52UHtVpRwXydtrC-YR_TxVGjfw1IqRv · 30 KB · txt
+- [x] es · 80000 Hours / 64.txt · 1iAB3cerSyloD7GucFl-7G9l29uslq0Et · 28 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/80000 Hours 64.txt`)
+- [x] es · 80000 Hours / 38.txt · 1V52UHtVpRwXydtrC-YR_TxVGjfw1IqRv · 30 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/80000 Hours 38.txt`)
 - [ ] es · 80000 Hours / 31.txt · 1s2BtLZ-dOrxkMlFTle-cbqf_ZTRvU7w1 · 33 KB · txt
-- [ ] es · 80000 Hours / 28.txt · 1JDuyHRgmUc0QzDscC5_pHKuxl5-H3u0k · 36 KB · txt
+- [x] es · 80000 Hours / 28.txt · 1JDuyHRgmUc0QzDscC5_pHKuxl5-H3u0k · 36 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/80000 Hours 28.txt`)
 - [ ] es · 80000 Hours / 67.txt · 1aIpNO5Jy-fxVz2-egqA_X0wQJ7kYy1O7 · 40 KB · txt
-- [ ] es · 80000 Hours / 65.txt · 1GFQTaVGaWO5TFCnjOPXzceSRuIaf2zx0 · 44 KB · txt
+- [x] es · 80000 Hours / 65.txt · 1GFQTaVGaWO5TFCnjOPXzceSRuIaf2zx0 · 44 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/80000 Hours 65.txt`)
 - [ ] es · 80000 Hours / Why operations management is one of the biggest needs in effective altruism - 80,000 Hours.txt · 1qMyZ0K_Eo0KsUmVkZZ56ZgmtBZu-YhmY · 47 KB · txt
-- [ ] es · 80000 Hours / Working at effective altruist organisations - Career review.txt · 1l2bA3V3LA4QyBytdLe7-HRJ7LvqVlDjo · 48 KB · txt
-- [ ] es · 80000 Hours / 36.txt · 1Af_94IDeINAVWyLuZ7JyUdJeGskQZbF5 · 50 KB · txt
+- [x] es · 80000 Hours / Working at effective altruist organisations - Career review.txt · 1l2bA3V3LA4QyBytdLe7-HRJ7LvqVlDjo · 48 KB · txt · es done 2026-10-29 (9/9 batches, `Español/archive/Working at effective altruist organisations - Career review.txt`)
+- [x] es · 80000 Hours / 36.txt · 1Af_94IDeINAVWyLuZ7JyUdJeGskQZbF5 · 50 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/80000 Hours 36.txt`)
 - [ ] es · 80000 Hours / 35.txt · 13ia71eilAqolrpZLmrSZwjRRgJdeG8Zd · 55 KB · txt
 - [ ] es · 80000 Hours / 5.txt · 1gIDJRfjemznpWKQ3Twb-4krC9VaIC4Wl · 56 KB · txt
 - [ ] es · 80000 Hours / 80,000 Hours annual review Dec 2016 - 80,000 Hours.txt · 13D3cKWQ0OMa35pa_-LMa_geIHSuiSU5a · 57 KB · txt
@@ -247,46 +247,46 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · 80000 Hours / Toby Ord on the precipice and humanity_s potential futures - 80,000 Hours.txt · 110rSvA6LaBbLq3wAsXpYE40bEniBJmTv · 260 KB · txt
 - [ ] es · 80000 Hours / Sam Bankman-Fried on taking a high-risk approach to crypto and doing good - 80,000 Hours.txt · 1p5AEJPHejpYedvxw9TKPxf2hDPf3mahq · 264 KB · txt
 - [ ] es · 80000 Hours / David Chalmers on the nature and ethics of consciousness - 80,000 Hours.txt · 1opa7OcRjfKO25Jh5yhqMpN0w5Wtf5jpR · 361 KB · txt
-- [ ] es · givewell / responses-to-blog-comments.txt · 1QuvtRoAWXwW4XNbFojxnhFpMqCq6L0oq · 4 KB · txt
-- [ ] es · givewell / please-take-3-minutes-to-help-us-set-priorities.txt · 1DaDC1gCq4Mzh-lY41LhNe3yhuxHlON_7 · 4 KB · txt
-- [ ] es · givewell / givewells-annual-self-evaluation-and-plan-summary.txt · 17KnKI02tCsBLKIQN9m0_gKrZ6KiCzL97 · 5 KB · txt
-- [ ] es · givewell / conference-call-to-discuss-givewells-annual-review-and-plan.txt · 1qxYQz9UDokURNj2qQiiv6S-0sWTSgGqk · 5 KB · txt
-- [ ] es · givewell / quick-update-new-way-to-follow-givewells-research-progress.txt · 1HF4dhmlmjRHghlkNBHx3iM_0RvCua3HP · 5 KB · txt
+- [x] es · givewell / responses-to-blog-comments.txt · 1QuvtRoAWXwW4XNbFojxnhFpMqCq6L0oq · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/responses-to-blog-comments.txt`)
+- [x] es · givewell / please-take-3-minutes-to-help-us-set-priorities.txt · 1DaDC1gCq4Mzh-lY41LhNe3yhuxHlON_7 · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/please-take-3-minutes-to-help-us-set-priorities.txt`)
+- [x] es · givewell / givewells-annual-self-evaluation-and-plan-summary.txt · 17KnKI02tCsBLKIQN9m0_gKrZ6KiCzL97 · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/givewells-annual-self-evaluation-and-plan-summary.txt`)
+- [x] es · givewell / conference-call-to-discuss-givewells-annual-review-and-plan.txt · 1qxYQz9UDokURNj2qQiiv6S-0sWTSgGqk · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/conference-call-to-discuss-givewells-annual-review-and-plan.txt`)
+- [x] es · givewell / quick-update-new-way-to-follow-givewells-research-progress.txt · 1HF4dhmlmjRHghlkNBHx3iM_0RvCua3HP · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/quick-update-new-way-to-follow-givewells-research-progress.txt`)
 - [ ] es · givewell / think-before-you-give-a-new-podcast-with-elie-hassenfeld-and-saundra-schimmelpfenig.txt · 1Hd7-LPBWnoheMYtxjUFdvozzC1bIcy_o · 5 KB · txt
-- [ ] es · givewell / giving-season-update.txt · 1zBAtXPn8pi0vaVXT1NNkNEOnBoELTy7u · 5 KB · txt
+- [x] es · givewell / giving-season-update.txt · 1zBAtXPn8pi0vaVXT1NNkNEOnBoELTy7u · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/giving-season-update.txt`)
 - [ ] es · givewell / room-for-more-funding-and-fungibility-from-the-horses-mouth.txt · 1D_e6wLJSPXTo9RM1uAJHcu8QududXH3c · 5 KB · txt
-- [ ] es · givewell / alliance-for-effective-social-investing-survey.txt · 1DjBObrOGUxv0bCZpOz62-JIwGU0OkhYz · 5 KB · txt
-- [ ] es · givewell / if-youre-worried-about-high-interest-rates-you-should-be-worried-about-any-microfinance-institution.txt · 1JWSmZoqgBLLuBvUpyKps3bCWfxt0-U6r · 5 KB · txt
-- [ ] es · givewell / blog-design.txt · 1sD22cXDFn2vBphW6IsNcv1X593xHQMRW · 5 KB · txt
+- [x] es · givewell / alliance-for-effective-social-investing-survey.txt · 1DjBObrOGUxv0bCZpOz62-JIwGU0OkhYz · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/alliance-for-effective-social-investing-survey.txt`)
+- [x] es · givewell / if-youre-worried-about-high-interest-rates-you-should-be-worried-about-any-microfinance-institution.txt · 1JWSmZoqgBLLuBvUpyKps3bCWfxt0-U6r · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/if-youre-worried-about-high-interest-rates-you-should-be-worried-about-any-microfinance-institution.txt`)
+- [x] es · givewell / blog-design.txt · 1sD22cXDFn2vBphW6IsNcv1X593xHQMRW · 5 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/blog-design.txt`)
 - [ ] es · givewell / picturesaudionotes-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique.txt · 1YdtWAjL0k8m0Xf29oW_buQOkCT2q2ueA · 5 KB · txt
-- [ ] es · givewell / joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst.txt · 1qrON4YiuvZ8M6hf8rMXuQJBUEmXVfuQP · 6 KB · txt
+- [x] es · givewell / joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst.txt · 1qrON4YiuvZ8M6hf8rMXuQJBUEmXVfuQP · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/joint-release-on-finding-the-best-charities-not-just-avoiding-the-worst.txt`)
 - [ ] es · givewell / unitus.txt · 1y6zmdKVzzjKXxQTb7GZy9tlOuOYQE4D- · 6 KB · txt
-- [ ] es · givewell / the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure.txt · 1GmwjpkiZoI3BRe4XKqs_-3QZ1DgBo2wR · 6 KB · txt
-- [ ] es · givewell / economic-empowerment-grants-awarded.txt · 1PbWDNi-U7AEi4DsUVy0gO-BsWswjsDKG · 6 KB · txt
+- [x] es · givewell / the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure.txt · 1GmwjpkiZoI3BRe4XKqs_-3QZ1DgBo2wR · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/the-simplest-way-to-improve-your-givewell-rating-disclose-a-failure.txt`)
+- [x] es · givewell / economic-empowerment-grants-awarded.txt · 1PbWDNi-U7AEi4DsUVy0gO-BsWswjsDKG · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/economic-empowerment-grants-awarded.txt`)
 - [ ] es · givewell / update-on-givewell_E2_80_99s-web-traffic-money-moved-q1-2012.txt · 1bSl_4ctLWJ-g12Vv7RL7TqkqPzJTvXzk · 6 KB · txt
 - [ ] es · givewell / donating-to-the-somalia-famine-a-brief-update.txt · 1OozbBkDQLKdzBL-vTDAxQCfpylukYK9U · 6 KB · txt
-- [ ] es · givewell / engineers-without-borders-earns-notable-distinction.txt · 1h4C0WEcVjy11_FDnFvOkTbaGLIKytTIp · 6 KB · txt
-- [ ] es · givewell / update-on-givewell_E2_80_99s-web-traffic-money-moved-q2-2011.txt · 1uQnPT7gLI6qzQ0PoHEHc9xqUK_opS1NP · 6 KB · txt
-- [ ] es · givewell / disaster-relief-report-published-doctors-without-borders-partners-in-health-and-direct-relief-international-stand-out.txt · 1nD1yi6wvNqzpM57VnDzkah6B4Q5j4kNt · 6 KB · txt
-- [ ] es · givewell / givewell-is-aiming-to-have-a-new-1-charity-by-december.txt · 12e25lxbcfkE7cnyn4eRIQyFZglMRo5rA · 7 KB · txt
+- [x] es · givewell / engineers-without-borders-earns-notable-distinction.txt · 1h4C0WEcVjy11_FDnFvOkTbaGLIKytTIp · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/engineers-without-borders-earns-notable-distinction.txt`)
+- [x] es · givewell / update-on-givewell_E2_80_99s-web-traffic-money-moved-q2-2011.txt · 1uQnPT7gLI6qzQ0PoHEHc9xqUK_opS1NP · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/update-on-givewell_E2_80_99s-web-traffic-money-moved-q2-2011.txt`)
+- [x] es · givewell / disaster-relief-report-published-doctors-without-borders-partners-in-health-and-direct-relief-international-stand-out.txt · 1nD1yi6wvNqzpM57VnDzkah6B4Q5j4kNt · 6 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/disaster-relief-report-published-doctors-without-borders-partners-in-health-and-direct-relief-international-stand-out.txt`)
+- [x] es · givewell / givewell-is-aiming-to-have-a-new-1-charity-by-december.txt · 12e25lxbcfkE7cnyn4eRIQyFZglMRo5rA · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/givewell-is-aiming-to-have-a-new-1-charity-by-december.txt`)
 - [ ] es · givewell / charity-reviews-vs-movie-reviews.txt · 1RgI8VVp0Hg6NlS1OX-uGdk6xqvH-qQmg · 7 KB · txt
 - [ ] es · givewell / unitus-and-room-for-more-funding.txt · 10CSekgQz4JBoJ69mPFCi_HhELPW0bGFL · 7 KB · txt
-- [ ] es · givewell / invest-in-kids.txt · 1zEUv36aBt_0Wpg4BHN8CR_dP2F2qkVhG · 7 KB · txt
-- [ ] es · givewell / a-good-response-re-diversion-of-skilled-labor.txt · 1SmoYehj3-4aW1QX8ub8U9BJczOE45eMR · 7 KB · txt
-- [ ] es · givewell / conference-call-discussing-our-top-charities-dec-8-7p-eastern.txt · 1HYKbRFbo4_HGzjamADhU52QdStlg4Znl · 7 KB · txt
+- [x] es · givewell / invest-in-kids.txt · 1zEUv36aBt_0Wpg4BHN8CR_dP2F2qkVhG · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/invest-in-kids.txt`)
+- [x] es · givewell / a-good-response-re-diversion-of-skilled-labor.txt · 1SmoYehj3-4aW1QX8ub8U9BJczOE45eMR · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/a-good-response-re-diversion-of-skilled-labor.txt`)
+- [x] es · givewell / conference-call-discussing-our-top-charities-dec-8-7p-eastern.txt · 1HYKbRFbo4_HGzjamADhU52QdStlg4Znl · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/conference-call-discussing-our-top-charities-dec-8-7p-eastern.txt`)
 - [ ] es · givewell / haiti-room-for-more-funding-at-the-organization-level-not-enough-information.txt · 10Q3vz42OsqL-7K831A50PeZ9y3FgGcCo · 7 KB · txt
-- [ ] es · givewell / the-money-for-good-study.txt · 16KuWHWDioT-SohoPZNrnOlFnYa0DfoRN · 8 KB · txt
-- [ ] es · givewell / kiva-suspends-partnership-with-large-criticized-partner-lapo.txt · 1mES7gQcBTwBED1re98PWsstaZXUrNSXE · 8 KB · txt
-- [ ] es · givewell / update-on-givewells-web-traffic-money-moved-q1-2011.txt · 1sLDetFGKkmWcQBpiqA_l-D1nEO6TO_WM · 8 KB · txt
-- [ ] es · givewell / takeaction-guidestar.txt · 1tHZQPfIUCJdUrP9m1fDP_atje5J_1bvu · 8 KB · txt
+- [x] es · givewell / the-money-for-good-study.txt · 16KuWHWDioT-SohoPZNrnOlFnYa0DfoRN · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/the-money-for-good-study.txt`)
+- [x] es · givewell / kiva-suspends-partnership-with-large-criticized-partner-lapo.txt · 1mES7gQcBTwBED1re98PWsstaZXUrNSXE · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/kiva-suspends-partnership-with-large-criticized-partner-lapo.txt`)
+- [x] es · givewell / update-on-givewells-web-traffic-money-moved-q1-2011.txt · 1sLDetFGKkmWcQBpiqA_l-D1nEO6TO_WM · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/update-on-givewells-web-traffic-money-moved-q1-2011.txt`)
+- [x] es · givewell / takeaction-guidestar.txt · 1tHZQPfIUCJdUrP9m1fDP_atje5J_1bvu · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/takeaction-guidestar.txt`)
 - [ ] es · givewell / slow-spending.txt · 1EFnK7putNc2IjfgyzhPLGzn-IbP_e1p0 · 8 KB · txt
-- [ ] es · givewell / recent-conversation-with-bill-easterly.txt · 1juyrAnpIXlHyNRG3l6wE60d4hV7ut3HK · 8 KB · txt
-- [ ] es · givewell / givewell-will-be-moving-to-mumbai-india-for-3-months.txt · 1Q6E7wafIAUeVFC6T4FUZUwnZZFgKPSfH · 8 KB · txt
+- [x] es · givewell / recent-conversation-with-bill-easterly.txt · 1juyrAnpIXlHyNRG3l6wE60d4hV7ut3HK · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/recent-conversation-with-bill-easterly.txt`)
+- [x] es · givewell / givewell-will-be-moving-to-mumbai-india-for-3-months.txt · 1Q6E7wafIAUeVFC6T4FUZUwnZZFgKPSfH · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/givewell-will-be-moving-to-mumbai-india-for-3-months.txt`)
 - [ ] es · givewell / kipp-houston-update.txt · 1lvEOWm2hje7JO-DndEpr0l2Wvi1CcT-4 · 8 KB · txt
-- [ ] es · givewell / what-it-takes-to-evaluate-impact.txt · 1RWMAqevzQKax3F9DJIXhalhMyZNF09q7 · 8 KB · txt
-- [ ] es · givewell / more-on-charity-ratings-and-givewells-mission.txt · 19Z506qChqtE12wLVHiAC0jiHb6IeBczo · 8 KB · txt
-- [ ] es · givewell / aid-is-not-the-only-thing-that-reduces-poverty.txt · 1mTGp6ihpIamvokbW-mzBx4g_B2voFK-- · 8 KB · txt
-- [ ] es · givewell / how-not-to-be-a-white-in-shining-armor.txt · 1_WGuNVi2TPklVcBOfRHG4lIsckkeS7ot · 8 KB · txt
+- [x] es · givewell / what-it-takes-to-evaluate-impact.txt · 1RWMAqevzQKax3F9DJIXhalhMyZNF09q7 · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/what-it-takes-to-evaluate-impact.txt`)
+- [x] es · givewell / more-on-charity-ratings-and-givewells-mission.txt · 19Z506qChqtE12wLVHiAC0jiHb6IeBczo · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/more-on-charity-ratings-and-givewells-mission.txt`)
+- [x] es · givewell / aid-is-not-the-only-thing-that-reduces-poverty.txt · 1mTGp6ihpIamvokbW-mzBx4g_B2voFK-- · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/aid-is-not-the-only-thing-that-reduces-poverty.txt`)
+- [x] es · givewell / how-not-to-be-a-white-in-shining-armor.txt · 1_WGuNVi2TPklVcBOfRHG4lIsckkeS7ot · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/how-not-to-be-a-white-in-shining-armor.txt`)
 - [ ] es · givewell / working-for-givewell.txt · 1xv61p0MLfjWu_DpB9u0lb5nZAnqQIQ0s · 8 KB · txt
 - [ ] es · givewell / gavi-appears-to-be-out-of-room-for-more-funding-good-news.txt · 1dVFAQGQ0mRZ76a6-XYBa13LWXOsub9_V · 9 KB · txt
 - [ ] es · givewell / against-promise-neighborhoods.txt · 1kb0xKaUI0zHIKe-V-HKK8Yv2K7Mb4SyX · 9 KB · txt
