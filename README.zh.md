@@ -259,6 +259,11 @@
 | **meta-research-update** | givewell | 英语 | [TXT](English%2C%20Original/archive/meta-research-update.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **my-donation-for-2009-guest-post-from-dario-amodei** | givewell | 英语 | [TXT](English%2C%20Original/archive/my-donation-for-2009-guest-post-from-dario-amodei.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **millennium-villages-project** | givewell | 英语 | [TXT](English%2C%20Original/archive/millennium-villages-project.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **more-errors-in-widely-cited-figures-the-case-of-mothers2mothers** | givewell | 英语 | [TXT](English%2C%20Original/archive/more-errors-in-widely-cited-figures-the-case-of-mothers2mothers.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **philanthropys-success-stories** | givewell | 英语 | [TXT](English%2C%20Original/archive/philanthropys-success-stories.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-ii** | givewell | 英语 | [TXT](English%2C%20Original/archive/thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-ii.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **somalia-east-africa-famine-relief-donations** | givewell | 英语 | [TXT](English%2C%20Original/archive/somalia-east-africa-famine-relief-donations.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world** | givewell | 英语 | [TXT](English%2C%20Original/archive/neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -497,6 +502,11 @@
 | **meta-research-update** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/meta-research-update.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **my-donation-for-2009-guest-post-from-dario-amodei** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/my-donation-for-2009-guest-post-from-dario-amodei.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **millennium-villages-project** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/millennium-villages-project.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **more-errors-in-widely-cited-figures-the-case-of-mothers2mothers** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/more-errors-in-widely-cited-figures-the-case-of-mothers2mothers.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **philanthropys-success-stories** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/philanthropys-success-stories.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-ii** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-ii.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **somalia-east-africa-famine-relief-donations** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/somalia-east-africa-famine-relief-donations.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
