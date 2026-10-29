@@ -186,6 +186,35 @@
 | **giving-to-givewells-recommended-charities-helps-givewell** | givewell | 英语 | [TXT](English%2C%20Original/archive/giving-to-givewells-recommended-charities-helps-givewell.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **after-extraordinary-and-unorthodox-comes-the-valley-of-death** | givewell | 英语 | [TXT](English%2C%20Original/archive/after-extraordinary-and-unorthodox-comes-the-valley-of-death.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **assorted-links-4511** | givewell | 英语 | [TXT](English%2C%20Original/archive/assorted-links-4511.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **elies-general-notes-from-living-in-india** | givewell | 英语 | [TXT](English%2C%20Original/archive/elies-general-notes-from-living-in-india.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **evaluating-givewell-by-finding-the-best-charity** | givewell | 英语 | [TXT](English%2C%20Original/archive/evaluating-givewell-by-finding-the-best-charity.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **villagereach-update** | givewell | 英语 | [TXT](English%2C%20Original/archive/villagereach-update.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **psis-ratings-change** | givewell | 英语 | [TXT](English%2C%20Original/archive/psis-ratings-change.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **6-tips-for-giving-like-a-pro** | givewell | 英语 | [TXT](English%2C%20Original/archive/6-tips-for-giving-like-a-pro.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewells-plan-top-level-priorities** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewells-plan-top-level-priorities.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **update-on-the-against-malaria-foundation-our-current-1-ranked-charity** | givewell | 英语 | [TXT](English%2C%20Original/archive/update-on-the-against-malaria-foundation-our-current-1-ranked-charity.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewell-annual-review-details-on-givewells-money-moved-and-web-traffic** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewell-annual-review-details-on-givewells-money-moved-and-web-traffic.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewells-plan-specifics-of-research** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewells-plan-specifics-of-research.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **our-advice-re-donations-for-pakistan-flood** | givewell | 英语 | [TXT](English%2C%20Original/archive/our-advice-re-donations-for-pakistan-flood.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **my-favorite-cause-for-individual-donors-global-health-and-nutrition** | givewell | 英语 | [TXT](English%2C%20Original/archive/my-favorite-cause-for-individual-donors-global-health-and-nutrition.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **a-good-volunteer-is-hard-to-find** | givewell | 英语 | [TXT](English%2C%20Original/archive/a-good-volunteer-is-hard-to-find.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **near-term-grantmaking** | givewell | 英语 | [TXT](English%2C%20Original/archive/near-term-grantmaking.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **what-is-the-situation-in-haiti-a-year-after-the-earthquake-what-have-and-havent-charities-accomplished-so-far** | givewell | 英语 | [TXT](English%2C%20Original/archive/what-is-the-situation-in-haiti-a-year-after-the-earthquake-what-have-and-havent-charities-accomplished-so-far.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewells-plan-for-2011-top-level-priorities** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewells-plan-for-2011-top-level-priorities.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **grant-to-center-for-global-development-cgd** | givewell | 英语 | [TXT](English%2C%20Original/archive/grant-to-center-for-global-development-cgd.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **announcing-givewell-labs** | givewell | 英语 | [TXT](English%2C%20Original/archive/announcing-givewell-labs.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **givewells-issues-log-villagereach-analysis** | givewell | 英语 | [TXT](English%2C%20Original/archive/givewells-issues-log-villagereach-analysis.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **revisiting-the-2011-japan-disaster-relief-effort** | givewell | 英语 | [TXT](English%2C%20Original/archive/revisiting-the-2011-japan-disaster-relief-effort.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **new-research-and-recommendations-for-microfinance** | givewell | 英语 | [TXT](English%2C%20Original/archive/new-research-and-recommendations-for-microfinance.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **self-evaluation-givewell-as-a-project-3** | givewell | 英语 | [TXT](English%2C%20Original/archive/self-evaluation-givewell-as-a-project-3.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **more-on-the-microfinance-repayment-rate** | givewell | 英语 | [TXT](English%2C%20Original/archive/more-on-the-microfinance-repayment-rate.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-iii** | givewell | 英语 | [TXT](English%2C%20Original/archive/thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-iii.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **holdens-general-notes-from-living-in-india** | givewell | 英语 | [TXT](English%2C%20Original/archive/holdens-general-notes-from-living-in-india.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **our-take-on-earning-to-give** | givewell | 英语 | [TXT](English%2C%20Original/archive/our-take-on-earning-to-give.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **three-cups-of-tea-scandal-why-we-had-the-right-bottom-line-on-the-central-asia-institute** | givewell | 英语 | [TXT](English%2C%20Original/archive/three-cups-of-tea-scandal-why-we-had-the-right-bottom-line-on-the-central-asia-institute.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **free-legal-services-helpful-or-harmful** | givewell | 英语 | [TXT](English%2C%20Original/archive/free-legal-services-helpful-or-harmful.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **why-we-should-expect-good-giving-to-be-hard** | givewell | 英语 | [TXT](English%2C%20Original/archive/why-we-should-expect-good-giving-to-be-hard.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **recent-board-meeting-on-givewells-evolution** | givewell | 英语 | [TXT](English%2C%20Original/archive/recent-board-meeting-on-givewells-evolution.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -351,6 +380,35 @@
 | **giving-to-givewells-recommended-charities-helps-givewell** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/giving-to-givewells-recommended-charities-helps-givewell.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **after-extraordinary-and-unorthodox-comes-the-valley-of-death** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/after-extraordinary-and-unorthodox-comes-the-valley-of-death.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **assorted-links-4511** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/assorted-links-4511.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **elies-general-notes-from-living-in-india** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/elies-general-notes-from-living-in-india.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **evaluating-givewell-by-finding-the-best-charity** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/evaluating-givewell-by-finding-the-best-charity.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **villagereach-update** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/villagereach-update.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **psis-ratings-change** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/psis-ratings-change.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **6-tips-for-giving-like-a-pro** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/6-tips-for-giving-like-a-pro.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewells-plan-top-level-priorities** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-plan-top-level-priorities.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **update-on-the-against-malaria-foundation-our-current-1-ranked-charity** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/update-on-the-against-malaria-foundation-our-current-1-ranked-charity.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewell-annual-review-details-on-givewells-money-moved-and-web-traffic** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewell-annual-review-details-on-givewells-money-moved-and-web-traffic.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewells-plan-specifics-of-research** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-plan-specifics-of-research.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **our-advice-re-donations-for-pakistan-flood** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/our-advice-re-donations-for-pakistan-flood.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **my-favorite-cause-for-individual-donors-global-health-and-nutrition** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/my-favorite-cause-for-individual-donors-global-health-and-nutrition.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **a-good-volunteer-is-hard-to-find** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/a-good-volunteer-is-hard-to-find.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **near-term-grantmaking** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/near-term-grantmaking.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **what-is-the-situation-in-haiti-a-year-after-the-earthquake-what-have-and-havent-charities-accomplished-so-far** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/what-is-the-situation-in-haiti-a-year-after-the-earthquake-what-have-and-havent-charities-accomplished-so-far.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewells-plan-for-2011-top-level-priorities** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-plan-for-2011-top-level-priorities.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **grant-to-center-for-global-development-cgd** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/grant-to-center-for-global-development-cgd.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **announcing-givewell-labs** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/announcing-givewell-labs.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **givewells-issues-log-villagereach-analysis** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/givewells-issues-log-villagereach-analysis.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **revisiting-the-2011-japan-disaster-relief-effort** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/revisiting-the-2011-japan-disaster-relief-effort.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **new-research-and-recommendations-for-microfinance** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/new-research-and-recommendations-for-microfinance.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **self-evaluation-givewell-as-a-project-3** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/self-evaluation-givewell-as-a-project-3.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **more-on-the-microfinance-repayment-rate** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/more-on-the-microfinance-repayment-rate.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-iii** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-iii.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **holdens-general-notes-from-living-in-india** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/holdens-general-notes-from-living-in-india.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **our-take-on-earning-to-give** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/our-take-on-earning-to-give.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **three-cups-of-tea-scandal-why-we-had-the-right-bottom-line-on-the-central-asia-institute** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/three-cups-of-tea-scandal-why-we-had-the-right-bottom-line-on-the-central-asia-institute.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **free-legal-services-helpful-or-harmful** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/free-legal-services-helpful-or-harmful.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **why-we-should-expect-good-giving-to-be-hard** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/why-we-should-expect-good-giving-to-be-hard.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **recent-board-meeting-on-givewells-evolution** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/recent-board-meeting-on-givewells-evolution.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
