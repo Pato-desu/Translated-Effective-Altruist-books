@@ -394,34 +394,34 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · givewell / givewells-annual-self-evaluation-and-plan-a-big-picture-change-in-priorities.txt · 1Ja3-6DZH6n8La1CzrNhNW5-KuMceuNiT · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/givewells-annual-self-evaluation-and-plan-a-big-picture-change-in-priorities.txt`)
 - [ ] es · givewell / philanthropy-vouchers.txt · 1rMCvFT-w3voPKBOxFWuoHIdaWfmuUesh · 21 KB · txt
 - [x] es · givewell / neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world.txt · 1IBK1BNo_kTjEQMc0FPS2ckdfR6k5ET2V · 21 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world.txt`)
-- [ ] es · givewell / japan-update-41311.txt · 1XA_szhb5o9lgPkvWSFTInSgwfsGuiQql · 22 KB · txt
+- [x] es · givewell / japan-update-41311.txt · 1XA_szhb5o9lgPkvWSFTInSgwfsGuiQql · 22 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/japan-update-41311.txt`)
 - [x] es · givewell / some-considerations-against-more-investment-in-cost-effectiveness-estimates.txt · 1ePVGhjbPKS8ZuaYesI75y7WY-YQ6jOX5 · 23 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/some-considerations-against-more-investment-in-cost-effectiveness-estimates.txt`)
 - [x] es · givewell / rethinking-villagereachs-pilot-project.txt · 1pmIpe7IrYinMsx39sJfB2xywQLlNlDem · 23 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/rethinking-villagereachs-pilot-project.txt`)
 - [x] es · givewell / objections-and-concerns-about-our-new-direction.txt · 18RuU6xgXEGWFKA46rEqDpXLZSnZ-fVC9 · 24 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/objections-and-concerns-about-our-new-direction.txt`)
 - [x] es · givewell / meta-research-update.txt · 1Oe4lVJMiW-mS--qWhA6w2vfDzggNuqIw · 24 KB · txt · es done 2026-10-29 (3/3 batches, `Español/archive/meta-research-update.txt`)
 - [x] es · givewell / my-donation-for-2009-guest-post-from-dario-amodei.txt · 1q8lptoaj_8rCiWOTxO15FgPD528px0vc · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/my-donation-for-2009-guest-post-from-dario-amodei.txt`)
 - [ ] es · givewell / update-on-how-to-help-japan-funding-is-not-needed-we-recommend-giving-to-doctors-without-borders-to-promote-better-disaster-relief-in-general.txt · 1fiYLu1qgCbdJdOVzdrVgtzJgTBqA22Tq · 25 KB · txt
-- [ ] es · givewell / why-you-shouldnt-let-donation-matching-affect-your-giving.txt · 1bMhux5n88vrWO82UbQCmCW_Pf0H18jTq · 25 KB · txt
-- [ ] es · givewell / guest-post-from-eric-friedman.txt · 1HsHs8Qp3_MZtJ75QRIot4njMuVjMiHfN · 26 KB · txt
-- [ ] es · givewell / broad-market-efficiency.txt · 1e2wQK4xwal6R5dkyZUoeXwKnSLaGfJTD · 26 KB · txt
+- [x] es · givewell / why-you-shouldnt-let-donation-matching-affect-your-giving.txt · 1bMhux5n88vrWO82UbQCmCW_Pf0H18jTq · 25 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/why-you-shouldnt-let-donation-matching-affect-your-giving.txt`)
+- [x] es · givewell / guest-post-from-eric-friedman.txt · 1HsHs8Qp3_MZtJ75QRIot4njMuVjMiHfN · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/guest-post-from-eric-friedman.txt`)
+- [x] es · givewell / broad-market-efficiency.txt · 1e2wQK4xwal6R5dkyZUoeXwKnSLaGfJTD · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/broad-market-efficiency.txt`)
 - [x] es · givewell / millennium-villages-project.txt · 1W2FHxa41zAOZ661l-CJ1Eb1wnLBSXh5p · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/millennium-villages-project.txt`)
-- [ ] es · givewell / the-process-of-giving-a-personal-story-guest-post-from-ian-turner.txt · 1miziF6ep8BsGs3PHsYJn0_FV092dinlb · 26 KB · txt
-- [ ] es · givewell / should-i-give-out-cash-in-mumbai.txt · 1NdVenovdmQraQyiGzQUw-_aiBzFV33eW · 27 KB · txt
-- [ ] es · givewell / our-landscape-of-the-open-science-community.txt · 1tXrLJ8MRQ7cvaFhh_2vUWTcSqRytnCS8 · 28 KB · txt
+- [x] es · givewell / the-process-of-giving-a-personal-story-guest-post-from-ian-turner.txt · 1miziF6ep8BsGs3PHsYJn0_FV092dinlb · 26 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/the-process-of-giving-a-personal-story-guest-post-from-ian-turner.txt`)
+- [x] es · givewell / should-i-give-out-cash-in-mumbai.txt · 1NdVenovdmQraQyiGzQUw-_aiBzFV33eW · 27 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/should-i-give-out-cash-in-mumbai.txt`)
+- [x] es · givewell / our-landscape-of-the-open-science-community.txt · 1tXrLJ8MRQ7cvaFhh_2vUWTcSqRytnCS8 · 28 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/our-landscape-of-the-open-science-community.txt`)
 - [ ] es · givewell / new-cochrane-review-of-the-effectiveness-of-deworming.txt · 1LU5wE9NjVUK9C5K-ecUBj65ILVYU36GY · 29 KB · txt
 - [ ] es · givewell / meta-research.txt · 1bdmEgZZSIokIn46oOft5y7WJ_7hzMEbE · 29 KB · txt
-- [ ] es · givewell / stats-on-givewells-money-moved-and-web-traffic.txt · 1iAg0VivGpp2M6PySvf0s_JI6zlRlGk6U · 29 KB · txt
+- [x] es · givewell / stats-on-givewells-money-moved-and-web-traffic.txt · 1iAg0VivGpp2M6PySvf0s_JI6zlRlGk6U · 29 KB · txt · es done 2026-10-29 (4/4 batches, `Español/archive/stats-on-givewells-money-moved-and-web-traffic.txt`)
 - [ ] es · givewell / why-charity-ratings-dont-work-as-of-now.txt · 12Dnw2-J3JjAAwegnuiLK0u9Fq3979aew · 33 KB · txt
-- [ ] es · givewell / the-best-charity-that-no-one-has-heard-of-how-would-you-tell-its-story.txt · 1GJIh2IUh9h3j8TVYq_4aGt_Ho8Q3Uode · 34 KB · txt
+- [x] es · givewell / the-best-charity-that-no-one-has-heard-of-how-would-you-tell-its-story.txt · 1GJIh2IUh9h3j8TVYq_4aGt_Ho8Q3Uode · 34 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/the-best-charity-that-no-one-has-heard-of-how-would-you-tell-its-story.txt`)
 - [ ] es · givewell / cost-effectiveness-of-nets-vs-deworming-vs-cash-transfers.txt · 1q-nN44lJnliubp6JTTL_eh9IdnBGKyE_ · 35 KB · txt
 - [ ] es · givewell / maximizing-cost-effectiveness-via-critical-inquiry.txt · 17Q5At1jRUa9wfywx3KSSwKfM7sHJAFMN · 35 KB · txt
-- [ ] es · givewell / lapo-case-study-on-due-diligence-by-microfinance-funders.txt · 1wWOvuu33VQPKNqux-n2hFwjaPT6HBEyX · 36 KB · txt
+- [x] es · givewell / lapo-case-study-on-due-diligence-by-microfinance-funders.txt · 1wWOvuu33VQPKNqux-n2hFwjaPT6HBEyX · 36 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/lapo-case-study-on-due-diligence-by-microfinance-funders.txt`)
 - [ ] es · givewell / responses-to-objections-on-cash-transfers.txt · 1j775gr984G2eoFSaBg4egi2yuJ_vR3Dk · 40 KB · txt
-- [ ] es · givewell / the-moral-case-for-giving-doesnt-rely-on-questionable-quantitative-estimates.txt · 1DJCUttCHIbVU0DDsLNtOFKyou43o9cI6 · 43 KB · txt
+- [x] es · givewell / the-moral-case-for-giving-doesnt-rely-on-questionable-quantitative-estimates.txt · 1DJCUttCHIbVU0DDsLNtOFKyou43o9cI6 · 43 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/the-moral-case-for-giving-doesnt-rely-on-questionable-quantitative-estimates.txt`)
 - [ ] es · givewell / update-on-how-to-help-japan-march-24.txt · 1CrEVvTTTbcaLMWA_8PZ18Q3p_CP32ysX · 44 KB · txt
-- [ ] es · givewell / guest-post-from-david-barry-about-deworming-cost-effectiveness.txt · 1CQKiby0R7cWnfl1dyqaBTIHw8QHC8YYM · 45 KB · txt
+- [x] es · givewell / guest-post-from-david-barry-about-deworming-cost-effectiveness.txt · 1CQKiby0R7cWnfl1dyqaBTIHw8QHC8YYM · 45 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/guest-post-from-david-barry-about-deworming-cost-effectiveness.txt`)
 - [ ] es · givewell / cost-effectiveness-estimates-inside-the-sausage-factory.txt · 1refxB3B522SZcpCstefWYawP1okN8drj · 46 KB · txt
-- [ ] es · givewell / the-worst-killer-of-invisible-children-is-not-joseph-kony.txt · 13U_sqQQW35TqRyyythRaHl2eFT8EpJUe · 50 KB · txt
+- [x] es · givewell / the-worst-killer-of-invisible-children-is-not-joseph-kony.txt · 13U_sqQQW35TqRyyythRaHl2eFT8EpJUe · 50 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/the-worst-killer-of-invisible-children-is-not-joseph-kony.txt`)
 - [ ] es · givewell / animal-welfare-charities.txt · 1kNWx8KyJwwItHHEoTTW_FCSa3t3YI5tY · 51 KB · txt
 - [ ] es · givewell / microlending-debate-an-example-of-why-academic-research-should-be-used-with-caution.txt · 14jZP7cuYu-Yde61p8NpvtHXlqwAMAA0x · 51 KB · txt
 - [ ] es · givewell / errors-in-dcp2-cost-effectiveness-estimate-for-deworming.txt · 1Am0v75RRhEo263mrhY7_Dvph5qB1u5G2 · 63 KB · txt

@@ -190,7 +190,11 @@ def cmd_finish() -> list[str]:
                      if json.loads(q.read_text()).get("ok"))
         if not n or passed < n:
             continue
-        out = sh("scripts/archive.py", "finish", f["src"], "es", "--force").strip()
+        try:
+            out = sh("scripts/archive.py", "finish", f["src"], "es", "--force").strip()
+        except RuntimeError as ex:  # one file failing its merge must not hold up the others
+            print(f"mini: {ex}", file=sys.stderr)
+            continue
         name = Path(f["src"]).name
         folder = f["path"].split(" / ")[0]
         title = title_for(ROOT / f["src"])

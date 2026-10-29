@@ -264,6 +264,19 @@
 | **thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-ii** | givewell | 英语 | [TXT](English%2C%20Original/archive/thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-ii.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **somalia-east-africa-famine-relief-donations** | givewell | 英语 | [TXT](English%2C%20Original/archive/somalia-east-africa-famine-relief-donations.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world** | givewell | 英语 | [TXT](English%2C%20Original/archive/neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **japan-update-41311** | givewell | 英语 | [TXT](English%2C%20Original/archive/japan-update-41311.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **why-you-shouldnt-let-donation-matching-affect-your-giving** | givewell | 英语 | [TXT](English%2C%20Original/archive/why-you-shouldnt-let-donation-matching-affect-your-giving.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **guest-post-from-eric-friedman** | givewell | 英语 | [TXT](English%2C%20Original/archive/guest-post-from-eric-friedman.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **broad-market-efficiency** | givewell | 英语 | [TXT](English%2C%20Original/archive/broad-market-efficiency.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-process-of-giving-a-personal-story-guest-post-from-ian-turner** | givewell | 英语 | [TXT](English%2C%20Original/archive/the-process-of-giving-a-personal-story-guest-post-from-ian-turner.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **should-i-give-out-cash-in-mumbai** | givewell | 英语 | [TXT](English%2C%20Original/archive/should-i-give-out-cash-in-mumbai.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **our-landscape-of-the-open-science-community** | givewell | 英语 | [TXT](English%2C%20Original/archive/our-landscape-of-the-open-science-community.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **stats-on-givewells-money-moved-and-web-traffic** | givewell | 英语 | [TXT](English%2C%20Original/archive/stats-on-givewells-money-moved-and-web-traffic.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-best-charity-that-no-one-has-heard-of-how-would-you-tell-its-story** | givewell | 英语 | [TXT](English%2C%20Original/archive/the-best-charity-that-no-one-has-heard-of-how-would-you-tell-its-story.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **lapo-case-study-on-due-diligence-by-microfinance-funders** | givewell | 英语 | [TXT](English%2C%20Original/archive/lapo-case-study-on-due-diligence-by-microfinance-funders.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-moral-case-for-giving-doesnt-rely-on-questionable-quantitative-estimates** | givewell | 英语 | [TXT](English%2C%20Original/archive/the-moral-case-for-giving-doesnt-rely-on-questionable-quantitative-estimates.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **guest-post-from-david-barry-about-deworming-cost-effectiveness** | givewell | 英语 | [TXT](English%2C%20Original/archive/guest-post-from-david-barry-about-deworming-cost-effectiveness.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
+| **the-worst-killer-of-invisible-children-is-not-joseph-kony** | givewell | 英语 | [TXT](English%2C%20Original/archive/the-worst-killer-of-invisible-children-is-not-joseph-kony.txt) | EA Archive（givewell）中的英文原文（文本），西班牙语译本的来源。 |
 | **Rationality: From AI to Zombies** | Eliezer Yudkowsky | 西班牙语 | [EPUB](Espa%C3%B1ol/Racionalidad_%20de%20la%20A%20a%20la%20Z%20-%20Eliezer%20Yudkowsky.epub) | 由 Gemini 翻译；外部链接已用 Claude 恢复。基础校对待完成。 |
 | **Doing Good Better** | William MacAskill | 西班牙语 | [EPUB](Espa%C3%B1ol/Hacer%20el%20bien%20mejor_%20Como%20el%20Altruismo%20Eficaz%20puede%20hacer%20la%20diferencia%20-%20William%20MacAskill.epub) | 由 Gemini 翻译；缺失的注释结尾和索引已用 Claude 补全。基础校对待完成。 |
 | **Animal Liberation** | Peter Singer | 西班牙语 | [EPUB](Espa%C3%B1ol/archive/Animal%20Liberation%20%28PDFDrive%29.epub) | 由 Claude 根据 PDF 文本翻译。部分章节开头的几个词（PDF 中为小型大写字母）缺失；索引和参考文献条目保留英文。 |
@@ -507,6 +520,19 @@
 | **thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-ii** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/thoughts-from-my-visits-to-small-enterprise-foundation-south-africa-and-villagereach-mozambique-part-ii.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **somalia-east-africa-famine-relief-donations** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/somalia-east-africa-famine-relief-donations.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/neglected-tropical-disease-charities-schistosomiasis-control-initiative-deworm-the-world.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **japan-update-41311** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/japan-update-41311.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **why-you-shouldnt-let-donation-matching-affect-your-giving** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/why-you-shouldnt-let-donation-matching-affect-your-giving.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **guest-post-from-eric-friedman** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/guest-post-from-eric-friedman.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **broad-market-efficiency** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/broad-market-efficiency.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-process-of-giving-a-personal-story-guest-post-from-ian-turner** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-process-of-giving-a-personal-story-guest-post-from-ian-turner.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **should-i-give-out-cash-in-mumbai** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/should-i-give-out-cash-in-mumbai.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **our-landscape-of-the-open-science-community** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/our-landscape-of-the-open-science-community.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **stats-on-givewells-money-moved-and-web-traffic** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/stats-on-givewells-money-moved-and-web-traffic.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-best-charity-that-no-one-has-heard-of-how-would-you-tell-its-story** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-best-charity-that-no-one-has-heard-of-how-would-you-tell-its-story.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **lapo-case-study-on-due-diligence-by-microfinance-funders** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/lapo-case-study-on-due-diligence-by-microfinance-funders.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-moral-case-for-giving-doesnt-rely-on-questionable-quantitative-estimates** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-moral-case-for-giving-doesnt-rely-on-questionable-quantitative-estimates.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **guest-post-from-david-barry-about-deworming-cost-effectiveness** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/guest-post-from-david-barry-about-deworming-cost-effectiveness.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
+| **the-worst-killer-of-invisible-children-is-not-joseph-kony** | givewell | 西班牙语 | [TXT](Espa%C3%B1ol/archive/the-worst-killer-of-invisible-children-is-not-joseph-kony.txt) | 纯文本，与存档相同（保存的网页，包含菜单等页面元素）。 |
 | **The Precipice** | Toby Ord | 中文 | [EPUB](Chinese/%E5%8D%B1%E5%B4%96%20The%20Precipice.epub) | 由 Claude 根据 PDF 文本翻译。672 条注释，双向链接。 |
 | **What We Owe the Future** | William MacAskill | 中文 | [EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) | 由 Claude 根据 PDF 文本翻译。798 条注释；个别注释因 PDF 丢失而缺失。 |
 
