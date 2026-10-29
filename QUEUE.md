@@ -1071,13 +1071,13 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Slate Star Codex and ACX / 2013-12-28-a-comment-i-posted-on-what-would-jt-do-.txt · 1VgATogEEU2BtJT4F2dc_PXgFLBT5ORCf · 39 KB · txt
 - [x] es · Slate Star Codex and ACX / 2013-06-11-lies-damned-lies-and-facebook-part-3-of-.txt · 1A3I_GQLmnL4KVefK5gRESfrjvw4nxOwV · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-06-11-lies-damned-lies-and-facebook-part-3-of-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-11-17-more-links-for-november-.txt · 14f85dxUZioA4m6n3LKB21j1fBVgWK2pY · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-11-17-more-links-for-november-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-09-19-scientific-freud-.txt · 1tQm-vqb927kr5xToKjtRZxuVk1SfwioQ · 40 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-09-19-scientific-freud-.txt · 1tQm-vqb927kr5xToKjtRZxuVk1SfwioQ · 40 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-09-19-scientific-freud-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-01-literally-inconceivable-contraceptives-and-abortion-rates-.txt · 1ntmXbBWrsJtjgv7YiNTelUOw7i5n5I54 · 42 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-06-01-literally-inconceivable-contraceptives-and-abortion-rates-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-05-02-if-its-worth-doing-its-worth-doing-with-made-up-statistics-.txt · 1WS1MfLzFVqwXdvEv6yAiS0VAqg_cHAJx · 43 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-05-02-if-its-worth-doing-its-worth-doing-with-made-up-statistics-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-12-04-the-logician-and-the-god-emperor-.txt · 1MK80dc6BmaKlJHJS7Zjo_gsCNgtkab6W · 43 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-12-04-the-logician-and-the-god-emperor-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2014-01-12-a-response-to-apophemi-on-triggers-.txt · 1hzyB1NWuw8cqygqvkcDIRMhIxf8pa94d · 43 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-12-01-links-for-december-.txt · 17zxJe70dKNiIoMLyS4rXB0tIK6GBzdpR · 46 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-06-11-medical-and-psychological-studies-for-june-.txt · 153nALYcsVAhFmLey0iUEYxRUfRTaal-T · 47 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-12-01-links-for-december-.txt · 17zxJe70dKNiIoMLyS4rXB0tIK6GBzdpR · 46 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-12-01-links-for-december-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-06-11-medical-and-psychological-studies-for-june-.txt · 153nALYcsVAhFmLey0iUEYxRUfRTaal-T · 47 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-06-11-medical-and-psychological-studies-for-june-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-08-29-fake-euthanasia-statistics-.txt · 1cngbmMnPns-fBptTMJ_4WKguqiMPjASk · 47 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-09-25-the-trend-evaluation-of-all-values-.txt · 1T0dBn6BH-vxYx2GNPobLzyL4JFGrlc_- · 47 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-06-25-nature-is-not-a-slate-its-a-series-of-levers-.txt · 1XpvhqcKeozaDlgOzCtsZrThV5kEp4l_f · 50 KB · txt

@@ -848,6 +848,9 @@
 | **2013-08-30-military-strikes-are-an-extremely-cheap-way-to-help-foreigners-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-08-30-military-strikes-are-an-extremely-cheap-way-to-help-foreigners-.txt) · [英语 TXT](English%2C%20Original/archive/2013-08-30-military-strikes-are-an-extremely-cheap-way-to-help-foreigners-.txt) |
 | **2013-06-11-lies-damned-lies-and-facebook-part-3-of-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-06-11-lies-damned-lies-and-facebook-part-3-of-.txt) · [英语 TXT](English%2C%20Original/archive/2013-06-11-lies-damned-lies-and-facebook-part-3-of-.txt) |
 | **2013-12-04-the-logician-and-the-god-emperor-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-12-04-the-logician-and-the-god-emperor-.txt) · [英语 TXT](English%2C%20Original/archive/2013-12-04-the-logician-and-the-god-emperor-.txt) |
+| **2013-09-19-scientific-freud-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-09-19-scientific-freud-.txt) · [英语 TXT](English%2C%20Original/archive/2013-09-19-scientific-freud-.txt) |
+| **2013-12-01-links-for-december-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-12-01-links-for-december-.txt) · [英语 TXT](English%2C%20Original/archive/2013-12-01-links-for-december-.txt) |
+| **2013-06-11-medical-and-psychological-studies-for-june-** | Slate Star Codex and ACX | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2013-06-11-medical-and-psychological-studies-for-june-.txt) · [英语 TXT](English%2C%20Original/archive/2013-06-11-medical-and-psychological-studies-for-june-.txt) |
 | **A Rationalist's Tale**（LessWrong 文章） | Luke Muehlhauser (lukeprog) | 西班牙语 | [西班牙语 EPUB](Espa%C3%B1ol/archive/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
 ## 制作方式与质量
