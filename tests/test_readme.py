@@ -19,8 +19,23 @@ def test_every_epub_is_listed_in_all_readmes():
     missing = []
     for name in README_FILES:
         text = (ROOT / name).read_text(encoding="utf-8")
+        archive = ROOT / name.replace("README", "ARCHIVE")  # shorter texts are listed on the archive page
+        if archive.is_file():
+            text += archive.read_text(encoding="utf-8")
         for epub in _published_epubs():
             if quote(epub.relative_to(ROOT).as_posix()) not in text:
                 missing.append(f"{name}: {epub.relative_to(ROOT)}")
-    assert not missing, "Add these books to the README (table or archive section):\n" + "\n".join(missing)
+    assert not missing, "Add these files to the README (books) or ARCHIVE page (shorter texts):\n" + "\n".join(missing)
 
+
+
+def test_readme_tables_hold_only_books():
+    """Owner request 2026-10-30: the README lists books; shorter texts belong on the ARCHIVE pages."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import readme_split
+    for name in README_FILES:
+        lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
+        s, e = readme_split._table(lines, ("Book", "Libro", "书名"))
+        not_books = [l[:80] for l in lines[s + 2:e] if not readme_split.is_book(l)]
+        assert not not_books, f"{name}: move these rows to the ARCHIVE page (python scripts/readme_split.py): {not_books}"

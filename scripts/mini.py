@@ -148,17 +148,14 @@ def _claim(f: dict, reclaim: bool = False) -> list[dict]:
 
 
 def add_rows(name_en: str, name_es: str, folder: str, title: str) -> None:
-    """One README row per book: `Spanish, English` in the language column, both files in the download cell."""
+    """Archive texts are not books: their row goes to ARCHIVE*.md, not the README tables (owner request 2026-10-30)."""
+    import readme_split
     for readme, (es, en) in LABELS.items():
-        p = ROOT / readme
-        text = p.read_text(encoding="utf-8")
-        if quote(name_es) in text and quote(name_en) in text:
-            continue
         row = (f"| **{title}** | {folder} | {es}, {en} | [{es} TXT]({quote(name_es)}) · [{en} TXT]({quote(name_en)}) |")
-        lines = text.splitlines()
-        last = max(i for i, l in enumerate(lines) if l.startswith("|") and f"| {es}, {en} |" in l or (l.startswith("| **") and "| English |" in l))
-        lines.insert(last + 1, row)
-        p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        if quote(name_es) in (ROOT / readme).read_text(encoding="utf-8"):
+            continue
+        readme_split.add_archive_row(readme, row, ROOT)
+        readme_split.split(readme, ROOT)
 
 
 def tick(file_id: str, note: str) -> None:

@@ -25,13 +25,13 @@ HASH_RX = re.compile(r"content-hash: ([0-9a-f]{16})")
 TEXT = {
     "README.md": {"title": "Download everything in one language",
                   "intro": "Each language has one release with all its books as files. To get a single book, use its link in the table below.",
-                  "names": {"en": "English (originals)", "es": "Spanish", "zh": "Chinese"}, "one": "book", "many": "books", "link": "download all"},
+                  "names": {"en": "English (originals)", "es": "Spanish", "zh": "Chinese"}, "one": "book", "many": "books", "link": "download all", "texts": "{b} books and {t} shorter texts"},
     "README.es.md": {"title": "Descargar todo un idioma",
                      "intro": "Cada idioma tiene una release con todos sus libros. Para un solo libro, usa su enlace en la tabla de abajo.",
-                     "names": {"en": "Inglés (originales)", "es": "Español", "zh": "Chino"}, "one": "libro", "many": "libros", "link": "descargar todos"},
+                     "names": {"en": "Inglés (originales)", "es": "Español", "zh": "Chino"}, "one": "libro", "many": "libros", "link": "descargar todos", "texts": "{b} libros y {t} textos breves"},
     "README.zh.md": {"title": "按语言整体下载",
                      "intro": "每种语言有一个发布版本（release），包含该语言的全部书籍。只想下载一本书，请用下方表格里的链接。",
-                     "names": {"en": "英语（原版）", "es": "西班牙语", "zh": "中文"}, "one": "本", "many": "本", "link": "全部下载"},
+                     "names": {"en": "英语（原版）", "es": "西班牙语", "zh": "中文"}, "one": "本", "many": "本", "link": "全部下载", "texts": "{b} 本书和 {t} 篇短篇文本"},
 }
 
 
@@ -69,7 +69,10 @@ def block(readme: str, root: Path = ROOT) -> str:
         if not files:
             continue
         n = len(files)
-        rows.append(f"- **{t['names'][lang]}**: {n} {t['one'] if n == 1 else t['many']}, "
+        books = sum(1 for f in files if f.suffix.lower() in {".epub", ".pdf"})
+        count = (t["texts"].format(b=books, t=n - books) if books < n
+                 else f"{n} {t['one'] if n == 1 else t['many']}")
+        rows.append(f"- **{t['names'][lang]}**: {count}, "
                     f"[{t['link']}](https://github.com/{REPO}/releases/tag/{tag(lang)})")
     rows.append(END)
     return "\n".join(rows)

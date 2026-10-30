@@ -26,7 +26,7 @@ TRAILER = "Co-Authored-By: Claude <noreply@anthropic.com>"
 
 # What is public ([D11], CLAUDE.md "Publishing"). Directory entries take every file below them.
 PUBLIC_DIRS = ["English, Original", "Español", "Chinese", "reports"]
-PUBLIC_FILES = ["README.md", "README.es.md", "README.zh.md", "QUEUE.md"]
+PUBLIC_FILES = ["README.md", "README.es.md", "README.zh.md", "ARCHIVE.md", "ARCHIVE.es.md", "ARCHIVE.zh.md", "QUEUE.md"]
 PUBLIC_GLOBS = ["glossary.*.tsv", "*.epub"]          # matched at the top level of the project
 EXCLUDE_NAMES = {"__pycache__", ".DS_Store", "Thumbs.db"}
 EXCLUDE_GLOBS = ["*.tmp", "*.pyc", ".*"]

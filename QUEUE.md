@@ -1086,7 +1086,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-09-14-giving-and-accepting-apologies-.txt · 14Fqp6smVk8mmAQsJEepbHXKXknfrqzcN · 52 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/2013-09-14-giving-and-accepting-apologies-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-06-22-social-psychology-is-a-flamethrower-.txt · 1SFSI3NIDuoZELEIO-I_5yDxb6hgcay0f · 52 KB · txt
 - [x] es · Slate Star Codex and ACX / 2013-12-12-papal-pr-.txt · 1BwVRIQi3wY5wSc_RRVYPga7eR2eHIUJ0 · 54 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/2013-12-12-papal-pr-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-12-29-the-spirit-of-the-first-amendment-.txt · 16oR-KhYjeB55msF75BpXdFoIeJZcoV5f · 60 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-12-29-the-spirit-of-the-first-amendment-.txt · 16oR-KhYjeB55msF75BpXdFoIeJZcoV5f · 60 KB · txt · es done 2026-10-30 (9/9 batches, `Español/archive/2013-12-29-the-spirit-of-the-first-amendment-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt · 1mPgUeFGG_OuSIWoBYm_tp6sVdbJMZwno · 60 KB · txt · es done 2026-10-29 (9/9 batches, `Español/archive/2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-11-26-a-letter-i-will-probably-send-to-the-fda-.txt · 1R3d5Qa49fseDqTWKPytZD7pWSHrXzria · 62 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2014-01-26-more-links-for-january-.txt · 1YTapV4x2lbTlC8kz1Cx1X8MkpMGUyG8g · 65 KB · txt
