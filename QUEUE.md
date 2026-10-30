@@ -1013,7 +1013,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-03-10-fermats-last-stand-game-rosters-.txt · 1OiX5wDLefKzS9g2QK49mjoRpqNJrGxj- · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/2013-03-10-fermats-last-stand-game-rosters-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-04-24-product-recommendation-fb-purity-.txt · 1Uq2CxeciRkMSU_EVpW0pB2_YtxQoFzp9 · 4 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/2013-04-24-product-recommendation-fb-purity-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-03-08-hitting-below-the-bible-belt-.txt · 1xNdAJlLhuVCXpN-xm0Z-PYijOmIyRHU- · 7 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/2013-03-08-hitting-below-the-bible-belt-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-12-02-more-fictional-drugs-banned-by-the-fda-.txt · 168AU3Kt0eo1aqHmSgMO6nljCFb7rj7N7 · 7 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-12-02-more-fictional-drugs-banned-by-the-fda-.txt · 168AU3Kt0eo1aqHmSgMO6nljCFb7rj7N7 · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/2013-12-02-more-fictional-drugs-banned-by-the-fda-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-11-21-november-housekeeping-post-.txt · 1blLVTAoSIwz6k8t6mzh1ZIRFSKWA0wye · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/2013-11-21-november-housekeeping-post-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-19-a-new-chapter-in-the-codex-.txt · 1EpbzKwz1B2KILH-JZ0v9ICpmJyRrCvMu · 8 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/2013-06-19-a-new-chapter-in-the-codex-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-02-16-google-correlate-does-not-imply-google-causation-.txt · 1LGDqb9j8zJv42xZk6QeSLxasspipVtmb · 9 KB · txt · es done 2026-10-29 (2/2 batches, `Español/archive/2013-02-16-google-correlate-does-not-imply-google-causation-.txt`)
@@ -1060,15 +1060,15 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-05-31-hansonian-optimism-.txt · 1Zy2l7xkJnSPcAlObOLI7mL6_gPNVGCv_ · 32 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-05-31-hansonian-optimism-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt · 1GutzYJ7CUlDY2dxtsVx7YZfqBdGwc_9t · 33 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-05-24-going-from-california-with-an-aching-in-my-heart-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-09-18-inefficient-hot-dogs-.txt · 1_PVwU3-Nue1VAM8VC44HbWshgyN_vttE · 34 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-09-18-inefficient-hot-dogs-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-06-14-the-virtue-of-silence-.txt · 1qvn_dPckotdk5DGQCPYTjkLKFZhVy6Sq · 34 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-06-14-the-virtue-of-silence-.txt · 1qvn_dPckotdk5DGQCPYTjkLKFZhVy6Sq · 34 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/2013-06-14-the-virtue-of-silence-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-12-23-we-are-all-msscribe-.txt · 1CHyA3ZGRjB9-lPUBc8ZnK42dHroFLfAG · 36 KB · txt · es done 2026-10-29 (5/5 batches, `Español/archive/2013-12-23-we-are-all-msscribe-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-.txt · 1ZLpzE64WIsM5qGPeviSim99A46WpN0dX · 37 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-08-23-things-i-dont-understand-about-genetics-a-non-exhaustive-list-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-04-15-things-i-learned-by-spending-five-thousand-years-in-an-alternate-universe-.txt · 1COO1qSzi6jeXU7TslRadJMHoktqq2XQz · 37 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-04-15-things-i-learned-by-spending-five-thousand-years-in-an-alternate-universe-.txt · 1COO1qSzi6jeXU7TslRadJMHoktqq2XQz · 37 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/2013-04-15-things-i-learned-by-spending-five-thousand-years-in-an-alternate-universe-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-09-21-the-thin-blue-line-that-stays-bizarrely-horizontal-.txt · 1wfPUE_fKUyItCpvMXAsVIFZ1W-Ko0cL5 · 38 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-09-21-the-thin-blue-line-that-stays-bizarrely-horizontal-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-08-30-military-strikes-are-an-extremely-cheap-way-to-help-foreigners-.txt · 1p2_lchNXddw-vEBTgEj5LRA-SME5vklr · 38 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-08-30-military-strikes-are-an-extremely-cheap-way-to-help-foreigners-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-04-29-yellow-journalism-in-the-war-on-science-.txt · 1TlwzckqpCvSAgHrullnHHTCL9e1ExknX · 38 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-04-29-yellow-journalism-in-the-war-on-science-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-12-22-public-awareness-campaigns-.txt · 1eVP1yqjyPePZXkbJQYPHKApV8xfjobPD · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-12-22-public-awareness-campaigns-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-12-28-a-comment-i-posted-on-what-would-jt-do-.txt · 1VgATogEEU2BtJT4F2dc_PXgFLBT5ORCf · 39 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-12-28-a-comment-i-posted-on-what-would-jt-do-.txt · 1VgATogEEU2BtJT4F2dc_PXgFLBT5ORCf · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/2013-12-28-a-comment-i-posted-on-what-would-jt-do-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-11-lies-damned-lies-and-facebook-part-3-of-.txt · 1A3I_GQLmnL4KVefK5gRESfrjvw4nxOwV · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-06-11-lies-damned-lies-and-facebook-part-3-of-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-11-17-more-links-for-november-.txt · 14f85dxUZioA4m6n3LKB21j1fBVgWK2pY · 39 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-11-17-more-links-for-november-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-09-19-scientific-freud-.txt · 1tQm-vqb927kr5xToKjtRZxuVk1SfwioQ · 40 KB · txt · es done 2026-10-29 (6/6 batches, `Español/archive/2013-09-19-scientific-freud-.txt`)
@@ -1080,11 +1080,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-06-11-medical-and-psychological-studies-for-june-.txt · 153nALYcsVAhFmLey0iUEYxRUfRTaal-T · 47 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-06-11-medical-and-psychological-studies-for-june-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-08-29-fake-euthanasia-statistics-.txt · 1cngbmMnPns-fBptTMJ_4WKguqiMPjASk · 47 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-08-29-fake-euthanasia-statistics-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-09-25-the-trend-evaluation-of-all-values-.txt · 1T0dBn6BH-vxYx2GNPobLzyL4JFGrlc_- · 47 KB · txt · es done 2026-10-29 (7/7 batches, `Español/archive/2013-09-25-the-trend-evaluation-of-all-values-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-06-25-nature-is-not-a-slate-its-a-series-of-levers-.txt · 1XpvhqcKeozaDlgOzCtsZrThV5kEp4l_f · 50 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-06-25-nature-is-not-a-slate-its-a-series-of-levers-.txt · 1XpvhqcKeozaDlgOzCtsZrThV5kEp4l_f · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/2013-06-25-nature-is-not-a-slate-its-a-series-of-levers-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-07-25-i-myself-am-a-scientismist-.txt · 1-bLS-oPZfEPqWP0AtrLKBMZuwuTcOAbM · 50 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/2013-07-25-i-myself-am-a-scientismist-.txt`)
 - [x] es · Slate Star Codex and ACX / 2014-01-25-beware-mass-produced-medical-recommendations-.txt · 1XBkuGaHGtDnkLNdMI7M86zaHImQnAmZV · 51 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/2014-01-25-beware-mass-produced-medical-recommendations-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-09-14-giving-and-accepting-apologies-.txt · 14Fqp6smVk8mmAQsJEepbHXKXknfrqzcN · 52 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/2013-09-14-giving-and-accepting-apologies-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-06-22-social-psychology-is-a-flamethrower-.txt · 1SFSI3NIDuoZELEIO-I_5yDxb6hgcay0f · 52 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-06-22-social-psychology-is-a-flamethrower-.txt · 1SFSI3NIDuoZELEIO-I_5yDxb6hgcay0f · 52 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/2013-06-22-social-psychology-is-a-flamethrower-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-12-12-papal-pr-.txt · 1BwVRIQi3wY5wSc_RRVYPga7eR2eHIUJ0 · 54 KB · txt · es done 2026-10-29 (8/8 batches, `Español/archive/2013-12-12-papal-pr-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-12-29-the-spirit-of-the-first-amendment-.txt · 16oR-KhYjeB55msF75BpXdFoIeJZcoV5f · 60 KB · txt · es done 2026-10-30 (9/9 batches, `Español/archive/2013-12-29-the-spirit-of-the-first-amendment-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt · 1mPgUeFGG_OuSIWoBYm_tp6sVdbJMZwno · 60 KB · txt · es done 2026-10-29 (9/9 batches, `Español/archive/2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt`)
@@ -1282,31 +1282,31 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · happier lives / 1688148083_.txt · 1HN6e1yZCPkF1xG3_6f1MxJX6FopT_jAe · 2 KB · txt · under 2 KB: empty page or stub
 - [-] es · happier lives / 1688148065_.txt · 1DhaJzmNT-pKSg_VVodxark5zLR_8eGQR · 2 KB · txt · under 2 KB: empty page or stub
 - [x] es · happier lives / 1688148070_.txt · 1bIyX2pQAPEetHZaXx49osyu_G7gEKJXz · 2 KB · txt · es done 2026-10-29 (1/1 batches, `Español/archive/happier lives 1688148070_.txt`)
-- [ ] es · happier lives / 1688148062_.txt · 1V3UaaO_D6Rjj2C9yp2NFVVhN9PrmTrRo · 2 KB · txt
-- [ ] es · happier lives / 1688148097_.txt · 1k0pEzvm-6iHytoDTuu7I1dvjgq3Dksjp · 3 KB · txt
+- [x] es · happier lives / 1688148062_.txt · 1V3UaaO_D6Rjj2C9yp2NFVVhN9PrmTrRo · 2 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/happier lives 1688148062_.txt`)
+- [x] es · happier lives / 1688148097_.txt · 1k0pEzvm-6iHytoDTuu7I1dvjgq3Dksjp · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/happier lives 1688148097_.txt`)
 - [ ] es · happier lives / 1688148049_.txt · 1qmiC3RdQOKqKQIU2g9Y9em7YZyTSv_7x · 4 KB · txt
-- [ ] es · happier lives / 1688148087_.txt · 1IioRjy26DJCO_drpt5t35TElSd7c7QyF · 4 KB · txt
-- [ ] es · happier lives / 1688148081_.txt · 1RrstZCYnJwrdKDrYVSire593EQJfydfi · 5 KB · txt
-- [ ] es · happier lives / 1688148069_.txt · 1o93XQYPWTGuT1dMmgWWHPubK8TtCcSYO · 6 KB · txt
-- [ ] es · happier lives / 1688148059_.txt · 15OgtRf0cso9T0r42NBwrow5Bfl7GHtCp · 6 KB · txt
-- [ ] es · happier lives / 1688148099_.txt · 1lp4tvN2ulgoZ99baw_5dSjxhSBfBUGuO · 8 KB · txt
+- [x] es · happier lives / 1688148087_.txt · 1IioRjy26DJCO_drpt5t35TElSd7c7QyF · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/happier lives 1688148087_.txt`)
+- [x] es · happier lives / 1688148081_.txt · 1RrstZCYnJwrdKDrYVSire593EQJfydfi · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/happier lives 1688148081_.txt`)
+- [x] es · happier lives / 1688148069_.txt · 1o93XQYPWTGuT1dMmgWWHPubK8TtCcSYO · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/happier lives 1688148069_.txt`)
+- [x] es · happier lives / 1688148059_.txt · 15OgtRf0cso9T0r42NBwrow5Bfl7GHtCp · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/happier lives 1688148059_.txt`)
+- [x] es · happier lives / 1688148099_.txt · 1lp4tvN2ulgoZ99baw_5dSjxhSBfBUGuO · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/happier lives 1688148099_.txt`)
 - [ ] es · happier lives / 1688148039_.txt · 1MWvzZ-1h2yH19QExPcLFHfFxm5Jmod9w · 8 KB · txt
-- [ ] es · happier lives / 1688148037_.txt · 1tHFzI3eRn2-pAmNKHYXyjxtwXt85XWaQ · 10 KB · txt
-- [ ] es · happier lives / 1688148092_.txt · 1bfsvXOBjzmSHDr5DDNRS2MpBHtfY3anO · 13 KB · txt
-- [ ] es · happier lives / 1688148042_.txt · 1hTqVWoLRYDIYIQQsYoB73sfGR2NhLhXq · 19 KB · txt
-- [ ] es · happier lives / 1688148101_.txt · 1qQxvH2VjHAZD4yhlSybeZ0umL2cRF02F · 20 KB · txt
-- [ ] es · happier lives / 1688148052_.txt · 1Ne-jtsUL1q5VlEiMSP0PVmAw--oycTqy · 25 KB · txt
-- [ ] es · happier lives / 1688148025_.txt · 1uUlULvySHmpqKik6p7606VJaNcvJ51bL · 26 KB · txt
-- [ ] es · happier lives / 1688148051_.txt · 1oT9wkZI3ixWcmgPS9FYsa-us72yOCGbX · 30 KB · txt
-- [ ] es · happier lives / 1688148079_.txt · 1WH0RdvvwQg6kcesco7Qzlj-m7tlxMebQ · 34 KB · txt
+- [x] es · happier lives / 1688148037_.txt · 1tHFzI3eRn2-pAmNKHYXyjxtwXt85XWaQ · 10 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/happier lives 1688148037_.txt`)
+- [x] es · happier lives / 1688148092_.txt · 1bfsvXOBjzmSHDr5DDNRS2MpBHtfY3anO · 13 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/happier lives 1688148092_.txt`)
+- [x] es · happier lives / 1688148042_.txt · 1hTqVWoLRYDIYIQQsYoB73sfGR2NhLhXq · 19 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/happier lives 1688148042_.txt`)
+- [x] es · happier lives / 1688148101_.txt · 1qQxvH2VjHAZD4yhlSybeZ0umL2cRF02F · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/happier lives 1688148101_.txt`)
+- [x] es · happier lives / 1688148052_.txt · 1Ne-jtsUL1q5VlEiMSP0PVmAw--oycTqy · 25 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/happier lives 1688148052_.txt`)
+- [x] es · happier lives / 1688148025_.txt · 1uUlULvySHmpqKik6p7606VJaNcvJ51bL · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/happier lives 1688148025_.txt`)
+- [x] es · happier lives / 1688148051_.txt · 1oT9wkZI3ixWcmgPS9FYsa-us72yOCGbX · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/happier lives 1688148051_.txt`)
+- [x] es · happier lives / 1688148079_.txt · 1WH0RdvvwQg6kcesco7Qzlj-m7tlxMebQ · 34 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/happier lives 1688148079_.txt`)
 - [ ] es · happier lives / 1688148072_.txt · 1IYkWO3mDB-Ay59DT6qz6KwOPUHReJszx · 35 KB · txt
-- [ ] es · happier lives / 1688148060_.txt · 1EiIh82PyddZxoJV1VVAELVwOrz1h7V9k · 40 KB · txt
-- [ ] es · happier lives / 1688148104_.txt · 10uSceRuEKnNgz59zP-_c0zgVdgEJXcG- · 44 KB · txt
+- [x] es · happier lives / 1688148060_.txt · 1EiIh82PyddZxoJV1VVAELVwOrz1h7V9k · 40 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/happier lives 1688148060_.txt`)
+- [x] es · happier lives / 1688148104_.txt · 10uSceRuEKnNgz59zP-_c0zgVdgEJXcG- · 44 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/happier lives 1688148104_.txt`)
 - [ ] es · happier lives / 1688148056_.txt · 1esNIOClY_IioJMhasNSYBQLOalsD2idF · 46 KB · txt
-- [ ] es · happier lives / 1688148102_.txt · 12lV9g8eOMjXmqTkx4fSRPu4jclb53wBq · 48 KB · txt
+- [x] es · happier lives / 1688148102_.txt · 12lV9g8eOMjXmqTkx4fSRPu4jclb53wBq · 48 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/happier lives 1688148102_.txt`)
 - [ ] es · happier lives / 1688148046_.txt · 1PEb-gFEARcNAZqyseoYdyxuUBC6LqnXk · 54 KB · txt
 - [ ] es · happier lives / 1688148067_.txt · 1BeKKcR77L8rNrCOQpUNyR3nIfcHxqnUU · 57 KB · txt
-- [ ] es · happier lives / 1688148028_.txt · 1NNkOx6-P5e7Gy9hY5oKNsr1R2dTdDA1s · 58 KB · txt
+- [x] es · happier lives / 1688148028_.txt · 1NNkOx6-P5e7Gy9hY5oKNsr1R2dTdDA1s · 58 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/happier lives 1688148028_.txt`)
 - [ ] es · happier lives / 1688148054_.txt · 1ZAMASLT12EyZjQA8lxSP-vgaoHu0yAgs · 59 KB · txt
 - [ ] es · happier lives / 1688148040_.txt · 1zZ2XcvTdrK5-hid0U4t0dsbkg2-wHPbN · 64 KB · txt
 - [ ] es · happier lives / 1688148095_.txt · 1NcWmpJR-_--I9kZSRvuUJsf0iWeBV5XH · 72 KB · txt
@@ -1331,65 +1331,65 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · Reducing-Suffering / Wild-animal suffering on The Reality Check podcast.txt · 1jN5DI-4SUdzjVmMsXk23RtjY6U14FqRk · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Reducing-Suffering / Jeffrey Lockwood on Insect Suffering.txt · 1ncXAztJEox5YCKI-8etWVGEB9kolxavY · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Reducing-Suffering / Additional Essays.txt · 10J8_RUyhwhY6N2hp11pIdIkgrU_4noBe · 1 KB · txt · under 2 KB: empty page or stub
-- [ ] es · Reducing-Suffering / Donate $400K per Year by Working at Soros Fund Management.txt · 1PNiiCMgsGOzX9BOsplj6WaSI_O88aAWu · 2 KB · txt
-- [ ] es · Reducing-Suffering / Zooplankton Densities in Lakes and Reservoirs.txt · 1bOF32OFN_KUF1ADdhIObyRzww9hN1uKn · 2 KB · txt
-- [ ] es · Reducing-Suffering / About this site.txt · 1bKpsVgT6SYwBbvvLgPKUjvKwewi9Kel9 · 3 KB · txt
-- [ ] es · Reducing-Suffering / On Triage.txt · 1ydKx2cF99q40GxBwFBATMUZ9-njpxXEf · 4 KB · txt
-- [ ] es · Reducing-Suffering / Mr. Rogers on Unconditional Love.txt · 1F-7KGUmkuh0jjyNp0psC8Xa9iP6daBnX · 4 KB · txt
-- [ ] es · Reducing-Suffering / How Forest Fires Affect Wild-Animal Suffering.txt · 16C9cEBShrXumSHWwuKCdDRMd7uYsyiIT · 5 KB · txt
-- [ ] es · Reducing-Suffering / Intuition and Reason.txt · 1pPKRYunnHfQvumcpL3jveVx5dp3Z1-Qz · 5 KB · txt
-- [ ] es · Reducing-Suffering / The Cruelty of Eating Snails.txt · 1-2ukmHfVKYOqw4FhvVuh0wOZpVOPk8Qw · 5 KB · txt
-- [ ] es · Reducing-Suffering / One Trillion Fish.txt · 1MN-lLMe5BXvo8upfqv1bOvp_hhKWoU82 · 6 KB · txt
-- [ ] es · Reducing-Suffering / On the Seriousness of Suffering.txt · 16Gq78ZAgDUQIjFsidF_vw1JydToDegKT · 6 KB · txt
-- [ ] es · Reducing-Suffering / Beauty-Driven Morality.txt · 1WSEd9vsCA6efAbTS0A_x_Du6tcr6LI0U · 6 KB · txt
+- [x] es · Reducing-Suffering / Donate $400K per Year by Working at Soros Fund Management.txt · 1PNiiCMgsGOzX9BOsplj6WaSI_O88aAWu · 2 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Donate $400K per Year by Working at Soros Fund Management.txt`)
+- [x] es · Reducing-Suffering / Zooplankton Densities in Lakes and Reservoirs.txt · 1bOF32OFN_KUF1ADdhIObyRzww9hN1uKn · 2 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Zooplankton Densities in Lakes and Reservoirs.txt`)
+- [x] es · Reducing-Suffering / About this site.txt · 1bKpsVgT6SYwBbvvLgPKUjvKwewi9Kel9 · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/About this site.txt`)
+- [x] es · Reducing-Suffering / On Triage.txt · 1ydKx2cF99q40GxBwFBATMUZ9-njpxXEf · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/On Triage.txt`)
+- [x] es · Reducing-Suffering / Mr. Rogers on Unconditional Love.txt · 1F-7KGUmkuh0jjyNp0psC8Xa9iP6daBnX · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Mr. Rogers on Unconditional Love.txt`)
+- [x] es · Reducing-Suffering / How Forest Fires Affect Wild-Animal Suffering.txt · 16C9cEBShrXumSHWwuKCdDRMd7uYsyiIT · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/How Forest Fires Affect Wild-Animal Suffering.txt`)
+- [x] es · Reducing-Suffering / Intuition and Reason.txt · 1pPKRYunnHfQvumcpL3jveVx5dp3Z1-Qz · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Intuition and Reason.txt`)
+- [x] es · Reducing-Suffering / The Cruelty of Eating Snails.txt · 1-2ukmHfVKYOqw4FhvVuh0wOZpVOPk8Qw · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/The Cruelty of Eating Snails.txt`)
+- [x] es · Reducing-Suffering / One Trillion Fish.txt · 1MN-lLMe5BXvo8upfqv1bOvp_hhKWoU82 · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/One Trillion Fish.txt`)
+- [x] es · Reducing-Suffering / On the Seriousness of Suffering.txt · 16Gq78ZAgDUQIjFsidF_vw1JydToDegKT · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/On the Seriousness of Suffering.txt`)
+- [x] es · Reducing-Suffering / Beauty-Driven Morality.txt · 1WSEd9vsCA6efAbTS0A_x_Du6tcr6LI0U · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Beauty-Driven Morality.txt`)
 - [ ] es · Reducing-Suffering / Paul Almond on AI, Atheism, Consciousness, and the Multiverse.txt · 1WFeX4X9xq7WrYHr5bSvV5-QEWomq6YdG · 6 KB · txt
 - [ ] es · Reducing-Suffering / Why Lower Crop Yields Reduce Invertebrate Suffering (Given Certain Assumptions).txt · 1lTbp4cmfEaO5OcpPr3lGq5-9B2H4OcPO · 6 KB · txt
-- [ ] es · Reducing-Suffering / Sunk-Cost Fallacy as a Punishment Mechanism.txt · 1PRo3Il3V5nLtCbJL1iiInQXmhaL3HS8a · 6 KB · txt
-- [ ] es · Reducing-Suffering / Precautionary Principle vs. Expected Values.txt · 1ugkEA9Shjp-96GI3WS1pLlucDPE_Axbd · 7 KB · txt
-- [ ] es · Reducing-Suffering / Zooplankton Created by a Facultative Aerated Wastewater Treatment Lagoon﹕ An Analysis of Kring et al. (2013).txt · 1iLtoBG10m46pyC_JZKh-S_j7_wI0K4Kr · 7 KB · txt
-- [ ] es · Reducing-Suffering / A Short Introduction to Reducing Suffering.txt · 1Cj_4nxFYm2-u-1ocn7N8BExtTRAl8gWk · 7 KB · txt
+- [x] es · Reducing-Suffering / Sunk-Cost Fallacy as a Punishment Mechanism.txt · 1PRo3Il3V5nLtCbJL1iiInQXmhaL3HS8a · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Sunk-Cost Fallacy as a Punishment Mechanism.txt`)
+- [x] es · Reducing-Suffering / Precautionary Principle vs. Expected Values.txt · 1ugkEA9Shjp-96GI3WS1pLlucDPE_Axbd · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Precautionary Principle vs. Expected Values.txt`)
+- [x] es · Reducing-Suffering / Zooplankton Created by a Facultative Aerated Wastewater Treatment Lagoon﹕ An Analysis of Kring et al. (2013).txt · 1iLtoBG10m46pyC_JZKh-S_j7_wI0K4Kr · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Zooplankton Created by a Facultative Aerated Wastewater Treatment Lagoon﹕ An Analysis of Kring et al. (2013).txt`)
+- [x] es · Reducing-Suffering / A Short Introduction to Reducing Suffering.txt · 1Cj_4nxFYm2-u-1ocn7N8BExtTRAl8gWk · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/A Short Introduction to Reducing Suffering.txt`)
 - [ ] es · Reducing-Suffering / Haller’s Rule and Sentience Per Unit Biomass.txt · 196aV-h-B6uMj4-eAlBU2489ErNwzKQxt · 8 KB · txt
 - [ ] es · Reducing-Suffering / Caring about Animal Suffering.txt · 1WwCcWlTC2xXQh2UK2QDFrTX6Hz79xrQO · 8 KB · txt
-- [ ] es · Reducing-Suffering / Net Impact of Vegetarianism on Factory-Farm Suffering vs. Invertebrates on Pasture Fields.txt · 1Ti8VNKP426kQazWXscSerXdv8vgi03Sg · 9 KB · txt
-- [ ] es · Reducing-Suffering / Abundances of Soil Organisms.txt · 1Qns8GEVrJyQPtTmaxSIK-xdteJQrsiQS · 9 KB · txt
-- [ ] es · Reducing-Suffering / Turn Discussions into Blog Posts.txt · 1kGdbQ9-bTsDCacI3RwWNTCPIsg3mkrqO · 9 KB · txt
-- [ ] es · Reducing-Suffering / Why Most People Don_t Care About Wild-Animal Suffering.txt · 1I27MmDCu5DJtAmfoP188OcRCC0zTOzZQ · 9 KB · txt
-- [ ] es · Reducing-Suffering / A Few Useful Topics to Read About.txt · 1VHojW-jRBuHo-OPKdC21eRuWmIoiubww · 9 KB · txt
-- [ ] es · Reducing-Suffering / Why I Prefer Public Conversations.txt · 1m1WIKp7bnVK5Gfc6B0UXg7H-pGotLQ77 · 9 KB · txt
-- [ ] es · Reducing-Suffering / Cost-Effectiveness Comparison for Different Ways to Reduce Insect Suffering.txt · 1qoZ8S6UBv662VjR0l8vrLMT2lTOXBj2n · 9 KB · txt
-- [ ] es · Reducing-Suffering / How I Started Writing about Wild-Animal Suffering.txt · 1_IaxJ8c3A7u_N8DGFesS3lDMmC8acfl_ · 10 KB · txt
-- [ ] es · Reducing-Suffering / Frequently asked questions.txt · 1Bcu5sNQYoYgApKVhWfXwNA2Y1oh1qiN2 · 10 KB · txt
+- [x] es · Reducing-Suffering / Net Impact of Vegetarianism on Factory-Farm Suffering vs. Invertebrates on Pasture Fields.txt · 1Ti8VNKP426kQazWXscSerXdv8vgi03Sg · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Net Impact of Vegetarianism on Factory-Farm Suffering vs. Invertebrates on Pasture Fields.txt`)
+- [x] es · Reducing-Suffering / Abundances of Soil Organisms.txt · 1Qns8GEVrJyQPtTmaxSIK-xdteJQrsiQS · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Abundances of Soil Organisms.txt`)
+- [x] es · Reducing-Suffering / Turn Discussions into Blog Posts.txt · 1kGdbQ9-bTsDCacI3RwWNTCPIsg3mkrqO · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Turn Discussions into Blog Posts.txt`)
+- [x] es · Reducing-Suffering / Why Most People Don_t Care About Wild-Animal Suffering.txt · 1I27MmDCu5DJtAmfoP188OcRCC0zTOzZQ · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Why Most People Don_t Care About Wild-Animal Suffering.txt`)
+- [x] es · Reducing-Suffering / A Few Useful Topics to Read About.txt · 1VHojW-jRBuHo-OPKdC21eRuWmIoiubww · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/A Few Useful Topics to Read About.txt`)
+- [x] es · Reducing-Suffering / Why I Prefer Public Conversations.txt · 1m1WIKp7bnVK5Gfc6B0UXg7H-pGotLQ77 · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Why I Prefer Public Conversations.txt`)
+- [x] es · Reducing-Suffering / Cost-Effectiveness Comparison for Different Ways to Reduce Insect Suffering.txt · 1qoZ8S6UBv662VjR0l8vrLMT2lTOXBj2n · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Cost-Effectiveness Comparison for Different Ways to Reduce Insect Suffering.txt`)
+- [x] es · Reducing-Suffering / How I Started Writing about Wild-Animal Suffering.txt · 1_IaxJ8c3A7u_N8DGFesS3lDMmC8acfl_ · 10 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/How I Started Writing about Wild-Animal Suffering.txt`)
+- [x] es · Reducing-Suffering / Frequently asked questions.txt · 1Bcu5sNQYoYgApKVhWfXwNA2Y1oh1qiN2 · 10 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Frequently asked questions.txt`)
 - [ ] es · Reducing-Suffering / Employers with Huge Matching-Donations Limits.txt · 1vD4I2Y6BU3YYcBx8zMAFms0b2G5cua7V · 10 KB · txt
-- [ ] es · Reducing-Suffering / History of This Website.txt · 1peCUX8GuxtGQi0P8TftyKcxTMT6ofjkD · 10 KB · txt
-- [ ] es · Reducing-Suffering / Covariance of Wealth and Cost-Effectiveness.txt · 1V_HvBoPBwOTT2DobfTWa3tmC5UKMNpBi · 10 KB · txt
-- [ ] es · Reducing-Suffering / Why Vegans Should Care about Suffering in Nature.txt · 1O5-07DNv5FXMOrkC0SC1nrVyJhus_q7e · 10 KB · txt
-- [ ] es · Reducing-Suffering / Staying Altruistic for the Long Term.txt · 1MsrZKbmqPqUNSsK_2AKex1ay5EDgUQNM · 11 KB · txt
-- [ ] es · Reducing-Suffering / Trophic Cascades Caused by Fishing.txt · 1XGHAYztd2RTmP4EkzFp6BrK-QxyAzxXX · 11 KB · txt
-- [ ] es · Reducing-Suffering / How Fungicides and Eutrophication Affect Suffering in the Wild.txt · 1mIxY8dMsa_C2lNGIy1DNkYLrLYy_SGT2 · 11 KB · txt
-- [ ] es · Reducing-Suffering / Interview about Ethics and Effective Altruism.txt · 18_h4w9PQ8NYnKQf4mfyf20BJrhFN8Vgh · 11 KB · txt
-- [ ] es · Reducing-Suffering / How Eutrophication Affects Freshwater Invertebrate Populations.txt · 1QUxIemuvbLzT1prhYwYzgjkakiVIHpZc · 11 KB · txt
-- [ ] es · Reducing-Suffering / Random Ideas and Suggestions.txt · 19ARA7VJJ0sRUxBui7cr-el9rDTP5Po7u · 11 KB · txt
-- [ ] es · Reducing-Suffering / Suffering in Animals vs. Humans.txt · 1eW-GMsuZAOJ2lBIlNgC9nIVGMU9Lqc0h · 12 KB · txt
-- [ ] es · Reducing-Suffering / Why the Modesty Argument for Moral Realism Fails.txt · 14NPuwnSKDiRF5T9nk5C11-jkG0k0bY9H · 12 KB · txt
-- [ ] es · Reducing-Suffering / Epistemological Black Swans.txt · 1DeFlziYcVzxqk2-06EJ2ssulOeKKueuu · 12 KB · txt
+- [x] es · Reducing-Suffering / History of This Website.txt · 1peCUX8GuxtGQi0P8TftyKcxTMT6ofjkD · 10 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/History of This Website.txt`)
+- [x] es · Reducing-Suffering / Covariance of Wealth and Cost-Effectiveness.txt · 1V_HvBoPBwOTT2DobfTWa3tmC5UKMNpBi · 10 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Covariance of Wealth and Cost-Effectiveness.txt`)
+- [x] es · Reducing-Suffering / Why Vegans Should Care about Suffering in Nature.txt · 1O5-07DNv5FXMOrkC0SC1nrVyJhus_q7e · 10 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Why Vegans Should Care about Suffering in Nature.txt`)
+- [x] es · Reducing-Suffering / Staying Altruistic for the Long Term.txt · 1MsrZKbmqPqUNSsK_2AKex1ay5EDgUQNM · 11 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Staying Altruistic for the Long Term.txt`)
+- [x] es · Reducing-Suffering / Trophic Cascades Caused by Fishing.txt · 1XGHAYztd2RTmP4EkzFp6BrK-QxyAzxXX · 11 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Trophic Cascades Caused by Fishing.txt`)
+- [x] es · Reducing-Suffering / How Fungicides and Eutrophication Affect Suffering in the Wild.txt · 1mIxY8dMsa_C2lNGIy1DNkYLrLYy_SGT2 · 11 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/How Fungicides and Eutrophication Affect Suffering in the Wild.txt`)
+- [x] es · Reducing-Suffering / Interview about Ethics and Effective Altruism.txt · 18_h4w9PQ8NYnKQf4mfyf20BJrhFN8Vgh · 11 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Interview about Ethics and Effective Altruism.txt`)
+- [x] es · Reducing-Suffering / How Eutrophication Affects Freshwater Invertebrate Populations.txt · 1QUxIemuvbLzT1prhYwYzgjkakiVIHpZc · 11 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/How Eutrophication Affects Freshwater Invertebrate Populations.txt`)
+- [x] es · Reducing-Suffering / Random Ideas and Suggestions.txt · 19ARA7VJJ0sRUxBui7cr-el9rDTP5Po7u · 11 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Random Ideas and Suggestions.txt`)
+- [x] es · Reducing-Suffering / Suffering in Animals vs. Humans.txt · 1eW-GMsuZAOJ2lBIlNgC9nIVGMU9Lqc0h · 12 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Suffering in Animals vs. Humans.txt`)
+- [x] es · Reducing-Suffering / Why the Modesty Argument for Moral Realism Fails.txt · 14NPuwnSKDiRF5T9nk5C11-jkG0k0bY9H · 12 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Why the Modesty Argument for Moral Realism Fails.txt`)
+- [x] es · Reducing-Suffering / Epistemological Black Swans.txt · 1DeFlziYcVzxqk2-06EJ2ssulOeKKueuu · 12 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Epistemological Black Swans.txt`)
 - [ ] es · Reducing-Suffering / A Simple Program to Illustrate the Hard Problem of Consciousness.txt · 1-oCtNM0Uu11shZtmnOm7AjD20wtwDlx7 · 12 KB · txt
-- [ ] es · Reducing-Suffering / Machine Sentience and Robot Rights.txt · 1-hR5ip8md6MdwFKuGEZsLP98yetyAOuY · 12 KB · txt
-- [ ] es · Reducing-Suffering / Objections to the Zombie Argument.txt · 1Bd_e9Cd8CdfKjRkk_3zY1t6sOHJ8N4KZ · 12 KB · txt
-- [ ] es · Reducing-Suffering / Three Types of Negative Utilitarianism.txt · 16lxPSzDT6FTeg4GN6hLDE28BSf5U7HOC · 12 KB · txt
+- [x] es · Reducing-Suffering / Machine Sentience and Robot Rights.txt · 1-hR5ip8md6MdwFKuGEZsLP98yetyAOuY · 12 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Machine Sentience and Robot Rights.txt`)
+- [x] es · Reducing-Suffering / Objections to the Zombie Argument.txt · 1Bd_e9Cd8CdfKjRkk_3zY1t6sOHJ8N4KZ · 12 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Objections to the Zombie Argument.txt`)
+- [x] es · Reducing-Suffering / Three Types of Negative Utilitarianism.txt · 16lxPSzDT6FTeg4GN6hLDE28BSf5U7HOC · 12 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Three Types of Negative Utilitarianism.txt`)
 - [ ] es · Reducing-Suffering / Habitat Loss, Not Preservation, Generally Reduces Wild-Animal Suffering.txt · 10S5fLgYzqS-UjlvDMtOmNxK04lziCN0l · 13 KB · txt
-- [ ] es · Reducing-Suffering / Why I Don_t Focus on the Hedonistic Imperative.txt · 16Vqe-y9Rp0NzeUi6tHqG0BTmlwQEGGaZ · 13 KB · txt
-- [ ] es · Reducing-Suffering / Environmental Impacts of Cattle Beyond the Pasture.txt · 1z_LEv8oZUEXbanxtAPsB50yZFHmu5Rxx · 13 KB · txt
-- [ ] es · Reducing-Suffering / Reasons to Promote Suffering-Focused Ethics.txt · 1ouUeB2Qqwy4OQI_RGX21u9pbDQ-l5rMv · 14 KB · txt
-- [ ] es · Reducing-Suffering / Empathy vs. Principle﹕ A Reply to David Brooks.txt · 1tg2VSvLPFF0JZ7BHdm5UsDnWJkgWVNEm · 14 KB · txt
-- [ ] es · Reducing-Suffering / Effects of CO2 and Climate Change on Terrestrial Net Primary Productivity.txt · 1y8jcL3DwHoeR86y0IOmTAHh1QwtDJHXz · 14 KB · txt
-- [ ] es · Reducing-Suffering / Summary of My Beliefs and Values on Big Questions.txt · 1onzXky9qxcu7L11ysCWkxw9f7-HiOHs9 · 14 KB · txt
-- [ ] es · Reducing-Suffering / A Small Mechanical Turk Survey on Ethics and Animal Welfare.txt · 1nlI5UApQV-CzfCC1pvxDweZCBzcPPcbA · 14 KB · txt
+- [x] es · Reducing-Suffering / Why I Don_t Focus on the Hedonistic Imperative.txt · 16Vqe-y9Rp0NzeUi6tHqG0BTmlwQEGGaZ · 13 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Why I Don_t Focus on the Hedonistic Imperative.txt`)
+- [x] es · Reducing-Suffering / Environmental Impacts of Cattle Beyond the Pasture.txt · 1z_LEv8oZUEXbanxtAPsB50yZFHmu5Rxx · 13 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Environmental Impacts of Cattle Beyond the Pasture.txt`)
+- [x] es · Reducing-Suffering / Reasons to Promote Suffering-Focused Ethics.txt · 1ouUeB2Qqwy4OQI_RGX21u9pbDQ-l5rMv · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Reasons to Promote Suffering-Focused Ethics.txt`)
+- [x] es · Reducing-Suffering / Empathy vs. Principle﹕ A Reply to David Brooks.txt · 1tg2VSvLPFF0JZ7BHdm5UsDnWJkgWVNEm · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Empathy vs. Principle﹕ A Reply to David Brooks.txt`)
+- [x] es · Reducing-Suffering / Effects of CO2 and Climate Change on Terrestrial Net Primary Productivity.txt · 1y8jcL3DwHoeR86y0IOmTAHh1QwtDJHXz · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Effects of CO2 and Climate Change on Terrestrial Net Primary Productivity.txt`)
+- [x] es · Reducing-Suffering / Summary of My Beliefs and Values on Big Questions.txt · 1onzXky9qxcu7L11ysCWkxw9f7-HiOHs9 · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Summary of My Beliefs and Values on Big Questions.txt`)
+- [x] es · Reducing-Suffering / A Small Mechanical Turk Survey on Ethics and Animal Welfare.txt · 1nlI5UApQV-CzfCC1pvxDweZCBzcPPcbA · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/A Small Mechanical Turk Survey on Ethics and Animal Welfare.txt`)
 - [ ] es · Reducing-Suffering / My Donation Recommendations.txt · 1HhY6aQxfQ8eYcS7mgGav_mm_3ghhleLT · 14 KB · txt
-- [ ] es · Reducing-Suffering / Posthuman Multiculturalism.txt · 1VmuflNYWoZYz7VxFJc5D7mu-klbzVmfp · 14 KB · txt
+- [x] es · Reducing-Suffering / Posthuman Multiculturalism.txt · 1VmuflNYWoZYz7VxFJc5D7mu-klbzVmfp · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Posthuman Multiculturalism.txt`)
 - [ ] es · Reducing-Suffering / The Cost of Kids.txt · 1WP2z6U95aWlmW6GXpoOK3V4QvzwmeKsn · 15 KB · txt
-- [ ] es · Reducing-Suffering / Strategic Considerations for Moral Antinatalists.txt · 1NVcVhMFVY7U742mSe_WtCP0P3xbnN1f3 · 16 KB · txt
-- [ ] es · Reducing-Suffering / Instrumental Judgment and Expectational Consequentialism.txt · 1tR9HKnj-Z9GtAzwhGx-8dPqI0w1eeEx4 · 16 KB · txt
-- [ ] es · Reducing-Suffering / Thoughts Regarding the Simulation Hypothesis.txt · 1pxDGV4YuZLTgx2n2wuE_dCN5I9xDZDMB · 16 KB · txt
+- [x] es · Reducing-Suffering / Strategic Considerations for Moral Antinatalists.txt · 1NVcVhMFVY7U742mSe_WtCP0P3xbnN1f3 · 16 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Strategic Considerations for Moral Antinatalists.txt`)
+- [x] es · Reducing-Suffering / Instrumental Judgment and Expectational Consequentialism.txt · 1tR9HKnj-Z9GtAzwhGx-8dPqI0w1eeEx4 · 16 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Instrumental Judgment and Expectational Consequentialism.txt`)
+- [x] es · Reducing-Suffering / Thoughts Regarding the Simulation Hypothesis.txt · 1pxDGV4YuZLTgx2n2wuE_dCN5I9xDZDMB · 16 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Thoughts Regarding the Simulation Hypothesis.txt`)
 - [ ] es · Reducing-Suffering / Fuzzy, Nested Minds Problematize Utilitarian Aggregation.txt · 1vAYFxWTNd8GwDLgrzAaoZ5ezEy90YgXm · 16 KB · txt
 - [ ] es · Reducing-Suffering / Comments on Compassion, by the Pound.txt · 1pGiL1k2-_6CZPbPcNqzpNGeyrnbX3sin · 16 KB · txt
 - [ ] es · Reducing-Suffering / Ideas for Volunteering to Reduce Wild-Animal Suffering.txt · 1NJX8El9eb7fI9Pjg-E2yxWVut2IdF7Kt · 17 KB · txt
