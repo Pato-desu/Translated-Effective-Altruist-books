@@ -1461,10 +1461,10 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Reducing-Suffering / Climate Change and Wild Animals.txt · 1OEdvh2WD0efU3jMgL86HTRvBmsAnDjXn · 49 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Climate Change and Wild Animals.txt`)
 - [x] es · Reducing-Suffering / How Cattle Grazing Affects Insect Populations on Pasture Fields.txt · 1VUrVNOBijq_Zpdej2cHcXpm-eGXxzDCu · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/How Cattle Grazing Affects Insect Populations on Pasture Fields.txt`)
 - [x] es · Reducing-Suffering / How Cattle Grazing Affects Pasture Productivity.txt · 1k1ux3hGSYtX28VfzTjVuf8D2ZqUaZQN_ · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/How Cattle Grazing Affects Pasture Productivity.txt`)
-- [ ] es · Reducing-Suffering / A Corporation Analogy for Consciousness﹕ Comments on Ward (2011).txt · 1dVz0V-fT7yGZYcFsi3X1JPZILDKOdZAn · 55 KB · txt
-- [ ] es · Reducing-Suffering / Why Charities Usually Don_t Differ Astronomically in Expected Cost-Effectiveness.txt · 1_SRLx4fLFrrkwKCnsKZFx6ia0xna34jE · 55 KB · txt
-- [ ] es · Reducing-Suffering / Consciousness Is a Process, Not a Moment.txt · 1g_7jLi5Rd5_ahCHf4f2JRgnRnCSdrJOx · 58 KB · txt
-- [ ] es · Reducing-Suffering / Vegans Should Not Eat Insects﹕ A Reply to Fischer (2016).txt · 1kbJxBdRQOG6RCUZ0EKhzn-bIrSOQdEcB · 59 KB · txt
+- [x] es · Reducing-Suffering / A Corporation Analogy for Consciousness﹕ Comments on Ward (2011).txt · 1dVz0V-fT7yGZYcFsi3X1JPZILDKOdZAn · 55 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/A Corporation Analogy for Consciousness﹕ Comments on Ward (2011).txt`)
+- [x] es · Reducing-Suffering / Why Charities Usually Don_t Differ Astronomically in Expected Cost-Effectiveness.txt · 1_SRLx4fLFrrkwKCnsKZFx6ia0xna34jE · 55 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Why Charities Usually Don_t Differ Astronomically in Expected Cost-Effectiveness.txt`)
+- [x] es · Reducing-Suffering / Consciousness Is a Process, Not a Moment.txt · 1g_7jLi5Rd5_ahCHf4f2JRgnRnCSdrJOx · 58 KB · txt · es done 2026-10-30 (9/9 batches, `Español/archive/Consciousness Is a Process, Not a Moment.txt`)
+- [x] es · Reducing-Suffering / Vegans Should Not Eat Insects﹕ A Reply to Fischer (2016).txt · 1kbJxBdRQOG6RCUZ0EKhzn-bIrSOQdEcB · 59 KB · txt · es done 2026-10-30 (9/9 batches, `Español/archive/Vegans Should Not Eat Insects﹕ A Reply to Fischer (2016).txt`)
 - [ ] es · Reducing-Suffering / How to Interpret a Physical System as a Mind.txt · 1UvA6e3OVUAZzPOv1xzamoN-8gjx469_f · 61 KB · txt
 - [ ] es · Reducing-Suffering / Ranking Explanations of the Fermi Paradox.txt · 1jToJQqCj-8BEmg1rDd9gby6pmFNPlBAs · 63 KB · txt
 - [ ] es · Reducing-Suffering / Speculations on Invertebrate Population Dynamics Relevant to Reducing Suffering.txt · 1QRZsFrB2N1FBilUGt7EoMbtkSzMBdUN8 · 69 KB · txt
@@ -1480,22 +1480,22 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Reducing-Suffering / How Rainforest Beef Production Affects Wild-Animal Suffering.txt · 19gmTRqVNYpDehXcSTvkDwB1VR6dYo5pX · 142 KB · txt
 - [-] es · Centre on Long-Term Risk / The evidentialist’s wager - William MacAskill, Aron Vallinder (Global Priorities Institute, Oxford University) Caspar Österheld (Duke University), Carl Shulman (Future of Humanity Institute, Oxford University), Johannes Treutlein (T_78aabe7492884404.txt · 1bBOAeQqcRNBr_Yryfu2-g2XY83CWpLPh · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Centre on Long-Term Risk / Multiple Resolution.txt · 1jGni1V7y6B9vIHbxE5OTIuwta49k2Dn4 · 1 KB · txt · under 2 KB: empty page or stub
-- [ ] es · Centre on Long-Term Risk / Suffering-Focused AI Safety﹕ In Favor of “Fail-Safe” Measures – Center on Long-Term Risk.txt · 16mhYCD2_mh56MCtAu-uOmcGYloucAJBu · 3 KB · txt
-- [ ] es · Centre on Long-Term Risk / Superintelligence as a Cause or Cure for Risks of Astronomical Suffering – Center on Long-Term Risk.txt · 1EPsRtOVqr33rnS5O0oC9LhZ82QCDMfUL · 3 KB · txt
-- [ ] es · Centre on Long-Term Risk / Reducing long-term risks from malevolent actors – Center on Long-Term Risk.txt · 1wrBv4fxkHEw2B-1RXxng-YTtndrc25DK · 3 KB · txt
-- [ ] es · Centre on Long-Term Risk / Multiverse-wide Cooperation via Correlated Decision Making – Center on Long-Term Risk.txt · 17vE34RKO2M71VVAVUCIUWoLlBhglX094 · 3 KB · txt
-- [ ] es · Centre on Long-Term Risk / Decision Theory and the Irrelevance of Impossible Outcomes – The Universe from an Intentional Stance.txt · 1giys58qgo7a1qkmm0FsuwNiNqVc6KV97 · 9 KB · txt
+- [x] es · Centre on Long-Term Risk / Suffering-Focused AI Safety﹕ In Favor of “Fail-Safe” Measures – Center on Long-Term Risk.txt · 16mhYCD2_mh56MCtAu-uOmcGYloucAJBu · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Suffering-Focused AI Safety﹕ In Favor of “Fail-Safe” Measures – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Superintelligence as a Cause or Cure for Risks of Astronomical Suffering – Center on Long-Term Risk.txt · 1EPsRtOVqr33rnS5O0oC9LhZ82QCDMfUL · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Superintelligence as a Cause or Cure for Risks of Astronomical Suffering – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Reducing long-term risks from malevolent actors – Center on Long-Term Risk.txt · 1wrBv4fxkHEw2B-1RXxng-YTtndrc25DK · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Reducing long-term risks from malevolent actors – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Multiverse-wide Cooperation via Correlated Decision Making – Center on Long-Term Risk.txt · 17vE34RKO2M71VVAVUCIUWoLlBhglX094 · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Multiverse-wide Cooperation via Correlated Decision Making – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Decision Theory and the Irrelevance of Impossible Outcomes – The Universe from an Intentional Stance.txt · 1giys58qgo7a1qkmm0FsuwNiNqVc6KV97 · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Decision Theory and the Irrelevance of Impossible Outcomes – The Universe from an Intentional Stance.txt`)
 - [ ] es · Centre on Long-Term Risk / Anthropic uncertainty in the Evidential Blackmail – The Universe from an Intentional Stance.txt · 17eBQwwxd0ADCuY6VdXjlWnUu6YbGLur_ · 13 KB · txt
-- [ ] es · Centre on Long-Term Risk / Weak identifiability and its consequences in strategic settings – Center on Long-Term Risk.txt · 1_UkQiG80nVCV32TuayVj343SU7URb6h- · 14 KB · txt
-- [ ] es · Centre on Long-Term Risk / Complications in evaluating neglectedness – The Universe from an Intentional Stance.txt · 1pGQBgWTpGFZYvl9leI-HgPgVdsoIZ0VP · 22 KB · txt
-- [ ] es · Centre on Long-Term Risk / Collaborative game specification﹕ arriving at common models in bargaining – Center on Long-Term Risk.txt · 1tALu5J-jrGuv1aiJ1FLivtaUbjgYQHjc · 23 KB · txt
+- [x] es · Centre on Long-Term Risk / Weak identifiability and its consequences in strategic settings – Center on Long-Term Risk.txt · 1_UkQiG80nVCV32TuayVj343SU7URb6h- · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/Weak identifiability and its consequences in strategic settings – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Complications in evaluating neglectedness – The Universe from an Intentional Stance.txt · 1pGQBgWTpGFZYvl9leI-HgPgVdsoIZ0VP · 22 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Complications in evaluating neglectedness – The Universe from an Intentional Stance.txt`)
+- [x] es · Centre on Long-Term Risk / Collaborative game specification﹕ arriving at common models in bargaining – Center on Long-Term Risk.txt · 1tALu5J-jrGuv1aiJ1FLivtaUbjgYQHjc · 23 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Collaborative game specification﹕ arriving at common models in bargaining – Center on Long-Term Risk.txt`)
 - [ ] es · Centre on Long-Term Risk / Bibliography of Suffering-Focused Views – Center on Long-Term Risk.txt · 1Ma7fKmBe63BqGpZUs8dUlfrHYhj9MYGA · 28 KB · txt
 - [ ] es · Centre on Long-Term Risk / Dealing with Moral Multiplicity – Center on Long-Term Risk.txt · 1Dn0B378xbkjGpkNtoiWCUaO97JiSylX8 · 37 KB · txt
 - [ ] es · Centre on Long-Term Risk / Equilibrium and prior selection problems in multipolar deployment - AI Alignment Forum.txt · 1umcu0yf0Zvu4qDtk5ktR-wF3qkM02oY1 · 37 KB · txt
 - [ ] es · Centre on Long-Term Risk / Robust program equilibrium CLR.txt · 1KXMpdMYIAw9TcnILrKzawkx6bxTzZYaH · 42 KB · txt
 - [ ] es · Centre on Long-Term Risk / The Commitment Races problem - AI Alignment Forum.txt · 1uMyT1md8JEw9U-s09uwXU8S7ZEWc-T_J · 48 KB · txt
 - [ ] es · Centre on Long-Term Risk / Soft takeoff can still lead to decisive strategic advantage - AI Alignment Forum.txt · 1mP3xkybE6z2yP6dTQfGXcbwYp-nOFwvZ · 49 KB · txt
-- [ ] es · Centre on Long-Term Risk / Normative Disagreement as a Challenge for Cooperative AI – Center on Long-Term Risk.txt · 1jvEwaPRDBU25RgUAWhT1gF0qZyvG6Su6 · 58 KB · txt
+- [x] es · Centre on Long-Term Risk / Normative Disagreement as a Challenge for Cooperative AI – Center on Long-Term Risk.txt · 1jvEwaPRDBU25RgUAWhT1gF0qZyvG6Su6 · 58 KB · txt · es done 2026-10-30 (9/9 batches, `Español/archive/Normative Disagreement as a Challenge for Cooperative AI – Center on Long-Term Risk.txt`)
 - [ ] es · Centre on Long-Term Risk / Evolutionary Stability of Other-Regarding Preferences Under Complexity Costs – Center on Long-Term Risk.txt · 1LA57AxStBns5BeqrQEo_sBzkHENfApGr · 62 KB · txt
 - [ ] es · Centre on Long-Term Risk / Commitment games with conditional information revelation – Center on Long-Term Risk.txt · 1pMyvHnxODqkcYDjWp3750YqAURTgEJuv · 63 KB · txt
 - [ ] es · Centre on Long-Term Risk / Tranquilism – Center on Long-Term Risk.txt · 1rZ7gGa19l16gXz7mCYHZXXyQz_VkSMpu · 65 KB · txt
@@ -1507,16 +1507,16 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · Rethink Priorities / Transparency — Rethink Priorities.txt · 1ECEwZbRmnxJ1NBa3vYbUveo7IqngetFe · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Rethink Priorities / About Rethink Priorities — Rethink Priorities.txt · 15CYTH_GQytifyOYqpyY4eiAkBTS_tFYg · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Rethink Priorities / 12.txt · 1hHeG67jGcpvIoy5e8QQWJt4ZM2WCCihH · 2 KB · txt · under 2 KB: empty page or stub
-- [ ] es · Rethink Priorities / 7.txt · 1rkK6eCd2jD1BRFz2gUFTG4D9CeDX_RUY · 2 KB · txt
-- [ ] es · Rethink Priorities / 72.txt · 1CT_7I7_LUPeYj-vnKOVZo532SWPYQOLa · 2 KB · txt
-- [ ] es · Rethink Priorities / Rethink Priorities poll﹕ US attitudes towards insects — Rethink Priorities.txt · 1ISlVgowz5luMg6YusZX0tJUy00mU3uOU · 2 KB · txt
-- [ ] es · Rethink Priorities / Our Team — Rethink Priorities.txt · 1oeex2X_7K_xXWMSaxpnVrc6_KsgMJH6A · 3 KB · txt
+- [x] es · Rethink Priorities / 7.txt · 1rkK6eCd2jD1BRFz2gUFTG4D9CeDX_RUY · 2 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities 7.txt`)
+- [x] es · Rethink Priorities / 72.txt · 1CT_7I7_LUPeYj-vnKOVZo532SWPYQOLa · 2 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities 72.txt`)
+- [x] es · Rethink Priorities / Rethink Priorities poll﹕ US attitudes towards insects — Rethink Priorities.txt · 1ISlVgowz5luMg6YusZX0tJUy00mU3uOU · 2 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities poll﹕ US attitudes towards insects — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / Our Team — Rethink Priorities.txt · 1oeex2X_7K_xXWMSaxpnVrc6_KsgMJH6A · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Our Team — Rethink Priorities.txt`)
 - [ ] es · Rethink Priorities / 13.txt · 1UxrtID3Ugbw0XKnY46j6P1yp1D0G3Cib · 4 KB · txt
-- [ ] es · Rethink Priorities / 9.txt · 1gZq1yJAHpX8n6Qdsbp39iiGcpjhDK6bP · 5 KB · txt
-- [ ] es · Rethink Priorities / 73.txt · 1RWVp7R0cYIH49jJV64DX4sgS_fYNR5yC · 5 KB · txt
-- [ ] es · Rethink Priorities / EA Survey 2019﹕ EA cities and the cost of living — Rethink Priorities.txt · 1OKFWYkLhEC1yuBeEo41qTKgK8okBlnL8 · 5 KB · txt
-- [ ] es · Rethink Priorities / 95.txt · 1hUDWo4OWXIawgKDg7tNggG73yaK9RxLy · 5 KB · txt
-- [ ] es · Rethink Priorities / 166.txt · 1VotV4EtXghntCoFf2gl4Q5dfa8cz7VkL · 6 KB · txt
+- [x] es · Rethink Priorities / 9.txt · 1gZq1yJAHpX8n6Qdsbp39iiGcpjhDK6bP · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities 9.txt`)
+- [x] es · Rethink Priorities / 73.txt · 1RWVp7R0cYIH49jJV64DX4sgS_fYNR5yC · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities 73.txt`)
+- [x] es · Rethink Priorities / EA Survey 2019﹕ EA cities and the cost of living — Rethink Priorities.txt · 1OKFWYkLhEC1yuBeEo41qTKgK8okBlnL8 · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/EA Survey 2019﹕ EA cities and the cost of living — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 95.txt · 1hUDWo4OWXIawgKDg7tNggG73yaK9RxLy · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities 95.txt`)
+- [x] es · Rethink Priorities / 166.txt · 1VotV4EtXghntCoFf2gl4Q5dfa8cz7VkL · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities 166.txt`)
 - [ ] es · Rethink Priorities / Overview of Rethink Priorities’ work on risks from nuclear weapons — Rethink Priorities.txt · 1rliGbbxeozSHRqORPFMNtGg_8zkWFaub · 6 KB · txt
 - [ ] es · Rethink Priorities / 136.txt · 1pRvkGslhlKU2XzeD-oKvroRQnWTNcUQS · 7 KB · txt
 - [ ] es · Rethink Priorities / Invertebrate sentience table — Rethink Priorities.txt · 1tR9kDSgco-ztfj19dvSsdeo1daosZsek · 7 KB · txt
