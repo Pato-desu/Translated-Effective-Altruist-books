@@ -1391,76 +1391,76 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Reducing-Suffering / Instrumental Judgment and Expectational Consequentialism.txt · 1tR9HKnj-Z9GtAzwhGx-8dPqI0w1eeEx4 · 16 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Instrumental Judgment and Expectational Consequentialism.txt`)
 - [x] es · Reducing-Suffering / Thoughts Regarding the Simulation Hypothesis.txt · 1pxDGV4YuZLTgx2n2wuE_dCN5I9xDZDMB · 16 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Thoughts Regarding the Simulation Hypothesis.txt`)
 - [x] es · Reducing-Suffering / Fuzzy, Nested Minds Problematize Utilitarian Aggregation.txt · 1vAYFxWTNd8GwDLgrzAaoZ5ezEy90YgXm · 16 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Fuzzy, Nested Minds Problematize Utilitarian Aggregation.txt`)
-- [ ] es · Reducing-Suffering / Comments on Compassion, by the Pound.txt · 1pGiL1k2-_6CZPbPcNqzpNGeyrnbX3sin · 16 KB · txt
-- [ ] es · Reducing-Suffering / Ideas for Volunteering to Reduce Wild-Animal Suffering.txt · 1NJX8El9eb7fI9Pjg-E2yxWVut2IdF7Kt · 17 KB · txt
-- [ ] es · Reducing-Suffering / Zooplankton Densities in Rivers.txt · 1xMGvEzOv64ZsobsREly3U8XjPucgPwLU · 17 KB · txt
-- [ ] es · Reducing-Suffering / Omelas and Space Colonization.txt · 1DAQbjI1ltTRms2a74d1vPj6gx0w4HeLU · 17 KB · txt
-- [ ] es · Reducing-Suffering / Invertebrate-Free Composting.txt · 1e79hx7inxQ0dbgS8Efxb_C98yyexDmJr · 17 KB · txt
-- [ ] es · Reducing-Suffering / Predictions of AGI Takeoff Speed vs. Years Worked in Commercial Software.txt · 1rIugXC_Toq0UTN5wid7hX80Xqt9EcKl- · 17 KB · txt
-- [ ] es · Reducing-Suffering / Why I Am Not a Type-F Monist.txt · 1qMJK5Zv2AZ4ZqPMI3Y8xk0BvEO7eUk7a · 17 KB · txt
-- [ ] es · Reducing-Suffering / Invertebrate Impacts of Worm-Bin Composting vs. Methane-Producing Decomposition.txt · 1Fn04yjGttsgZprn2aNmacsAgV1YCJt5t · 18 KB · txt
-- [ ] es · Reducing-Suffering / Net Primary Productivity by Land Type.txt · 1YzzkQG1_Avc_FOsaIeb514IrU4yvE4u3 · 18 KB · txt
-- [ ] es · Reducing-Suffering / Invertebrate Suffering Caused by Worm Composting.txt · 1WWCp7FF4hVprfhx5lr1oYi5Ewx2SiokJ · 18 KB · txt
-- [ ] es · Reducing-Suffering / Yew-Kwang Ng on Wild-Animal Suffering.txt · 1tifvxKYemBAPe-l1FZ-eBsESErgkvngn · 18 KB · txt
-- [ ] es · Reducing-Suffering / Prudential Arguments Regarding the Problem of Consciousness.txt · 17sFpID7cZm9B7cP2AsBKtTeoSRxObBC8 · 18 KB · txt
-- [ ] es · Reducing-Suffering / Intention-Based Moral Reactions Distort Intuitions about Wild Animals.txt · 1xh1tc_w3ff78IcuS9M8eSKVoImwvFOtv · 18 KB · txt
-- [ ] es · Reducing-Suffering / The Haste Consideration, Revisited.txt · 1Khv7TNnqzidrj6nWHg30SEeYlZftDlEr · 19 KB · txt
+- [x] es · Reducing-Suffering / Comments on Compassion, by the Pound.txt · 1pGiL1k2-_6CZPbPcNqzpNGeyrnbX3sin · 16 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Comments on Compassion, by the Pound.txt`)
+- [x] es · Reducing-Suffering / Ideas for Volunteering to Reduce Wild-Animal Suffering.txt · 1NJX8El9eb7fI9Pjg-E2yxWVut2IdF7Kt · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Ideas for Volunteering to Reduce Wild-Animal Suffering.txt`)
+- [x] es · Reducing-Suffering / Zooplankton Densities in Rivers.txt · 1xMGvEzOv64ZsobsREly3U8XjPucgPwLU · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Zooplankton Densities in Rivers.txt`)
+- [x] es · Reducing-Suffering / Omelas and Space Colonization.txt · 1DAQbjI1ltTRms2a74d1vPj6gx0w4HeLU · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Omelas and Space Colonization.txt`)
+- [x] es · Reducing-Suffering / Invertebrate-Free Composting.txt · 1e79hx7inxQ0dbgS8Efxb_C98yyexDmJr · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Invertebrate-Free Composting.txt`)
+- [x] es · Reducing-Suffering / Predictions of AGI Takeoff Speed vs. Years Worked in Commercial Software.txt · 1rIugXC_Toq0UTN5wid7hX80Xqt9EcKl- · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Predictions of AGI Takeoff Speed vs. Years Worked in Commercial Software.txt`)
+- [x] es · Reducing-Suffering / Why I Am Not a Type-F Monist.txt · 1qMJK5Zv2AZ4ZqPMI3Y8xk0BvEO7eUk7a · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Why I Am Not a Type-F Monist.txt`)
+- [x] es · Reducing-Suffering / Invertebrate Impacts of Worm-Bin Composting vs. Methane-Producing Decomposition.txt · 1Fn04yjGttsgZprn2aNmacsAgV1YCJt5t · 18 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Invertebrate Impacts of Worm-Bin Composting vs. Methane-Producing Decomposition.txt`)
+- [x] es · Reducing-Suffering / Net Primary Productivity by Land Type.txt · 1YzzkQG1_Avc_FOsaIeb514IrU4yvE4u3 · 18 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Net Primary Productivity by Land Type.txt`)
+- [x] es · Reducing-Suffering / Invertebrate Suffering Caused by Worm Composting.txt · 1WWCp7FF4hVprfhx5lr1oYi5Ewx2SiokJ · 18 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Invertebrate Suffering Caused by Worm Composting.txt`)
+- [x] es · Reducing-Suffering / Yew-Kwang Ng on Wild-Animal Suffering.txt · 1tifvxKYemBAPe-l1FZ-eBsESErgkvngn · 18 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Yew-Kwang Ng on Wild-Animal Suffering.txt`)
+- [x] es · Reducing-Suffering / Prudential Arguments Regarding the Problem of Consciousness.txt · 17sFpID7cZm9B7cP2AsBKtTeoSRxObBC8 · 18 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Prudential Arguments Regarding the Problem of Consciousness.txt`)
+- [x] es · Reducing-Suffering / Intention-Based Moral Reactions Distort Intuitions about Wild Animals.txt · 1xh1tc_w3ff78IcuS9M8eSKVoImwvFOtv · 18 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Intention-Based Moral Reactions Distort Intuitions about Wild Animals.txt`)
+- [x] es · Reducing-Suffering / The Haste Consideration, Revisited.txt · 1Khv7TNnqzidrj6nWHg30SEeYlZftDlEr · 19 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/The Haste Consideration, Revisited.txt`)
 - [ ] es · Reducing-Suffering / Interview with John Lamberton.txt · 1maeOHu2FKzN9GEhHwynSKABOwZxN5PYa · 19 KB · txt
-- [ ] es · Reducing-Suffering / Invertebrates Created by Throwing Out Food Scraps.txt · 1IghiVmBzFjryMQsqM1lrQBMAuHM3Rh4J · 20 KB · txt
+- [x] es · Reducing-Suffering / Invertebrates Created by Throwing Out Food Scraps.txt · 1IghiVmBzFjryMQsqM1lrQBMAuHM3Rh4J · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Invertebrates Created by Throwing Out Food Scraps.txt`)
 - [x] es · Reducing-Suffering / Altruistic Motivation Based on Pain vs. Enjoyment.txt · 11A-LcqKMG9_59LnJq6m0qHA2tkS5xgLd · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Altruistic Motivation Based on Pain vs. Enjoyment.txt`)
-- [ ] es · Reducing-Suffering / Artificial general intelligence as a continuation of existing software and societal trends.txt · 1aFWRv5KRhuTC7E-j4rrY_4M57pGeulh9 · 20 KB · txt
-- [ ] es · Reducing-Suffering / Astronomical suffering from slightly misaligned artificial intelligence.txt · 1DBLAGqqrHCofkz2BjOUvJBODhKaHzl4v · 20 KB · txt
-- [ ] es · Reducing-Suffering / The Future of Darwinism.txt · 1HACh6_OcAzEa_WCUM2U6VWENFk1hnr12 · 20 KB · txt
-- [ ] es · Reducing-Suffering / Medicine vs. Deep Ecology.txt · 1lrUAypVofJde9tDRtnHGnuMkPMxsuhr2 · 21 KB · txt
-- [ ] es · Reducing-Suffering / Why I Don_t Support Eating Insects.txt · 1wDLXPnsvIN4XMZkbuGI4a7ZVW67TjyMT · 21 KB · txt
+- [x] es · Reducing-Suffering / Artificial general intelligence as a continuation of existing software and societal trends.txt · 1aFWRv5KRhuTC7E-j4rrY_4M57pGeulh9 · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Artificial general intelligence as a continuation of existing software and societal trends.txt`)
+- [x] es · Reducing-Suffering / Astronomical suffering from slightly misaligned artificial intelligence.txt · 1DBLAGqqrHCofkz2BjOUvJBODhKaHzl4v · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Astronomical suffering from slightly misaligned artificial intelligence.txt`)
+- [x] es · Reducing-Suffering / The Future of Darwinism.txt · 1HACh6_OcAzEa_WCUM2U6VWENFk1hnr12 · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/The Future of Darwinism.txt`)
+- [x] es · Reducing-Suffering / Medicine vs. Deep Ecology.txt · 1lrUAypVofJde9tDRtnHGnuMkPMxsuhr2 · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Medicine vs. Deep Ecology.txt`)
+- [x] es · Reducing-Suffering / Why I Don_t Support Eating Insects.txt · 1wDLXPnsvIN4XMZkbuGI4a7ZVW67TjyMT · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Why I Don_t Support Eating Insects.txt`)
 - [x] es · Reducing-Suffering / Personal and Social Tolerance.txt · 1eCfDiwh8upBuh5ohU1Vr4BUhQ_oaZU-4 · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Personal and Social Tolerance.txt`)
-- [ ] es · Reducing-Suffering / Macro- vs. Micro-Optimization.txt · 1UmxzJ-hhgynGL5ZCOxDBxEa3t-u4jKj4 · 21 KB · txt
-- [ ] es · Reducing-Suffering / Expected Value of Shared Information for Competing Agents.txt · 1So4Y2z4E7ydIyaOq0x9Y1tur3GJHewsU · 22 KB · txt
-- [ ] es · Reducing-Suffering / The Importance of Insect Suffering.txt · 11EKDKOtxV6sJeGDzD96JqIzM-TgkfzcY · 22 KB · txt
-- [ ] es · Reducing-Suffering / Quantify with Care.txt · 1_t2P9t1lixa5iP9x5fnWXp_sJpSOIxOG · 22 KB · txt
-- [ ] es · Reducing-Suffering / Humanity_s Impact on the Aggregate Metabolism of Land Wild Animals﹕ An Analysis of Krausmann et al. (2013).txt · 186FgkIQu5qTgmBcGmHad_ECu2EB_VtCB · 23 KB · txt
-- [ ] es · Reducing-Suffering / Microorganisms Created by Septic Systems.txt · 1GrYNN_qba0Zb6xNLnsLexzFiLzAur0KR · 24 KB · txt
-- [ ] es · Reducing-Suffering / I_m Not a Speciesist / index﹔ I_m Just a Utilitarian.txt · 1ueqA3xigItBvGdqeC2S_p_7ItHaT0Qnr · 26 KB · txt
-- [ ] es · Reducing-Suffering / Brain Sizes and Cognitive Abilities of Micrometazoans.txt · 1mYaUkitROuJBgU6Q8mIRXWC1EAU2M-77 · 26 KB · txt
-- [ ] es · Reducing-Suffering / My Personal Reactions to Confrontational Animal Activism.txt · 1t1_jhGVoyndfEgWI35oiki53ht7VqV3l · 26 KB · txt
-- [ ] es · Reducing-Suffering / The Horror of Suffering.txt · 1EfFdrIAQl0BZO_Z8VKbpeL-5gqpWSJQ0 · 26 KB · txt
-- [ ] es · Reducing-Suffering / Interview on Effective Altruism.txt · 1bGVFEj68SHO2WUlDGYtZ-gbCM0fEnvLK · 27 KB · txt
+- [x] es · Reducing-Suffering / Macro- vs. Micro-Optimization.txt · 1UmxzJ-hhgynGL5ZCOxDBxEa3t-u4jKj4 · 21 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Macro- vs. Micro-Optimization.txt`)
+- [x] es · Reducing-Suffering / Expected Value of Shared Information for Competing Agents.txt · 1So4Y2z4E7ydIyaOq0x9Y1tur3GJHewsU · 22 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Expected Value of Shared Information for Competing Agents.txt`)
+- [x] es · Reducing-Suffering / The Importance of Insect Suffering.txt · 11EKDKOtxV6sJeGDzD96JqIzM-TgkfzcY · 22 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/The Importance of Insect Suffering.txt`)
+- [x] es · Reducing-Suffering / Quantify with Care.txt · 1_t2P9t1lixa5iP9x5fnWXp_sJpSOIxOG · 22 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Quantify with Care.txt`)
+- [x] es · Reducing-Suffering / Humanity_s Impact on the Aggregate Metabolism of Land Wild Animals﹕ An Analysis of Krausmann et al. (2013).txt · 186FgkIQu5qTgmBcGmHad_ECu2EB_VtCB · 23 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Humanity_s Impact on the Aggregate Metabolism of Land Wild Animals﹕ An Analysis of Krausmann et al. (2013).txt`)
+- [x] es · Reducing-Suffering / Microorganisms Created by Septic Systems.txt · 1GrYNN_qba0Zb6xNLnsLexzFiLzAur0KR · 24 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Microorganisms Created by Septic Systems.txt`)
+- [x] es · Reducing-Suffering / I_m Not a Speciesist / index﹔ I_m Just a Utilitarian.txt · 1ueqA3xigItBvGdqeC2S_p_7ItHaT0Qnr · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/index﹔ I_m Just a Utilitarian.txt`)
+- [x] es · Reducing-Suffering / Brain Sizes and Cognitive Abilities of Micrometazoans.txt · 1mYaUkitROuJBgU6Q8mIRXWC1EAU2M-77 · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Brain Sizes and Cognitive Abilities of Micrometazoans.txt`)
+- [x] es · Reducing-Suffering / My Personal Reactions to Confrontational Animal Activism.txt · 1t1_jhGVoyndfEgWI35oiki53ht7VqV3l · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/My Personal Reactions to Confrontational Animal Activism.txt`)
+- [x] es · Reducing-Suffering / The Horror of Suffering.txt · 1EfFdrIAQl0BZO_Z8VKbpeL-5gqpWSJQ0 · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/The Horror of Suffering.txt`)
+- [x] es · Reducing-Suffering / Interview on Effective Altruism.txt · 1bGVFEj68SHO2WUlDGYtZ-gbCM0fEnvLK · 27 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Interview on Effective Altruism.txt`)
 - [ ] es · Reducing-Suffering / Machine Ethics and Preference Utilitarianism.txt · 1ofWcCUI_4SwpYIIjYwa7P1WduNnH-iQB · 27 KB · txt
-- [ ] es · Reducing-Suffering / Lab Universes﹕ Creating Infinite Suffering.txt · 1jDu5LsPWIXgpxMDtKdkoEk-h40rxA-4r · 28 KB · txt
-- [ ] es · Reducing-Suffering / How Irrigation Affects Global Net Primary Productivity.txt · 1NHk0ksphfKx1rAcNTK5-XnBg_uio9JJc · 28 KB · txt
-- [ ] es · Reducing-Suffering / Calculator for Expected Utility of Founding a Startup.txt · 197iT-HqSQ3B_F0bGiFDu5nIraVsWTez5 · 28 KB · txt
-- [ ] es · Reducing-Suffering / What Knowledge of Consciousness Says about Theories of Consciousness.txt · 1XXjXO3u-uDHarV7mMcX5NfN7ow0I4z2h · 29 KB · txt
-- [ ] es · Reducing-Suffering / Humanity_s Net Impact on Wild-Animal Suffering.txt · 1FgIoT0ZgPVB2g-05uATOop_-qq5oXg8V · 30 KB · txt
-- [ ] es · Reducing-Suffering / Cognitive Abilities of Unicellular Organisms.txt · 1izaGE0j4ZTbLLPFU9ma_mUFiPtlh1xdE · 30 KB · txt
-- [ ] es · Reducing-Suffering / Thoughts on Postmodernism and Its Intellectual Kin.txt · 1lxnmWzXg5vzChNxY_F1v18URO7e3muon · 31 KB · txt
+- [x] es · Reducing-Suffering / Lab Universes﹕ Creating Infinite Suffering.txt · 1jDu5LsPWIXgpxMDtKdkoEk-h40rxA-4r · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Lab Universes﹕ Creating Infinite Suffering.txt`)
+- [x] es · Reducing-Suffering / How Irrigation Affects Global Net Primary Productivity.txt · 1NHk0ksphfKx1rAcNTK5-XnBg_uio9JJc · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/How Irrigation Affects Global Net Primary Productivity.txt`)
+- [x] es · Reducing-Suffering / Calculator for Expected Utility of Founding a Startup.txt · 197iT-HqSQ3B_F0bGiFDu5nIraVsWTez5 · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Calculator for Expected Utility of Founding a Startup.txt`)
+- [x] es · Reducing-Suffering / What Knowledge of Consciousness Says about Theories of Consciousness.txt · 1XXjXO3u-uDHarV7mMcX5NfN7ow0I4z2h · 29 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/What Knowledge of Consciousness Says about Theories of Consciousness.txt`)
+- [x] es · Reducing-Suffering / Humanity_s Net Impact on Wild-Animal Suffering.txt · 1FgIoT0ZgPVB2g-05uATOop_-qq5oXg8V · 30 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Humanity_s Net Impact on Wild-Animal Suffering.txt`)
+- [x] es · Reducing-Suffering / Cognitive Abilities of Unicellular Organisms.txt · 1izaGE0j4ZTbLLPFU9ma_mUFiPtlh1xdE · 30 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Cognitive Abilities of Unicellular Organisms.txt`)
+- [x] es · Reducing-Suffering / Thoughts on Postmodernism and Its Intellectual Kin.txt · 1lxnmWzXg5vzChNxY_F1v18URO7e3muon · 31 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Thoughts on Postmodernism and Its Intellectual Kin.txt`)
 - [ ] es · Reducing-Suffering / How to Kill Bugs Humanely.txt · 146E4ge6BpcYIK8fP3sj4mZvbdsVT5HY6 · 33 KB · txt
-- [ ] es · Reducing-Suffering / Fitness Considerations Regarding the Suffering of Short-Lived Animals.txt · 1RQ0LU-CDHLTrc0iv3Q3YmilVAqTP6bif · 33 KB · txt
-- [ ] es · Reducing-Suffering / The Fine Print on Beef_s Water Use.txt · 1Krn2neV-ITTGxSKhkvPpowXUVExScylq · 34 KB · txt
-- [ ] es · Reducing-Suffering / The Value of Wikipedia Contributions in Social Sciences.txt · 1N9gtljKe4MtFzl7_Urmmf0qJE7pH-SXf · 35 KB · txt
+- [x] es · Reducing-Suffering / Fitness Considerations Regarding the Suffering of Short-Lived Animals.txt · 1RQ0LU-CDHLTrc0iv3Q3YmilVAqTP6bif · 33 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Fitness Considerations Regarding the Suffering of Short-Lived Animals.txt`)
+- [x] es · Reducing-Suffering / The Fine Print on Beef_s Water Use.txt · 1Krn2neV-ITTGxSKhkvPpowXUVExScylq · 34 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/The Fine Print on Beef_s Water Use.txt`)
+- [x] es · Reducing-Suffering / The Value of Wikipedia Contributions in Social Sciences.txt · 1N9gtljKe4MtFzl7_Urmmf0qJE7pH-SXf · 35 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/The Value of Wikipedia Contributions in Social Sciences.txt`)
 - [ ] es · Reducing-Suffering / Spreading Google Grants with Caution about Counterfactuals.txt · 1YkaJvke9tSEPXjeGGxrSUHizW-N6xxQH · 35 KB · txt
 - [ ] es · Reducing-Suffering / Why Honesty is a Good Policy.txt · 1ymo4NfEqNg7f9TSUV06cnjd3sRHYW7Z1 · 35 KB · txt
-- [ ] es · Reducing-Suffering / Two-Envelopes Problem for Uncertainty about Brain-Size Valuation and Other Moral Questions.txt · 1iB1T8hnULJkg98C0lzDPatBlMGTPXe2S · 35 KB · txt
-- [ ] es · Reducing-Suffering / Estimating Aggregate Wild-Animal Suffering from Reproductive Age and Births per Female.txt · 1IUR9gY4w-wm4rnXQWydpn4e80Sw-uQD3 · 35 KB · txt
-- [ ] es · Reducing-Suffering / Convert Grass Lawns to Gravel to Reduce Insect Suffering.txt · 1P6mw9VZ87e0aSNn1aHUGbltujrhGa4Rb · 35 KB · txt
-- [ ] es · Reducing-Suffering / How Wild-Caught Fishing Affects Wild-Animal Suffering.txt · 1acRzL4-mu6997ZTwYwxY2tBmv2TLAS6d · 37 KB · txt
-- [ ] es · Reducing-Suffering / My Confusions about the Hard Problem of Consciousness.txt · 1H6JmHl0TAs5jByRFcQP6DYjddVzIFvyv · 37 KB · txt
-- [ ] es · Reducing-Suffering / Invertebrates Created by Composting.txt · 1CeqoSIqUZ6df0JYuje5vNtrsdw2K94b3 · 38 KB · txt
-- [ ] es · Reducing-Suffering / Eating Insects Is Usually Less Efficient Than Eating Plants.txt · 1DJkOMCQuDr4_J-BGYFRtsXif0FKCqF9j · 38 KB · txt
-- [ ] es · Reducing-Suffering / Bacteria, Plants, and Graded Sentience.txt · 17XPYlwbuEE4m7cZzDPrT30fDx11ZYhOA · 38 KB · txt
-- [ ] es · Reducing-Suffering / Scenarios for Very Long-Term Impacts of Climate Change on Wild-Animal Suffering.txt · 1H-1PZ4RVEI-vh8oeoxQ2HBvIwXQUH93U · 39 KB · txt
-- [ ] es · Reducing-Suffering / Eternalism and Its Ethical Implications.txt · 14bgNpKAEGlQL4vqJ51FnMPW1T-91TTOh · 41 KB · txt
-- [ ] es · Reducing-Suffering / Why Your Laptop May Be Marginally Sentient.txt · 1I4OpFpzsMEE7Xistu-VssU8Y38k68RNc · 43 KB · txt
-- [ ] es · Reducing-Suffering / Why I Support the Humane Slaughter Association.txt · 1bB2XhrHw0mPZUqxi9mS9EcHOJfqpcJPe · 44 KB · txt
-- [ ] es · Reducing-Suffering / The Many Fallacies of Dualism.txt · 14lG81Tp7QS8I5DEL7GkQxJNweOF1yItz · 45 KB · txt
-- [ ] es · Reducing-Suffering / Humane Insecticides.txt · 1veCCXzchyB3twwaBuPk9A0VDjVE6ylHp · 45 KB · txt
+- [x] es · Reducing-Suffering / Two-Envelopes Problem for Uncertainty about Brain-Size Valuation and Other Moral Questions.txt · 1iB1T8hnULJkg98C0lzDPatBlMGTPXe2S · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Two-Envelopes Problem for Uncertainty about Brain-Size Valuation and Other Moral Questions.txt`)
+- [x] es · Reducing-Suffering / Estimating Aggregate Wild-Animal Suffering from Reproductive Age and Births per Female.txt · 1IUR9gY4w-wm4rnXQWydpn4e80Sw-uQD3 · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Estimating Aggregate Wild-Animal Suffering from Reproductive Age and Births per Female.txt`)
+- [x] es · Reducing-Suffering / Convert Grass Lawns to Gravel to Reduce Insect Suffering.txt · 1P6mw9VZ87e0aSNn1aHUGbltujrhGa4Rb · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Convert Grass Lawns to Gravel to Reduce Insect Suffering.txt`)
+- [x] es · Reducing-Suffering / How Wild-Caught Fishing Affects Wild-Animal Suffering.txt · 1acRzL4-mu6997ZTwYwxY2tBmv2TLAS6d · 37 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/How Wild-Caught Fishing Affects Wild-Animal Suffering.txt`)
+- [x] es · Reducing-Suffering / My Confusions about the Hard Problem of Consciousness.txt · 1H6JmHl0TAs5jByRFcQP6DYjddVzIFvyv · 37 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/My Confusions about the Hard Problem of Consciousness.txt`)
+- [x] es · Reducing-Suffering / Invertebrates Created by Composting.txt · 1CeqoSIqUZ6df0JYuje5vNtrsdw2K94b3 · 38 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Invertebrates Created by Composting.txt`)
+- [x] es · Reducing-Suffering / Eating Insects Is Usually Less Efficient Than Eating Plants.txt · 1DJkOMCQuDr4_J-BGYFRtsXif0FKCqF9j · 38 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Eating Insects Is Usually Less Efficient Than Eating Plants.txt`)
+- [x] es · Reducing-Suffering / Bacteria, Plants, and Graded Sentience.txt · 17XPYlwbuEE4m7cZzDPrT30fDx11ZYhOA · 38 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Bacteria, Plants, and Graded Sentience.txt`)
+- [x] es · Reducing-Suffering / Scenarios for Very Long-Term Impacts of Climate Change on Wild-Animal Suffering.txt · 1H-1PZ4RVEI-vh8oeoxQ2HBvIwXQUH93U · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Scenarios for Very Long-Term Impacts of Climate Change on Wild-Animal Suffering.txt`)
+- [x] es · Reducing-Suffering / Eternalism and Its Ethical Implications.txt · 14bgNpKAEGlQL4vqJ51FnMPW1T-91TTOh · 41 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Eternalism and Its Ethical Implications.txt`)
+- [x] es · Reducing-Suffering / Why Your Laptop May Be Marginally Sentient.txt · 1I4OpFpzsMEE7Xistu-VssU8Y38k68RNc · 43 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Why Your Laptop May Be Marginally Sentient.txt`)
+- [x] es · Reducing-Suffering / Why I Support the Humane Slaughter Association.txt · 1bB2XhrHw0mPZUqxi9mS9EcHOJfqpcJPe · 44 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Why I Support the Humane Slaughter Association.txt`)
+- [x] es · Reducing-Suffering / The Many Fallacies of Dualism.txt · 14lG81Tp7QS8I5DEL7GkQxJNweOF1yItz · 45 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/The Many Fallacies of Dualism.txt`)
+- [x] es · Reducing-Suffering / Humane Insecticides.txt · 1veCCXzchyB3twwaBuPk9A0VDjVE6ylHp · 45 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Humane Insecticides.txt`)
 - [ ] es · Reducing-Suffering / Efforts to Help Wild Animals Should Be Effective, Not Idealistic.txt · 1UXsQKcn142-qeWR5Z8q-BrqOBlrvJND4 · 46 KB · txt
-- [ ] es · Reducing-Suffering / Insect Suffering from Silk, Shellac, Carmine, and Other Insect Products.txt · 1YWQH-sNtHya8IOe2ec3BuH7Fudh8Hb7K · 46 KB · txt
-- [ ] es · Reducing-Suffering / Why Activists Should Consider Making Lots of Money.txt · 1Nm2bfMBHRhY92mUsR3hpwmJrEVxKfKQl · 47 KB · txt
-- [ ] es · Reducing-Suffering / Advice for Students on Earning to Give.txt · 1nPtXoQUA23Br6utnVToF5ZnnMEpPfCGA · 47 KB · txt
-- [ ] es · Reducing-Suffering / Microorganisms Created by Wastewater-Treatment Systems.txt · 1tldfvPa_X3eJlbzRHKm0T4-Wf3KcEnxn · 49 KB · txt
-- [ ] es · Reducing-Suffering / Climate Change and Wild Animals.txt · 1OEdvh2WD0efU3jMgL86HTRvBmsAnDjXn · 49 KB · txt
-- [ ] es · Reducing-Suffering / How Cattle Grazing Affects Insect Populations on Pasture Fields.txt · 1VUrVNOBijq_Zpdej2cHcXpm-eGXxzDCu · 50 KB · txt
-- [ ] es · Reducing-Suffering / How Cattle Grazing Affects Pasture Productivity.txt · 1k1ux3hGSYtX28VfzTjVuf8D2ZqUaZQN_ · 50 KB · txt
+- [x] es · Reducing-Suffering / Insect Suffering from Silk, Shellac, Carmine, and Other Insect Products.txt · 1YWQH-sNtHya8IOe2ec3BuH7Fudh8Hb7K · 46 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Insect Suffering from Silk, Shellac, Carmine, and Other Insect Products.txt`)
+- [x] es · Reducing-Suffering / Why Activists Should Consider Making Lots of Money.txt · 1Nm2bfMBHRhY92mUsR3hpwmJrEVxKfKQl · 47 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Why Activists Should Consider Making Lots of Money.txt`)
+- [x] es · Reducing-Suffering / Advice for Students on Earning to Give.txt · 1nPtXoQUA23Br6utnVToF5ZnnMEpPfCGA · 47 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Advice for Students on Earning to Give.txt`)
+- [x] es · Reducing-Suffering / Microorganisms Created by Wastewater-Treatment Systems.txt · 1tldfvPa_X3eJlbzRHKm0T4-Wf3KcEnxn · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Microorganisms Created by Wastewater-Treatment Systems.txt`)
+- [x] es · Reducing-Suffering / Climate Change and Wild Animals.txt · 1OEdvh2WD0efU3jMgL86HTRvBmsAnDjXn · 49 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Climate Change and Wild Animals.txt`)
+- [x] es · Reducing-Suffering / How Cattle Grazing Affects Insect Populations on Pasture Fields.txt · 1VUrVNOBijq_Zpdej2cHcXpm-eGXxzDCu · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/How Cattle Grazing Affects Insect Populations on Pasture Fields.txt`)
+- [x] es · Reducing-Suffering / How Cattle Grazing Affects Pasture Productivity.txt · 1k1ux3hGSYtX28VfzTjVuf8D2ZqUaZQN_ · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/How Cattle Grazing Affects Pasture Productivity.txt`)
 - [ ] es · Reducing-Suffering / A Corporation Analogy for Consciousness﹕ Comments on Ward (2011).txt · 1dVz0V-fT7yGZYcFsi3X1JPZILDKOdZAn · 55 KB · txt
 - [ ] es · Reducing-Suffering / Why Charities Usually Don_t Differ Astronomically in Expected Cost-Effectiveness.txt · 1_SRLx4fLFrrkwKCnsKZFx6ia0xna34jE · 55 KB · txt
 - [ ] es · Reducing-Suffering / Consciousness Is a Process, Not a Moment.txt · 1g_7jLi5Rd5_ahCHf4f2JRgnRnCSdrJOx · 58 KB · txt
