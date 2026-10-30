@@ -1970,7 +1970,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · animal charity evaluators / research-review-process-call-for-external-reviewers.txt · 11GpNC112nRstDGHPCD9ptv9bitp7s3mJ · 12 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/research-review-process-call-for-external-reviewers.txt`)
 - [x] es · animal charity evaluators / using-technology-to-increase-animal-advocacy-effectiveness.txt · 12BwfEi9oP7oRm4uQW5SRQ1HT_-EHoYz6 · 12 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/using-technology-to-increase-animal-advocacy-effectiveness.txt`)
 - [x] es · animal charity evaluators / the-value-of-sanctuaries-and-how-to-maximize-their-impact.txt · 1yhPstjqzxwM21JwCkfLKRctIPnuK6FpU · 12 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/the-value-of-sanctuaries-and-how-to-maximize-their-impact.txt`)
-- [ ] es · animal charity evaluators / ace-interviews-peter-singer.txt · 1hmbQSWhZ2YrqzHqQeQ00uydklro-621s · 12 KB · txt
+- [x] es · animal charity evaluators / ace-interviews-peter-singer.txt · 1hmbQSWhZ2YrqzHqQeQ00uydklro-621s · 12 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/ace-interviews-peter-singer.txt`)
 - [x] es · animal charity evaluators / updated-recommendations-december-2016.txt · 1UveLxTFd7RPMcueci92R07YMBxYPjDqP · 13 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/updated-recommendations-december-2016.txt`)
 - [x] es · animal charity evaluators / 2015-ace-donor-survey-results.txt · 1f_hQvOcXGzFyP3KkrlQFbjEVPQiouFWK · 13 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/2015-ace-donor-survey-results.txt`)
 - [x] es · animal charity evaluators / audience-ace.txt · 1rfKvLIGMhHxAXa8Naibkihnu-Se905FB · 13 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/audience-ace.txt`)
@@ -1982,7 +1982,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · animal charity evaluators / additional-analysis-of-a-study-of-vegetarians.txt · 1meSVehY3UCdAJXKQzl2-ZBx2sRKf7VuX · 13 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/additional-analysis-of-a-study-of-vegetarians.txt`)
 - [x] es · animal charity evaluators / updated-recommendations-december-2015.txt · 18vI_gWw3OTl7CAQBCbDcDpbrsoahrIOw · 13 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/updated-recommendations-december-2015.txt`)
 - [x] es · animal charity evaluators / decision-to-rescind-our-recommendation-of-hsus-fapc.txt · 10W6pmaENYHl1AqtN8QLxgTTIAAkj3nHc · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/decision-to-rescind-our-recommendation-of-hsus-fapc.txt`)
-- [ ] es · animal charity evaluators / top-animal-charities-and-climate-change.txt · 1QuI6EeotI9Kq0Nty2-BBxxr5Jm3ZhO8R · 14 KB · txt
+- [x] es · animal charity evaluators / top-animal-charities-and-climate-change.txt · 1QuI6EeotI9Kq0Nty2-BBxxr5Jm3ZhO8R · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/top-animal-charities-and-climate-change.txt`)
 - [x] es · animal charity evaluators / ace-highlight-when-will-there-be-cost-competitive-cultured-animal-products.txt · 1QVkTIN2GayH8VVb2Y6kcUOwcsPjtIxUx · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/ace-highlight-when-will-there-be-cost-competitive-cultured-animal-products.txt`)
 - [x] es · animal charity evaluators / bienestaristas-o-abolicionistas-por-que-la-division-perjudica-a-los-animales.txt · 1GU-ogRai8zPmphKUcdNni7ezpbqUlFxu · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/bienestaristas-o-abolicionistas-por-que-la-division-perjudica-a-los-animales.txt`)
 - [x] es · animal charity evaluators / ace-interviews-anthony-nocella.txt · 1_Ser6OuW3zFJo34NDkJlDzz0PT-AKJ4j · 14 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/ace-interviews-anthony-nocella.txt`)
@@ -2003,12 +2003,12 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · animal charity evaluators / some-updates-to-our-charity-evaluation-process-2017.txt · 1kihbg6RVHbnfwrwEfxD0KfqhKBWK-U-w · 16 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/some-updates-to-our-charity-evaluation-process-2017.txt`)
 - [x] es · animal charity evaluators / should-veg-activists-use-health-arguments.txt · 1ZGH3qKrFdS3eHvUiQkB5rBlNhhpfbU_2 · 16 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/should-veg-activists-use-health-arguments.txt`)
 - [x] es · animal charity evaluators / what-does-torontos-creed-expansion-ruling-mean-for-vegan-advocacy.txt · 13U4TW303QBzhNOkiZ4Km89bkdc3oCdN9 · 16 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/what-does-torontos-creed-expansion-ruling-mean-for-vegan-advocacy.txt`)
-- [ ] es · animal charity evaluators / career-advice-for-high-impact-activism.txt · 1nivWv0I7K2uNNs-8uextv0mFMsfMNPeB · 16 KB · txt
-- [ ] es · animal charity evaluators / elements-leaflet-matter.txt · 1CCJKSkEeJIkDGC-LUw-crip49FW5gjV- · 16 KB · txt
+- [x] es · animal charity evaluators / career-advice-for-high-impact-activism.txt · 1nivWv0I7K2uNNs-8uextv0mFMsfMNPeB · 16 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/career-advice-for-high-impact-activism.txt`)
+- [x] es · animal charity evaluators / elements-leaflet-matter.txt · 1CCJKSkEeJIkDGC-LUw-crip49FW5gjV- · 16 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/elements-leaflet-matter.txt`)
 - [x] es · animal charity evaluators / ace-interviews-collectively-free.txt · 1n8XIzECc5cV6FNGk_OmI8ts3-4-Tduep · 16 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/ace-interviews-collectively-free.txt`)
 - [x] es · animal charity evaluators / reasons-why-charities-declined-to-be-reviewed-published.txt · 1-Y4U8Aq4Hl02vE_uaazqjirpVW765rwy · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/reasons-why-charities-declined-to-be-reviewed-published.txt`)
 - [x] es · animal charity evaluators / the-process-leading-to-our-2015-recommendations.txt · 19Pwa07x1ytetdT-duWE_T9K99w-QuOF8 · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/the-process-leading-to-our-2015-recommendations.txt`)
-- [ ] es · animal charity evaluators / where-ace-staff-are-giving-and-why.txt · 1GFnYJPJRNktyple-jAJ89etJ7SOmKudw · 17 KB · txt
+- [x] es · animal charity evaluators / where-ace-staff-are-giving-and-why.txt · 1GFnYJPJRNktyple-jAJ89etJ7SOmKudw · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/where-ace-staff-are-giving-and-why.txt`)
 - [x] es · animal charity evaluators / updated-charity-recommendations-december-2017.txt · 1zulo5tFqd5heteu8WZtUMt02_loYO765 · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/updated-charity-recommendations-december-2017.txt`)
 - [x] es · animal charity evaluators / six-steps-to-self-evaluation.txt · 1L1s9ybvd7TfiaPJUrNw3hKVkyStOMz83 · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/six-steps-to-self-evaluation.txt`)
 - [x] es · animal charity evaluators / 2018-prospective-goals.txt · 1SeisRy9eidR1TUb10K2Rxm-S8wZQy4je · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/2018-prospective-goals.txt`)
@@ -2021,23 +2021,23 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · animal charity evaluators / interview-with-brian-tomasik.txt · 1s8Z8USVvxErb6hdmHSRVU27EaD_6hTZS · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/interview-with-brian-tomasik.txt`)
 - [x] es · animal charity evaluators / beyond-meat-vs-new-harvest.txt · 1PkabZpLMF70zoRCMfBvTSPCnVdqygzSk · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/beyond-meat-vs-new-harvest.txt`)
 - [x] es · animal charity evaluators / how-should-we-account-for-the-potential-long-term-impact-of-organizations.txt · 1vJceyrAnzxEd6CnikqZhjn4iHc9Af8o_ · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/how-should-we-account-for-the-potential-long-term-impact-of-organizations.txt`)
-- [ ] es · animal charity evaluators / how-we-evaluate-social-media-impact.txt · 1MJkz-s_jMqlWtKbL3FU8lgwRhU3FWyz_ · 22 KB · txt
+- [x] es · animal charity evaluators / how-we-evaluate-social-media-impact.txt · 1MJkz-s_jMqlWtKbL3FU8lgwRhU3FWyz_ · 22 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/how-we-evaluate-social-media-impact.txt`)
 - [x] es · animal charity evaluators / our-strategic-plan.txt · 1vh4TpsnKYDwODy4aaAbomyrh6c2r3-SG · 22 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/our-strategic-plan.txt`)
 - [x] es · animal charity evaluators / some-thoughts-on-our-cost-effectiveness-estimates.txt · 154bPlVyWv-srBmYgqflNdPVxEMolLXz9 · 22 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/some-thoughts-on-our-cost-effectiveness-estimates.txt`)
-- [ ] es · animal charity evaluators / why-digital-sentience-is-relevant-to-animal-activists.txt · 1gibwrBQnHQwg0-N66dM0f02FBAmqxwwP · 22 KB · txt
-- [ ] es · animal charity evaluators / why-the-situation-of-animals-in-the-wild-should-concern-us.txt · 1cx2WFHgSZwjEeCiqUWAErnW2b_yBaHts · 23 KB · txt
+- [x] es · animal charity evaluators / why-digital-sentience-is-relevant-to-animal-activists.txt · 1gibwrBQnHQwg0-N66dM0f02FBAmqxwwP · 22 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/why-digital-sentience-is-relevant-to-animal-activists.txt`)
+- [x] es · animal charity evaluators / why-the-situation-of-animals-in-the-wild-should-concern-us.txt · 1cx2WFHgSZwjEeCiqUWAErnW2b_yBaHts · 23 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/why-the-situation-of-animals-in-the-wild-should-concern-us.txt`)
 - [x] es · animal charity evaluators / ace-interviews-ethan-brown-ceo-beyond-meat.txt · 1PO2ht_HT0tWrRw_w_6rVAa1KYjnvx4xT · 24 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/ace-interviews-ethan-brown-ceo-beyond-meat.txt`)
-- [ ] es · animal charity evaluators / ace-highlights-interview-with-carrie-freeman.txt · 1JnTbl3s7Rx1VwJlMPffUbGmtkRAE0ZDi · 25 KB · txt
+- [x] es · animal charity evaluators / ace-highlights-interview-with-carrie-freeman.txt · 1JnTbl3s7Rx1VwJlMPffUbGmtkRAE0ZDi · 25 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/ace-highlights-interview-with-carrie-freeman.txt`)
 - [x] es · animal charity evaluators / our-initial-thoughts-on-the-mfa-facebook-ads-study.txt · 1k2PQ-9_eosW8risfoi3s8jr3Je02dad- · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/our-initial-thoughts-on-the-mfa-facebook-ads-study.txt`)
 - [x] es · animal charity evaluators / clean-meat-or-cultured-meat-a-randomized-trial-evaluating-the-impact-on-self-reported-purchasing-preferences.txt · 1w_I8xUsG4tr9po1811S2-ZoDMvBiwW5q · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/clean-meat-or-cultured-meat-a-randomized-trial-evaluating-the-impact-on-self-reported-purchasing-preferences.txt`)
 - [x] es · animal charity evaluators / why-farmed-animals.txt · 1f6mngAoqn_sEQiwRSOyLB2p8qh15Fp2O · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/why-farmed-animals.txt`)
-- [ ] es · animal charity evaluators / ace-interviews-matt-ball.txt · 1e_rzD5Ciy5zNbupG7d2WPl3rwepxipVR · 28 KB · txt
+- [x] es · animal charity evaluators / ace-interviews-matt-ball.txt · 1e_rzD5Ciy5zNbupG7d2WPl3rwepxipVR · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/ace-interviews-matt-ball.txt`)
 - [x] es · animal charity evaluators / ace-interviews-nikki-bollaert.txt · 17xM2WY8RdVKc9uZWaZ2Uekrbz8yzaZsb · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/ace-interviews-nikki-bollaert.txt`)
 - [x] es · animal charity evaluators / welfarists-or-abolitionists-division-hurts-animal-advocacy.txt · 1fSpDP5bmaMcYXwxzJdQ_oYXmVsYrpmHE · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/welfarists-or-abolitionists-division-hurts-animal-advocacy.txt`)
 - [x] es · animal charity evaluators / room-for-more-funding.txt · 1or8bGrdOU6k_VlC7WNVsyAK1PY3PPqx- · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/room-for-more-funding.txt`)
-- [ ] es · animal charity evaluators / ace-interviews-david-wolfson.txt · 1eipAjv9oF-EUmT6MFIjr8RvRETVvrKtp · 31 KB · txt
-- [ ] es · animal charity evaluators / how-can-we-integrate-diversity-equity-and-inclusion-into-the-animal-advocacy-movement.txt · 1eX5MUUZLNbwiZGsVb4tXW44Jst4DFVav · 35 KB · txt
-- [ ] es · animal charity evaluators / ace-interviews-hal-herzog.txt · 18MIjATC6qeGwrGxtDp0jQC3ngqCZ63Sj · 37 KB · txt
+- [x] es · animal charity evaluators / ace-interviews-david-wolfson.txt · 1eipAjv9oF-EUmT6MFIjr8RvRETVvrKtp · 31 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/ace-interviews-david-wolfson.txt`)
+- [x] es · animal charity evaluators / how-can-we-integrate-diversity-equity-and-inclusion-into-the-animal-advocacy-movement.txt · 1eX5MUUZLNbwiZGsVb4tXW44Jst4DFVav · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/how-can-we-integrate-diversity-equity-and-inclusion-into-the-animal-advocacy-movement.txt`)
+- [x] es · animal charity evaluators / ace-interviews-hal-herzog.txt · 18MIjATC6qeGwrGxtDp0jQC3ngqCZ63Sj · 37 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/ace-interviews-hal-herzog.txt`)
 - [-] es · wild animal initiative / ace-top-charity-2021.txt · 1qhGDz36pyMVhumntjGrOEOKv44Cy7yGC · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · wild animal initiative / additional-grantees-2022.txt · 1-YcJ-07hb7Lq6tVq6urMqV7BxF3DJdaa · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · wild animal initiative / advisory-panel.txt · 1CD2y6NL5QIcPlTtOtQN1DfLVYWw_w_yL · 1 KB · txt · under 2 KB: empty page or stub
@@ -2071,8 +2071,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · wild animal initiative / videobiologicalage.txt · 1lIgseqc9UilJhubN_oh4plxGrrwlgBqJ · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · wild animal initiative / wai-executive-director.txt · 1MPg52zD9uhO6LuliLsSrrGubNYIiEri6 · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · wild animal initiative / welfare-expectancy.txt · 1GYX2Qtmr2cfqAEpZCzoqDceSq3FP835P · 1 KB · txt · under 2 KB: empty page or stub
-- [ ] es · wild animal initiative / RE_Opinion_Published+article.txt · 1_7Nq_5-WJaw9zuCdwOhUEH6vz8uSWtV0 · 20 KB · txt
-- [ ] es · wild animal initiative / Accounting for demography in the assessment of wild animal welfare _ bioRxiv.txt · 13XS5SaXufL9-BOJVDyfKQ6njuOAShRP6 · 53 KB · txt
+- [x] es · wild animal initiative / RE_Opinion_Published+article.txt · 1_7Nq_5-WJaw9zuCdwOhUEH6vz8uSWtV0 · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/RE_Opinion_Published+article.txt`)
+- [x] es · wild animal initiative / Accounting for demography in the assessment of wild animal welfare _ bioRxiv.txt · 13XS5SaXufL9-BOJVDyfKQ6njuOAShRP6 · 53 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Accounting for demography in the assessment of wild animal welfare _ bioRxiv.txt`)
 - [ ] es · wild animal initiative / 819565v1.full.txt · 1oMHtIMCPb0CCDBJjn8pRVO3MuK13fRdA · 61 KB · txt
 - [ ] es · wild animal initiative / Improving+Pest+Management+for+Wild+Insect+Welfare.txt · 1chyXsQVLzTexQmnngnXiOWqyUsyxh_5a · 82 KB · txt
 - [ ] es · wild animal initiative / WAI_PersistenceAndReversibility_Dec2019.txt · 1D8B_VkSdD0SCetRm_ZDm6aXDKeu5bdre · 83 KB · txt
@@ -2130,34 +2130,34 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · wild animal initiative / grantee-caterpillars.txt · 1MLOd8PNRoZ88n7gFmSIXEQupLEpAUFvb · 343 KB · txt
 - [ ] es · wild animal initiative / small-grants-2023.txt · 13_dE87sihK5OYryc8HxTYlEaqDk0AUDf · 455 KB · txt
 - [-] es · good food institute research library / www.ncbi.nlm.nih.gov.txt · 1aZcWbyp9ZoodRmSbUFJXzUcNSXKpwYFP · 1 KB · txt · under 2 KB: empty page or stub
-- [ ] es · good food institute research library / pnf_2013_v18n1_80.txt · 1HyixUe678Lmbzj2bHIk4DF_qq5sQROmD · 23 KB · txt
+- [x] es · good food institute research library / pnf_2013_v18n1_80.txt · 1HyixUe678Lmbzj2bHIk4DF_qq5sQROmD · 23 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/pnf_2013_v18n1_80.txt`)
 - [x] es · good food institute research library / 13197_2019_Article_4148.txt · 1LR4IWY2mVap812huxvUlvhP_nEkO2gq0 · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/13197_2019_Article_4148.txt`)
-- [ ] es · good food institute research library / 10068_2018_Article_437.txt · 1Addi7Hxim8MkP9my2z290I7T-iHqjP40 · 30 KB · txt
-- [ ] es · good food institute research library / 13197_2018_Article_3311.txt · 13ohKEBhtJLxFvjz5PzOSHhKgibfOCwAa · 31 KB · txt
-- [ ] es · good food institute research library / 13197_2017_Article_2524.txt · 1cpK8n_5KNhWcl8wFjL025At_C6P_BZRN · 32 KB · txt
-- [ ] es · good food institute research library / 11130_2020_Article_806.txt · 1ic03CUV0WXO31fXbvSCw45OiAlhQug1q · 32 KB · txt
+- [x] es · good food institute research library / 10068_2018_Article_437.txt · 1Addi7Hxim8MkP9my2z290I7T-iHqjP40 · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/10068_2018_Article_437.txt`)
+- [x] es · good food institute research library / 13197_2018_Article_3311.txt · 13ohKEBhtJLxFvjz5PzOSHhKgibfOCwAa · 31 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/13197_2018_Article_3311.txt`)
+- [x] es · good food institute research library / 13197_2017_Article_2524.txt · 1cpK8n_5KNhWcl8wFjL025At_C6P_BZRN · 32 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/13197_2017_Article_2524.txt`)
+- [x] es · good food institute research library / 11130_2020_Article_806.txt · 1ic03CUV0WXO31fXbvSCw45OiAlhQug1q · 32 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/11130_2020_Article_806.txt`)
 - [x] es · good food institute research library / ajas-29-12-1774.txt · 1OFMjGBeY0xb8apAWmOzQUDleh2-IvqaO · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/ajas-29-12-1774.txt`)
 - [x] es · good food institute research library / 11130_2018_Article_660.txt · 1lCSCtbXOFYZBJQWfGPwMJZiCL8PMBx9N · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/11130_2018_Article_660.txt`)
-- [ ] es · good food institute research library / 13197_2018_Article_3551.txt · 1L3l2AGfcxN8E85l0J8wG4ZQnY3UqngB7 · 36 KB · txt
-- [ ] es · good food institute research library / 13197_2017_Article_2721.txt · 1PEHQ_isZ5sLbe1UaoQuPUSk-Gj4UbvYE · 39 KB · txt
-- [ ] es · good food institute research library / molecules-23-03265.txt · 1zuPm-DY8Zquf8RsaREWHKV2zRxvQO6_h · 39 KB · txt
+- [x] es · good food institute research library / 13197_2018_Article_3551.txt · 1L3l2AGfcxN8E85l0J8wG4ZQnY3UqngB7 · 36 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/13197_2018_Article_3551.txt`)
+- [x] es · good food institute research library / 13197_2017_Article_2721.txt · 1PEHQ_isZ5sLbe1UaoQuPUSk-Gj4UbvYE · 39 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/13197_2017_Article_2721.txt`)
+- [x] es · good food institute research library / molecules-23-03265.txt · 1zuPm-DY8Zquf8RsaREWHKV2zRxvQO6_h · 39 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/molecules-23-03265.txt`)
 - [x] es · good food institute research library / 13197_2020_Article_4249.txt · 1wLuw-RO1UjbRae58NzrA8Jkv9ScACCjM · 40 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/13197_2020_Article_4249.txt`)
-- [ ] es · good food institute research library / 40694_2018_Article_50.txt · 1bxIYOSMarKxWLGnaCbXhU-UG96daWie8 · 41 KB · txt
-- [ ] es · good food institute research library / 13197_2016_Article_2206.txt · 1sNHfp6IXpnAGKMXQU4waS3Sgt7Mrl5vF · 43 KB · txt
-- [ ] es · good food institute research library / 13197_2018_Article_3312.txt · 1URI7FWER31zqt9vbsVjXZw25blu_jOVV · 43 KB · txt
+- [x] es · good food institute research library / 40694_2018_Article_50.txt · 1bxIYOSMarKxWLGnaCbXhU-UG96daWie8 · 41 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/40694_2018_Article_50.txt`)
+- [x] es · good food institute research library / 13197_2016_Article_2206.txt · 1sNHfp6IXpnAGKMXQU4waS3Sgt7Mrl5vF · 43 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/13197_2016_Article_2206.txt`)
+- [x] es · good food institute research library / 13197_2018_Article_3312.txt · 1URI7FWER31zqt9vbsVjXZw25blu_jOVV · 43 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/13197_2018_Article_3312.txt`)
 - [x] es · good food institute research library / 10811_2016_Article_957.txt · 1N9WqPFIs6UEIde6cVDRFCflNDqJRCX10 · 43 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/10811_2016_Article_957.txt`)
 - [x] es · good food institute research library / gb-2011-12-10-232.txt · 1J6jbnGjVHmlE89UQ-BK3fRUV11aw_VJl · 44 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/gb-2011-12-10-232.txt`)
-- [ ] es · good food institute research library / 13197_2017_Article_2855.txt · 1Vk8fn2VAkyQ_KN_z4-ip3tc9_e-gj_72 · 44 KB · txt
-- [ ] es · good food institute research library / 10068_2020_Article_737.txt · 1Wb_eNxMdrKF-aYscBtACfpwrPpNOYMnb · 44 KB · txt
-- [ ] es · good food institute research library / 12870_2018_Article_1579.txt · 1_G59BxH0PTbHZTpG32rLKX3P63hP-cBg · 44 KB · txt
-- [ ] es · good food institute research library / pnas.201006265.txt · 1n1gJE8Kp4_pipmgPiGURdz8lTrm2al2z · 45 KB · txt
-- [ ] es · good food institute research library / 13197_2017_Article_2614.txt · 1iYPvkvfeQPsi7qQKzZ1_khSR3XHpZODj · 47 KB · txt
+- [x] es · good food institute research library / 13197_2017_Article_2855.txt · 1Vk8fn2VAkyQ_KN_z4-ip3tc9_e-gj_72 · 44 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/13197_2017_Article_2855.txt`)
+- [x] es · good food institute research library / 10068_2020_Article_737.txt · 1Wb_eNxMdrKF-aYscBtACfpwrPpNOYMnb · 44 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/10068_2020_Article_737.txt`)
+- [x] es · good food institute research library / 12870_2018_Article_1579.txt · 1_G59BxH0PTbHZTpG32rLKX3P63hP-cBg · 44 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/12870_2018_Article_1579.txt`)
+- [x] es · good food institute research library / pnas.201006265.txt · 1n1gJE8Kp4_pipmgPiGURdz8lTrm2al2z · 45 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/pnas.201006265.txt`)
+- [x] es · good food institute research library / 13197_2017_Article_2614.txt · 1iYPvkvfeQPsi7qQKzZ1_khSR3XHpZODj · 47 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/13197_2017_Article_2614.txt`)
 - [x] es · good food institute research library / 13197_2019_Article_4109.txt · 173fze7FPHo_-i-b2NvZ_rqAYe917Pm0A · 48 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/13197_2019_Article_4109.txt`)
 - [x] es · good food institute research library / fpls-07-00688 (1).txt · 1vhgcXBb85KxnnbU81f-nXOpz2VGccOjP · 48 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/fpls-07-00688 (1).txt`)
-- [ ] es · good food institute research library / fpls-07-00688.txt · 1KnDcJuciMKD40nsGF5sotEaDgpjkBcfC · 48 KB · txt
-- [ ] es · good food institute research library / IJAC2018-9182508.txt · 1558TbdpmlzzdmT4P02dLERZQmFw-YIMX · 49 KB · txt
+- [x] es · good food institute research library / fpls-07-00688.txt · 1KnDcJuciMKD40nsGF5sotEaDgpjkBcfC · 48 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/fpls-07-00688.txt`)
+- [x] es · good food institute research library / IJAC2018-9182508.txt · 1558TbdpmlzzdmT4P02dLERZQmFw-YIMX · 49 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/IJAC2018-9182508.txt`)
 - [x] es · good food institute research library / foods-09-01077.txt · 19G03PSUJ61vsp8DGpdoxBrRlnc2hOja2 · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/foods-09-01077.txt`)
-- [ ] es · good food institute research library / 13197_2019_Article_4211.txt · 1aVw4FHyc06now1O2rDUXeVVqFDYPvUP6 · 50 KB · txt
+- [x] es · good food institute research library / 13197_2019_Article_4211.txt · 1aVw4FHyc06now1O2rDUXeVVqFDYPvUP6 · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/13197_2019_Article_4211.txt`)
 - [ ] es · good food institute research library / jkab227.txt · 1mA88V0Nlgv7UtnOV6cAOB3GeEjBxg0S3 · 50 KB · txt
 - [ ] es · good food institute research library / erx117.txt · 1OrB_0h7FPmV-aq-2D28xBEefdvA1_qOL · 51 KB · txt
 - [ ] es · good food institute research library / PBI-15-648.txt · 1OXq7io-4EKJVFgf3JrN9kZsCIe2bn3Ik · 53 KB · txt
