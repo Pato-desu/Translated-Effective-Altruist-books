@@ -1493,8 +1493,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Centre on Long-Term Risk / Dealing with Moral Multiplicity – Center on Long-Term Risk.txt · 1Dn0B378xbkjGpkNtoiWCUaO97JiSylX8 · 37 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Dealing with Moral Multiplicity – Center on Long-Term Risk.txt`)
 - [x] es · Centre on Long-Term Risk / Equilibrium and prior selection problems in multipolar deployment - AI Alignment Forum.txt · 1umcu0yf0Zvu4qDtk5ktR-wF3qkM02oY1 · 37 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Equilibrium and prior selection problems in multipolar deployment - AI Alignment Forum.txt`)
 - [ ] es · Centre on Long-Term Risk / Robust program equilibrium CLR.txt · 1KXMpdMYIAw9TcnILrKzawkx6bxTzZYaH · 42 KB · txt
-- [ ] es · Centre on Long-Term Risk / The Commitment Races problem - AI Alignment Forum.txt · 1uMyT1md8JEw9U-s09uwXU8S7ZEWc-T_J · 48 KB · txt
-- [ ] es · Centre on Long-Term Risk / Soft takeoff can still lead to decisive strategic advantage - AI Alignment Forum.txt · 1mP3xkybE6z2yP6dTQfGXcbwYp-nOFwvZ · 49 KB · txt
+- [x] es · Centre on Long-Term Risk / The Commitment Races problem - AI Alignment Forum.txt · 1uMyT1md8JEw9U-s09uwXU8S7ZEWc-T_J · 48 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/The Commitment Races problem - AI Alignment Forum.txt`)
+- [x] es · Centre on Long-Term Risk / Soft takeoff can still lead to decisive strategic advantage - AI Alignment Forum.txt · 1mP3xkybE6z2yP6dTQfGXcbwYp-nOFwvZ · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Soft takeoff can still lead to decisive strategic advantage - AI Alignment Forum.txt`)
 - [x] es · Centre on Long-Term Risk / Normative Disagreement as a Challenge for Cooperative AI – Center on Long-Term Risk.txt · 1jvEwaPRDBU25RgUAWhT1gF0qZyvG6Su6 · 58 KB · txt · es done 2026-10-30 (9/9 batches, `Español/archive/Normative Disagreement as a Challenge for Cooperative AI – Center on Long-Term Risk.txt`)
 - [ ] es · Centre on Long-Term Risk / Evolutionary Stability of Other-Regarding Preferences Under Complexity Costs – Center on Long-Term Risk.txt · 1LA57AxStBns5BeqrQEo_sBzkHENfApGr · 62 KB · txt
 - [ ] es · Centre on Long-Term Risk / Commitment games with conditional information revelation – Center on Long-Term Risk.txt · 1pMyvHnxODqkcYDjWp3750YqAURTgEJuv · 63 KB · txt
@@ -1619,32 +1619,32 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / Ways EU law might matter for farmed animals — Rethink Priorities.txt · 1HqWNp7RUy9fI-Aq_Xe_sYrUKRAVWj-xD · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Ways EU law might matter for farmed animals — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 77.txt · 1aplNEEMO6K5T6btv-q2RvyFzAKzVA1po · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 77.txt`)
 - [ ] es · Rethink Priorities / 75.txt · 1bslpd8AI7wQnlYrpoWcxFruI8EzxVpoJ · 29 KB · txt
-- [ ] es · Rethink Priorities / Humanities research ideas for longtermists — Rethink Priorities.txt · 1I7E0Bg1q6JIfOaoMBU5P_xGoW75ex__Q · 29 KB · txt
+- [x] es · Rethink Priorities / Humanities research ideas for longtermists — Rethink Priorities.txt · 1I7E0Bg1q6JIfOaoMBU5P_xGoW75ex__Q · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Humanities research ideas for longtermists — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 116.txt · 1DPp7pNaNtUNRcg-MxyLDzYixog_lwtIy · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 116.txt`)
 - [x] es · Rethink Priorities / Local EA group organizers survey 2019 — Rethink Priorities.txt · 141SUUZ-tjm_sZEMDLMUKrf3pSE7WHtT- · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Local EA group organizers survey 2019 — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 5.txt · 1ObEsuIeNV8GZ1MjGkvmprhlOrgv4r5rk · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 5.txt`)
 - [ ] es · Rethink Priorities / 21.txt · 1So8Tt501skcjJrT217MJtne-fvw5uStt · 29 KB · txt
 - [ ] es · Rethink Priorities / 23.txt · 127e9VUaL1Z-XKrFf_82B_r2Jsm2oTfI5 · 30 KB · txt
-- [ ] es · Rethink Priorities / 19.txt · 1URkVG9RaPMg7Y8TKfjb3JWVp0ryKqMvt · 30 KB · txt
-- [ ] es · Rethink Priorities / 81.txt · 1M0-JEURcXpJPwrZArVhlM-j7G_6MWC62 · 30 KB · txt
-- [ ] es · Rethink Priorities / Silk production﹕ global scale and animal welfare issues — Rethink Priorities.txt · 1z-pYv3syfFS585tOyuGT-Ih2Qs-9Pjb3 · 30 KB · txt
-- [ ] es · Rethink Priorities / 111.txt · 1O4njt-W_DxKH9Z8EG44XknaJdlopkdj3 · 31 KB · txt
+- [x] es · Rethink Priorities / 19.txt · 1URkVG9RaPMg7Y8TKfjb3JWVp0ryKqMvt · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 19.txt`)
+- [x] es · Rethink Priorities / 81.txt · 1M0-JEURcXpJPwrZArVhlM-j7G_6MWC62 · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 81.txt`)
+- [x] es · Rethink Priorities / Silk production﹕ global scale and animal welfare issues — Rethink Priorities.txt · 1z-pYv3syfFS585tOyuGT-Ih2Qs-9Pjb3 · 30 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Silk production﹕ global scale and animal welfare issues — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 111.txt · 1O4njt-W_DxKH9Z8EG44XknaJdlopkdj3 · 31 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 111.txt`)
 - [ ] es · Rethink Priorities / EA Survey 2019﹕ Careers and Skills — Rethink Priorities.txt · 1y8CfI6JidpP2RaG9xIXcIcYq91EO8QvX · 31 KB · txt
-- [ ] es · Rethink Priorities / 18.txt · 13yS73aFHRYzkFlMWSIUPhW0msuB4vgo3 · 31 KB · txt
+- [x] es · Rethink Priorities / 18.txt · 13yS73aFHRYzkFlMWSIUPhW0msuB4vgo3 · 31 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 18.txt`)
 - [ ] es · Rethink Priorities / 112.txt · 1ss8gA2UIF_tuocR1fLkogcTiNxwKUA4V · 31 KB · txt
 - [ ] es · Rethink Priorities / EA Survey 2019﹕ Cause Prioritization — Rethink Priorities.txt · 1B2K5CXivUsPFelIoZ75vQLqX1uctIq9E · 31 KB · txt
-- [ ] es · Rethink Priorities / 26.txt · 1GTX_q7XVmpWH833SRRT5xlpa3UkHXIjF · 34 KB · txt
+- [x] es · Rethink Priorities / 26.txt · 1GTX_q7XVmpWH833SRRT5xlpa3UkHXIjF · 34 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 26.txt`)
 - [ ] es · Rethink Priorities / 148.txt · 1hmSkbjkN01Pr6mv1ixDxCrV_mfcI1AdK · 35 KB · txt
 - [ ] es · Rethink Priorities / Rodents farmed for pet snake food — Rethink Priorities.txt · 1lqtwVD67RzEBhZnIGN2889xZrwEfH0kc · 35 KB · txt
-- [ ] es · Rethink Priorities / 66.txt · 1IurCxWD5joB3gIb0MlUEOrePHdqNn_VV · 35 KB · txt
-- [ ] es · Rethink Priorities / 103.txt · 1IQpoFVbSMnjNxoctg-pwiwNbGaQJs5FV · 37 KB · txt
-- [ ] es · Rethink Priorities / 16.txt · 1e7oXOz4OLG3G6AUUzoT7RfqjN-CF6a_E · 38 KB · txt
-- [ ] es · Rethink Priorities / 163.txt · 1jn_e9Xoi4eXtGUqkHrCcdC2fCWs7VREJ · 39 KB · txt
-- [ ] es · Rethink Priorities / 133.txt · 1Ebe1P1t7r52H5kMVcu-lFV2uaFNaK91T · 39 KB · txt
+- [x] es · Rethink Priorities / 66.txt · 1IurCxWD5joB3gIb0MlUEOrePHdqNn_VV · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 66.txt`)
+- [x] es · Rethink Priorities / 103.txt · 1IQpoFVbSMnjNxoctg-pwiwNbGaQJs5FV · 37 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 103.txt`)
+- [x] es · Rethink Priorities / 16.txt · 1e7oXOz4OLG3G6AUUzoT7RfqjN-CF6a_E · 38 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 16.txt`)
+- [x] es · Rethink Priorities / 163.txt · 1jn_e9Xoi4eXtGUqkHrCcdC2fCWs7VREJ · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 163.txt`)
+- [x] es · Rethink Priorities / 133.txt · 1Ebe1P1t7r52H5kMVcu-lFV2uaFNaK91T · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 133.txt`)
 - [ ] es · Rethink Priorities / 141.txt · 1kSiL8t8esK77oL83334YEJ1HyhsCoOLo · 39 KB · txt
-- [ ] es · Rethink Priorities / Insect herbivores, life history and wild animal welfare — Rethink Priorities.txt · 1BcXXUxehsaeR2V4Cur965bS7ddRBV2-2 · 39 KB · txt
+- [x] es · Rethink Priorities / Insect herbivores, life history and wild animal welfare — Rethink Priorities.txt · 1BcXXUxehsaeR2V4Cur965bS7ddRBV2-2 · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Insect herbivores, life history and wild animal welfare — Rethink Priorities.txt`)
 - [ ] es · Rethink Priorities / 61.txt · 1Mb7lGjul4Ldu0EbR55BNn4RYZhqtTnSK · 40 KB · txt
-- [ ] es · Rethink Priorities / 31.txt · 1xHFrp6LU2pwOh9N4gYgB8zbZyX27ysgq · 42 KB · txt
+- [x] es · Rethink Priorities / 31.txt · 1xHFrp6LU2pwOh9N4gYgB8zbZyX27ysgq · 42 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 31.txt`)
 - [ ] es · Rethink Priorities / 64.txt · 1BQFTZDSSbUlA4XR2785EO8-XC45Gm7jf · 42 KB · txt
 - [ ] es · Rethink Priorities / 101.txt · 1_xBhX2QQWwMuZvOAS8wy2KKOMgHvrikj · 44 KB · txt
 - [ ] es · Rethink Priorities / EA Survey 2019﹕ Community Information — Rethink Priorities.txt · 18CerVCW-COGY36CJxUK3TPMfb-LdrAHw · 44 KB · txt
