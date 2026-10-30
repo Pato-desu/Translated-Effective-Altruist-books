@@ -1511,7 +1511,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 72.txt · 1CT_7I7_LUPeYj-vnKOVZo532SWPYQOLa · 2 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities 72.txt`)
 - [x] es · Rethink Priorities / Rethink Priorities poll﹕ US attitudes towards insects — Rethink Priorities.txt · 1ISlVgowz5luMg6YusZX0tJUy00mU3uOU · 2 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities poll﹕ US attitudes towards insects — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / Our Team — Rethink Priorities.txt · 1oeex2X_7K_xXWMSaxpnVrc6_KsgMJH6A · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Our Team — Rethink Priorities.txt`)
-- [ ] es · Rethink Priorities / 13.txt · 1UxrtID3Ugbw0XKnY46j6P1yp1D0G3Cib · 4 KB · txt
+- [x] es · Rethink Priorities / 13.txt · 1UxrtID3Ugbw0XKnY46j6P1yp1D0G3Cib · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities 13.txt`)
 - [x] es · Rethink Priorities / 9.txt · 1gZq1yJAHpX8n6Qdsbp39iiGcpjhDK6bP · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities 9.txt`)
 - [x] es · Rethink Priorities / 73.txt · 1RWVp7R0cYIH49jJV64DX4sgS_fYNR5yC · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Rethink Priorities 73.txt`)
 - [x] es · Rethink Priorities / EA Survey 2019﹕ EA cities and the cost of living — Rethink Priorities.txt · 1OKFWYkLhEC1yuBeEo41qTKgK8okBlnL8 · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/EA Survey 2019﹕ EA cities and the cost of living — Rethink Priorities.txt`)
@@ -1618,36 +1618,36 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 91.txt · 1MhqoNk1_rzNFxrNMcE_gOGzz4rNJxIuk · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 91.txt`)
 - [x] es · Rethink Priorities / Ways EU law might matter for farmed animals — Rethink Priorities.txt · 1HqWNp7RUy9fI-Aq_Xe_sYrUKRAVWj-xD · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Ways EU law might matter for farmed animals — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 77.txt · 1aplNEEMO6K5T6btv-q2RvyFzAKzVA1po · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 77.txt`)
-- [ ] es · Rethink Priorities / 75.txt · 1bslpd8AI7wQnlYrpoWcxFruI8EzxVpoJ · 29 KB · txt
+- [x] es · Rethink Priorities / 75.txt · 1bslpd8AI7wQnlYrpoWcxFruI8EzxVpoJ · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 75.txt`)
 - [x] es · Rethink Priorities / Humanities research ideas for longtermists — Rethink Priorities.txt · 1I7E0Bg1q6JIfOaoMBU5P_xGoW75ex__Q · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Humanities research ideas for longtermists — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 116.txt · 1DPp7pNaNtUNRcg-MxyLDzYixog_lwtIy · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 116.txt`)
 - [x] es · Rethink Priorities / Local EA group organizers survey 2019 — Rethink Priorities.txt · 141SUUZ-tjm_sZEMDLMUKrf3pSE7WHtT- · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Local EA group organizers survey 2019 — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 5.txt · 1ObEsuIeNV8GZ1MjGkvmprhlOrgv4r5rk · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 5.txt`)
-- [ ] es · Rethink Priorities / 21.txt · 1So8Tt501skcjJrT217MJtne-fvw5uStt · 29 KB · txt
+- [x] es · Rethink Priorities / 21.txt · 1So8Tt501skcjJrT217MJtne-fvw5uStt · 29 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 21.txt`)
 - [x] es · Rethink Priorities / 23.txt · 127e9VUaL1Z-XKrFf_82B_r2Jsm2oTfI5 · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 23.txt`)
 - [x] es · Rethink Priorities / 19.txt · 1URkVG9RaPMg7Y8TKfjb3JWVp0ryKqMvt · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 19.txt`)
 - [x] es · Rethink Priorities / 81.txt · 1M0-JEURcXpJPwrZArVhlM-j7G_6MWC62 · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 81.txt`)
 - [x] es · Rethink Priorities / Silk production﹕ global scale and animal welfare issues — Rethink Priorities.txt · 1z-pYv3syfFS585tOyuGT-Ih2Qs-9Pjb3 · 30 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Silk production﹕ global scale and animal welfare issues — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 111.txt · 1O4njt-W_DxKH9Z8EG44XknaJdlopkdj3 · 31 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 111.txt`)
-- [ ] es · Rethink Priorities / EA Survey 2019﹕ Careers and Skills — Rethink Priorities.txt · 1y8CfI6JidpP2RaG9xIXcIcYq91EO8QvX · 31 KB · txt
+- [x] es · Rethink Priorities / EA Survey 2019﹕ Careers and Skills — Rethink Priorities.txt · 1y8CfI6JidpP2RaG9xIXcIcYq91EO8QvX · 31 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/EA Survey 2019﹕ Careers and Skills — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 18.txt · 13yS73aFHRYzkFlMWSIUPhW0msuB4vgo3 · 31 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 18.txt`)
-- [ ] es · Rethink Priorities / 112.txt · 1ss8gA2UIF_tuocR1fLkogcTiNxwKUA4V · 31 KB · txt
-- [ ] es · Rethink Priorities / EA Survey 2019﹕ Cause Prioritization — Rethink Priorities.txt · 1B2K5CXivUsPFelIoZ75vQLqX1uctIq9E · 31 KB · txt
+- [x] es · Rethink Priorities / 112.txt · 1ss8gA2UIF_tuocR1fLkogcTiNxwKUA4V · 31 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 112.txt`)
+- [x] es · Rethink Priorities / EA Survey 2019﹕ Cause Prioritization — Rethink Priorities.txt · 1B2K5CXivUsPFelIoZ75vQLqX1uctIq9E · 31 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/EA Survey 2019﹕ Cause Prioritization — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 26.txt · 1GTX_q7XVmpWH833SRRT5xlpa3UkHXIjF · 34 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 26.txt`)
-- [ ] es · Rethink Priorities / 148.txt · 1hmSkbjkN01Pr6mv1ixDxCrV_mfcI1AdK · 35 KB · txt
-- [ ] es · Rethink Priorities / Rodents farmed for pet snake food — Rethink Priorities.txt · 1lqtwVD67RzEBhZnIGN2889xZrwEfH0kc · 35 KB · txt
+- [x] es · Rethink Priorities / 148.txt · 1hmSkbjkN01Pr6mv1ixDxCrV_mfcI1AdK · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 148.txt`)
+- [x] es · Rethink Priorities / Rodents farmed for pet snake food — Rethink Priorities.txt · 1lqtwVD67RzEBhZnIGN2889xZrwEfH0kc · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rodents farmed for pet snake food — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 66.txt · 1IurCxWD5joB3gIb0MlUEOrePHdqNn_VV · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 66.txt`)
 - [x] es · Rethink Priorities / 103.txt · 1IQpoFVbSMnjNxoctg-pwiwNbGaQJs5FV · 37 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 103.txt`)
 - [x] es · Rethink Priorities / 16.txt · 1e7oXOz4OLG3G6AUUzoT7RfqjN-CF6a_E · 38 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Rethink Priorities 16.txt`)
 - [x] es · Rethink Priorities / 163.txt · 1jn_e9Xoi4eXtGUqkHrCcdC2fCWs7VREJ · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 163.txt`)
 - [x] es · Rethink Priorities / 133.txt · 1Ebe1P1t7r52H5kMVcu-lFV2uaFNaK91T · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 133.txt`)
-- [ ] es · Rethink Priorities / 141.txt · 1kSiL8t8esK77oL83334YEJ1HyhsCoOLo · 39 KB · txt
+- [x] es · Rethink Priorities / 141.txt · 1kSiL8t8esK77oL83334YEJ1HyhsCoOLo · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 141.txt`)
 - [x] es · Rethink Priorities / Insect herbivores, life history and wild animal welfare — Rethink Priorities.txt · 1BcXXUxehsaeR2V4Cur965bS7ddRBV2-2 · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Insect herbivores, life history and wild animal welfare — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 61.txt · 1Mb7lGjul4Ldu0EbR55BNn4RYZhqtTnSK · 40 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 61.txt`)
 - [x] es · Rethink Priorities / 31.txt · 1xHFrp6LU2pwOh9N4gYgB8zbZyX27ysgq · 42 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 31.txt`)
-- [ ] es · Rethink Priorities / 64.txt · 1BQFTZDSSbUlA4XR2785EO8-XC45Gm7jf · 42 KB · txt
+- [x] es · Rethink Priorities / 64.txt · 1BQFTZDSSbUlA4XR2785EO8-XC45Gm7jf · 42 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 64.txt`)
 - [x] es · Rethink Priorities / 101.txt · 1_xBhX2QQWwMuZvOAS8wy2KKOMgHvrikj · 44 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 101.txt`)
-- [ ] es · Rethink Priorities / EA Survey 2019﹕ Community Information — Rethink Priorities.txt · 18CerVCW-COGY36CJxUK3TPMfb-LdrAHw · 44 KB · txt
+- [x] es · Rethink Priorities / EA Survey 2019﹕ Community Information — Rethink Priorities.txt · 18CerVCW-COGY36CJxUK3TPMfb-LdrAHw · 44 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/EA Survey 2019﹕ Community Information — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 35.txt · 1Ks-K1WKGu9ZpHrL82pCl7Z7MKGbD4UwM · 45 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 35.txt`)
 - [x] es · Rethink Priorities / 160.txt · 1-852X3deGNps75ccU-PFg1RLGFUiplaP · 46 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 160.txt`)
 - [x] es · Rethink Priorities / 120.txt · 1HOgMUuH3GBbP7QixZPTil39nxgUyomTQ · 46 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 120.txt`)
@@ -1657,7 +1657,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 55.txt · 16t3th1XTVML9hTtltiBNBDmNimgwhuux · 48 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 55.txt`)
 - [x] es · Rethink Priorities / 34.txt · 13VyhEVgxZe9gwtfwQ6CzC_4g3YUWRqi5 · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 34.txt`)
 - [x] es · Rethink Priorities / 121.txt · 1xZtk65xQCv2TqsDCWQkJm9o7k45fpjgY · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 121.txt`)
-- [ ] es · Rethink Priorities / 45.txt · 18jm95H_uHrdwIccHHzwwSP8LRdIy77np · 49 KB · txt
+- [x] es · Rethink Priorities / 45.txt · 18jm95H_uHrdwIccHHzwwSP8LRdIy77np · 49 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 45.txt`)
 - [x] es · Rethink Priorities / 30.txt · 1aGPXJBfMum_1x9j8851jjvDh7bSWPTab · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 30.txt`)
 - [x] es · Rethink Priorities / 138.txt · 1c8W6uktNkQVVpHC4Eu1p4dfwEzT-atqF · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 138.txt`)
 - [x] es · Rethink Priorities / Features relevant to invertebrate sentience, part 2 — Rethink Priorities.txt · 1iheCKOneAaB5DG4KDGV-Px0P1XImVOpB · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Features relevant to invertebrate sentience, part 2 — Rethink Priorities.txt`)
@@ -1674,14 +1674,14 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 47.txt · 1BlH2VryMGDv193I169a3MBkP5HIXz16q · 54 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 47.txt`)
 - [x] es · Rethink Priorities / Reducing aquatic noise as a wild animal welfare intervention — Rethink Priorities.txt · 1OOTJcWSAFemmepcCSjJHHTt_MGmfoiJj · 54 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Reducing aquatic noise as a wild animal welfare intervention — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 107.txt · 1hpLRL8Q3pCfOO3xQq2V3loe15mAX7ofu · 54 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 107.txt`)
-- [ ] es · Rethink Priorities / 11.txt · 1FbUkIKlg3pu0WK5kZZCKGRAQWdLWpaz5 · 54 KB · txt
-- [ ] es · Rethink Priorities / 154.txt · 1oK3BAW4aejXXKFFI6wSIR0AlrTnGLsng · 55 KB · txt
-- [ ] es · Rethink Priorities / Detecting morally significant pain in nonhumans﹕ some philosophical difficulties — Rethink Priorities.txt · 1oU3vPHYqPenHBmuwPKDek89FDipE58Nw · 55 KB · txt
+- [x] es · Rethink Priorities / 11.txt · 1FbUkIKlg3pu0WK5kZZCKGRAQWdLWpaz5 · 54 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 11.txt`)
+- [x] es · Rethink Priorities / 154.txt · 1oK3BAW4aejXXKFFI6wSIR0AlrTnGLsng · 55 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 154.txt`)
+- [x] es · Rethink Priorities / Detecting morally significant pain in nonhumans﹕ some philosophical difficulties — Rethink Priorities.txt · 1oU3vPHYqPenHBmuwPKDek89FDipE58Nw · 55 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Detecting morally significant pain in nonhumans﹕ some philosophical difficulties — Rethink Priorities.txt`)
 - [ ] es · Rethink Priorities / 137.txt · 1aT-y1PrxUVb27DLx1nHvDgAld33DCoIS · 56 KB · txt
 - [ ] es · Rethink Priorities / Features relevant to invertebrate sentience, part 3 — Rethink Priorities.txt · 1j-awjuAeEJD_ubSXj9woZukjrsfdh763 · 56 KB · txt
-- [ ] es · Rethink Priorities / 4.txt · 18I4x_aZU38-vVdjTciH4GEPneYLul_O5 · 57 KB · txt
+- [x] es · Rethink Priorities / 4.txt · 18I4x_aZU38-vVdjTciH4GEPneYLul_O5 · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 4.txt`)
 - [ ] es · Rethink Priorities / 10.txt · 1B6txgViyfW8FuYnuKb-DU1VOKIzEoJGD · 57 KB · txt
-- [ ] es · Rethink Priorities / 97.txt · 19axL8mbvf0nV5eFXp7b_zSPik-bo1Xs6 · 59 KB · txt
+- [x] es · Rethink Priorities / 97.txt · 19axL8mbvf0nV5eFXp7b_zSPik-bo1Xs6 · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 97.txt`)
 - [ ] es · Rethink Priorities / 113.txt · 1HGt96bYIBtV2VuF67wcW-TA12V4BEz0M · 63 KB · txt
 - [ ] es · Rethink Priorities / 43.txt · 1JGM7dNPt6GGO5JnysdekyzNcG-ziQfD6 · 63 KB · txt
 - [ ] es · Rethink Priorities / Using artificial intelligence (machine vision) to increase the effectiveness of human-wildlife conflict mitigations could benefit WAW — Rethink Priorities.txt · 1crEVz4WXrvXDpxNZKwG1nnTGn1G_Su0M · 63 KB · txt
@@ -1745,38 +1745,38 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Rethink Priorities / 41.txt · 1qQzgP9-boF6YXzjVHxHpPILqdKfbpXx6 · 181 KB · txt
 - [ ] es · Rethink Priorities / 32.txt · 1DEM7mBxmznBP81hwtM193UPeQpQyVVwL · 339 KB · txt
 - [ ] es · gpi / Owen-Cotton-Barratt-HIlary-Greaves-A-bargaining-theoretic-approach-to-moral-uncertainty-1.txt · 1GIqvcvMPY0niwFRe2stRMy7ZHiRgXPLh · 3 KB · txt
-- [ ] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt · 1Y50Zx2Pn95f3Kb7F543dJTbEswewkkt_ · 4 KB · txt
+- [x] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt · 1Y50Zx2Pn95f3Kb7F543dJTbEswewkkt_ · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt`)
 - [ ] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-ECCP.txt · 1y_PA2D-gtZE8eac_tjWVA3aJl4QjIw-l · 6 KB · txt
-- [ ] es · gpi / GPI-website-privacy-policy.txt · 1RZ0Acd_Q8sI8jiqAk7mc1JYIZ0XdTphZ · 9 KB · txt
+- [x] es · gpi / GPI-website-privacy-policy.txt · 1RZ0Acd_Q8sI8jiqAk7mc1JYIZ0XdTphZ · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/GPI-website-privacy-policy.txt`)
 - [ ] es · gpi / Andreas-Mogensen_Do-not-go-gentle.txt · 1UXKRCmvMFUf2dfkCCPHcSsxBX39uNMjd · 17 KB · txt
 - [ ] es · gpi / Greaves_Book_review_Scheffler.txt · 1MX1EySmoSySINzGPe7rZPLoQKN3Tyj9E · 19 KB · txt
-- [ ] es · gpi / GPI-Senior-Research-Fellow-Philosophy.txt · 1bkAtt0OVfuMRszLU7PO1mSFMnvtAFABT · 21 KB · txt
+- [x] es · gpi / GPI-Senior-Research-Fellow-Philosophy.txt · 1bkAtt0OVfuMRszLU7PO1mSFMnvtAFABT · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/GPI-Senior-Research-Fellow-Philosophy.txt`)
 - [ ] es · gpi / Foundational-Issues-in-Effective-Altruism-October-2022-Version.txt · 1XIMKzZWwk2ANt-NoKMVQxeyaYa6h1P4z · 21 KB · txt
-- [ ] es · gpi / Postdoctoral-Reserach-Fellow-in-Philosophy-2021.txt · 10vMPluAiCjuQ2_Nac07N2xOJQ4dZlrtw · 21 KB · txt
-- [ ] es · gpi / Senior-Reserach-Fellow-in-Philosophy-2021.txt · 1miFMlLGWxh6FSiozj3RS_viQs6ckbnPx · 21 KB · txt
-- [ ] es · gpi / Predoctoral-Research-Fellows-in-Economics-2021.txt · 1MHT12UW58RWh6ycfxeuYIwdhwp-6lzYj · 23 KB · txt
-- [ ] es · gpi / Postdoctoral-Research-Fellow-Philosophy.txt · 199QxW8869c28v_VKUCOlRrBBkhIkNjFj · 24 KB · txt
-- [ ] es · gpi / Philosophy-SRF.txt · 1GDNkmWtxsE0DHHncEBYvQMLRRZv0fjLy · 24 KB · txt
+- [x] es · gpi / Postdoctoral-Reserach-Fellow-in-Philosophy-2021.txt · 10vMPluAiCjuQ2_Nac07N2xOJQ4dZlrtw · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Postdoctoral-Reserach-Fellow-in-Philosophy-2021.txt`)
+- [x] es · gpi / Senior-Reserach-Fellow-in-Philosophy-2021.txt · 1miFMlLGWxh6FSiozj3RS_viQs6ckbnPx · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Senior-Reserach-Fellow-in-Philosophy-2021.txt`)
+- [x] es · gpi / Predoctoral-Research-Fellows-in-Economics-2021.txt · 1MHT12UW58RWh6ycfxeuYIwdhwp-6lzYj · 23 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Predoctoral-Research-Fellows-in-Economics-2021.txt`)
+- [x] es · gpi / Postdoctoral-Research-Fellow-Philosophy.txt · 199QxW8869c28v_VKUCOlRrBBkhIkNjFj · 24 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Postdoctoral-Research-Fellow-Philosophy.txt`)
+- [x] es · gpi / Philosophy-SRF.txt · 1GDNkmWtxsE0DHHncEBYvQMLRRZv0fjLy · 24 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Philosophy-SRF.txt`)
 - [ ] es · gpi / Senior-Research-Fellow-in-Economics-2021.txt · 18ByuD1vIulrSbOhzbsPnsYa9tGsYcG70 · 24 KB · txt
-- [ ] es · gpi / Postdoctoral-Research-Fellowship-in-Economics-2021.txt · 1ru1NVqK2oo9V100xJ_31dSvtSz6Dyi_o · 24 KB · txt
-- [ ] es · gpi / Postdoctoral-Research-Fellow-in-Economics-2-year-2022-job-description.txt · 1Aa4rHwUgVucTiRAWj2YQ0NPGyfYaD_U1 · 25 KB · txt
-- [ ] es · gpi / GPI-Predoctoral-Research-Fellow-Economics.txt · 1crPvSWKClHWH6_UVy058tflfcjy94kCs · 27 KB · txt
-- [ ] es · gpi / GPI-Senior-Research-Fellow-Economics.txt · 1_PfURANTyqSYs4J0vBG5lD7SOK7hCZa7 · 27 KB · txt
-- [ ] es · gpi / GPI-Postdoctoral-Research-Fellow-Economics.txt · 1fBWDf6FzdnZHa1WYab8-J0OC0nK1lq49 · 27 KB · txt
+- [x] es · gpi / Postdoctoral-Research-Fellowship-in-Economics-2021.txt · 1ru1NVqK2oo9V100xJ_31dSvtSz6Dyi_o · 24 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Postdoctoral-Research-Fellowship-in-Economics-2021.txt`)
+- [x] es · gpi / Postdoctoral-Research-Fellow-in-Economics-2-year-2022-job-description.txt · 1Aa4rHwUgVucTiRAWj2YQ0NPGyfYaD_U1 · 25 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Postdoctoral-Research-Fellow-in-Economics-2-year-2022-job-description.txt`)
+- [x] es · gpi / GPI-Predoctoral-Research-Fellow-Economics.txt · 1crPvSWKClHWH6_UVy058tflfcjy94kCs · 27 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/GPI-Predoctoral-Research-Fellow-Economics.txt`)
+- [x] es · gpi / GPI-Senior-Research-Fellow-Economics.txt · 1_PfURANTyqSYs4J0vBG5lD7SOK7hCZa7 · 27 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/GPI-Senior-Research-Fellow-Economics.txt`)
+- [x] es · gpi / GPI-Postdoctoral-Research-Fellow-Economics.txt · 1fBWDf6FzdnZHa1WYab8-J0OC0nK1lq49 · 27 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/GPI-Postdoctoral-Research-Fellow-Economics.txt`)
 - [ ] es · gpi / Global-Priorities-Research-Ethics-and-the-Very-Far-Future.txt · 1Fi_4iPOKjJUnwUzHTxoe0Co0A9l4mKxE · 28 KB · txt
-- [ ] es · gpi / Mogensen-The-Hinge-of-History-Hypothesis-reply-to-MacAskill.txt · 1nagmcZu8IJjU8J7bq5cwCTYiCa5ZQ2hh · 29 KB · txt
-- [ ] es · gpi / Econ-SRF-2-year.txt · 1kC9W-vSWhTC7QDzxExGh3etVTafpKZxC · 30 KB · txt
-- [ ] es · gpi / Econ-SRF-4-year.txt · 1gXNAJD_8nLmDVtEF8laQADPQhpIUQr8_ · 30 KB · txt
+- [x] es · gpi / Mogensen-The-Hinge-of-History-Hypothesis-reply-to-MacAskill.txt · 1nagmcZu8IJjU8J7bq5cwCTYiCa5ZQ2hh · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Mogensen-The-Hinge-of-History-Hypothesis-reply-to-MacAskill.txt`)
+- [x] es · gpi / Econ-SRF-2-year.txt · 1kC9W-vSWhTC7QDzxExGh3etVTafpKZxC · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Econ-SRF-2-year.txt`)
+- [x] es · gpi / Econ-SRF-4-year.txt · 1gXNAJD_8nLmDVtEF8laQADPQhpIUQr8_ · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Econ-SRF-4-year.txt`)
 - [ ] es · gpi / Mogensen-the-hinge-of-history-hypothesis.txt · 1JF07jCJcdpZBRbH-Sn0qeW9vdlwQ3_2L · 30 KB · txt
-- [ ] es · gpi / Predoctoral-Research-Fellow-Economics-2020.txt · 1EwOS5SLCNXgE7hLgyl_9lHV3ZQiSanhh · 30 KB · txt
+- [x] es · gpi / Predoctoral-Research-Fellow-Economics-2020.txt · 1EwOS5SLCNXgE7hLgyl_9lHV3ZQiSanhh · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Predoctoral-Research-Fellow-Economics-2020.txt`)
 - [ ] es · gpi / Senior-Research-Fellow-Economics.txt · 1R9ddxeNaojx-al_BTB8d-4s3bYEF34lC · 30 KB · txt
 - [ ] es · gpi / Postdoctoral-Research-Fellow-Economics.txt · 1Tcy6ueviq4WAXWt3w1roDMatoGKnH71q · 30 KB · txt
 - [ ] es · gpi / Teruji-Thomas-Simulation-expectation.txt · 1umAjNhGP-BixBW-KDRIZCqTSKxKi2wDm · 40 KB · txt
 - [ ] es · gpi / Teruji-Thomas-Simulation-Expectation-2.txt · 1zPM_sp5aOFJZN4a2YxX1ia9bv8KU6w3s · 41 KB · txt
 - [ ] es · gpi / Tyler-M-John-and-William-MacAskill_Longtermist-institutional-reform.txt · 17g256ynmAl_LaaZX_wwpt8IfFqHxRbHB · 44 KB · txt
 - [ ] es · gpi / Andreas-Mogensen_Doomsday-rings-twice.txt · 1y0fMivx4Nb5WttVricvKq4b9MvIEXMCI · 47 KB · txt
-- [ ] es · gpi / William_MacAskill_when_donate.txt · 1rE9lkjfqd54YKcboUZQvyPtsSqNga1WV · 48 KB · txt
-- [ ] es · gpi / William_MacAskill_when-should-an-effective-altruist-donate.txt · 1exF0_Q0z9r3Vvqgxs6wHO3Pdz9FXLYIR · 48 KB · txt
+- [x] es · gpi / William_MacAskill_when_donate.txt · 1rE9lkjfqd54YKcboUZQvyPtsSqNga1WV · 48 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/William_MacAskill_when_donate.txt`)
+- [x] es · gpi / William_MacAskill_when-should-an-effective-altruist-donate.txt · 1exF0_Q0z9r3Vvqgxs6wHO3Pdz9FXLYIR · 48 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/William_MacAskill_when-should-an-effective-altruist-donate.txt`)
 - [ ] es · gpi / MacAskill_When_should_an_effective_altruist_donate.txt · 1m4h0ZHkuj4Yzu0cF6qpIi9PsTdFOSzOr · 49 KB · txt
 - [ ] es · gpi / David-Thorstad-the-scope-of-longtermism.txt · 1tquBg-fZR-_D2I42wGHEqqNSwQ9nrXmz · 51 KB · txt
 - [ ] es · gpi / Andreas-Mogensen-The-weight-of-suffering1.txt · 13H6-wmGxp9iGWfCZn3URvhUQ-L3KFyqo · 53 KB · txt
@@ -1854,18 +1854,18 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · gpi / gpi-research-agenda-201902.txt · 13E6NYPnxuh-2IwaPaEmA8n_n2zoYsNVl · 151 KB · txt
 - [ ] es · gpi / Trammell-Dynamic-Public-Good-Provision-under-Time-Preference-Heterogeneity.txt · 1-F7YH8YeBbkgFcXZVcLlMz41csvGWihw · 159 KB · txt
 - [ ] es · gpi / GPI-research-agenda-version-2.1.txt · 1sJELjPhWvO_wSWS1rGsjhrj3RZ-rwYyr · 236 KB · txt
-- [ ] es · animal charity evaluators / 2014-year-in-review.txt · 1ygN8PLecGvIG4TG2bo1NUEf3A_mtpDjZ · 6 KB · txt
-- [ ] es · animal charity evaluators / new-video-efficacy-comparison-study.txt · 1Qxt6n2ISsrh8T4xqW8SdkmuiQRLmgnB1 · 6 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-categories.txt · 1OYaONPrnfbSd5cFDBmMHP3YfRkQ3Lz8v · 6 KB · txt
-- [ ] es · animal charity evaluators / internships-available.txt · 1YQ5p_uG5J_TQ7DPvLIdvDmsXU9ez9bgV · 6 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-media-center.txt · 1-Bca19Tob5uRrokbRKKp66PZbPcCTygx · 6 KB · txt
-- [ ] es · animal charity evaluators / taking-action-for-animals-conference.txt · 1s7hOoFEVkiN_IOjGUUNPecI8ezcb9lmG · 6 KB · txt
-- [ ] es · animal charity evaluators / mad-city-vegan-fest.txt · 1_0iYP-vu82vrtz-KtDuF7MkuYnODG1Os · 6 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-twitter.txt · 1skrD8o0fletBu8y0h4bsMgLhgDZtgiPz · 6 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-donation-policy.txt · 1_ruuifpCc5pN7dNSE4Ex9RkNovbbOwby · 6 KB · txt
+- [x] es · animal charity evaluators / 2014-year-in-review.txt · 1ygN8PLecGvIG4TG2bo1NUEf3A_mtpDjZ · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/2014-year-in-review.txt`)
+- [x] es · animal charity evaluators / new-video-efficacy-comparison-study.txt · 1Qxt6n2ISsrh8T4xqW8SdkmuiQRLmgnB1 · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/new-video-efficacy-comparison-study.txt`)
+- [x] es · animal charity evaluators / ace-highlight-categories.txt · 1OYaONPrnfbSd5cFDBmMHP3YfRkQ3Lz8v · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlight-categories.txt`)
+- [x] es · animal charity evaluators / internships-available.txt · 1YQ5p_uG5J_TQ7DPvLIdvDmsXU9ez9bgV · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/internships-available.txt`)
+- [x] es · animal charity evaluators / ace-highlight-media-center.txt · 1-Bca19Tob5uRrokbRKKp66PZbPcCTygx · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlight-media-center.txt`)
+- [x] es · animal charity evaluators / taking-action-for-animals-conference.txt · 1s7hOoFEVkiN_IOjGUUNPecI8ezcb9lmG · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/taking-action-for-animals-conference.txt`)
+- [x] es · animal charity evaluators / mad-city-vegan-fest.txt · 1_0iYP-vu82vrtz-KtDuF7MkuYnODG1Os · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/mad-city-vegan-fest.txt`)
+- [x] es · animal charity evaluators / ace-highlight-twitter.txt · 1skrD8o0fletBu8y0h4bsMgLhgDZtgiPz · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlight-twitter.txt`)
+- [x] es · animal charity evaluators / ace-highlight-donation-policy.txt · 1_ruuifpCc5pN7dNSE4Ex9RkNovbbOwby · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlight-donation-policy.txt`)
 - [ ] es · animal charity evaluators / ace-webinar.txt · 1Dkh6CLk50OcDMe_Hk_jbIboGAtvcc0J3 · 6 KB · txt
 - [ ] es · animal charity evaluators / humane-league-labs-2.txt · 1ojYU2KdAh3r9XfFTKGSanslvBvex1_NA · 6 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-media.txt · 1PXPMoYbaoxJnYgGwufl37QjY8vrhv-js · 6 KB · txt
+- [x] es · animal charity evaluators / ace-highlight-media.txt · 1PXPMoYbaoxJnYgGwufl37QjY8vrhv-js · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlight-media.txt`)
 - [ ] es · animal charity evaluators / 2014-animal-rights-national-conference.txt · 1mS6tt7sta8U26cvEjMBmG0FWvkbJcTDI · 6 KB · txt
 - [ ] es · animal charity evaluators / printed-materials.txt · 1FDm2TGvTnNI6HEzs8F8XqJHjWyI69-Hn · 6 KB · txt
 - [ ] es · animal charity evaluators / Researcher-referral.txt · 1EvxMczqp0GH2u7UPgcisdoqXGjhx1lDM · 6 KB · txt
