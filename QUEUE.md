@@ -1342,7 +1342,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Reducing-Suffering / One Trillion Fish.txt · 1MN-lLMe5BXvo8upfqv1bOvp_hhKWoU82 · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/One Trillion Fish.txt`)
 - [x] es · Reducing-Suffering / On the Seriousness of Suffering.txt · 16Gq78ZAgDUQIjFsidF_vw1JydToDegKT · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/On the Seriousness of Suffering.txt`)
 - [x] es · Reducing-Suffering / Beauty-Driven Morality.txt · 1WSEd9vsCA6efAbTS0A_x_Du6tcr6LI0U · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Beauty-Driven Morality.txt`)
-- [ ] es · Reducing-Suffering / Paul Almond on AI, Atheism, Consciousness, and the Multiverse.txt · 1WFeX4X9xq7WrYHr5bSvV5-QEWomq6YdG · 6 KB · txt
+- [x] es · Reducing-Suffering / Paul Almond on AI, Atheism, Consciousness, and the Multiverse.txt · 1WFeX4X9xq7WrYHr5bSvV5-QEWomq6YdG · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Paul Almond on AI, Atheism, Consciousness, and the Multiverse.txt`)
 - [x] es · Reducing-Suffering / Why Lower Crop Yields Reduce Invertebrate Suffering (Given Certain Assumptions).txt · 1lTbp4cmfEaO5OcpPr3lGq5-9B2H4OcPO · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Why Lower Crop Yields Reduce Invertebrate Suffering (Given Certain Assumptions).txt`)
 - [x] es · Reducing-Suffering / Sunk-Cost Fallacy as a Punishment Mechanism.txt · 1PRo3Il3V5nLtCbJL1iiInQXmhaL3HS8a · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Sunk-Cost Fallacy as a Punishment Mechanism.txt`)
 - [x] es · Reducing-Suffering / Precautionary Principle vs. Expected Values.txt · 1ugkEA9Shjp-96GI3WS1pLlucDPE_Axbd · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Precautionary Principle vs. Expected Values.txt`)
@@ -1405,7 +1405,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Reducing-Suffering / Prudential Arguments Regarding the Problem of Consciousness.txt · 17sFpID7cZm9B7cP2AsBKtTeoSRxObBC8 · 18 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Prudential Arguments Regarding the Problem of Consciousness.txt`)
 - [x] es · Reducing-Suffering / Intention-Based Moral Reactions Distort Intuitions about Wild Animals.txt · 1xh1tc_w3ff78IcuS9M8eSKVoImwvFOtv · 18 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Intention-Based Moral Reactions Distort Intuitions about Wild Animals.txt`)
 - [x] es · Reducing-Suffering / The Haste Consideration, Revisited.txt · 1Khv7TNnqzidrj6nWHg30SEeYlZftDlEr · 19 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/The Haste Consideration, Revisited.txt`)
-- [ ] es · Reducing-Suffering / Interview with John Lamberton.txt · 1maeOHu2FKzN9GEhHwynSKABOwZxN5PYa · 19 KB · txt
+- [x] es · Reducing-Suffering / Interview with John Lamberton.txt · 1maeOHu2FKzN9GEhHwynSKABOwZxN5PYa · 19 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Interview with John Lamberton.txt`)
 - [x] es · Reducing-Suffering / Invertebrates Created by Throwing Out Food Scraps.txt · 1IghiVmBzFjryMQsqM1lrQBMAuHM3Rh4J · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Invertebrates Created by Throwing Out Food Scraps.txt`)
 - [x] es · Reducing-Suffering / Altruistic Motivation Based on Pain vs. Enjoyment.txt · 11A-LcqKMG9_59LnJq6m0qHA2tkS5xgLd · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Altruistic Motivation Based on Pain vs. Enjoyment.txt`)
 - [x] es · Reducing-Suffering / Artificial general intelligence as a continuation of existing software and societal trends.txt · 1aFWRv5KRhuTC7E-j4rrY_4M57pGeulh9 · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Artificial general intelligence as a continuation of existing software and societal trends.txt`)
@@ -1425,7 +1425,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Reducing-Suffering / My Personal Reactions to Confrontational Animal Activism.txt · 1t1_jhGVoyndfEgWI35oiki53ht7VqV3l · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/My Personal Reactions to Confrontational Animal Activism.txt`)
 - [x] es · Reducing-Suffering / The Horror of Suffering.txt · 1EfFdrIAQl0BZO_Z8VKbpeL-5gqpWSJQ0 · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/The Horror of Suffering.txt`)
 - [x] es · Reducing-Suffering / Interview on Effective Altruism.txt · 1bGVFEj68SHO2WUlDGYtZ-gbCM0fEnvLK · 27 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Interview on Effective Altruism.txt`)
-- [ ] es · Reducing-Suffering / Machine Ethics and Preference Utilitarianism.txt · 1ofWcCUI_4SwpYIIjYwa7P1WduNnH-iQB · 27 KB · txt
+- [x] es · Reducing-Suffering / Machine Ethics and Preference Utilitarianism.txt · 1ofWcCUI_4SwpYIIjYwa7P1WduNnH-iQB · 27 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Machine Ethics and Preference Utilitarianism.txt`)
 - [x] es · Reducing-Suffering / Lab Universes﹕ Creating Infinite Suffering.txt · 1jDu5LsPWIXgpxMDtKdkoEk-h40rxA-4r · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Lab Universes﹕ Creating Infinite Suffering.txt`)
 - [x] es · Reducing-Suffering / How Irrigation Affects Global Net Primary Productivity.txt · 1NHk0ksphfKx1rAcNTK5-XnBg_uio9JJc · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/How Irrigation Affects Global Net Primary Productivity.txt`)
 - [x] es · Reducing-Suffering / Calculator for Expected Utility of Founding a Startup.txt · 197iT-HqSQ3B_F0bGiFDu5nIraVsWTez5 · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Calculator for Expected Utility of Founding a Startup.txt`)
@@ -1433,12 +1433,12 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Reducing-Suffering / Humanity_s Net Impact on Wild-Animal Suffering.txt · 1FgIoT0ZgPVB2g-05uATOop_-qq5oXg8V · 30 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Humanity_s Net Impact on Wild-Animal Suffering.txt`)
 - [x] es · Reducing-Suffering / Cognitive Abilities of Unicellular Organisms.txt · 1izaGE0j4ZTbLLPFU9ma_mUFiPtlh1xdE · 30 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Cognitive Abilities of Unicellular Organisms.txt`)
 - [x] es · Reducing-Suffering / Thoughts on Postmodernism and Its Intellectual Kin.txt · 1lxnmWzXg5vzChNxY_F1v18URO7e3muon · 31 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Thoughts on Postmodernism and Its Intellectual Kin.txt`)
-- [ ] es · Reducing-Suffering / How to Kill Bugs Humanely.txt · 146E4ge6BpcYIK8fP3sj4mZvbdsVT5HY6 · 33 KB · txt
+- [x] es · Reducing-Suffering / How to Kill Bugs Humanely.txt · 146E4ge6BpcYIK8fP3sj4mZvbdsVT5HY6 · 33 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/How to Kill Bugs Humanely.txt`)
 - [x] es · Reducing-Suffering / Fitness Considerations Regarding the Suffering of Short-Lived Animals.txt · 1RQ0LU-CDHLTrc0iv3Q3YmilVAqTP6bif · 33 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Fitness Considerations Regarding the Suffering of Short-Lived Animals.txt`)
 - [x] es · Reducing-Suffering / The Fine Print on Beef_s Water Use.txt · 1Krn2neV-ITTGxSKhkvPpowXUVExScylq · 34 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/The Fine Print on Beef_s Water Use.txt`)
 - [x] es · Reducing-Suffering / The Value of Wikipedia Contributions in Social Sciences.txt · 1N9gtljKe4MtFzl7_Urmmf0qJE7pH-SXf · 35 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/The Value of Wikipedia Contributions in Social Sciences.txt`)
-- [ ] es · Reducing-Suffering / Spreading Google Grants with Caution about Counterfactuals.txt · 1YkaJvke9tSEPXjeGGxrSUHizW-N6xxQH · 35 KB · txt
-- [ ] es · Reducing-Suffering / Why Honesty is a Good Policy.txt · 1ymo4NfEqNg7f9TSUV06cnjd3sRHYW7Z1 · 35 KB · txt
+- [x] es · Reducing-Suffering / Spreading Google Grants with Caution about Counterfactuals.txt · 1YkaJvke9tSEPXjeGGxrSUHizW-N6xxQH · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Spreading Google Grants with Caution about Counterfactuals.txt`)
+- [x] es · Reducing-Suffering / Why Honesty is a Good Policy.txt · 1ymo4NfEqNg7f9TSUV06cnjd3sRHYW7Z1 · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Why Honesty is a Good Policy.txt`)
 - [x] es · Reducing-Suffering / Two-Envelopes Problem for Uncertainty about Brain-Size Valuation and Other Moral Questions.txt · 1iB1T8hnULJkg98C0lzDPatBlMGTPXe2S · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Two-Envelopes Problem for Uncertainty about Brain-Size Valuation and Other Moral Questions.txt`)
 - [x] es · Reducing-Suffering / Estimating Aggregate Wild-Animal Suffering from Reproductive Age and Births per Female.txt · 1IUR9gY4w-wm4rnXQWydpn4e80Sw-uQD3 · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Estimating Aggregate Wild-Animal Suffering from Reproductive Age and Births per Female.txt`)
 - [x] es · Reducing-Suffering / Convert Grass Lawns to Gravel to Reduce Insect Suffering.txt · 1P6mw9VZ87e0aSNn1aHUGbltujrhGa4Rb · 35 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Convert Grass Lawns to Gravel to Reduce Insect Suffering.txt`)
@@ -1453,7 +1453,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Reducing-Suffering / Why I Support the Humane Slaughter Association.txt · 1bB2XhrHw0mPZUqxi9mS9EcHOJfqpcJPe · 44 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Why I Support the Humane Slaughter Association.txt`)
 - [x] es · Reducing-Suffering / The Many Fallacies of Dualism.txt · 14lG81Tp7QS8I5DEL7GkQxJNweOF1yItz · 45 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/The Many Fallacies of Dualism.txt`)
 - [x] es · Reducing-Suffering / Humane Insecticides.txt · 1veCCXzchyB3twwaBuPk9A0VDjVE6ylHp · 45 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Humane Insecticides.txt`)
-- [ ] es · Reducing-Suffering / Efforts to Help Wild Animals Should Be Effective, Not Idealistic.txt · 1UXsQKcn142-qeWR5Z8q-BrqOBlrvJND4 · 46 KB · txt
+- [x] es · Reducing-Suffering / Efforts to Help Wild Animals Should Be Effective, Not Idealistic.txt · 1UXsQKcn142-qeWR5Z8q-BrqOBlrvJND4 · 46 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Efforts to Help Wild Animals Should Be Effective, Not Idealistic.txt`)
 - [x] es · Reducing-Suffering / Insect Suffering from Silk, Shellac, Carmine, and Other Insect Products.txt · 1YWQH-sNtHya8IOe2ec3BuH7Fudh8Hb7K · 46 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Insect Suffering from Silk, Shellac, Carmine, and Other Insect Products.txt`)
 - [x] es · Reducing-Suffering / Why Activists Should Consider Making Lots of Money.txt · 1Nm2bfMBHRhY92mUsR3hpwmJrEVxKfKQl · 47 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Why Activists Should Consider Making Lots of Money.txt`)
 - [x] es · Reducing-Suffering / Advice for Students on Earning to Give.txt · 1nPtXoQUA23Br6utnVToF5ZnnMEpPfCGA · 47 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Advice for Students on Earning to Give.txt`)
@@ -1643,37 +1643,37 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 133.txt · 1Ebe1P1t7r52H5kMVcu-lFV2uaFNaK91T · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 133.txt`)
 - [ ] es · Rethink Priorities / 141.txt · 1kSiL8t8esK77oL83334YEJ1HyhsCoOLo · 39 KB · txt
 - [x] es · Rethink Priorities / Insect herbivores, life history and wild animal welfare — Rethink Priorities.txt · 1BcXXUxehsaeR2V4Cur965bS7ddRBV2-2 · 39 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Insect herbivores, life history and wild animal welfare — Rethink Priorities.txt`)
-- [ ] es · Rethink Priorities / 61.txt · 1Mb7lGjul4Ldu0EbR55BNn4RYZhqtTnSK · 40 KB · txt
+- [x] es · Rethink Priorities / 61.txt · 1Mb7lGjul4Ldu0EbR55BNn4RYZhqtTnSK · 40 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 61.txt`)
 - [x] es · Rethink Priorities / 31.txt · 1xHFrp6LU2pwOh9N4gYgB8zbZyX27ysgq · 42 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 31.txt`)
 - [ ] es · Rethink Priorities / 64.txt · 1BQFTZDSSbUlA4XR2785EO8-XC45Gm7jf · 42 KB · txt
-- [ ] es · Rethink Priorities / 101.txt · 1_xBhX2QQWwMuZvOAS8wy2KKOMgHvrikj · 44 KB · txt
+- [x] es · Rethink Priorities / 101.txt · 1_xBhX2QQWwMuZvOAS8wy2KKOMgHvrikj · 44 KB · txt · es done 2026-10-30 (6/6 batches, `Español/archive/Rethink Priorities 101.txt`)
 - [ ] es · Rethink Priorities / EA Survey 2019﹕ Community Information — Rethink Priorities.txt · 18CerVCW-COGY36CJxUK3TPMfb-LdrAHw · 44 KB · txt
-- [ ] es · Rethink Priorities / 35.txt · 1Ks-K1WKGu9ZpHrL82pCl7Z7MKGbD4UwM · 45 KB · txt
-- [ ] es · Rethink Priorities / 160.txt · 1-852X3deGNps75ccU-PFg1RLGFUiplaP · 46 KB · txt
-- [ ] es · Rethink Priorities / 120.txt · 1HOgMUuH3GBbP7QixZPTil39nxgUyomTQ · 46 KB · txt
-- [ ] es · Rethink Priorities / 29.txt · 1HXJqYNsKmC6_MT2CanMwAkM7XNO66vmr · 46 KB · txt
-- [ ] es · Rethink Priorities / 48.txt · 1FxH5czMgGrggU8vsSNMyWUPFSJgyDIZM · 47 KB · txt
-- [ ] es · Rethink Priorities / Monitoring wild animal welfare via vocalizations — Rethink Priorities.txt · 1jk-AspGSuKosPuEytI4upEMMWzTzREmC · 48 KB · txt
-- [ ] es · Rethink Priorities / 55.txt · 16t3th1XTVML9hTtltiBNBDmNimgwhuux · 48 KB · txt
-- [ ] es · Rethink Priorities / 34.txt · 13VyhEVgxZe9gwtfwQ6CzC_4g3YUWRqi5 · 49 KB · txt
-- [ ] es · Rethink Priorities / 121.txt · 1xZtk65xQCv2TqsDCWQkJm9o7k45fpjgY · 49 KB · txt
+- [x] es · Rethink Priorities / 35.txt · 1Ks-K1WKGu9ZpHrL82pCl7Z7MKGbD4UwM · 45 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 35.txt`)
+- [x] es · Rethink Priorities / 160.txt · 1-852X3deGNps75ccU-PFg1RLGFUiplaP · 46 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 160.txt`)
+- [x] es · Rethink Priorities / 120.txt · 1HOgMUuH3GBbP7QixZPTil39nxgUyomTQ · 46 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 120.txt`)
+- [x] es · Rethink Priorities / 29.txt · 1HXJqYNsKmC6_MT2CanMwAkM7XNO66vmr · 46 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 29.txt`)
+- [x] es · Rethink Priorities / 48.txt · 1FxH5czMgGrggU8vsSNMyWUPFSJgyDIZM · 47 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 48.txt`)
+- [x] es · Rethink Priorities / Monitoring wild animal welfare via vocalizations — Rethink Priorities.txt · 1jk-AspGSuKosPuEytI4upEMMWzTzREmC · 48 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Monitoring wild animal welfare via vocalizations — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 55.txt · 16t3th1XTVML9hTtltiBNBDmNimgwhuux · 48 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 55.txt`)
+- [x] es · Rethink Priorities / 34.txt · 13VyhEVgxZe9gwtfwQ6CzC_4g3YUWRqi5 · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 34.txt`)
+- [x] es · Rethink Priorities / 121.txt · 1xZtk65xQCv2TqsDCWQkJm9o7k45fpjgY · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 121.txt`)
 - [ ] es · Rethink Priorities / 45.txt · 18jm95H_uHrdwIccHHzwwSP8LRdIy77np · 49 KB · txt
-- [ ] es · Rethink Priorities / 30.txt · 1aGPXJBfMum_1x9j8851jjvDh7bSWPTab · 49 KB · txt
-- [ ] es · Rethink Priorities / 138.txt · 1c8W6uktNkQVVpHC4Eu1p4dfwEzT-atqF · 50 KB · txt
-- [ ] es · Rethink Priorities / Features relevant to invertebrate sentience, part 2 — Rethink Priorities.txt · 1iheCKOneAaB5DG4KDGV-Px0P1XImVOpB · 50 KB · txt
-- [ ] es · Rethink Priorities / 57.txt · 1xdWxYWsQ77dT_JXy-LdclRY3zBpwvzHg · 50 KB · txt
-- [ ] es · Rethink Priorities / Issues with futarchy — Rethink Priorities.txt · 1gudnOvbBJF-Q_0REIj_Gn4j07qjiaAq9 · 50 KB · txt
-- [ ] es · Rethink Priorities / 17.txt · 1mEHGRW8qrauD-imNKp7e3-nEYLdrbpy2 · 50 KB · txt
-- [ ] es · Rethink Priorities / 131.txt · 1_u48rQ6d3PXbfHNFQzt-5tzq8SERMxan · 50 KB · txt
-- [ ] es · Rethink Priorities / 51.txt · 1sE9zYEokbzSo-ld6coG8g_T7ebDzkzXu · 51 KB · txt
-- [ ] es · Rethink Priorities / Forecasts estimate limited cultured meat production through 2050 — Rethink Priorities.txt · 1SXYczBGafF8yVzZHuJUE_lX2OP8RLvZI · 51 KB · txt
-- [ ] es · Rethink Priorities / 117.txt · 1gKwH6yMPOn9SMhdiPa646-kUD9d3_gdP · 52 KB · txt
+- [x] es · Rethink Priorities / 30.txt · 1aGPXJBfMum_1x9j8851jjvDh7bSWPTab · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 30.txt`)
+- [x] es · Rethink Priorities / 138.txt · 1c8W6uktNkQVVpHC4Eu1p4dfwEzT-atqF · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 138.txt`)
+- [x] es · Rethink Priorities / Features relevant to invertebrate sentience, part 2 — Rethink Priorities.txt · 1iheCKOneAaB5DG4KDGV-Px0P1XImVOpB · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Features relevant to invertebrate sentience, part 2 — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 57.txt · 1xdWxYWsQ77dT_JXy-LdclRY3zBpwvzHg · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 57.txt`)
+- [x] es · Rethink Priorities / Issues with futarchy — Rethink Priorities.txt · 1gudnOvbBJF-Q_0REIj_Gn4j07qjiaAq9 · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Issues with futarchy — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 17.txt · 1mEHGRW8qrauD-imNKp7e3-nEYLdrbpy2 · 50 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Rethink Priorities 17.txt`)
+- [x] es · Rethink Priorities / 131.txt · 1_u48rQ6d3PXbfHNFQzt-5tzq8SERMxan · 50 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 131.txt`)
+- [x] es · Rethink Priorities / 51.txt · 1sE9zYEokbzSo-ld6coG8g_T7ebDzkzXu · 51 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 51.txt`)
+- [x] es · Rethink Priorities / Forecasts estimate limited cultured meat production through 2050 — Rethink Priorities.txt · 1SXYczBGafF8yVzZHuJUE_lX2OP8RLvZI · 51 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/Forecasts estimate limited cultured meat production through 2050 — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 117.txt · 1gKwH6yMPOn9SMhdiPa646-kUD9d3_gdP · 52 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 117.txt`)
 - [ ] es · Rethink Priorities / 139.txt · 1bcL5JmBiMmZrgjlpe8T8bqf7i6oQ4G3s · 52 KB · txt
-- [ ] es · Rethink Priorities / Next steps in invertebrate welfare, part 3﹕ understanding attitudes and possibilities — Rethink Priorities.txt · 1ktgc7KfBluZdK848B36QZExT-eOytLpo · 52 KB · txt
-- [ ] es · Rethink Priorities / 2.txt · 1FR85ZI_1pbNe8WJHD94YfjxplWvKJpKq · 52 KB · txt
-- [ ] es · Rethink Priorities / 47.txt · 1BlH2VryMGDv193I169a3MBkP5HIXz16q · 54 KB · txt
-- [ ] es · Rethink Priorities / Reducing aquatic noise as a wild animal welfare intervention — Rethink Priorities.txt · 1OOTJcWSAFemmepcCSjJHHTt_MGmfoiJj · 54 KB · txt
-- [ ] es · Rethink Priorities / 107.txt · 1hpLRL8Q3pCfOO3xQq2V3loe15mAX7ofu · 54 KB · txt
+- [x] es · Rethink Priorities / Next steps in invertebrate welfare, part 3﹕ understanding attitudes and possibilities — Rethink Priorities.txt · 1ktgc7KfBluZdK848B36QZExT-eOytLpo · 52 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Next steps in invertebrate welfare, part 3﹕ understanding attitudes and possibilities — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 2.txt · 1FR85ZI_1pbNe8WJHD94YfjxplWvKJpKq · 52 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 2.txt`)
+- [x] es · Rethink Priorities / 47.txt · 1BlH2VryMGDv193I169a3MBkP5HIXz16q · 54 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 47.txt`)
+- [x] es · Rethink Priorities / Reducing aquatic noise as a wild animal welfare intervention — Rethink Priorities.txt · 1OOTJcWSAFemmepcCSjJHHTt_MGmfoiJj · 54 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Reducing aquatic noise as a wild animal welfare intervention — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 107.txt · 1hpLRL8Q3pCfOO3xQq2V3loe15mAX7ofu · 54 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 107.txt`)
 - [ ] es · Rethink Priorities / 11.txt · 1FbUkIKlg3pu0WK5kZZCKGRAQWdLWpaz5 · 54 KB · txt
 - [ ] es · Rethink Priorities / 154.txt · 1oK3BAW4aejXXKFFI6wSIR0AlrTnGLsng · 55 KB · txt
 - [ ] es · Rethink Priorities / Detecting morally significant pain in nonhumans﹕ some philosophical difficulties — Rethink Priorities.txt · 1oU3vPHYqPenHBmuwPKDek89FDipE58Nw · 55 KB · txt
