@@ -2194,44 +2194,44 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · good food institute research library / nihms-1570273.txt · 16XbppIIJMs0Fp2kAY4zhKGYDfyl5VcIr · 119 KB · txt
 - [ ] es · good food institute research library / foods-10-00260.txt · 1-Nq_nueBhHNMjEcwzPQsM4B3Nezybf1r · 138 KB · txt
 - [ ] es · good food institute research library / foods-10-00600.txt · 156cZ789RBPOxMxxF2sl1oL6zn7Lds6ph · 144 KB · txt
-- [ ] es · malaria consortium / 1688272541_sumrespeformanceinfographics.txt · 17B0ySrqKuN6WZVsjfjW_eA7xMQ5lmxqL · 4 KB · txt
-- [ ] es · malaria consortium / 1688272538_mapdpresentationeffectivemalariaprevention.txt · 1bsXsKZSU-eeTt_VG-NrmknQoy-DAL5mi · 4 KB · txt
-- [ ] es · malaria consortium / 1688272496_221028astmh_tedilahabtefinal.txt · 1p_om80WS5VQBUiNhC6QU3F_Sb5gNGCEp · 4 KB · txt
-- [ ] es · malaria consortium / 1688272512_astmh2021postersgeoffrey.txt · 1yK-Oi_g704E0MJNWW5G2YIsT66E3t_w_ · 5 KB · txt
-- [ ] es · malaria consortium / 1688272536_buildingcapacityformalariaeliminationinsoutherncambodia.txt · 1lnmIPxzxYji-BT782qVnjVel0dMqjdZC · 5 KB · txt
-- [ ] es · malaria consortium / 1688272504_201029astmhposterjohnbaptistfinal.txt · 1p0u8BAvHcpYQ4HDbGwEKY_nVjcl4nSjH · 5 KB · txt
+- [x] es · malaria consortium / 1688272541_sumrespeformanceinfographics.txt · 17B0ySrqKuN6WZVsjfjW_eA7xMQ5lmxqL · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272541_sumrespeformanceinfographics.txt`)
+- [x] es · malaria consortium / 1688272538_mapdpresentationeffectivemalariaprevention.txt · 1bsXsKZSU-eeTt_VG-NrmknQoy-DAL5mi · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272538_mapdpresentationeffectivemalariaprevention.txt`)
+- [x] es · malaria consortium / 1688272496_221028astmh_tedilahabtefinal.txt · 1p_om80WS5VQBUiNhC6QU3F_Sb5gNGCEp · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272496_221028astmh_tedilahabtefinal.txt`)
+- [x] es · malaria consortium / 1688272512_astmh2021postersgeoffrey.txt · 1yK-Oi_g704E0MJNWW5G2YIsT66E3t_w_ · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272512_astmh2021postersgeoffrey.txt`)
+- [x] es · malaria consortium / 1688272536_buildingcapacityformalariaeliminationinsoutherncambodia.txt · 1lnmIPxzxYji-BT782qVnjVel0dMqjdZC · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272536_buildingcapacityformalariaeliminationinsoutherncambodia.txt`)
+- [x] es · malaria consortium / 1688272504_201029astmhposterjohnbaptistfinal.txt · 1p0u8BAvHcpYQ4HDbGwEKY_nVjcl4nSjH · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272504_201029astmhposterjohnbaptistfinal.txt`)
 - [ ] es · malaria consortium / 1688272529_201027astmhposterleobraackfinal.txt · 12AW5CF70mn0ukwF0e5SF9DeyKgE8KTLC · 5 KB · txt
-- [ ] es · malaria consortium / 1688272479_icimssuccessstory_hdavolunteersfinal.txt · 1KT1GprHTRD0J6GHxtq1QwfJaHlieoNOm · 5 KB · txt
+- [x] es · malaria consortium / 1688272479_icimssuccessstory_hdavolunteersfinal.txt · 1KT1GprHTRD0J6GHxtq1QwfJaHlieoNOm · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272479_icimssuccessstory_hdavolunteersfinal.txt`)
 - [ ] es · malaria consortium / 1688272506_1164.txt · 12TGLV2oZQ6x_XEMmen86nvuka4PnfD_- · 5 KB · txt
 - [ ] es · malaria consortium / 1688272539_workingwithcommunitiesinethiopiatopreventthespreadofmalaria.txt · 19IwSkdohOe_iA8TREMm6EZvyuLoizVoY · 5 KB · txt
-- [ ] es · malaria consortium / 1688272537_reachingallchildrennomatterwhat.txt · 11SfjVkq9_dz7Nfj6bzYm2LzVxlHHwnWy · 5 KB · txt
-- [ ] es · malaria consortium / 1688272508_successstorymapd_keyinfluencer_cp1.txt · 1j_AvTcjx-2Y30uP9dbGA3bItYm1l7dC0 · 5 KB · txt
-- [ ] es · malaria consortium / 1688272519_supportingcommunityhealthworkersinmozambiquetorespondtocovid19_final.txt · 1xuQsUYH_xefCYApEJDioyOOC_AqwwVqr · 6 KB · txt
+- [x] es · malaria consortium / 1688272537_reachingallchildrennomatterwhat.txt · 11SfjVkq9_dz7Nfj6bzYm2LzVxlHHwnWy · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272537_reachingallchildrennomatterwhat.txt`)
+- [x] es · malaria consortium / 1688272508_successstorymapd_keyinfluencer_cp1.txt · 1j_AvTcjx-2Y30uP9dbGA3bItYm1l7dC0 · 5 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272508_successstorymapd_keyinfluencer_cp1.txt`)
+- [x] es · malaria consortium / 1688272519_supportingcommunityhealthworkersinmozambiquetorespondtocovid19_final.txt · 1xuQsUYH_xefCYApEJDioyOOC_AqwwVqr · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272519_supportingcommunityhealthworkersinmozambiquetorespondtocovid19_final.txt`)
 - [ ] es · malaria consortium / 1688272482_assessinginfectionpreventionforsmcduringcovid19.txt · 1zt9apYfLhObrHjOEa2tbgJtAjZTSFYLx · 6 KB · txt
-- [ ] es · malaria consortium / 1688272477_astmh2022postermusa1.txt · 1ZaCUWCZnGtjJXJD4D65PIh6Bh8wJDgQE · 6 KB · txt
-- [ ] es · malaria consortium / 1688272509_astmhkap2.txt · 16HGqjVWp5n1c0G1uxkl4_iLlnCOoGJL2 · 6 KB · txt
-- [ ] es · malaria consortium / 1688272539_astmhposterjb.txt · 1cEztXp_cVNIjXOgraq_PR-BJJT6Hp0BO · 6 KB · txt
-- [ ] es · malaria consortium / 1688272510_usaid_mapd_end_of_project_crosscutting_21.txt · 1-XGOqCkw43hWWExaHVP15daqqq1_Hu8_ · 6 KB · txt
-- [ ] es · malaria consortium / 1688272478_hajarasstory_nigeria_final.txt · 1J3ejVnciq4WzdmTM3okh_P8uboiucjpW · 6 KB · txt
-- [ ] es · malaria consortium / 1688272480_strengtheningmalariasurveillanceinmozambiqueportuguese.txt · 1V97qx30sOQd2aubm8FKdI6gNRqtEVVGB · 6 KB · txt
-- [ ] es · malaria consortium / 1688272524_evaluatingtheimpactofcovid19onmalariaandotherinfectiousdiseasesinuganda_final.txt · 1OdzKn-lYSXx5uZ2iCBvusg9vB6rz6-kB · 6 KB · txt
-- [ ] es · malaria consortium / 1688272525_implementinganationalcovid19vaccinationcampaigninsouthsudan1.txt · 1PIUswvEg4Ju7xR8ov_zb6IPujde0pQ2x · 6 KB · txt
+- [x] es · malaria consortium / 1688272477_astmh2022postermusa1.txt · 1ZaCUWCZnGtjJXJD4D65PIh6Bh8wJDgQE · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272477_astmh2022postermusa1.txt`)
+- [x] es · malaria consortium / 1688272509_astmhkap2.txt · 16HGqjVWp5n1c0G1uxkl4_iLlnCOoGJL2 · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272509_astmhkap2.txt`)
+- [x] es · malaria consortium / 1688272539_astmhposterjb.txt · 1cEztXp_cVNIjXOgraq_PR-BJJT6Hp0BO · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272539_astmhposterjb.txt`)
+- [x] es · malaria consortium / 1688272510_usaid_mapd_end_of_project_crosscutting_21.txt · 1-XGOqCkw43hWWExaHVP15daqqq1_Hu8_ · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272510_usaid_mapd_end_of_project_crosscutting_21.txt`)
+- [x] es · malaria consortium / 1688272478_hajarasstory_nigeria_final.txt · 1J3ejVnciq4WzdmTM3okh_P8uboiucjpW · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272478_hajarasstory_nigeria_final.txt`)
+- [x] es · malaria consortium / 1688272480_strengtheningmalariasurveillanceinmozambiqueportuguese.txt · 1V97qx30sOQd2aubm8FKdI6gNRqtEVVGB · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272480_strengtheningmalariasurveillanceinmozambiqueportuguese.txt`)
+- [x] es · malaria consortium / 1688272524_evaluatingtheimpactofcovid19onmalariaandotherinfectiousdiseasesinuganda_final.txt · 1OdzKn-lYSXx5uZ2iCBvusg9vB6rz6-kB · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272524_evaluatingtheimpactofcovid19onmalariaandotherinfectiousdiseasesinuganda_final.txt`)
+- [x] es · malaria consortium / 1688272525_implementinganationalcovid19vaccinationcampaigninsouthsudan1.txt · 1PIUswvEg4Ju7xR8ov_zb6IPujde0pQ2x · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272525_implementinganationalcovid19vaccinationcampaigninsouthsudan1.txt`)
 - [ ] es · malaria consortium / 1688272503_deliveringalonglastinginsecticidalnetcampaigninsouthsudan.txt · 17iaidei5c0u4YEEfFVanOpa9cowc9CMw · 6 KB · txt
 - [ ] es · malaria consortium / 1688272491_astmh2022postersmonicameasuringsmcbf.txt · 1kn5LMxPetHVE3_YfUlIUqIVivkAyexRT · 6 KB · txt
 - [ ] es · malaria consortium / 1688272519_strengtheningthepneumoniaresponseinchad_final.txt · 1FOK-1Cg-vWgHRUwwNHxZtb_x_Bs5uq-L · 6 KB · txt
 - [ ] es · malaria consortium / 1688272514_projectbriefpreventiondiagnosisandmanagementofpodoconiosis.txt · 1JT519XAIgbBXCV8FZBYE9bkqMNzZFD70 · 6 KB · txt
-- [ ] es · malaria consortium / 1688272502_casestudy_jpf_hew_2021_final.txt · 1_89vdw21bq0fZNgTOcm29xTdbDXnMluq · 6 KB · txt
-- [ ] es · malaria consortium / 1688272469_projectbriefethiopiantdsfinal.txt · 1Bj5UlvJ1EUP0QQ9OxJlAdNT7QNPTXYyJ · 7 KB · txt
-- [ ] es · malaria consortium / 1688272481_astmh2021postersanthony02.txt · 1OVwahkWiG0CiI-_xGlGyuCOjVgmtXxyI · 7 KB · txt
-- [ ] es · malaria consortium / 1688272487_usaidsmalariaactionprogramfordistrictssuccessstoryiptp.txt · 1QOLqjDBSC9-MXM-M_Obtb38utSPZE_ZT · 7 KB · txt
+- [x] es · malaria consortium / 1688272502_casestudy_jpf_hew_2021_final.txt · 1_89vdw21bq0fZNgTOcm29xTdbDXnMluq · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272502_casestudy_jpf_hew_2021_final.txt`)
+- [x] es · malaria consortium / 1688272469_projectbriefethiopiantdsfinal.txt · 1Bj5UlvJ1EUP0QQ9OxJlAdNT7QNPTXYyJ · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272469_projectbriefethiopiantdsfinal.txt`)
+- [x] es · malaria consortium / 1688272481_astmh2021postersanthony02.txt · 1OVwahkWiG0CiI-_xGlGyuCOjVgmtXxyI · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272481_astmh2021postersanthony02.txt`)
+- [x] es · malaria consortium / 1688272487_usaidsmalariaactionprogramfordistrictssuccessstoryiptp.txt · 1QOLqjDBSC9-MXM-M_Obtb38utSPZE_ZT · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272487_usaidsmalariaactionprogramfordistrictssuccessstoryiptp.txt`)
 - [ ] es · malaria consortium / 1688272529_happyfeet3.txt · 1cY16QFKmMpBm-OWQkh-SZ2x7bwBob1at · 7 KB · txt
 - [ ] es · malaria consortium / 1688272494_successstorygrandround.txt · 1sCq3UJAE4pS4P9Q1rHRUOqkO7xUY1PXO · 7 KB · txt
-- [ ] es · malaria consortium / 1688272523_astmhposterpatrick.txt · 1BilXG92F2lxj42pHhAGPJWdaVcGaBjUL · 7 KB · txt
-- [ ] es · malaria consortium / 1688272483_hbbrochurefinal.txt · 1X1kHOZ-M-qk0rpQkLAWTo_VBGh4Y2Efe · 7 KB · txt
+- [x] es · malaria consortium / 1688272523_astmhposterpatrick.txt · 1BilXG92F2lxj42pHhAGPJWdaVcGaBjUL · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272523_astmhposterpatrick.txt`)
+- [x] es · malaria consortium / 1688272483_hbbrochurefinal.txt · 1X1kHOZ-M-qk0rpQkLAWTo_VBGh4Y2Efe · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272483_hbbrochurefinal.txt`)
 - [ ] es · malaria consortium / 1688272492_smc2021ptupdated.txt · 1b8roNEDpsvJn8N6YHZu_6TCTK4JYt6HZ · 8 KB · txt
-- [ ] es · malaria consortium / 1688272526_monitoringtheintroductionofsmcincameroon_astmh2017.txt · 15QYpQKz_4YnmPLfy5DNsDbyJY5M9COBu · 8 KB · txt
-- [ ] es · malaria consortium / 1688272474_mozambique_upscale_eng_20221024.txt · 1wnhfMpWNgdLo1qrgqqiKDFAMW2Ufd-kd · 8 KB · txt
-- [ ] es · malaria consortium / 1688272528_partneringwithgovernmentstoimprovematernalandchildhealthfrench.txt · 1MGZDp8AX5NLCMC5LDi9gICjLjTSm29gI · 9 KB · txt
+- [x] es · malaria consortium / 1688272526_monitoringtheintroductionofsmcincameroon_astmh2017.txt · 15QYpQKz_4YnmPLfy5DNsDbyJY5M9COBu · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272526_monitoringtheintroductionofsmcincameroon_astmh2017.txt`)
+- [x] es · malaria consortium / 1688272474_mozambique_upscale_eng_20221024.txt · 1wnhfMpWNgdLo1qrgqqiKDFAMW2Ufd-kd · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272474_mozambique_upscale_eng_20221024.txt`)
+- [x] es · malaria consortium / 1688272528_partneringwithgovernmentstoimprovematernalandchildhealthfrench.txt · 1MGZDp8AX5NLCMC5LDi9gICjLjTSm29gI · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/1688272528_partneringwithgovernmentstoimprovematernalandchildhealthfrench.txt`)
 - [ ] es · malaria consortium / 1688272515_successstorykabaroleregion.txt · 1bZuMCB8Bvk097VUZR5U8uPT713-zx_c5 · 9 KB · txt
 - [ ] es · malaria consortium / 1688272540_advocacybriefantenatalcareinethiopia.txt · 1ItL9Gg33_4ZJcCHgV9a7mr18W1Eo01b_ · 9 KB · txt
 - [ ] es · malaria consortium / 1688272486_thecostandimpactofaccesssmc_davidcollins.txt · 1nHdgsWYsM9bwvBGM_S73UStt5YedkePj · 9 KB · txt
