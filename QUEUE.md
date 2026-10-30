@@ -1680,7 +1680,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 137.txt · 1aT-y1PrxUVb27DLx1nHvDgAld33DCoIS · 56 KB · txt · es done 2026-10-30 (9/9 batches, `Español/archive/Rethink Priorities 137.txt`)
 - [x] es · Rethink Priorities / Features relevant to invertebrate sentience, part 3 — Rethink Priorities.txt · 1j-awjuAeEJD_ubSXj9woZukjrsfdh763 · 56 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Features relevant to invertebrate sentience, part 3 — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 4.txt · 18I4x_aZU38-vVdjTciH4GEPneYLul_O5 · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 4.txt`)
-- [ ] es · Rethink Priorities / 10.txt · 1B6txgViyfW8FuYnuKb-DU1VOKIzEoJGD · 57 KB · txt
+- [x] es · Rethink Priorities / 10.txt · 1B6txgViyfW8FuYnuKb-DU1VOKIzEoJGD · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 10.txt`)
 - [x] es · Rethink Priorities / 97.txt · 19axL8mbvf0nV5eFXp7b_zSPik-bo1Xs6 · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 97.txt`)
 - [ ] es · Rethink Priorities / 113.txt · 1HGt96bYIBtV2VuF67wcW-TA12V4BEz0M · 63 KB · txt
 - [ ] es · Rethink Priorities / 43.txt · 1JGM7dNPt6GGO5JnysdekyzNcG-ziQfD6 · 63 KB · txt
@@ -1746,10 +1746,10 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Rethink Priorities / 32.txt · 1DEM7mBxmznBP81hwtM193UPeQpQyVVwL · 339 KB · txt
 - [ ] es · gpi / Owen-Cotton-Barratt-HIlary-Greaves-A-bargaining-theoretic-approach-to-moral-uncertainty-1.txt · 1GIqvcvMPY0niwFRe2stRMy7ZHiRgXPLh · 3 KB · txt
 - [x] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt · 1Y50Zx2Pn95f3Kb7F543dJTbEswewkkt_ · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt`)
-- [ ] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-ECCP.txt · 1y_PA2D-gtZE8eac_tjWVA3aJl4QjIw-l · 6 KB · txt
+- [x] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-ECCP.txt · 1y_PA2D-gtZE8eac_tjWVA3aJl4QjIw-l · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Research-Prioritisation-at-the-Global-Priorities-Institute-ECCP.txt`)
 - [x] es · gpi / GPI-website-privacy-policy.txt · 1RZ0Acd_Q8sI8jiqAk7mc1JYIZ0XdTphZ · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/GPI-website-privacy-policy.txt`)
 - [x] es · gpi / Andreas-Mogensen_Do-not-go-gentle.txt · 1UXKRCmvMFUf2dfkCCPHcSsxBX39uNMjd · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Andreas-Mogensen_Do-not-go-gentle.txt`)
-- [ ] es · gpi / Greaves_Book_review_Scheffler.txt · 1MX1EySmoSySINzGPe7rZPLoQKN3Tyj9E · 19 KB · txt
+- [x] es · gpi / Greaves_Book_review_Scheffler.txt · 1MX1EySmoSySINzGPe7rZPLoQKN3Tyj9E · 19 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Greaves_Book_review_Scheffler.txt`)
 - [x] es · gpi / GPI-Senior-Research-Fellow-Philosophy.txt · 1bkAtt0OVfuMRszLU7PO1mSFMnvtAFABT · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/GPI-Senior-Research-Fellow-Philosophy.txt`)
 - [ ] es · gpi / Foundational-Issues-in-Effective-Altruism-October-2022-Version.txt · 1XIMKzZWwk2ANt-NoKMVQxeyaYa6h1P4z · 21 KB · txt
 - [x] es · gpi / Postdoctoral-Reserach-Fellow-in-Philosophy-2021.txt · 10vMPluAiCjuQ2_Nac07N2xOJQ4dZlrtw · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Postdoctoral-Reserach-Fellow-in-Philosophy-2021.txt`)
@@ -1757,21 +1757,21 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Predoctoral-Research-Fellows-in-Economics-2021.txt · 1MHT12UW58RWh6ycfxeuYIwdhwp-6lzYj · 23 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Predoctoral-Research-Fellows-in-Economics-2021.txt`)
 - [x] es · gpi / Postdoctoral-Research-Fellow-Philosophy.txt · 199QxW8869c28v_VKUCOlRrBBkhIkNjFj · 24 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Postdoctoral-Research-Fellow-Philosophy.txt`)
 - [x] es · gpi / Philosophy-SRF.txt · 1GDNkmWtxsE0DHHncEBYvQMLRRZv0fjLy · 24 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Philosophy-SRF.txt`)
-- [ ] es · gpi / Senior-Research-Fellow-in-Economics-2021.txt · 18ByuD1vIulrSbOhzbsPnsYa9tGsYcG70 · 24 KB · txt
+- [x] es · gpi / Senior-Research-Fellow-in-Economics-2021.txt · 18ByuD1vIulrSbOhzbsPnsYa9tGsYcG70 · 24 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Senior-Research-Fellow-in-Economics-2021.txt`)
 - [x] es · gpi / Postdoctoral-Research-Fellowship-in-Economics-2021.txt · 1ru1NVqK2oo9V100xJ_31dSvtSz6Dyi_o · 24 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Postdoctoral-Research-Fellowship-in-Economics-2021.txt`)
 - [x] es · gpi / Postdoctoral-Research-Fellow-in-Economics-2-year-2022-job-description.txt · 1Aa4rHwUgVucTiRAWj2YQ0NPGyfYaD_U1 · 25 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Postdoctoral-Research-Fellow-in-Economics-2-year-2022-job-description.txt`)
 - [x] es · gpi / GPI-Predoctoral-Research-Fellow-Economics.txt · 1crPvSWKClHWH6_UVy058tflfcjy94kCs · 27 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/GPI-Predoctoral-Research-Fellow-Economics.txt`)
 - [x] es · gpi / GPI-Senior-Research-Fellow-Economics.txt · 1_PfURANTyqSYs4J0vBG5lD7SOK7hCZa7 · 27 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/GPI-Senior-Research-Fellow-Economics.txt`)
 - [x] es · gpi / GPI-Postdoctoral-Research-Fellow-Economics.txt · 1fBWDf6FzdnZHa1WYab8-J0OC0nK1lq49 · 27 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/GPI-Postdoctoral-Research-Fellow-Economics.txt`)
-- [ ] es · gpi / Global-Priorities-Research-Ethics-and-the-Very-Far-Future.txt · 1Fi_4iPOKjJUnwUzHTxoe0Co0A9l4mKxE · 28 KB · txt
+- [x] es · gpi / Global-Priorities-Research-Ethics-and-the-Very-Far-Future.txt · 1Fi_4iPOKjJUnwUzHTxoe0Co0A9l4mKxE · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Global-Priorities-Research-Ethics-and-the-Very-Far-Future.txt`)
 - [x] es · gpi / Mogensen-The-Hinge-of-History-Hypothesis-reply-to-MacAskill.txt · 1nagmcZu8IJjU8J7bq5cwCTYiCa5ZQ2hh · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Mogensen-The-Hinge-of-History-Hypothesis-reply-to-MacAskill.txt`)
 - [x] es · gpi / Econ-SRF-2-year.txt · 1kC9W-vSWhTC7QDzxExGh3etVTafpKZxC · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Econ-SRF-2-year.txt`)
 - [x] es · gpi / Econ-SRF-4-year.txt · 1gXNAJD_8nLmDVtEF8laQADPQhpIUQr8_ · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Econ-SRF-4-year.txt`)
 - [x] es · gpi / Mogensen-the-hinge-of-history-hypothesis.txt · 1JF07jCJcdpZBRbH-Sn0qeW9vdlwQ3_2L · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Mogensen-the-hinge-of-history-hypothesis.txt`)
 - [x] es · gpi / Predoctoral-Research-Fellow-Economics-2020.txt · 1EwOS5SLCNXgE7hLgyl_9lHV3ZQiSanhh · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Predoctoral-Research-Fellow-Economics-2020.txt`)
-- [ ] es · gpi / Senior-Research-Fellow-Economics.txt · 1R9ddxeNaojx-al_BTB8d-4s3bYEF34lC · 30 KB · txt
-- [ ] es · gpi / Postdoctoral-Research-Fellow-Economics.txt · 1Tcy6ueviq4WAXWt3w1roDMatoGKnH71q · 30 KB · txt
-- [ ] es · gpi / Teruji-Thomas-Simulation-expectation.txt · 1umAjNhGP-BixBW-KDRIZCqTSKxKi2wDm · 40 KB · txt
+- [x] es · gpi / Senior-Research-Fellow-Economics.txt · 1R9ddxeNaojx-al_BTB8d-4s3bYEF34lC · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Senior-Research-Fellow-Economics.txt`)
+- [x] es · gpi / Postdoctoral-Research-Fellow-Economics.txt · 1Tcy6ueviq4WAXWt3w1roDMatoGKnH71q · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Postdoctoral-Research-Fellow-Economics.txt`)
+- [x] es · gpi / Teruji-Thomas-Simulation-expectation.txt · 1umAjNhGP-BixBW-KDRIZCqTSKxKi2wDm · 40 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Teruji-Thomas-Simulation-expectation.txt`)
 - [ ] es · gpi / Teruji-Thomas-Simulation-Expectation-2.txt · 1zPM_sp5aOFJZN4a2YxX1ia9bv8KU6w3s · 41 KB · txt
 - [ ] es · gpi / Tyler-M-John-and-William-MacAskill_Longtermist-institutional-reform.txt · 17g256ynmAl_LaaZX_wwpt8IfFqHxRbHB · 44 KB · txt
 - [ ] es · gpi / Andreas-Mogensen_Doomsday-rings-twice.txt · 1y0fMivx4Nb5WttVricvKq4b9MvIEXMCI · 47 KB · txt
@@ -1781,11 +1781,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · gpi / David-Thorstad-the-scope-of-longtermism.txt · 1tquBg-fZR-_D2I42wGHEqqNSwQ9nrXmz · 51 KB · txt
 - [ ] es · gpi / Andreas-Mogensen-The-weight-of-suffering1.txt · 13H6-wmGxp9iGWfCZn3URvhUQ-L3KFyqo · 53 KB · txt
 - [ ] es · gpi / Stefan-Riedener_Existential-risks-from-a-Thomist-Christian-perspective.txt · 1T1D5AujPiYpISzcsJcXQ1SbYuGga1Um2 · 54 KB · txt
-- [ ] es · gpi / David-Thorstad-Existential-risk-pessimism-.txt · 1Kt4w7DZdHvRLOH5gWSQD3NCE4fZuHSRq · 58 KB · txt
-- [ ] es · gpi / David-Thorstad-Existential-risk-pessimism1.txt · 1hv0K56wW9sJMc-wmpXhruJ-eOsMrQkUT · 58 KB · txt
+- [x] es · gpi / David-Thorstad-Existential-risk-pessimism-.txt · 1Kt4w7DZdHvRLOH5gWSQD3NCE4fZuHSRq · 58 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/David-Thorstad-Existential-risk-pessimism-.txt`)
+- [x] es · gpi / David-Thorstad-Existential-risk-pessimism1.txt · 1hv0K56wW9sJMc-wmpXhruJ-eOsMrQkUT · 58 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/David-Thorstad-Existential-risk-pessimism1.txt`)
 - [ ] es · gpi / Andreas-Mogensen-Respect-for-others-risk-attitudes-and-the-long-run-future.txt · 1GyDdoN9Rp2aCLRHCy9erpHvCJQJ-aU1C · 59 KB · txt
 - [ ] es · gpi / David-Thorstad-Andreas-Mogensen-Heuristics-for-clueless-agents.txt · 1aQ_H4bdkbX1D2rZH8PC7CdsFUKZ38PRv · 59 KB · txt
-- [ ] es · gpi / Karri-Heikkiken-GPI-working-paper-1.txt · 1Rr4-zcs9mKouy3SZuBjFklFOIJrp7yt5 · 60 KB · txt
+- [x] es · gpi / Karri-Heikkiken-GPI-working-paper-1.txt · 1Rr4-zcs9mKouy3SZuBjFklFOIJrp7yt5 · 60 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Karri-Heikkiken-GPI-working-paper-1.txt`)
 - [ ] es · gpi / Maya-Eden_The-cross-sectional-implications-of-the-social-discount-rate.txt · 1tRwzJa3OFTPnyCrW2aDQte7XBWZ-60Gk · 61 KB · txt
 - [ ] es · gpi / Mogensen_doomsday_rings_twice.txt · 18DlxmggYlKGCw66G5dlFU0sMAXPScKIO · 61 KB · txt
 - [ ] es · gpi / Thomas-Doomsday-and-Objective-Chance-Version-2.txt · 1ctjzxxVvZ5ylHDEEXEt8mkLsBJLgpigs · 61 KB · txt
@@ -1882,61 +1882,61 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · animal charity evaluators / ace-2015-year-in-review.txt · 1jk8MXo2TrkpmtzDZPLZtx20-D90neiIZ · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-2015-year-in-review.txt`)
 - [x] es · animal charity evaluators / raising-for-effective-giving.txt · 1mx95FenXXMI-xpHElOEB7PxoMsUZge44 · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/raising-for-effective-giving.txt`)
 - [x] es · animal charity evaluators / ace-highlights-detailed-updates-newsletter.txt · 1lh6uv7YP29E6QmLfErwDhbHWpYQp5_1e · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlights-detailed-updates-newsletter.txt`)
-- [ ] es · animal charity evaluators / now-hiring-jobs-with-eaa-and-cea.txt · 16vBRWdda26ugGAVOaxlpHzYqQfnFD51i · 7 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-conversations-interviews.txt · 1KV2LHRHzfrjBy6Wumb0NrjUhmzGnewYz · 7 KB · txt
-- [ ] es · animal charity evaluators / 2015-guide-to-giving-and-trifold-brochure.txt · 1l-PvptkBMzzMOyDgl52oEMgd5QXwNTQr · 7 KB · txt
-- [ ] es · animal charity evaluators / strategic-plans-and-prospective-goals.txt · 1olqWwcx6JbeXB1s2m8Eis9vm3TP5PROS · 7 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-volunteering-advice.txt · 1W_uehaNp-HIzmnXIwGwKf9mmIJA25iPQ · 7 KB · txt
-- [ ] es · animal charity evaluators / ace-highlights-recent-conversations-and-interviews.txt · 19q5rEPgja0INIgozrn3KWJcP5xQ-2GNn · 7 KB · txt
-- [ ] es · animal charity evaluators / the-shift-at-the-2013-animal-rights-national-conference.txt · 1eJPaH-NqPmA9YA0ykm2wf4gCKxi6gvwt · 7 KB · txt
-- [ ] es · animal charity evaluators / easy-ways-to-volunteer-effectively.txt · 1lM7-YSY58Y8kkHYPnRfg6A7HqCNfZyOd · 7 KB · txt
+- [x] es · animal charity evaluators / now-hiring-jobs-with-eaa-and-cea.txt · 16vBRWdda26ugGAVOaxlpHzYqQfnFD51i · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/now-hiring-jobs-with-eaa-and-cea.txt`)
+- [x] es · animal charity evaluators / ace-highlight-conversations-interviews.txt · 1KV2LHRHzfrjBy6Wumb0NrjUhmzGnewYz · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlight-conversations-interviews.txt`)
+- [x] es · animal charity evaluators / 2015-guide-to-giving-and-trifold-brochure.txt · 1l-PvptkBMzzMOyDgl52oEMgd5QXwNTQr · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/2015-guide-to-giving-and-trifold-brochure.txt`)
+- [x] es · animal charity evaluators / strategic-plans-and-prospective-goals.txt · 1olqWwcx6JbeXB1s2m8Eis9vm3TP5PROS · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/strategic-plans-and-prospective-goals.txt`)
+- [x] es · animal charity evaluators / ace-highlight-volunteering-advice.txt · 1W_uehaNp-HIzmnXIwGwKf9mmIJA25iPQ · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlight-volunteering-advice.txt`)
+- [x] es · animal charity evaluators / ace-highlights-recent-conversations-and-interviews.txt · 19q5rEPgja0INIgozrn3KWJcP5xQ-2GNn · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlights-recent-conversations-and-interviews.txt`)
+- [x] es · animal charity evaluators / the-shift-at-the-2013-animal-rights-national-conference.txt · 1eJPaH-NqPmA9YA0ykm2wf4gCKxi6gvwt · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/the-shift-at-the-2013-animal-rights-national-conference.txt`)
+- [x] es · animal charity evaluators / easy-ways-to-volunteer-effectively.txt · 1lM7-YSY58Y8kkHYPnRfg6A7HqCNfZyOd · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/easy-ways-to-volunteer-effectively.txt`)
 - [ ] es · animal charity evaluators / job-openings-eaa-is-hiring.txt · 1Ck6zihsa0y4lnXvpFSy8FDeGM_JcPuhb · 7 KB · txt
-- [ ] es · animal charity evaluators / letter-from-eaas-new-executive-Director-jon-bockman.txt · 118QUZbowkDO5WY3kM_Hf-6-x-98YJjks · 7 KB · txt
-- [ ] es · animal charity evaluators / matching-gift-programs.txt · 1H7wGdDpRUnBDEy_dcNRiAk4bJ6WEUawv · 7 KB · txt
-- [ ] es · animal charity evaluators / giving-what-we-can-pledge-to-support-effective-charities.txt · 1uowP7ydEhRYkkYxYobzgQiU9cTVI13FX · 7 KB · txt
-- [ ] es · animal charity evaluators / change-at-eaa.txt · 1qyxbhZXlF7AJqE9toGtDQ1oU3u4CMv4b · 8 KB · txt
-- [ ] es · animal charity evaluators / ace-is-hiring-Researcher-position-available.txt · 1rqyvkom5M-IuNm3kzpbjFMpOvxHZavSW · 8 KB · txt
-- [ ] es · animal charity evaluators / registration-now-open-for-the-2016-eaa-research-symposium.txt · 1MjSYjYCvFM8DDo7KiVcyZlxwtU5mvoJ0 · 8 KB · txt
-- [ ] es · animal charity evaluators / why-giving-now-is-highly-effective.txt · 1zwxSzY7JBfBkqYpWlE9G7pLkZYfGsHcM · 8 KB · txt
-- [ ] es · animal charity evaluators / eaa-mission-method-and-merger.txt · 1f9eFZnpy204q4aoypjiymYGUJHkB8BnD · 8 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-research-proposals.txt · 1JSBfoLtPWcQNh2ntFelm0JWpYziRtz5A · 8 KB · txt
-- [ ] es · animal charity evaluators / neglected-causes.txt · 1FFUgAnYDdlhsyIEpljdPW9t926OclCpB · 8 KB · txt
-- [ ] es · animal charity evaluators / on-receiving-a-grant-from-the-open-philanthropy-project.txt · 1ns65ARoPmyPcRHc6iYXPAeW2D18AMz_b · 8 KB · txt
-- [ ] es · animal charity evaluators / a-new-name-a-new-site-and-a-new-beginning.txt · 1EFcl5UuK7UuPFjtvXzwlsePMF7hNVuld · 8 KB · txt
-- [ ] es · animal charity evaluators / introducing-donation-registry.txt · 1LKdmk4mv5K6ZNEnQSlZkB6_F_2S1CKWA · 8 KB · txt
-- [ ] es · animal charity evaluators / upcoming-recommendation-changes.txt · 1viqbdYjSr1zsefIHT8BeQ2V1iq_LuHdD · 8 KB · txt
-- [ ] es · animal charity evaluators / 2015-internal-evaluation-released.txt · 1RXk3IcpRfUuEMwdU3iyhi2GKRIgrXguA · 8 KB · txt
-- [ ] es · animal charity evaluators / announcing-the-2016-eaa-research-symposium.txt · 1S06Vefa-UjESaRnsk_HKKPYKD9iTrKCy · 8 KB · txt
-- [ ] es · animal charity evaluators / whats-the-rush-giving-now-instead-of-later.txt · 1QBXrus_v1OVP9MOmoUyaceD22xAG9ySF · 8 KB · txt
-- [ ] es · animal charity evaluators / help-us-help-animals-with-your-donation-this-giving-season.txt · 1-aoF-mN3dd9pw3S0jbR2T6sKsQBIbl16 · 8 KB · txt
-- [ ] es · animal charity evaluators / it-is-effectiveness-not-overhead-that-matters.txt · 1AFhTtm3U18VTVBr9j-ZfOiPji_IVvjJV · 8 KB · txt
-- [ ] es · animal charity evaluators / undercover-investigations-evaluation.txt · 1uvHwhVt8Yw2ZVpBfn9M20IDBJfwYUATA · 8 KB · txt
-- [ ] es · animal charity evaluators / announcing-the-launch-of-a-new-meta-organization-star.txt · 1dM4VEp9G_ehJLkxmFMYnhyCSxVgmYOQM · 8 KB · txt
+- [x] es · animal charity evaluators / letter-from-eaas-new-executive-Director-jon-bockman.txt · 118QUZbowkDO5WY3kM_Hf-6-x-98YJjks · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/letter-from-eaas-new-executive-Director-jon-bockman.txt`)
+- [x] es · animal charity evaluators / matching-gift-programs.txt · 1H7wGdDpRUnBDEy_dcNRiAk4bJ6WEUawv · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/matching-gift-programs.txt`)
+- [x] es · animal charity evaluators / giving-what-we-can-pledge-to-support-effective-charities.txt · 1uowP7ydEhRYkkYxYobzgQiU9cTVI13FX · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/giving-what-we-can-pledge-to-support-effective-charities.txt`)
+- [x] es · animal charity evaluators / change-at-eaa.txt · 1qyxbhZXlF7AJqE9toGtDQ1oU3u4CMv4b · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/change-at-eaa.txt`)
+- [x] es · animal charity evaluators / ace-is-hiring-Researcher-position-available.txt · 1rqyvkom5M-IuNm3kzpbjFMpOvxHZavSW · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-is-hiring-Researcher-position-available.txt`)
+- [x] es · animal charity evaluators / registration-now-open-for-the-2016-eaa-research-symposium.txt · 1MjSYjYCvFM8DDo7KiVcyZlxwtU5mvoJ0 · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/registration-now-open-for-the-2016-eaa-research-symposium.txt`)
+- [x] es · animal charity evaluators / why-giving-now-is-highly-effective.txt · 1zwxSzY7JBfBkqYpWlE9G7pLkZYfGsHcM · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/why-giving-now-is-highly-effective.txt`)
+- [x] es · animal charity evaluators / eaa-mission-method-and-merger.txt · 1f9eFZnpy204q4aoypjiymYGUJHkB8BnD · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/eaa-mission-method-and-merger.txt`)
+- [x] es · animal charity evaluators / ace-highlight-research-proposals.txt · 1JSBfoLtPWcQNh2ntFelm0JWpYziRtz5A · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlight-research-proposals.txt`)
+- [x] es · animal charity evaluators / neglected-causes.txt · 1FFUgAnYDdlhsyIEpljdPW9t926OclCpB · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/neglected-causes.txt`)
+- [x] es · animal charity evaluators / on-receiving-a-grant-from-the-open-philanthropy-project.txt · 1ns65ARoPmyPcRHc6iYXPAeW2D18AMz_b · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/on-receiving-a-grant-from-the-open-philanthropy-project.txt`)
+- [x] es · animal charity evaluators / a-new-name-a-new-site-and-a-new-beginning.txt · 1EFcl5UuK7UuPFjtvXzwlsePMF7hNVuld · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/a-new-name-a-new-site-and-a-new-beginning.txt`)
+- [x] es · animal charity evaluators / introducing-donation-registry.txt · 1LKdmk4mv5K6ZNEnQSlZkB6_F_2S1CKWA · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/introducing-donation-registry.txt`)
+- [x] es · animal charity evaluators / upcoming-recommendation-changes.txt · 1viqbdYjSr1zsefIHT8BeQ2V1iq_LuHdD · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/upcoming-recommendation-changes.txt`)
+- [x] es · animal charity evaluators / 2015-internal-evaluation-released.txt · 1RXk3IcpRfUuEMwdU3iyhi2GKRIgrXguA · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/2015-internal-evaluation-released.txt`)
+- [x] es · animal charity evaluators / announcing-the-2016-eaa-research-symposium.txt · 1S06Vefa-UjESaRnsk_HKKPYKD9iTrKCy · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/announcing-the-2016-eaa-research-symposium.txt`)
+- [x] es · animal charity evaluators / whats-the-rush-giving-now-instead-of-later.txt · 1QBXrus_v1OVP9MOmoUyaceD22xAG9ySF · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/whats-the-rush-giving-now-instead-of-later.txt`)
+- [x] es · animal charity evaluators / help-us-help-animals-with-your-donation-this-giving-season.txt · 1-aoF-mN3dd9pw3S0jbR2T6sKsQBIbl16 · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/help-us-help-animals-with-your-donation-this-giving-season.txt`)
+- [x] es · animal charity evaluators / it-is-effectiveness-not-overhead-that-matters.txt · 1AFhTtm3U18VTVBr9j-ZfOiPji_IVvjJV · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/it-is-effectiveness-not-overhead-that-matters.txt`)
+- [x] es · animal charity evaluators / undercover-investigations-evaluation.txt · 1uvHwhVt8Yw2ZVpBfn9M20IDBJfwYUATA · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/undercover-investigations-evaluation.txt`)
+- [x] es · animal charity evaluators / announcing-the-launch-of-a-new-meta-organization-star.txt · 1dM4VEp9G_ehJLkxmFMYnhyCSxVgmYOQM · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/announcing-the-launch-of-a-new-meta-organization-star.txt`)
 - [ ] es · animal charity evaluators / happy-birthday-peter-singer.txt · 1StiqRz3pMSikgmY4q0Cd0OmG5ctwD3yI · 8 KB · txt
 - [ ] es · animal charity evaluators / on-triage.txt · 19NNQQv6SPmjKx_N89qwhtfC9yo0y4V_O · 8 KB · txt
 - [ ] es · animal charity evaluators / corporate-outreach-review.txt · 1a-kf0zdBtuz2DKY_TUDzvDm8oAKHpEUm · 8 KB · txt
-- [ ] es · animal charity evaluators / welcome-to-effective-animal-activism.txt · 1R8GQwnZeQTdMr4UesEG1EAch_MhPkU7k · 8 KB · txt
-- [ ] es · animal charity evaluators / writing-a-competitive-research-grant-proposal.txt · 1c6RYe8zB0ygL9WixGnXM9pLeDiWTH6I- · 9 KB · txt
+- [x] es · animal charity evaluators / welcome-to-effective-animal-activism.txt · 1R8GQwnZeQTdMr4UesEG1EAch_MhPkU7k · 8 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/welcome-to-effective-animal-activism.txt`)
+- [x] es · animal charity evaluators / writing-a-competitive-research-grant-proposal.txt · 1c6RYe8zB0ygL9WixGnXM9pLeDiWTH6I- · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/writing-a-competitive-research-grant-proposal.txt`)
 - [ ] es · animal charity evaluators / volunteer-effectively.txt · 1DZBeYUQ9uCqI905xXOrpoeT3eQKVRiha · 9 KB · txt
 - [ ] es · animal charity evaluators / new-veg-ad-video-by-farm-sanctuary.txt · 1KPBpV7zvFgSOlhuxgULtEc3NwSheid3B · 9 KB · txt
 - [ ] es · animal charity evaluators / our-thinking-on-only-publishing-approved-reviews.txt · 1ur_GSKELhpUyE7l7E3AJPIr9SBra5mR3 · 9 KB · txt
 - [ ] es · animal charity evaluators / new-resources-white-paper-project.txt · 1Rt932Oc2ZfIqOB1SPuqMx56taSAJKdJU · 9 KB · txt
-- [ ] es · animal charity evaluators / updates-from-the-last-round-of-research-funding.txt · 1XrrnY6WwVg2byStRGiPOdSr7C4wf6M8C · 9 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-cause-prioritization.txt · 1h0Oin39wvCnrDl0GM8PvE4Xc30lyE0E1 · 9 KB · txt
-- [ ] es · animal charity evaluators / increase-your-impact-with-googles-ad-grants.txt · 1JgjKD_KSYEnc-WqtNWgI4qnPtjLmFTlg · 9 KB · txt
-- [ ] es · animal charity evaluators / introducing-advocacy-research-program-officer.txt · 1nyKXbhGqNpCK6zIvRbpmBBilVG99l6Ym · 9 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-organization-evaluation-criteria.txt · 15anwvElvNrhSWrp3CNXmQxJOpBPzkYDC · 9 KB · txt
+- [x] es · animal charity evaluators / updates-from-the-last-round-of-research-funding.txt · 1XrrnY6WwVg2byStRGiPOdSr7C4wf6M8C · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/updates-from-the-last-round-of-research-funding.txt`)
+- [x] es · animal charity evaluators / ace-highlight-cause-prioritization.txt · 1h0Oin39wvCnrDl0GM8PvE4Xc30lyE0E1 · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/ace-highlight-cause-prioritization.txt`)
+- [x] es · animal charity evaluators / increase-your-impact-with-googles-ad-grants.txt · 1JgjKD_KSYEnc-WqtNWgI4qnPtjLmFTlg · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/increase-your-impact-with-googles-ad-grants.txt`)
+- [x] es · animal charity evaluators / introducing-advocacy-research-program-officer.txt · 1nyKXbhGqNpCK6zIvRbpmBBilVG99l6Ym · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/introducing-advocacy-research-program-officer.txt`)
+- [x] es · animal charity evaluators / ace-highlight-organization-evaluation-criteria.txt · 15anwvElvNrhSWrp3CNXmQxJOpBPzkYDC · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/ace-highlight-organization-evaluation-criteria.txt`)
 - [ ] es · animal charity evaluators / centre-effective-altruism-hiring.txt · 1ZOF61vlWPenSeKgXr0WujsCx3exJPs8u · 9 KB · txt
-- [ ] es · animal charity evaluators / updates-to-donation-allocation-chart.txt · 1HnO2ROu4Y-tq1GmcK2Ilxk6xFF9tN7zY · 9 KB · txt
-- [ ] es · animal charity evaluators / 2014-survey-effective-altruists.txt · 1Ws1Vt4u7nbxyrHXeaszjtc7-rWW8z1sa · 9 KB · txt
+- [x] es · animal charity evaluators / updates-to-donation-allocation-chart.txt · 1HnO2ROu4Y-tq1GmcK2Ilxk6xFF9tN7zY · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/updates-to-donation-allocation-chart.txt`)
+- [x] es · animal charity evaluators / 2014-survey-effective-altruists.txt · 1Ws1Vt4u7nbxyrHXeaszjtc7-rWW8z1sa · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/2014-survey-effective-altruists.txt`)
 - [ ] es · animal charity evaluators / internship-experience-erika-alonso.txt · 19sd41eokBWJi1GPKqD1H1w8C4gU_NJxX · 9 KB · txt
 - [ ] es · animal charity evaluators / the-haste-consideration.txt · 1Pltqyq3yubfXNzqr-Ueh-dyvjHs-NHcC · 9 KB · txt
-- [ ] es · animal charity evaluators / speciesism-and-human-rights.txt · 1BfFP8t6iinmAoiaoTugwbli4sdsiDLdV · 9 KB · txt
-- [ ] es · animal charity evaluators / introducing-our-redistribution-donation-option.txt · 12CHuAbqjMFpyEMCkQ_TvqofCuJAsiZ0g · 9 KB · txt
+- [x] es · animal charity evaluators / speciesism-and-human-rights.txt · 1BfFP8t6iinmAoiaoTugwbli4sdsiDLdV · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/speciesism-and-human-rights.txt`)
+- [x] es · animal charity evaluators / introducing-our-redistribution-donation-option.txt · 12CHuAbqjMFpyEMCkQ_TvqofCuJAsiZ0g · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/introducing-our-redistribution-donation-option.txt`)
 - [ ] es · animal charity evaluators / givewell-on-industrial-agriculture.txt · 1rcHvKGK0mXXANCnVwsqB1Z34R4qzt0N4 · 9 KB · txt
 - [ ] es · animal charity evaluators / animal-advocacy-data-repository.txt · 1QqfO9_SePO3ssMeJQapQ9eKsH-v5E2Bx · 9 KB · txt
-- [ ] es · animal charity evaluators / ace-fundraising-restrictions.txt · 1QK65U96pdad58U9y_E0-t7aHATrXSFz8 · 9 KB · txt
-- [ ] es · animal charity evaluators / ace-highlight-list-organizations.txt · 187_oPrc1tjkGvp3XIkbkrXbpWvUs89Yy · 9 KB · txt
+- [x] es · animal charity evaluators / ace-fundraising-restrictions.txt · 1QK65U96pdad58U9y_E0-t7aHATrXSFz8 · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/ace-fundraising-restrictions.txt`)
+- [x] es · animal charity evaluators / ace-highlight-list-organizations.txt · 187_oPrc1tjkGvp3XIkbkrXbpWvUs89Yy · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/ace-highlight-list-organizations.txt`)
 - [ ] es · animal charity evaluators / wild-animal-suffering.txt · 1RrPPJWEkGwWTYe41jNDc7yhW98_VS3Co · 9 KB · txt
 - [ ] es · animal charity evaluators / thinking-charity-rating-systems.txt · 1nMIekSGKeahOMGsQNAUEuN7ViPsoq3eR · 10 KB · txt
 - [ ] es · animal charity evaluators / social-movements-case-study-childrens-rights.txt · 11UuL8jCqxyIr6T_Q5hWVCftftZfrrJUq · 10 KB · txt
