@@ -1744,7 +1744,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Rethink Priorities / 90.txt · 1necv8Kx3k6QQ1qIh4zsSEqUTlKTvAKSh · 169 KB · txt
 - [ ] es · Rethink Priorities / 41.txt · 1qQzgP9-boF6YXzjVHxHpPILqdKfbpXx6 · 181 KB · txt
 - [ ] es · Rethink Priorities / 32.txt · 1DEM7mBxmznBP81hwtM193UPeQpQyVVwL · 339 KB · txt
-- [ ] es · gpi / Owen-Cotton-Barratt-HIlary-Greaves-A-bargaining-theoretic-approach-to-moral-uncertainty-1.txt · 1GIqvcvMPY0niwFRe2stRMy7ZHiRgXPLh · 3 KB · txt
+- [x] es · gpi / Owen-Cotton-Barratt-HIlary-Greaves-A-bargaining-theoretic-approach-to-moral-uncertainty-1.txt · 1GIqvcvMPY0niwFRe2stRMy7ZHiRgXPLh · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Owen-Cotton-Barratt-HIlary-Greaves-A-bargaining-theoretic-approach-to-moral-uncertainty-1.txt`)
 - [x] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt · 1Y50Zx2Pn95f3Kb7F543dJTbEswewkkt_ · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt`)
 - [x] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-ECCP.txt · 1y_PA2D-gtZE8eac_tjWVA3aJl4QjIw-l · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Research-Prioritisation-at-the-Global-Priorities-Institute-ECCP.txt`)
 - [x] es · gpi / GPI-website-privacy-policy.txt · 1RZ0Acd_Q8sI8jiqAk7mc1JYIZ0XdTphZ · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/GPI-website-privacy-policy.txt`)
@@ -1784,7 +1784,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / David-Thorstad-Existential-risk-pessimism-.txt · 1Kt4w7DZdHvRLOH5gWSQD3NCE4fZuHSRq · 58 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/David-Thorstad-Existential-risk-pessimism-.txt`)
 - [x] es · gpi / David-Thorstad-Existential-risk-pessimism1.txt · 1hv0K56wW9sJMc-wmpXhruJ-eOsMrQkUT · 58 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/David-Thorstad-Existential-risk-pessimism1.txt`)
 - [x] es · gpi / Andreas-Mogensen-Respect-for-others-risk-attitudes-and-the-long-run-future.txt · 1GyDdoN9Rp2aCLRHCy9erpHvCJQJ-aU1C · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Andreas-Mogensen-Respect-for-others-risk-attitudes-and-the-long-run-future.txt`)
-- [ ] es · gpi / David-Thorstad-Andreas-Mogensen-Heuristics-for-clueless-agents.txt · 1aQ_H4bdkbX1D2rZH8PC7CdsFUKZ38PRv · 59 KB · txt
+- [x] es · gpi / David-Thorstad-Andreas-Mogensen-Heuristics-for-clueless-agents.txt · 1aQ_H4bdkbX1D2rZH8PC7CdsFUKZ38PRv · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/David-Thorstad-Andreas-Mogensen-Heuristics-for-clueless-agents.txt`)
 - [x] es · gpi / Karri-Heikkiken-GPI-working-paper-1.txt · 1Rr4-zcs9mKouy3SZuBjFklFOIJrp7yt5 · 60 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Karri-Heikkiken-GPI-working-paper-1.txt`)
 - [ ] es · gpi / Maya-Eden_The-cross-sectional-implications-of-the-social-discount-rate.txt · 1tRwzJa3OFTPnyCrW2aDQte7XBWZ-60Gk · 61 KB · txt
 - [ ] es · gpi / Mogensen_doomsday_rings_twice.txt · 18DlxmggYlKGCw66G5dlFU0sMAXPScKIO · 61 KB · txt
@@ -2005,30 +2005,30 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · animal charity evaluators / what-does-torontos-creed-expansion-ruling-mean-for-vegan-advocacy.txt · 13U4TW303QBzhNOkiZ4Km89bkdc3oCdN9 · 16 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/what-does-torontos-creed-expansion-ruling-mean-for-vegan-advocacy.txt`)
 - [ ] es · animal charity evaluators / career-advice-for-high-impact-activism.txt · 1nivWv0I7K2uNNs-8uextv0mFMsfMNPeB · 16 KB · txt
 - [ ] es · animal charity evaluators / elements-leaflet-matter.txt · 1CCJKSkEeJIkDGC-LUw-crip49FW5gjV- · 16 KB · txt
-- [ ] es · animal charity evaluators / ace-interviews-collectively-free.txt · 1n8XIzECc5cV6FNGk_OmI8ts3-4-Tduep · 16 KB · txt
+- [x] es · animal charity evaluators / ace-interviews-collectively-free.txt · 1n8XIzECc5cV6FNGk_OmI8ts3-4-Tduep · 16 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/ace-interviews-collectively-free.txt`)
 - [x] es · animal charity evaluators / reasons-why-charities-declined-to-be-reviewed-published.txt · 1-Y4U8Aq4Hl02vE_uaazqjirpVW765rwy · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/reasons-why-charities-declined-to-be-reviewed-published.txt`)
 - [x] es · animal charity evaluators / the-process-leading-to-our-2015-recommendations.txt · 19Pwa07x1ytetdT-duWE_T9K99w-QuOF8 · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/the-process-leading-to-our-2015-recommendations.txt`)
 - [ ] es · animal charity evaluators / where-ace-staff-are-giving-and-why.txt · 1GFnYJPJRNktyple-jAJ89etJ7SOmKudw · 17 KB · txt
 - [x] es · animal charity evaluators / updated-charity-recommendations-december-2017.txt · 1zulo5tFqd5heteu8WZtUMt02_loYO765 · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/updated-charity-recommendations-december-2017.txt`)
 - [x] es · animal charity evaluators / six-steps-to-self-evaluation.txt · 1L1s9ybvd7TfiaPJUrNw3hKVkyStOMz83 · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/six-steps-to-self-evaluation.txt`)
-- [ ] es · animal charity evaluators / 2018-prospective-goals.txt · 1SeisRy9eidR1TUb10K2Rxm-S8wZQy4je · 17 KB · txt
-- [ ] es · animal charity evaluators / thinking-process-leading-december-2014-recommendations.txt · 1yBWlkfq3a21mTU5CmwyA4x3AAxRGZDsy · 18 KB · txt
-- [ ] es · animal charity evaluators / which-key-ideas-should-we-be-spreading-with-marginal-resources.txt · 1yoecQRbpJsr6DaCEc0cYEzxxd8wtkDei · 19 KB · txt
-- [ ] es · animal charity evaluators / should-animal-organizations-conduct-their-own-research.txt · 1sPbeXW9WvftS95DbTQQ2r7mw_YKBet7E · 19 KB · txt
-- [ ] es · animal charity evaluators / sexual-harassment-within-the-animal-advocacy-movement.txt · 11tiM2mFdRiTvjrSXyxskPaIfeYESh83a · 19 KB · txt
-- [ ] es · animal charity evaluators / how-many-animals-does-a-vegetarian-save-in-the-uk.txt · 1aGlM_PvFYA31Q-Mf89p-KyRYtuJdwsGl · 19 KB · txt
-- [ ] es · animal charity evaluators / looking-back-at-2016-prospective-goals.txt · 1zE2jJmDsLACqCwJd74rUvsh99jqr6l4T · 19 KB · txt
-- [ ] es · animal charity evaluators / interview-with-brian-tomasik.txt · 1s8Z8USVvxErb6hdmHSRVU27EaD_6hTZS · 21 KB · txt
-- [ ] es · animal charity evaluators / beyond-meat-vs-new-harvest.txt · 1PkabZpLMF70zoRCMfBvTSPCnVdqygzSk · 21 KB · txt
-- [ ] es · animal charity evaluators / how-should-we-account-for-the-potential-long-term-impact-of-organizations.txt · 1vJceyrAnzxEd6CnikqZhjn4iHc9Af8o_ · 21 KB · txt
+- [x] es · animal charity evaluators / 2018-prospective-goals.txt · 1SeisRy9eidR1TUb10K2Rxm-S8wZQy4je · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/2018-prospective-goals.txt`)
+- [x] es · animal charity evaluators / thinking-process-leading-december-2014-recommendations.txt · 1yBWlkfq3a21mTU5CmwyA4x3AAxRGZDsy · 18 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/thinking-process-leading-december-2014-recommendations.txt`)
+- [x] es · animal charity evaluators / which-key-ideas-should-we-be-spreading-with-marginal-resources.txt · 1yoecQRbpJsr6DaCEc0cYEzxxd8wtkDei · 19 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/which-key-ideas-should-we-be-spreading-with-marginal-resources.txt`)
+- [x] es · animal charity evaluators / should-animal-organizations-conduct-their-own-research.txt · 1sPbeXW9WvftS95DbTQQ2r7mw_YKBet7E · 19 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/should-animal-organizations-conduct-their-own-research.txt`)
+- [x] es · animal charity evaluators / sexual-harassment-within-the-animal-advocacy-movement.txt · 11tiM2mFdRiTvjrSXyxskPaIfeYESh83a · 19 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/sexual-harassment-within-the-animal-advocacy-movement.txt`)
+- [x] es · animal charity evaluators / how-many-animals-does-a-vegetarian-save-in-the-uk.txt · 1aGlM_PvFYA31Q-Mf89p-KyRYtuJdwsGl · 19 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/how-many-animals-does-a-vegetarian-save-in-the-uk.txt`)
+- [x] es · animal charity evaluators / looking-back-at-2016-prospective-goals.txt · 1zE2jJmDsLACqCwJd74rUvsh99jqr6l4T · 19 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/looking-back-at-2016-prospective-goals.txt`)
+- [x] es · animal charity evaluators / interview-with-brian-tomasik.txt · 1s8Z8USVvxErb6hdmHSRVU27EaD_6hTZS · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/interview-with-brian-tomasik.txt`)
+- [x] es · animal charity evaluators / beyond-meat-vs-new-harvest.txt · 1PkabZpLMF70zoRCMfBvTSPCnVdqygzSk · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/beyond-meat-vs-new-harvest.txt`)
+- [x] es · animal charity evaluators / how-should-we-account-for-the-potential-long-term-impact-of-organizations.txt · 1vJceyrAnzxEd6CnikqZhjn4iHc9Af8o_ · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/how-should-we-account-for-the-potential-long-term-impact-of-organizations.txt`)
 - [ ] es · animal charity evaluators / how-we-evaluate-social-media-impact.txt · 1MJkz-s_jMqlWtKbL3FU8lgwRhU3FWyz_ · 22 KB · txt
-- [ ] es · animal charity evaluators / our-strategic-plan.txt · 1vh4TpsnKYDwODy4aaAbomyrh6c2r3-SG · 22 KB · txt
-- [ ] es · animal charity evaluators / some-thoughts-on-our-cost-effectiveness-estimates.txt · 154bPlVyWv-srBmYgqflNdPVxEMolLXz9 · 22 KB · txt
+- [x] es · animal charity evaluators / our-strategic-plan.txt · 1vh4TpsnKYDwODy4aaAbomyrh6c2r3-SG · 22 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/our-strategic-plan.txt`)
+- [x] es · animal charity evaluators / some-thoughts-on-our-cost-effectiveness-estimates.txt · 154bPlVyWv-srBmYgqflNdPVxEMolLXz9 · 22 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/some-thoughts-on-our-cost-effectiveness-estimates.txt`)
 - [ ] es · animal charity evaluators / why-digital-sentience-is-relevant-to-animal-activists.txt · 1gibwrBQnHQwg0-N66dM0f02FBAmqxwwP · 22 KB · txt
 - [ ] es · animal charity evaluators / why-the-situation-of-animals-in-the-wild-should-concern-us.txt · 1cx2WFHgSZwjEeCiqUWAErnW2b_yBaHts · 23 KB · txt
-- [ ] es · animal charity evaluators / ace-interviews-ethan-brown-ceo-beyond-meat.txt · 1PO2ht_HT0tWrRw_w_6rVAa1KYjnvx4xT · 24 KB · txt
+- [x] es · animal charity evaluators / ace-interviews-ethan-brown-ceo-beyond-meat.txt · 1PO2ht_HT0tWrRw_w_6rVAa1KYjnvx4xT · 24 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/ace-interviews-ethan-brown-ceo-beyond-meat.txt`)
 - [ ] es · animal charity evaluators / ace-highlights-interview-with-carrie-freeman.txt · 1JnTbl3s7Rx1VwJlMPffUbGmtkRAE0ZDi · 25 KB · txt
-- [ ] es · animal charity evaluators / our-initial-thoughts-on-the-mfa-facebook-ads-study.txt · 1k2PQ-9_eosW8risfoi3s8jr3Je02dad- · 26 KB · txt
+- [x] es · animal charity evaluators / our-initial-thoughts-on-the-mfa-facebook-ads-study.txt · 1k2PQ-9_eosW8risfoi3s8jr3Je02dad- · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/our-initial-thoughts-on-the-mfa-facebook-ads-study.txt`)
 - [ ] es · animal charity evaluators / clean-meat-or-cultured-meat-a-randomized-trial-evaluating-the-impact-on-self-reported-purchasing-preferences.txt · 1w_I8xUsG4tr9po1811S2-ZoDMvBiwW5q · 26 KB · txt
 - [ ] es · animal charity evaluators / why-farmed-animals.txt · 1f6mngAoqn_sEQiwRSOyLB2p8qh15Fp2O · 28 KB · txt
 - [ ] es · animal charity evaluators / ace-interviews-matt-ball.txt · 1e_rzD5Ciy5zNbupG7d2WPl3rwepxipVR · 28 KB · txt
