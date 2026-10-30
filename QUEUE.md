@@ -1677,8 +1677,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 11.txt · 1FbUkIKlg3pu0WK5kZZCKGRAQWdLWpaz5 · 54 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 11.txt`)
 - [x] es · Rethink Priorities / 154.txt · 1oK3BAW4aejXXKFFI6wSIR0AlrTnGLsng · 55 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 154.txt`)
 - [x] es · Rethink Priorities / Detecting morally significant pain in nonhumans﹕ some philosophical difficulties — Rethink Priorities.txt · 1oU3vPHYqPenHBmuwPKDek89FDipE58Nw · 55 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Detecting morally significant pain in nonhumans﹕ some philosophical difficulties — Rethink Priorities.txt`)
-- [ ] es · Rethink Priorities / 137.txt · 1aT-y1PrxUVb27DLx1nHvDgAld33DCoIS · 56 KB · txt
-- [ ] es · Rethink Priorities / Features relevant to invertebrate sentience, part 3 — Rethink Priorities.txt · 1j-awjuAeEJD_ubSXj9woZukjrsfdh763 · 56 KB · txt
+- [x] es · Rethink Priorities / 137.txt · 1aT-y1PrxUVb27DLx1nHvDgAld33DCoIS · 56 KB · txt · es done 2026-10-30 (9/9 batches, `Español/archive/Rethink Priorities 137.txt`)
+- [x] es · Rethink Priorities / Features relevant to invertebrate sentience, part 3 — Rethink Priorities.txt · 1j-awjuAeEJD_ubSXj9woZukjrsfdh763 · 56 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Features relevant to invertebrate sentience, part 3 — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 4.txt · 18I4x_aZU38-vVdjTciH4GEPneYLul_O5 · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 4.txt`)
 - [ ] es · Rethink Priorities / 10.txt · 1B6txgViyfW8FuYnuKb-DU1VOKIzEoJGD · 57 KB · txt
 - [x] es · Rethink Priorities / 97.txt · 19axL8mbvf0nV5eFXp7b_zSPik-bo1Xs6 · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/Rethink Priorities 97.txt`)
@@ -1748,7 +1748,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt · 1Y50Zx2Pn95f3Kb7F543dJTbEswewkkt_ · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt`)
 - [ ] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-ECCP.txt · 1y_PA2D-gtZE8eac_tjWVA3aJl4QjIw-l · 6 KB · txt
 - [x] es · gpi / GPI-website-privacy-policy.txt · 1RZ0Acd_Q8sI8jiqAk7mc1JYIZ0XdTphZ · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/GPI-website-privacy-policy.txt`)
-- [ ] es · gpi / Andreas-Mogensen_Do-not-go-gentle.txt · 1UXKRCmvMFUf2dfkCCPHcSsxBX39uNMjd · 17 KB · txt
+- [x] es · gpi / Andreas-Mogensen_Do-not-go-gentle.txt · 1UXKRCmvMFUf2dfkCCPHcSsxBX39uNMjd · 17 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/Andreas-Mogensen_Do-not-go-gentle.txt`)
 - [ ] es · gpi / Greaves_Book_review_Scheffler.txt · 1MX1EySmoSySINzGPe7rZPLoQKN3Tyj9E · 19 KB · txt
 - [x] es · gpi / GPI-Senior-Research-Fellow-Philosophy.txt · 1bkAtt0OVfuMRszLU7PO1mSFMnvtAFABT · 21 KB · txt · es done 2026-10-30 (3/3 batches, `Español/archive/GPI-Senior-Research-Fellow-Philosophy.txt`)
 - [ ] es · gpi / Foundational-Issues-in-Effective-Altruism-October-2022-Version.txt · 1XIMKzZWwk2ANt-NoKMVQxeyaYa6h1P4z · 21 KB · txt
@@ -1767,7 +1767,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Mogensen-The-Hinge-of-History-Hypothesis-reply-to-MacAskill.txt · 1nagmcZu8IJjU8J7bq5cwCTYiCa5ZQ2hh · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Mogensen-The-Hinge-of-History-Hypothesis-reply-to-MacAskill.txt`)
 - [x] es · gpi / Econ-SRF-2-year.txt · 1kC9W-vSWhTC7QDzxExGh3etVTafpKZxC · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Econ-SRF-2-year.txt`)
 - [x] es · gpi / Econ-SRF-4-year.txt · 1gXNAJD_8nLmDVtEF8laQADPQhpIUQr8_ · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Econ-SRF-4-year.txt`)
-- [ ] es · gpi / Mogensen-the-hinge-of-history-hypothesis.txt · 1JF07jCJcdpZBRbH-Sn0qeW9vdlwQ3_2L · 30 KB · txt
+- [x] es · gpi / Mogensen-the-hinge-of-history-hypothesis.txt · 1JF07jCJcdpZBRbH-Sn0qeW9vdlwQ3_2L · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Mogensen-the-hinge-of-history-hypothesis.txt`)
 - [x] es · gpi / Predoctoral-Research-Fellow-Economics-2020.txt · 1EwOS5SLCNXgE7hLgyl_9lHV3ZQiSanhh · 30 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Predoctoral-Research-Fellow-Economics-2020.txt`)
 - [ ] es · gpi / Senior-Research-Fellow-Economics.txt · 1R9ddxeNaojx-al_BTB8d-4s3bYEF34lC · 30 KB · txt
 - [ ] es · gpi / Postdoctoral-Research-Fellow-Economics.txt · 1Tcy6ueviq4WAXWt3w1roDMatoGKnH71q · 30 KB · txt
@@ -1777,7 +1777,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · gpi / Andreas-Mogensen_Doomsday-rings-twice.txt · 1y0fMivx4Nb5WttVricvKq4b9MvIEXMCI · 47 KB · txt
 - [x] es · gpi / William_MacAskill_when_donate.txt · 1rE9lkjfqd54YKcboUZQvyPtsSqNga1WV · 48 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/William_MacAskill_when_donate.txt`)
 - [x] es · gpi / William_MacAskill_when-should-an-effective-altruist-donate.txt · 1exF0_Q0z9r3Vvqgxs6wHO3Pdz9FXLYIR · 48 KB · txt · es done 2026-10-30 (8/8 batches, `Español/archive/William_MacAskill_when-should-an-effective-altruist-donate.txt`)
-- [ ] es · gpi / MacAskill_When_should_an_effective_altruist_donate.txt · 1m4h0ZHkuj4Yzu0cF6qpIi9PsTdFOSzOr · 49 KB · txt
+- [x] es · gpi / MacAskill_When_should_an_effective_altruist_donate.txt · 1m4h0ZHkuj4Yzu0cF6qpIi9PsTdFOSzOr · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/archive/MacAskill_When_should_an_effective_altruist_donate.txt`)
 - [ ] es · gpi / David-Thorstad-the-scope-of-longtermism.txt · 1tquBg-fZR-_D2I42wGHEqqNSwQ9nrXmz · 51 KB · txt
 - [ ] es · gpi / Andreas-Mogensen-The-weight-of-suffering1.txt · 13H6-wmGxp9iGWfCZn3URvhUQ-L3KFyqo · 53 KB · txt
 - [ ] es · gpi / Stefan-Riedener_Existential-risks-from-a-Thomist-Christian-perspective.txt · 1T1D5AujPiYpISzcsJcXQ1SbYuGga1Um2 · 54 KB · txt
@@ -1867,7 +1867,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · animal charity evaluators / humane-league-labs-2.txt · 1ojYU2KdAh3r9XfFTKGSanslvBvex1_NA · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/humane-league-labs-2.txt`)
 - [x] es · animal charity evaluators / ace-highlight-media.txt · 1PXPMoYbaoxJnYgGwufl37QjY8vrhv-js · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/ace-highlight-media.txt`)
 - [x] es · animal charity evaluators / 2014-animal-rights-national-conference.txt · 1mS6tt7sta8U26cvEjMBmG0FWvkbJcTDI · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/2014-animal-rights-national-conference.txt`)
-- [ ] es · animal charity evaluators / printed-materials.txt · 1FDm2TGvTnNI6HEzs8F8XqJHjWyI69-Hn · 6 KB · txt
+- [x] es · animal charity evaluators / printed-materials.txt · 1FDm2TGvTnNI6HEzs8F8XqJHjWyI69-Hn · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/printed-materials.txt`)
 - [x] es · animal charity evaluators / Researcher-referral.txt · 1EvxMczqp0GH2u7UPgcisdoqXGjhx1lDM · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/Researcher-referral.txt`)
 - [x] es · animal charity evaluators / more-details-about-our-recommendation-process.txt · 1uiiCBUIDgCqog0R_hIJ7NsrLhvJ7fP9v · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/more-details-about-our-recommendation-process.txt`)
 - [x] es · animal charity evaluators / interested-board-member.txt · 1hsCC87BHX0tJAnYT-YMUwPrYUY4qEK03 · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/interested-board-member.txt`)
