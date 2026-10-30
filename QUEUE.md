@@ -1491,7 +1491,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Centre on Long-Term Risk / Collaborative game specification﹕ arriving at common models in bargaining – Center on Long-Term Risk.txt · 1tALu5J-jrGuv1aiJ1FLivtaUbjgYQHjc · 23 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Collaborative game specification﹕ arriving at common models in bargaining – Center on Long-Term Risk.txt`)
 - [ ] es · Centre on Long-Term Risk / Bibliography of Suffering-Focused Views – Center on Long-Term Risk.txt · 1Ma7fKmBe63BqGpZUs8dUlfrHYhj9MYGA · 28 KB · txt
 - [ ] es · Centre on Long-Term Risk / Dealing with Moral Multiplicity – Center on Long-Term Risk.txt · 1Dn0B378xbkjGpkNtoiWCUaO97JiSylX8 · 37 KB · txt
-- [ ] es · Centre on Long-Term Risk / Equilibrium and prior selection problems in multipolar deployment - AI Alignment Forum.txt · 1umcu0yf0Zvu4qDtk5ktR-wF3qkM02oY1 · 37 KB · txt
+- [x] es · Centre on Long-Term Risk / Equilibrium and prior selection problems in multipolar deployment - AI Alignment Forum.txt · 1umcu0yf0Zvu4qDtk5ktR-wF3qkM02oY1 · 37 KB · txt · es done 2026-10-30 (5/5 batches, `Español/archive/Equilibrium and prior selection problems in multipolar deployment - AI Alignment Forum.txt`)
 - [ ] es · Centre on Long-Term Risk / Robust program equilibrium CLR.txt · 1KXMpdMYIAw9TcnILrKzawkx6bxTzZYaH · 42 KB · txt
 - [ ] es · Centre on Long-Term Risk / The Commitment Races problem - AI Alignment Forum.txt · 1uMyT1md8JEw9U-s09uwXU8S7ZEWc-T_J · 48 KB · txt
 - [ ] es · Centre on Long-Term Risk / Soft takeoff can still lead to decisive strategic advantage - AI Alignment Forum.txt · 1mP3xkybE6z2yP6dTQfGXcbwYp-nOFwvZ · 49 KB · txt
@@ -1601,26 +1601,26 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Rethink Priorities / 142.txt · 1A4Kgmy7lMz9RqVIILmTyApNp5RjF7Arb · 24 KB · txt
 - [ ] es · Rethink Priorities / Life history classification — Rethink Priorities.txt · 1vIltDiHgWV6M3L1AV3e592_VFHCttORW · 24 KB · txt
 - [ ] es · Rethink Priorities / The scale of direct human impact on invertebrates — Rethink Priorities.txt · 1AR7iOeHdf7RUIyZQr-BbmC7Q0IZ-nBSJ · 24 KB · txt
-- [ ] es · Rethink Priorities / 59.txt · 1J-YVjIXc5Oz_eILoUDIA2yEU37TYXEDd · 24 KB · txt
-- [ ] es · Rethink Priorities / Key characteristics for evaluating future global governance institutions — Rethink Priorities.txt · 1OpLOQNtjpYtzIeYyzxH8V9lhb5z7Fikb · 24 KB · txt
-- [ ] es · Rethink Priorities / 89.txt · 14Kd9X35MvE-1rkGZKznqdK0ufVjHhwK2 · 24 KB · txt
+- [x] es · Rethink Priorities / 59.txt · 1J-YVjIXc5Oz_eILoUDIA2yEU37TYXEDd · 24 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 59.txt`)
+- [x] es · Rethink Priorities / Key characteristics for evaluating future global governance institutions — Rethink Priorities.txt · 1OpLOQNtjpYtzIeYyzxH8V9lhb5z7Fikb · 24 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Key characteristics for evaluating future global governance institutions — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 89.txt · 14Kd9X35MvE-1rkGZKznqdK0ufVjHhwK2 · 24 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 89.txt`)
 - [ ] es · Rethink Priorities / 70.txt · 1SVMbYgGSUCAqDlM_zijVKhRSMTWqq7PO · 25 KB · txt
-- [ ] es · Rethink Priorities / Types of specification problems in forecasting — Rethink Priorities.txt · 12vvmOC5TbEw4urwN-pQnq4bJLFcKFkLH · 25 KB · txt
+- [x] es · Rethink Priorities / Types of specification problems in forecasting — Rethink Priorities.txt · 12vvmOC5TbEw4urwN-pQnq4bJLFcKFkLH · 25 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Types of specification problems in forecasting — Rethink Priorities.txt`)
 - [ ] es · Rethink Priorities / 145.txt · 1-ZydaOaff5DqaTNM853oiyxiMG_1Yhk0 · 25 KB · txt
 - [ ] es · Rethink Priorities / Cost-Effectiveness of RC Forward — Rethink Priorities.txt · 1--PZgE2L2nx5-cAiTjRGoajDzNSpfqtd · 25 KB · txt
-- [ ] es · Rethink Priorities / Accuracy issues in FAO animal numbers — Rethink Priorities.txt · 1IGw-Tz4z4L-7ggDFFidl1ufJOdntz_rt · 26 KB · txt
+- [x] es · Rethink Priorities / Accuracy issues in FAO animal numbers — Rethink Priorities.txt · 1IGw-Tz4z4L-7ggDFFidl1ufJOdntz_rt · 26 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Accuracy issues in FAO animal numbers — Rethink Priorities.txt`)
 - [ ] es · Rethink Priorities / 115.txt · 1c534e2YkK_UXNVqSehm61Ro9fmUwGzsa · 26 KB · txt
 - [ ] es · Rethink Priorities / 39.txt · 1HTh51QYkZqzMmD1F4DkFBJGnbT76vpF5 · 26 KB · txt
-- [ ] es · Rethink Priorities / 46.txt · 1n1n3v8CTD9U9T3y0I2wMmjOLSZHeeLW1 · 27 KB · txt
+- [x] es · Rethink Priorities / 46.txt · 1n1n3v8CTD9U9T3y0I2wMmjOLSZHeeLW1 · 27 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 46.txt`)
 - [ ] es · Rethink Priorities / black soldier flies.txt · 11dphMCsNKjwojD4scT4rg5gVQ9A3Klo0 · 27 KB · txt
 - [ ] es · Rethink Priorities / 65.txt · 1ClSUQdjTRBIGCl4QTTYTo7cPgCApz3rF · 28 KB · txt
-- [ ] es · Rethink Priorities / 129.txt · 1R12P_vuiv02CAmygaBL850PjBoCq2IsK · 28 KB · txt
+- [x] es · Rethink Priorities / 129.txt · 1R12P_vuiv02CAmygaBL850PjBoCq2IsK · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 129.txt`)
 - [ ] es · Rethink Priorities / 91.txt · 1MhqoNk1_rzNFxrNMcE_gOGzz4rNJxIuk · 29 KB · txt
 - [ ] es · Rethink Priorities / Ways EU law might matter for farmed animals — Rethink Priorities.txt · 1HqWNp7RUy9fI-Aq_Xe_sYrUKRAVWj-xD · 29 KB · txt
-- [ ] es · Rethink Priorities / 77.txt · 1aplNEEMO6K5T6btv-q2RvyFzAKzVA1po · 29 KB · txt
+- [x] es · Rethink Priorities / 77.txt · 1aplNEEMO6K5T6btv-q2RvyFzAKzVA1po · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 77.txt`)
 - [ ] es · Rethink Priorities / 75.txt · 1bslpd8AI7wQnlYrpoWcxFruI8EzxVpoJ · 29 KB · txt
 - [ ] es · Rethink Priorities / Humanities research ideas for longtermists — Rethink Priorities.txt · 1I7E0Bg1q6JIfOaoMBU5P_xGoW75ex__Q · 29 KB · txt
-- [ ] es · Rethink Priorities / 116.txt · 1DPp7pNaNtUNRcg-MxyLDzYixog_lwtIy · 29 KB · txt
+- [x] es · Rethink Priorities / 116.txt · 1DPp7pNaNtUNRcg-MxyLDzYixog_lwtIy · 29 KB · txt · es done 2026-10-30 (4/4 batches, `Español/archive/Rethink Priorities 116.txt`)
 - [ ] es · Rethink Priorities / Local EA group organizers survey 2019 — Rethink Priorities.txt · 141SUUZ-tjm_sZEMDLMUKrf3pSE7WHtT- · 29 KB · txt
 - [ ] es · Rethink Priorities / 5.txt · 1ObEsuIeNV8GZ1MjGkvmprhlOrgv4r5rk · 29 KB · txt
 - [ ] es · Rethink Priorities / 21.txt · 1So8Tt501skcjJrT217MJtne-fvw5uStt · 29 KB · txt
