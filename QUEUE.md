@@ -2545,8 +2545,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · Alignment Forum / You Are A Brain - AI Alignment Forum.txt · 16avfJNPnQ7dj8x9YK5qKersMWTCEgAIC · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Alignment Forum / UDT as a Nash Equilibrium - AI Alignment Forum.txt · 1zRn8_vbel2l_AIPEgf6HlDKhvzpl8eHw · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Alignment Forum / A Walkthrough of In-Context Learning and Induction Heads (w- Charles Frye) Part 1 of 2 - AI Alignment Forum.txt · 123nKT-dLd1C8rSE20zpkV2jpgPTBJnu1 · 2 KB · txt · under 2 KB: empty page or stub
-- [ ] es · Alignment Forum / Forecasting AI Progress﹕ A Research Agenda - AI Alignment Forum.txt · 1uNiOb41r0NW2FU7ywRGIVmpBZ1sjrcTw · 2 KB · txt
-- [ ] es · Alignment Forum / Making a New Table Leaf - AI Alignment Forum.txt · 1qqrqbd9LUCbddanym7UqHySHl4grsF8I · 2 KB · txt
+- [x] es · Alignment Forum / Forecasting AI Progress﹕ A Research Agenda - AI Alignment Forum.txt · 1uNiOb41r0NW2FU7ywRGIVmpBZ1sjrcTw · 2 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/Forecasting AI Progress﹕ A Research Agenda - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Making a New Table Leaf - AI Alignment Forum.txt · 1qqrqbd9LUCbddanym7UqHySHl4grsF8I · 2 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/Making a New Table Leaf - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / Rigging is a form of wireheading - AI Alignment Forum.txt · 1w6y_YhzyOpCIKvPeX3pMtFFTg-qjGQc8 · 2 KB · txt
 - [ ] es · Alignment Forum / A review of the Bio-Anchors report - AI Alignment Forum.txt · 1rtfYdBYj9uXha6QeaF9wnKoOXCL_NuwB · 2 KB · txt
 - [ ] es · Alignment Forum / A framework for thinking about wireheading - AI Alignment Forum.txt · 1F7JMhDQuwYlpuNRnm2jwjzD_8Y3kTI3A · 3 KB · txt
@@ -2554,8 +2554,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Alignment Forum / Founding a rationalist group at the University of Michigan - AI Alignment Forum.txt · 1r3UPOdAbcu1c8CHjW3uB2il2RD1hxAyv · 3 KB · txt
 - [ ] es · Alignment Forum / Logical Updatelessness as a Robust Delegation Problem - AI Alignment Forum.txt · 14w7VSwT6InRD4WTveXMySvZ8Nkze13yQ · 3 KB · txt
 - [ ] es · Alignment Forum / Optimizing arbitrary expressions with a linear number of queries to a Logical Induction Oracle (Cartoon Guide) - AI Alignment Forum.txt · 1Ix-xU_2m9eSkxV7LEnJICdKld0uywobo · 3 KB · txt
-- [ ] es · Alignment Forum / A Walkthrough of A Mathematical Framework for Transformer Circuits - AI Alignment Forum.txt · 145zBcaubX9y-agm_8pt4Y-TsK6CRnFZh · 3 KB · txt
-- [ ] es · Alignment Forum / HIRING﹕ Inform and shape a new project on AI safety at Partnership on AI - AI Alignment Forum.txt · 137qVt4TECVY6-qQACQusQ2tJHbbZERBf · 3 KB · txt
+- [x] es · Alignment Forum / A Walkthrough of A Mathematical Framework for Transformer Circuits - AI Alignment Forum.txt · 145zBcaubX9y-agm_8pt4Y-TsK6CRnFZh · 3 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/A Walkthrough of A Mathematical Framework for Transformer Circuits - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / HIRING﹕ Inform and shape a new project on AI safety at Partnership on AI - AI Alignment Forum.txt · 137qVt4TECVY6-qQACQusQ2tJHbbZERBf · 3 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/HIRING﹕ Inform and shape a new project on AI safety at Partnership on AI - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / Introducing Pastcasting﹕ A tool for forecasting practice - AI Alignment Forum.txt · 1QFFLr-UMAM5Ag1S1L0DKOpML4sb_gWcb · 3 KB · txt
 - [ ] es · Alignment Forum / Allowing a formal proof system to self improve while avoiding Lobian obstacles. - AI Alignment Forum.txt · 1AN-MAhNd-H4DNYrnKOKV2KVy6OmRk6Yc · 4 KB · txt
 - [ ] es · Alignment Forum / RandomWalkNFT﹕ A Game Theory Exercise - AI Alignment Forum.txt · 1KGasqS2C8jnZDIKLLyyHX4D8xTWIlBMh · 4 KB · txt
@@ -2600,7 +2600,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Alignment Forum / Generalised models as a category - AI Alignment Forum.txt · 1kTQCRQY4-YMXftJVH-GqP3gSHcVgVx5L · 10 KB · txt
 - [ ] es · Alignment Forum / A Layman’s Guide to Recreational Mathematics Videos - AI Alignment Forum.txt · 1xztgYKtZ6neNZpgLFCMcxMTX_hFfuYwt · 10 KB · txt
 - [ ] es · Alignment Forum / A shift in arguments for AI risk - AI Alignment Forum.txt · 1FAf3rim1iCp1ImSYg3GTcnTgGlUmmcVl · 10 KB · txt
-- [ ] es · Alignment Forum / A simple example of conditional orthogonality in finite factored sets - AI Alignment Forum.txt · 14LFA2HIAuYYvao8qtsA_jmzsEH6xV8W1 · 10 KB · txt
+- [x] es · Alignment Forum / A simple example of conditional orthogonality in finite factored sets - AI Alignment Forum.txt · 14LFA2HIAuYYvao8qtsA_jmzsEH6xV8W1 · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/A simple example of conditional orthogonality in finite factored sets - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / Corrigible but misaligned﹕ a superintelligent messiah - AI Alignment Forum.txt · 1T87903O00M_efbQiTZ3PEp8pzSyWFF8x · 11 KB · txt
 - [ ] es · Alignment Forum / A measure-theoretic generalization of logical induction - AI Alignment Forum.txt · 18spo985EjhhPRgyd-lx6DzJKE7MqBgx1 · 11 KB · txt
 - [ ] es · Alignment Forum / Towards a New Decision Theory - AI Alignment Forum.txt · 1va1yEHMo6rTPjmU8xEEd1ot-JhyRP7OV · 11 KB · txt
