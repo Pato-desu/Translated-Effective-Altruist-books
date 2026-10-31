@@ -2234,11 +2234,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · malaria consortium / 1688272528_partneringwithgovernmentstoimprovematernalandchildhealthfrench.txt · 1MGZDp8AX5NLCMC5LDi9gICjLjTSm29gI · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/1688272528_partneringwithgovernmentstoimprovematernalandchildhealthfrench.txt`)
 - [ ] es · malaria consortium / 1688272515_successstorykabaroleregion.txt · 1bZuMCB8Bvk097VUZR5U8uPT713-zx_c5 · 9 KB · txt
 - [ ] es · malaria consortium / 1688272540_advocacybriefantenatalcareinethiopia.txt · 1ItL9Gg33_4ZJcCHgV9a7mr18W1Eo01b_ · 9 KB · txt
-- [ ] es · malaria consortium / 1688272486_thecostandimpactofaccesssmc_davidcollins.txt · 1nHdgsWYsM9bwvBGM_S73UStt5YedkePj · 9 KB · txt
+- [x] es · malaria consortium / 1688272486_thecostandimpactofaccesssmc_davidcollins.txt · 1nHdgsWYsM9bwvBGM_S73UStt5YedkePj · 9 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272486_thecostandimpactofaccesssmc_davidcollins.txt`)
 - [ ] es · malaria consortium / 1688272527_positionstatementdengue.txt · 15tSEvxMOPTlPjXw9-V07yN9XBLlqulMu · 10 KB · txt
 - [x] es · malaria consortium / 1688272501_presentation_positivedeviance_rbm.txt · 1Nfu0RCoI0zW670BIxXXzobt9hrYLtEBX · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272501_presentation_positivedeviance_rbm.txt`)
 - [x] es · malaria consortium / 1688272469_sdgfoldout2.txt · 1lzsYRvVO0JNtm_QNEC7gVieqeiUV0Qmg · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272469_sdgfoldout2.txt`)
-- [ ] es · malaria consortium / 1688272494_presentationivmprevioustrials.txt · 1BVhASAAI1XF3yeIyekju6UW194ztlr3t · 10 KB · txt
+- [x] es · malaria consortium / 1688272494_presentationivmprevioustrials.txt · 1BVhASAAI1XF3yeIyekju6UW194ztlr3t · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272494_presentationivmprevioustrials.txt`)
 - [x] es · malaria consortium / 1688272507_strengtheningsurveillancefordatainformedmalariacontrolactivities.txt · 1UB31IAJTwDJduEQ_NE_nMKe8dXb5v5p6 · 11 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272507_strengtheningsurveillancefordatainformedmalariacontrolactivities.txt`)
 - [x] es · malaria consortium / 1688272505_220303communitybasedmalariapreventionsurveillanceinterventionsinethiopiafinal.txt · 1nEn7ZtkE6RqYb4sz3qIvm51jTYYPrhYy · 11 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272505_220303communitybasedmalariapreventionsurveillanceinterventionsinethiopiafinal.txt`)
 - [x] es · malaria consortium / 1688272506_brochurematernalhealthandadolescentcare3.txt · 1lhHMll4xXf6VXsMJ80EHAKbwY81E-JlR · 11 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272506_brochurematernalhealthandadolescentcare3.txt`)
@@ -2273,11 +2273,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · malaria consortium / 1688272478_commercialsectorcasestudyonerevisedfinal200514.txt · 1Uar7tcp8_ziC8qRNP0m5SqTz5-j6Zqa- · 38 KB · txt · es done 2026-10-31 (5/5 batches, `Español/archive/1688272478_commercialsectorcasestudyonerevisedfinal200514.txt`)
 - [ ] es · malaria consortium / 1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt · 1D7E-6VNo18Z_wUusgWicldZDZEn3qmg4 · 41 KB · txt
 - [ ] es · malaria consortium / 1688272499_consequencesofrdtfeverdx.txt · 1n05u19hGXd8FEnmpV5NhF9CIJw3zxXHT · 43 KB · txt
-- [ ] es · malaria consortium / 1688272470_guidetodevelopingandmonitoringaresearchuptakeplan_pt.txt · 17tFRYr7ELRDxAKzXKwL2jT3ycmwzHsRV · 50 KB · txt
+- [x] es · malaria consortium / 1688272470_guidetodevelopingandmonitoringaresearchuptakeplan_pt.txt · 17tFRYr7ELRDxAKzXKwL2jT3ycmwzHsRV · 50 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/1688272470_guidetodevelopingandmonitoringaresearchuptakeplan_pt.txt`)
 - [ ] es · malaria consortium / 1688272484_kapsurveyplosone.txt · 1yk7jjThLOrKtGqLEbbegkHMbQsABi1U- · 51 KB · txt
 - [ ] es · malaria consortium / 1688272466_drugabusenigeria.txt · 1G7xug3sqs1yCxwct_IzYAQ3Tj3yUVQsB · 51 KB · txt
 - [ ] es · malaria consortium / 1688272488_pulseoximeterarticle.txt · 1TSowf9NXQfWB4-i12DhrVf0k482KEGkX · 51 KB · txt
-- [ ] es · malaria consortium / 1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt · 1PG6SzRIcr7RaZPwJk6t5rKtEF_w3Puxp · 52 KB · txt
+- [x] es · malaria consortium / 1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt · 1PG6SzRIcr7RaZPwJk6t5rKtEF_w3Puxp · 52 KB · txt · es done 2026-10-31 (7/7 batches, `Español/archive/1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt`)
 - [ ] es · malaria consortium / 1688272484_inscalelearningdigitalportuguese.txt · 1Bs0qCRLYl4x_d52_H0pfFT3yNhGpRf5D · 82 KB · txt
 - [ ] es · malaria consortium / 1688272516_smcphilanthropyreport2020.txt · 1WpecO5nn5_QRO3_SJSib3O_7FeYZoeTx · 135 KB · txt
 - [ ] es · malaria consortium / 1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt · 1NtVIwtBUZLuuEjL14OlNAJ5Zs_iIWGVX · 135 KB · txt
@@ -2296,7 +2296,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · allfed / H2_20SCP_20space.pdf.txt · 17S75me4DDvm4oZF66iO0lri-nAdFNjd_ · 44 KB · txt
 - [ ] es · allfed / LPC_20yield_20NA.pdf.txt · 1VB1FXFwz__0L3NdPhQlOCCGT96tWjUmX · 45 KB · txt
 - [ ] es · allfed / Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt · 1apRPFwRNLNrEzAfBDWF7kx-azDrLKyTn · 48 KB · txt
-- [ ] es · allfed / MES_20EAB_20space_20preprint.pdf.txt · 1mxiQ0x0pkm8A3_jZvWv_1_Vft0_9A_QH · 50 KB · txt
+- [x] es · allfed / MES_20EAB_20space_20preprint.pdf.txt · 1mxiQ0x0pkm8A3_jZvWv_1_Vft0_9A_QH · 50 KB · txt · es done 2026-10-31 (8/8 batches, `Español/archive/MES_20EAB_20space_20preprint.pdf.txt`)
 - [ ] es · allfed / agriculture-353686-vitamins-update.pdf.txt · 1vW0dsuTbd50jPbWKQAHxTlraDOgoN4P7 · 51 KB · txt
 - [ ] es · allfed / Cost-Effectiveness_20global.pdf.txt · 1MkS0xXZW3Gcjm1JvOmLHyqU3_HTx18D7 · 51 KB · txt
 - [ ] es · allfed / Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf.txt · 1Jj-SFGwTdfXKRweB1ziCRAHpLAa5nTVd · 54 KB · txt
