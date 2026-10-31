@@ -1,0 +1,592 @@
+{
+ "book": "marjieh2022predicting",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Predicting Human Similarity Judgments Using Large Language Models"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Raja Marjieh1,*, Ilia Sucholutsky2,*, Theodore R. Sumers2,"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Nori Jacoby3, Thomas L. Grifﬁths1,2"
+  },
+  {
+   "id": "c000u0004",
+   "text": "1Department of Psychology, Princeton University"
+  },
+  {
+   "id": "c000u0005",
+   "text": "2Department of Computer Science, Princeton University"
+  },
+  {
+   "id": "c000u0006",
+   "text": "3Computational Auditory Perception Group, Max Planck Institute for Empirical Aesthetics"
+  },
+  {
+   "id": "c000u0007",
+   "text": "fraja.marjieh, is2961, sumers, tomg g@princeton.edu; nori.jacoby@ae.mpg.de"
+  },
+  {
+   "id": "c000u0008",
+   "text": "*equal contribution."
+  },
+  {
+   "id": "c000u0009",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0010",
+   "text": "Similarity judgments provide a well-established method for ac-"
+  },
+  {
+   "id": "c000u0011",
+   "text": "cessing mental representations, with applications in psychol-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "ogy, neuroscience and machine learning. However, collecting"
+  },
+  {
+   "id": "c000u0013",
+   "text": "similarity judgments can be prohibitively expensive for natu-"
+  },
+  {
+   "id": "c000u0014",
+   "text": "ralistic datasets as the number of comparisons grows quadrati-"
+  },
+  {
+   "id": "c000u0015",
+   "text": "cally in the number of stimuli. One way to tackle this problem"
+  },
+  {
+   "id": "c000u0016",
+   "text": "is to construct approximation procedures that rely on more ac-"
+  },
+  {
+   "id": "c000u0017",
+   "text": "cessible proxies for predicting similarity. Here we leverage"
+  },
+  {
+   "id": "c000u0018",
+   "text": "recent advances in language models and online recruitment,"
+  },
+  {
+   "id": "c000u0019",
+   "text": "proposing an efﬁcient domain-general procedure for predicting"
+  },
+  {
+   "id": "c000u0020",
+   "text": "human similarity judgments based on text descriptions. Intu-"
+  },
+  {
+   "id": "c000u0021",
+   "text": "itively, similar stimuli are likely to evoke similar descriptions,"
+  },
+  {
+   "id": "c000u0022",
+   "text": "allowing us to use description similarity to predict pairwise"
+  },
+  {
+   "id": "c000u0023",
+   "text": "similarity judgments. Crucially, the number of descriptions"
+  },
+  {
+   "id": "c000u0024",
+   "text": "required grows only linearly with the number of stimuli, dras-"
+  },
+  {
+   "id": "c000u0025",
+   "text": "tically reducing the amount of data required. We test this pro-"
+  },
+  {
+   "id": "c000u0026",
+   "text": "cedure on six datasets of naturalistic images and show that our"
+  },
+  {
+   "id": "c000u0027",
+   "text": "models outperform previous approaches based on visual infor-"
+  },
+  {
+   "id": "c000u0028",
+   "text": "mation."
+  },
+  {
+   "id": "c000u0029",
+   "text": "Keywords: similarity, perception, language models, represen-"
+  },
+  {
+   "id": "c000u0030",
+   "text": "tations"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Introduction"
+  },
+  {
+   "id": "c000u0032",
+   "text": "Mental representations serve as a substrate for a variety of"
+  },
+  {
+   "id": "c000u0033",
+   "text": "cognitive tasks such as decision-making, communication and"
+  },
+  {
+   "id": "c000u0034",
+   "text": "memory (Anderson, 1990). Understanding the structure of"
+  },
+  {
+   "id": "c000u0035",
+   "text": "those representation is a core problem in cognitive science"
+  },
+  {
+   "id": "c000u0036",
+   "text": "and is the subject of a large corpus of work in the psycho-"
+  },
+  {
+   "id": "c000u0037",
+   "text": "logical literature (Shepard, 1980, 1987; Ghirlanda & Enquist,"
+  },
+  {
+   "id": "c000u0038",
+   "text": "2003; Battleday, Peterson, & Grifﬁths, 2020; Peterson, Ab-"
+  },
+  {
+   "id": "c000u0039",
+   "text": "bott, & Grifﬁths, 2018; Jha, Peterson, & Grifﬁths, 2020;"
+  },
+  {
+   "id": "c000u0040",
+   "text": "Caplette & Turk-Browne, 2022; Hebart, Zheng, Pereira, &"
+  },
+  {
+   "id": "c000u0041",
+   "text": "Baker, 2020)."
+  },
+  {
+   "id": "c000u0042",
+   "text": "One important example of this research is the development"
+  },
+  {
+   "id": "c000u0043",
+   "text": "of the multi-dimensional scaling method (MDS) for uncover-"
+  },
+  {
+   "id": "c000u0044",
+   "text": "ing the structure of mental representations based on similarity"
+  },
+  {
+   "id": "c000u0045",
+   "text": "judgments (Shepard, 1980). Given a set of Nstimuli, MDS"
+  },
+  {
+   "id": "c000u0046",
+   "text": "begins by collecting pairwise similarity judgments and aggre-"
+  },
+  {
+   "id": "c000u0047",
+   "text": "gating them into a N\u0002Nmatrix. Then, an iterative procedure"
+  },
+  {
+   "id": "c000u0048",
+   "text": "ﬁnds an embedding that maps the stimuli into points in a psy-"
+  },
+  {
+   "id": "c000u0049",
+   "text": "chological space such that their distance mirrors their simi-"
+  },
+  {
+   "id": "c000u0050",
+   "text": "larity. Applying MDS to different datasets revealed highly in-"
+  },
+  {
+   "id": "c000u0051",
+   "text": "terpretable organization of the stimuli (Shepard, 1980, 1987)."
+  },
+  {
+   "id": "c000u0052",
+   "text": "Aside from psychology, similarity judgments play an impor-"
+  },
+  {
+   "id": "c000u0053",
+   "text": "tant role in other disciplines such as neuroscience, e.g., in the"
+  },
+  {
+   "id": "c000u0054",
+   "text": "method of representational similarity analysis (Kriegeskorte,"
+  },
+  {
+   "id": "c000u0055",
+   "text": "Mur, & Bandettini, 2008), as well as in machine learning,e.g., as a way to regularize latent spaces so that they align"
+  },
+  {
+   "id": "c000u0056",
+   "text": "with human representations and perception (Esling, Bitton, et"
+  },
+  {
+   "id": "c000u0057",
+   "text": "al., 2018)."
+  },
+  {
+   "id": "c000u0058",
+   "text": "Despite the success of these approaches, the quadratic in-"
+  },
+  {
+   "id": "c000u0059",
+   "text": "crease of the number of pairwise comparisons as a function"
+  },
+  {
+   "id": "c000u0060",
+   "text": "of the number of stimuli poses a serious limitation on their"
+  },
+  {
+   "id": "c000u0061",
+   "text": "scalability. Indeed, even a relatively small dataset that con-"
+  },
+  {
+   "id": "c000u0062",
+   "text": "tains\u0018102stimuli would require \u0018104judgments for con-"
+  },
+  {
+   "id": "c000u0063",
+   "text": "structing the full similarity matrix. This limitation calls for"
+  },
+  {
+   "id": "c000u0064",
+   "text": "alternative procedures that allow for efﬁcient approximation"
+  },
+  {
+   "id": "c000u0065",
+   "text": "of human similarity judgments. Previous studies have pro-"
+  },
+  {
+   "id": "c000u0066",
+   "text": "posed such a method in the visual modality by harnessing"
+  },
+  {
+   "id": "c000u0067",
+   "text": "the latent representations from convolutional neural networks"
+  },
+  {
+   "id": "c000u0068",
+   "text": "(CNNs) (Peterson et al., 2018; Jha et al., 2020). Such an"
+  },
+  {
+   "id": "c000u0069",
+   "text": "approach, however, is domain-speciﬁc and could potentially"
+  },
+  {
+   "id": "c000u0070",
+   "text": "miss important semantic dimensions that weigh on people’s"
+  },
+  {
+   "id": "c000u0071",
+   "text": "judgments."
+  },
+  {
+   "id": "c000u0072",
+   "text": "To reduce this burden, we leverage the deep relationship"
+  },
+  {
+   "id": "c000u0073",
+   "text": "between conceptual structure and language (Murphy, 2002)"
+  },
+  {
+   "id": "c000u0074",
+   "text": "to use linguistic descriptions as a proxy for human seman-"
+  },
+  {
+   "id": "c000u0075",
+   "text": "tic representations. Intuitively, stimuli that are judged to be"
+  },
+  {
+   "id": "c000u0076",
+   "text": "highly similar are likely to evoke similar descriptions, allow-"
+  },
+  {
+   "id": "c000u0077",
+   "text": "ing us to use description similarity to predict pairwise sim-"
+  },
+  {
+   "id": "c000u0078",
+   "text": "ilarity judgments. This approach offers two key advantages"
+  },
+  {
+   "id": "c000u0079",
+   "text": "over prior work: ﬁrst, it is scalable . While pairwise similar-"
+  },
+  {
+   "id": "c000u0080",
+   "text": "ity comparisons scale quadratically with the number of stim-"
+  },
+  {
+   "id": "c000u0081",
+   "text": "uli (Shepard, 1980), text descriptions scale linearly. Second,"
+  },
+  {
+   "id": "c000u0082",
+   "text": "it is domain-general : unlike CNN representations (Peterson"
+  },
+  {
+   "id": "c000u0083",
+   "text": "et al., 2018), which are limited to visual stimuli, our proce-"
+  },
+  {
+   "id": "c000u0084",
+   "text": "dure could be applied to any domain."
+  },
+  {
+   "id": "c000u0085",
+   "text": "Finally, we note that our approach leverages two distinct"
+  },
+  {
+   "id": "c000u0086",
+   "text": "and important advances. First, text descriptions can be easily"
+  },
+  {
+   "id": "c000u0087",
+   "text": "crowd-sourced via online recruitment platforms such as Ama-"
+  },
+  {
+   "id": "c000u0088",
+   "text": "zon Mechanical Turk (AMT; https://www.mturk.com/ )"
+  },
+  {
+   "id": "c000u0089",
+   "text": "and are part of the common practice in modern machine"
+  },
+  {
+   "id": "c000u0090",
+   "text": "learning pipelines (Parekh, Baldridge, Cer, Waters, & Yang,"
+  },
+  {
+   "id": "c000u0091",
+   "text": "2020). Second, modern language models (Speer, Chin, &"
+  },
+  {
+   "id": "c000u0092",
+   "text": "Havasi, 2017; Devlin, Chang, Lee, & Toutanova, 2018) pro-"
+  },
+  {
+   "id": "c000u0093",
+   "text": "vide rich latent representations of text. It is therefore natu-"
+  },
+  {
+   "id": "c000u0094",
+   "text": "ral to ask: how far can we go in predicting human similarity"
+  },
+  {
+   "id": "c000u0095",
+   "text": "judgments based on language alone?"
+  },
+  {
+   "id": "c000u0096",
+   "text": "We explore this question on a collection of six datasets"
+  },
+  {
+   "id": "c000u0097",
+   "text": "of naturalistic images for which the ground-truth similarity"
+  },
+  {
+   "id": "c000u0098",
+   "text": "matrices are known (Peterson et al., 2018). Our explorationarXiv:2202.04728v1  [cs.LG]  9 Feb 2022"
+  },
+  {
+   "id": "c000u0099",
+   "text": "proceeds in three stages. In Study 1, we construct similar-"
+  },
+  {
+   "id": "c000u0100",
+   "text": "ity estimates by applying a state-of-the-art word embedding"
+  },
+  {
+   "id": "c000u0101",
+   "text": "model known as ConceptNet NumberBatch (CNNB) (Speer"
+  },
+  {
+   "id": "c000u0102",
+   "text": "et al., 2017) to pre-existing semantic labels for the dataset im-"
+  },
+  {
+   "id": "c000u0103",
+   "text": "ages. In Study 2, we generalize this approach by constructing"
+  },
+  {
+   "id": "c000u0104",
+   "text": "similarity estimates based on BERT, a widely-used large lan-"
+  },
+  {
+   "id": "c000u0105",
+   "text": "guage model (Devlin et al., 2018), applied to free text descrip-"
+  },
+  {
+   "id": "c000u0106",
+   "text": "tions that we crowd-source on AMT. Finally, we combine the"
+  },
+  {
+   "id": "c000u0107",
+   "text": "concept-level representation of CNNB with the ﬁne-grained"
+  },
+  {
+   "id": "c000u0108",
+   "text": "textual representation of BERT and generate a joint predictor"
+  },
+  {
+   "id": "c000u0109",
+   "text": "of similarity judgments. In the process, we benchmark our"
+  },
+  {
+   "id": "c000u0110",
+   "text": "models’ predictive accuracy against the CNN-based approach"
+  },
+  {
+   "id": "c000u0111",
+   "text": "of Peterson et al. (2018)."
+  },
+  {
+   "id": "c000u0112",
+   "text": "General Methodology"
+  },
+  {
+   "id": "c000u0113",
+   "text": "Our general pipeline consists of collecting or using pre-"
+  },
+  {
+   "id": "c000u0114",
+   "text": "existing linguistic descriptors for the individual stimuli and"
+  },
+  {
+   "id": "c000u0115",
+   "text": "then using an embedding model to compute a proxy for pair-"
+  },
+  {
+   "id": "c000u0116",
+   "text": "wise similarity (Figure 1)."
+  },
+  {
+   "id": "c000u0117",
+   "text": "Predicting Human Similarity"
+  },
+  {
+   "id": "c000u0118",
+   "text": "Given a set of stimuli and their linguistic descriptors (se-"
+  },
+  {
+   "id": "c000u0119",
+   "text": "mantic labels or free-text descriptions) as well as a suitable"
+  },
+  {
+   "id": "c000u0120",
+   "text": "embedding scheme (e.g., a word embedding model) we used"
+  },
+  {
+   "id": "c000u0121",
+   "text": "cosine similarity between the vectors representing two stim-"
+  },
+  {
+   "id": "c000u0122",
+   "text": "uli as the metric for calculating their similarity (i.e., the dot"
+  },
+  {
+   "id": "c000u0123",
+   "text": "product of the two embedding vectors divided by the product"
+  },
+  {
+   "id": "c000u0124",
+   "text": "of their norms). Peterson et al. (2018) showed that predict-"
+  },
+  {
+   "id": "c000u0125",
+   "text": "ing human similarity using CNN representations can be sub-"
+  },
+  {
+   "id": "c000u0126",
+   "text": "stantially enhanced by linearly transforming those representa-"
+  },
+  {
+   "id": "c000u0127",
+   "text": "tions. Mathematically, this corresponds to substituting the dot"
+  },
+  {
+   "id": "c000u0128",
+   "text": "product zT"
+  },
+  {
+   "id": "c000u0129",
+   "text": "1z2with zT"
+  },
+  {
+   "id": "c000u0130",
+   "text": "1Wz 2where Wis a suitable diagonal ma-"
+  },
+  {
+   "id": "c000u0131",
+   "text": "trix and z1andz2are the embedding vectors. Moreover, Pe-"
+  },
+  {
+   "id": "c000u0132",
+   "text": "terson et al. showed that such a transformation can be found"
+  },
+  {
+   "id": "c000u0133",
+   "text": "using ridge regression with L2 normalization. We apply this"
+  },
+  {
+   "id": "c000u0134",
+   "text": "approach to our linguistic representations, using the Python"
+  },
+  {
+   "id": "c000u0135",
+   "text": "library scikit-learn’s RidgeRegression and RidgeCV imple-"
+  },
+  {
+   "id": "c000u0136",
+   "text": "mentations. To avoid overﬁtting and simulate generalization"
+  },
+  {
+   "id": "c000u0137",
+   "text": "in practice, we performed 6-fold cross-validation over images"
+  },
+  {
+   "id": "c000u0138",
+   "text": "which ensured that no images from the training set are present"
+  },
+  {
+   "id": "c000u0139",
+   "text": "in the validation set. This ensures that even when combining"
+  },
+  {
+   "id": "c000u0140",
+   "text": "BERT and CNNB representations, where the number of fea-"
+  },
+  {
+   "id": "c000u0141",
+   "text": "tures increases, overﬁtting is still avoided. To facilitate com-"
+  },
+  {
+   "id": "c000u0142",
+   "text": "parison with previous work we quantiﬁed performance by"
+  },
+  {
+   "id": "c000u0143",
+   "text": "computing Pearson R2scores (variance explained) (Peterson"
+  },
+  {
+   "id": "c000u0144",
+   "text": "et al., 2018; Jha et al., 2020)."
+  },
+  {
+   "id": "c000u0145",
+   "text": "Stimuli"
+  },
+  {
+   "id": "c000u0146",
+   "text": "The six image datasets used in this paper were taken from"
+  }
+ ]
+}
