@@ -1492,3 +1492,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **1902.11277** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/1902.11277.txt) · [English TXT](English%2C%20Original/archive/1902.11277.txt) |
 | **2204.07705** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/2204.07705.txt) · [English TXT](English%2C%20Original/archive/2204.07705.txt) |
 | **2004.07213** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/2004.07213.txt) · [English TXT](English%2C%20Original/archive/2004.07213.txt) |
+| **1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive** | malaria consortium | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt) · [English TXT](English%2C%20Original/archive/1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt) |

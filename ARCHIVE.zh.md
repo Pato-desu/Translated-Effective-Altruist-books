@@ -1491,3 +1491,4 @@
 | **1902.11277** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1902.11277.txt) · [英语 TXT](English%2C%20Original/archive/1902.11277.txt) |
 | **2204.07705** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2204.07705.txt) · [英语 TXT](English%2C%20Original/archive/2204.07705.txt) |
 | **2004.07213** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2004.07213.txt) · [英语 TXT](English%2C%20Original/archive/2004.07213.txt) |
+| **1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt) · [英语 TXT](English%2C%20Original/archive/1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt) |

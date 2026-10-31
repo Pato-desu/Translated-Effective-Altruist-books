@@ -1491,3 +1491,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **1902.11277** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1902.11277.txt) · [Inglés TXT](English%2C%20Original/archive/1902.11277.txt) |
 | **2204.07705** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2204.07705.txt) · [Inglés TXT](English%2C%20Original/archive/2204.07705.txt) |
 | **2004.07213** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/2004.07213.txt) · [Inglés TXT](English%2C%20Original/archive/2004.07213.txt) |
+| **1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive** | malaria consortium | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt) · [Inglés TXT](English%2C%20Original/archive/1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt) |
