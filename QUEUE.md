@@ -2228,14 +2228,14 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · malaria consortium / 1688272494_successstorygrandround.txt · 1sCq3UJAE4pS4P9Q1rHRUOqkO7xUY1PXO · 7 KB · txt
 - [x] es · malaria consortium / 1688272523_astmhposterpatrick.txt · 1BilXG92F2lxj42pHhAGPJWdaVcGaBjUL · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272523_astmhposterpatrick.txt`)
 - [x] es · malaria consortium / 1688272483_hbbrochurefinal.txt · 1X1kHOZ-M-qk0rpQkLAWTo_VBGh4Y2Efe · 7 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272483_hbbrochurefinal.txt`)
-- [ ] es · malaria consortium / 1688272492_smc2021ptupdated.txt · 1b8roNEDpsvJn8N6YHZu_6TCTK4JYt6HZ · 8 KB · txt
+- [x] es · malaria consortium / 1688272492_smc2021ptupdated.txt · 1b8roNEDpsvJn8N6YHZu_6TCTK4JYt6HZ · 8 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1688272492_smc2021ptupdated.txt`)
 - [x] es · malaria consortium / 1688272526_monitoringtheintroductionofsmcincameroon_astmh2017.txt · 15QYpQKz_4YnmPLfy5DNsDbyJY5M9COBu · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272526_monitoringtheintroductionofsmcincameroon_astmh2017.txt`)
 - [x] es · malaria consortium / 1688272474_mozambique_upscale_eng_20221024.txt · 1wnhfMpWNgdLo1qrgqqiKDFAMW2Ufd-kd · 8 KB · txt · es done 2026-10-30 (1/1 batches, `Español/archive/1688272474_mozambique_upscale_eng_20221024.txt`)
 - [x] es · malaria consortium / 1688272528_partneringwithgovernmentstoimprovematernalandchildhealthfrench.txt · 1MGZDp8AX5NLCMC5LDi9gICjLjTSm29gI · 9 KB · txt · es done 2026-10-30 (2/2 batches, `Español/archive/1688272528_partneringwithgovernmentstoimprovematernalandchildhealthfrench.txt`)
 - [ ] es · malaria consortium / 1688272515_successstorykabaroleregion.txt · 1bZuMCB8Bvk097VUZR5U8uPT713-zx_c5 · 9 KB · txt
 - [ ] es · malaria consortium / 1688272540_advocacybriefantenatalcareinethiopia.txt · 1ItL9Gg33_4ZJcCHgV9a7mr18W1Eo01b_ · 9 KB · txt
 - [x] es · malaria consortium / 1688272486_thecostandimpactofaccesssmc_davidcollins.txt · 1nHdgsWYsM9bwvBGM_S73UStt5YedkePj · 9 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272486_thecostandimpactofaccesssmc_davidcollins.txt`)
-- [ ] es · malaria consortium / 1688272527_positionstatementdengue.txt · 15tSEvxMOPTlPjXw9-V07yN9XBLlqulMu · 10 KB · txt
+- [x] es · malaria consortium / 1688272527_positionstatementdengue.txt · 15tSEvxMOPTlPjXw9-V07yN9XBLlqulMu · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272527_positionstatementdengue.txt`)
 - [x] es · malaria consortium / 1688272501_presentation_positivedeviance_rbm.txt · 1Nfu0RCoI0zW670BIxXXzobt9hrYLtEBX · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272501_presentation_positivedeviance_rbm.txt`)
 - [x] es · malaria consortium / 1688272469_sdgfoldout2.txt · 1lzsYRvVO0JNtm_QNEC7gVieqeiUV0Qmg · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272469_sdgfoldout2.txt`)
 - [x] es · malaria consortium / 1688272494_presentationivmprevioustrials.txt · 1BVhASAAI1XF3yeIyekju6UW194ztlr3t · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272494_presentationivmprevioustrials.txt`)
@@ -2247,7 +2247,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · malaria consortium / 1688272476_advocacybriefppps.txt · 1afAzpBWBItY_YuMX9h16EsDYRxIxl1dZ · 12 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272476_advocacybriefppps.txt`)
 - [ ] es · malaria consortium / 1688272520_sustainingthedatatoactiontransitioninmozambique.txt · 1dvIqqbCet0HpPOHpuAv8KU8Ewl8glzVy · 12 KB · txt
 - [x] es · malaria consortium / 1688272497_usingtherolemodelapproachtoimprovemalariapreventionandcontrol.txt · 1dFjq6j6gaianbZmksRq3hnf0dCjkuhjJ · 12 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272497_usingtherolemodelapproachtoimprovemalariapreventionandcontrol.txt`)
-- [ ] es · malaria consortium / 1688272481_positionstatementdenguefr.txt · 1ePR4beT7r19cBJe-CBNWJRcx7b8bbZve · 12 KB · txt
+- [x] es · malaria consortium / 1688272481_positionstatementdenguefr.txt · 1ePR4beT7r19cBJe-CBNWJRcx7b8bbZve · 12 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272481_positionstatementdenguefr.txt`)
 - [x] es · malaria consortium / 1688272516_strengtheningsurveillancefordatainformedmalariacontrolactivitiespt.txt · 1bRpeImmPTnHvg4ZhL7hJzkwftQZm_zuF · 13 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272516_strengtheningsurveillancefordatainformedmalariacontrolactivitiespt.txt`)
 - [x] es · malaria consortium / 1688272535_ufimplementingsmcburkinafasofr.txt · 1ycpoM6qWNjopfcxSiDhStqYjW9I4HPcD · 13 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272535_ufimplementingsmcburkinafasofr.txt`)
 - [x] es · malaria consortium / 1688272495_deployinganintegratedmalariainformationstoragesysteminmozambiquept.txt · 1LPqiJPVhoaaJEeFmwvTzL0PGGCYsg9HA · 14 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272495_deployinganintegratedmalariainformationstoragesysteminmozambiquept.txt`)
@@ -2256,9 +2256,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · malaria consortium / 1688272517_ufthebomahealthinitiative.txt · 1CxMbjSQOdLTHFGR8QKK7S_mUek2loxEl · 16 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272517_ufthebomahealthinitiative.txt`)
 - [ ] es · malaria consortium / 1688272521_exploringtheimplementationofsmcinmozambiqueresults202020214.txt · 1jAi-IHyFFwIj2Ojo1CpsAKFYzErWn4hO · 16 KB · txt
 - [ ] es · malaria consortium / 1688272499_positionstatementclimatechangept.txt · 1dSIjbBSGtr5-ThU2f5k9E2F3SETpn57A · 16 KB · txt
-- [ ] es · malaria consortium / 1688272493_integratingsmcandvitaminasupplementationlessonslearntfromnigeria.txt · 1Gji4nEwinffbWORtLYYiol_tcacqFnGp · 16 KB · txt
+- [x] es · malaria consortium / 1688272493_integratingsmcandvitaminasupplementationlessonslearntfromnigeria.txt · 1Gji4nEwinffbWORtLYYiol_tcacqFnGp · 16 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/1688272493_integratingsmcandvitaminasupplementationlessonslearntfromnigeria.txt`)
 - [ ] es · malaria consortium / 1688272471_workingwithschoolsv3.txt · 1DePirjlf-hgS-DPN6_qZAonfNZtdlxPb · 17 KB · txt
-- [ ] es · malaria consortium / 1688272513_28exploringtheimplementationofsmcinmozambiqueresults20202021pt.txt · 1yEp2Shpayhd72SfuX6YlGYvMPPaBesu4 · 18 KB · txt
+- [x] es · malaria consortium / 1688272513_28exploringtheimplementationofsmcinmozambiqueresults20202021pt.txt · 1yEp2Shpayhd72SfuX6YlGYvMPPaBesu4 · 18 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/1688272513_28exploringtheimplementationofsmcinmozambiqueresults20202021pt.txt`)
 - [ ] es · malaria consortium / 1688272473_acceleratingmalariaeliminationinnortherncambodiathroughearlydiagnosisandtreatment.txt · 1V8zTBGDnRVwgRwjMO7Vg0kV8RU7Y0hZZ · 18 KB · txt
 - [ ] es · malaria consortium / 1688272523_advocacybrief_hss.txt · 1P-HvR5L7RXTxAFuiryiFBd6gr2OS55uH · 19 KB · txt
 - [ ] es · malaria consortium / 1688272498_escolas_pt.txt · 1uVZxKRGcv2dVJw4E8ThRSzpnzbJ6ldMJ · 19 KB · txt
@@ -2274,7 +2274,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · malaria consortium / 1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt · 1D7E-6VNo18Z_wUusgWicldZDZEn3qmg4 · 41 KB · txt
 - [ ] es · malaria consortium / 1688272499_consequencesofrdtfeverdx.txt · 1n05u19hGXd8FEnmpV5NhF9CIJw3zxXHT · 43 KB · txt
 - [x] es · malaria consortium / 1688272470_guidetodevelopingandmonitoringaresearchuptakeplan_pt.txt · 17tFRYr7ELRDxAKzXKwL2jT3ycmwzHsRV · 50 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/1688272470_guidetodevelopingandmonitoringaresearchuptakeplan_pt.txt`)
-- [ ] es · malaria consortium / 1688272484_kapsurveyplosone.txt · 1yk7jjThLOrKtGqLEbbegkHMbQsABi1U- · 51 KB · txt
+- [-] es · malaria consortium / 1688272484_kapsurveyplosone.txt · 1yk7jjThLOrKtGqLEbbegkHMbQsABi1U- · 51 KB · txt · skipped 2026-10-31: the text export is glyph-garbled (font without a Unicode map), no readable English to translate
 - [ ] es · malaria consortium / 1688272466_drugabusenigeria.txt · 1G7xug3sqs1yCxwct_IzYAQ3Tj3yUVQsB · 51 KB · txt
 - [ ] es · malaria consortium / 1688272488_pulseoximeterarticle.txt · 1TSowf9NXQfWB4-i12DhrVf0k482KEGkX · 51 KB · txt
 - [x] es · malaria consortium / 1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt · 1PG6SzRIcr7RaZPwJk6t5rKtEF_w3Puxp · 52 KB · txt · es done 2026-10-31 (7/7 batches, `Español/archive/1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt`)
@@ -2284,22 +2284,22 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · malaria consortium / 1688272468_asianets.txt · 1K8MDivRWY0NFv_cLpay92gPCqFHWh0xL · 175 KB · txt
 - [ ] es · allfed / publications-and-reports#peer-reviewed.txt · 19WxtJKS4EqhS1wjG0HpjH6IP7GutKvuz · 8 KB · txt
 - [ ] es · allfed / Feeding_Everyone_No_Matter_What.txt · 1gtq9HyKhXaMXdK4rNeDc-n-St_7dZS6f · 10 KB · txt
-- [ ] es · allfed / BaumEtal_AltFoodSolutions_2016-07-08.pdf.txt · 1uxf-Mv-lI6qXyDRFf3qD9Ua7VCW0fCvo · 16 KB · txt
+- [x] es · allfed / BaumEtal_AltFoodSolutions_2016-07-08.pdf.txt · 1uxf-Mv-lI6qXyDRFf3qD9Ua7VCW0fCvo · 16 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/BaumEtal_AltFoodSolutions_2016-07-08.pdf.txt`)
 - [ ] es · allfed / Vitamins-in-Agricultural-Catastrophes-final.pdf.txt · 1tiPOTBdeYlz6NvwwwM2LxLFsA_9lncjA · 17 KB · txt
 - [ ] es · allfed / Global_Catastrophic_and_Existential_Risks_Communication_Scale.txt · 1HirDeldCOPM1lYY_lHpzmd7HrCvWy0Rz · 25 KB · txt
 - [x] es · allfed / ALLFED_20COVID-19_20Cascading_20Food_20System_20Risk_20Report.pdf.txt · 1Y5diZU7GRVwTAjQfuEHusANLV11Hfkht · 27 KB · txt · es done 2026-10-31 (4/4 batches, `Español/archive/ALLFED_20COVID-19_20Cascading_20Food_20System_20Risk_20Report.pdf.txt`)
 - [ ] es · allfed / Davos-10-percent-submit.pdf.txt · 1rRfROb6VrHy21PgEGs5bjHL4JYD98uqR · 28 KB · txt
 - [ ] es · allfed / needs_20other_20than_20food_20if_20industry_20is_20disabled_20final.pdf.txt · 10QszleQWS_jUd8X2JF4choV9PUpFI7h8 · 29 KB · txt
 - [ ] es · allfed / Feeding_Everyone_if_Industry_is_Disabled.pdf.txt · 1ZUkspTqoioTH2o7bcrvcxbFTxe9xtDaZ · 33 KB · txt
-- [ ] es · allfed / bluefutures2023.pdf.txt · 1VzS_U4-5a6yMAyHqn_5WQc5BRMzI1kIN · 42 KB · txt
+- [x] es · allfed / bluefutures2023.pdf.txt · 1VzS_U4-5a6yMAyHqn_5WQc5BRMzI1kIN · 42 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/bluefutures2023.pdf.txt`)
 - [ ] es · allfed / Global_20distribution_20forests_20leaf_20protein.pdf.txt · 1-nKpCApGW8BknYMdWveSq6NQ-rH_ckaX · 43 KB · txt
-- [ ] es · allfed / H2_20SCP_20space.pdf.txt · 17S75me4DDvm4oZF66iO0lri-nAdFNjd_ · 44 KB · txt
+- [x] es · allfed / H2_20SCP_20space.pdf.txt · 17S75me4DDvm4oZF66iO0lri-nAdFNjd_ · 44 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/H2_20SCP_20space.pdf.txt`)
 - [ ] es · allfed / LPC_20yield_20NA.pdf.txt · 1VB1FXFwz__0L3NdPhQlOCCGT96tWjUmX · 45 KB · txt
 - [ ] es · allfed / Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt · 1apRPFwRNLNrEzAfBDWF7kx-azDrLKyTn · 48 KB · txt
 - [x] es · allfed / MES_20EAB_20space_20preprint.pdf.txt · 1mxiQ0x0pkm8A3_jZvWv_1_Vft0_9A_QH · 50 KB · txt · es done 2026-10-31 (8/8 batches, `Español/archive/MES_20EAB_20space_20preprint.pdf.txt`)
 - [ ] es · allfed / agriculture-353686-vitamins-update.pdf.txt · 1vW0dsuTbd50jPbWKQAHxTlraDOgoN4P7 · 51 KB · txt
 - [ ] es · allfed / Cost-Effectiveness_20global.pdf.txt · 1MkS0xXZW3Gcjm1JvOmLHyqU3_HTx18D7 · 51 KB · txt
-- [ ] es · allfed / Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf.txt · 1Jj-SFGwTdfXKRweB1ziCRAHpLAa5nTVd · 54 KB · txt
+- [x] es · allfed / Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf.txt · 1Jj-SFGwTdfXKRweB1ziCRAHpLAa5nTVd · 54 KB · txt · es done 2026-10-31 (7/7 batches, `Español/archive/Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf.txt`)
 - [ ] es · allfed / plants-08-00110.pdf.txt · 1AzzJrOeP7uISPSlkgNu9UjBV379m9uFp · 60 KB · txt
 - [ ] es · allfed / Nuclear_20Winter_20Seaweed.pdf.txt · 1S0f3C_o1WHBa225Gzm5CUVfG9Szv95xs · 61 KB · txt
 - [ ] es · allfed / Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt · 1wD7z5yPzVENUXUbApR2opQLdRQgktPRZ · 62 KB · txt
