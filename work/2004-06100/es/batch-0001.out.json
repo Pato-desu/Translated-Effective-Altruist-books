@@ -1,712 +1,179 @@
-{
- "units": [
-  {
-   "id": "c000u0001",
-   "text": "Los Transformers preentrenados mejoran la robustez fuera de distribución"
-  },
-  {
-   "id": "c000u0002",
-   "text": "Dan Hendrycks1Xiaoyuan Liu1;2Eric Wallace1"
-  },
-  {
-   "id": "c000u0003",
-   "text": "Adam Dziedzic3Rishabh Krishnan1Dawn Song1"
-  },
-  {
-   "id": "c000u0004",
-   "text": "1UC Berkeley2Shanghai Jiao Tong University3University of Chicago"
-  },
-  {
-   "id": "c000u0005",
-   "text": "fhendrycks ,ericwallace ,dawnsongg@berkeley.edu"
-  },
-  {
-   "id": "c000u0006",
-   "text": "Resumen"
-  },
-  {
-   "id": "c000u0007",
-   "text": "Aunque los Transformers preentrenados como"
-  },
-  {
-   "id": "c000u0008",
-   "text": "como BERT logran una alta precisión en ejemplos in-"
-  },
-  {
-   "id": "c000u0009",
-   "text": "de distribución, ¿generalizan a"
-  },
-  {
-   "id": "c000u0010",
-   "text": "nuevas distribuciones? Medimos de forma sistemática"
-  },
-  {
-   "id": "c000u0011",
-   "text": "la generalización fuera de distribución (OOD) para"
-  },
-  {
-   "id": "c000u0012",
-   "text": "siete conjuntos de datos de PLN construyendo un nuevo"
-  },
-  {
-   "id": "c000u0013",
-   "text": "banco de pruebas de robustez con cambios de distribu-"
-  },
-  {
-   "id": "c000u0014",
-   "text": "ción realistas. Medimos la generalización"
-  },
-  {
-   "id": "c000u0015",
-   "text": "de modelos previos, incluidos los de bolsa de palabras,"
-  },
-  {
-   "id": "c000u0016",
-   "text": "las redes convolucionales y las LSTM, y mostramos"
-  },
-  {
-   "id": "c000u0017",
-   "text": "que el rendimiento de los Transformers preentrenados"
-  },
-  {
-   "id": "c000u0018",
-   "text": "se reduce en mucha menor medida. Los Transformers preentrenados"
-  },
-  {
-   "id": "c000u0019",
-   "text": "también son más eficaces para de-"
-  },
-  {
-   "id": "c000u0020",
-   "text": "tectar ejemplos anómalos u OOD, mientras que"
-  },
-  {
-   "id": "c000u0021",
-   "text": "muchos modelos previos son con frecuencia peores"
-  },
-  {
-   "id": "c000u0022",
-   "text": "que el azar. Examinamos qué factores afectan"
-  },
-  {
-   "id": "c000u0023",
-   "text": "la robustez: encontramos que los modelos más grandes no son"
-  },
-  {
-   "id": "c000u0024",
-   "text": "necesariamente más robustos, que la destilación puede ser"
-  },
-  {
-   "id": "c000u0025",
-   "text": "perjudicial, y que más datos diversos de preentrenamiento pueden"
-  },
-  {
-   "id": "c000u0026",
-   "text": "mejorar la robustez. Por último, mostramos dónde"
-  },
-  {
-   "id": "c000u0027",
-   "text": "el trabajo futuro puede mejorar la robustez OOD."
-  },
-  {
-   "id": "c000u0028",
-   "text": "1 Introducción"
-  },
-  {
-   "id": "c000u0029",
-   "text": "Las distribuciones de entrenamiento y de prueba a menudo no son iden-"
-  },
-  {
-   "id": "c000u0030",
-   "text": "ticamente distribuidas. Estas discrepancias entre entrenamiento y prueba"
-  },
-  {
-   "id": "c000u0031",
-   "text": "ocurren porque los conjuntos de evaluación rara vez caracte-"
-  },
-  {
-   "id": "c000u0032",
-   "text": "rizan toda la distribución (Torralba y Efros,"
-  },
-  {
-   "id": "c000u0033",
-   "text": "2011), y la distribución de prueba suele desplazarse con"
-  },
-  {
-   "id": "c000u0034",
-   "text": "el tiempo (Quionero-Candela et al., 2009). Seguir una"
-  },
-  {
-   "id": "c000u0035",
-   "text": "distribución de datos en evolución es costoso, e incluso si la"
-  },
-  {
-   "id": "c000u0036",
-   "text": "los datos de entrenamiento no quedan obsoletos, los modelos seguirán"
-  },
-  {
-   "id": "c000u0037",
-   "text": "encontrando situaciones inesperadas en el momento de la prueba."
-  },
-  {
-   "id": "c000u0038",
-   "text": "Por consiguiente, los modelos deben generalizar a los OOD ejem-"
-  },
-  {
-   "id": "c000u0039",
-   "text": "plos siempre que sea posible, y cuando los OOD ejem-"
-  },
-  {
-   "id": "c000u0040",
-   "text": "plos no pertenecen a ninguna clase conocida, los modelos"
-  },
-  {
-   "id": "c000u0041",
-   "text": "deben detectarlos para abstenerse o activar una"
-  },
-  {
-   "id": "c000u0042",
-   "text": "política conservadora de respaldo (Emmott et al., 2015)."
-  },
-  {
-   "id": "c000u0043",
-   "text": "La mayor parte de la evaluación en procesamiento del lenguaje natural"
-  },
-  {
-   "id": "c000u0044",
-   "text": "(PLN) supone que los ejemplos de entrenamiento y de prueba son in-"
-  },
-  {
-   "id": "c000u0045",
-   "text": "Contribución igual."
-  },
-  {
-   "id": "c000u0046",
-   "text": "https://github.com/camelop/NLP-Robustnessdependientes e idénticamente distribuidos (IID). En el"
-  },
-  {
-   "id": "c000u0047",
-   "text": "marco IID, los grandes modelos Transformer preentrenados"
-  },
-  {
-   "id": "c000u0048",
-   "text": "pueden alcanzar un rendimiento cercano al humano en numerosas"
-  },
-  {
-   "id": "c000u0049",
-   "text": "tareas (Wang et al., 2019). Sin embargo, una alta precisión IID"
-  },
-  {
-   "id": "c000u0050",
-   "text": "no se traduce necesariamente en robustez OOD"
-  },
-  {
-   "id": "c000u0051",
-   "text": "para clasificadores de imágenes (Hendrycks y Diet-"
-  },
-  {
-   "id": "c000u0052",
-   "text": "terich, 2019), y los Transformers preentrenados pueden"
-  },
-  {
-   "id": "c000u0053",
-   "text": "compartir esta misma fragilidad. Además, los Transformers preentrenados"
-  },
-  {
-   "id": "c000u0054",
-   "text": "pueden depender en gran medida de señales espurias y de artefactos"
-  },
-  {
-   "id": "c000u0055",
-   "text": "de anotación (Cai et al., 2017; Gururangan"
-  },
-  {
-   "id": "c000u0056",
-   "text": "et al., 2018), que los ejemplos fuera de distribución"
-  },
-  {
-   "id": "c000u0057",
-   "text": "tienen menos probabilidades de incluir, así que su robustez OOD"
-  },
-  {
-   "id": "c000u0058",
-   "text": "sigue siendo incierta."
-  },
-  {
-   "id": "c000u0059",
-   "text": "En este trabajo estudiamos de forma sistemática la robustez OOD"
-  },
-  {
-   "id": "c000u0060",
-   "text": "de diversos modelos de PLN, como los promedios de palabras"
-  },
-  {
-   "id": "c000u0061",
-   "text": "(word embeddings), las LSTM, los Transformers preentrenados"
-  },
-  {
-   "id": "c000u0062",
-   "text": "y otros más. Descomponemos la robustez OOD"
-  },
-  {
-   "id": "c000u0063",
-   "text": "en la capacidad de un modelo para (1) generalizar y para"
-  },
-  {
-   "id": "c000u0064",
-   "text": "(2) detectar ejemplos OOD (Card et al., 2018)."
-  },
-  {
-   "id": "c000u0065",
-   "text": "Para medir la generalización OOD, creamos un"
-  },
-  {
-   "id": "c000u0066",
-   "text": "nuevo banco de pruebas que mide la robustez frente a"
-  },
-  {
-   "id": "c000u0067",
-   "text": "cambios de estilo de escritura, tema y vocabulario, y que abarca"
-  },
-  {
-   "id": "c000u0068",
-   "text": "las tareas de análisis de sentimiento, implicación textual,"
-  },
-  {
-   "id": "c000u0069",
-   "text": "respuesta a preguntas y similitud semántica."
-  },
-  {
-   "id": "c000u0070",
-   "text": "Creamos conjuntos de prueba OOD dividiendo los conjuntos de datos"
-  },
-  {
-   "id": "c000u0071",
-   "text": "según sus metadatos o emparejando conjuntos de datos similares"
-  },
-  {
-   "id": "c000u0072",
-   "text": "(Sección 2). Con nuestro banco de pruebas de generalización OOD,"
-  },
-  {
-   "id": "c000u0073",
-   "text": "banco de pruebas, mostramos que los Transformers preentrenados"
-  },
-  {
-   "id": "c000u0074",
-   "text": "son considerablemente más robustos frente a ejemplos OOD"
-  },
-  {
-   "id": "c000u0075",
-   "text": "que los modelos de PLN tradicionales (Sección 3). Mostramos"
-  },
-  {
-   "id": "c000u0076",
-   "text": "que el rendimiento de un modelo LSTM de similitud semántica"
-  },
-  {
-   "id": "c000u0077",
-   "text": "cae más de un 35 % en ejemplos OOD,"
-  },
-  {
-   "id": "c000u0078",
-   "text": "mientras que el rendimiento de un modelo RoBERTa"
-  },
-  {
-   "id": "c000u0079",
-   "text": "aumenta ligeramente . Además, demostramos que, si bien"
-  },
-  {
-   "id": "c000u0080",
-   "text": "preentrenar modelos más grandes no parece mejorar"
-  },
-  {
-   "id": "c000u0081",
-   "text": "la generalización OOD, preentrenar modelos con datos diversos"
-  },
-  {
-   "id": "c000u0082",
-   "text": "sí mejora la generalización OOD."
-  },
-  {
-   "id": "c000u0083",
-   "text": "Para medir el rendimiento en la detección OOD, convertimos"
-  },
-  {
-   "id": "c000u0084",
-   "text": "los clasificadores en detectores de anomalías usando"
-  },
-  {
-   "id": "c000u0085",
-   "text": "sus niveles de confianza de predicción como puntuaciones de anomalía"
-  },
-  {
-   "id": "c000u0086",
-   "text": "(Hendrycks y Gimpel, 2017). Mostramos que"
-  },
-  {
-   "id": "c000u0087",
-   "text": "muchos modelos de PLN no preentrenados están a menudo cerca"
-  },
-  {
-   "id": "c000u0088",
-   "text": "del azar o incluso peor que él en la detección OOD."
-  },
-  {
-   "id": "c000u0089",
-   "text": "En cambio, los Transformers preentrenados son mucho más"
-  },
-  {
-   "id": "c000u0090",
-   "text": "capaces en la detección OOD. En conjunto, nuestros resultados"
-  },
-  {
-   "id": "c000u0091",
-   "text": "muestran que, aunque hay margen para mejorar la robustez en el futuro,"
-  },
-  {
-   "id": "c000u0092",
-   "text": "mejoras de robustez, los Transformers preentrenados"
-  },
-  {
-   "id": "c000u0093",
-   "text": "ya son moderadamente robustos."
-  },
-  {
-   "id": "c000u0094",
-   "text": "2 Cómo probamos la robustez"
-  },
-  {
-   "id": "c000u0095",
-   "text": "2.1 Conjuntos de datos de entrenamiento y de prueba"
-  },
-  {
-   "id": "c000u0096",
-   "text": "Evaluamos la generalización OOD con siete conjuntos de datos cuidadosamente"
-  },
-  {
-   "id": "c000u0097",
-   "text": "seleccionados. Cada conjunto de datos contiene"
-  },
-  {
-   "id": "c000u0098",
-   "text": "metadatos que nos permiten dividir naturalmente las"
-  },
-  {
-   "id": "c000u0099",
-   "text": "muestras o (2) puede emparejarse con un conjunto similar"
-  },
-  {
-   "id": "c000u0100",
-   "text": "de un proceso de generación de datos distinto. Al dividir"
-  },
-  {
-   "id": "c000u0101",
-   "text": "o agrupar los conjuntos elegidos, podemos inducir un"
-  },
-  {
-   "id": "c000u0102",
-   "text": "desplazamiento de distribución y medir la generalización OOD."
-  },
-  {
-   "id": "c000u0103",
-   "text": "Utilizamos cuatro conjuntos de datos de análisis de sentimiento:"
-  },
-  {
-   "id": "c000u0104",
-   "text": "•Usamos SST-2, que contiene reseñas breves de expertos,"
-  },
-  {
-   "id": "c000u0105",
-   "text": "reseñas de películas (Socher et al., 2013), y"
-  },
-  {
-   "id": "c000u0106",
-   "text": "IMDb (Maas et al., 2011), que contiene reseñas"
-  },
-  {
-   "id": "c000u0107",
-   "text": "reseñas extensas del público. Entrenamos con uno de los"
-  },
-  {
-   "id": "c000u0108",
-   "text": "conjuntos y evaluamos con el otro, y viceversa. Los modelos predicen el"
-  },
-  {
-   "id": "c000u0109",
-   "text": "sentimiento binario de una reseña de película, y reportamos"
-  },
-  {
-   "id": "c000u0110",
-   "text": "el sentimiento binario, y reportamos la precisión."
-  },
-  {
-   "id": "c000u0111",
-   "text": "•El conjunto de reseñas de Yelp contiene reseñas de restaurantes"
-  },
-  {
-   "id": "c000u0112",
-   "text": "con metadatos detallados (por ejemplo, ID de usuario,"
-  },
-  {
-   "id": "c000u0113",
-   "text": "nombre del restaurante). Extraemos cuatro grupos del"
-  },
-  {
-   "id": "c000u0114",
-   "text": "conjunto según el tipo de comida: estadounidense, china,"
-  },
-  {
-   "id": "c000u0115",
-   "text": "italiana y japonesa . Los modelos predicen el"
-  },
-  {
-   "id": "c000u0116",
-   "text": "sentimiento binario de una reseña de restaurante, y reportamos"
-  },
-  {
-   "id": "c000u0117",
-   "text": "la precisión."
-  },
-  {
-   "id": "c000u0118",
-   "text": "•El conjunto de reseñas de Amazon contiene reseñas de productos"
-  },
-  {
-   "id": "c000u0119",
-   "text": "de Amazon (McAuley et al., 2015; He"
-  },
-  {
-   "id": "c000u0120",
-   "text": "y McAuley, 2016). Dividimos los datos en cinco"
-  },
-  {
-   "id": "c000u0121",
-   "text": "categorías de ropa (Clothes, Women Clothing,"
-  },
-  {
-   "id": "c000u0122",
-   "text": "Men Clothing, Baby Clothing, Shoes) y"
-  },
-  {
-   "id": "c000u0123",
-   "text": "dos categorías de productos de entretenimiento (Music,"
-  },
-  {
-   "id": "c000u0124",
-   "text": "Movies). Tomamos 50 000 reseñas de cada"
-  },
-  {
-   "id": "c000u0125",
-   "text": "categoría. Los modelos predicen la calificación de una reseña"
-  },
-  {
-   "id": "c000u0126",
-   "text": "de 1 a 5 estrellas, y reportamos la precisión."
-  },
-  {
-   "id": "c000u0127",
-   "text": "También usamos estos conjuntos de datos para la similitud semántica"
-  },
-  {
-   "id": "c000u0128",
-   "text": ", la comprensión lectora y la implicación textual:"
-  },
-  {
-   "id": "c000u0129",
-   "text": "•STS-B exige predecir la similitud semántica"
-  },
-  {
-   "id": "c000u0130",
-   "text": "entre pares de oraciones (Cer et al.,"
-  },
-  {
-   "id": "c000u0131",
-   "text": "2017). El conjunto contiene texto de distintos"
-  },
-  {
-   "id": "c000u0132",
-   "text": "géneros y fuentes; usamos cuatro fuentes de"
-  },
-  {
-   "id": "c000u0133",
-   "text": "dos géneros: MSRpar (noticias), Headlines (noticias);"
-  },
-  {
-   "id": "c000u0134",
-   "text": "MSRvid (subtítulos), Images (subtítulos). La evaluación"
-  },
-  {
-   "id": "c000u0135",
-   "text": "usa el coeficiente de correlación de Pearson.•ReCoRD es un conjunto de comprensión lectora"
-  },
-  {
-   "id": "c000u0136",
-   "text": "que usa párrafos de artículos de noticias de CNN y Daily Mail"
-  },
-  {
-   "id": "c000u0137",
-   "text": "y preguntas generadas automáticamente"
-  },
-  {
-   "id": "c000u0138",
-   "text": "(Zhang et al., 2018). Dividimos el"
-  },
-  {
-   "id": "c000u0139",
-   "text": "conjunto en las partes de CNN y Daily Mail y evaluamos"
-  },
-  {
-   "id": "c000u0140",
-   "text": "usando la coincidencia exacta."
-  },
-  {
-   "id": "c000u0141",
-   "text": "•MNLI es un conjunto de implicación textual que usa"
-  },
-  {
-   "id": "c000u0142",
-   "text": "pares de oraciones tomados de distintos géneros de"
-  },
-  {
-   "id": "c000u0143",
-   "text": "texto (Williams et al., 2018). Seleccionamos ejemplos"
-  },
-  {
-   "id": "c000u0144",
-   "text": "de dos géneros de texto transcrito (teléfono"
-  },
-  {
-   "id": "c000u0145",
-   "text": "y cara a cara) y de un género de texto escrito"
-  },
-  {
-   "id": "c000u0146",
-   "text": "(cartas), y reportamos la precisión de clasificación."
-  },
-  {
-   "id": "c000u0147",
-   "text": "2.2 Tipos de incrustación y de modelo"
-  },
-  {
-   "id": "c000u0148",
-   "text": "Evaluamos modelos de PLN con distintas representaciones de entrada"
-  },
-  {
-   "id": "c000u0149",
-   "text": "y codificadores. Investigamos tres"
-  },
-  {
-   "id": "c000u0150",
-   "text": "categorías de modelos, con un total de trece modelos."
-  },
-  {
-   "id": "c000u0151",
-   "text": "Modelo de bolsa de palabras (BoW). Usamos un modelo de bolsa de"
-  },
-  {
-   "id": "c000u0152",
-   "text": "palabras (Harris, 1954), que tiene un sesgo alto pero"
-  },
-  {
-   "id": "c000u0153",
-   "text": "una varianza baja, por lo que puede mostrar cierta estabilidad de"
-  },
-  {
-   "id": "c000u0154",
-   "text": "rendimiento. El modelo BoW solo se usa para el análisis de sentimiento"
-  },
-  {
-   "id": "c000u0155",
-   "text": "y para STS-B debido a su bajo rendimiento en"
-  },
-  {
-   "id": "c000u0156",
-   "text": "las demás tareas. Para STS-B usamos la similitud coseno"
-  },
-  {
-   "id": "c000u0157",
-   "text": "de las representaciones BoW de las dos"
-  },
-  {
-   "id": "c000u0158",
-   "text": "oraciones de entrada."
-  },
-  {
-   "id": "c000u0159",
-   "text": "Modelos de incrustación de palabras. Usamos"
-  },
-  {
-   "id": "c000u0160",
-   "text": "word2vec (Mikolov et al., 2013) y GloVe (Pen-"
-  },
-  {
-   "id": "c000u0161",
-   "text": "nington et al., 2014) como incrustaciones de palabras. Estas"
-  },
-  {
-   "id": "c000u0162",
-   "text": "incrustaciones se codifican con uno de tres"
-  },
-  {
-   "id": "c000u0163",
-   "text": "modelos: promedios de palabras (Wieting et al., 2016),"
-  },
-  {
-   "id": "c000u0164",
-   "text": "LSTM (Hochreiter y Schmidhuber, 1997),"
-  },
-  {
-   "id": "c000u0165",
-   "text": "y redes neuronales convolucionales (ConvNets)."
-  },
-  {
-   "id": "c000u0166",
-   "text": "En las tareas de clasificación, la representación del codificador"
-  },
-  {
-   "id": "c000u0167",
-   "text": "del codificador se alimenta a un MLP. Para STS-B"
-  },
-  {
-   "id": "c000u0168",
-   "text": "y MNLI usamos la similitud coseno de las representaciones codificadas"
-  },
-  {
-   "id": "c000u0169",
-   "text": "de las dos oraciones de entrada."
-  },
-  {
-   "id": "c000u0170",
-   "text": "Para la comprensión lectora usamos"
-  },
-  {
-   "id": "c000u0171",
-   "text": "el modelo DocQA (Clark y Gardner, 2018)"
-  },
-  {
-   "id": "c000u0172",
-   "text": "con incrustaciones GloVe. Implementamos nuestros"
-  },
-  {
-   "id": "c000u0173",
-   "text": "modelos en AllenNLP (Gardner et al., 2018) y ajustamos"
-  },
-  {
-   "id": "c000u0174",
-   "text": "los hiperparámetros para maximizar el rendimiento de validación"
-  },
-  {
-   "id": "c000u0175",
-   "text": "rendimiento en la tarea IID."
-  },
-  {
-   "id": "c000u0176",
-   "text": "Transformers preentrenados. Investigamos"
-  },
-  {
-   "id": "c000u0177",
-   "text": "modelos basados en BERT (Devlin et al., 2019) que"
-  }
- ]
-}
+{"units":[
+{"id":"c000u0001","text":"Los Transformers preentrenados mejoran la robustez fuera de distribución"},
+{"id":"c000u0002","text":"Dan Hendrycks1\u0003Xiaoyuan Liu1;2\u0003Eric Wallace1"},
+{"id":"c000u0003","text":"Adam Dziedzic3Rishabh Krishnan1Dawn Song1"},
+{"id":"c000u0004","text":"1UC Berkeley2Shanghai Jiao Tong University3University of Chicago"},
+{"id":"c000u0005","text":"fhendrycks ,ericwallace ,dawnsongg@berkeley.edu"},
+{"id":"c000u0006","text":"Resumen"},
+{"id":"c000u0007","text":"Aunque los Transformers preentrenados como"},
+{"id":"c000u0008","text":"BERT logran alta precisión en ejemplos in-"},
+{"id":"c000u0009","text":"distribución, ¿generalizan a"},
+{"id":"c000u0010","text":"nuevas distribuciones? Medimos sistemáticamente"},
+{"id":"c000u0011","text":"la generalización fuera de distribución (OOD) para"},
+{"id":"c000u0012","text":"siete conjuntos de datos de PLN, construyendo un nuevo"},
+{"id":"c000u0013","text":"benchmark de robustez con desplazamientos realistas de"},
+{"id":"c000u0014","text":"distribución. Medimos la generalización"},
+{"id":"c000u0015","text":"de los modelos anteriores, incluidos los modelos de bolsa de palabras,"},
+{"id":"c000u0016","text":"redes convolucionales y LSTM, y mostramos"},
+{"id":"c000u0017","text":"que la caída del rendimiento de los Transformers preentrenados"},
+{"id":"c000u0018","text":"es sustancialmente menor. Los Transformers preentrenados"},
+{"id":"c000u0019","text":"también son más eficaces para de-"},
+{"id":"c000u0020","text":"tectar ejemplos anómalos o fuera de distribución, mientras"},
+{"id":"c000u0021","text":"muchos modelos anteriores suelen ser peores"},
+{"id":"c000u0022","text":"que el azar. Examinamos qué factores afectan"},
+{"id":"c000u0023","text":"a la robustez: encontramos que los modelos más grandes no son"},
+{"id":"c000u0024","text":"necesariamente más robustos, que la destilación puede ser"},
+{"id":"c000u0025","text":"perjudicial y que datos de preentrenamiento más diversos pueden"},
+{"id":"c000u0026","text":"mejorar la robustez. Por último, mostramos dónde"},
+{"id":"c000u0027","text":"el trabajo futuro puede mejorar la robustez OOD."},
+{"id":"c000u0028","text":"1 Introducción"},
+{"id":"c000u0029","text":"Las distribuciones de entrenamiento y de prueba a menudo no son iden-"},
+{"id":"c000u0030","text":"ticamente distribuidas. Estas discrepancias entre entrenamiento y prueba"},
+{"id":"c000u0031","text":"ocurren porque los conjuntos de evaluación rara vez caracte-"},
+{"id":"c000u0032","text":"rizan toda la distribución (Torralba y Efros,"},
+{"id":"c000u0033","text":"2011), y la distribución de prueba suele desplazarse con"},
+{"id":"c000u0034","text":"el tiempo (Quiñonero-Candela et al., 2009). Perseguir una"},
+{"id":"c000u0035","text":"distribución de datos en evolución es costoso, e incluso si los"},
+{"id":"c000u0036","text":"datos de entrenamiento no se vuelven obsoletos, los modelos seguirán"},
+{"id":"c000u0037","text":"encontrando situaciones inesperadas en el momento de la prueba."},
+{"id":"c000u0038","text":"Por ello, los modelos deben generalizar a ejem-"},
+{"id":"c000u0039","text":"plos OOD siempre que sea posible, y cuando los ejem-"},
+{"id":"c000u0040","text":"plos OOD no pertenecen a ninguna clase conocida, los modelos"},
+{"id":"c000u0041","text":"deben detectarlos para abstenerse o activar una"},
+{"id":"c000u0042","text":"política conservadora de respaldo (Emmott et al., 2015)."},
+{"id":"c000u0043","text":"La mayor parte de la evaluación en el procesamiento del lenguaje natural"},
+{"id":"c000u0044","text":"(PLN) asume que los ejemplos de entrenamiento y de prueba son in-"},
+{"id":"c000u0045","text":"\u0003Contribución igual."},
+{"id":"c000u0046","text":"https://github.com/camelop/NLP-Robustness dependientes e idénticamente distribuidos (IID). En el"},
+{"id":"c000u0047","text":"escenario IID, los grandes modelos Transformer preentrenados"},
+{"id":"c000u0048","text":"pueden alcanzar un rendimiento cercano al humano en nu-"},
+{"id":"c000u0049","text":"merosas tareas (Wang et al., 2019). Sin embargo, una alta"},
+{"id":"c000u0050","text":"precisión IID no se traduce necesariamente en robustez OOD"},
+{"id":"c000u0051","text":"para clasificadores de imágenes (Hendrycks y Di-"},
+{"id":"c000u0052","text":"etterich, 2019), y los Transformers preentrenados podrían"},
+{"id":"c000u0053","text":"encarnar esta misma fragilidad. Además, los Transformers"},
+{"id":"c000u0054","text":"preentrenados pueden depender en gran medida de señales espurias y"},
+{"id":"c000u0055","text":"artefactos de anotación (Cai et al., 2017; Gururangan"},
+{"id":"c000u0056","text":"et al., 2018), que los ejemplos fuera de distribución"},
+{"id":"c000u0057","text":"tienen menos probabilidades de incluir, por lo que su robustez OOD"},
+{"id":"c000u0058","text":"sigue siendo incierta."},
+{"id":"c000u0059","text":"En este trabajo estudiamos sistemáticamente la"},
+{"id":"c000u0060","text":"robustez OOD de diversos modelos de PLN, como"},
+{"id":"c000u0061","text":"promedios de embeddings, LSTM, Trans-"},
+{"id":"c000u0062","text":"formers, y otros. Descomponemos la robus-"},
+{"id":"c000u0063","text":"tez OOD en la capacidad de un modelo para (1) generalizar y para"},
+{"id":"c000u0064","text":"(2) detectar ejemplos OOD (Card et al., 2018)."},
+{"id":"c000u0065","text":"Para medir la generalización OOD, creamos un"},
+{"id":"c000u0066","text":"nuevo benchmark de evaluación que prueba la robustez frente a"},
+{"id":"c000u0067","text":"cambios en el estilo de escritura, el tema y el vocabulario, y"},
+{"id":"c000u0068","text":"abarca las tareas de análisis de sentimiento, de implica-"},
+{"id":"c000u0069","text":"ción textual, respuesta a preguntas y similitud semántica."},
+{"id":"c000u0070","text":"Creamos conjuntos de prueba OOD dividiendo los conjuntos de datos según"},
+{"id":"c000u0071","text":"sus metadatos o emparejando conjuntos de datos similares en-"},
+{"id":"c000u0072","text":"tre sí (Sección 2). Usando nuestro"},
+{"id":"c000u0073","text":"benchmark de generalización OOD, mostramos que los Transformers preentrenados"},
+{"id":"c000u0074","text":"son considerablemente más robustos ante ejemplos OOD"},
+{"id":"c000u0075","text":"que los modelos tradicionales de PLN (Sección 3). Mostramos"},
+{"id":"c000u0076","text":"que el rendimiento de un modelo LSTM de similitud se-"},
+{"id":"c000u0077","text":"mántica cae más de un 35% en ejemplos OOD,"},
+{"id":"c000u0078","text":"mientras que el rendimiento de RoBERTa apenas"},
+{"id":"c000u0079","text":"aumenta. Además, demostramos que, mientras"},
+{"id":"c000u0080","text":"preentrenar modelos más grandes no parece mejorar"},
+{"id":"c000u0081","text":"la generalización OOD, preentrenar modelos con datos diversos"},
+{"id":"c000u0082","text":"sí mejora la generalización OOD."},
+{"id":"c000u0083","text":"Para medir el rendimiento de la detección OOD,"},
+{"id":"c000u0084","text":"convertimos los clasificadores en detectores de anomalías usando"},
+{"id":"c000u0085","text":"sus confianzas de predicción como puntuaciones de anomalía arXiv:2004.06100v2  [cs.CL]  16 Apr 2020"},
+{"id":"c000u0086","text":"(Hendrycks y Gimpel, 2017). Mostramos que"},
+{"id":"c000u0087","text":"muchos modelos de PLN no preentrenados suelen estar cerca"},
+{"id":"c000u0088","text":"o peor que el azar en la detección OOD."},
+{"id":"c000u0089","text":"En cambio, los Transformers preentrenados son mucho más"},
+{"id":"c000u0090","text":"capaces en la detección OOD. En conjunto, nuestros resultados"},
+{"id":"c000u0091","text":"destacan que, aunque hay margen para mejoras futuras"},
+{"id":"c000u0092","text":"en robustez, los Transformers preentrenados"},
+{"id":"c000u0093","text":"ya son moderadamente robustos."},
+{"id":"c000u0094","text":"2 Cómo probamos la robustez"},
+{"id":"c000u0095","text":"2.1 Conjuntos de datos de entrenamiento y de prueba"},
+{"id":"c000u0096","text":"Evaluamos la generalización OOD con siete conjuntos de datos cuida-"},
+{"id":"c000u0097","text":"damente seleccionados. Cada conjunto de datos (1) contiene"},
+{"id":"c000u0098","text":"metadatos que nos permiten dividir de forma natural las"},
+{"id":"c000u0099","text":"muestras o (2) puede emparejarse con un conjunto de datos similar"},
+{"id":"c000u0100","text":"generado por un proceso de datos distinto. Al dividir"},
+{"id":"c000u0101","text":"o agrupar los conjuntos de datos elegidos, podemos inducir un"},
+{"id":"c000u0102","text":"cambio de distribución y medir la generalización OOD."},
+{"id":"c000u0103","text":"Utilizamos cuatro conjuntos de datos de análisis de sentimiento:"},
+{"id":"c000u0104","text":"•Usamos SST-2, que contiene breves reseñas expertas"},
+{"id":"c000u0105","text":"de películas (Socher et al., 2013), y"},
+{"id":"c000u0106","text":"IMDb (Maas et al., 2011), que contiene reseñas de películas de"},
+{"id":"c000u0107","text":"longitud completa. Entrenamos con uno"},
+{"id":"c000u0108","text":"conjunto y evaluamos con el otro, y"},
+{"id":"c000u0109","text":"y viceversa. Los modelos predicen el sentimiento binario de una"},
+{"id":"c000u0110","text":"reseña de película, y reportamos la exactitud."},
+{"id":"c000u0111","text":"•El conjunto de datos Yelp Review contiene reseñas de restaurantes"},
+{"id":"c000u0112","text":"con metadatos detallados (p. ej., ID de usuario,"},
+{"id":"c000u0113","text":"nombre del restaurante). Separamos cuatro grupos del"},
+{"id":"c000u0114","text":"conjunto de datos según el tipo de comida: estadounidense, chi-"},
+{"id":"c000u0115","text":"no, italiano y japonés. Los modelos predicen el"},
+{"id":"c000u0116","text":"sentimiento binario de la reseña del restaurante, y re-"},
+{"id":"c000u0117","text":"portamos la exactitud."},
+{"id":"c000u0118","text":"•El conjunto de datos Amazon Review contiene reseñas de productos"},
+{"id":"c000u0119","text":"de Amazon (McAuley et al., 2015; He"},
+{"id":"c000u0120","text":"y McAuley, 2016). Dividimos los datos en cinco"},
+{"id":"c000u0121","text":"categorías de ropa (Clothes, Women Cloth-"},
+{"id":"c000u0122","text":"ing, Men Clothing, Baby Clothing, Shoes) y"},
+{"id":"c000u0123","text":"dos categorías de productos de entretenimiento (Music,"},
+{"id":"c000u0124","text":"Movies). Tomamos una muestra de 50,000 reseñas para cada"},
+{"id":"c000u0125","text":"categoría. Los modelos predicen una calificación de 1 a 5 estrellas"},
+{"id":"c000u0126","text":"para la reseña, y reportamos la exactitud."},
+{"id":"c000u0127","text":"También utilizamos estos conjuntos de datos para similitud se-"},
+{"id":"c000u0128","text":"mántica, comprensión lectora e implicación textual:"},
+{"id":"c000u0129","text":"•STS-B requiere predecir la similitud semán-"},
+{"id":"c000u0130","text":"tica entre pares de oraciones (Cer et al.,"},
+{"id":"c000u0131","text":"2017). El conjunto de datos contiene textos de distintos"},
+{"id":"c000u0132","text":"géneros y fuentes; usamos cuatro fuentes de"},
+{"id":"c000u0133","text":"dos géneros: MSRpar (noticias), Headlines (noticias);"},
+{"id":"c000u0134","text":"MSRvid (subtítulos), Images (subtítulos). La eval-"},
+{"id":"c000u0135","text":"uación es el coeficiente de correlación de Pearson.•ReCoRD es un conjunto de datos de comprensión lectora"},
+{"id":"c000u0136","text":"que usa párrafos de artículos de noticias de CNN y Daily Mail"},
+{"id":"c000u0137","text":"y preguntas generadas automáticamente pre-"},
+{"id":"c000u0138","text":"guntas (Zhang et al., 2018). Dividimos el"},
+{"id":"c000u0139","text":"conjunto de datos en las particiones de CNN y Daily Mail y eval-"},
+{"id":"c000u0140","text":"úa usando coincidencia exacta."},
+{"id":"c000u0141","text":"•MNLI es un conjunto de datos de implicación textual que usa"},
+{"id":"c000u0142","text":"pares de oraciones tomados de distintos géneros de"},
+{"id":"c000u0143","text":"texto (Williams et al., 2018). Seleccionamos ejemplos"},
+{"id":"c000u0144","text":"de dos géneros de texto transcrito (Telephone"},
+{"id":"c000u0145","text":"y Face-to-Face) y un género de texto escrito"},
+{"id":"c000u0146","text":"(Letters), y reportamos la exactitud de clasificación."},
+{"id":"c000u0147","text":"2.2 Tipos de embeddings y de modelos"},
+{"id":"c000u0148","text":"Evaluamos modelos de PLN con distintas representa-"},
+{"id":"c000u0149","text":"ciones de entrada y codificadores. Investigamos tres"},
+{"id":"c000u0150","text":"categorías de modelos, con un total de trece modelos."},
+{"id":"c000u0151","text":"Modelo de bolsa de palabras (BoW). Usamos un modelo de bolsa de"},
+{"id":"c000u0152","text":"palabras (Harris, 1954), que tiene un sesgo alto pero"},
+{"id":"c000u0153","text":"baja varianza, por lo que puede mostrar un rendimiento esta-"},
+{"id":"c000u0154","text":"ble. El modelo BoW solo se usa para el análisis de sentimiento"},
+{"id":"c000u0155","text":"y STS-B debido a su bajo rendimiento en"},
+{"id":"c000u0156","text":"las demás tareas. Para STS-B, usamos el coseno de la sim-"},
+{"id":"c000u0157","text":"ilitud de las representaciones BoW de las dos"},
+{"id":"c000u0158","text":"oraciones de entrada."},
+{"id":"c000u0159","text":"Modelos de embeddings de palabras. Usamos"},
+{"id":"c000u0160","text":"word2vec (Mikolov et al., 2013) y GloVe (Pen-"},
+{"id":"c000u0161","text":"nington et al., 2014) como embeddings de palabras. Estos"},
+{"id":"c000u0162","text":"embeddings se codifican con uno de tres"},
+{"id":"c000u0163","text":"modelos: promedios de palabras (Wieting et al., 2016),"},
+{"id":"c000u0164","text":"LSTM (Hochreiter y Schmidhuber, 1997),"},
+{"id":"c000u0165","text":"y redes neuronales convolucionales (ConvNets)."},
+{"id":"c000u0166","text":"En las tareas de clasificación, la representación del"},
+{"id":"c000u0167","text":"codificador se introduce en un MLP. Para STS-B"},
+{"id":"c000u0168","text":"y MNLI, usamos la similitud coseno de las"},
+{"id":"c000u0169","text":"representaciones codificadas de las dos entradas"},
+{"id":"c000u0170","text":"oraciones. Para la comprensión lectora, usamos"},
+{"id":"c000u0171","text":"el modelo DocQA (Clark y Gardner, 2018)"},
+{"id":"c000u0172","text":"con embeddings GloVe. Implementamos nuestros"},
+{"id":"c000u0173","text":"modelos en AllenNLP (Gardner et al., 2018) y"},
+{"id":"c000u0174","text":"ajustamos los hiperparámetros para maximizar el rendimiento de validación"},
+{"id":"c000u0175","text":"en la tarea IID."},
+{"id":"c000u0176","text":"Transformers preentrenados. Investigamos"},
+{"id":"c000u0177","text":"modelos basados en BERT (Devlin et al., 2019), que"}
+]}

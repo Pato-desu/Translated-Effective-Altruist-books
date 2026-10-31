@@ -1,0 +1,620 @@
+{
+ "units": [
+  {
+   "id": "c000u0286",
+   "text": "pila de imágenes formada por 6 planos de características, mientras que HandWare"
+  },
+  {
+   "id": "c000u0287",
+   "text": "la altura y el ancho de la instancia de Sokoban correspondiente."
+  },
+  {
+   "id": "c000u0288",
+   "text": "Los planos de características representan muros, casillas meta vacías, cajas sobre"
+  },
+  {
+   "id": "c000u0289",
+   "text": "casillas vacías, cajas sobre casillas meta, celdas alcanzables por el jugador,"
+  },
+  {
+   "id": "c000u0290",
+   "text": "y celdas alcanzables por el jugador sobre casillas meta, respectivamente."
+  },
+  {
+   "id": "c000u0291",
+   "text": "El esfuerzo de resolver una instancia de Sokoban puede dividirse"
+  },
+  {
+   "id": "c000u0292",
+   "text": "en dos partes:"
+  },
+  {
+   "id": "c000u0293",
+   "text": "1. El jugador se mueve a la posición correcta junto a una"
+  },
+  {
+   "id": "c000u0294",
+   "text": "caja para empujarla."
+  },
+  {
+   "id": "c000u0295",
+   "text": "2. El jugador empuja la caja."
+  },
+  {
+   "id": "c000u0296",
+   "text": "En nuestro experimento, usamos el conjunto de empujes válidos en lugar de"
+  },
+  {
+   "id": "c000u0297",
+   "text": "movimientos válidos como conjunto de acciones, ya que el número de empujes en una"
+  },
+  {
+   "id": "c000u0298",
+   "text": "solución es significativamente menor que el número de movimientos."
+  },
+  {
+   "id": "c000u0299",
+   "text": "(Un movimiento es desplazar al jugador una casilla (el"
+  },
+  {
+   "id": "c000u0300",
+   "text": "empujador).) En otras palabras, la longitud del plan es, por lo general, mucho"
+  },
+  {
+   "id": "c000u0301",
+   "text": "menor en número de empujes que en número de movimientos."
+  },
+  {
+   "id": "c000u0302",
+   "text": "Modelar el conjunto de empujes válidos en cada estado requiere llevar el"
+  },
+  {
+   "id": "c000u0303",
+   "text": "registro de las celdas alcanzables que están junto a bloques para el"
+  },
+  {
+   "id": "c000u0304",
+   "text": "jugador. Los empujes ilegales se enmascaran fijando sus proba-"
+  },
+  {
+   "id": "c000u0305",
+   "text": "bilidades en cero y renormalizando las probabilidades de los"
+  },
+  {
+   "id": "c000u0306",
+   "text": "movimientos restantes."
+  },
+  {
+   "id": "c000u0307",
+   "text": "Para cada instancia I, fijamos un número máximo permitido de empujes"
+  },
+  {
+   "id": "c000u0308",
+   "text": "o “pasos” I_max durante la fase de aprendizaje. I_max indica"
+  },
+  {
+   "id": "c000u0309",
+   "text": "el número máximo de pasos de un único plan que el algo-"
+  },
+  {
+   "id": "c000u0310",
+   "text": "ritmo puede explorar durante el aprendizaje. El modelo se"
+  },
+  {
+   "id": "c000u0311",
+   "text": "verá obligado a detenerse tras I_max empujes. Fijar este umbral"
+  },
+  {
+   "id": "c000u0312",
+   "text": "ayuda a evitar bucles infinitos sin sentido al explorar."
+  },
+  {
+   "id": "c000u0313",
+   "text": "El estimador de pasos restantes v también se normaliza al"
+  },
+  {
+   "id": "c000u0314",
+   "text": "intervalo [0;1] para encajar mejor en el marco de la red neuronal."
+  },
+  {
+   "id": "c000u0315",
+   "text": "Nótese que si I_max se fija por debajo de la longitud del plan"
+  },
+  {
+   "id": "c000u0316",
+   "text": "más corto, el modelo nunca encontrará ninguna solución."
+  },
+  {
+   "id": "c000u0317",
+   "text": "En nuestros experimentos, empezamos con I_max = 500 y lo duplicamos"
+  },
+  {
+   "id": "c000u0318",
+   "text": "cada vez que el aprendizaje falla tras una ejecución larga."
+  },
+  {
+   "id": "c000u0319",
+   "text": "El marco de aprendizaje consta de múltiples iteraciones, y"
+  },
+  {
+   "id": "c000u0320",
+   "text": "cada iteración contiene tres partes:"
+  },
+  {
+   "id": "c000u0321",
+   "text": "1. Fase de generación de tableros iniciales: generamos aleatoriamente"
+  },
+  {
+   "id": "c000u0322",
+   "text": "500 tableros iniciales según nuestra estrategia guiada por el currículo"
+  },
+  {
+   "id": "c000u0323",
+   "text": "descrita en la subsección 3.2."
+  },
+  {
+   "id": "c000u0324",
+   "text": "2. Fase de exploración: el modelo busca soluciones"
+  },
+  {
+   "id": "c000u0325",
+   "text": "(planes) para estos tableros mediante búsqueda en árbol de Monte Carlo"
+  },
+  {
+   "id": "c000u0326",
+   "text": "(MCTS) guiada por la red de política/valor entrenada hasta"
+  },
+  {
+   "id": "c000u0327",
+   "text": "ahora. Para más detalles, véase la subsección 3.3."
+  },
+  {
+   "id": "c000u0328",
+   "text": "3. Fase de entrenamiento: entrenamos la red neuronal con las señales de"
+  },
+  {
+   "id": "c000u0329",
+   "text": "aprendizaje recogidas en la fase de exploración. Esta parte"
+  },
+  {
+   "id": "c000u0330",
+   "text": "se ilustra con más detalle en la subsección 3.4."
+  },
+  {
+   "id": "c000u0331",
+   "text": "3.2 Estrategia guiada por el currículo"
+  },
+  {
+   "id": "c000u0332",
+   "text": "En instancias difíciles de Sokoban, la configuración de RL profundo puede no"
+  },
+  {
+   "id": "c000u0333",
+   "text": "encontrar ninguna solución y, por tanto, no recibe ninguna señal de entrenamiento útil. Nuestra"
+  },
+  {
+   "id": "c000u0334",
+   "text": "estrategia de currículo se basa en dos ideas: (1) construir"
+  },
+  {
+   "id": "c000u0335",
+   "text": "subcasos más simples, con más probabilidades de ser resueltos por el"
+  },
+  {
+   "id": "c000u0336",
+   "text": "modelo entrenado actual; (2) los subcasos construidos deben compartir"
+  },
+  {
+   "id": "c000u0337",
+   "text": "información de estructura similar con la instancia original para"
+  },
+  {
+   "id": "c000u0338",
+   "text": "favorecer la generalización del conocimiento desde una serie de subcasos hasta"
+  },
+  {
+   "id": "c000u0339",
+   "text": "la instancia original del problema."
+  },
+  {
+   "id": "c000u0340",
+   "text": "El aprendizaje comienza eligiendo un pequeño subconjunto de cajas iniciales"
+  },
+  {
+   "id": "c000u0341",
+   "text": "y de casillas meta para formar un subcaso para la exploración y el entrena-"
+  },
+  {
+   "id": "c000u0342",
+   "text": "miento, dejando sin cambios la ubicación de los muros. La figura 1 (derecha)"
+  },
+  {
+   "id": "c000u0343",
+   "text": "muestra un ejemplo de ello. Se seleccionan aleatoriamente tres cajas y"
+  },
+  {
+   "id": "c000u0344",
+   "text": "casillas meta de entre las iniciales. El subcaso resultante"
+  },
+  {
+   "id": "c000u0345",
+   "text": "requiere un plan mucho más simple. Concretamente, supongamos que la"
+  },
+  {
+   "id": "c000u0346",
+   "text": "instancia de entrada de Sokoban tiene n cajas y n casillas meta; en cada"
+  },
+  {
+   "id": "c000u0347",
+   "text": "iteración seleccionamos aleatoriamente m ≤ n cajas y casillas meta"
+  },
+  {
+   "id": "c000u0348",
+   "text": "y aumentamos gradualmente m tras alcanzar cierto nivel de rendimiento"
+  },
+  {
+   "id": "c000u0349",
+   "text": "en cada nivel. En comparación con el problema origi-"
+  },
+  {
+   "id": "c000u0350",
+   "text": "nal, las soluciones de los subcasos serán más cortas y,"
+  },
+  {
+   "id": "c000u0351",
+   "text": "lo que es más importante, más fáciles de encontrar con MCTS y la red profunda"
+  },
+  {
+   "id": "c000u0352",
+   "text": "entrenada hasta ahora. Al resolver una colección de subcasos de m cajas"
+  },
+  {
+   "id": "c000u0353",
+   "text": "para cada valor de m, entrenamos efectivamente una función de distancia"
+  },
+  {
+   "id": "c000u0354",
+   "text": "y un modelo de acciones capaz de manejar subproblemas de m cajas para un"
+  },
+  {
+   "id": "c000u0355",
+   "text": "rango de colocaciones iniciales y de metas. Este nivel de generalidad"
+  },
+  {
+   "id": "c000u0356",
+   "text": "es importante porque no sabemos de antemano en qué"
+  },
+  {
+   "id": "c000u0357",
+   "text": "casilla meta terminará cada caja concreta del estado inicial."
+  },
+  {
+   "id": "c000u0358",
+   "text": "Además, como empezamos con un subcaso de 2 cajas, MCTS"
+  },
+  {
+   "id": "c000u0359",
+   "text": "con una red profunda inicializada aleatoriamente todavía puede encontrar una solución"
+  },
+  {
+   "id": "c000u0360",
+   "text": "y, por tanto, una señal de recompensa positiva. Al aumentar poco a poco"
+  },
+  {
+   "id": "c000u0361",
+   "text": "el tamaño (y la dificultad) de los subcasos, el RL profundo puede seguir"
+  },
+  {
+   "id": "c000u0362",
+   "text": "obteniendo una señal de recompensa positiva y mejorar gradualmente"
+  },
+  {
+   "id": "c000u0363",
+   "text": "la red entrenada para manejar escenarios cada vez más complejos, hasta"
+  },
+  {
+   "id": "c000u0364",
+   "text": "llegar finalmente a una solución de la instancia original, cuando"
+  },
+  {
+   "id": "c000u0365",
+   "text": "m=n."
+  },
+  {
+   "id": "c000u0366",
+   "text": "En la sección de experimentos mostraremos que es necesario"
+  },
+  {
+   "id": "c000u0367",
+   "text": "que el modelo aprenda hasta cierta tasa de acierto en subcasos de m cajas"
+  },
+  {
+   "id": "c000u0368",
+   "text": "Figura 2: Un ejemplo que muestra que los subcasos no necesariamente"
+  },
+  {
+   "id": "c000u0369",
+   "text": "son resolubles aunque la instancia original tenga solución."
+  },
+  {
+   "id": "c000u0370",
+   "text": "subcasos antes de pasar a subcasos de (m+1) cajas. Concretamente,"
+  },
+  {
+   "id": "c000u0371",
+   "text": "si el modelo pasa a escenarios de (m+1) cajas antes de"
+  },
+  {
+   "id": "c000u0372",
+   "text": "alcanzar una alta tasa de éxito en escenarios de m cajas, un peligro"
+  },
+  {
+   "id": "c000u0373",
+   "text": "potencial es que el rendimiento del aprendizaje caiga bruscamente y"
+  },
+  {
+   "id": "c000u0374",
+   "text": "el modelo deje de ser capaz de encontrar cualquier"
+  },
+  {
+   "id": "c000u0375",
+   "text": "solución para subcasos de (m+1) cajas."
+  },
+  {
+   "id": "c000u0376",
+   "text": "Para decidir cuándo aumentar m, una posible medida sería"
+  },
+  {
+   "id": "c000u0377",
+   "text": "usar la tasa de soluciones alcanzada en ese nivel. Sin embargo,"
+  },
+  {
+   "id": "c000u0378",
+   "text": "de forma algo contraintuitiva, aunque el problema original sea"
+  },
+  {
+   "id": "c000u0379",
+   "text": "resoluble, ciertos subcasos pueden no tener solución."
+  },
+  {
+   "id": "c000u0380",
+   "text": "Esto se debe a una complejidad oculta del dominio de Sokoban:"
+  },
+  {
+   "id": "c000u0381",
+   "text": "sabemos que las cajas necesitan llegar a las casillas meta, pero"
+  },
+  {
+   "id": "c000u0382",
+   "text": "no sabemos exactamente qué caja debe ir a qué casilla"
+  },
+  {
+   "id": "c000u0383",
+   "text": "meta. Así, aunque nuestros subproblemas usan un subconjunto estricto"
+  },
+  {
+   "id": "c000u0384",
+   "text": "de las cajas y casillas meta, podemos generar por accidente"
+  },
+  {
+   "id": "c000u0385",
+   "text": "un subproblema irresoluble. La figura 2 muestra un ejemplo. En este"
+  },
+  {
+   "id": "c000u0386",
+   "text": "caso, la probabilidad de generar un subcaso resoluble de 2 cajas es"
+  },
+  {
+   "id": "c000u0387",
+   "text": "solo 1"
+  },
+  {
+   "id": "c000u0388",
+   "text": "2, ya que hay que garantizar que el número de cajas"
+  },
+  {
+   "id": "c000u0389",
+   "text": "y de casillas meta sea el mismo en cada habitación. En general, es"
+  },
+  {
+   "id": "c000u0390",
+   "text": "difícil calcular la probabilidad de que un subcaso aleatorio sea"
+  },
+  {
+   "id": "c000u0391",
+   "text": "resoluble. Por tanto, usar la tasa de éxito en un nivel dado"
+  },
+  {
+   "id": "c000u0392",
+   "text": "no es un criterio robusto. Usamos una forma alternativa de decidir"
+  },
+  {
+   "id": "c000u0393",
+   "text": "cuándo incrementar m. Concretamente, incrementamos m cuando"
+  },
+  {
+   "id": "c000u0394",
+   "text": "la tasa de éxito al encontrar una solución no ha mejorado durante un"
+  },
+  {
+   "id": "c000u0395",
+   "text": "cierto número de iteraciones. Usamos 5 iteraciones en nuestros experi-"
+  },
+  {
+   "id": "c000u0396",
+   "text": "mentos. Nuestros experimentos muestran que esta estrategia funciona bien"
+  },
+  {
+   "id": "c000u0397",
+   "text": "en la práctica."
+  },
+  {
+   "id": "c000u0398",
+   "text": "3.3 Búsqueda en árbol de Monte Carlo"
+  },
+  {
+   "id": "c000u0399",
+   "text": "Buscamos soluciones (planes) para los subcasos de Sokoban con m cajas"
+  },
+  {
+   "id": "c000u0400",
+   "text": "(m ≤ n) mediante búsqueda en árbol de Monte Carlo al estilo AlphaZero"
+  },
+  {
+   "id": "c000u0401",
+   "text": "(MTCS) guiada por la red profunda entrenada hasta ahora. Como veremos,"
+  },
+  {
+   "id": "c000u0402",
+   "text": "MTCS funciona bien, pero otras técnicas de búsqueda podrían"
+  },
+  {
+   "id": "c000u0403",
+   "text": "también merecer la pena explorarlas en trabajos futuros. En MTCS, en cada"
+  },
+  {
+   "id": "c000u0404",
+   "text": "estado calculamos (p;v) = f_θ(s) y creamos un nodo raíz R"
+  },
+  {
+   "id": "c000u0405",
+   "text": "que contiene el estado s. Se realizarán múltiples rondas de Monte Carlo"
+  },
+  {
+   "id": "c000u0406",
+   "text": "desde R para calcular el mejor movimiento en s. Cada"
+  },
+  {
+   "id": "c000u0407",
+   "text": "ronda consta de tres componentes:"
+  },
+  {
+   "id": "c000u0408",
+   "text": "• Selección: partimos del nodo raíz R, que contiene el estado s, y"
+  },
+  {
+   "id": "c000u0409",
+   "text": "seleccionamos nodos hijos sucesivos que maximizan"
+  },
+  {
+   "id": "c000u0410",
+   "text": "una función de utilidad hasta llegar a un nodo hoja L, a la meta o a"
+  },
+  {
+   "id": "c000u0411",
+   "text": "un callejón sin salida. Un nodo hoja es cualquier nodo que nunca haya sido"
+  },
+  {
+   "id": "c000u0412",
+   "text": "evaluado antes por la red neuronal. Si"
+  },
+  {
+   "id": "c000u0413",
+   "text": "se alcanza la meta o un callejón sin salida, pasamos a la"
+  },
+  {
+   "id": "c000u0414",
+   "text": "fase de retropropagación; en otro caso, a la fase de expansión."
+  },
+  {
+   "id": "c000u0415",
+   "text": "• Expansión: calculamos el conjunto de todos los empujes válidos A desde"
+  },
+  {
+   "id": "c000u0416",
+   "text": "los estados L del nodo L. A diferencia del MCTS tradicional"
+  },
+  {
+   "id": "c000u0417",
+   "text": "seguido de un despliegue que simula varias partidas aleatorias,"
+  },
+  {
+   "id": "c000u0418",
+   "text": "evaluamos (p;v) = f_θ(s_L) con la red neuronal y usamos v como la"
+  },
+  {
+   "id": "c000u0419",
+   "text": "evaluación estimada para la fase de"
+  },
+  {
+   "id": "c000u0420",
+   "text": "retropropagación."
+  },
+  {
+   "id": "c000u0421",
+   "text": "• Retropropagación: usamos v de s_L para actualizar la información de"
+  },
+  {
+   "id": "c000u0422",
+   "text": "los nodos del camino de R a L. Fijamos v en 0 si s_L es"
+  },
+  {
+   "id": "c000u0423",
+   "text": "el estado meta, o en 1 si s_L es un callejón sin salida. Suponiendo que la"
+  },
+  {
+   "id": "c000u0424",
+   "text": "trayectoria estado-observación-acción de R a L es s = s_0 a_1 →"
+  },
+  {
+   "id": "c000u0425",
+   "text": "s_1 a_2 → ··· a_l → s_l = s_L, donde l es la longitud de la"
+  },
+  {
+   "id": "c000u0426",
+   "text": "trayectoria, actualizamos Q_new(s_i, a_{i+1}) a"
+  },
+  {
+   "id": "c000u0427",
+   "text": "Q(s_i, a_{i+1}) · N(s_i, a_{i+1}) + min(v + l − i,"
+  },
+  {
+   "id": "c000u0428",
+   "text": "I_max − 1)"
+  },
+  {
+   "id": "c000u0429",
+   "text": "N(s_i, a_{i+1}) + 1;"
+  },
+  {
+   "id": "c000u0430",
+   "text": "donde Q(s, a) es el valor de acción medio promediado en rondas anteriores"
+  },
+  {
+   "id": "c000u0431",
+   "text": "y N(s, a) es el número de visitas."
+  },
+  {
+   "id": "c000u0432",
+   "text": "Para seleccionar nodos hijos, elegimos a_t = argmax_a Q(s_{t−1}, a) +"
+  },
+  {
+   "id": "c000u0433",
+   "text": "U(s_{t−1}, a), usando una variante del algoritmo PUCT en la que"
+  },
+  {
+   "id": "c000u0434",
+   "text": "U(s, a) = c_puct · √"
+  },
+  {
+   "id": "c000u0435",
+   "text": "1 + Σ"
+  },
+  {
+   "id": "c000u0436",
+   "text": "_b N(s, b)"
+  },
+  {
+   "id": "c000u0437",
+   "text": "1 + N(s, a) · p_a;"
+  },
+  {
+   "id": "c000u0438",
+   "text": "y c_puct es una constante que equilibra exploración y explotación."
+  },
+  {
+   "id": "c000u0439",
+   "text": "Tras realizar 1600 rondas, elegimos un movimiento"
+  }
+ ]
+}
