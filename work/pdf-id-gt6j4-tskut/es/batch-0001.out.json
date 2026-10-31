@@ -1,0 +1,396 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "OpenOOD: evaluación comparativa de la detección generalizada"
+  },
+  {
+   "id": "c000u0002",
+   "text": "de muestras fuera de distribución"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Jingkang Yang1, Pengyun Wang2,3, Dejian Zou2,3, Zitang Zhou2,3, Kunyuan Ding2,3,"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Wenxuan Peng1, Haoqi Wang4, Guangyao Chen5, Bo Li1, Yiyou Sun7, Xuefeng Du7,"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Kaiyang Zhou1, Wayne Zhang4, Dan Hendrycks6, Yixuan Li7, Ziwei Liu1 \u0000"
+  },
+  {
+   "id": "c000u0006",
+   "text": "1S-Lab, Nanyang Technological University, Singapur"
+  },
+  {
+   "id": "c000u0007",
+   "text": "2Beijing University of Posts and Telecommunications, Beijing, China"
+  },
+  {
+   "id": "c000u0008",
+   "text": "3Queen Mary University of London, London, UK4SenseTime Research, Shenzhen, China"
+  },
+  {
+   "id": "c000u0009",
+   "text": "5Peking University, Beijing, China6University of California, Berkeley, CA, USA"
+  },
+  {
+   "id": "c000u0010",
+   "text": "7University of Wisconsin-Madison, Madison, WI, USA"
+  },
+  {
+   "id": "c000u0011",
+   "text": "https://github.com/Jingkang50/OpenOOD"
+  },
+  {
+   "id": "c000u0012",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0013",
+   "text": "La detección de muestras fuera de distribución (OOD) es fundamental para el aprendizaje automático en aplicaciones críticas para la seguridad"
+  },
+  {
+   "id": "c000u0014",
+   "text": "y, por ello, ha sido estudiada ampliamente, con una gran cantidad de métodos"
+  },
+  {
+   "id": "c000u0015",
+   "text": "desarrollados en la literatura. Sin embargo, el campo carece actualmente de un punto de referencia unificado, estrictamente for-"
+  },
+  {
+   "id": "c000u0016",
+   "text": "mulado y completo, lo que a menudo produce comparaciones injustas"
+  },
+  {
+   "id": "c000u0017",
+   "text": "y resultados no concluyentes. Desde la perspectiva del planteamiento del problema, la detección OOD"
+  },
+  {
+   "id": "c000u0018",
+   "text": "está estrechamente relacionada con campos afines como la detección de anomalías (AD), el reconocimiento de conjunto"
+  },
+  {
+   "id": "c000u0019",
+   "text": "abierto (OSR) y la incertidumbre del modelo, ya que los métodos desarrollados para un"
+  },
+  {
+   "id": "c000u0020",
+   "text": "campo suelen ser aplicables a los demás. Para ayudar a la comunidad a mejorar"
+  },
+  {
+   "id": "c000u0021",
+   "text": "la evaluación y avanzar, construimos una base de código unificada y bien estructurada llamada"
+  },
+  {
+   "id": "c000u0022",
+   "text": "OpenOOD, que implementa más de 30 métodos desarrollados en campos relacionados y"
+  },
+  {
+   "id": "c000u0023",
+   "text": "proporciona un punto de referencia exhaustivo bajo el marco generalizado propuesto recientemente"
+  },
+  {
+   "id": "c000u0024",
+   "text": "de detección OOD. Con una comparación exhaustiva de estos métodos,"
+  },
+  {
+   "id": "c000u0025",
+   "text": "nos alegra comprobar que el campo ha progresado significativamente en los últimos años,"
+  },
+  {
+   "id": "c000u0026",
+   "text": "donde tanto los métodos de preprocesamiento como los métodos post-hoc ortogonales muestran"
+  },
+  {
+   "id": "c000u0027",
+   "text": "un gran potencial. Invitamos a los lectores a usar nuestra base de código OpenOOD para desarrollar y"
+  },
+  {
+   "id": "c000u0028",
+   "text": "contribuir. Los resultados experimentales completos están disponibles en esta tabla."
+  },
+  {
+   "id": "c000u0029",
+   "text": "1 Introducción"
+  },
+  {
+   "id": "c000u0030",
+   "text": "La mayoría de los modelos de aprendizaje automático (ML) existentes se entrenan bajo el supuesto de mundo cerrado, en el que todos"
+  },
+  {
+   "id": "c000u0031",
+   "text": "los datos de prueba se supone que provienen de la distribución en distribución (ID), es decir, la misma distribución que los"
+  },
+  {
+   "id": "c000u0032",
+   "text": "datos de entrenamiento [ 1,2]. Sin embargo, el supuesto de mundo cerrado es difícil de mantener en el mundo real [ 3]. En"
+  },
+  {
+   "id": "c000u0033",
+   "text": "la práctica, un modelo desplegado quedará inevitablemente expuesto a ejemplos no vistos que se apartan de la"
+  },
+  {
+   "id": "c000u0034",
+   "text": "distribución de entrenamiento, conocidos como muestras fuera de distribución (OOD) [ 4,5], que pueden afectar"
+  },
+  {
+   "id": "c000u0035",
+   "text": "a la seguridad del modelo de ML [ 6,7]. Mientras la comunidad de generalización OOD vecina se centra en garantizar"
+  },
+  {
+   "id": "c000u0036",
+   "text": "la robustez de los modelos para mantener un alto rendimiento sobre muestras OOD con desplazamiento de dominio [ 8], la detección"
+  },
+  {
+   "id": "c000u0037",
+   "text": "OOD, en cambio, enfatiza la fiabilidad del modelo al exigir la identificación de"
+  },
+  {
+   "id": "c000u0038",
+   "text": "muestras con desplazamiento semántico [ 5]. En otras palabras, el objetivo de la detección OOD es detectar muestras a"
+  },
+  {
+   "id": "c000u0039",
+   "text": "las que el modelo no puede o no quiere generalizar [5]."
+  },
+  {
+   "id": "c000u0040",
+   "text": "En los últimos cinco años se han desarrollado multitud de metodologías para la detección OOD, que van"
+  },
+  {
+   "id": "c000u0041",
+   "text": "desde métodos basados en clasificación hasta métodos basados en densidad y en distancia [ 5]. Los métodos basados en clasificación"
+  },
+  {
+   "id": "c000u0042",
+   "text": "\u0000Autor para correspondencia. Contacto: ziwei.liu@ntu.edu.sg"
+  },
+  {
+   "id": "c000u0043",
+   "text": "36.ª Conferencia sobre Sistemas de Procesamiento de Información Neuronal (NeurIPS 2022), sección de conjuntos de datos y puntos de referencia."
+  },
+  {
+   "id": "c000u0044",
+   "text": "constituyen la mayor parte de los detectores OOD, que obtienen la confianza directamente del clasificador con"
+  },
+  {
+   "id": "c000u0045",
+   "text": "algún diseño beneficioso para la detección OOD [9, 10]. El diseño puede centrarse en la función de pérdida [11],"
+  },
+  {
+   "id": "c000u0046",
+   "text": "la arquitectura del clasificador [ 12] y algunas técnicas de postprocesamiento [ 4,13]. En particular, los métodos post-hoc"
+  },
+  {
+   "id": "c000u0047",
+   "text": "son más adecuados para la práctica del mundo real gracias a su sencillez de conexión, sin interferir"
+  },
+  {
+   "id": "c000u0048",
+   "text": "en los backbones preentrenados, que requieren un costoso proceso de entrenamiento [ 14]. Los métodos basados en densidad"
+  },
+  {
+   "id": "c000u0049",
+   "text": "modelan la distribución en distribución con modelos probabilísticos, que también logran buen rendimiento y son"
+  },
+  {
+   "id": "c000u0050",
+   "text": "más fáciles de analizar teóricamente [ 15,16,17]. Los métodos basados en distancia suelen calcular distancias en el"
+  },
+  {
+   "id": "c000u0051",
+   "text": "espacio de alta dimensión, como el espacio de características y el espacio de gradientes, para distinguir ID y OOD [ 18,19]."
+  },
+  {
+   "id": "c000u0052",
+   "text": "Algunas categorías menores incluyen los métodos basados en reconstrucción, que se apoyan en la discrepancia de"
+  },
+  {
+   "id": "c000u0053",
+   "text": "error de reconstrucción entre muestras ID y OOD [20, 21]."
+  },
+  {
+   "id": "c000u0054",
+   "text": "Aunque cada vez más populares en la comunidad en los últimos años, no existe un punto de referencia uniforme y completo"
+  },
+  {
+   "id": "c000u0055",
+   "text": "que garantice que los métodos desarrollados sean realmente eficaces. Esto plantea problemas, como"
+  },
+  {
+   "id": "c000u0056",
+   "text": "que algunos métodos solo informan resultados en ciertos conjuntos de datos en los que funcionan bien [ 22,23]. De hecho,"
+  },
+  {
+   "id": "c000u0057",
+   "text": "es normal observar que el rendimiento de detección OOD de cada método varía mucho según el"
+  },
+  {
+   "id": "c000u0058",
+   "text": "conjunto de datos OOD de prueba. Además, algunos puntos de referencia están saturados con puntuaciones superiores al 99% [ 24], por lo que"
+  },
+  {
+   "id": "c000u0059",
+   "text": "nuevas mejoras en estos puntos de referencia (p. ej., del 99.2% al 99.4%) ya no se consideran"
+  },
+  {
+   "id": "c000u0060",
+   "text": "valiosas. Además, incluso con el mismo punto de referencia, algunos detalles técnicos como el preprocesamiento de imágenes"
+  },
+  {
+   "id": "c000u0061",
+   "text": "procedimientos [25, 26], no están unificados, lo que dificulta una comparación justa."
+  },
+  {
+   "id": "c000u0062",
+   "text": "Además, algunos temas estrechamente relacionados, como la detección de anomalías (AD), el reconocimiento de conjunto abierto (OSR),"
+  },
+  {
+   "id": "c000u0063",
+   "text": "y la incertidumbre del modelo, se han desarrollado de forma aislada durante mucho tiempo. De hecho, los métodos desarrollados"
+  },
+  {
+   "id": "c000u0064",
+   "text": "para OSR [ 27,28], la incertidumbre del modelo [ 29,30] e incluso los métodos de aumento de datos [ 31] pueden resolver sin"
+  },
+  {
+   "id": "c000u0065",
+   "text": "dificultad el problema de detección OOD. De manera similar, los métodos de AD pueden aplicarse a la tarea de detección OOD"
+  },
+  {
+   "id": "c000u0066",
+   "text": "ignorando todas las etiquetas dentro de la distribución en distribución [ 32,33]. Recientemente, se ha propuesto un marco"
+  },
+  {
+   "id": "c000u0067",
+   "text": "generalizado de detección OOD [ 5], que unifica tareas similares como AD, OSR y la detección OOD. Teniendo en cuenta"
+  },
+  {
+   "id": "c000u0068",
+   "text": "las conexiones inherentes entre todas estas tareas vecinas, sería deseable una comparación integral más allá de los métodos de detección OOD,"
+  },
+  {
+   "id": "c000u0069",
+   "text": "para que cada tarea pueda inspirar a las demás y se forme una fuerza conjunta que impulse el desarrollo de la"
+  },
+  {
+   "id": "c000u0070",
+   "text": "comunidad más amplia de fiabilidad de los modelos."
+  },
+  {
+   "id": "c000u0071",
+   "text": "Para resolver estos problemas, desarrollamos una base de código bien estructurada llamada OpenOOD, que proporciona 9"
+  },
+  {
+   "id": "c000u0072",
+   "text": "puntos de referencia (1 de AD, 4 de OSR, 4 de detección OOD) bajo el marco generalizado de detección OOD"
+  },
+  {
+   "id": "c000u0073",
+   "text": "[5], para una evaluación exhaustiva. En particular, en los puntos de referencia de detección OOD diseñamos"
+  },
+  {
+   "id": "c000u0074",
+   "text": "sistemáticamente distintos tipos de OOD (es decir, Near-OOD y Far-OOD) para un análisis detallado."
+  },
+  {
+   "id": "c000u0075",
+   "text": "Todos los puntos de referencia se revisan cuidadosamente para evitar que muestras ID se introduzcan en los"
+  },
+  {
+   "id": "c000u0076",
+   "text": "conjuntos OOD. Además, integramos 35 métodos (4 de AD, 3 de OSR, 22 de detección OOD,"
+  },
+  {
+   "id": "c000u0077",
+   "text": "6 de incertidumbre del modelo más aumento de datos) mediante un marco de código unificado y bien estructurado"
+  },
+  {
+   "id": "c000u0078",
+   "text": "en OpenOOD, de modo que la mayoría de los métodos representativos de todos los campos relacionados puedan compararse"
+  },
+  {
+   "id": "c000u0079",
+   "text": "de forma justa. En la parte final, informamos de la comparación entre todos los métodos reproducidos en"
+  },
+  {
+   "id": "c000u0080",
+   "text": "varios puntos de referencia, seguida de una discusión en profundidad de los resultados. Concluimos el artículo con"
+  },
+  {
+   "id": "c000u0081",
+   "text": "una discusión sobre las direcciones futuras. En general, resumimos nuestras principales contribuciones de la siguiente manera:"
+  },
+  {
+   "id": "c000u0082",
+   "text": "Puntos de referencia exhaustivos de detección OOD. Proporcionamos 9 puntos de referencia para evaluar de forma integral"
+  },
+  {
+   "id": "c000u0083",
+   "text": "los métodos de detección OOD. Los puntos de referencia se diseñan sistemáticamente con distintos tipos de OOD"
+  },
+  {
+   "id": "c000u0084",
+   "text": "y un cuidadoso procedimiento de limpieza de datos."
+  },
+  {
+   "id": "c000u0085",
+   "text": "Comparación exhaustiva entre tareas distintas. Reproducimos 35 métodos originados en tareas relacionadas con la detección OOD,"
+  },
+  {
+   "id": "c000u0086",
+   "text": "incluidas AD, OSR e incertidumbre del modelo, y los comparamos"
+  },
+  {
+   "id": "c000u0087",
+   "text": "bajo los puntos de referencia exhaustivos de detección OOD."
+  },
+  {
+   "id": "c000u0088",
+   "text": "Una base de código unificada para la detección OOD. Proporcionamos una base de código de código abierto llamada OpenOOD,"
+  },
+  {
+   "id": "c000u0089",
+   "text": "con una estructura de código bien diseñada, capaz de acoger distintos tipos de métodos de detección OOD."
+  },
+  {
+   "id": "c000u0090",
+   "text": "La base de código está disponible en https://github.com/Jingkang50/OpenOOD."
+  },
+  {
+   "id": "c000u0091",
+   "text": "Conclusiones. Mediante una comparación exhaustiva de estos métodos, compartimos varios hallazgos: 1)"
+  },
+  {
+   "id": "c000u0092",
+   "text": "los métodos de preprocesamiento simples pueden alcanzar la mejor puntuación en el punto de referencia; 2) los datos extra parecen"
+  },
+  {
+   "id": "c000u0093",
+   "text": "no ser necesarios o requieren una exploración adicional; 3) los métodos post-hoc avanzan notablemente y no son"
+  },
+  {
+   "id": "c000u0094",
+   "text": "en general peores que los métodos que requieren entrenamiento."
+  },
+  {
+   "id": "c000u0095",
+   "text": "En distribución (normal)Fuera de distribución (anomalía)"
+  },
+  {
+   "id": "c000u0096",
+   "text": "roto(c)OODpunto de referencia(ImageNet)En distribuciónNear-OODFar-OOD"
+  },
+  {
+   "id": "c000u0097",
+   "text": "contaminado"
+  },
+  {
+   "id": "c000u0098",
+   "text": "avión"
+  }
+ ]
+}
