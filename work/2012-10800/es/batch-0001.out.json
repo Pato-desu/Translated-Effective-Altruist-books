@@ -1,0 +1,640 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Grafos de dependencia probabilística"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Oliver Richardson, Joseph Y. Halpern"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Departamento de Ciencias de la Computación"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Universidad de Cornell"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Ithaca, NY 14853"
+  },
+  {
+   "id": "c000u0006",
+   "text": "foli, halperng@cs.cornell.edu"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Presentamos los grafos de dependencia probabilística (PDG), una"
+  },
+  {
+   "id": "c000u0009",
+   "text": "nueva clase de modelos gráficos dirigidos. Los PDG pueden capturar"
+  },
+  {
+   "id": "c000u0010",
+   "text": "creencias inconsistentes de forma natural y son más modulares"
+  },
+  {
+   "id": "c000u0011",
+   "text": "que las redes bayesianas (BN), en el sentido de que facilitan"
+  },
+  {
+   "id": "c000u0012",
+   "text": "incorporar nueva información y reestructurar la representa-"
+  },
+  {
+   "id": "c000u0013",
+   "text": "ción. Mostramos con ejemplos que los PDG son una herramienta de modelado especialmente natural."
+  },
+  {
+   "id": "c000u0014",
+   "text": "Proporcionamos tres semánticas para los PDG, cada una de las"
+  },
+  {
+   "id": "c000u0015",
+   "text": "cuales puede derivarse de una función de puntuación (sobre distribuciones conjuntas de"
+  },
+  {
+   "id": "c000u0016",
+   "text": "las variables de la red) que puede interpretarse"
+  },
+  {
+   "id": "c000u0017",
+   "text": "como la representación de la incompatibilidad de una distribución con el PDG."
+  },
+  {
+   "id": "c000u0018",
+   "text": "Para el PDG que corresponde a una BN, esta función se minimiza de"
+  },
+  {
+   "id": "c000u0019",
+   "text": "forma única por la distribución que representa la BN, lo que muestra que"
+  },
+  {
+   "id": "c000u0020",
+   "text": "la semántica de los PDG extiende la semántica de las BN. Mostramos además que"
+  },
+  {
+   "id": "c000u0021",
+   "text": "los grafos de factores y sus familias exponenciales también pueden repre-"
+  },
+  {
+   "id": "c000u0022",
+   "text": "sentarse fielmente como PDG, mientras que existen barreras significativas"
+  },
+  {
+   "id": "c000u0023",
+   "text": "para modelar un PDG con un grafo de factores."
+  },
+  {
+   "id": "c000u0024",
+   "text": "1 Introducción"
+  },
+  {
+   "id": "c000u0025",
+   "text": "En este artículo presentamos otra herramienta gráfica para"
+  },
+  {
+   "id": "c000u0026",
+   "text": "modelar creencias: los grafos de dependencia probabilística (PDG)."
+  },
+  {
+   "id": "c000u0027",
+   "text": "Ya existen muchos modelos de este tipo en la literatura, in-"
+  },
+  {
+   "id": "c000u0028",
+   "text": "cluidas las redes bayesianas (BN) y los grafos de factores. (Para una"
+  },
+  {
+   "id": "c000u0029",
+   "text": "visión general, véase (Koller y Friedman 2009).) ¿Por qué el"
+  },
+  {
+   "id": "c000u0030",
+   "text": "mundo necesita uno más?"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Nuestra motivación original para introducir los PDG fue poder"
+  },
+  {
+   "id": "c000u0032",
+   "text": "capturar la inconsistencia. Queremos poder modelar"
+  },
+  {
+   "id": "c000u0033",
+   "text": "el proceso de resolución de la inconsistencia; para ello hay que"
+  },
+  {
+   "id": "c000u0034",
+   "text": "modelar la propia inconsistencia. Pero nuestro enfoque para modelarla"
+  },
+  {
+   "id": "c000u0035",
+   "text": "tiene muchas otras ventajas. En particular, los PDG"
+  },
+  {
+   "id": "c000u0036",
+   "text": "son significativamente más modulares que otros grafos dirigidos:"
+  },
+  {
+   "id": "c000u0037",
+   "text": "operaciones como la restricción y la unión, que con los PDG se hacen fácilmente,"
+  },
+  {
+   "id": "c000u0038",
+   "text": "son difíciles o imposibles con otras"
+  },
+  {
+   "id": "c000u0039",
+   "text": "representaciones. Los siguientes ejemplos motivan los PDG y"
+  },
+  {
+   "id": "c000u0040",
+   "text": "ilustran algunas de sus ventajas."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Ejemplo 1. Grok visita un distrito vecino. Por"
+  },
+  {
+   "id": "c000u0042",
+   "text": "lecturas previas, considera probable (probabilidad .95) que las armas"
+  },
+  {
+   "id": "c000u0043",
+   "text": "son ilegales aquí. Algunas breves conversaciones con los lugareños la llevan"
+  },
+  {
+   "id": "c000u0044",
+   "text": "a creer que, con probabilidad .1, la ley prohíbe los floomps."
+  },
+  {
+   "id": "c000u0045",
+   "text": "La forma obvia de representar esto como una BN es usar dos"
+  },
+  {
+   "id": "c000u0046",
+   "text": "variables aleatorias F y G (que toman respectivamente los valores ff;fg"
+  },
+  {
+   "id": "c000u0047",
+   "text": "Derechos de autor ©2021, Association for the Advancement of Artificial"
+  },
+  {
+   "id": "c000u0048",
+   "text": "Intelligence (www.aaai.org). Todos los derechos reservados. y g;g), que indica si los floomps y las armas están prohibidos."
+  },
+  {
+   "id": "c000u0049",
+   "text": "La semántica de una BN le ofrece dos opciones: o bien suponer"
+  },
+  {
+   "id": "c000u0050",
+   "text": "que F y G son independientes y dar las probabilidades (incondicionales)"
+  },
+  {
+   "id": "c000u0051",
+   "text": "de F y de G, o bien elegir una dirección de dependencia,"
+  },
+  {
+   "id": "c000u0052",
+   "text": "y dar una de las dos probabilidades incondicionales y una"
+  },
+  {
+   "id": "c000u0053",
+   "text": "distribución de probabilidad condicional. Como no hay razón para"
+  },
+  {
+   "id": "c000u0054",
+   "text": "elegir una dirección de dependencia u otra, la opción natural es"
+  },
+  {
+   "id": "c000u0055",
+   "text": "suponer independencia, lo que le da la BN de la izquierda de la"
+  },
+  {
+   "id": "c000u0056",
+   "text": "Figura 1."
+  },
+  {
+   "id": "c000u0057",
+   "text": "ff"
+  },
+  {
+   "id": "c000u0058",
+   "text": ".9 .1g g"
+  },
+  {
+   "id": "c000u0059",
+   "text": "F G"
+  },
+  {
+   "id": "c000u0060",
+   "text": "F Gff/bracketleftbig"
+  },
+  {
+   "id": "c000u0061",
+   "text": ".90.10/bracketrightbig"
+  },
+  {
+   "id": "c000u0062",
+   "text": "⋆gg/bracketleftbig"
+  },
+  {
+   "id": "c000u0063",
+   "text": ".05.95/bracketrightbig"
+  },
+  {
+   "id": "c000u0064",
+   "text": "pp/prime"
+  },
+  {
+   "id": "c000u0065",
+   "text": "p=gg/bracketleftbigg"
+  },
+  {
+   "id": "c000u0066",
+   "text": ".08.92/bracketrightbigg"
+  },
+  {
+   "id": "c000u0067",
+   "text": "f"
+  },
+  {
+   "id": "c000u0068",
+   "text": "f= (p/prime)T"
+  },
+  {
+   "id": "c000u0069",
+   "text": "Figura 1: Una BN (izquierda) y el PDG correspondiente (derecha), que"
+  },
+  {
+   "id": "c000u0070",
+   "text": "puede incluir más cpd; porp0 lo hace inconsistente."
+  },
+  {
+   "id": "c000u0071",
+   "text": "Una experiencia traumática unas horas después lleva a Grok a"
+  },
+  {
+   "id": "c000u0072",
+   "text": "creer que “floomp” es probablemente (probabilidad .92) otra"
+  },
+  {
+   "id": "c000u0073",
+   "text": "palabra para arma. Sea p(G|F) la distribución de probabilidad"
+  },
+  {
+   "id": "c000u0074",
+   "text": "condicional (cpd) que describe la creencia de que si los floomps son"
+  },
+  {
+   "id": "c000u0075",
+   "text": "legales (resp., ilegales), entonces con probabilidad .92 las armas también lo son,"
+  },
+  {
+   "id": "c000u0076",
+   "text": "y sea p'(F|G) lo contrario. Partiendo de p, la primera reacción de Grok"
+  },
+  {
+   "id": "c000u0077",
+   "text": "es simplemente incorporar la información condicional"
+  },
+  {
+   "id": "c000u0078",
+   "text": "añadiendo F como padre de G, y luego asociar la"
+  },
+  {
+   "id": "c000u0079",
+   "text": "cpd p con G. Pero entonces, ¿qué debe hacer con la probabilidad original"
+  },
+  {
+   "id": "c000u0080",
+   "text": "que tenía para G? ¿Debe descartarla sin más? Es"
+  },
+  {
+   "id": "c000u0081",
+   "text": "fácil comprobar que no existe ninguna distribución conjunta consistente"
+  },
+  {
+   "id": "c000u0082",
+   "text": "con ambas probabilidades a priori originales sobre F y G, y también"
+  },
+  {
+   "id": "c000u0083",
+   "text": "con p. Así que, si quiere representar la información con una BN, que"
+  },
+  {
+   "id": "c000u0084",
+   "text": "siempre representa una distribución consistente, debe resolver"
+  },
+  {
+   "id": "c000u0085",
+   "text": "la inconsistencia."
+  },
+  {
+   "id": "c000u0086",
+   "text": "Sin embargo, resolverlo de inmediato puede no ser lo ideal."
+  },
+  {
+   "id": "c000u0087",
+   "text": "Por ejemplo, si la inconsistencia surge de una confusión"
+  },
+  {
+   "id": "c000u0088",
+   "text": "entre dos definiciones de “arma”, una resolución habrá"
+  },
+  {
+   "id": "c000u0089",
+   "text": "destruido las cpd originales. Puede ser mejor usar la computación para"
+  },
+  {
+   "id": "c000u0090",
+   "text": "notar la inconsistencia y consultar la ley real."
+  },
+  {
+   "id": "c000u0091",
+   "text": "En cambio, consideremos el PDG correspondiente. En"
+  },
+  {
+   "id": "c000u0092",
+   "text": "un PDG, las cpd se asocian a las aristas, en lugar de a los nodos del"
+  },
+  {
+   "id": "c000u0093",
+   "text": "grafo. Para representar probabilidades incondicionales, arXiv:2012.10800v1  [cs.AI]  19 Dec 2020"
+  },
+  {
+   "id": "c000u0094",
+   "text": "introducimos una variable unitaria 1 1 que solo toma un valor,"
+  },
+  {
+   "id": "c000u0095",
+   "text": "denotado ?. Esto lleva a Grok al PDG representado en la Figura 1,"
+  },
+  {
+   "id": "c000u0096",
+   "text": "donde las aristas de 1 1 a F y G se asocian con"
+  },
+  {
+   "id": "c000u0097",
+   "text": "las probabilidades incondicionales de F y G, y las aristas"
+  },
+  {
+   "id": "c000u0098",
+   "text": "entre F y G se asocian con p y p'."
+  },
+  {
+   "id": "c000u0099",
+   "text": "El estado original del conocimiento consta de los tres nodos"
+  },
+  {
+   "id": "c000u0100",
+   "text": "y de las dos aristas sólidas desde 1 1. Esto es como la red bayesiana que"
+  },
+  {
+   "id": "c000u0101",
+   "text": "consideramos antes, salvo que ya no tomamos explícitamente"
+  },
+  {
+   "id": "c000u0102",
+   "text": "F y G como independientes; solo registramos las restricciones"
+  },
+  {
+   "id": "c000u0103",
+   "text": "impuestas por las probabilidades dadas."
+  },
+  {
+   "id": "c000u0104",
+   "text": "El punto clave es que podemos incorporar la nueva informa-"
+  },
+  {
+   "id": "c000u0105",
+   "text": "ción a nuestra representación original (el grafo de la Figura 1"
+  },
+  {
+   "id": "c000u0106",
+   "text": "sin la arista de F a G) simplemente añadiendo la arista"
+  },
+  {
+   "id": "c000u0107",
+   "text": "de F a G y la cpd asociada p (la nueva información"
+  },
+  {
+   "id": "c000u0108",
+   "text": "se muestra en azul). Hacerlo no cambia el significado de"
+  },
+  {
+   "id": "c000u0109",
+   "text": "las aristas originales. A diferencia de una actualización bayesiana, la operación es"
+  },
+  {
+   "id": "c000u0110",
+   "text": "incluso reversible: basta con eliminar la nueva arista para recuperar nuestro estado"
+  },
+  {
+   "id": "c000u0111",
+   "text": "original de creencias, lo que permite reflexionar sobre una observación"
+  },
+  {
+   "id": "c000u0112",
+   "text": "y luego rechazarla. \u0003"
+  },
+  {
+   "id": "c000u0113",
+   "text": "La capacidad de los PDG para modelar la inconsistencia, como se ilustra"
+  },
+  {
+   "id": "c000u0114",
+   "text": "en el Ejemplo 1, parece haber tenido un coste importante."
+  },
+  {
+   "id": "c000u0115",
+   "text": "Parece que hemos perdido un beneficio clave de las BN: la facilidad con"
+  },
+  {
+   "id": "c000u0116",
+   "text": "la que pueden capturar independencias (condicionales), que,"
+  },
+  {
+   "id": "c000u0117",
+   "text": "como ha argumentado con firmeza Pearl (1988), están omnipresentes."
+  },
+  {
+   "id": "c000u0118",
+   "text": "Ejemplo 2 (emulando una BN). Consideramos ahora la clásica"
+  },
+  {
+   "id": "c000u0119",
+   "text": "red bayesiana (cuantitativa) B, que tiene cuatro variables binarias"
+  },
+  {
+   "id": "c000u0120",
+   "text": "que indican si una persona (C) desarrolla cáncer,"
+  },
+  {
+   "id": "c000u0121",
+   "text": "(S) fuma, (SH) está expuesta al humo de segunda mano, y"
+  },
+  {
+   "id": "c000u0122",
+   "text": "(PS) tiene padres que fuman, representada gráficamente en la Fig-"
+  },
+  {
+   "id": "c000u0123",
+   "text": "ura 2(a). Ahora repasamos qué se requiere para representar"
+  },
+  {
+   "id": "c000u0124",
+   "text": "B como un PDG, que llamamos MB, mostrado como los nodos sólidos"
+  },
+  {
+   "id": "c000u0125",
+   "text": "y las aristas en la Figura 2(b)."
+  },
+  {
+   "id": "c000u0126",
+   "text": "PS"
+  },
+  {
+   "id": "c000u0127",
+   "text": "SH S"
+  },
+  {
+   "id": "c000u0128",
+   "text": "C"
+  },
+  {
+   "id": "c000u0129",
+   "text": "PSS"
+  },
+  {
+   "id": "c000u0130",
+   "text": "SHC TPDG restringido en los Ejemplos 3 y 4"
+  },
+  {
+   "id": "c000u0131",
+   "text": "Figura 2: (a) La red bayesiana B del Ejemplo 2 (izquierda),"
+  },
+  {
+   "id": "c000u0132",
+   "text": "y (b) MB, su PDG correspondiente (derecha). El recuadro sombreado"
+  },
+  {
+   "id": "c000u0133",
+   "text": "indica una restricción de MB solo a los nodos y aristas que"
+  },
+  {
+   "id": "c000u0134",
+   "text": "contiene, y el nodo discontinuo T y su flecha hacia C pueden"
+  },
+  {
+   "id": "c000u0135",
+   "text": "añadirse al PDG sin tener en cuenta S y SH."
+  },
+  {
+   "id": "c000u0136",
+   "text": "Empezamos con los nodos que corresponden a las variables de B,"
+  },
+  {
+   "id": "c000u0137",
+   "text": "junto con el nodo especial 1 1 del Ejemplo 1; añadimos una"
+  },
+  {
+   "id": "c000u0138",
+   "text": "arista de 1 1 a PS, a la que asociamos la probabilidad incondicional"
+  },
+  {
+   "id": "c000u0139",
+   "text": "dada por la cpd de PS en B. También podemos reutilizar"
+  },
+  {
+   "id": "c000u0140",
+   "text": "las cpd de S y SH, asignándolas, respectivamente, a"
+  },
+  {
+   "id": "c000u0141",
+   "text": "las aristas PS→S y PS→SH en MB. Quedan dos"
+  },
+  {
+   "id": "c000u0142",
+   "text": "problemas: (1) modelar la tabla restante de B,"
+  },
+  {
+   "id": "c000u0143",
+   "text": "que corresponde a la probabilidad condicional de C dado"
+  },
+  {
+   "id": "c000u0144",
+   "text": "S y SH; y (2) recuperar las independencias condicionales adicionales"
+  },
+  {
+   "id": "c000u0145",
+   "text": "de la BN. Para (1), no basta con añadir las aristas S→C y"
+  },
+  {
+   "id": "c000u0146",
+   "text": "SH→C que están presentes en B. Como vimos en el Ejemplo 1,"
+  },
+  {
+   "id": "c000u0147",
+   "text": "esto significaría proporcionar dos tablas separadas, una que indica"
+  },
+  {
+   "id": "c000u0148",
+   "text": "la probabilidad de C dado S, y otra que indica"
+  },
+  {
+   "id": "c000u0149",
+   "text": "la probabilidad de C dado SH. Perderíamos información significativa"
+  },
+  {
+   "id": "c000u0150",
+   "text": "presente en B sobre cómo C depende conjuntamente"
+  },
+  {
+   "id": "c000u0151",
+   "text": "de S y SH. Para distinguir la dependencia conjunta de S y"
+  },
+  {
+   "id": "c000u0152",
+   "text": "SH, por ahora dibujamos una arista con dos colas, una hiperarista (dirigida)"
+  },
+  {
+   "id": "c000u0153",
+   "text": "que completa el diagrama de la Figura 2(b). Respecto a"
+  },
+  {
+   "id": "c000u0154",
+   "text": "(2), hay muchas distribuciones consistentes con"
+  },
+  {
+   "id": "c000u0155",
+   "text": "las probabilidades marginales condicionales de las cpd, y las"
+  },
+  {
+   "id": "c000u0156",
+   "text": "independencias supuestas por B no tienen por qué cumplirse en ellas. En lugar de"
+  },
+  {
+   "id": "c000u0157",
+   "text": "tratar de distinguirlas con restricciones adicionales,"
+  },
+  {
+   "id": "c000u0158",
+   "text": "desarrollamos una semántica de función de puntuación para los PDG"
+  },
+  {
+   "id": "c000u0159",
+   "text": "que, en este caso, se minimiza de forma única por la distribu-"
+  }
+ ]
+}

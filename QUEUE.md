@@ -2269,10 +2269,10 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · malaria consortium / 1688272518_eventnotessmcsymposium9thjune2016.txt · 1gEZC8m3Q9adaTwaNCz5Ov6-6aj_1FRIe · 21 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/1688272518_eventnotessmcsymposium9thjune2016.txt`)
 - [x] es · malaria consortium / 1688272500_learningbriefismo.txt · 1BrjBwVZcvjNT1cqNKs90BhpLTDKxJj7_ · 21 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/1688272500_learningbriefismo.txt`)
 - [x] es · malaria consortium / 1688272472_capacitystatementsurveillancefr.txt · 1YBr2NpgJ9B97da-PjiL7XwR1WauuC9P0 · 25 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/1688272472_capacitystatementsurveillancefr.txt`)
-- [ ] es · malaria consortium / 1688272534_journoarticlesurveillanceasacoreinterventiontostrengthenmalariacontrolprogramsinmoderatetohightransmissionsettings.txt · 1euYZK_OjbrGZCjEHQEbDRUkHVn3CCDwx · 37 KB · txt
+- [x] es · malaria consortium / 1688272534_journoarticlesurveillanceasacoreinterventiontostrengthenmalariacontrolprogramsinmoderatetohightransmissionsettings.txt · 1euYZK_OjbrGZCjEHQEbDRUkHVn3CCDwx · 37 KB · txt · es done 2026-10-31 (5/5 batches, `Español/archive/1688272534_journoarticlesurveillanceasacoreinterventiontostrengthenmalariacontrolprogramsinmoderatetohightransmissionsettings.txt`)
 - [x] es · malaria consortium / 1688272478_commercialsectorcasestudyonerevisedfinal200514.txt · 1Uar7tcp8_ziC8qRNP0m5SqTz5-j6Zqa- · 38 KB · txt · es done 2026-10-31 (5/5 batches, `Español/archive/1688272478_commercialsectorcasestudyonerevisedfinal200514.txt`)
 - [x] es · malaria consortium / 1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt · 1D7E-6VNo18Z_wUusgWicldZDZEn3qmg4 · 41 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt`)
-- [ ] es · malaria consortium / 1688272499_consequencesofrdtfeverdx.txt · 1n05u19hGXd8FEnmpV5NhF9CIJw3zxXHT · 43 KB · txt
+- [x] es · malaria consortium / 1688272499_consequencesofrdtfeverdx.txt · 1n05u19hGXd8FEnmpV5NhF9CIJw3zxXHT · 43 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/1688272499_consequencesofrdtfeverdx.txt`)
 - [x] es · malaria consortium / 1688272470_guidetodevelopingandmonitoringaresearchuptakeplan_pt.txt · 17tFRYr7ELRDxAKzXKwL2jT3ycmwzHsRV · 50 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/1688272470_guidetodevelopingandmonitoringaresearchuptakeplan_pt.txt`)
 - [-] es · malaria consortium / 1688272484_kapsurveyplosone.txt · 1yk7jjThLOrKtGqLEbbegkHMbQsABi1U- · 51 KB · txt · skipped 2026-10-31: the text export is glyph-garbled (font without a Unicode map), no readable English to translate
 - [x] es · malaria consortium / 1688272466_drugabusenigeria.txt · 1G7xug3sqs1yCxwct_IzYAQ3Tj3yUVQsB · 51 KB · txt · es done 2026-10-31 (7/7 batches, `Español/archive/1688272466_drugabusenigeria.txt`)
@@ -2282,20 +2282,20 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · malaria consortium / 1688272516_smcphilanthropyreport2020.txt · 1WpecO5nn5_QRO3_SJSib3O_7FeYZoeTx · 135 KB · txt
 - [ ] es · malaria consortium / 1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt · 1NtVIwtBUZLuuEjL14OlNAJ5Zs_iIWGVX · 135 KB · txt
 - [ ] es · malaria consortium / 1688272468_asianets.txt · 1K8MDivRWY0NFv_cLpay92gPCqFHWh0xL · 175 KB · txt
-- [ ] es · allfed / publications-and-reports#peer-reviewed.txt · 19WxtJKS4EqhS1wjG0HpjH6IP7GutKvuz · 8 KB · txt
-- [ ] es · allfed / Feeding_Everyone_No_Matter_What.txt · 1gtq9HyKhXaMXdK4rNeDc-n-St_7dZS6f · 10 KB · txt
+- [x] es · allfed / publications-and-reports#peer-reviewed.txt · 19WxtJKS4EqhS1wjG0HpjH6IP7GutKvuz · 8 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/publications-and-reports#peer-reviewed.txt`)
+- [x] es · allfed / Feeding_Everyone_No_Matter_What.txt · 1gtq9HyKhXaMXdK4rNeDc-n-St_7dZS6f · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/Feeding_Everyone_No_Matter_What.txt`)
 - [x] es · allfed / BaumEtal_AltFoodSolutions_2016-07-08.pdf.txt · 1uxf-Mv-lI6qXyDRFf3qD9Ua7VCW0fCvo · 16 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/BaumEtal_AltFoodSolutions_2016-07-08.pdf.txt`)
-- [ ] es · allfed / Vitamins-in-Agricultural-Catastrophes-final.pdf.txt · 1tiPOTBdeYlz6NvwwwM2LxLFsA_9lncjA · 17 KB · txt
+- [x] es · allfed / Vitamins-in-Agricultural-Catastrophes-final.pdf.txt · 1tiPOTBdeYlz6NvwwwM2LxLFsA_9lncjA · 17 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/Vitamins-in-Agricultural-Catastrophes-final.pdf.txt`)
 - [ ] es · allfed / Global_Catastrophic_and_Existential_Risks_Communication_Scale.txt · 1HirDeldCOPM1lYY_lHpzmd7HrCvWy0Rz · 25 KB · txt
 - [x] es · allfed / ALLFED_20COVID-19_20Cascading_20Food_20System_20Risk_20Report.pdf.txt · 1Y5diZU7GRVwTAjQfuEHusANLV11Hfkht · 27 KB · txt · es done 2026-10-31 (4/4 batches, `Español/archive/ALLFED_20COVID-19_20Cascading_20Food_20System_20Risk_20Report.pdf.txt`)
-- [ ] es · allfed / Davos-10-percent-submit.pdf.txt · 1rRfROb6VrHy21PgEGs5bjHL4JYD98uqR · 28 KB · txt
+- [x] es · allfed / Davos-10-percent-submit.pdf.txt · 1rRfROb6VrHy21PgEGs5bjHL4JYD98uqR · 28 KB · txt · es done 2026-10-31 (4/4 batches, `Español/archive/Davos-10-percent-submit.pdf.txt`)
 - [ ] es · allfed / needs_20other_20than_20food_20if_20industry_20is_20disabled_20final.pdf.txt · 10QszleQWS_jUd8X2JF4choV9PUpFI7h8 · 29 KB · txt
 - [ ] es · allfed / Feeding_Everyone_if_Industry_is_Disabled.pdf.txt · 1ZUkspTqoioTH2o7bcrvcxbFTxe9xtDaZ · 33 KB · txt
 - [x] es · allfed / bluefutures2023.pdf.txt · 1VzS_U4-5a6yMAyHqn_5WQc5BRMzI1kIN · 42 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/bluefutures2023.pdf.txt`)
 - [ ] es · allfed / Global_20distribution_20forests_20leaf_20protein.pdf.txt · 1-nKpCApGW8BknYMdWveSq6NQ-rH_ckaX · 43 KB · txt
 - [x] es · allfed / H2_20SCP_20space.pdf.txt · 17S75me4DDvm4oZF66iO0lri-nAdFNjd_ · 44 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/H2_20SCP_20space.pdf.txt`)
 - [ ] es · allfed / LPC_20yield_20NA.pdf.txt · 1VB1FXFwz__0L3NdPhQlOCCGT96tWjUmX · 45 KB · txt
-- [ ] es · allfed / Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt · 1apRPFwRNLNrEzAfBDWF7kx-azDrLKyTn · 48 KB · txt
+- [x] es · allfed / Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt · 1apRPFwRNLNrEzAfBDWF7kx-azDrLKyTn · 48 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt`)
 - [x] es · allfed / MES_20EAB_20space_20preprint.pdf.txt · 1mxiQ0x0pkm8A3_jZvWv_1_Vft0_9A_QH · 50 KB · txt · es done 2026-10-31 (8/8 batches, `Español/archive/MES_20EAB_20space_20preprint.pdf.txt`)
 - [ ] es · allfed / agriculture-353686-vitamins-update.pdf.txt · 1vW0dsuTbd50jPbWKQAHxTlraDOgoN4P7 · 51 KB · txt
 - [x] es · allfed / Cost-Effectiveness_20global.pdf.txt · 1MkS0xXZW3Gcjm1JvOmLHyqU3_HTx18D7 · 51 KB · txt · es done 2026-10-31 (7/7 batches, `Español/archive/Cost-Effectiveness_20global.pdf.txt`)
@@ -2391,29 +2391,29 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · chai / 2111.00585.txt · 1HDb5ZB4DCI7z-kwV_ew5Ne9hzkPv3rSJ · 4 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2111.00585.txt`)
 - [ ] es · chai / 1807.05185.txt · 1TBxLJboLUljbKyNvTfGWAlZRqbuIpGsa · 4 KB · txt
 - [x] es · chai / 1906.02069.txt · 1AvXhrFlJzf_BuTU508rgFnSA_6ygBK63 · 4 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1906.02069.txt`)
-- [ ] es · chai / 2005.14363.txt · 1aHe92vMq8-y0qqF4yzgeBBvv_If59Ajk · 4 KB · txt
+- [x] es · chai / 2005.14363.txt · 1aHe92vMq8-y0qqF4yzgeBBvv_If59Ajk · 4 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2005.14363.txt`)
 - [ ] es · chai / 2209.07096.txt · 1P9BGUE1OOnjd4LUAMVTniMKSwk4TLwTv · 5 KB · txt
 - [x] es · chai / 2210.07424.txt · 1sR4Q1YWKmuqx6SNixc_JcU8Kwi7dy8QN · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2210.07424.txt`)
-- [ ] es · chai / 1808.08460.txt · 1KfacETU1lF8Ym12ntJyvItZ8TfcibGTb · 5 KB · txt
+- [x] es · chai / 1808.08460.txt · 1KfacETU1lF8Ym12ntJyvItZ8TfcibGTb · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1808.08460.txt`)
 - [ ] es · chai / 2108.13956.txt · 1unTjeGpJwS89PfYZ5qG_3JyDVUM26wzk · 5 KB · txt
-- [ ] es · chai / 2205.13013.txt · 1qUlH5iJPn_TdJuJ6ZUgYPXnNi3uZF0VM · 5 KB · txt
+- [x] es · chai / 2205.13013.txt · 1qUlH5iJPn_TdJuJ6ZUgYPXnNi3uZF0VM · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2205.13013.txt`)
 - [x] es · chai / 1704.06960.txt · 1EGKv1ByfuLIriF5xAbLkhEU7KoTdSw8p · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1704.06960.txt`)
-- [ ] es · chai / 2203.13236.txt · 1Mb3Njljt45UWn5FamU-SdgB_1T3FfpXH · 5 KB · txt
+- [x] es · chai / 2203.13236.txt · 1Mb3Njljt45UWn5FamU-SdgB_1T3FfpXH · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2203.13236.txt`)
 - [ ] es · chai / 2206.08593.txt · 1NoIlFiLY4-1-8VdAb9BPYkE_eZRazQdM · 5 KB · txt
-- [ ] es · chai / 1912.07045.txt · 1aPfuhuZkJuModlJMemmU3MmKKJpVu8Wt · 5 KB · txt
+- [x] es · chai / 1912.07045.txt · 1aPfuhuZkJuModlJMemmU3MmKKJpVu8Wt · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1912.07045.txt`)
 - [x] es · chai / 2103.05247.txt · 1xIgLk4HDCpuRMuzEKSedTjfB7uoDCfwA · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2103.05247.txt`)
 - [x] es · chai / 1806.09605.txt · 1pjQOmHAs1k_2znFUYbiFrPpgWQjy_Lm2 · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1806.09605.txt`)
 - [x] es · chai / 2110.15191.txt · 1vzrJJ8ga83TTzqHT0WhpcRlKqv8NGivY · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2110.15191.txt`)
-- [ ] es · chai / 2106.07643.txt · 1lyFEudK5HDRG2nwMvDRSGIn6jhT-Wwul · 5 KB · txt
+- [x] es · chai / 2106.07643.txt · 1lyFEudK5HDRG2nwMvDRSGIn6jhT-Wwul · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2106.07643.txt`)
 - [x] es · chai / 2209.09608.txt · 1rSVIoD9Tqbk3K85UmIEBkmOaJB-mCHyy · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2209.09608.txt`)
 - [x] es · chai / 1806.02027.txt · 1dvjt-pplvnIgQwdLGiF9QxOb3pfcF7nk · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1806.02027.txt`)
-- [ ] es · chai / 2112.10751.txt · 14Oqc-sy1r0QsFHulMBTVaUMfd7Ew_TlK · 5 KB · txt
-- [ ] es · chai / 2107.13668.txt · 163utVJxtu_pZwPxQisB7se99Em3wdPN2 · 5 KB · txt
+- [x] es · chai / 2112.10751.txt · 14Oqc-sy1r0QsFHulMBTVaUMfd7Ew_TlK · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2112.10751.txt`)
+- [x] es · chai / 2107.13668.txt · 163utVJxtu_pZwPxQisB7se99Em3wdPN2 · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2107.13668.txt`)
 - [x] es · chai / 2208.02246.txt · 1K9DFUdavVaW-D3tHMGYT6eDtUHiaPBvL · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2208.02246.txt`)
 - [x] es · chai / 2102.04999.txt · 1B6bGUZveM3yA9uK9kSBFjAuUEkVHmmgh · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2102.04999.txt`)
 - [x] es · chai / 2106.01345.txt · 1S0YSvNjX7th-L6z08dK5rTFhViVmXjg8 · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2106.01345.txt`)
 - [ ] es · chai / 2102.06741.txt · 1-orHjCG24904R-7iGfLUcBGVjvR6ElqR · 5 KB · txt
-- [ ] es · chai / 2102.04897.txt · 1kS1vJH6d-ktlQ3Q3X_ZtE4rz1d05tzmu · 5 KB · txt
+- [x] es · chai / 2102.04897.txt · 1kS1vJH6d-ktlQ3Q3X_ZtE4rz1d05tzmu · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2102.04897.txt`)
 - [ ] es · chai / 2107.00591.txt · 171MrN2xng_D137vRn3IHA1yrZ7ZAEX4Z · 5 KB · txt
 - [ ] es · chai / 1910.10362.txt · 11M8oF8jNjE6RvTv2Dtt24ge27Fi-9nYm · 5 KB · txt
 - [ ] es · chai / 2205.11558.txt · 1lRvlrVrcfj3QBUJi43dTTnEibn0K51-C · 5 KB · txt

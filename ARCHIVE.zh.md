@@ -1492,3 +1492,19 @@
 | **2204.07705** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2204.07705.txt) · [英语 TXT](English%2C%20Original/archive/2204.07705.txt) |
 | **2004.07213** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2004.07213.txt) · [英语 TXT](English%2C%20Original/archive/2004.07213.txt) |
 | **1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt) · [英语 TXT](English%2C%20Original/archive/1688272467_guidetodevelopingandmonitoringaresearchuptakeplan_interactive.txt) |
+| **1688272534_journoarticlesurveillanceasacoreinterventiontostrengthenmalariacontrolprogramsinmoderatetohightransmissionsettings** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272534_journoarticlesurveillanceasacoreinterventiontostrengthenmalariacontrolprogramsinmoderatetohightransmissionsettings.txt) · [英语 TXT](English%2C%20Original/archive/1688272534_journoarticlesurveillanceasacoreinterventiontostrengthenmalariacontrolprogramsinmoderatetohightransmissionsettings.txt) |
+| **1688272499_consequencesofrdtfeverdx** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272499_consequencesofrdtfeverdx.txt) · [英语 TXT](English%2C%20Original/archive/1688272499_consequencesofrdtfeverdx.txt) |
+| **publications-and-reports#peer-reviewed** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/publications-and-reports%23peer-reviewed.txt) · [英语 TXT](English%2C%20Original/archive/publications-and-reports%23peer-reviewed.txt) |
+| **Feeding_Everyone_No_Matter_What** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/Feeding_Everyone_No_Matter_What.txt) · [英语 TXT](English%2C%20Original/archive/Feeding_Everyone_No_Matter_What.txt) |
+| **Vitamins-in-Agricultural-Catastrophes-final.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/Vitamins-in-Agricultural-Catastrophes-final.pdf.txt) · [英语 TXT](English%2C%20Original/archive/Vitamins-in-Agricultural-Catastrophes-final.pdf.txt) |
+| **Davos-10-percent-submit.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/Davos-10-percent-submit.pdf.txt) · [英语 TXT](English%2C%20Original/archive/Davos-10-percent-submit.pdf.txt) |
+| **Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt) · [英语 TXT](English%2C%20Original/archive/Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt) |
+| **2005.14363** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2005.14363.txt) · [英语 TXT](English%2C%20Original/archive/2005.14363.txt) |
+| **1808.08460** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1808.08460.txt) · [英语 TXT](English%2C%20Original/archive/1808.08460.txt) |
+| **2205.13013** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2205.13013.txt) · [英语 TXT](English%2C%20Original/archive/2205.13013.txt) |
+| **2203.13236** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2203.13236.txt) · [英语 TXT](English%2C%20Original/archive/2203.13236.txt) |
+| **1912.07045** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1912.07045.txt) · [英语 TXT](English%2C%20Original/archive/1912.07045.txt) |
+| **2106.07643** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2106.07643.txt) · [英语 TXT](English%2C%20Original/archive/2106.07643.txt) |
+| **2112.10751** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2112.10751.txt) · [英语 TXT](English%2C%20Original/archive/2112.10751.txt) |
+| **2107.13668** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2107.13668.txt) · [英语 TXT](English%2C%20Original/archive/2107.13668.txt) |
+| **2102.04897** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2102.04897.txt) · [英语 TXT](English%2C%20Original/archive/2102.04897.txt) |
