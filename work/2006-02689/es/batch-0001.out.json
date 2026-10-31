@@ -1,0 +1,576 @@
+{
+"units": [
+{
+"id": "c000u0001",
+"text": "Solving Hard AI Planning Instances Using Curriculum-Driven Deep"
+},
+{
+"id": "c000u0002",
+"text": "Reinforcement Learning"
+},
+{
+"id": "c000u0003",
+"text": "Dieqiao Feng, Carla P. Gomes y Bart Selman"
+},
+{
+"id": "c000u0004",
+"text": "Departamento de Ciencias de la Computación"
+},
+{
+"id": "c000u0005",
+"text": "Cornell University"
+},
+{
+"id": "c000u0006",
+"text": "fdqfeng, gomes, selman g@cs.cornell.edu"
+},
+{
+"id": "c000u0007",
+"text": "Resumen"
+},
+{
+"id": "c000u0008",
+"text": "A pesar del progreso significativo en la planificación general"
+},
+{
+"id": "c000u0009",
+"text": "de IA, ciertos dominios siguen fuera del alcance"
+},
+{
+"id": "c000u0010",
+"text": "de los sistemas actuales de planificación de IA. Sokoban"
+},
+{
+"id": "c000u0011",
+"text": "es una tarea de planificación PSPACE-completa que representa uno"
+},
+{
+"id": "c000u0012",
+"text": "de los dominios más difíciles para los planificadores"
+},
+{
+"id": "c000u0013",
+"text": "de IA actuales. Incluso los métodos de búsqueda"
+},
+{
+"id": "c000u0014",
+"text": "especializados por dominio fallan rápidamente debido a la complejidad"
+},
+{
+"id": "c000u0015",
+"text": "exponencial de la búsqueda en instancias difíciles. Nuestro enfoque,"
+},
+{
+"id": "c000u0016",
+"text": "basado en aprendizaje por refuerzo profundo aumentado con un"
+},
+{
+"id": "c000u0017",
+"text": "método dirigido por currículo, es el primero en"
+},
+{
+"id": "c000u0018",
+"text": "resolver instancias difíciles en un día de entrenamiento, mientras que"
+},
+{
+"id": "c000u0019",
+"text": "otros solucionadores modernos no pueden resolver estas instancias"
+},
+{
+"id": "c000u0020",
+"text": "dentro de ningún límite de tiempo razonable. A diferencia"
+},
+{
+"id": "c000u0021",
+"text": "de trabajos previos, que usan técnicas de poda"
+},
+{
+"id": "c000u0022",
+"text": "cuidadosamente diseñadas a mano, nuestro enfoque descubre automáticamente la"
+},
+{
+"id": "c000u0023",
+"text": "estructura del dominio. Nuestros resultados revelan que el RL"
+},
+{
+"id": "c000u0024",
+"text": "profundo ofrece un marco prometedor para resolver problemas de"
+},
+{
+"id": "c000u0025",
+"text": "planificación de IA previamente no resueltos, siempre que"
+},
+{
+"id": "c000u0026",
+"text": "se pueda diseñar un currículo de entrenamiento adecuado."
+},
+{
+"id": "c000u0027",
+"text": "1 Introducción"
+},
+{
+"id": "c000u0028",
+"text": "La planificación determinista y totalmente observable es un dominio clave"
+},
+{
+"id": "c000u0029",
+"text": "para la inteligencia artificial. En toda su generalidad, la planificación de"
+},
+{
+"id": "c000u0030",
+"text": "IA abarca la demostración general de teoremas, donde las demostraciones"
+},
+{
+"id": "c000u0031",
+"text": "pueden verse como planes que van de un conjunto de"
+},
+{
+"id": "c000u0032",
+"text": "axiomas básicos a los teoremas por demostrar. La planificación"
+},
+{
+"id": "c000u0033",
+"text": "es un problema computacional muy difícil: encontrar demostraciones dentro"
+},
+{
+"id": "c000u0034",
+"text": "de una teoría matemática de primer orden fuerte que codifica la"
+},
+{
+"id": "c000u0035",
+"text": "aritmética básica es indecidible [Gödel, 1931], y la existencia de"
+},
+{
+"id": "c000u0036",
+"text": "un plan es PSPACE-completa para la planificación STRIPS proposicional"
+},
+{
+"id": "c000u0037",
+"text": "[Bylander, 1994]. Los planificadores independientes del dominio, como BLACKBOX"
+},
+{
+"id": "c000u0038",
+"text": "[Kautz y Selman, 1998], IPP [Koehler et al., 1997] y"
+},
+{
+"id": "c000u0039",
+"text": "FF [Hoffmann, 2001], entre muchos otros, fueron creados para resolver"
+},
+{
+"id": "c000u0040",
+"text": "tareas de planificación generales dadas por un estado inicial, un"
+},
+{
+"id": "c000u0041",
+"text": "estado meta y un conjunto de operadores de plan [Vallati et"
+},
+{
+"id": "c000u0042",
+"text": "al., 2015]. Aunque estos planificadores han ampliado mucho el conjunto de"
+},
+{
+"id": "c000u0043",
+"text": "tareas factibles, una limitación importante es que pueden funcionar bien"
+},
+{
+"id": "c000u0044",
+"text": "en un dominio de problemas y mal en otro,"
+},
+{
+"id": "c000u0045",
+"text": "lo que ha impedido un uso más amplio de los"
+},
+{
+"id": "c000u0046",
+"text": "sistemas de planificación de IA. Esta situación contrasta con el desarrollo"
+},
+{
+"id": "c000u0047",
+"text": "de los solucionadores SAT/SMT, que también abordan una tarea"
+},
+{
+"id": "c000u0048",
+"text": "de búsqueda combinatoria, pero que han encontrado amplia aplicación en, por ejemplo, la verificación de hardware y de software [Järvisalo et"
+},
+{
+"id": "c000u0049",
+"text": "al., 2012]. Un enfoque alternativo a la planificación general de IA"
+},
+{
+"id": "c000u0050",
+"text": "es desarrollar solucionadores especializados por dominio, como los solucionadores para"
+},
+{
+"id": "c000u0051",
+"text": "problemas de planificación de Sokoban, que se analizan más abajo."
+},
+{
+"id": "c000u0052",
+"text": "Los solucionadores especializados usan conocimiento del dominio elaborado a mano"
+},
+{
+"id": "c000u0053",
+"text": "para podar el espacio de búsqueda. Claramente, es preferible"
+},
+{
+"id": "c000u0054",
+"text": "un enfoque efectivo e independiente del dominio. Nuestro marco de"
+},
+{
+"id": "c000u0055",
+"text": "aprendizaje presentado aquí ofrece un camino hacia esa independencia del"
+},
+{
+"id": "c000u0056",
+"text": "dominio. En particular, usaremos un marco de aprendizaje automático para"
+},
+{
+"id": "c000u0057",
+"text": "descubrir automáticamente la estructura específica del problema durante el proceso"
+},
+{
+"id": "c000u0058",
+"text": "de solución. Los avances recientes de la comunidad del"
+},
+{
+"id": "c000u0059",
+"text": "aprendizaje profundo inspiraron métodos para aumentar la búsqueda con redes"
+},
+{
+"id": "c000u0060",
+"text": "neuronales profundas que usan aprendizaje por refuerzo profundo (RL). En"
+},
+{
+"id": "c000u0061",
+"text": "el dominio de los juegos, AlphaGo [Silver et al., 2016]"
+},
+{
+"id": "c000u0062",
+"text": "fue el primer programa de Go en vencer a jugadores"
+},
+{
+"id": "c000u0063",
+"text": "profesionales en 2016, y su versión más general y reciente, AlphaZero"
+},
+{
+"id": "c000u0064",
+"text": "[Silver et al., 2017], logró una puntuación Elo más alta"
+},
+{
+"id": "c000u0065",
+"text": "y dominó al programa de ajedrez Stockfish, el estado del"
+},
+{
+"id": "c000u0066",
+"text": "arte. Una pregunta clave sobre el éxito del RL profundo"
+},
+{
+"id": "c000u0067",
+"text": "en estos dominios combinatorios (lógicos) es si el entorno de"
+},
+{
+"id": "c000u0068",
+"text": "juego es un componente necesario para el éxito. El RL requiere"
+},
+{
+"id": "c000u0069",
+"text": "una señal de recompensa. En un juego, esta señal proviene"
+},
+{
+"id": "c000u0070",
+"text": "del resultado final de victoria o derrota de la partida. Para"
+},
+{
+"id": "c000u0071",
+"text": "un juego podemos entrenar las redes profundas con un enfoque"
+},
+{
+"id": "c000u0072",
+"text": "de autojuego. En tal enfoque, la red profunda inicial empieza jugando"
+},
+{
+"id": "c000u0073",
+"text": "a un nivel muy bajo (esencialmente al azar). Pero en el"
+},
+{
+"id": "c000u0074",
+"text": "autojuego contra un jugador igualmente débil (una copia de la"
+},
+{
+"id": "c000u0075",
+"text": "red entrenada), el sistema verá una mezcla de victorias y derrotas,"
+},
+{
+"id": "c000u0076",
+"text": "y así obtiene una señal de recompensa útil sobre la"
+},
+{
+"id": "c000u0077",
+"text": "utilidad de los estados. El sistema puede entonces mejorar poco"
+},
+{
+"id": "c000u0078",
+"text": "a poco"
+},
+{
+"id": "c000u0079",
+"text": "su nivel de juego mediante rondas repetidas de autojuego. El"
+},
+{
+"id": "c000u0080",
+"text": "desafío central en un entorno de un solo agente, como"
+},
+{
+"id": "c000u0081",
+"text": "la planificación de IA, donde queremos resolver instancias de problemas no"
+},
+{
+"id": "c000u0082",
+"text": "resueltos, es: ¿cómo obtenemos alguna señal de recompensa positiva durante"
+},
+{
+"id": "c000u0083",
+"text": "el entrenamiento? Esto se debe a que una señal de"
+},
+{
+"id": "c000u0084",
+"text": "retroalimentación positiva requeriría un plan válido hasta la meta, y eso"
+},
+{
+"id": "c000u0085",
+"text": "es justo lo que buscamos. De hecho, las instancias que"
+},
+{
+"id": "c000u0086",
+"text": "resolveremos aquí requieren cadenas muy sutiles de varias decenas, o"
+},
+{
+"id": "c000u0087",
+"text": "incluso cientos, de pasos. Una exploración aleatoria nunca se topará «accidentalmente»"
+},
+{
+"id": "c000u0088",
+"text": "con una cadena exitosa. Nuestra solución es diseñar una serie de"
+},
+{
+"id": "c000u0089",
+"text": "instancias de entrenamiento (un «currículo») que avance poco a poco"
+},
+{
+"id": "c000u0090",
+"text": "hasta la instancia completa del problema, no resuelta antes. Veremos"
+},
+{
+"id": "c000u0091",
+"text": "más adelante cómo este enfoque es general y sorprendentemente efectivo. El entrenamiento basado en currículos fue propuesto"
+},
+{
+"id": "c000u0092",
+"text": "antes arXiv:2006.02689v1 [cs.AI] 4 Jun 2020 por [Bengio et al., 2009] como"
+},
+{
+"id": "c000u0093",
+"text": "estrategia para dividir los datos de entrenamiento en un entrenamiento"
+},
+{
+"id": "c000u0094",
+"text": "incremental de conceptos difíciles. Un aspecto novedoso de nuestro entorno es"
+},
+{
+"id": "c000u0095",
+"text": "que, en cada nivel del entrenamiento con currículo, usamos lo aprendido"
+},
+{
+"id": "c000u0096",
+"text": "en el nivel anterior para obtener"
+},
+{
+"id": "c000u0097",
+"text": "nuevos datos de entrenamiento y alcanzar el siguiente nivel. Dada"
+},
+{
+"id": "c000u0098",
+"text": "la PSPACE-completitud de muchas tareas de planificación interesantes, se asume"
+},
+{
+"id": "c000u0099",
+"text": "ampliamente (a menos que P = PSPACE) que desarrollar un solucionador"
+},
+{
+"id": "c000u0100",
+"text": "capaz de resolver eficazmente cualquier instancia arbitraria es inviable. Además, por"
+},
+{
+"id": "c000u0101",
+"text": "la sobrecarga significativa del entrenamiento de redes neuronales profundas, no"
+},
+{
+"id": "c000u0102",
+"text": "pretendemos competir en tiempo de ejecución con solucionadores especializados bien"
+},
+{
+"id": "c000u0103",
+"text": "ajustados en instancias pequeñas. En este trabajo, por tanto, nos centramos"
+},
+{
+"id": "c000u0104",
+"text": "en instancias de planificación que están justo fuera del alcance"
+},
+{
+"id": "c000u0105",
+"text": "de los solucionadores especializados actuales de vanguardia. Mostraremos por primera vez"
+},
+{
+"id": "c000u0106",
+"text": "cómo estas instancias pueden resolverse con éxito dentro de un marco"
+},
+{
+"id": "c000u0107",
+"text": "de RL profundo. Específicamente, mostraremos instancias de planificación de"
+},
+{
+"id": "c000u0108",
+"text": "IA en las que nuestra estrategia de aprendizaje profundo supera"
+},
+{
+"id": "c000u0109",
+"text": "a los mejores métodos de búsqueda combinatoria previos. También aportaremos ideas"
+},
+{
+"id": "c000u0110",
+"text": "sobre qué estructura del problema capturan las redes profundas durante"
+},
+{
+"id": "c000u0111",
+"text": "el proceso de aprendizaje. Elegimos la"
+},
+{
+"id": "c000u0112",
+"text": "planificación de Sokoban como nuestra tarea de planificación de"
+},
+{
+"id": "c000u0113",
+"text": "IA porque es extremadamente difícil para los planificadores de IA [Fern"
+},
+{
+"id": "c000u0114",
+"text": "et al., 2011] [Lipovetzky, 2013]. Además, las instancias de Sokoban"
+},
+{
+"id": "c000u0115",
+"text": "tienen una forma de entrada 2-D regular, adecuada para redes neuronales"
+},
+{
+"id": "c000u0116",
+"text": "convolucionales. Esta estructura 2-D también puede encontrarse en muchas otras"
+},
+{
+"id": "c000u0117",
+"text": "tareas de planificación de IA que implican problemas de programación"
+},
+{
+"id": "c000u0118",
+"text": "y de tipo transporte. Sin embargo, Sokoban es mucho"
+},
+{
+"id": "c000u0119",
+"text": "más desafiante en términos computacionales. Sokoban es un juego de"
+},
+{
+"id": "c000u0120",
+"text": "un solo jugador, creado en 1981, en el que, dado un"
+},
+{
+"id": "c000u0121",
+"text": "conjunto de cajas y un número igual de ubicaciones meta,"
+},
+{
+"id": "c000u0122",
+"text": "el jugador debe empujar todas las cajas a casillas meta sin"
+},
+{
+"id": "c000u0123",
+"text": "cruzar muros ni cajas. La Figura 1 muestra una"
+},
+{
+"id": "c000u0124",
+"text": "instancia típica. El jugador solo puede moverse horizontal o verticalmente"
+},
+{
+"id": "c000u0125",
+"text": "hacia casillas vacías. A pesar de su aparente sencillez conceptual, pronto"
+},
+{
+"id": "c000u0126",
+"text": "quedó claro que se podían crear instancias muy difíciles, con soluciones"
+},
+{
+"id": "c000u0127",
+"text": "muy intrincadas y largas (si es que son resolubles). Analizar"
+},
+{
+"id": "c000u0128",
+"text": "la complejidad computacional de Sokoban no es trivial, pero la"
+},
+{
+"id": "c000u0129",
+"text": "cuestión fue finalmente resuelta por Culberson en 1997, quien demostró"
+},
+{
+"id": "c000u0130",
+"text": "que el problema es PSPACE-completo [Culberson, 1997] [Hearn y"
+},
+{
+"id": "c000u0131",
+"text": "Demaine, 2005]. Mostraremos más adelante que las instancias más difíciles"
+},
+{
+"id": "c000u0132",
+"text": "de Sokoban quedan muy lejos de los planificadores de IA generales,"
+},
+{
+"id": "c000u0133",
+"text": "pero también quedan rápidamente fuera del alcance de los solucionadores"
+},
+{
+"id": "c000u0134",
+"text": "especializados de Sokoban. Todos los solucionadores modernos de vanguardia se"
+},
+{
+"id": "c000u0135",
+"text": "basan en un marco de búsqueda combinatoria aumentado con reglas de"
+},
+{
+"id": "c000u0136",
+"text": "poda elaboradas a mano y técnicas de detección"
+},
+{
+"id": "c000u0137",
+"text": "de callejones sin salida. Nuestro marco aprende y resuelve"
+},
+{
+"id": "c000u0138",
+"text": "una sola instancia difícil de Sokoban a la vez. Esta"
+},
+{
+"id": "c000u0139",
+"text": "es una elección importante en nuestro entorno. Queremos que la"
+},
+{
+"id": "c000u0140",
+"text": "red profunda descubra la estructura subyacente del espacio combinatorio que es"
+},
+{
+"id": "c000u0141",
+"text": "directamente relevante para la instancia difícil, no resuelta previamente,"
+},
+{
+"id": "c000u0142",
+"text": "que se considera. Este enfoque imita el aprendizaje de cláusulas"
+},
+{
+"id": "c000u0143",
+"text": "dirigido por conflictos (CDCL) [Marques-Silva y Sakallah, 1999] para resolver"
+}
+]
+}
