@@ -1,0 +1,384 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Publicado como artículo de conferencia en ICLR 2019"
+  },
+  {
+   "id": "c000u0002",
+   "text": "EVALUACIÓN DE LA ROBUSTEZ DE LAS REDES NEURONALES"
+  },
+  {
+   "id": "c000u0003",
+   "text": "FRENTE A CORRUPCIONES Y PERTURBACIONES COMUNES"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Dan Hendrycks"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Universidad de California, Berkeley"
+  },
+  {
+   "id": "c000u0006",
+   "text": "hendrycks@berkeley.eduThomas Dietterich"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Universidad Estatal de Oregón"
+  },
+  {
+   "id": "c000u0008",
+   "text": "tgd@oregonstate.edu"
+  },
+  {
+   "id": "c000u0009",
+   "text": "RESUMEN"
+  },
+  {
+   "id": "c000u0010",
+   "text": "En este artículo establecemos puntos de referencia rigurosos para la robustez de los clasificadores de imágenes."
+  },
+  {
+   "id": "c000u0011",
+   "text": "Nuestro primer punto de referencia, ImageNet-C, estandariza y amplía el tema de la robustez frente a corrupciones,"
+  },
+  {
+   "id": "c000u0012",
+   "text": "mientras muestra qué clasificadores son preferibles en aplicaciones críticas para la seguridad."
+  },
+  {
+   "id": "c000u0013",
+   "text": "Luego proponemos un nuevo conjunto de datos llamado ImageNet-P, que permite a los investigadores"
+  },
+  {
+   "id": "c000u0014",
+   "text": "evaluar la robustez de un clasificador frente a perturbaciones comunes. A diferencia de"
+  },
+  {
+   "id": "c000u0015",
+   "text": "la investigación reciente sobre robustez, este punto de referencia evalúa el rendimiento frente a corrupciones"
+  },
+  {
+   "id": "c000u0016",
+   "text": "y perturbaciones comunes, no frente a perturbaciones adversarias del peor caso. Encontramos"
+  },
+  {
+   "id": "c000u0017",
+   "text": "que hay cambios insignificantes en la robustez relativa a corrupciones al pasar de clasificadores AlexNet"
+  },
+  {
+   "id": "c000u0018",
+   "text": "a clasificadores ResNet. Después descubrimos formas de mejorar la robustez frente a corrupciones"
+  },
+  {
+   "id": "c000u0019",
+   "text": "y perturbaciones. Incluso encontramos que una defensa adversaria eludida"
+  },
+  {
+   "id": "c000u0020",
+   "text": "proporciona una robustez sustancial frente a perturbaciones comunes. En conjunto, nuestros puntos de referencia"
+  },
+  {
+   "id": "c000u0021",
+   "text": "pueden contribuir al trabajo futuro hacia redes que generalicen de forma robusta."
+  },
+  {
+   "id": "c000u0022",
+   "text": "1 INTRODUCCIÓN"
+  },
+  {
+   "id": "c000u0023",
+   "text": "El sistema de visión humano es robusto de maneras en que los sistemas de visión artificial existentes no lo son (Recht"
+  },
+  {
+   "id": "c000u0024",
+   "text": "et al., 2018; Azulay & Weiss, 2018). A diferencia de los clasificadores actuales de aprendizaje profundo (Krizhevsky et al., 2012;"
+  },
+  {
+   "id": "c000u0025",
+   "text": "He et al., 2015; Xie et al., 2016), el sistema de visión humano no se deja engañar por pequeños cambios en las"
+  },
+  {
+   "id": "c000u0026",
+   "text": "imágenes de consulta. Los humanos tampoco se confunden con muchas formas de corrupción, como nieve, desenfoque, pixelado"
+  },
+  {
+   "id": "c000u0027",
+   "text": "y combinaciones novedosas de estos. Incluso pueden lidiar con cambios abstractos en la estructura y el estilo."
+  },
+  {
+   "id": "c000u0028",
+   "text": "Lograr este tipo de robustez es un objetivo importante para la visión artificial y el aprendizaje automático. También"
+  },
+  {
+   "id": "c000u0029",
+   "text": "es esencial para crear sistemas de aprendizaje profundo que puedan desplegarse en aplicaciones críticas para la seguridad."
+  },
+  {
+   "id": "c000u0030",
+   "text": "La mayor parte del trabajo sobre robustez en los métodos de aprendizaje profundo para visión se ha centrado en los desafíos importantes"
+  },
+  {
+   "id": "c000u0031",
+   "text": "de la robustez frente a ejemplos adversarios (Szegedy et al., 2014; Carlini & Wagner, 2017; 2016), incógnitas desconocidas"
+  },
+  {
+   "id": "c000u0032",
+   "text": "(Hendrycks et al., 2019; Hendrycks & Gimpel, 2017b; Liu et al., 2018), y el envenenamiento de modelos o"
+  },
+  {
+   "id": "c000u0033",
+   "text": "de datos (Steinhardt et al., 2017; Hendrycks et al., 2018). En cambio, desarrollamos y validamos"
+  },
+  {
+   "id": "c000u0034",
+   "text": "conjuntos de datos para otras dos formas de robustez. Específicamente, presentamos el conjunto ImageNet-C para"
+  },
+  {
+   "id": "c000u0035",
+   "text": "robustez frente a corrupciones de entrada y el conjunto ImageNet-P para robustez frente a perturbaciones de entrada."
+  },
+  {
+   "id": "c000u0036",
+   "text": "Para crear ImageNet-C, introducimos un conjunto de 75 corrupciones visuales comunes y las aplicamos al"
+  },
+  {
+   "id": "c000u0037",
+   "text": "desafío de reconocimiento de objetos de ImageNet (Deng et al., 2009). Esperamos que esto sirva como un"
+  },
+  {
+   "id": "c000u0038",
+   "text": "conjunto de datos general para evaluar la robustez frente a corrupciones de imagen y evitar problemas metodológicos como"
+  },
+  {
+   "id": "c000u0039",
+   "text": "cambiar los objetivos a mitad de camino y la selección interesada de resultados. Evaluamos el rendimiento de los sistemas"
+  },
+  {
+   "id": "c000u0040",
+   "text": "actuales de aprendizaje profundo y mostramos que hay un amplio margen de mejora en ImageNet-C. También presentamos un"
+  },
+  {
+   "id": "c000u0041",
+   "text": "total de tres métodos y arquitecturas que mejoran la robustez frente a corrupciones sin perder precisión."
+  },
+  {
+   "id": "c000u0042",
+   "text": "Para crear ImageNet-P, introducimos un conjunto de imágenes de ImageNet perturbadas o ligeramente diferentes. Usando"
+  },
+  {
+   "id": "c000u0043",
+   "text": "las métricas que proponemos, medimos la estabilidad de las predicciones de la red sobre estas imágenes perturbadas."
+  },
+  {
+   "id": "c000u0044",
+   "text": "Aunque estas perturbaciones no son elegidas por un adversario, las redes existentes muestran"
+  },
+  {
+   "id": "c000u0045",
+   "text": "una inestabilidad sorprendente ante perturbaciones comunes. Luego demostramos que los enfoques que"
+  },
+  {
+   "id": "c000u0046",
+   "text": "mejoran la robustez frente a corrupciones también pueden mejorar la robustez frente a perturbaciones. Por ejemplo, algunas arquitecturas recientes"
+  },
+  {
+   "id": "c000u0047",
+   "text": "pueden mejorar mucho ambos tipos de robustez. Además, mostramos que la defensa de ejemplos adversarios"
+  },
+  {
+   "id": "c000u0048",
+   "text": "Logit Pairing `1 puede producir ganancias sustanciales de robustez frente a perturbaciones diversas y"
+  },
+  {
+   "id": "c000u0049",
+   "text": "comunes. Al definir y evaluar la robustez frente a perturbaciones y corrupciones, facilitamos"
+  },
+  {
+   "id": "c000u0050",
+   "text": "la investigación que podrán superar futuras redes que no dependan de correlaciones espurias"
+  },
+  {
+   "id": "c000u0051",
+   "text": "ni de pistas no esenciales para la clase del objeto."
+  },
+  {
+   "id": "c000u0052",
+   "text": "1arXiv:1903.12261v1  [cs.LG]  28 Mar 2019"
+  },
+  {
+   "id": "c000u0053",
+   "text": "Publicado como artículo de conferencia en ICLR 2019"
+  },
+  {
+   "id": "c000u0054",
+   "text": "2 TRABAJOS RELACIONADOS"
+  },
+  {
+   "id": "c000u0055",
+   "text": "Ejemplos adversarios. Una imagen adversaria es una imagen limpia perturbada por una pequeña distorsión"
+  },
+  {
+   "id": "c000u0056",
+   "text": "cuidadosamente diseñada para confundir a un clasificador. Estas distorsiones engañosas pueden a veces engañar a clasificadores de caja negra"
+  },
+  {
+   "id": "c000u0057",
+   "text": "(Kurakin et al., 2017). Se han desarrollado algoritmos que buscan las distorsiones aditivas más pequeñas"
+  },
+  {
+   "id": "c000u0058",
+   "text": "en el espacio RGB que son suficientes para confundir a un clasificador (Carlini et al., 2017). Así, las"
+  },
+  {
+   "id": "c000u0059",
+   "text": "distorsiones adversarias sirven como un tipo de análisis del peor caso para la robustez de las redes. Su popularidad"
+  },
+  {
+   "id": "c000u0060",
+   "text": "ha llevado a menudo a que la “robustez adversaria” se vuelva intercambiable con “robustez” en la literatura"
+  },
+  {
+   "id": "c000u0061",
+   "text": "(Bastani et al., 2016; Rauber et al., 2017). En la literatura, las nuevas defensas (Lu et al., 2017; Papernot"
+  },
+  {
+   "id": "c000u0062",
+   "text": "et al., 2017; Metzen et al., 2017; Hendrycks & Gimpel, 2017a) a menudo sucumben rápidamente ante nuevos"
+  },
+  {
+   "id": "c000u0063",
+   "text": "ataques (Evtimov et al., 2017; Carlini & Wagner, 2017; 2016), con algunas excepciones en perturbaciones"
+  },
+  {
+   "id": "c000u0064",
+   "text": "sobre imágenes pequeñas (Schott et al., 2018; Madry et al., 2018). Para algunos conjuntos de datos simples, la existencia"
+  },
+  {
+   "id": "c000u0065",
+   "text": "de cualquier error de clasificación garantiza la existencia de perturbaciones adversarias de tamaño O(d^−1/2), siendo d"
+  },
+  {
+   "id": "c000u0066",
+   "text": "la dimensionalidad de la entrada (Gilmer et al., 2018b). Para algunos modelos simples, la robustez adversaria requiere"
+  },
+  {
+   "id": "c000u0067",
+   "text": "un aumento en el tamaño del conjunto de entrenamiento que es polinómico en d (Schmidt et al., 2018). Gilmer et al. (2018a)"
+  },
+  {
+   "id": "c000u0068",
+   "text": "sugieren modificar el propio problema de la robustez adversaria para aumentar su aplicabilidad en el mundo real."
+  },
+  {
+   "id": "c000u0069",
+   "text": "Robustez en el habla. La investigación en reconocimiento de voz enfatiza la robustez frente a corrupciones comunes"
+  },
+  {
+   "id": "c000u0070",
+   "text": "más que frente a corrupciones adversarias del peor caso (Li et al., 2014; Mitra et al., 2017). Las corrupciones acústicas comunes"
+  },
+  {
+   "id": "c000u0071",
+   "text": "(p. ej., ruido de la calle, conversaciones de fondo, viento) reciben más atención que el audio adversario,"
+  },
+  {
+   "id": "c000u0072",
+   "text": "porque las corrupciones comunes están siempre presentes y no están resueltas. Existen varios conjuntos de datos populares"
+  },
+  {
+   "id": "c000u0073",
+   "text": "que contienen audio de prueba ruidoso (Hirsch & Pearce, 2000; Hirsch, 2007). La robustez en entornos ruidosos"
+  },
+  {
+   "id": "c000u0074",
+   "text": "requiere arquitecturas robustas, y algunas investigaciones encuentran que las redes convolucionales son más robustas que las totalmente"
+  },
+  {
+   "id": "c000u0075",
+   "text": "conectadas (Abdel-Hamid et al., 2013). Se ha logrado robustez adicional mediante técnicas de preprocesamiento como"
+  },
+  {
+   "id": "c000u0076",
+   "text": "estandarizar las estadísticas de la entrada (Liu et al., 1993; Torre"
+  },
+  {
+   "id": "c000u0077",
+   "text": "et al., 2005; Harvilla & Stern, 2012; Kim & Stern, 2016)."
+  },
+  {
+   "id": "c000u0078",
+   "text": "Estudios sobre la fragilidad de las ConvNet. Varios estudios demuestran la fragilidad de las redes convolucionales"
+  },
+  {
+   "id": "c000u0079",
+   "text": "ante corrupciones simples. Por ejemplo, Hosseini et al. (2017) aplican ruido impulsivo para romper la API de"
+  },
+  {
+   "id": "c000u0080",
+   "text": "Cloud Vision de Google. Usando ruido gaussiano y desenfoque, Dodge & Karam (2017b) demuestran la robustez superior"
+  },
+  {
+   "id": "c000u0081",
+   "text": "de la visión humana frente a las redes convolucionales, incluso después de que las redes se ajustan finamente con ruido gaussiano"
+  },
+  {
+   "id": "c000u0082",
+   "text": "o desenfoque. Geirhos et al. (2017) comparan redes con humanos en imágenes con ruido y deformadas elásticamente."
+  },
+  {
+   "id": "c000u0083",
+   "text": "Encuentran que el ajuste fino sobre corrupciones específicas no generaliza y que los patrones de error de clasificación"
+  },
+  {
+   "id": "c000u0084",
+   "text": "subyacentes a las predicciones de las redes y de los humanos no son similares. Temel et al. (2017; 2018);"
+  },
+  {
+   "id": "c000u0085",
+   "text": "Temel & AlRegib (2018) proponen diferentes conjuntos de datos corrompidos para el reconocimiento de objetos y señales de tránsito."
+  },
+  {
+   "id": "c000u0086",
+   "text": "Mejoras de robustez. Con el fin de reducir la fragilidad de los clasificadores, Vasiljevic et al. (2016) realizan ajuste fino"
+  },
+  {
+   "id": "c000u0087",
+   "text": "con imágenes desenfocadas. Encuentran que no basta con ajustar finamente a un solo tipo de desenfoque para generalizar a"
+  },
+  {
+   "id": "c000u0088",
+   "text": "otros desenfoques. Además, el ajuste fino con varios desenfoques puede reducir marginalmente el rendimiento. Zheng"
+  },
+  {
+   "id": "c000u0089",
+   "text": "et al. (2016) también encuentran que el ajuste fino con imágenes ruidosas puede causar subajuste, así que animan a que la"
+  },
+  {
+   "id": "c000u0090",
+   "text": "distribución softmax de la imagen ruidosa coincida con la softmax de la imagen limpia. Dodge & Karam (2017a) abordan el"
+  },
+  {
+   "id": "c000u0091",
+   "text": "subajuste mediante una mezcla de expertos específicos de corrupción, suponiendo que las corrupciones se conocen de antemano."
+  },
+  {
+   "id": "c000u0092",
+   "text": "3 CORRUPCIONES, PERTURBACIONES Y PERTURBACIONES ADVERSARIAS"
+  },
+  {
+   "id": "c000u0093",
+   "text": "Ahora definimos la robustez frente a corrupciones y perturbaciones y la distinguimos de la robustez frente a"
+  },
+  {
+   "id": "c000u0094",
+   "text": "perturbaciones adversarias. Para empezar, consideramos un clasificador f:X→Y entrenado con muestras de"
+  },
+  {
+   "id": "c000u0095",
+   "text": "una distribución D, un conjunto de funciones de corrupción C y un conjunto de funciones de perturbación E. Sea"
+  }
+ ]
+}

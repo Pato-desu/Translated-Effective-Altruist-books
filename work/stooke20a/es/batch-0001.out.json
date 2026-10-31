@@ -1,0 +1,636 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Responsive Safety in Reinforcement Learning by PID Lagrangian Methods"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Adam Stooke1 2Joshua Achiam1 2Pieter Abbeel1"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Los métodos lagrangianos son algoritmos de uso amplio"
+  },
+  {
+   "id": "c000u0005",
+   "text": "para la optimización con restricciones, pero su"
+  },
+  {
+   "id": "c000u0006",
+   "text": "dinámica de aprendizaje presenta oscilaciones y sobre-"
+  },
+  {
+   "id": "c000u0007",
+   "text": "impulsos que, al aplicarse al aprendizaje por refuerzo seguro,"
+  },
+  {
+   "id": "c000u0008",
+   "text": "provocan un comportamiento que viola las restricciones"
+  },
+  {
+   "id": "c000u0009",
+   "text": "durante el entrenamiento del agente. Abordamos esta limita-"
+  },
+  {
+   "id": "c000u0010",
+   "text": "ción proponiendo un método novedoso de actualización del multiplicador de Lagrange"
+  },
+  {
+   "id": "c000u0011",
+   "text": "que utiliza derivadas de la restric-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "ción. Adoptamos una perspectiva de control, en la que"
+  },
+  {
+   "id": "c000u0013",
+   "text": "la actualización tradicional del multiplicador de Lagrange"
+  },
+  {
+   "id": "c000u0014",
+   "text": "se comporta como control integral; nuestros términos introducen"
+  },
+  {
+   "id": "c000u0015",
+   "text": "control proporcional y derivativo, lo que logra una"
+  },
+  {
+   "id": "c000u0016",
+   "text": "dinámica de aprendizaje favorable mediante amortiguamiento y medidas"
+  },
+  {
+   "id": "c000u0017",
+   "text": "predictivas. Aplicamos nuestros métodos lagrangianos PID al"
+  },
+  {
+   "id": "c000u0018",
+   "text": "aprendizaje por refuerzo profundo, estableciendo un nuevo estado del arte en"
+  },
+  {
+   "id": "c000u0019",
+   "text": "Safety Gym, un banco de pruebas de RL seguro. Por último,"
+  },
+  {
+   "id": "c000u0020",
+   "text": "presentamos un método nuevo para facilitar el ajuste del"
+  },
+  {
+   "id": "c000u0021",
+   "text": "controlador al proporcionar invarianza a las escalas numéricas"
+  },
+  {
+   "id": "c000u0022",
+   "text": "relativas de la recompensa y del costo. Nuestros amplios"
+  },
+  {
+   "id": "c000u0023",
+   "text": "experimentos demuestran un mejor rendimiento y una mayor"
+  },
+  {
+   "id": "c000u0024",
+   "text": "robustez frente a los hiperparámetros, mientras que nuestros"
+  },
+  {
+   "id": "c000u0025",
+   "text": "algoritmos siguen siendo casi tan sencillos de derivar"
+  },
+  {
+   "id": "c000u0026",
+   "text": "e implementar como el enfoque lagrangiano"
+  },
+  {
+   "id": "c000u0027",
+   "text": "tradicional."
+  },
+  {
+   "id": "c000u0028",
+   "text": "1. Introducción"
+  },
+  {
+   "id": "c000u0029",
+   "text": "El aprendizaje por refuerzo ha resuelto tareas de decisión secuencial"
+  },
+  {
+   "id": "c000u0030",
+   "text": "de gran dificultad maximizando funciones de recompensa"
+  },
+  {
+   "id": "c000u0031",
+   "text": "mediante ensayo y error. Ejemplos recientes que usan aprendizaje profun-"
+  },
+  {
+   "id": "c000u0032",
+   "text": "do van desde la locomoción robótica (Schulman et al., 2015;"
+  },
+  {
+   "id": "c000u0033",
+   "text": "Gu et al., 2016; Schulman et al., 2017; Levine et al., 2016)"
+  },
+  {
+   "id": "c000u0034",
+   "text": "hasta videojuegos sofisticados (Mnih et al., 2013; Schulman"
+  },
+  {
+   "id": "c000u0035",
+   "text": "et al., 2017; OpenAI, 2018; Jaderberg et al., 2019). Mientras que"
+  },
+  {
+   "id": "c000u0036",
+   "text": "los errores durante el entrenamiento en estos dominios no tienen costo,"
+  },
+  {
+   "id": "c000u0037",
+   "text": "en algunos escenarios de aprendizaje es importante limitar la frecuencia de"
+  },
+  {
+   "id": "c000u0038",
+   "text": "resultados peligrosos. Un ejemplo sería el desgaste de"
+  },
+  {
+   "id": "c000u0039",
+   "text": "1University of California, Berkeley 2OpenAI. Correspondencia"
+  },
+  {
+   "id": "c000u0040",
+   "text": "a: Adam Stooke &lt;adam.stooke@berkeley.edu &gt;."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Actas de la 37.ª International Conference on Machine"
+  },
+  {
+   "id": "c000u0042",
+   "text": "Learning, Viena, Austria, PMLR 119, 2020. Copyright 2020 por"
+  },
+  {
+   "id": "c000u0043",
+   "text": "el/los autor(es). Sobre los componentes de un robot o su entorno. Puede que no sea"
+  },
+  {
+   "id": "c000u0044",
+   "text": "posible imponer tales límites prescribiendo restricciones en"
+  },
+  {
+   "id": "c000u0045",
+   "text": "el espacio de acciones o de estados directamente; en cambio, el comportamiento que evita riesgos"
+  },
+  {
+   "id": "c000u0046",
+   "text": "debe aprenderse. Para ello usamos el"
+  },
+  {
+   "id": "c000u0047",
+   "text": "conocido marco del proceso de decisión de Markov con restricciones"
+  },
+  {
+   "id": "c000u0048",
+   "text": "(CMDP) (Altman, 1999), que limita la acumu-"
+  },
+  {
+   "id": "c000u0049",
+   "text": "lación de una señal de “costo”, análoga a la recompensa."
+  },
+  {
+   "id": "c000u0050",
+   "text": "La política óptima es aquella que maximiza la recom-"
+  },
+  {
+   "id": "c000u0051",
+   "text": "pensa habitual cumpliendo la restricción de costo. En RL seguro el"
+  },
+  {
+   "id": "c000u0052",
+   "text": "agente debe evitar riesgos no solo al converger, sino también"
+  },
+  {
+   "id": "c000u0053",
+   "text": "durante la exploración y el aprendizaje."
+  },
+  {
+   "id": "c000u0054",
+   "text": "Los métodos lagrangianos son un enfoque clásico para resolver"
+  },
+  {
+   "id": "c000u0055",
+   "text": "problemas de optimización con restricciones. Por ejemplo, el problema con restricción de"
+  },
+  {
+   "id": "c000u0056",
+   "text": "igualdad sobre el vector real x:"
+  },
+  {
+   "id": "c000u0057",
+   "text": "mín"
+  },
+  {
+   "id": "c000u0058",
+   "text": "x f(x) s.a. g(x) = 0 (1)"
+  },
+  {
+   "id": "c000u0059",
+   "text": "se transforma en uno sin restricciones mediante la introducción"
+  },
+  {
+   "id": "c000u0060",
+   "text": "de una variable dual, el multiplicador de Lagrange λ, para formar el"
+  },
+  {
+   "id": "c000u0061",
+   "text": "lagrangiano L(x, λ) = f(x) + λg(x), que se usa para hallar"
+  },
+  {
+   "id": "c000u0062",
+   "text": "la solución como:"
+  },
+  {
+   "id": "c000u0063",
+   "text": "(x∗,λ∗) = argmax"
+  },
+  {
+   "id": "c000u0064",
+   "text": "λmin"
+  },
+  {
+   "id": "c000u0065",
+   "text": "xL(x,λ) (2)"
+  },
+  {
+   "id": "c000u0066",
+   "text": "Los algoritmos basados en gradiente actualizan iterativamente las variables primales y"
+  },
+  {
+   "id": "c000u0067",
+   "text": "duales:"
+  },
+  {
+   "id": "c000u0068",
+   "text": "−∇xL(x,λ) =−∇xf(x)−λ∇xg(x) (3)"
+  },
+  {
+   "id": "c000u0069",
+   "text": "∇λL(x,λ) =g(x) (4)"
+  },
+  {
+   "id": "c000u0070",
+   "text": "de modo que λ actúa como un coeficiente de penalización aprendido en el objetivo,"
+  },
+  {
+   "id": "c000u0071",
+   "text": "lo que finalmente conduce a una solución que cumple las restricciones (véase"
+  },
+  {
+   "id": "c000u0072",
+   "text": "p. ej., Bertsekas (2014)). El método del multiplicador de Lagrange"
+  },
+  {
+   "id": "c000u0073",
+   "text": "se adapta fácilmente al escenario de RL con restricciones (Altman,"
+  },
+  {
+   "id": "c000u0074",
+   "text": "1998; Geibel & Wysotzki, 2011) y se ha convertido en una línea base popular"
+  },
+  {
+   "id": "c000u0075",
+   "text": "en RL profundo (Achiam et al., 2017; Chow et al., 2019)"
+  },
+  {
+   "id": "c000u0076",
+   "text": "por su simplicidad y efectividad."
+  },
+  {
+   "id": "c000u0077",
+   "text": "Aunque se ha demostrado que convergen a políticas óptimas"
+  },
+  {
+   "id": "c000u0078",
+   "text": "que cumplen las restricciones (Tessler et al., 2018; Paternain"
+  },
+  {
+   "id": "c000u0079",
+   "text": "et al., 2019), una limitación de los métodos lagrangianos basados en gradiente"
+  },
+  {
+   "id": "c000u0080",
+   "text": "para RL seguro es que las iteraciones intermedias suelen violar las restric-"
+  },
+  {
+   "id": "c000u0081",
+   "text": "ciones. El sobreimpulso del costo y las oscilaciones son, de hecho, inherentes"
+  },
+  {
+   "id": "c000u0082",
+   "text": "a la dinámica de aprendizaje (Platt & Barr, 1988; Wah et al.,"
+  },
+  {
+   "id": "c000u0083",
+   "text": "2000), y observamos numerosos casos problemáticos en nuestros"
+  },
+  {
+   "id": "c000u0084",
+   "text": "propios experimentos. La Figura 1 (izquierda) muestra un ejemplo de un"
+  },
+  {
+   "id": "c000u0085",
+   "text": "Responsive Safety in RL by PID Lagrangian Methods"
+  },
+  {
+   "id": "c000u0086",
+   "text": "escenario de RL profundo, donde los valores del costo y del multiplicador oscilan"
+  },
+  {
+   "id": "c000u0087",
+   "text": "durante el entrenamiento. Nuestra idea clave respecto a esta"
+  },
+  {
+   "id": "c000u0088",
+   "text": "deficiencia es que la actualización tradicional del multiplicador de Lagrange"
+  },
+  {
+   "id": "c000u0089",
+   "text": "en (4) equivale a un control integral sobre la restricción. El"
+  },
+  {
+   "id": "c000u0090",
+   "text": "desfase de 90 grados entre las curvas es característico"
+  },
+  {
+   "id": "c000u0091",
+   "text": "de los controladores integrales mal ajustados."
+  },
+  {
+   "id": "c000u0092",
+   "text": "Nuestra contribución es ampliar el alcance de las posibles reglas de actualización del"
+  },
+  {
+   "id": "c000u0093",
+   "text": "multiplicador de Lagrange más allá de (4), al interpretar el conjunto del"
+  },
+  {
+   "id": "c000u0094",
+   "text": "algoritmo de aprendizaje como un sistema dinámico. En concreto,"
+  },
+  {
+   "id": "c000u0095",
+   "text": "empleamos los mecanismos más simples siguientes, el control proporcional y"
+  },
+  {
+   "id": "c000u0096",
+   "text": "derivativo, sobre λ, añadiendo términos correspondientes a"
+  },
+  {
+   "id": "c000u0097",
+   "text": "derivadas de la función de restricción en (4) (derivadas"
+  },
+  {
+   "id": "c000u0098",
+   "text": "respecto a la iteración de aprendizaje). Hasta donde sabemos, esta"
+  },
+  {
+   "id": "c000u0099",
+   "text": "es la primera vez que una regla de actualización ampliada se con-"
+  },
+  {
+   "id": "c000u0100",
+   "text": "sidera para un multiplicador de Lagrange aprendido. El control PID es"
+  },
+  {
+   "id": "c000u0101",
+   "text": "una mejora atractiva, como demuestra el hecho de que es"
+  },
+  {
+   "id": "c000u0102",
+   "text": "una de las técnicas de control más usadas y estudiadas"
+  },
+  {
+   "id": "c000u0103",
+   "text": "(Åström & Hägglund, 2006). El resultado es un mecanismo de seguridad más res-"
+  },
+  {
+   "id": "c000u0104",
+   "text": "ponsivo, como se muestra en la Figura 1 (derecha),"
+  },
+  {
+   "id": "c000u0105",
+   "text": "donde las oscilaciones del costo se han amortiguado, reduciendo"
+  },
+  {
+   "id": "c000u0106",
+   "text": "drásticamente las violaciones."
+  },
+  {
+   "id": "c000u0107",
+   "text": "Pasos del agente 1e7"
+  },
+  {
+   "id": "c000u0108",
+   "text": "240g(x)Δ ≈ 90∘ Lagrangiano tradicional"
+  },
+  {
+   "id": "c000u0109",
+   "text": "Pasos del agente 1e7"
+  },
+  {
+   "id": "c000u0110",
+   "text": "240g(x) Lagrangiano PID"
+  },
+  {
+   "id": "c000u0111",
+   "text": "λ"
+  },
+  {
+   "id": "c000u0112",
+   "text": "λ"
+  },
+  {
+   "id": "c000u0113",
+   "text": "Figura 1. Izquierda: el método lagrangiano tradicional presenta oscila-"
+  },
+  {
+   "id": "c000u0114",
+   "text": "ciones con un desfase de 90◦ entre la función de restricción y el"
+  },
+  {
+   "id": "c000u0115",
+   "text": "multiplicador de Lagrange, característico del control integral. Derecha: control PID"
+  },
+  {
+   "id": "c000u0116",
+   "text": "sobre el multiplicador de Lagrange amortigua las oscilaciones y respeta"
+  },
+  {
+   "id": "c000u0117",
+   "text": "las restricciones. Entorno: DOGGO BUTTON 1, límite de costo 200."
+  },
+  {
+   "id": "c000u0118",
+   "text": "Nuestras contribuciones en este artículo se resumen a continuación. Primero,"
+  },
+  {
+   "id": "c000u0119",
+   "text": "ofrecemos más contexto mediante trabajos relacionados y definicio-"
+  },
+  {
+   "id": "c000u0120",
+   "text": "nes preliminares. En la Sección 4 proponemos métodos de multiplicador de"
+  },
+  {
+   "id": "c000u0121",
+   "text": "Lagrange modificados y analizamos sus beneficios"
+  },
+  {
+   "id": "c000u0122",
+   "text": "en la dinámica de aprendizaje. A continuación, en la Sección 5, planteamos el RL con restric-"
+  },
+  {
+   "id": "c000u0123",
+   "text": "ciones como un sistema dinámico, con el multipli-"
+  },
+  {
+   "id": "c000u0124",
+   "text": "cador de Lagrange como entrada de control, al que aplicamos control PID como"
+  },
+  {
+   "id": "c000u0125",
+   "text": "un algoritmo nuevo. En la Sección 6 adaptamos un RL profundo líder"
+  },
+  {
+   "id": "c000u0126",
+   "text": "algoritmo, Proximal Policy Optimization (PPO) (Schulman"
+  },
+  {
+   "id": "c000u0127",
+   "text": "et al., 2017), con nuestros métodos, y logramos el estado del arte"
+  },
+  {
+   "id": "c000u0128",
+   "text": "en el rendimiento de la suite de entornos OpenAI Safety-Gym"
+  },
+  {
+   "id": "c000u0129",
+   "text": "(Ray et al., 2019). Por último, en la Sección 7 presentamos"
+  },
+  {
+   "id": "c000u0130",
+   "text": "otra técnica novedosa que facilita el ajuste al proporcio-"
+  },
+  {
+   "id": "c000u0131",
+   "text": "nar invarianza a las escalas numéricas relativas de las recompensas y de los"
+  },
+  {
+   "id": "c000u0132",
+   "text": "costos, y la demostramos en un conjunto adicional de experimentos."
+  },
+  {
+   "id": "c000u0133",
+   "text": "Nuestros amplios resultados empíricos muestran que nuestros algoritmos, que son intuitivos y sencillos de implementar, mejoran el rendimiento en costo"
+  },
+  {
+   "id": "c000u0134",
+   "text": "y promueven la robustez frente a hiperparámetros en un"
+  },
+  {
+   "id": "c000u0135",
+   "text": "entorno de RL profundo."
+  },
+  {
+   "id": "c000u0136",
+   "text": "2. Trabajos relacionados"
+  },
+  {
+   "id": "c000u0137",
+   "text": "RL profundo con restricciones. Las adaptaciones del método del multi-"
+  },
+  {
+   "id": "c000u0138",
+   "text": "plicador de Lagrange al escenario de RL actor-crítico han mostrado"
+  },
+  {
+   "id": "c000u0139",
+   "text": "converger a la solución óptima que cumple las restricciones"
+  },
+  {
+   "id": "c000u0140",
+   "text": "bajo ciertos supuestos (Tessler et al., 2018). Las demostraciones de conver-"
+  },
+  {
+   "id": "c000u0141",
+   "text": "gencia se han basado en actualizar el multiplicador más"
+  },
+  {
+   "id": "c000u0142",
+   "text": "lentamente que los parámetros de la política (Tessler et al., 2018; Pa-"
+  },
+  {
+   "id": "c000u0143",
+   "text": "ternain et al., 2019), lo que implica que pueden ocurrir muchas iteraciones de política"
+  },
+  {
+   "id": "c000u0144",
+   "text": "que violan las restricciones antes de que la penalización surta"
+  },
+  {
+   "id": "c000u0145",
+   "text": "pleno efecto."
+  },
+  {
+   "id": "c000u0146",
+   "text": "Varios trabajos recientes han buscado mejorar la satisfacción de restricciones"
+  },
+  {
+   "id": "c000u0147",
+   "text": "en RL frente al método lagrangiano, pero"
+  },
+  {
+   "id": "c000u0148",
+   "text": "tienden a añadir complejidad. Achiam et al. (2017) pre-"
+  },
+  {
+   "id": "c000u0149",
+   "text": "sentaron Constrained Policy Optimization (CPO), un algoritmo de búsqueda de políticas"
+  },
+  {
+   "id": "c000u0150",
+   "text": "con garantías de cumplimiento casi exacto de las restricciones en cada"
+  },
+  {
+   "id": "c000u0151",
+   "text": "iteración, basado en una nueva cota sobre el retorno esperado"
+  },
+  {
+   "id": "c000u0152",
+   "text": "de dos políticas cercanas. CPO incluye un paso de proyección"
+  },
+  {
+   "id": "c000u0153",
+   "text": "sobre los parámetros de la política, que en la práctica requiere"
+  },
+  {
+   "id": "c000u0154",
+   "text": "una búsqueda lineal con retroceso que consume mucho tiempo. Sin embargo, los algoritmos lagrangianos simples"
+  },
+  {
+   "id": "c000u0155",
+   "text": "basados en Lagrange rindieron igual o mejor en"
+  },
+  {
+   "id": "c000u0156",
+   "text": "una comparación empírica reciente en Safety Gym (Ray et al.,"
+  },
+  {
+   "id": "c000u0157",
+   "text": "2019). Los enfoques de RL seguro basados en funciones de"
+  },
+  {
+   "id": "c000u0158",
+   "text": "Lyapunov se han desarrollado en una serie de estudios (Chow et al.,"
+  }
+ ]
+}
