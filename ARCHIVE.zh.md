@@ -1435,3 +1435,59 @@
 | **bluefutures2023.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/bluefutures2023.pdf.txt) · [英语 TXT](English%2C%20Original/archive/bluefutures2023.pdf.txt) |
 | **H2_20SCP_20space.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/H2_20SCP_20space.pdf.txt) · [英语 TXT](English%2C%20Original/archive/H2_20SCP_20space.pdf.txt) |
 | **Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf.txt) · [英语 TXT](English%2C%20Original/archive/Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf.txt) |
+| **foods-09-00772** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/foods-09-00772.txt) · [英语 TXT](English%2C%20Original/archive/foods-09-00772.txt) |
+| **1688272539_workingwithcommunitiesinethiopiatopreventthespreadofmalaria** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272539_workingwithcommunitiesinethiopiatopreventthespreadofmalaria.txt) · [英语 TXT](English%2C%20Original/archive/1688272539_workingwithcommunitiesinethiopiatopreventthespreadofmalaria.txt) |
+| **1688272529_happyfeet3** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272529_happyfeet3.txt) · [英语 TXT](English%2C%20Original/archive/1688272529_happyfeet3.txt) |
+| **1688272494_successstorygrandround** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272494_successstorygrandround.txt) · [英语 TXT](English%2C%20Original/archive/1688272494_successstorygrandround.txt) |
+| **1688272515_successstorykabaroleregion** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272515_successstorykabaroleregion.txt) · [英语 TXT](English%2C%20Original/archive/1688272515_successstorykabaroleregion.txt) |
+| **1688272540_advocacybriefantenatalcareinethiopia** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272540_advocacybriefantenatalcareinethiopia.txt) · [英语 TXT](English%2C%20Original/archive/1688272540_advocacybriefantenatalcareinethiopia.txt) |
+| **1688272511_mapdlearningbriefedutainmentasavehicleformalariarelatedbehaviorchange** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272511_mapdlearningbriefedutainmentasavehicleformalariarelatedbehaviorchange.txt) · [英语 TXT](English%2C%20Original/archive/1688272511_mapdlearningbriefedutainmentasavehicleformalariarelatedbehaviorchange.txt) |
+| **1688272520_sustainingthedatatoactiontransitioninmozambique** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272520_sustainingthedatatoactiontransitioninmozambique.txt) · [英语 TXT](English%2C%20Original/archive/1688272520_sustainingthedatatoactiontransitioninmozambique.txt) |
+| **1688272534_positionstatementclimatechange** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272534_positionstatementclimatechange.txt) · [英语 TXT](English%2C%20Original/archive/1688272534_positionstatementclimatechange.txt) |
+| **1688272490_chadsmcresearchbrieffr** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272490_chadsmcresearchbrieffr.txt) · [英语 TXT](English%2C%20Original/archive/1688272490_chadsmcresearchbrieffr.txt) |
+| **1688272521_exploringtheimplementationofsmcinmozambiqueresults202020214** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272521_exploringtheimplementationofsmcinmozambiqueresults202020214.txt) · [英语 TXT](English%2C%20Original/archive/1688272521_exploringtheimplementationofsmcinmozambiqueresults202020214.txt) |
+| **1688272499_positionstatementclimatechangept** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272499_positionstatementclimatechangept.txt) · [英语 TXT](English%2C%20Original/archive/1688272499_positionstatementclimatechangept.txt) |
+| **1688272471_workingwithschoolsv3** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272471_workingwithschoolsv3.txt) · [英语 TXT](English%2C%20Original/archive/1688272471_workingwithschoolsv3.txt) |
+| **1688272473_acceleratingmalariaeliminationinnortherncambodiathroughearlydiagnosisandtreatment** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272473_acceleratingmalariaeliminationinnortherncambodiathroughearlydiagnosisandtreatment.txt) · [英语 TXT](English%2C%20Original/archive/1688272473_acceleratingmalariaeliminationinnortherncambodiathroughearlydiagnosisandtreatment.txt) |
+| **1688272523_advocacybrief_hss** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272523_advocacybrief_hss.txt) · [英语 TXT](English%2C%20Original/archive/1688272523_advocacybrief_hss.txt) |
+| **1688272498_escolas_pt** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272498_escolas_pt.txt) · [英语 TXT](English%2C%20Original/archive/1688272498_escolas_pt.txt) |
+| **1688272541_2022positionstatementvaccinesfr1** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272541_2022positionstatementvaccinesfr1.txt) · [英语 TXT](English%2C%20Original/archive/1688272541_2022positionstatementvaccinesfr1.txt) |
+| **1688272472_capacitystatementsurveillancefr** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272472_capacitystatementsurveillancefr.txt) · [英语 TXT](English%2C%20Original/archive/1688272472_capacitystatementsurveillancefr.txt) |
+| **1688272466_drugabusenigeria** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272466_drugabusenigeria.txt) · [英语 TXT](English%2C%20Original/archive/1688272466_drugabusenigeria.txt) |
+| **1688272488_pulseoximeterarticle** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688272488_pulseoximeterarticle.txt) · [英语 TXT](English%2C%20Original/archive/1688272488_pulseoximeterarticle.txt) |
+| **Cost-Effectiveness_20global.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/Cost-Effectiveness_20global.pdf.txt) · [英语 TXT](English%2C%20Original/archive/Cost-Effectiveness_20global.pdf.txt) |
+| **index** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/index.txt) · [英语 TXT](English%2C%20Original/archive/index.txt) |
+| **Bridging_Safety_and_RL.pdf** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/Bridging_Safety_and_RL.pdf.txt) · [英语 TXT](English%2C%20Original/archive/Bridging_Safety_and_RL.pdf.txt) |
+| **1806.05635** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1806.05635.txt) · [英语 TXT](English%2C%20Original/archive/1806.05635.txt) |
+| **1801.03583** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1801.03583.txt) · [英语 TXT](English%2C%20Original/archive/1801.03583.txt) |
+| **1907.11826** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1907.11826.txt) · [英语 TXT](English%2C%20Original/archive/1907.11826.txt) |
+| **2111.00585** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2111.00585.txt) · [英语 TXT](English%2C%20Original/archive/2111.00585.txt) |
+| **1906.02069** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1906.02069.txt) · [英语 TXT](English%2C%20Original/archive/1906.02069.txt) |
+| **2210.07424** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2210.07424.txt) · [英语 TXT](English%2C%20Original/archive/2210.07424.txt) |
+| **1704.06960** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1704.06960.txt) · [英语 TXT](English%2C%20Original/archive/1704.06960.txt) |
+| **2103.05247** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2103.05247.txt) · [英语 TXT](English%2C%20Original/archive/2103.05247.txt) |
+| **1806.09605** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1806.09605.txt) · [英语 TXT](English%2C%20Original/archive/1806.09605.txt) |
+| **2110.15191** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2110.15191.txt) · [英语 TXT](English%2C%20Original/archive/2110.15191.txt) |
+| **2209.09608** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2209.09608.txt) · [英语 TXT](English%2C%20Original/archive/2209.09608.txt) |
+| **1806.02027** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1806.02027.txt) · [英语 TXT](English%2C%20Original/archive/1806.02027.txt) |
+| **2208.02246** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2208.02246.txt) · [英语 TXT](English%2C%20Original/archive/2208.02246.txt) |
+| **2102.04999** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2102.04999.txt) · [英语 TXT](English%2C%20Original/archive/2102.04999.txt) |
+| **2106.01345** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2106.01345.txt) · [英语 TXT](English%2C%20Original/archive/2106.01345.txt) |
+| **1807.00553** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1807.00553.txt) · [英语 TXT](English%2C%20Original/archive/1807.00553.txt) |
+| **1911.09005** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1911.09005.txt) · [英语 TXT](English%2C%20Original/archive/1911.09005.txt) |
+| **2103.02886** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2103.02886.txt) · [英语 TXT](English%2C%20Original/archive/2103.02886.txt) |
+| **1912.01172** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1912.01172.txt) · [英语 TXT](English%2C%20Original/archive/1912.01172.txt) |
+| **2102.09430** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2102.09430.txt) · [英语 TXT](English%2C%20Original/archive/2102.09430.txt) |
+| **2102.13195** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2102.13195.txt) · [英语 TXT](English%2C%20Original/archive/2102.13195.txt) |
+| **2104.00677** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2104.00677.txt) · [英语 TXT](English%2C%20Original/archive/2104.00677.txt) |
+| **2101.01857** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2101.01857.txt) · [英语 TXT](English%2C%20Original/archive/2101.01857.txt) |
+| **2021.02.12.430858v1** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2021.02.12.430858v1.txt) · [英语 TXT](English%2C%20Original/archive/2021.02.12.430858v1.txt) |
+| **2112.05135** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2112.05135.txt) · [英语 TXT](English%2C%20Original/archive/2112.05135.txt) |
+| **2007.04973** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2007.04973.txt) · [英语 TXT](English%2C%20Original/archive/2007.04973.txt) |
+| **2106.10268** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2106.10268.txt) · [英语 TXT](English%2C%20Original/archive/2106.10268.txt) |
+| **2009.08319** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2009.08319.txt) · [英语 TXT](English%2C%20Original/archive/2009.08319.txt) |
+| **1910.07581** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1910.07581.txt) · [英语 TXT](English%2C%20Original/archive/1910.07581.txt) |
+| **1807.09341** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1807.09341.txt) · [英语 TXT](English%2C%20Original/archive/1807.09341.txt) |
+| **1902.11277** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1902.11277.txt) · [英语 TXT](English%2C%20Original/archive/1902.11277.txt) |
+| **2204.07705** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2204.07705.txt) · [英语 TXT](English%2C%20Original/archive/2204.07705.txt) |
+| **2004.07213** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/2004.07213.txt) · [英语 TXT](English%2C%20Original/archive/2004.07213.txt) |
