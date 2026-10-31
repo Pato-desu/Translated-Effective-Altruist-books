@@ -1,0 +1,588 @@
+{
+ "book": "iccv19-brm",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Bayesian Relational Memory for Semantic Visual Navigation"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Yi Wu† ¶Yuxin Wu‡Aviv Tamar§Stuart Russell†Georgia Gkioxari‡Yuandong Tian‡"
+  },
+  {
+   "id": "c000u0003",
+   "text": "†UC Berkeley‡Facebook AI Research§Technion¶OpenAI"
+  },
+  {
+   "id": "c000u0004",
+   "text": "†fjxwuyi,russell g@cs.berkeley.edu‡fyuxinwu,gkioxari,yuandong g@fb.com§avivt@technion.ac.il"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0006",
+   "text": "We introduce a new memory architecture, Bayesian Re-"
+  },
+  {
+   "id": "c000u0007",
+   "text": "lational Memory (BRM), to improve the generalization abil-"
+  },
+  {
+   "id": "c000u0008",
+   "text": "ity for semantic visual navigation agents in unseen environ-"
+  },
+  {
+   "id": "c000u0009",
+   "text": "ments, where an agent is given a semantic target to navi-"
+  },
+  {
+   "id": "c000u0010",
+   "text": "gate towards. BRM takes the form of a probabilistic rela-"
+  },
+  {
+   "id": "c000u0011",
+   "text": "tion graph over semantic entities (e.g., room types), which"
+  },
+  {
+   "id": "c000u0012",
+   "text": "allows (1) capturing the layout prior from training environ-"
+  },
+  {
+   "id": "c000u0013",
+   "text": "ments, i.e., prior knowledge , (2) estimating posterior layout"
+  },
+  {
+   "id": "c000u0014",
+   "text": "at test time, i.e., memory update , and (3) efﬁcient planning"
+  },
+  {
+   "id": "c000u0015",
+   "text": "for navigation, altogether. We develop a BRM agent consist-"
+  },
+  {
+   "id": "c000u0016",
+   "text": "ing of a BRM module for producing sub-goals and a goal-"
+  },
+  {
+   "id": "c000u0017",
+   "text": "conditioned locomotion module for control. When testing"
+  },
+  {
+   "id": "c000u0018",
+   "text": "in unseen environments, the BRM agent outperforms base-"
+  },
+  {
+   "id": "c000u0019",
+   "text": "lines that do not explicitly utilize the probabilistic relational"
+  },
+  {
+   "id": "c000u0020",
+   "text": "memory structure."
+  },
+  {
+   "id": "c000u0021",
+   "text": "1. Introduction"
+  },
+  {
+   "id": "c000u0022",
+   "text": "Memory is a crucial component for intelligent agents"
+  },
+  {
+   "id": "c000u0023",
+   "text": "to gain extensive reasoning abilities over a long horizon."
+  },
+  {
+   "id": "c000u0024",
+   "text": "One such challenge is visual navigation, where an agent is"
+  },
+  {
+   "id": "c000u0025",
+   "text": "placed to an environment with unknown layouts and room"
+  },
+  {
+   "id": "c000u0026",
+   "text": "connectivity, acts on visual signal perceived from its sur-"
+  },
+  {
+   "id": "c000u0027",
+   "text": "rounding, explores and reaches a goal position efﬁciently."
+  },
+  {
+   "id": "c000u0028",
+   "text": "Due to partial observability, the agent must memorize its"
+  },
+  {
+   "id": "c000u0029",
+   "text": "past experiences and react accordingly. Hence, deep learn-"
+  },
+  {
+   "id": "c000u0030",
+   "text": "ing (DL) models for visual navigation often encodes mem-"
+  },
+  {
+   "id": "c000u0031",
+   "text": "ory structures in its design. LSTM is initially used to as"
+  },
+  {
+   "id": "c000u0032",
+   "text": "general-purpose implicit memory [36, 35, 10]. Recently, to"
+  },
+  {
+   "id": "c000u0033",
+   "text": "improve the performance, explicit and navigation-speciﬁc"
+  },
+  {
+   "id": "c000u0034",
+   "text": "structural memory are used [42, 24, 46, 25]."
+  },
+  {
+   "id": "c000u0035",
+   "text": "Two categories exist for navigation-speciﬁc memory:"
+  },
+  {
+   "id": "c000u0036",
+   "text": "the spatial memory [42, 24] and topological memory [25,"
+  },
+  {
+   "id": "c000u0037",
+   "text": "46]. The core idea of spatial memory is to extend the"
+  },
+  {
+   "id": "c000u0038",
+   "text": "1-dimensional memory in LSTM to a 2-dimensional ma-"
+  },
+  {
+   "id": "c000u0039",
+   "text": "trix that represents the spatial structure of the environment,"
+  },
+  {
+   "id": "c000u0040",
+   "text": "where a particular entry in the matrix corresponds to a 2D"
+  },
+  {
+   "id": "c000u0041",
+   "text": "location/region in the environment. Due to its regular struc-"
+  },
+  {
+   "id": "c000u0042",
+   "text": "ture, value iteration [50] can be applied directly for effective"
+  },
+  {
+   "id": "c000u0043",
+   "text": "planning over the memory matrix.However, planning on such spatial memory can be com-"
+  },
+  {
+   "id": "c000u0044",
+   "text": "putationally expensive for environments with large rooms."
+  },
+  {
+   "id": "c000u0045",
+   "text": "To navigate, precise localization of an agent is often not"
+  },
+  {
+   "id": "c000u0046",
+   "text": "unnecessary. Extensive psychological evidences [46] also"
+  },
+  {
+   "id": "c000u0047",
+   "text": "show that animals do not rely strongly on metric repre-"
+  },
+  {
+   "id": "c000u0048",
+   "text": "sentations [54, 22]. Instead, humans primarily depend on"
+  },
+  {
+   "id": "c000u0049",
+   "text": "a landmark-based navigation strategy, which can be sup-"
+  },
+  {
+   "id": "c000u0050",
+   "text": "ported by qualitative topological knowledge of the environ-"
+  },
+  {
+   "id": "c000u0051",
+   "text": "ment [22]. Therefore, it is reasonable to represent the mem-"
+  },
+  {
+   "id": "c000u0052",
+   "text": "ory as a topological graph where the vertices are landmarks"
+  },
+  {
+   "id": "c000u0053",
+   "text": "in the environment and edges denote short-term reachabil-"
+  },
+  {
+   "id": "c000u0054",
+   "text": "ity between landmarks. During navigation, a localization"
+  },
+  {
+   "id": "c000u0055",
+   "text": "network is trained to identify the position of the agent and"
+  },
+  {
+   "id": "c000u0056",
+   "text": "the goal w.r.t. the landmarks in the memory and an efﬁcient"
+  },
+  {
+   "id": "c000u0057",
+   "text": "graph search can be used for long-term planning."
+  },
+  {
+   "id": "c000u0058",
+   "text": "However, still human navigation shows superior gen-"
+  },
+  {
+   "id": "c000u0059",
+   "text": "eralization performance which cannot be explained by ei-"
+  },
+  {
+   "id": "c000u0060",
+   "text": "ther spatial or topological memory. For example, ﬁrst-time"
+  },
+  {
+   "id": "c000u0061",
+   "text": "home visitors naturally move towards the kitchen (rather"
+  },
+  {
+   "id": "c000u0062",
+   "text": "than outdoor or toilet) to get a plate; from kitchen to bed-"
+  },
+  {
+   "id": "c000u0063",
+   "text": "room, they know that living room may be an intermedi-"
+  },
+  {
+   "id": "c000u0064",
+   "text": "ate waypoint. Although visually different, such semantic"
+  },
+  {
+   "id": "c000u0065",
+   "text": "knowledge , i.e., the “close-by” relations over semantic en-"
+  },
+  {
+   "id": "c000u0066",
+   "text": "tities, are naturally shared across environments and can be"
+  },
+  {
+   "id": "c000u0067",
+   "text": "learned from previous experience to guide future naviga-"
+  },
+  {
+   "id": "c000u0068",
+   "text": "tion. In comparison, existing approaches of topological"
+  },
+  {
+   "id": "c000u0069",
+   "text": "memory assume pre-exploration experiences of the envi-"
+  },
+  {
+   "id": "c000u0070",
+   "text": "ronment before navigation starts [25, 46], provide no mem-"
+  },
+  {
+   "id": "c000u0071",
+   "text": "ory updating operations, and cannot incorporate the prior"
+  },
+  {
+   "id": "c000u0072",
+   "text": "knowledge of scene layouts and conﬁgurations from previ-"
+  },
+  {
+   "id": "c000u0073",
+   "text": "ously seen environments."
+  },
+  {
+   "id": "c000u0074",
+   "text": "In this work, we propose a new memory design for visual"
+  },
+  {
+   "id": "c000u0075",
+   "text": "navigation, Bayesian Relational Memory (BRM), which (1)"
+  },
+  {
+   "id": "c000u0076",
+   "text": "captures the prior knowledge of scene layouts from training"
+  },
+  {
+   "id": "c000u0077",
+   "text": "environments and (2) allows both efﬁcient planning and up-"
+  },
+  {
+   "id": "c000u0078",
+   "text": "dating during test-time exploration. BRM can be viewed"
+  },
+  {
+   "id": "c000u0079",
+   "text": "as a probabilistic version of a topological memory with se-"
+  },
+  {
+   "id": "c000u0080",
+   "text": "mantic abstractions: each node in BRM denotes a semantic"
+  },
+  {
+   "id": "c000u0081",
+   "text": "concept (e.g., object category, room type, etc), which can"
+  },
+  {
+   "id": "c000u0082",
+   "text": "be detected via a neural detector, and each edge denotes the"
+  },
+  {
+   "id": "c000u0083",
+   "text": "relation between two concepts. In each environment, a sin-"
+  },
+  {
+   "id": "c000u0084",
+   "text": "gle relation may be present or not. For each relation (edge),"
+  },
+  {
+   "id": "c000u0085",
+   "text": "we can average its existences over all training environments"
+  },
+  {
+   "id": "c000u0086",
+   "text": "Sub-goal:"
+  },
+  {
+   "id": "c000u0087",
+   "text": "“living room ”"
+  },
+  {
+   "id": "c000u0088",
+   "text": "Goal: “ kitchen ”"
+  },
+  {
+   "id": "c000u0089",
+   "text": "sub-goal:"
+  },
+  {
+   "id": "c000u0090",
+   "text": "“living room ”relational"
+  },
+  {
+   "id": "c000u0091",
+   "text": "memory (plan) kitchen"
+  },
+  {
+   "id": "c000u0092",
+   "text": "outdoorliving roomdining room"
+  },
+  {
+   "id": "c000u0093",
+   "text": "memory updated"
+  },
+  {
+   "id": "c000u0094",
+   "text": "(write & re -plan)kitchen"
+  },
+  {
+   "id": "c000u0095",
+   "text": "outdoorliving roomdining room"
+  },
+  {
+   "id": "c000u0096",
+   "text": "Successsub-goal:"
+  },
+  {
+   "id": "c000u0097",
+   "text": "“dining room ”…Figure 1. A demonstration of our task and method. The agent perceives visual signals and needs to ﬁnd the kitchen, which cannot be seen"
+  },
+  {
+   "id": "c000u0098",
+   "text": "from outside (leftmost). So the agent plans in its memory and conclude that it may ﬁrst ﬁnd a likely intermediate waypoint, i.e., living"
+  },
+  {
+   "id": "c000u0099",
+   "text": "room. Then the agent repeatedly updates its belief of the environment layout, re-plans accordingly and reaches the kitchen in the end."
+  },
+  {
+   "id": "c000u0100",
+   "text": "and learn an existence probability to denote the prior knowl-"
+  },
+  {
+   "id": "c000u0101",
+   "text": "edge between two semantic concepts. During exploration"
+  },
+  {
+   "id": "c000u0102",
+   "text": "at test time, we can incrementally observe the existences"
+  },
+  {
+   "id": "c000u0103",
+   "text": "of relations within that particular test environment. There-"
+  },
+  {
+   "id": "c000u0104",
+   "text": "fore, we can use these environment speciﬁc observations"
+  },
+  {
+   "id": "c000u0105",
+   "text": "to update the probability of those relations in the memory"
+  },
+  {
+   "id": "c000u0106",
+   "text": "via the Bayes rule to derive the posterior knowledge . Ad-"
+  },
+  {
+   "id": "c000u0107",
+   "text": "ditionally, we train a semantic-goal-conditioned LSTM lo-"
+  },
+  {
+   "id": "c000u0108",
+   "text": "comotion policy for control via deep reinforcement learning"
+  },
+  {
+   "id": "c000u0109",
+   "text": "(DRL), and by planning on the relation graph with posterior"
+  },
+  {
+   "id": "c000u0110",
+   "text": "probabilities, the agent picks the next semantic sub-goal to"
+  },
+  {
+   "id": "c000u0111",
+   "text": "navigate towards."
+  },
+  {
+   "id": "c000u0112",
+   "text": "We evaluate our BRM method in a semantic visual nav-"
+  },
+  {
+   "id": "c000u0113",
+   "text": "igation task on top of the House3D environment [58, 10],"
+  },
+  {
+   "id": "c000u0114",
+   "text": "which provides a diverse set of objects, textures and human-"
+  },
+  {
+   "id": "c000u0115",
+   "text": "designed indoor scenes. The semantic scenes and entities"
+  },
+  {
+   "id": "c000u0116",
+   "text": "in House3D are fully labeled (with noise), which are natu-"
+  },
+  {
+   "id": "c000u0117",
+   "text": "ral for our BRM model. In the navigation task, the agent"
+  },
+  {
+   "id": "c000u0118",
+   "text": "observes ﬁrst-person visual signals and needs to navigate"
+  },
+  {
+   "id": "c000u0119",
+   "text": "towards a particular room type. We utilize the room types"
+  },
+  {
+   "id": "c000u0120",
+   "text": "as the semantic concepts (nodes) in BRM and the ”close-"
+  },
+  {
+   "id": "c000u0121",
+   "text": "by” relations as the edges. We evaluate on unseen envi-"
+  },
+  {
+   "id": "c000u0122",
+   "text": "ronments with random initial locations and compare our"
+  },
+  {
+   "id": "c000u0123",
+   "text": "learned model against other DRL-based approaches with-"
+  },
+  {
+   "id": "c000u0124",
+   "text": "out the BRM representation. Experimental results show that"
+  },
+  {
+   "id": "c000u0125",
+   "text": "the agent equipped with BRM can achieve the semantic goal"
+  },
+  {
+   "id": "c000u0126",
+   "text": "with higher success rates and fewer navigation steps."
+  },
+  {
+   "id": "c000u0127",
+   "text": "Our contributions are as follows: (1) we proposed a"
+  },
+  {
+   "id": "c000u0128",
+   "text": "new memory representation, Bayesian Relational Memory"
+  },
+  {
+   "id": "c000u0129",
+   "text": "(BRM), in the form of probabilistic relation graphs over"
+  },
+  {
+   "id": "c000u0130",
+   "text": "semantic concepts; (2) BRM is capable of encoding prior"
+  },
+  {
+   "id": "c000u0131",
+   "text": "knowledge over training environments as well as efﬁcient"
+  },
+  {
+   "id": "c000u0132",
+   "text": "planning and updating at test time; (3) by integrating BRM"
+  },
+  {
+   "id": "c000u0133",
+   "text": "into a DRL locomotion policy, we show that the generaliza-"
+  },
+  {
+   "id": "c000u0134",
+   "text": "tion performances can be signiﬁcantly improved."
+  },
+  {
+   "id": "c000u0135",
+   "text": "2. Related Work"
+  },
+  {
+   "id": "c000u0136",
+   "text": "Navigation is one of the most fundamental problems in"
+  },
+  {
+   "id": "c000u0137",
+   "text": "mobile robotics. Traditional approaches (like SLAM) buildmetric maps via sensory signals, which is subsequently"
+  },
+  {
+   "id": "c000u0138",
+   "text": "used for planning [17, 4, 51, 16]. More recently, thanks to"
+  },
+  {
+   "id": "c000u0139",
+   "text": "the advances of deep learning, end-to-end approaches have"
+  },
+  {
+   "id": "c000u0140",
+   "text": "been applied to tackle navigation in various domains, such"
+  },
+  {
+   "id": "c000u0141",
+   "text": "as mazes [36, 27], indoor scenes [63, 5, 48, 37, 30], au-"
+  },
+  {
+   "id": "c000u0142",
+   "text": "tonomous driving [7, 59, 13], and Google street view [35]."
+  },
+  {
+   "id": "c000u0143",
+   "text": "There are also nice summaries of recent progresses [2, 37]."
+  },
+  {
+   "id": "c000u0144",
+   "text": "We focus on indoor navigation scenario with House3D envi-"
+  },
+  {
+   "id": "c000u0145",
+   "text": "ronment [58] which contains real-world-consistent relations"
+  }
+ ]
+}

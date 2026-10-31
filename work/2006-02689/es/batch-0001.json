@@ -1,0 +1,580 @@
+{
+ "book": "2006-02689",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Solving Hard AI Planning Instances Using Curriculum-Driven Deep"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Reinforcement Learning"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Dieqiao Feng ,Carla P. Gomes and Bart Selman"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Department of Computer Science"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Cornell University"
+  },
+  {
+   "id": "c000u0006",
+   "text": "fdqfeng, gomes, selman g@cs.cornell.edu"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Despite signiﬁcant progress in general AI plan-"
+  },
+  {
+   "id": "c000u0009",
+   "text": "ning, certain domains remain out of reach of cur-"
+  },
+  {
+   "id": "c000u0010",
+   "text": "rent AI planning systems. Sokoban is a PSPACE-"
+  },
+  {
+   "id": "c000u0011",
+   "text": "complete planning task and represents one of the"
+  },
+  {
+   "id": "c000u0012",
+   "text": "hardest domains for current AI planners. Even"
+  },
+  {
+   "id": "c000u0013",
+   "text": "domain-speciﬁc specialized search methods fail"
+  },
+  {
+   "id": "c000u0014",
+   "text": "quickly due to the exponential search complexity"
+  },
+  {
+   "id": "c000u0015",
+   "text": "on hard instances. Our approach based on deep re-"
+  },
+  {
+   "id": "c000u0016",
+   "text": "inforcement learning augmented with a curriculum-"
+  },
+  {
+   "id": "c000u0017",
+   "text": "driven method is the ﬁrst one to solve hard in-"
+  },
+  {
+   "id": "c000u0018",
+   "text": "stances within one day of training while other mod-"
+  },
+  {
+   "id": "c000u0019",
+   "text": "ern solvers cannot solve these instances within"
+  },
+  {
+   "id": "c000u0020",
+   "text": "any reasonable time limit. In contrast to prior"
+  },
+  {
+   "id": "c000u0021",
+   "text": "efforts, which use carefully handcrafted pruning"
+  },
+  {
+   "id": "c000u0022",
+   "text": "techniques, our approach automatically uncovers"
+  },
+  {
+   "id": "c000u0023",
+   "text": "domain structure. Our results reveal that deep RL"
+  },
+  {
+   "id": "c000u0024",
+   "text": "provides a promising framework for solving previ-"
+  },
+  {
+   "id": "c000u0025",
+   "text": "ously unsolved AI planning problems, provided a"
+  },
+  {
+   "id": "c000u0026",
+   "text": "proper training curriculum can be devised."
+  },
+  {
+   "id": "c000u0027",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0028",
+   "text": "Deterministic, fully observable planning is a key domain for"
+  },
+  {
+   "id": "c000u0029",
+   "text": "artiﬁcial intelligence. In its full generality, AI planning en-"
+  },
+  {
+   "id": "c000u0030",
+   "text": "compasses general theorem proving, where proofs can be"
+  },
+  {
+   "id": "c000u0031",
+   "text": "viewed as plans leading from a set of basic axioms to the"
+  },
+  {
+   "id": "c000u0032",
+   "text": "theorems to be proved. Planning is well known to be a"
+  },
+  {
+   "id": "c000u0033",
+   "text": "very challenging computational problem: ﬁnding proofs in"
+  },
+  {
+   "id": "c000u0034",
+   "text": "a strong ﬁrst-order mathematical theory which encodes basic"
+  },
+  {
+   "id": "c000u0035",
+   "text": "arithmetic is undecidable [G¨odel, 1931 ]and plan-existence"
+  },
+  {
+   "id": "c000u0036",
+   "text": "is PSPACE-complete for propositional STRIPS planning"
+  },
+  {
+   "id": "c000u0037",
+   "text": "[Bylander, 1994 ]. Domain-independent planners, such as"
+  },
+  {
+   "id": "c000u0038",
+   "text": "BLACKBOX [Kautz and Selman, 1998 ], IPP [Koehler et al. ,"
+  },
+  {
+   "id": "c000u0039",
+   "text": "1997 ], and FF [Hoffmann, 2001 ]among many others, were"
+  },
+  {
+   "id": "c000u0040",
+   "text": "built for solving general planning tasks given by an initial"
+  },
+  {
+   "id": "c000u0041",
+   "text": "state, goal state, and a set of plan operators [Vallati et al. ,"
+  },
+  {
+   "id": "c000u0042",
+   "text": "2015 ]. Though these planners have greatly enlarged the set"
+  },
+  {
+   "id": "c000u0043",
+   "text": "of feasible planning tasks, one major shortcoming of these"
+  },
+  {
+   "id": "c000u0044",
+   "text": "planning systems is that they may do well on one problem"
+  },
+  {
+   "id": "c000u0045",
+   "text": "domain but poorly on another, which has prevented a wider"
+  },
+  {
+   "id": "c000u0046",
+   "text": "use of AI planning systems. This situation is in contrast to"
+  },
+  {
+   "id": "c000u0047",
+   "text": "the development of SAT/SMT solvers, which also tackle a"
+  },
+  {
+   "id": "c000u0048",
+   "text": "combinatorial search task, but have found wide applicabilityin, for example, hardware and software veriﬁcation [J¨arvisalo"
+  },
+  {
+   "id": "c000u0049",
+   "text": "et al. , 2012 ]. An alternative approach to general AI plan-"
+  },
+  {
+   "id": "c000u0050",
+   "text": "ning is to develop domain-specialized solvers, e.g., Soko-"
+  },
+  {
+   "id": "c000u0051",
+   "text": "lution for solving Sokoban planning problems, as discussed"
+  },
+  {
+   "id": "c000u0052",
+   "text": "below. The specialized solvers utilize handcrafted domain-"
+  },
+  {
+   "id": "c000u0053",
+   "text": "speciﬁc knowledge to prune the search space. Clearly, an"
+  },
+  {
+   "id": "c000u0054",
+   "text": "effective domain-independent approach is preferable. Our"
+  },
+  {
+   "id": "c000u0055",
+   "text": "learning framework presented here provides a path towards"
+  },
+  {
+   "id": "c000u0056",
+   "text": "such domain independence. In particular, we will use a ma-"
+  },
+  {
+   "id": "c000u0057",
+   "text": "chine learning framework to automatically uncover domain-"
+  },
+  {
+   "id": "c000u0058",
+   "text": "speciﬁc problem structure during the solution process."
+  },
+  {
+   "id": "c000u0059",
+   "text": "Recent advances in the deep learning community inspired"
+  },
+  {
+   "id": "c000u0060",
+   "text": "methods of augmenting search with deep neural networks us-"
+  },
+  {
+   "id": "c000u0061",
+   "text": "ing deep reinforcement learning (RL). In the game domain,"
+  },
+  {
+   "id": "c000u0062",
+   "text": "AlphaGo [Silver et al. , 2016 ]as the ﬁrst Go program to beat"
+  },
+  {
+   "id": "c000u0063",
+   "text": "professional players in 2016 and its more general and newest"
+  },
+  {
+   "id": "c000u0064",
+   "text": "version AlphaZero [Silver et al. , 2017 ]achieved a higher"
+  },
+  {
+   "id": "c000u0065",
+   "text": "Elo rating and dominated the state-of-the-art Chess program"
+  },
+  {
+   "id": "c000u0066",
+   "text": "Stockﬁsh. One key question about the success of deep RL"
+  },
+  {
+   "id": "c000u0067",
+   "text": "in these combinatorial (logical) domains is whether the game"
+  },
+  {
+   "id": "c000u0068",
+   "text": "setting is a required component for success. RL requires a re-"
+  },
+  {
+   "id": "c000u0069",
+   "text": "ward signal. In a game setting, this signal comes from the ul-"
+  },
+  {
+   "id": "c000u0070",
+   "text": "timate win/loss result from playout. For a game, we can train"
+  },
+  {
+   "id": "c000u0071",
+   "text": "the deep nets in a self-play approach. In such an approach,"
+  },
+  {
+   "id": "c000u0072",
+   "text": "the initial deep net starts off playing at a very low level (es-"
+  },
+  {
+   "id": "c000u0073",
+   "text": "sentially random play). But in self-play against an equally"
+  },
+  {
+   "id": "c000u0074",
+   "text": "weak player (using a copy of the trained network), the system"
+  },
+  {
+   "id": "c000u0075",
+   "text": "will see a mixture of wins and losses and thus gets a useful"
+  },
+  {
+   "id": "c000u0076",
+   "text": "reward signal about the utility of states. The system can then"
+  },
+  {
+   "id": "c000u0077",
+   "text": "slowly improve its level of play through repeated rounds of"
+  },
+  {
+   "id": "c000u0078",
+   "text": "self-play."
+  },
+  {
+   "id": "c000u0079",
+   "text": "The core challenge in a single-agent setting, such as AI"
+  },
+  {
+   "id": "c000u0080",
+   "text": "planning, where we want to solve unsolved problem instances"
+  },
+  {
+   "id": "c000u0081",
+   "text": "is:how do we get any positive reward signal during training?"
+  },
+  {
+   "id": "c000u0082",
+   "text": "This is because a positive feedback signal would require a"
+  },
+  {
+   "id": "c000u0083",
+   "text": "valid plan to the goal but that is exactly what we are look-"
+  },
+  {
+   "id": "c000u0084",
+   "text": "ing for. In fact, the problem instances we will solve here re-"
+  },
+  {
+   "id": "c000u0085",
+   "text": "quire very subtle chains of several dozens to even hundreds"
+  },
+  {
+   "id": "c000u0086",
+   "text": "of steps. A random exploration will never “accidentally” en-"
+  },
+  {
+   "id": "c000u0087",
+   "text": "counter a successful chain. Our solution is to devise a series"
+  },
+  {
+   "id": "c000u0088",
+   "text": "of training instances (a “curriculum”) that slowly builds up to"
+  },
+  {
+   "id": "c000u0089",
+   "text": "the full, previously unsolved problem instance. We will see"
+  },
+  {
+   "id": "c000u0090",
+   "text": "below how such an approach is general and surprisingly ef-"
+  },
+  {
+   "id": "c000u0091",
+   "text": "fective. Curriculum based training has earlier been proposedarXiv:2006.02689v1  [cs.AI]  4 Jun 2020"
+  },
+  {
+   "id": "c000u0092",
+   "text": "in[Bengio et al. , 2009 ]as a strategy for partitioning training"
+  },
+  {
+   "id": "c000u0093",
+   "text": "data for incremental training of hard concepts. A novel aspect"
+  },
+  {
+   "id": "c000u0094",
+   "text": "of our setting is that at each level of our curriculum training,"
+  },
+  {
+   "id": "c000u0095",
+   "text": "we use what was learned at the previous level to obtain new"
+  },
+  {
+   "id": "c000u0096",
+   "text": "training data to reach the next level."
+  },
+  {
+   "id": "c000u0097",
+   "text": "Given the PSPACE-completeness of many interesting plan-"
+  },
+  {
+   "id": "c000u0098",
+   "text": "ning tasks, it is widely assumed (unless P = PSPACE) that de-"
+  },
+  {
+   "id": "c000u0099",
+   "text": "veloping a solver capable of solving effectively any arbitrary"
+  },
+  {
+   "id": "c000u0100",
+   "text": "instance is infeasible. Moreover, due to the signiﬁcant over-"
+  },
+  {
+   "id": "c000u0101",
+   "text": "head of training deep neural networks, we do not aim to com-"
+  },
+  {
+   "id": "c000u0102",
+   "text": "pete on running time with ﬁnely tuned specialized solvers on"
+  },
+  {
+   "id": "c000u0103",
+   "text": "small problem instances. In this work, we therefore focus on"
+  },
+  {
+   "id": "c000u0104",
+   "text": "planning instances that are right beyond the reach of current"
+  },
+  {
+   "id": "c000u0105",
+   "text": "state-of-the-art specialized solvers. We will show for the ﬁrst"
+  },
+  {
+   "id": "c000u0106",
+   "text": "time how such instances can be tackled successfully within a"
+  },
+  {
+   "id": "c000u0107",
+   "text": "deep RL framework. Speciﬁcally, we will show AI planning"
+  },
+  {
+   "id": "c000u0108",
+   "text": "instances on which our deep learning strategy outperforms"
+  },
+  {
+   "id": "c000u0109",
+   "text": "the best previous combinatorial search methods. We will also"
+  },
+  {
+   "id": "c000u0110",
+   "text": "provide insights about what problem structure deep nets cap-"
+  },
+  {
+   "id": "c000u0111",
+   "text": "ture during the learning process."
+  },
+  {
+   "id": "c000u0112",
+   "text": "We selected Sokoban planning as our AI planning task be-"
+  },
+  {
+   "id": "c000u0113",
+   "text": "cause of its extreme difﬁculty for AI planners [Fern et al. ,"
+  },
+  {
+   "id": "c000u0114",
+   "text": "2011 ] [Lipovetzky, 2013 ]. Moreover, Sokoban instances have"
+  },
+  {
+   "id": "c000u0115",
+   "text": "a regular 2-D input shape that is well-suited for convolutional"
+  },
+  {
+   "id": "c000u0116",
+   "text": "neural networks. Such 2-D structure can also be found in"
+  },
+  {
+   "id": "c000u0117",
+   "text": "many other AI planning that involve scheduling and trans-"
+  },
+  {
+   "id": "c000u0118",
+   "text": "portation style problems. However, Sokoban is much more"
+  },
+  {
+   "id": "c000u0119",
+   "text": "challenging in computational terms. Sokoban is a single-"
+  },
+  {
+   "id": "c000u0120",
+   "text": "player game, created in 1981, in which, given a set of boxes"
+  },
+  {
+   "id": "c000u0121",
+   "text": "and equal number of goal locations, a player needs to push all"
+  },
+  {
+   "id": "c000u0122",
+   "text": "boxes to goal squares without crossing walls and boxes. Fig-"
+  },
+  {
+   "id": "c000u0123",
+   "text": "ure 1 shows a typical instance. The player can only move"
+  },
+  {
+   "id": "c000u0124",
+   "text": "horizontally or vertically onto empty squares. Despite its"
+  },
+  {
+   "id": "c000u0125",
+   "text": "apparent conceptual simplicity, it quickly became clear that"
+  },
+  {
+   "id": "c000u0126",
+   "text": "one could create very hard instances with highly intricate and"
+  },
+  {
+   "id": "c000u0127",
+   "text": "long solutions (if solvable at all). Analyzing the computa-"
+  },
+  {
+   "id": "c000u0128",
+   "text": "tional complexity of Sokoban is non-trivial but the question"
+  },
+  {
+   "id": "c000u0129",
+   "text": "was ﬁnally resolved by Culberson in 1997, who proved the"
+  },
+  {
+   "id": "c000u0130",
+   "text": "problem to be PSPACE-complete [Culberson, 1997 ] [Hearn"
+  },
+  {
+   "id": "c000u0131",
+   "text": "and Demaine, 2005 ]. We will show below that the harder"
+  },
+  {
+   "id": "c000u0132",
+   "text": "Sokoban instances lie far beyond general AI planners but also"
+  },
+  {
+   "id": "c000u0133",
+   "text": "quickly are beyond the reach of specialized Sokoban solvers."
+  },
+  {
+   "id": "c000u0134",
+   "text": "All modern state-of-the-art solvers are based on a combinato-"
+  },
+  {
+   "id": "c000u0135",
+   "text": "rial search framework augmented with intricate handcrafted"
+  },
+  {
+   "id": "c000u0136",
+   "text": "pruning rules and dead-end detection techniques."
+  },
+  {
+   "id": "c000u0137",
+   "text": "Our framework learns and solves a single hard Sokoban"
+  },
+  {
+   "id": "c000u0138",
+   "text": "instance at a time. This is an important choice in our set-"
+  },
+  {
+   "id": "c000u0139",
+   "text": "ting. We want the deep net to uncover the underlying struc-"
+  },
+  {
+   "id": "c000u0140",
+   "text": "ture of the combinatorial space that is directly relevant to"
+  },
+  {
+   "id": "c000u0141",
+   "text": "the hard — previously unsolved — instance under consid-"
+  },
+  {
+   "id": "c000u0142",
+   "text": "eration. This approach mimics conﬂict-driven clause learn-"
+  },
+  {
+   "id": "c000u0143",
+   "text": "ing (CDCL) [Marques-Silva and Sakallah, 1999 ]for solv-"
+  }
+ ]
+}

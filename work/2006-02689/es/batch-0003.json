@@ -1,0 +1,624 @@
+{
+ "book": "2006-02689",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 3,
+ "units": [
+  {
+   "id": "c000u0286",
+   "text": "age stack consisting of 6 features planes while HandWare"
+  },
+  {
+   "id": "c000u0287",
+   "text": "the height and width of the corresponding Sokoban instance."
+  },
+  {
+   "id": "c000u0288",
+   "text": "Feature planes represent walls, empty goal squares, boxes on"
+  },
+  {
+   "id": "c000u0289",
+   "text": "empty squares, boxes on goal squares, player-reachable cells,"
+  },
+  {
+   "id": "c000u0290",
+   "text": "and player-reachable cells on goal squares respectively."
+  },
+  {
+   "id": "c000u0291",
+   "text": "The effort of solving a Sokoban instance can be divided"
+  },
+  {
+   "id": "c000u0292",
+   "text": "into two parts:"
+  },
+  {
+   "id": "c000u0293",
+   "text": "1. The player moves to the correct position adjacent to a"
+  },
+  {
+   "id": "c000u0294",
+   "text": "box for pushing."
+  },
+  {
+   "id": "c000u0295",
+   "text": "2. The player pushes the box."
+  },
+  {
+   "id": "c000u0296",
+   "text": "In our experiment, we use the set of valid pushes instead of"
+  },
+  {
+   "id": "c000u0297",
+   "text": "valid moves as the action set since the number of pushes in a"
+  },
+  {
+   "id": "c000u0298",
+   "text": "solution is signiﬁcantly smaller than the number of moves."
+  },
+  {
+   "id": "c000u0299",
+   "text": "(One move is moving one square over for the player (the"
+  },
+  {
+   "id": "c000u0300",
+   "text": "pusher).) In other words, the plan length is generally far"
+  },
+  {
+   "id": "c000u0301",
+   "text": "shorter in terms of number of pushes vs. number of moves."
+  },
+  {
+   "id": "c000u0302",
+   "text": "To model the set of valid pushes at each state requires keep-"
+  },
+  {
+   "id": "c000u0303",
+   "text": "ing track of the reachable cells that are next to blocks for the"
+  },
+  {
+   "id": "c000u0304",
+   "text": "player. Illegal pushes are masked out by setting their prob-"
+  },
+  {
+   "id": "c000u0305",
+   "text": "abilities to zero, and re-normalising the probabilities for re-"
+  },
+  {
+   "id": "c000u0306",
+   "text": "maining moves."
+  },
+  {
+   "id": "c000u0307",
+   "text": "For each instanceI, we set a maximum allowable pushes"
+  },
+  {
+   "id": "c000u0308",
+   "text": "or “steps”Imax during the learning phase. Imax indicates"
+  },
+  {
+   "id": "c000u0309",
+   "text": "the maximum number of steps of a single plan that the algo-"
+  },
+  {
+   "id": "c000u0310",
+   "text": "rithm is allowed to explore during learning. The model will"
+  },
+  {
+   "id": "c000u0311",
+   "text": "be forced to stop after Imaxpushes. Setting such a thresh-"
+  },
+  {
+   "id": "c000u0312",
+   "text": "old can help avoid inﬁnite meaningless loops when explor-"
+  },
+  {
+   "id": "c000u0313",
+   "text": "ing. The remaining-step estimator vis also normalized to the"
+  },
+  {
+   "id": "c000u0314",
+   "text": "interval [0;1]to ﬁt better into the neural network framework."
+  },
+  {
+   "id": "c000u0315",
+   "text": "Notice that ifImaxis set smaller than the length of the short-"
+  },
+  {
+   "id": "c000u0316",
+   "text": "est solution plan then the model will never ﬁnd any solution."
+  },
+  {
+   "id": "c000u0317",
+   "text": "In our experiments, we start with Imax= 500 and double it"
+  },
+  {
+   "id": "c000u0318",
+   "text": "whenever learning fails after a long run."
+  },
+  {
+   "id": "c000u0319",
+   "text": "The learning framework consists of multiple iterations, and"
+  },
+  {
+   "id": "c000u0320",
+   "text": "each iteration contains three parts:"
+  },
+  {
+   "id": "c000u0321",
+   "text": "1. Initial board generation phase: we randomly generate"
+  },
+  {
+   "id": "c000u0322",
+   "text": "500 initial boards according to our curriculum-driven"
+  },
+  {
+   "id": "c000u0323",
+   "text": "strategy described in subsection 3.2."
+  },
+  {
+   "id": "c000u0324",
+   "text": "2. Exploration phase: the model searches for solutions"
+  },
+  {
+   "id": "c000u0325",
+   "text": "(plans) for these boards with Monte Carlo tree search"
+  },
+  {
+   "id": "c000u0326",
+   "text": "(MCTS) driven by the policy/value network trained so"
+  },
+  {
+   "id": "c000u0327",
+   "text": "far. For more details see subsection 3.3."
+  },
+  {
+   "id": "c000u0328",
+   "text": "3. Training phase: we train the neural work with learning"
+  },
+  {
+   "id": "c000u0329",
+   "text": "signals collected from the exploration phase. This part"
+  },
+  {
+   "id": "c000u0330",
+   "text": "will be further illustrated in subsection 3.4."
+  },
+  {
+   "id": "c000u0331",
+   "text": "3.2 Curriculum-driven Strategy"
+  },
+  {
+   "id": "c000u0332",
+   "text": "For hard Sokoban instances the deep RL setup may fail to"
+  },
+  {
+   "id": "c000u0333",
+   "text": "ﬁnd any solution and thus gets no useful training signal. Our"
+  },
+  {
+   "id": "c000u0334",
+   "text": "curriculum strategy is based on two insights: (1) construct"
+  },
+  {
+   "id": "c000u0335",
+   "text": "simpler subcases that are more likely to be solved by the cur-"
+  },
+  {
+   "id": "c000u0336",
+   "text": "rent trained model; (2) the constructed subcases should share"
+  },
+  {
+   "id": "c000u0337",
+   "text": "similar structure information with the original instance to en-"
+  },
+  {
+   "id": "c000u0338",
+   "text": "hance knowledge generalization from a series of subcases to"
+  },
+  {
+   "id": "c000u0339",
+   "text": "the original problem instance."
+  },
+  {
+   "id": "c000u0340",
+   "text": "Learning starts by choosing a small subset of initial boxes"
+  },
+  {
+   "id": "c000u0341",
+   "text": "and goal squares to form a subcase for exploration and train-"
+  },
+  {
+   "id": "c000u0342",
+   "text": "ing while leaving wall locations unchanged. Figure 1 (right)"
+  },
+  {
+   "id": "c000u0343",
+   "text": "shows one such example. Three boxes and goal squares are"
+  },
+  {
+   "id": "c000u0344",
+   "text": "randomly selected from the initial ones. The resulting sub-"
+  },
+  {
+   "id": "c000u0345",
+   "text": "case requires a much simpler plan. Speciﬁcally, assume the"
+  },
+  {
+   "id": "c000u0346",
+   "text": "input Sokoban instance has nboxes and goal squares, in each"
+  },
+  {
+   "id": "c000u0347",
+   "text": "iteration we randomly select m\u0014nboxes and goal squares"
+  },
+  {
+   "id": "c000u0348",
+   "text": "and gradually increase mafter a certain level of performance"
+  },
+  {
+   "id": "c000u0349",
+   "text": "has been reached at each level. Compared with the origi-"
+  },
+  {
+   "id": "c000u0350",
+   "text": "nal problem, solutions of the subcases will be shorter and,"
+  },
+  {
+   "id": "c000u0351",
+   "text": "most importantly, easier to ﬁnd with MCTS and the deep net"
+  },
+  {
+   "id": "c000u0352",
+   "text": "trained so far. By solving a collection of mbox subcases"
+  },
+  {
+   "id": "c000u0353",
+   "text": "for each value of m, we effectively train a distance function"
+  },
+  {
+   "id": "c000u0354",
+   "text": "and action model that can handle mbox subproblems for a"
+  },
+  {
+   "id": "c000u0355",
+   "text": "range of initial and goal placements. This level of generality"
+  },
+  {
+   "id": "c000u0356",
+   "text": "is important because we do not know in advance on which"
+  },
+  {
+   "id": "c000u0357",
+   "text": "goal square, any particular box from the initial state will end"
+  },
+  {
+   "id": "c000u0358",
+   "text": "up. Moreover, because we start with a 2 box subcase, MCTS"
+  },
+  {
+   "id": "c000u0359",
+   "text": "with a randomly initialized deep net can still ﬁnd a solution"
+  },
+  {
+   "id": "c000u0360",
+   "text": "path, and thus a positive reward signal. By slowly increas-"
+  },
+  {
+   "id": "c000u0361",
+   "text": "ing the subcase size (and difﬁculty), deep RL can continue"
+  },
+  {
+   "id": "c000u0362",
+   "text": "to obtain a positive reward signal and incrementally improve"
+  },
+  {
+   "id": "c000u0363",
+   "text": "the trained net to handle increasingly complex scenarios, ulti-"
+  },
+  {
+   "id": "c000u0364",
+   "text": "mately leading to a solution to to the original instance, when"
+  },
+  {
+   "id": "c000u0365",
+   "text": "m=n."
+  },
+  {
+   "id": "c000u0366",
+   "text": "In the experiment section we will show that it is necessary"
+  },
+  {
+   "id": "c000u0367",
+   "text": "for the model to learn to a certain accuracy rate on m-box"
+  },
+  {
+   "id": "c000u0368",
+   "text": "Figure 2: One example showing that subcases are not necessarily"
+  },
+  {
+   "id": "c000u0369",
+   "text": "solvable even though the original instance has a solution."
+  },
+  {
+   "id": "c000u0370",
+   "text": "subcases before jumping to (m+ 1) -box subcases. Speciﬁ-"
+  },
+  {
+   "id": "c000u0371",
+   "text": "cally, if the model jumps to (m+ 1) -box scenarios before it"
+  },
+  {
+   "id": "c000u0372",
+   "text": "reaches a high success rate on m-box scenarios, one poten-"
+  },
+  {
+   "id": "c000u0373",
+   "text": "tial danger is that the performance of learning will abruptly"
+  },
+  {
+   "id": "c000u0374",
+   "text": "degrade and the model might be no longer able to ﬁnd any"
+  },
+  {
+   "id": "c000u0375",
+   "text": "solution for (m+ 1) -box subcases."
+  },
+  {
+   "id": "c000u0376",
+   "text": "To decide on when to increase m, one possible measure to"
+  },
+  {
+   "id": "c000u0377",
+   "text": "use would be the solution rate reached at that level. However,"
+  },
+  {
+   "id": "c000u0378",
+   "text": "somewhat counterintuitively, even if the original problem in-"
+  },
+  {
+   "id": "c000u0379",
+   "text": "stance is solvable, certain subcases may not have solutions."
+  },
+  {
+   "id": "c000u0380",
+   "text": "This is due to a hidden complexity of the Sokoban domain:"
+  },
+  {
+   "id": "c000u0381",
+   "text": "we know that the boxes need to reach the goal squares but"
+  },
+  {
+   "id": "c000u0382",
+   "text": "we don’t know exactly which box should go to which goal"
+  },
+  {
+   "id": "c000u0383",
+   "text": "square. So, even though our subproblems use a strict subset"
+  },
+  {
+   "id": "c000u0384",
+   "text": "of the boxes and goal squares, we may accidentally generate"
+  },
+  {
+   "id": "c000u0385",
+   "text": "an unsolvable subproblem. Figure 2 gives an example. In this"
+  },
+  {
+   "id": "c000u0386",
+   "text": "case, the probability of generating a solvable 2-box subcase is"
+  },
+  {
+   "id": "c000u0387",
+   "text": "only1"
+  },
+  {
+   "id": "c000u0388",
+   "text": "2, since we need to guarantee that the number of boxes"
+  },
+  {
+   "id": "c000u0389",
+   "text": "and goal squares be the same in each room. In general, it is"
+  },
+  {
+   "id": "c000u0390",
+   "text": "difﬁculty to compute the probability that a random subcase is"
+  },
+  {
+   "id": "c000u0391",
+   "text": "solvable. Therefore, using the success rate at a certain level"
+  },
+  {
+   "id": "c000u0392",
+   "text": "is not a robust criterion. We use an alternative way to decide"
+  },
+  {
+   "id": "c000u0393",
+   "text": "when to increment m. Speciﬁcally, we increment mwhen"
+  },
+  {
+   "id": "c000u0394",
+   "text": "the success rate of ﬁnding a solution has not improved over a"
+  },
+  {
+   "id": "c000u0395",
+   "text": "certain number of iterations. We use 5 iterations in our exper-"
+  },
+  {
+   "id": "c000u0396",
+   "text": "iments. Our experiments show that this strategy works well"
+  },
+  {
+   "id": "c000u0397",
+   "text": "in practice."
+  },
+  {
+   "id": "c000u0398",
+   "text": "3.3 Monte Carlo Tree Search"
+  },
+  {
+   "id": "c000u0399",
+   "text": "We search for solutions (plans) of the Sokoban m-box subin-"
+  },
+  {
+   "id": "c000u0400",
+   "text": "stances (m\u0014n) using an AlphaZero-style Monte Carlo tree"
+  },
+  {
+   "id": "c000u0401",
+   "text": "search (MTCS) guided by the deep net trained so far. As we"
+  },
+  {
+   "id": "c000u0402",
+   "text": "will see, MTCS works well but other search techniques may"
+  },
+  {
+   "id": "c000u0403",
+   "text": "also be worth exploring in future work. In MTCS, at each"
+  },
+  {
+   "id": "c000u0404",
+   "text": "states, we compute (p;v) =f\u0012(s)and create a root node R"
+  },
+  {
+   "id": "c000u0405",
+   "text": "which contains the state s. Multiple Monte Carlo rounds will"
+  },
+  {
+   "id": "c000u0406",
+   "text": "be performed from Rto calculate the best move in s. Each"
+  },
+  {
+   "id": "c000u0407",
+   "text": "round consists of three components:"
+  },
+  {
+   "id": "c000u0408",
+   "text": "\u000fSelection: start from the root node R, which contains the"
+  },
+  {
+   "id": "c000u0409",
+   "text": "states, and select successive child nodes which maxi-"
+  },
+  {
+   "id": "c000u0410",
+   "text": "mize a utility function until a leaf node L, the goal, or"
+  },
+  {
+   "id": "c000u0411",
+   "text": "a dead-end is reached. A leaf node is any node that has"
+  },
+  {
+   "id": "c000u0412",
+   "text": "never been evaluated by the neural network before. If"
+  },
+  {
+   "id": "c000u0413",
+   "text": "the goal or a dead-end is reached then we jump to the"
+  },
+  {
+   "id": "c000u0414",
+   "text": "backpropagation phase otherwise the expansion phase."
+  },
+  {
+   "id": "c000u0415",
+   "text": "\u000fExpansion: compute the set of all valid pushes Afrom"
+  },
+  {
+   "id": "c000u0416",
+   "text": "the statesLof the node L. Unlike traditional MCTS"
+  },
+  {
+   "id": "c000u0417",
+   "text": "followed by a roll-out which simulates multiple random"
+  },
+  {
+   "id": "c000u0418",
+   "text": "plays, we evaluate (p;v) =f\u0012(sL)with the neural net-"
+  },
+  {
+   "id": "c000u0419",
+   "text": "work and use vas the estimated evaluation for the back-"
+  },
+  {
+   "id": "c000u0420",
+   "text": "propagation phase."
+  },
+  {
+   "id": "c000u0421",
+   "text": "\u000fBackpropagation: use vofsLto update information of"
+  },
+  {
+   "id": "c000u0422",
+   "text": "the nodes on the path from RtoL. Setvto0ifsLis"
+  },
+  {
+   "id": "c000u0423",
+   "text": "the goal state or 1ifsLis a dead-end. Assume the state-"
+  },
+  {
+   "id": "c000u0424",
+   "text": "observation-action trajectory from RtoLiss=s0a1\u0000!"
+  },
+  {
+   "id": "c000u0425",
+   "text": "s1a2\u0000! \u0001\u0001\u0001al\u0000!sl=sLwherelis the length of the"
+  },
+  {
+   "id": "c000u0426",
+   "text": "trajectory, we update Qnew(si;ai+1)to"
+  },
+  {
+   "id": "c000u0427",
+   "text": "Q(si;ai+1)\u0001N(si;ai+1) + min(v+l\u0000i"
+  },
+  {
+   "id": "c000u0428",
+   "text": "Imax;1)"
+  },
+  {
+   "id": "c000u0429",
+   "text": "N(si;ai+1) + 1;"
+  },
+  {
+   "id": "c000u0430",
+   "text": "whereQ(s;a)is the mean action value averaged from"
+  },
+  {
+   "id": "c000u0431",
+   "text": "previous rounds and N(s;a)is the visit count."
+  },
+  {
+   "id": "c000u0432",
+   "text": "To select child nodes, we choose at= argmaxaQ(st\u00001;a)+"
+  },
+  {
+   "id": "c000u0433",
+   "text": "U(st\u00001;a)using a variant of the PUCT algorithm where"
+  },
+  {
+   "id": "c000u0434",
+   "text": "U(s;a) = cput\u0001p"
+  },
+  {
+   "id": "c000u0435",
+   "text": "1 +P"
+  },
+  {
+   "id": "c000u0436",
+   "text": "bN(s;b)"
+  },
+  {
+   "id": "c000u0437",
+   "text": "1 +N(s;a)\u0001pa;"
+  },
+  {
+   "id": "c000u0438",
+   "text": "andcput is a constant balancing exploration and exploitation."
+  },
+  {
+   "id": "c000u0439",
+   "text": "After 1600 rounds have been performed, we choose a move"
+  }
+ ]
+}

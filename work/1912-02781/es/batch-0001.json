@@ -1,0 +1,496 @@
+{
+ "book": "1912-02781",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Published as a conference paper at ICLR 2020"
+  },
+  {
+   "id": "c000u0002",
+   "text": "AUGMIX: A S IMPLE DATA PROCESSING METHOD TO"
+  },
+  {
+   "id": "c000u0003",
+   "text": "IMPROVE ROBUSTNESS AND UNCERTAINTY"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Dan Hendrycks\u0003"
+  },
+  {
+   "id": "c000u0005",
+   "text": "DeepMind"
+  },
+  {
+   "id": "c000u0006",
+   "text": "hendrycks@berkeley.eduNorman Mu\u0003"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Google"
+  },
+  {
+   "id": "c000u0008",
+   "text": "normanmu@google.comEkin D. Cubuk"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Google"
+  },
+  {
+   "id": "c000u0010",
+   "text": "cubuk@google.com"
+  },
+  {
+   "id": "c000u0011",
+   "text": "Barret Zoph"
+  },
+  {
+   "id": "c000u0012",
+   "text": "Google"
+  },
+  {
+   "id": "c000u0013",
+   "text": "barretzoph@google.comJustin Gilmer"
+  },
+  {
+   "id": "c000u0014",
+   "text": "Google"
+  },
+  {
+   "id": "c000u0015",
+   "text": "gilmer@google.comBalaji Lakshminarayanany"
+  },
+  {
+   "id": "c000u0016",
+   "text": "DeepMind"
+  },
+  {
+   "id": "c000u0017",
+   "text": "balajiln@google.com"
+  },
+  {
+   "id": "c000u0018",
+   "text": "ABSTRACT"
+  },
+  {
+   "id": "c000u0019",
+   "text": "Modern deep neural networks can achieve high accuracy when the training distribu-"
+  },
+  {
+   "id": "c000u0020",
+   "text": "tion and test distribution are identically distributed, but this assumption is frequently"
+  },
+  {
+   "id": "c000u0021",
+   "text": "violated in practice. When the train and test distributions are mismatched, accu-"
+  },
+  {
+   "id": "c000u0022",
+   "text": "racy can plummet. Currently there are few techniques that improve robustness to"
+  },
+  {
+   "id": "c000u0023",
+   "text": "unforeseen data shifts encountered during deployment. In this work, we propose a"
+  },
+  {
+   "id": "c000u0024",
+   "text": "technique to improve the robustness and uncertainty estimates of image classiﬁers."
+  },
+  {
+   "id": "c000u0025",
+   "text": "We propose AUGMIX, a data processing technique that is simple to implement,"
+  },
+  {
+   "id": "c000u0026",
+   "text": "adds limited computational overhead, and helps models withstand unforeseen cor-"
+  },
+  {
+   "id": "c000u0027",
+   "text": "ruptions. AUGMIXsigniﬁcantly improves robustness and uncertainty measures on"
+  },
+  {
+   "id": "c000u0028",
+   "text": "challenging image classiﬁcation benchmarks, closing the gap between previous"
+  },
+  {
+   "id": "c000u0029",
+   "text": "methods and the best possible performance in some cases by more than half."
+  },
+  {
+   "id": "c000u0030",
+   "text": "1 I NTRODUCTION"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Current machine learning models depend on the ability of training data to faithfully represent the data"
+  },
+  {
+   "id": "c000u0032",
+   "text": "encountered during deployment. In practice, data distributions evolve (Lipton et al., 2018), models"
+  },
+  {
+   "id": "c000u0033",
+   "text": "encounter new scenarios (Hendrycks & Gimpel, 2017), and data curation procedures may capture"
+  },
+  {
+   "id": "c000u0034",
+   "text": "only a narrow slice of the underlying data distribution (Torralba & Efros, 2011). Mismatches between"
+  },
+  {
+   "id": "c000u0035",
+   "text": "the train and test data are commonplace, yet the study of this problem is not. As it stands, models do"
+  },
+  {
+   "id": "c000u0036",
+   "text": "not robustly generalize across shifts in the data distribution. If models could identify when they are"
+  },
+  {
+   "id": "c000u0037",
+   "text": "likely to be mistaken, or estimate uncertainty accurately, then the impact of such fragility might be"
+  },
+  {
+   "id": "c000u0038",
+   "text": "ameliorated. Unfortunately, modern models already produce overconﬁdent predictions when the train-"
+  },
+  {
+   "id": "c000u0039",
+   "text": "ing examples are independent and identically distributed to the test distribution. This overconﬁdence"
+  },
+  {
+   "id": "c000u0040",
+   "text": "and miscalibration is greatly exacerbated by mismatched training and testing distributions."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Small corruptions to the data distribution are enough to subvert existing classiﬁers, and techniques to"
+  },
+  {
+   "id": "c000u0042",
+   "text": "improve corruption robustness remain few in number. Hendrycks & Dietterich (2019) show that classi-"
+  },
+  {
+   "id": "c000u0043",
+   "text": "ﬁcation error of modern models rises from 22% on the usual ImageNet test set to 64% on ImageNet-C,"
+  },
+  {
+   "id": "c000u0044",
+   "text": "a test set consisting of various corruptions applied to ImageNet test images. Even methods which aim"
+  },
+  {
+   "id": "c000u0045",
+   "text": "to explicitly quantify uncertainty, such as probabilistic and Bayesian neural networks, struggle under"
+  },
+  {
+   "id": "c000u0046",
+   "text": "data shift, as recently demonstrated by Ovadia et al. (2019). Improving performance in this setting has"
+  },
+  {
+   "id": "c000u0047",
+   "text": "been difﬁcult. One reason is that training against corruptions only encourages networks to memorize"
+  },
+  {
+   "id": "c000u0048",
+   "text": "the speciﬁc corruptions seen during training and leaves models unable to generalize to new corruptions"
+  },
+  {
+   "id": "c000u0049",
+   "text": "(Vasiljevic et al., 2016; Geirhos et al., 2018). Further, networks trained on translation augmentations"
+  },
+  {
+   "id": "c000u0050",
+   "text": "remain highly sensitive to images shifted by a single pixel (Gu et al., 2019; Hendrycks & Dietterich,"
+  },
+  {
+   "id": "c000u0051",
+   "text": "2019). Others have proposed aggressive data augmentation schemes (Cubuk et al., 2018), though"
+  },
+  {
+   "id": "c000u0052",
+   "text": "at the cost of a computational increase. Chun et al. (2019) demonstrates that many techniques may"
+  },
+  {
+   "id": "c000u0053",
+   "text": "improve clean accuracy at the cost of robustness while many techniques which improve robustness"
+  },
+  {
+   "id": "c000u0054",
+   "text": "harm uncertainty, and contrariwise. In all, existing techniques have considerable trade-offs."
+  },
+  {
+   "id": "c000u0055",
+   "text": "\u0003Equal Contribution."
+  },
+  {
+   "id": "c000u0056",
+   "text": "yCorresponding author."
+  },
+  {
+   "id": "c000u0057",
+   "text": "1arXiv:1912.02781v2  [stat.ML]  17 Feb 2020"
+  },
+  {
+   "id": "c000u0058",
+   "text": "Published as a conference paper at ICLR 2020"
+  },
+  {
+   "id": "c000u0059",
+   "text": "CutOut"
+  },
+  {
+   "id": "c000u0060",
+   "text": "MixUp"
+  },
+  {
+   "id": "c000u0061",
+   "text": "CutMix"
+  },
+  {
+   "id": "c000u0062",
+   "text": "AugMix"
+  },
+  {
+   "id": "c000u0063",
+   "text": "Figure 1: A visual comparison of data augmentation techniques. AUGMIXproduces images with"
+  },
+  {
+   "id": "c000u0064",
+   "text": "variety while preserving much of the image semantics and local statistics."
+  },
+  {
+   "id": "c000u0065",
+   "text": "In this work, we propose a technique to improve both the robustness and uncertainty estimates of"
+  },
+  {
+   "id": "c000u0066",
+   "text": "classiﬁers under data shift. We propose AUGMIX, a method which simultaneously achieves new"
+  },
+  {
+   "id": "c000u0067",
+   "text": "state-of-the-art results for robustness and uncertainty estimation while maintaining or improving"
+  },
+  {
+   "id": "c000u0068",
+   "text": "accuracy on standard benchmark datasets. AUGMIXutilizes stochasticity and diverse augmentations,"
+  },
+  {
+   "id": "c000u0069",
+   "text": "a Jensen-Shannon Divergence consistency loss, and a formulation to mix multiple augmented im-"
+  },
+  {
+   "id": "c000u0070",
+   "text": "ages to achieve state-of-the-art performance. On CIFAR-10 and CIFAR-100, our method roughly"
+  },
+  {
+   "id": "c000u0071",
+   "text": "halves the corruption robustness error of standard training procedures from 28.4% to 12.4% and"
+  },
+  {
+   "id": "c000u0072",
+   "text": "54.3% to 37.8% error, respectively. On ImageNet, AUGMIXalso achieves state-of-the-art corrup-"
+  },
+  {
+   "id": "c000u0073",
+   "text": "tion robustness and decreases perturbation instability from 57.2% to 37.4%. Code is available at"
+  },
+  {
+   "id": "c000u0074",
+   "text": "https://github.com/google-research/augmix ."
+  },
+  {
+   "id": "c000u0075",
+   "text": "2 R ELATED WORK"
+  },
+  {
+   "id": "c000u0076",
+   "text": "ImageNet-C Corruptions"
+  },
+  {
+   "id": "c000u0077",
+   "text": "Figure 2: Example ImageNet-C cor-"
+  },
+  {
+   "id": "c000u0078",
+   "text": "ruptions. These corruptions are en-"
+  },
+  {
+   "id": "c000u0079",
+   "text": "countered only at test time and not"
+  },
+  {
+   "id": "c000u0080",
+   "text": "during training.Robustness under Data Shift. Geirhos et al. (2018) show"
+  },
+  {
+   "id": "c000u0081",
+   "text": "that training against distortions can often fail to generalize to"
+  },
+  {
+   "id": "c000u0082",
+   "text": "unseen distortions, as networks have a tendency to memorize"
+  },
+  {
+   "id": "c000u0083",
+   "text": "properties of the speciﬁc training distortion. Vasiljevic et al."
+  },
+  {
+   "id": "c000u0084",
+   "text": "(2016) show training with various blur augmentations can fail"
+  },
+  {
+   "id": "c000u0085",
+   "text": "to generalize to unseen blurs or blurs with different parameter"
+  },
+  {
+   "id": "c000u0086",
+   "text": "settings. Hendrycks & Dietterich (2019) propose measuring"
+  },
+  {
+   "id": "c000u0087",
+   "text": "generalization to unseen corruptions and provide benchmarks"
+  },
+  {
+   "id": "c000u0088",
+   "text": "for doing so. Kang et al. (2019) construct an adversarial ver-"
+  },
+  {
+   "id": "c000u0089",
+   "text": "sion of the aforementioned benchmark. Gilmer et al. (2018);"
+  },
+  {
+   "id": "c000u0090",
+   "text": "Gilmer & Hendrycks (2019) argue that robustness to data shift"
+  },
+  {
+   "id": "c000u0091",
+   "text": "is a pressing problem which greatly affects the reliability of"
+  },
+  {
+   "id": "c000u0092",
+   "text": "real-world machine learning systems."
+  },
+  {
+   "id": "c000u0093",
+   "text": "Calibration under Data Shift. Guo et al. (2017); Nguyen"
+  },
+  {
+   "id": "c000u0094",
+   "text": "& O’Connor (2015) propose metrics for determining the cal-"
+  },
+  {
+   "id": "c000u0095",
+   "text": "ibration of machine learning models. Lakshminarayanan et al."
+  },
+  {
+   "id": "c000u0096",
+   "text": "(2017) ﬁnd that simply ensembling classiﬁer predictions im-"
+  },
+  {
+   "id": "c000u0097",
+   "text": "proves prediction calibration. Hendrycks et al. (2019a) show"
+  },
+  {
+   "id": "c000u0098",
+   "text": "that pre-training can also improve calibration. Ovadia et al."
+  },
+  {
+   "id": "c000u0099",
+   "text": "(2019) demonstrate that model calibration substantially dete-"
+  },
+  {
+   "id": "c000u0100",
+   "text": "riorates under data shift."
+  },
+  {
+   "id": "c000u0101",
+   "text": "Data Augmentation. Data augmentation can greatly improve"
+  },
+  {
+   "id": "c000u0102",
+   "text": "generalization performance. For image data, random left-right"
+  },
+  {
+   "id": "c000u0103",
+   "text": "ﬂipping and cropping are commonly used He et al. (2015)."
+  },
+  {
+   "id": "c000u0104",
+   "text": "Random occlusion techniques such as Cutout can also improve"
+  },
+  {
+   "id": "c000u0105",
+   "text": "accuracy on clean data (Devries & Taylor, 2017; Zhong et al.,"
+  },
+  {
+   "id": "c000u0106",
+   "text": "2017). Rather than occluding a portion of an image, CutMix"
+  },
+  {
+   "id": "c000u0107",
+   "text": "replaces a portion of an image with a portion of a different image (Yun et al., 2019; Takahashi et al.,"
+  },
+  {
+   "id": "c000u0108",
+   "text": "2019). Mixup also uses information from two images. Rather than implanting one portion of an"
+  },
+  {
+   "id": "c000u0109",
+   "text": "image inside another, Mixup produces an elementwise convex combination of two images (Zhang"
+  },
+  {
+   "id": "c000u0110",
+   "text": "Published as a conference paper at ICLR 2020"
+  },
+  {
+   "id": "c000u0111",
+   "text": "Figure 3: A cascade of successive compositions can produce images which drift far from the original"
+  },
+  {
+   "id": "c000u0112",
+   "text": "image, and lead to unrealistic images. However, this divergence can be balanced by controlling the"
+  },
+  {
+   "id": "c000u0113",
+   "text": "number of steps. To increase variety, we generate multiple augmented images and mix them."
+  },
+  {
+   "id": "c000u0114",
+   "text": "et al., 2017; Tokozume et al., 2018). Guo et al. (2019) show that Mixup can be improved with"
+  },
+  {
+   "id": "c000u0115",
+   "text": "an adaptive mixing policy, so as to prevent manifold intrusion. Separate from these approaches"
+  },
+  {
+   "id": "c000u0116",
+   "text": "are learned augmentation methods such as AutoAugment (Cubuk et al., 2018), where a group of"
+  },
+  {
+   "id": "c000u0117",
+   "text": "augmentations is tuned to optimize performance on a downstream task. Patch Gaussian augments"
+  },
+  {
+   "id": "c000u0118",
+   "text": "data with Gaussian noise applied to a randomly chosen portion of an image (Lopes et al., 2019). A"
+  },
+  {
+   "id": "c000u0119",
+   "text": "popular way to make networks robust to `padversarial examples is with adversarial training (Madry"
+  },
+  {
+   "id": "c000u0120",
+   "text": "et al., 2018), which we use in this paper. However, this tends to increase training time by an order of"
+  },
+  {
+   "id": "c000u0121",
+   "text": "magnitude and substantially degrades accuracy on non-adversarial images (Raghunathan et al., 2019)."
+  },
+  {
+   "id": "c000u0122",
+   "text": "3 A UGMIX"
+  }
+ ]
+}

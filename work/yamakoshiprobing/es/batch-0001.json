@@ -1,0 +1,660 @@
+{
+ "book": "yamakoshiprobing",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Probing BERT’s priors with serial reproduction chains"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Takateru Yamakoshi1;2, Thomas L. Grifﬁths1, Robert D. Hawkins1"
+  },
+  {
+   "id": "c000u0003",
+   "text": "1Princeton University,2The University of Tokyo"
+  },
+  {
+   "id": "c000u0004",
+   "text": "{takateru,tomg,rdhawkins}@princeton.edu"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Sampling is a promising bottom-up method for"
+  },
+  {
+   "id": "c000u0007",
+   "text": "exposing what generative models have learned"
+  },
+  {
+   "id": "c000u0008",
+   "text": "about language, but it remains unclear how to"
+  },
+  {
+   "id": "c000u0009",
+   "text": "generate representative samples from popular"
+  },
+  {
+   "id": "c000u0010",
+   "text": "masked language models (MLMs) like BERT."
+  },
+  {
+   "id": "c000u0011",
+   "text": "The MLM objective yields a dependency net-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "work with no guarantee of consistent condi-"
+  },
+  {
+   "id": "c000u0013",
+   "text": "tional distributions, posing a problem for naive"
+  },
+  {
+   "id": "c000u0014",
+   "text": "approaches. Drawing from theories of iter-"
+  },
+  {
+   "id": "c000u0015",
+   "text": "ated learning in cognitive science, we explore"
+  },
+  {
+   "id": "c000u0016",
+   "text": "the use of serial reproduction chains to sam-"
+  },
+  {
+   "id": "c000u0017",
+   "text": "ple from BERT’s priors. In particular, we ob-"
+  },
+  {
+   "id": "c000u0018",
+   "text": "serve that a unique and consistent estimator of"
+  },
+  {
+   "id": "c000u0019",
+   "text": "the ground-truth joint distribution is given by"
+  },
+  {
+   "id": "c000u0020",
+   "text": "a Generative Stochastic Network (GSN) sam-"
+  },
+  {
+   "id": "c000u0021",
+   "text": "pler, which randomly selects which token to"
+  },
+  {
+   "id": "c000u0022",
+   "text": "mask and reconstruct on each step. We show"
+  },
+  {
+   "id": "c000u0023",
+   "text": "that the lexical and syntactic statistics of sen-"
+  },
+  {
+   "id": "c000u0024",
+   "text": "tences from GSN chains closely match the"
+  },
+  {
+   "id": "c000u0025",
+   "text": "ground-truth corpus distribution and perform"
+  },
+  {
+   "id": "c000u0026",
+   "text": "better than other methods in a large corpus of"
+  },
+  {
+   "id": "c000u0027",
+   "text": "naturalness judgments. Our ﬁndings establish"
+  },
+  {
+   "id": "c000u0028",
+   "text": "a ﬁrmer theoretical foundation for bottom-up"
+  },
+  {
+   "id": "c000u0029",
+   "text": "probing and highlight richer deviations from"
+  },
+  {
+   "id": "c000u0030",
+   "text": "human priors1."
+  },
+  {
+   "id": "c000u0031",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0032",
+   "text": "Large neural language models have become the"
+  },
+  {
+   "id": "c000u0033",
+   "text": "representational backbone of natural language pro-"
+  },
+  {
+   "id": "c000u0034",
+   "text": "cessing. By learning to predict words from their"
+  },
+  {
+   "id": "c000u0035",
+   "text": "context, these models have induced surprisingly"
+  },
+  {
+   "id": "c000u0036",
+   "text": "human-like linguistic knowledge, from syntactic"
+  },
+  {
+   "id": "c000u0037",
+   "text": "structure (Linzen and Baroni, 2021; Tenney et al.,"
+  },
+  {
+   "id": "c000u0038",
+   "text": "2019; Warstadt et al., 2019) and subtle lexical bi-"
+  },
+  {
+   "id": "c000u0039",
+   "text": "ases (Hawkins et al., 2020) to more insidious so-"
+  },
+  {
+   "id": "c000u0040",
+   "text": "cial biases and stereotypes (Caliskan et al., 2017;"
+  },
+  {
+   "id": "c000u0041",
+   "text": "Garg et al., 2018). At the same time, efforts to"
+  },
+  {
+   "id": "c000u0042",
+   "text": "probe these models have revealed signiﬁcant de-"
+  },
+  {
+   "id": "c000u0043",
+   "text": "viations from natural language (Braverman et al.,"
+  },
+  {
+   "id": "c000u0044",
+   "text": "2020; Holtzman et al., 2019; Dasgupta et al., 2020)."
+  },
+  {
+   "id": "c000u0045",
+   "text": "1Code and data are available at https://github."
+  },
+  {
+   "id": "c000u0046",
+   "text": "com/taka-yamakoshi/TelephoneGame"
+  },
+  {
+   "id": "c000u0047",
+   "text": "chain 2chain 1"
+  },
+  {
+   "id": "c000u0048",
+   "text": "food was running short, and winters were colder."
+  },
+  {
+   "id": "c000u0049",
+   "text": "time was running short, and winters were colder."
+  },
+  {
+   "id": "c000u0050",
+   "text": "time was running out, and winters were colder.Figure 1: We use a serial reproduction method to probe"
+  },
+  {
+   "id": "c000u0051",
+   "text": "BERT’s prior over possible sentences (visualization of"
+  },
+  {
+   "id": "c000u0052",
+   "text": "reproduction chains obtained by running t-sne on sen-"
+  },
+  {
+   "id": "c000u0053",
+   "text": "tence embeddings; chains are color-coded and fade to"
+  },
+  {
+   "id": "c000u0054",
+   "text": "black across their burn-in period)."
+  },
+  {
+   "id": "c000u0055",
+   "text": "Observations of incoherent or “weird” behavior"
+  },
+  {
+   "id": "c000u0056",
+   "text": "may often be amusing, as when a generated recipe"
+  },
+  {
+   "id": "c000u0057",
+   "text": "begins with “1/4 pounds of bones or fresh bread”"
+  },
+  {
+   "id": "c000u0058",
+   "text": "(Shane, 2019), but also pose signiﬁcant dangers in"
+  },
+  {
+   "id": "c000u0059",
+   "text": "real-world settings (Bender et al., 2021)."
+  },
+  {
+   "id": "c000u0060",
+   "text": "These deviations present a core theoretical and"
+  },
+  {
+   "id": "c000u0061",
+   "text": "methodological puzzle for computational linguis-"
+  },
+  {
+   "id": "c000u0062",
+   "text": "tics. How do we elicit and characterize the full"
+  },
+  {
+   "id": "c000u0063",
+   "text": "prior2that a particular model has learned over pos-"
+  },
+  {
+   "id": "c000u0064",
+   "text": "sible sentences in a language? A dominant ap-"
+  },
+  {
+   "id": "c000u0065",
+   "text": "proach has been to design benchmark suites that"
+  },
+  {
+   "id": "c000u0066",
+   "text": "2We use the term prior to refer to graded linguistic knowl-"
+  },
+  {
+   "id": "c000u0067",
+   "text": "edge assigning probabilities to all possible sentences. While"
+  },
+  {
+   "id": "c000u0068",
+   "text": "we focus on text, this prior is also the foundation for more"
+  },
+  {
+   "id": "c000u0069",
+   "text": "grounded, pragmatic language use.arXiv:2202.12226v2  [cs.CL]  18 Mar 2022"
+  },
+  {
+   "id": "c000u0070",
+   "text": "Type of unnaturalness Example"
+  },
+  {
+   "id": "c000u0071",
+   "text": "word-level morphological Higher education school xurdivided into six institutions."
+  },
+  {
+   "id": "c000u0072",
+   "text": "phrase-levelsyntacticSwallowing hard, Verity stared at the these , desperately wanting"
+  },
+  {
+   "id": "c000u0073",
+   "text": "to see if they congealed."
+  },
+  {
+   "id": "c000u0074",
+   "text": "semanticThe west section is a ﬁg octagon ."
+  },
+  {
+   "id": "c000u0075",
+   "text": "A private apartment with nothing but hot cooled water."
+  },
+  {
+   "id": "c000u0076",
+   "text": "predicationHe already costumes his relationship with my mother carefully."
+  },
+  {
+   "id": "c000u0077",
+   "text": "V oices rapped on the incremental door ."
+  },
+  {
+   "id": "c000u0078",
+   "text": "sentence-levelout-of-context Like a cataract , Horatius responds, “You are better than me.”"
+  },
+  {
+   "id": "c000u0079",
+   "text": "self-contradictory The newspaper is published weekly andbiannually ."
+  },
+  {
+   "id": "c000u0080",
+   "text": "pragmaticShe grew up with three sisters andten sisters ."
+  },
+  {
+   "id": "c000u0081",
+   "text": "It should apply between the extreme andthe extreme ."
+  },
+  {
+   "id": "c000u0082",
+   "text": "Table 1: Examples of sentences sampled from BERT’s prior that received low naturalness ratings from our partic-"
+  },
+  {
+   "id": "c000u0083",
+   "text": "ipants, including sources forms of unnaturalness like predicability or category errors (e.g. doors typically do not"
+  },
+  {
+   "id": "c000u0084",
+   "text": "have the property of “incrementality”), semantic incoherence (“hot cooled water”), or contradictory constructions"
+  },
+  {
+   "id": "c000u0085",
+   "text": "(especially for longer sentences). More examples can be found in table S2 and in the online supplement."
+  },
+  {
+   "id": "c000u0086",
+   "text": "probe theoretically important aspects of the prior,"
+  },
+  {
+   "id": "c000u0087",
+   "text": "and compare model behavior to human behavior"
+  },
+  {
+   "id": "c000u0088",
+   "text": "on those tasks (e.g. Warstadt et al., 2020; Ettinger,"
+  },
+  {
+   "id": "c000u0089",
+   "text": "2020). Yet this approach can be restrictive and"
+  },
+  {
+   "id": "c000u0090",
+   "text": "piecemeal: it is not clear ahead of time which"
+  },
+  {
+   "id": "c000u0091",
+   "text": "tasks will be most diagnostic, and many sources of"
+  },
+  {
+   "id": "c000u0092",
+   "text": "“weirdness” are not easily operationalized (Kurib-"
+  },
+  {
+   "id": "c000u0093",
+   "text": "ayashi et al., 2021)."
+  },
+  {
+   "id": "c000u0094",
+   "text": "A more holistic, bottom-up alternative is to di-"
+  },
+  {
+   "id": "c000u0095",
+   "text": "rectly examine samples from the model’s prior and"
+  },
+  {
+   "id": "c000u0096",
+   "text": "compare them against those from human priors."
+  },
+  {
+   "id": "c000u0097",
+   "text": "However, many successful models do not explicitly"
+  },
+  {
+   "id": "c000u0098",
+   "text": "expose this distribution, and many generation meth-"
+  },
+  {
+   "id": "c000u0099",
+   "text": "ods optimize the “best” sentences rather than the-"
+  },
+  {
+   "id": "c000u0100",
+   "text": "oretically meaningful or representative ones. For"
+  },
+  {
+   "id": "c000u0101",
+   "text": "example, masked language models (MLMs) like"
+  },
+  {
+   "id": "c000u0102",
+   "text": "BERT (Devlin et al., 2018) are dependency net-"
+  },
+  {
+   "id": "c000u0103",
+   "text": "works (Heckerman et al., 2000; Toutanova et al.,"
+  },
+  {
+   "id": "c000u0104",
+   "text": "2003), trained to efﬁciently learn an independent"
+  },
+  {
+   "id": "c000u0105",
+   "text": "collection of conditional distributions without en-"
+  },
+  {
+   "id": "c000u0106",
+   "text": "forcing consistency between them. In other words,"
+  },
+  {
+   "id": "c000u0107",
+   "text": "these conditionals may not correspond to any co-"
+  },
+  {
+   "id": "c000u0108",
+   "text": "herent joint distribution at all, leading recent work"
+  },
+  {
+   "id": "c000u0109",
+   "text": "to focus on other score-based sampling objectives"
+  },
+  {
+   "id": "c000u0110",
+   "text": "(Goyal et al., 2021)."
+  },
+  {
+   "id": "c000u0111",
+   "text": "Here, we explore the use of serial reproduction"
+  },
+  {
+   "id": "c000u0112",
+   "text": "chains (see Fig. 1) to overcome these challenges."
+  },
+  {
+   "id": "c000u0113",
+   "text": "While a naive (pseudo-)Gibbs sampler is indeed"
+  },
+  {
+   "id": "c000u0114",
+   "text": "problematic for MLMs, the literature on Generative"
+  },
+  {
+   "id": "c000u0115",
+   "text": "Stochastic Networks (GSNs; Bengio et al., 2014)"
+  },
+  {
+   "id": "c000u0116",
+   "text": "has formally shown that a simple algorithmic vari-"
+  },
+  {
+   "id": "c000u0117",
+   "text": "ant we call GSN sampling produces a stationary"
+  },
+  {
+   "id": "c000u0118",
+   "text": "distribution that is, in fact, a unique and consis-tent estimator of the ground-truth joint distribution."
+  },
+  {
+   "id": "c000u0119",
+   "text": "Furthermore, while the independent conditionals"
+  },
+  {
+   "id": "c000u0120",
+   "text": "learned by dependency networks may be arbitrarily"
+  },
+  {
+   "id": "c000u0121",
+   "text": "inconsistent in theory, empirical work has found"
+  },
+  {
+   "id": "c000u0122",
+   "text": "that these deviations tend to be negligible in prac-"
+  },
+  {
+   "id": "c000u0123",
+   "text": "tice, especially on larger datasets (Heckerman et al.,"
+  },
+  {
+   "id": "c000u0124",
+   "text": "2000; Neville and Jensen, 2007). Thus, we argue"
+  },
+  {
+   "id": "c000u0125",
+   "text": "that it is both theoretically and empirically justiﬁed"
+  },
+  {
+   "id": "c000u0126",
+   "text": "to take these samples as uniquely representative of"
+  },
+  {
+   "id": "c000u0127",
+   "text": "the model’s prior over language."
+  },
+  {
+   "id": "c000u0128",
+   "text": "We begin in Section 2 by introducing the serial"
+  },
+  {
+   "id": "c000u0129",
+   "text": "reproduction approach and clarifying the problem"
+  },
+  {
+   "id": "c000u0130",
+   "text": "of re-constructing a joint distribution from a depen-"
+  },
+  {
+   "id": "c000u0131",
+   "text": "dency network. We then validate that our chains are"
+  },
+  {
+   "id": "c000u0132",
+   "text": "well-behaved (Section 3) and compare the statis-"
+  },
+  {
+   "id": "c000u0133",
+   "text": "tics of samples from BERT’s prior to the lexical"
+  },
+  {
+   "id": "c000u0134",
+   "text": "and syntactic statistics of its ground-truth training"
+  },
+  {
+   "id": "c000u0135",
+   "text": "corpus to measure distributional similarity (Section"
+  },
+  {
+   "id": "c000u0136",
+   "text": "4). Finally, in Section 5, we present a large-scale"
+  },
+  {
+   "id": "c000u0137",
+   "text": "behavioral study eliciting naturalness judgments"
+  },
+  {
+   "id": "c000u0138",
+   "text": "from human speakers and identify features of the"
+  },
+  {
+   "id": "c000u0139",
+   "text": "generated sentences which most strongly predict"
+  },
+  {
+   "id": "c000u0140",
+   "text": "human ratings of “weirdness” (see Table 1). We"
+  },
+  {
+   "id": "c000u0141",
+   "text": "ﬁnd that GSN samples closely approximate the"
+  },
+  {
+   "id": "c000u0142",
+   "text": "ground-truth distribution and are judged to be more"
+  },
+  {
+   "id": "c000u0143",
+   "text": "natural than other methods, while also revealing"
+  },
+  {
+   "id": "c000u0144",
+   "text": "areas of improvement that have been difﬁcult to"
+  },
+  {
+   "id": "c000u0145",
+   "text": "quantify with top-down benchmarks."
+  },
+  {
+   "id": "c000u0146",
+   "text": "2 Approach"
+  },
+  {
+   "id": "c000u0147",
+   "text": "2.1 Serial reproduction"
+  },
+  {
+   "id": "c000u0148",
+   "text": "Our approach is inspired by serial reproduction"
+  },
+  {
+   "id": "c000u0149",
+   "text": "games like Telephone, where an initial message is"
+  },
+  {
+   "id": "c000u0150",
+   "text": "Bayes net (acyclic)"
+  },
+  {
+   "id": "c000u0151",
+   "text": "dependency net (cyclic)LM MLM"
+  },
+  {
+   "id": "c000u0152",
+   "text": "Figure 2: While autoregressive language models (LMs)"
+  },
+  {
+   "id": "c000u0153",
+   "text": "are Bayes nets, masked language models (MLMs) are"
+  },
+  {
+   "id": "c000u0154",
+   "text": "dependency networks with cyclic dependencies."
+  },
+  {
+   "id": "c000u0155",
+   "text": "gradually relayed along a chain from one speaker"
+  },
+  {
+   "id": "c000u0156",
+   "text": "to the next. At each step, the message is changed"
+  },
+  {
+   "id": "c000u0157",
+   "text": "subtly as a result of noisy transmission and recon-"
+  },
+  {
+   "id": "c000u0158",
+   "text": "struction, and the ﬁnal version of the message often"
+  },
+  {
+   "id": "c000u0159",
+   "text": "differs drastically from the ﬁrst. This serial repro-"
+  },
+  {
+   "id": "c000u0160",
+   "text": "duction method, initially introduced to psychology"
+  },
+  {
+   "id": "c000u0161",
+   "text": "by Bartlett (1932), has become an invaluable tool"
+  },
+  {
+   "id": "c000u0162",
+   "text": "for revealing human inductive biases (Xu and Grif-"
+  },
+  {
+   "id": "c000u0163",
+   "text": "ﬁths, 2010; Langlois et al., 2021; Sanborn et al.,"
+  }
+ ]
+}
