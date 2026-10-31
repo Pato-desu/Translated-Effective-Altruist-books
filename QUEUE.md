@@ -2264,7 +2264,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · malaria consortium / 1688272498_escolas_pt.txt · 1uVZxKRGcv2dVJw4E8ThRSzpnzbJ6ldMJ · 19 KB · txt
 - [x] es · malaria consortium / 1688272489_20212025orgstrategyfr.txt · 1kHqKLjmXyGibL4dqyxto4gu2Y-WfK63y · 19 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/1688272489_20212025orgstrategyfr.txt`)
 - [ ] es · malaria consortium / 1688272541_2022positionstatementvaccinesfr1.txt · 1zi-8xphSZZ79_pPM1K4QPc17yCYiWQLB · 19 KB · txt
-- [ ] es · malaria consortium / 1688272522_adaptingpoliticaleconomyanalysisformalariaprogramming.txt · 1Ta1EcbC6eH-_VqdPXjNAGB-HQOilvIeM · 19 KB · txt
+- [x] es · malaria consortium / 1688272522_adaptingpoliticaleconomyanalysisformalariaprogramming.txt · 1Ta1EcbC6eH-_VqdPXjNAGB-HQOilvIeM · 19 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/1688272522_adaptingpoliticaleconomyanalysisformalariaprogramming.txt`)
 - [x] es · malaria consortium / 1688272510_monitoringandevaluatingsmcusingalogicalframeworkapproachptupdated.txt · 1zQGD1p40TQY8eTDEbplS2eP2IH6_Acbl · 21 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/1688272510_monitoringandevaluatingsmcusingalogicalframeworkapproachptupdated.txt`)
 - [x] es · malaria consortium / 1688272518_eventnotessmcsymposium9thjune2016.txt · 1gEZC8m3Q9adaTwaNCz5Ov6-6aj_1FRIe · 21 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/1688272518_eventnotessmcsymposium9thjune2016.txt`)
 - [x] es · malaria consortium / 1688272500_learningbriefismo.txt · 1BrjBwVZcvjNT1cqNKs90BhpLTDKxJj7_ · 21 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/1688272500_learningbriefismo.txt`)
