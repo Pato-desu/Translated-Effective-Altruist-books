@@ -1,0 +1,444 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "El aprendizaje autosupervisado puede mejorar"
+  },
+  {
+   "id": "c000u0002",
+   "text": "la robustez y la incertidumbre de los modelos"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Dan Hendrycks"
+  },
+  {
+   "id": "c000u0004",
+   "text": "UC Berkeley"
+  },
+  {
+   "id": "c000u0005",
+   "text": "hendrycks@berkeley.eduMantas Mazeika"
+  },
+  {
+   "id": "c000u0006",
+   "text": "UIUC"
+  },
+  {
+   "id": "c000u0007",
+   "text": "mantas3@illinois.edu"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Saurav Kadavath*"
+  },
+  {
+   "id": "c000u0009",
+   "text": "UC Berkeley"
+  },
+  {
+   "id": "c000u0010",
+   "text": "sauravkadavath@berkeley.eduDawn Song"
+  },
+  {
+   "id": "c000u0011",
+   "text": "UC Berkeley"
+  },
+  {
+   "id": "c000u0012",
+   "text": "dawnsong@berkeley.edu"
+  },
+  {
+   "id": "c000u0013",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0014",
+   "text": "La autosupervisión proporciona representaciones eficaces para las tareas posteriores sin"
+  },
+  {
+   "id": "c000u0015",
+   "text": "requerir etiquetas. Sin embargo, los enfoques existentes van por detrás del entrenamiento totalmente supervisado"
+  },
+  {
+   "id": "c000u0016",
+   "text": "y a menudo no se consideran beneficiosos más allá de evitar o reducir la necesidad de"
+  },
+  {
+   "id": "c000u0017",
+   "text": "anotaciones. Encontramos que la autosupervisión puede beneficiar la robustez de diversas"
+  },
+  {
+   "id": "c000u0018",
+   "text": "maneras, incluida la robustez frente a ejemplos adversarios, la corrupción de etiquetas y las"
+  },
+  {
+   "id": "c000u0019",
+   "text": "corrupciones comunes de entrada. Además, la autosupervisión beneficia enormemente la detección fuera de distribución"
+  },
+  {
+   "id": "c000u0020",
+   "text": "de valores atípicos difíciles y cercanos a la distribución, hasta el punto de superar el"
+  },
+  {
+   "id": "c000u0021",
+   "text": "rendimiento de los métodos totalmente supervisados. Estos resultados demuestran la promesa de"
+  },
+  {
+   "id": "c000u0022",
+   "text": "la autosupervisión para mejorar la robustez y la estimación de la incertidumbre, y establecen"
+  },
+  {
+   "id": "c000u0023",
+   "text": "estas tareas como nuevos ejes de evaluación para futuras investigaciones sobre aprendizaje autosupervisado."
+  },
+  {
+   "id": "c000u0024",
+   "text": "1 Introducción"
+  },
+  {
+   "id": "c000u0025",
+   "text": "El aprendizaje autosupervisado es muy prometedor para mejorar las representaciones cuando los datos etiquetados son"
+  },
+  {
+   "id": "c000u0026",
+   "text": "escasos. En el aprendizaje semisupervisado, los métodos recientes de autosupervisión están en el estado del arte [Gidaris"
+  },
+  {
+   "id": "c000u0027",
+   "text": "et al., 2018, Dosovitskiy et al., 2016, Zhai et al., 2019], y la autosupervisión es esencial en tareas de vídeo"
+  },
+  {
+   "id": "c000u0028",
+   "text": "en las que la anotación es costosa [Vondrick et al., 2016, 2018]. Hasta la fecha, sin embargo, los enfoques autosupervisados"
+  },
+  {
+   "id": "c000u0029",
+   "text": "van por detrás del entrenamiento totalmente supervisado en las métricas estándar de precisión, y la investigación se ha centrado"
+  },
+  {
+   "id": "c000u0030",
+   "text": "en alcanzar el rendimiento supervisado. Además, cuando se usa junto con"
+  },
+  {
+   "id": "c000u0031",
+   "text": "el aprendizaje totalmente supervisado sobre un conjunto de datos totalmente etiquetado, la autosupervisión tiene poco impacto en la precisión."
+  },
+  {
+   "id": "c000u0032",
+   "text": "Esto plantea la pregunta de si los grandes conjuntos de datos etiquetados hacen innecesaria la autosupervisión."
+  },
+  {
+   "id": "c000u0033",
+   "text": "Mostramos que, aunque la autosupervisión no mejora sustancialmente la precisión cuando se usa en conjunto"
+  },
+  {
+   "id": "c000u0034",
+   "text": "con el entrenamiento estándar sobre conjuntos de datos totalmente etiquetados, sí puede mejorar varios aspectos de la robustez del modelo, in-"
+  },
+  {
+   "id": "c000u0035",
+   "text": "cluida la robustez frente a ejemplos adversarios [Madry et al., 2018], las corrupciones de etiquetas [Patrini et al., 2017,"
+  },
+  {
+   "id": "c000u0036",
+   "text": "Zhang y Sabuncu, 2018] y las corrupciones comunes de entrada como niebla, nieve y desenfoque [Hendrycks"
+  },
+  {
+   "id": "c000u0037",
+   "text": "y Dietterich, 2019]. Es importante señalar que estas ganancias quedan ocultas si solo se mira la precisión limpia,"
+  },
+  {
+   "id": "c000u0038",
+   "text": "para la que el rendimiento se mantiene constante. Además, encontramos que la autosupervisión mejora enormemente"
+  },
+  {
+   "id": "c000u0039",
+   "text": "la detección fuera de distribución para ejemplos difíciles y cercanos a la distribución, un problema de larga data y poco ex-"
+  },
+  {
+   "id": "c000u0040",
+   "text": "plorado. De hecho, al usar técnicas de aprendizaje autosupervisado en CIFAR-10 e ImageNet para"
+  },
+  {
+   "id": "c000u0041",
+   "text": "la detección fuera de distribución, incluso logramos superar a los métodos totalmente supervisados."
+  },
+  {
+   "id": "c000u0042",
+   "text": "Estos resultados demuestran que la autosupervisión no debe verse como un conjunto de técnicas"
+  },
+  {
+   "id": "c000u0043",
+   "text": "que permiten a los modelos alcanzar la supervisión completa. Más bien, usar ambas en conjunto proporciona una fuerte"
+  },
+  {
+   "id": "c000u0044",
+   "text": "regularización que mejora la robustez y la estimación de la incertidumbre aunque la precisión limpia no"
+  },
+  {
+   "id": "c000u0045",
+   "text": "Contribución igual."
+  },
+  {
+   "id": "c000u0046",
+   "text": "33.ª Conferencia sobre Neural Information Processing Systems (NeurIPS 2019), Vancouver, Canadá. arXiv:1906.12340v2 [cs.LG] 29 Oct 2019"
+  },
+  {
+   "id": "c000u0047",
+   "text": "cambie. Es importante señalar que estos métodos pueden mejorar la robustez y la estimación de la incertidumbre sin re-"
+  },
+  {
+   "id": "c000u0048",
+   "text": "querir modelos más grandes ni datos adicionales [Schmidt et al., 2018, Kurakin et al., 2017]. Pueden usarse"
+  },
+  {
+   "id": "c000u0049",
+   "text": "junto con métodos específicos de la tarea para un efecto aditivo sin supuestos adicionales. Con el aprendizaje autosupervisado"
+  },
+  {
+   "id": "c000u0050",
+   "text": "logramos avances tangibles en robustez adversarial, corrupción de etiquetas, corrupciones comunes de entrada"
+  },
+  {
+   "id": "c000u0051",
+   "text": "y detección fuera de distribución, lo que sugiere que los métodos futuros de aprendizaje autosupervisado"
+  },
+  {
+   "id": "c000u0052",
+   "text": "también podrían juzgarse por su utilidad para las estimaciones de incertidumbre y la robustez del modelo. El código y nuestro"
+  },
+  {
+   "id": "c000u0053",
+   "text": "conjunto de validación ampliado de ImageNet están disponibles en https://github.com/hendrycks/ss-ood ."
+  },
+  {
+   "id": "c000u0054",
+   "text": "2 Trabajos relacionados"
+  },
+  {
+   "id": "c000u0055",
+   "text": "Figura 1: Predecir la rotación requiere modelar"
+  },
+  {
+   "id": "c000u0056",
+   "text": "la forma. La textura por sí sola no basta para determinar"
+  },
+  {
+   "id": "c000u0057",
+   "text": "si la cebra está volteada, aunque puede bastar"
+  },
+  {
+   "id": "c000u0058",
+   "text": "para la clasificación en condiciones ideales."
+  },
+  {
+   "id": "c000u0059",
+   "text": "Por tanto, entrenar con rotaciones auxiliares autosupervisadas"
+  },
+  {
+   "id": "c000u0060",
+   "text": "puede mejorar la robustez. Aprendizaje autosupervisado. Se han propuesto varios"
+  },
+  {
+   "id": "c000u0061",
+   "text": "métodos autosupervisados, cada uno"
+  },
+  {
+   "id": "c000u0062",
+   "text": "explorando una tarea auxiliar distinta. Doersch et al."
+  },
+  {
+   "id": "c000u0063",
+   "text": "[2015] predicen la posición relativa de los parches de"
+  },
+  {
+   "id": "c000u0064",
+   "text": "imagen y usan la representación resultante para"
+  },
+  {
+   "id": "c000u0065",
+   "text": "mejorar la detección de objetos. Dosovitskiy et al."
+  },
+  {
+   "id": "c000u0066",
+   "text": "[2016] crean clases sustitutas para entrenar, mediante"
+  },
+  {
+   "id": "c000u0067",
+   "text": "la transformación de parches semilla de imagen. De forma similar, Gi-"
+  },
+  {
+   "id": "c000u0068",
+   "text": "daris et al. [2018] predicen rotaciones de imagen (Fi-"
+  },
+  {
+   "id": "c000u0069",
+   "text": "gura 1). Otros enfoques incluyen usar la coloriza-"
+  },
+  {
+   "id": "c000u0070",
+   "text": "ción como tarea sustituta [Larsson et al., 2016], métodos de"
+  },
+  {
+   "id": "c000u0071",
+   "text": "agrupamiento profundo [Ji et al., 2018] y métodos"
+  },
+  {
+   "id": "c000u0072",
+   "text": "que maximizan la información mutua [Hjelm et al.,"
+  },
+  {
+   "id": "c000u0073",
+   "text": "2019] con representaciones de alto nivel [van den"
+  },
+  {
+   "id": "c000u0074",
+   "text": "Oord et al., 2018, Hénaff et al., 2019]. Estos"
+  },
+  {
+   "id": "c000u0075",
+   "text": "trabajos se centran en la utilidad de la autosupervisión para"
+  },
+  {
+   "id": "c000u0076",
+   "text": "aprender sin datos etiquetados y no consideran su efecto sobre la robustez y la incertidumbre."
+  },
+  {
+   "id": "c000u0077",
+   "text": "Robustez. Mejorar la robustez del modelo se refiere al objetivo de garantizar que los modelos de aprendizaje automático"
+  },
+  {
+   "id": "c000u0078",
+   "text": "sean resistentes a una variedad de condiciones imperfectas de entrenamiento y prueba. Hendrycks y Dietterich"
+  },
+  {
+   "id": "c000u0079",
+   "text": "[2019] estudian cómo pueden manejar los modelos las corrupciones comunes de imagen del mundo real (como niebla, desenfoque y"
+  },
+  {
+   "id": "c000u0080",
+   "text": "compresión JPEG) y proponen un conjunto completo de distorsiones para evaluar la robustez en el mundo real."
+  },
+  {
+   "id": "c000u0081",
+   "text": "Otro problema de robustez es el aprendizaje en presencia de etiquetas corruptas [Nettleton et al., 2010,"
+  },
+  {
+   "id": "c000u0082",
+   "text": "Patrini et al., 2017]. Con este fin, Hendrycks et al. [2018] introducen Gold Loss Correction (GLC), un"
+  },
+  {
+   "id": "c000u0083",
+   "text": "método que usa un pequeño conjunto de etiquetas confiables para mejorar la precisión en este escenario. Con altos grados"
+  },
+  {
+   "id": "c000u0084",
+   "text": "de corrupción de etiquetas, los modelos empiezan a sobreajustar la desinformación de las etiquetas corruptas [Zhang y"
+  },
+  {
+   "id": "c000u0085",
+   "text": "Sabuncu, 2018, Hendrycks et al., 2019a], lo que sugiere la necesidad de formas de complementar el entrenamiento con"
+  },
+  {
+   "id": "c000u0086",
+   "text": "señales confiables de objetivos no supervisados. Madry et al. [2018] exploran la robustez adversarial"
+  },
+  {
+   "id": "c000u0087",
+   "text": "y proponen el entrenamiento adversarial PGD, donde los modelos se entrenan con un objetivo de optimización robusta minimax"
+  },
+  {
+   "id": "c000u0088",
+   "text": ". Zhang et al. [2019] mejoran este trabajo con una función de pérdida modificada y desarrollan una"
+  },
+  {
+   "id": "c000u0089",
+   "text": "mejor comprensión del compromiso entre la precisión adversarial y la precisión natural."
+  },
+  {
+   "id": "c000u0090",
+   "text": "Detección fuera de distribución. La detección fuera de distribución tiene una larga historia. Los métodos tradicionales"
+  },
+  {
+   "id": "c000u0091",
+   "text": "como las SVM de una clase [Schölkopf et al., 1999] se han revisado con representaciones profundas"
+  },
+  {
+   "id": "c000u0092",
+   "text": "[Ruff et al., 2018], lo que ha dado mejoras en datos complejos. Una línea central de exploración reciente"
+  },
+  {
+   "id": "c000u0093",
+   "text": "ha sido la de los detectores fuera de distribución que usan representaciones supervisadas. Hendrycks y Gimpel"
+  },
+  {
+   "id": "c000u0094",
+   "text": "[2017] proponen usar la probabilidad softmax máxima de un clasificador para la detección fuera de distribución."
+  },
+  {
+   "id": "c000u0095",
+   "text": "Lee et al. [2018] amplían esto generando valores atípicos sintéticos y entrenando las representaciones para"
+  },
+  {
+   "id": "c000u0096",
+   "text": "marcar estos ejemplos como valores atípicos. Sin embargo, Hendrycks et al. [2019b] encuentran que entrenar frente a un conjunto grande"
+  },
+  {
+   "id": "c000u0097",
+   "text": "y diverso de valores atípicos permite una detección fuera de distribución mucho mejor sobre distribuciones no vistas."
+  },
+  {
+   "id": "c000u0098",
+   "text": "En estos trabajos, la detección es más difícil para los valores atípicos cercanos a la distribución, lo que sugiere la necesidad de"
+  },
+  {
+   "id": "c000u0099",
+   "text": "nuevos métodos que obliguen al modelo a aprender más sobre la estructura de los ejemplos dentro de distribución."
+  },
+  {
+   "id": "c000u0100",
+   "text": "3 Robustez"
+  },
+  {
+   "id": "c000u0101",
+   "text": "3.1 Robustez frente a perturbaciones adversariales"
+  },
+  {
+   "id": "c000u0102",
+   "text": "Mejorar la robustez frente a entradas adversariales ha resultado difícil, y el entrenamiento adversarial es"
+  },
+  {
+   "id": "c000u0103",
+   "text": "la única mejora de larga data [Carlini y Wagner, 2017, Athalye et al., 2018]. En esta sección, mostramos"
+  },
+  {
+   "id": "c000u0104",
+   "text": "que la autosupervisión auxiliar en forma de predicción de rotaciones [Gidaris et al., 2018] puede"
+  },
+  {
+   "id": "c000u0105",
+   "text": "Limpio PGD de 20 pasos PGD de 100 pasos"
+  },
+  {
+   "id": "c000u0106",
+   "text": "Entrenamiento normal 94.8 0.0 0.0"
+  },
+  {
+   "id": "c000u0107",
+   "text": "Entrenamiento adversarial 84.2 44.8 44.8"
+  },
+  {
+   "id": "c000u0108",
+   "text": "+ Rotaciones auxiliares (nuestro) 83.5 50.4 50.4"
+  },
+  {
+   "id": "c000u0109",
+   "text": "Tabla 1: Resultados de nuestra defensa. Todos los resultados usan ε = 8.0/255. Para adversarios de 20 pasos α = 2.0/255,"
+  },
+  {
+   "id": "c000u0110",
+   "text": "y para adversarios de 100 pasos α = 0.3/255. Más pasos no cambian los resultados, por lo que los ataques convergen."
+  }
+ ]
+}
