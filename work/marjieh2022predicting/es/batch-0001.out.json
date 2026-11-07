@@ -1,148 +1,588 @@
-{"units":[
-{"id":"c000u0001","text":"Predicción de juicios de similitud humanos mediante grandes modelos de lenguaje"},
-{"id":"c000u0002","text":"Raja Marjieh1,*, Ilia Sucholutsky2,*, Theodore R. Sumers2,"},
-{"id":"c000u0003","text":"Nori Jacoby3, Thomas L. Griffiths1,2"},
-{"id":"c000u0004","text":"1Departamento de Psicología, Universidad de Princeton"},
-{"id":"c000u0005","text":"2Departamento de Ciencias de la Computación, Universidad de Princeton"},
-{"id":"c000u0006","text":"3Grupo de Percepción Auditiva Computacional, Instituto Max Planck de Estética Empírica"},
-{"id":"c000u0007","text":"fraja.marjieh, is2961, sumers, tomg g@princeton.edu; nori.jacoby@ae.mpg.de"},
-{"id":"c000u0008","text":"*igual contribución."},
-{"id":"c000u0009","text":"Resumen"},
-{"id":"c000u0010","text":"Los juicios de similitud ofrecen un método bien establecido para acce-"},
-{"id":"c000u0011","text":"der a representaciones mentales, con aplicaciones en psicolo-"},
-{"id":"c000u0012","text":"gía, neurociencia y aprendizaje automático. Sin embargo, reunir"},
-{"id":"c000u0013","text":"juicios de similitud puede resultar prohibitivamente caro en conjuntos"},
-{"id":"c000u0014","text":"de datos naturalistas, pues el número de comparaciones crece cuadráti-"},
-{"id":"c000u0015","text":"camente con el número de estímulos. Una forma de abordar este problema"},
-{"id":"c000u0016","text":"es construir procedimientos de aproximación que se apoyen en indicadores"},
-{"id":"c000u0017","text":"más accesibles para predecir la similitud. Aquí aprovechamos los"},
-{"id":"c000u0018","text":"avances recientes en modelos de lenguaje y en el reclutamiento en línea,"},
-{"id":"c000u0019","text":"y proponemos un procedimiento eficiente y de dominio general para predecir"},
-{"id":"c000u0020","text":"los juicios de similitud humanos a partir de descripciones textuales. Intui-"},
-{"id":"c000u0021","text":"tivamente, los estímulos similares tienden a evocar descripciones similares,"},
-{"id":"c000u0022","text":"lo que nos permite usar la similitud entre descripciones para predecir"},
-{"id":"c000u0023","text":"los juicios de similitud por pares. Es crucial que el número de descripciones"},
-{"id":"c000u0024","text":"requeridas crezca solo linealmente con el número de estímulos, lo que reduce"},
-{"id":"c000u0025","text":"drásticamente la cantidad de datos necesarios. Probamos este proce-"},
-{"id":"c000u0026","text":"dimiento con seis conjuntos de datos de imágenes naturalistas y mostramos que"},
-{"id":"c000u0027","text":"nuestros modelos superan a los enfoques anteriores basados en información"},
-{"id":"c000u0028","text":"visual."},
-{"id":"c000u0029","text":"Palabras clave: similitud, percepción, modelos de lenguaje, represen-"},
-{"id":"c000u0030","text":"taciones"},
-{"id":"c000u0031","text":"Introducción"},
-{"id":"c000u0032","text":"Las representaciones mentales sirven de sustrato para una variedad de"},
-{"id":"c000u0033","text":"tareas cognitivas, como la toma de decisiones, la comunicación y la"},
-{"id":"c000u0034","text":"memoria (Anderson, 1990). Comprender la estructura de"},
-{"id":"c000u0035","text":"esas representaciones es un problema central en la ciencia cognitiva"},
-{"id":"c000u0036","text":"y es el tema de un amplio corpus de trabajos en la literatura psico-"},
-{"id":"c000u0037","text":"lógica (Shepard, 1980, 1987; Ghirlanda & Enquist,"},
-{"id":"c000u0038","text":"2003; Battleday, Peterson, & Griffiths, 2020; Peterson, Ab-"},
-{"id":"c000u0039","text":"bott, & Griffiths, 2018; Jha, Peterson, & Griffiths, 2020;"},
-{"id":"c000u0040","text":"Caplette & Turk-Browne, 2022; Hebart, Zheng, Pereira, &"},
-{"id":"c000u0041","text":"Baker, 2020)."},
-{"id":"c000u0042","text":"Un ejemplo importante de esta investigación es el desarrollo"},
-{"id":"c000u0043","text":"del escalamiento multidimensional (MDS) para descubrir"},
-{"id":"c000u0044","text":"la estructura de las representaciones mentales a partir de"},
-{"id":"c000u0045","text":"juicios de similitud (Shepard, 1980). Dado un conjunto de N estímulos, el MDS"},
-{"id":"c000u0046","text":"comienza recopilando juicios de similitud por pares y agregándolos en"},
-{"id":"c000u0047","text":"una matriz N×N. Luego, un procedimiento iterativo"},
-{"id":"c000u0048","text":"encuentra un embebido que asigna los estímulos a puntos en un espacio psi-"},
-{"id":"c000u0049","text":"cológico de forma que su distancia refleje su similitud. Aplicar el MDS a"},
-{"id":"c000u0050","text":"distintos conjuntos de datos reveló una organización muy"},
-{"id":"c000u0051","text":"interpretable de los estímulos (Shepard, 1980, 1987)."},
-{"id":"c000u0052","text":"Más allá de la psicología, los juicios de similitud desempeñan un"},
-{"id":"c000u0053","text":"papel importante en otras disciplinas, como la neurociencia, por ejemplo en el"},
-{"id":"c000u0054","text":"método de análisis de similitud representacional (Kriegeskorte,"},
-{"id":"c000u0055","text":"Mur, & Bandettini, 2008), así como en el aprendizaje automático, por ejemplo como una forma de regularizar los espacios latentes para que se alineen"},
-{"id":"c000u0056","text":"con las representaciones y la percepción humanas (Esling, Bitton, et"},
-{"id":"c000u0057","text":"al., 2018)."},
-{"id":"c000u0058","text":"A pesar del éxito de estos enfoques, el crecimiento cuadrá-"},
-{"id":"c000u0059","text":"tico del número de comparaciones por pares en función"},
-{"id":"c000u0060","text":"del número de estímulos supone una seria limitación para su"},
-{"id":"c000u0061","text":"escalabilidad. De hecho, incluso un conjunto de datos relativamente"},
-{"id":"c000u0062","text":"pequeño, con ~10² estímulos, requeriría ~10⁴ juicios para"},
-{"id":"c000u0063","text":"construir la matriz completa de similitud. Esta limitación exige"},
-{"id":"c000u0064","text":"procedimientos alternativos que permitan una aproximación eficiente"},
-{"id":"c000u0065","text":"de los juicios de similitud humanos. Estudios previos han propuesto"},
-{"id":"c000u0066","text":"un método de este tipo en la modalidad visual, aprovechando"},
-{"id":"c000u0067","text":"las representaciones latentes de redes neuronales convolucionales"},
-{"id":"c000u0068","text":"(CNN) (Peterson et al., 2018; Jha et al., 2020). Sin embargo, este"},
-{"id":"c000u0069","text":"enfoque es específico de dominio y podría pasar por alto"},
-{"id":"c000u0070","text":"dimensiones semánticas importantes que pesan en los juicios de las"},
-{"id":"c000u0071","text":"personas."},
-{"id":"c000u0072","text":"Para aliviar esta carga, aprovechamos la profunda relación"},
-{"id":"c000u0073","text":"entre la estructura conceptual y el lenguaje (Murphy, 2002)"},
-{"id":"c000u0074","text":"para usar descripciones lingüísticas como indicador de las represen-"},
-{"id":"c000u0075","text":"taciones semánticas humanas. Intuitivamente, los estímulos que se juzgan"},
-{"id":"c000u0076","text":"muy similares tienden a evocar descripciones similares, lo que nos"},
-{"id":"c000u0077","text":"permite usar la similitud entre descripciones para predecir la similitud"},
-{"id":"c000u0078","text":"entre juicios. Este enfoque ofrece dos ventajas clave"},
-{"id":"c000u0079","text":"frente a trabajos previos: primero, es escalable. Mientras que las compara-"},
-{"id":"c000u0080","text":"ciones por pares escalan cuadráticamente con el número de estí-"},
-{"id":"c000u0081","text":"mulos (Shepard, 1980), las descripciones textuales escalan linealmente. En segundo lugar,"},
-{"id":"c000u0082","text":"es de dominio general: a diferencia de las representaciones de CNN (Peterson"},
-{"id":"c000u0083","text":"et al., 2018), que se limitan a estímulos visuales, nuestro proce-"},
-{"id":"c000u0084","text":"dimiento puede aplicarse a cualquier dominio."},
-{"id":"c000u0085","text":"Por último, señalamos que nuestro enfoque combina dos avances"},
-{"id":"c000u0086","text":"distintos e importantes. Primero, las descripciones textuales pueden"},
-{"id":"c000u0087","text":"obtenerse fácilmente por crowdsourcing mediante plataformas de reclutamiento en línea como Ama-"},
-{"id":"c000u0088","text":"zon Mechanical Turk (AMT; https://www.mturk.com/ )"},
-{"id":"c000u0089","text":"y forman parte de la práctica habitual en los flujos de trabajo modernos de"},
-{"id":"c000u0090","text":"aprendizaje automático (Parekh, Baldridge, Cer, Waters, & Yang,"},
-{"id":"c000u0091","text":"2020). Segundo, los modelos de lenguaje modernos (Speer, Chin, &"},
-{"id":"c000u0092","text":"Havasi, 2017; Devlin, Chang, Lee, & Toutanova, 2018) propor-"},
-{"id":"c000u0093","text":"cionan ricas representaciones latentes del texto. Es, por tanto, natural"},
-{"id":"c000u0094","text":"preguntarse: ¿hasta dónde podemos llegar al predecir los juicios de"},
-{"id":"c000u0095","text":"similitud humanos basándonos solo en el lenguaje?"},
-{"id":"c000u0096","text":"Exploramos esta cuestión con una colección de seis conjuntos de datos"},
-{"id":"c000u0097","text":"de imágenes naturalistas para los que se conocen las matrices de"},
-{"id":"c000u0098","text":"similitud de referencia (Peterson et al., 2018). Nuestra exploraciónarXiv:2202.04728v1  [cs.LG]  9 Feb 2022"},
-{"id":"c000u0099","text":"avanza en tres etapas. En el Estudio 1, construimos estimaciones de"},
-{"id":"c000u0100","text":"similitud aplicando un modelo de incrustación de palabras de última"},
-{"id":"c000u0101","text":"generación conocido como ConceptNet NumberBatch (CNNB) (Speer"},
-{"id":"c000u0102","text":"et al., 2017) a las etiquetas semánticas preexistentes de las imá-"},
-{"id":"c000u0103","text":"genes del conjunto de datos. En el Estudio 2, generalizamos este enfoque construyendo"},
-{"id":"c000u0104","text":"estimaciones de similitud basadas en BERT, un modelo de lenguaje grande de amplio"},
-{"id":"c000u0105","text":"uso (Devlin et al., 2018), aplicado a descripciones libres en texto"},
-{"id":"c000u0106","text":"que obtenemos por crowdsourcing en AMT. Por último, combinamos la"},
-{"id":"c000u0107","text":"representación a nivel conceptual de CNNB con la representación textual"},
-{"id":"c000u0108","text":"detallada de BERT y generamos un predictor conjunto"},
-{"id":"c000u0109","text":"de juicios de similitud. En el proceso, comparamos la precisión predictiva"},
-{"id":"c000u0110","text":"de nuestros modelos con el enfoque basado en CNN"},
-{"id":"c000u0111","text":"de Peterson et al. (2018)."},
-{"id":"c000u0112","text":"Metodología general"},
-{"id":"c000u0113","text":"Nuestro flujo general consiste en recopilar o usar descriptores lingüísticos"},
-{"id":"c000u0114","text":"preexistentes para los estímulos individuales y luego usar un modelo de"},
-{"id":"c000u0115","text":"incrustación para calcular un indicador de la similitud por pares"},
-{"id":"c000u0116","text":"(Figura 1)."},
-{"id":"c000u0117","text":"Predicción de la similitud humana"},
-{"id":"c000u0118","text":"Dado un conjunto de estímulos y sus descriptores lingüísticos (etiquetas"},
-{"id":"c000u0119","text":"semánticas o descripciones libres en texto), así como un esquema de"},
-{"id":"c000u0120","text":"incrustación adecuado (por ejemplo, un modelo de incrustación de palabras), usamos"},
-{"id":"c000u0121","text":"la similitud coseno entre los vectores que representan dos estí-"},
-{"id":"c000u0122","text":"mulos como métrica para calcular su similitud (es decir, el producto"},
-{"id":"c000u0123","text":"escalar de los dos vectores de incrustación dividido por el producto"},
-{"id":"c000u0124","text":"de sus normas). Peterson et al. (2018) mostraron que la predicción de"},
-{"id":"c000u0125","text":"la similitud humana mediante representaciones de CNN puede mejorar"},
-{"id":"c000u0126","text":"sustancialmente transformando linealmente esas representacio-"},
-{"id":"c000u0127","text":"nes. Matemáticamente, esto equivale a sustituir el producto"},
-{"id":"c000u0128","text":"escalar zT"},
-{"id":"c000u0129","text":"1z2con zT"},
-{"id":"c000u0130","text":"1Wz 2donde W es una matriz diagonal ade-"},
-{"id":"c000u0131","text":"cuada y z1 y z2 son los vectores de incrustación. Además, Pe-"},
-{"id":"c000u0132","text":"terson et al. mostraron que dicha transformación puede obtenerse"},
-{"id":"c000u0133","text":"mediante regresión de cresta con normalización L2. Aplicamos este"},
-{"id":"c000u0134","text":"enfoque a nuestras representaciones lingüísticas, usando las"},
-{"id":"c000u0135","text":"implementaciones RidgeRegression y RidgeCV de la biblioteca de Python scikit-learn."},
-{"id":"c000u0136","text":"Para evitar el sobreajuste y simular la generalización"},
-{"id":"c000u0137","text":"en la práctica, realizamos validación cruzada de 6 pliegues sobre imágenes,"},
-{"id":"c000u0138","text":"lo que garantizó que ninguna imagen del conjunto de entrenamiento estuviera presente"},
-{"id":"c000u0139","text":"en el conjunto de validación. Esto garantiza que, incluso al combinar"},
-{"id":"c000u0140","text":"representaciones de BERT y de CNNB, donde aumenta el número de carac-"},
-{"id":"c000u0141","text":"terísticas, se siga evitando el sobreajuste. Para facilitar la comparación"},
-{"id":"c000u0142","text":"con trabajos previos cuantificamos el rendimiento mediante"},
-{"id":"c000u0143","text":"puntuaciones R2 de Pearson (varianza explicada) (Peterson"},
-{"id":"c000u0144","text":"et al., 2018; Jha et al., 2020)."},
-{"id":"c000u0145","text":"Estímulos"},
-{"id":"c000u0146","text":"Los seis conjuntos de datos de imágenes usados en este artículo se tomaron de"}
-]}
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Predicción de juicios de similitud humanos mediante grandes modelos de lenguaje"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Raja Marjieh1,*, Ilia Sucholutsky2,*, Theodore R. Sumers2,"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Nori Jacoby3, Thomas L. Griffiths1,2"
+  },
+  {
+   "id": "c000u0004",
+   "text": "1Departamento de Psicología, Universidad de Princeton"
+  },
+  {
+   "id": "c000u0005",
+   "text": "2Departamento de Ciencias de la Computación, Universidad de Princeton"
+  },
+  {
+   "id": "c000u0006",
+   "text": "3Grupo de Percepción Auditiva Computacional, Instituto Max Planck de Estética Empírica"
+  },
+  {
+   "id": "c000u0007",
+   "text": "{raja.marjieh, is2961, sumers, tomg}@princeton.edu; nori.jacoby@ae.mpg.de"
+  },
+  {
+   "id": "c000u0008",
+   "text": "*igual contribución."
+  },
+  {
+   "id": "c000u0009",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0010",
+   "text": "Los juicios de similitud ofrecen un método bien establecido para acce-"
+  },
+  {
+   "id": "c000u0011",
+   "text": "der a representaciones mentales, con aplicaciones en psicolo-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "gía, neurociencia y aprendizaje automático. Sin embargo, reunir"
+  },
+  {
+   "id": "c000u0013",
+   "text": "juicios de similitud puede resultar prohibitivamente caro en conjuntos"
+  },
+  {
+   "id": "c000u0014",
+   "text": "de datos naturalistas, pues el número de comparaciones crece cuadráti-"
+  },
+  {
+   "id": "c000u0015",
+   "text": "camente con el número de estímulos. Una forma de abordar este problema"
+  },
+  {
+   "id": "c000u0016",
+   "text": "es construir procedimientos de aproximación que se apoyen en indicadores"
+  },
+  {
+   "id": "c000u0017",
+   "text": "más accesibles para predecir la similitud. Aquí aprovechamos los"
+  },
+  {
+   "id": "c000u0018",
+   "text": "avances recientes en modelos de lenguaje y en el reclutamiento en línea,"
+  },
+  {
+   "id": "c000u0019",
+   "text": "y proponemos un procedimiento eficiente y de dominio general para predecir"
+  },
+  {
+   "id": "c000u0020",
+   "text": "los juicios de similitud humanos a partir de descripciones textuales. Intui-"
+  },
+  {
+   "id": "c000u0021",
+   "text": "tivamente, los estímulos similares tienden a evocar descripciones similares,"
+  },
+  {
+   "id": "c000u0022",
+   "text": "lo que nos permite usar la similitud entre descripciones para predecir"
+  },
+  {
+   "id": "c000u0023",
+   "text": "los juicios de similitud por pares. Es crucial que el número de descripciones"
+  },
+  {
+   "id": "c000u0024",
+   "text": "requeridas crezca solo linealmente con el número de estímulos, lo que reduce"
+  },
+  {
+   "id": "c000u0025",
+   "text": "drásticamente la cantidad de datos necesarios. Probamos este proce-"
+  },
+  {
+   "id": "c000u0026",
+   "text": "dimiento con seis conjuntos de datos de imágenes naturalistas y mostramos que"
+  },
+  {
+   "id": "c000u0027",
+   "text": "nuestros modelos superan a los enfoques anteriores basados en información"
+  },
+  {
+   "id": "c000u0028",
+   "text": "visual."
+  },
+  {
+   "id": "c000u0029",
+   "text": "Palabras clave: similitud, percepción, modelos de lenguaje, represen-"
+  },
+  {
+   "id": "c000u0030",
+   "text": "taciones"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Introducción"
+  },
+  {
+   "id": "c000u0032",
+   "text": "Las representaciones mentales sirven de sustrato para una variedad de"
+  },
+  {
+   "id": "c000u0033",
+   "text": "tareas cognitivas, como la toma de decisiones, la comunicación y la"
+  },
+  {
+   "id": "c000u0034",
+   "text": "memoria (Anderson, 1990). Comprender la estructura de"
+  },
+  {
+   "id": "c000u0035",
+   "text": "esas representaciones es un problema central en la ciencia cognitiva"
+  },
+  {
+   "id": "c000u0036",
+   "text": "y es el tema de un amplio corpus de trabajos en la literatura psico-"
+  },
+  {
+   "id": "c000u0037",
+   "text": "lógica (Shepard, 1980, 1987; Ghirlanda & Enquist,"
+  },
+  {
+   "id": "c000u0038",
+   "text": "2003; Battleday, Peterson, & Griffiths, 2020; Peterson, Ab-"
+  },
+  {
+   "id": "c000u0039",
+   "text": "bott, & Griffiths, 2018; Jha, Peterson, & Griffiths, 2020;"
+  },
+  {
+   "id": "c000u0040",
+   "text": "Caplette & Turk-Browne, 2022; Hebart, Zheng, Pereira, &"
+  },
+  {
+   "id": "c000u0041",
+   "text": "Baker, 2020)."
+  },
+  {
+   "id": "c000u0042",
+   "text": "Un ejemplo importante de esta investigación es el desarrollo"
+  },
+  {
+   "id": "c000u0043",
+   "text": "del escalamiento multidimensional (MDS) para descubrir"
+  },
+  {
+   "id": "c000u0044",
+   "text": "la estructura de las representaciones mentales a partir de"
+  },
+  {
+   "id": "c000u0045",
+   "text": "juicios de similitud (Shepard, 1980). Dado un conjunto de N estímulos, el MDS"
+  },
+  {
+   "id": "c000u0046",
+   "text": "comienza recopilando juicios de similitud por pares y agregándolos en"
+  },
+  {
+   "id": "c000u0047",
+   "text": "una matriz N×N. Luego, un procedimiento iterativo"
+  },
+  {
+   "id": "c000u0048",
+   "text": "encuentra un embebido que asigna los estímulos a puntos en un espacio psi-"
+  },
+  {
+   "id": "c000u0049",
+   "text": "cológico de forma que su distancia refleje su similitud. Aplicar el MDS a"
+  },
+  {
+   "id": "c000u0050",
+   "text": "distintos conjuntos de datos reveló una organización muy"
+  },
+  {
+   "id": "c000u0051",
+   "text": "interpretable de los estímulos (Shepard, 1980, 1987)."
+  },
+  {
+   "id": "c000u0052",
+   "text": "Más allá de la psicología, los juicios de similitud desempeñan un"
+  },
+  {
+   "id": "c000u0053",
+   "text": "papel importante en otras disciplinas, como la neurociencia, por ejemplo en el"
+  },
+  {
+   "id": "c000u0054",
+   "text": "método de análisis de similitud representacional (Kriegeskorte,"
+  },
+  {
+   "id": "c000u0055",
+   "text": "Mur, & Bandettini, 2008), así como en el aprendizaje automático, por ejemplo como una forma de regularizar los espacios latentes para que se alineen"
+  },
+  {
+   "id": "c000u0056",
+   "text": "con las representaciones y la percepción humanas (Esling, Bitton, et"
+  },
+  {
+   "id": "c000u0057",
+   "text": "al., 2018)."
+  },
+  {
+   "id": "c000u0058",
+   "text": "A pesar del éxito de estos enfoques, el crecimiento cuadrá-"
+  },
+  {
+   "id": "c000u0059",
+   "text": "tico del número de comparaciones por pares en función"
+  },
+  {
+   "id": "c000u0060",
+   "text": "del número de estímulos supone una seria limitación para su"
+  },
+  {
+   "id": "c000u0061",
+   "text": "escalabilidad. De hecho, incluso un conjunto de datos relativamente"
+  },
+  {
+   "id": "c000u0062",
+   "text": "pequeño, con ~10² estímulos, requeriría ~10⁴ juicios para"
+  },
+  {
+   "id": "c000u0063",
+   "text": "construir la matriz completa de similitud. Esta limitación exige"
+  },
+  {
+   "id": "c000u0064",
+   "text": "procedimientos alternativos que permitan una aproximación eficiente"
+  },
+  {
+   "id": "c000u0065",
+   "text": "de los juicios de similitud humanos. Estudios previos han propuesto"
+  },
+  {
+   "id": "c000u0066",
+   "text": "un método de este tipo en la modalidad visual, aprovechando"
+  },
+  {
+   "id": "c000u0067",
+   "text": "las representaciones latentes de redes neuronales convolucionales"
+  },
+  {
+   "id": "c000u0068",
+   "text": "(CNN) (Peterson et al., 2018; Jha et al., 2020). Sin embargo, este"
+  },
+  {
+   "id": "c000u0069",
+   "text": "enfoque es específico de dominio y podría pasar por alto"
+  },
+  {
+   "id": "c000u0070",
+   "text": "dimensiones semánticas importantes que pesan en los juicios de las"
+  },
+  {
+   "id": "c000u0071",
+   "text": "personas."
+  },
+  {
+   "id": "c000u0072",
+   "text": "Para aliviar esta carga, aprovechamos la profunda relación"
+  },
+  {
+   "id": "c000u0073",
+   "text": "entre la estructura conceptual y el lenguaje (Murphy, 2002)"
+  },
+  {
+   "id": "c000u0074",
+   "text": "para usar descripciones lingüísticas como indicador de las represen-"
+  },
+  {
+   "id": "c000u0075",
+   "text": "taciones semánticas humanas. Intuitivamente, los estímulos que se juzgan"
+  },
+  {
+   "id": "c000u0076",
+   "text": "muy similares tienden a evocar descripciones similares, lo que nos"
+  },
+  {
+   "id": "c000u0077",
+   "text": "permite usar la similitud entre descripciones para predecir la similitud"
+  },
+  {
+   "id": "c000u0078",
+   "text": "entre juicios. Este enfoque ofrece dos ventajas clave"
+  },
+  {
+   "id": "c000u0079",
+   "text": "frente a trabajos previos: primero, es escalable. Mientras que las compara-"
+  },
+  {
+   "id": "c000u0080",
+   "text": "ciones por pares escalan cuadráticamente con el número de estí-"
+  },
+  {
+   "id": "c000u0081",
+   "text": "mulos (Shepard, 1980), las descripciones textuales escalan linealmente. En segundo lugar,"
+  },
+  {
+   "id": "c000u0082",
+   "text": "es de dominio general: a diferencia de las representaciones de CNN (Peterson"
+  },
+  {
+   "id": "c000u0083",
+   "text": "et al., 2018), que se limitan a estímulos visuales, nuestro proce-"
+  },
+  {
+   "id": "c000u0084",
+   "text": "dimiento puede aplicarse a cualquier dominio."
+  },
+  {
+   "id": "c000u0085",
+   "text": "Por último, señalamos que nuestro enfoque combina dos avances"
+  },
+  {
+   "id": "c000u0086",
+   "text": "distintos e importantes. Primero, las descripciones textuales pueden"
+  },
+  {
+   "id": "c000u0087",
+   "text": "obtenerse fácilmente por crowdsourcing mediante plataformas de reclutamiento en línea como Ama-"
+  },
+  {
+   "id": "c000u0088",
+   "text": "zon Mechanical Turk (AMT; https://www.mturk.com/ )"
+  },
+  {
+   "id": "c000u0089",
+   "text": "y forman parte de la práctica habitual en los flujos de trabajo modernos de"
+  },
+  {
+   "id": "c000u0090",
+   "text": "aprendizaje automático (Parekh, Baldridge, Cer, Waters, & Yang,"
+  },
+  {
+   "id": "c000u0091",
+   "text": "2020). Segundo, los modelos de lenguaje modernos (Speer, Chin, &"
+  },
+  {
+   "id": "c000u0092",
+   "text": "Havasi, 2017; Devlin, Chang, Lee, & Toutanova, 2018) propor-"
+  },
+  {
+   "id": "c000u0093",
+   "text": "cionan ricas representaciones latentes del texto. Es, por tanto, natural"
+  },
+  {
+   "id": "c000u0094",
+   "text": "preguntarse: ¿hasta dónde podemos llegar al predecir los juicios de"
+  },
+  {
+   "id": "c000u0095",
+   "text": "similitud humanos basándonos solo en el lenguaje?"
+  },
+  {
+   "id": "c000u0096",
+   "text": "Exploramos esta cuestión con una colección de seis conjuntos de datos"
+  },
+  {
+   "id": "c000u0097",
+   "text": "de imágenes naturalistas para los que se conocen las matrices de"
+  },
+  {
+   "id": "c000u0098",
+   "text": "similitud de referencia (Peterson et al., 2018). Nuestra exploraciónarXiv:2202.04728v1  [cs.LG]  9 Feb 2022"
+  },
+  {
+   "id": "c000u0099",
+   "text": "avanza en tres etapas. En el Estudio 1, construimos estimaciones de"
+  },
+  {
+   "id": "c000u0100",
+   "text": "similitud aplicando un modelo de incrustación de palabras de última"
+  },
+  {
+   "id": "c000u0101",
+   "text": "generación conocido como ConceptNet NumberBatch (CNNB) (Speer"
+  },
+  {
+   "id": "c000u0102",
+   "text": "et al., 2017) a las etiquetas semánticas preexistentes de las imá-"
+  },
+  {
+   "id": "c000u0103",
+   "text": "genes del conjunto de datos. En el Estudio 2, generalizamos este enfoque construyendo"
+  },
+  {
+   "id": "c000u0104",
+   "text": "estimaciones de similitud basadas en BERT, un modelo de lenguaje grande de amplio"
+  },
+  {
+   "id": "c000u0105",
+   "text": "uso (Devlin et al., 2018), aplicado a descripciones libres en texto"
+  },
+  {
+   "id": "c000u0106",
+   "text": "que obtenemos por crowdsourcing en AMT. Por último, combinamos la"
+  },
+  {
+   "id": "c000u0107",
+   "text": "representación a nivel conceptual de CNNB con la representación textual"
+  },
+  {
+   "id": "c000u0108",
+   "text": "detallada de BERT y generamos un predictor conjunto"
+  },
+  {
+   "id": "c000u0109",
+   "text": "de juicios de similitud. En el proceso, comparamos la precisión predictiva"
+  },
+  {
+   "id": "c000u0110",
+   "text": "de nuestros modelos con el enfoque basado en CNN"
+  },
+  {
+   "id": "c000u0111",
+   "text": "de Peterson et al. (2018)."
+  },
+  {
+   "id": "c000u0112",
+   "text": "Metodología general"
+  },
+  {
+   "id": "c000u0113",
+   "text": "Nuestro flujo general consiste en recopilar o usar descriptores lingüísticos"
+  },
+  {
+   "id": "c000u0114",
+   "text": "preexistentes para los estímulos individuales y luego usar un modelo de"
+  },
+  {
+   "id": "c000u0115",
+   "text": "incrustación para calcular un indicador de la similitud por pares"
+  },
+  {
+   "id": "c000u0116",
+   "text": "(Figura 1)."
+  },
+  {
+   "id": "c000u0117",
+   "text": "Predicción de la similitud humana"
+  },
+  {
+   "id": "c000u0118",
+   "text": "Dado un conjunto de estímulos y sus descriptores lingüísticos (etiquetas"
+  },
+  {
+   "id": "c000u0119",
+   "text": "semánticas o descripciones libres en texto), así como un esquema de"
+  },
+  {
+   "id": "c000u0120",
+   "text": "incrustación adecuado (por ejemplo, un modelo de incrustación de palabras), usamos"
+  },
+  {
+   "id": "c000u0121",
+   "text": "la similitud coseno entre los vectores que representan dos estí-"
+  },
+  {
+   "id": "c000u0122",
+   "text": "mulos como métrica para calcular su similitud (es decir, el producto"
+  },
+  {
+   "id": "c000u0123",
+   "text": "escalar de los dos vectores de incrustación dividido por el producto"
+  },
+  {
+   "id": "c000u0124",
+   "text": "de sus normas). Peterson et al. (2018) mostraron que la predicción de"
+  },
+  {
+   "id": "c000u0125",
+   "text": "la similitud humana mediante representaciones de CNN puede mejorar"
+  },
+  {
+   "id": "c000u0126",
+   "text": "sustancialmente transformando linealmente esas representacio-"
+  },
+  {
+   "id": "c000u0127",
+   "text": "nes. Matemáticamente, esto equivale a sustituir el producto"
+  },
+  {
+   "id": "c000u0128",
+   "text": "escalar zT"
+  },
+  {
+   "id": "c000u0129",
+   "text": "1z2con zT"
+  },
+  {
+   "id": "c000u0130",
+   "text": "1Wz 2donde W es una matriz diagonal ade-"
+  },
+  {
+   "id": "c000u0131",
+   "text": "cuada y z1 y z2 son los vectores de incrustación. Además, Pe-"
+  },
+  {
+   "id": "c000u0132",
+   "text": "terson et al. mostraron que dicha transformación puede obtenerse"
+  },
+  {
+   "id": "c000u0133",
+   "text": "mediante regresión de cresta con normalización L2. Aplicamos este"
+  },
+  {
+   "id": "c000u0134",
+   "text": "enfoque a nuestras representaciones lingüísticas, usando las"
+  },
+  {
+   "id": "c000u0135",
+   "text": "implementaciones RidgeRegression y RidgeCV de la biblioteca de Python scikit-learn."
+  },
+  {
+   "id": "c000u0136",
+   "text": "Para evitar el sobreajuste y simular la generalización"
+  },
+  {
+   "id": "c000u0137",
+   "text": "en la práctica, realizamos validación cruzada de 6 pliegues sobre imágenes,"
+  },
+  {
+   "id": "c000u0138",
+   "text": "lo que garantizó que ninguna imagen del conjunto de entrenamiento estuviera presente"
+  },
+  {
+   "id": "c000u0139",
+   "text": "en el conjunto de validación. Esto garantiza que, incluso al combinar"
+  },
+  {
+   "id": "c000u0140",
+   "text": "representaciones de BERT y de CNNB, donde aumenta el número de carac-"
+  },
+  {
+   "id": "c000u0141",
+   "text": "terísticas, se siga evitando el sobreajuste. Para facilitar la comparación"
+  },
+  {
+   "id": "c000u0142",
+   "text": "con trabajos previos cuantificamos el rendimiento mediante"
+  },
+  {
+   "id": "c000u0143",
+   "text": "puntuaciones R2 de Pearson (varianza explicada) (Peterson"
+  },
+  {
+   "id": "c000u0144",
+   "text": "et al., 2018; Jha et al., 2020)."
+  },
+  {
+   "id": "c000u0145",
+   "text": "Estímulos"
+  },
+  {
+   "id": "c000u0146",
+   "text": "Los seis conjuntos de datos de imágenes usados en este artículo se tomaron de"
+  }
+ ]
+}

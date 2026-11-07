@@ -1,1 +1,456 @@
-{"units": [{"id": "c000u0001", "text": "Memoria gráfica dispersa para planificación robusta"}, {"id": "c000u0002", "text": "Scott Emmons*"}, {"id": "c000u0003", "text": "Berkeley AI Research Ajay Jain*"}, {"id": "c000u0004", "text": "Berkeley AI Research Michael Laskin*"}, {"id": "c000u0005", "text": "Berkeley AI Research"}, {"id": "c000u0006", "text": "Thanard Kurutach"}, {"id": "c000u0007", "text": "Berkeley AI Research Pieter Abbeel"}, {"id": "c000u0008", "text": "Berkeley AI Research Deepak Pathak"}, {"id": "c000u0009", "text": "Carnegie Mellon University"}, {"id": "c000u0010", "text": "Resumen"}, {"id": "c000u0011", "text": "Para operar con eficacia en el mundo real, los agentes deberían poder actuar a partir de entradas sensoriales brutas de alta"}, {"id": "c000u0012", "text": "dimensionalidad, como imágenes, y alcanzar diversos objetivos a lo largo de horizontes temporales largos."}, {"id": "c000u0013", "text": "Los métodos actuales de aprendizaje por refuerzo profundo y de imitación pueden"}, {"id": "c000u0014", "text": "aprender directamente de entradas de alta dimensionalidad, pero no escalan bien a tareas de horizonte largo."}, {"id": "c000u0015", "text": "En cambio, los métodos gráficos clásicos, como la búsqueda A*, sí pueden resolver"}, {"id": "c000u0016", "text": "tareas de horizonte largo, pero suponen que el espacio de estados está abstraído de la entrada sensorial bruta."}, {"id": "c000u0017", "text": "Trabajos recientes han intentado combinar las fortalezas del aprendizaje profundo"}, {"id": "c000u0018", "text": "y de la planificación clásica; sin embargo, los métodos dominantes en este campo"}, {"id": "c000u0019", "text": "siguen siendo bastante frágiles y escalan mal con el tamaño del entorno. Presentamos"}, {"id": "c000u0020", "text": "la memoria gráfica dispersa (Sparse Graphical Memory, SGM), una nueva estructura de datos que almacena estados y"}, {"id": "c000u0021", "text": "transiciones factibles en una memoria dispersa. SGM agrupa los estados según"}, {"id": "c000u0022", "text": "un novedoso objetivo de consistencia bidireccional, que adapta los criterios clásicos de agregación de estados"}, {"id": "c000u0023", "text": "al aprendizaje por refuerzo condicionado a objetivos: dos estados son redundantes cuando son intercambiables"}, {"id": "c000u0024", "text": "tanto como objetivos como como estados de inicio. Teóricamente, demostramos que fusionar nodos"}, {"id": "c000u0025", "text": "según la consistencia bidireccional aumenta las longitudes de los caminos más cortos de forma que"}, {"id": "c000u0026", "text": "crecen solo linealmente con el umbral de fusión. Experimentalmente, mostramos que SGM"}, {"id": "c000u0027", "text": "supera de forma significativa a los métodos más avanzados en tareas de navegación visual"}, {"id": "c000u0028", "text": "de horizonte largo y con recompensas dispersas. Los videos del proyecto y el código están disponibles en https:"}, {"id": "c000u0029", "text": "//mishalaskin.github.io/sgm/ ."}, {"id": "c000u0030", "text": "1 Introducción"}, {"id": "c000u0031", "text": "Figura 1: Ilustración de la memoria gráfica dispersa"}, {"id": "c000u0032", "text": "(SGM). Los nuevos estados se fusionan con nodos existentes del grafo"}, {"id": "c000u0033", "text": "según nuestro criterio de consistencia bidireccional, o se genera un nodo nuevo."}, {"id": "c000u0034", "text": "Tras la construcción del grafo,"}, {"id": "c000u0035", "text": "se corrigen las aristas incorrectas que representan transiciones infactibles."}, {"id": "c000u0036", "text": "Los enfoques de control basados en aprendizaje, como la imitación"}, {"id": "c000u0037", "text": "(aprendizaje por imitación y por refuerzo), han"}, {"id": "c000u0038", "text": "tenido bastante éxito tanto en entrenar agentes para"}, {"id": "c000u0039", "text": "actuar a partir de entradas brutas de alta dimensionalidad [34] como"}, {"id": "c000u0040", "text": "en alcanzar múltiples objetivos condicionándolos a ellos [1,35]. Sin embargo, este éxito"}, {"id": "c000u0041", "text": "se ha limitado a escenarios de horizonte corto, y escalar"}, {"id": "c000u0042", "text": "estos métodos a objetivos lejanos sigue siendo ex-"}, {"id": "c000u0043", "text": "tremadamente difícil. Por otro lado, los algoritmos clásicos de"}, {"id": "c000u0044", "text": "planificación han tenido un gran"}, {"id": "c000u0045", "text": "éxito en tareas de horizonte largo con objetivos lejanos"}, {"id": "c000u0046", "text": "mediante la reducción a búsqueda en grafos [18,25]. Por ejemplo,"}, {"id": "c000u0047", "text": "A* se usó con éxito para controlar"}, {"id": "c000u0048", "text": "al robot Shakey en navegación en el mundo real hace cinco décadas [7]. Desafortunadamente, los nodos del grafo"}, {"id": "c000u0049", "text": "sobre los que operan estos algoritmos de búsqueda"}, {"id": "c000u0050", "text": "*Contribución igual. El orden de los autores se determinó al azar. {emmons, ajayj, mlaskin}@berkeley.edu"}, {"id": "c000u0051", "text": "34.ª Conference on Neural Information Processing Systems (NeurIPS 2020), Vancouver, Canadá. arXiv:2003.06417v3  [cs.LG]  12 nov 2020"}, {"id": "c000u0052", "text": "A B C"}, {"id": "c000u0053", "text": "Grafo original: nueva imagen"}, {"id": "c000u0054", "text": "A B C"}, {"id": "c000u0055", "text": "Grafo modificado: (a) Ejemplo de fusión de nodos"}, {"id": "c000u0056", "text": "A B C"}, {"id": "c000u0057", "text": "Grafo original: nueva imagen"}, {"id": "c000u0058", "text": "A B C"}, {"id": "c000u0059", "text": "Grafo modificado: D (b) Ejemplo de creación de nodo"}, {"id": "c000u0060", "text": "Figura 2: Ejemplos en los que la consistencia bidireccional (TWC) fusiona nodos (izquierda) y crea un nodo nuevo"}, {"id": "c000u0061", "text": "(derecha). Considere un grafo dirigido con tres nodos conectados como A→B→C. Dada una nueva imagen"}, {"id": "c000u0062", "text": "en el recuadro amarillo punteado, ¿debe fusionarse con un nodo existente o debe crearse un nodo nuevo? (a) A la"}, {"id": "c000u0063", "text": "izquierda, podemos fusionar la nueva imagen con el nodo A sin riesgo. (b) A la derecha, la nueva imagen D contiene"}, {"id": "c000u0064", "text": "una botella que está a punto de caer por el borde de la mesa. Aunque B es perceptualmente similar a la nueva imagen,"}, {"id": "c000u0065", "text": "el agente no puede mover la botella de D a A, pero sí puede moverla de B a A. Como no podemos pasar"}, {"id": "c000u0066", "text": "a los vecinos de la misma manera, nuestro criterio TWC no se cumple y se crea un nodo nuevo."}, {"id": "c000u0067", "text": "se abstrae de los datos sensoriales brutos mediante priors específicos del dominio, y la planificación sobre estos nodos"}, {"id": "c000u0068", "text": "supone acceso a aristas bien definidas y a un controlador perfecto para moverse entre nodos. Por ello,"}, {"id": "c000u0069", "text": "estos métodos de planificación tienen dificultades cuando se aplican a"}, {"id": "c000u0070", "text": "agentes que operan directamente a partir de imágenes de alta dimensionalidad,"}, {"id": "c000u0071", "text": "entradas sensoriales brutas [32]."}, {"id": "c000u0072", "text": "¿Cómo podemos tener lo mejor de ambos mundos, es decir, combinar la"}, {"id": "c000u0073", "text": "capacidad de horizonte largo de la planificación clásica basada en grafos"}, {"id": "c000u0074", "text": "con la flexibilidad del control moderno, paramétrico y basado en aprendizaje? Una forma es construir un"}, {"id": "c000u0075", "text": "grafo a partir de la experiencia del agente en el entorno, construyendo un nodo para cada estado, y usar un"}, {"id": "c000u0076", "text": "controlador basado en aprendizaje (ya sea RL o imitación) para moverse entre esos nodos. Algunos trabajos recientes"}, {"id": "c000u0077", "text": "han investigado esta combinación en el contexto de la navegación [9,41]; sin embargo, estos grafos crecen"}, {"id": "c000u0078", "text": "cuadráticamente en número de aristas y pronto se vuelven inescalables más allá de laberintos pequeños [9]. Esta estrategia"}, {"id": "c000u0079", "text": "o bien conduce a planes extremadamente frágiles, porque grafos tan grandes contienen muchos errores (transiciones"}, {"id": "c000u0080", "text": "infactibles representadas por aristas), o bien depende de demostraciones humanas para arrancar [41]."}, {"id": "c000u0081", "text": "En este trabajo, proponemos abordar los desafíos de combinar los paradigmas clásico y moderno"}, {"id": "c000u0082", "text": "dispersando dinámicamente el grafo a medida que el agente recoge más experiencia en el entorno para construir"}, {"id": "c000u0083", "text": "lo que llamamos memoria gráfica dispersa (SGM), ilustrada en la Figura 1. De hecho, construir una memoria dispersa"}, {"id": "c000u0084", "text": "de eventos clave es algo que los neurocientíficos han defendido desde hace tiempo como fundamental para la cognición animal."}, {"id": "c000u0085", "text": "La idea de construir mapas topológicos cognitivos se demostró por primera vez en ratas en el trabajo pionero de [47]."}, {"id": "c000u0086", "text": "El aspecto clave que hace factible construir y razonar sobre estos mapas en el mundo real, siempre cambiante,"}, {"id": "c000u0087", "text": "dinámico es la estructura dispersa impuesta por embeddings basados en puntos de referencia [12,14,48]. Sin embargo,"}, {"id": "c000u0088", "text": "en los agentes artificiales, el descubrimiento automático de nodos de referencia dispersos sigue siendo un desafío clave."}, {"id": "c000u0089", "text": "Una forma de descubrir una estructura de grafo dispersa es fusionar dinámicamente nodos similares. Pero ¿cómo se"}, {"id": "c000u0090", "text": "obtiene una medida de similitud? Esta es una pieza sutil pero central del problema. Los estados que se ven parecidos"}, {"id": "c000u0091", "text": "en el espacio de observaciones pueden estar lejos en el espacio de acciones, y viceversa. Considere el ejemplo"}, {"id": "c000u0092", "text": "de la Figura 2, donde el grafo ya contiene 3 nodos {A,B,C}. En 2a, nodos de aspecto similar pueden"}, {"id": "c000u0093", "text": "fusionarse sin riesgo. En cambio, en 2b, aunque el nuevo nodo D es visualmente similar a B, fusionarlo con"}, {"id": "c000u0094", "text": "B implicaría que la botella puede salvarse de romperse. Por tanto, una comparación puramente visual"}, {"id": "c000u0095", "text": "de las escenas no puede servir como métrica viable. Proponemos usar una función de distancia asimétrica"}, {"id": "c000u0096", "text": "entre nodos y emplear la consistencia bidireccional (TWC) como medida de similitud para fusionar nodos"}, {"id": "c000u0097", "text": "dinámicamente. La idea básica es que dos nodos son similares si ambos pueden alcanzarse con un número similar"}, {"id": "c000u0098", "text": "de pasos desde todos sus vecinos, y si todos sus vecinos pueden alcanzarse desde ambos"}, {"id": "c000u0099", "text": "con un esfuerzo similar. En nuestro ejemplo conceptual, no es posible volver de la botella que cae a la botella"}, {"id": "c000u0100", "text": "que está de pie, y por tanto la consistencia bidireccional no se cumple para la escena B"}, {"id": "c000u0101", "text": "y el nuevo estado. A pesar de la apariencia visual similar, no se fusionarán. Derivamos la consistencia bidireccional"}, {"id": "c000u0102", "text": "como extensión de criterios de agregación previos basados en funciones Q a tareas condicionadas a objetivos,"}, {"id": "c000u0103", "text": "y demostramos que los grafos dispersos resultantes de TWC conservan (salvo un factor de error que escala"}, {"id": "c000u0104", "text": "linealmente con el umbral de fusión) la calidad de los grafos densos originales."}, {"id": "c000u0105", "text": "Evaluamos el éxito de nuestro método, SGM, en una variedad de entornos de navegación. Primero,"}, {"id": "c000u0106", "text": "observamos en la Tabla 1 que SGM tiene una tasa de éxito significativamente mayor que los métodos anteriores, en promedio"}, {"id": "c000u0107", "text": "aumentando la tasa de éxito 2,1 veces en los entornos probados. Como muestran nuestros experimentos de ablación,"}, {"id": "c000u0108", "text": "el éxito de SGM se debe en gran medida a su estructura dispersa, que permite corregir de forma eficiente"}, {"id": "c000u0109", "text": "los errores de la métrica de distancia. Además, vemos que las mejoras de rendimiento de SGM se mantienen en un rango"}, {"id": "c000u0110", "text": "de dificultades de entorno, desde un laberinto de puntos simple hasta entornos visuales complejos como ViZDoom"}, {"id": "c000u0111", "text": "y SafetyGym. Por último, en comparación con los métodos previos, planificar con nuestra memoria dispersa propuesta puede"}, {"id": "c000u0112", "text": "llevar a un aumento de casi un orden de magnitud en velocidad (véase el Apéndice E)."}, {"id": "c000u0113", "text": "2 Trabajos relacionados"}]}
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Memoria gráfica dispersa para planificación robusta"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Scott Emmons*"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Berkeley AI Research Ajay Jain*"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Berkeley AI Research Michael Laskin*"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Berkeley AI Research"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Thanard Kurutach"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Berkeley AI Research Pieter Abbeel"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Berkeley AI Research Deepak Pathak"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Carnegie Mellon University"
+  },
+  {
+   "id": "c000u0010",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0011",
+   "text": "Para operar con eficacia en el mundo real, los agentes deben poder actuar a partir de entradas brutas de alta-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "dimensionalidad, como imágenes, y alcanzar diversos objetivos a lo largo de horizontes"
+  },
+  {
+   "id": "c000u0013",
+   "text": "temporales largos. Los métodos actuales de aprendizaje profundo por refuerzo e imitación pueden"
+  },
+  {
+   "id": "c000u0014",
+   "text": "aprender directamente de entradas de alta dimensionalidad, pero no escalan bien a tareas de horizonte largo."
+  },
+  {
+   "id": "c000u0015",
+   "text": "En cambio, los métodos gráficos clásicos, como la búsqueda A*, sí pueden resolver"
+  },
+  {
+   "id": "c000u0016",
+   "text": "tareas de horizonte largo, pero suponen que el espacio de estados está abstraído de la entrada sensorial bruta."
+  },
+  {
+   "id": "c000u0017",
+   "text": "Trabajos recientes han intentado combinar las fortalezas del aprendizaje profundo"
+  },
+  {
+   "id": "c000u0018",
+   "text": "y de la planificación clásica; sin embargo, los métodos dominantes en este campo"
+  },
+  {
+   "id": "c000u0019",
+   "text": "siguen siendo bastante frágiles y escalan mal con el tamaño del entorno. Presentamos"
+  },
+  {
+   "id": "c000u0020",
+   "text": "la memoria gráfica dispersa (SGM), una nueva estructura de datos que almacena estados y"
+  },
+  {
+   "id": "c000u0021",
+   "text": "transiciones factibles en una memoria dispersa. SGM agrupa los estados según"
+  },
+  {
+   "id": "c000u0022",
+   "text": "un novedoso criterio de consistencia bidireccional, que adapta los criterios clásicos de agregación de estados"
+  },
+  {
+   "id": "c000u0023",
+   "text": "al aprendizaje por refuerzo condicionado a objetivos: dos estados son redundantes cuando son intercambiables"
+  },
+  {
+   "id": "c000u0024",
+   "text": "tanto como objetivos como como estados iniciales. Teóricamente, demostramos que fusionar nodos"
+  },
+  {
+   "id": "c000u0025",
+   "text": "según la consistencia bidireccional aumenta la longitud de los caminos más cortos de forma que"
+  },
+  {
+   "id": "c000u0026",
+   "text": "crece solo linealmente con el umbral de fusión. Experimentalmente, mostramos que SGM"
+  },
+  {
+   "id": "c000u0027",
+   "text": "supera de forma significativa a los métodos más avanzados en tareas de horizonte largo, con"
+  },
+  {
+   "id": "c000u0028",
+   "text": "recompensas dispersas en tareas de navegación visual. El video y el código del proyecto están en https:"
+  },
+  {
+   "id": "c000u0029",
+   "text": "//mishalaskin.github.io/sgm/ ."
+  },
+  {
+   "id": "c000u0030",
+   "text": "1 Introducción"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Figura 1: Ilustración de la memoria gráfica dispersa"
+  },
+  {
+   "id": "c000u0032",
+   "text": "(SGM). Los nuevos estados se fusionan con nodos existentes"
+  },
+  {
+   "id": "c000u0033",
+   "text": "del grafo según nuestro criterio de consistencia bidireccional"
+  },
+  {
+   "id": "c000u0034",
+   "text": "o se genera un nodo nuevo. Tras construir el grafo,"
+  },
+  {
+   "id": "c000u0035",
+   "text": "las aristas incorrectas que representan transiciones infac-"
+  },
+  {
+   "id": "c000u0036",
+   "text": "tibles se corrigen. Los enfoques de control basados en aprendizaje, como la imi-"
+  },
+  {
+   "id": "c000u0037",
+   "text": "tación y el aprendizaje por refuerzo han sido"
+  },
+  {
+   "id": "c000u0038",
+   "text": "muy exitosos tanto en entrenar agentes para actuar"
+  },
+  {
+   "id": "c000u0039",
+   "text": "a partir de entradas brutas de alta dimensionalidad [34] como"
+  },
+  {
+   "id": "c000u0040",
+   "text": "así como en alcanzar múltiples objetivos mediante condicio-"
+  },
+  {
+   "id": "c000u0041",
+   "text": "nando a ellos [1,35]. Sin embargo, este éxito"
+  },
+  {
+   "id": "c000u0042",
+   "text": "ha sido limitado a escenarios de horizonte corto, y escala-"
+  },
+  {
+   "id": "c000u0043",
+   "text": "r estos métodos a objetivos lejanos sigue siendo ex-"
+  },
+  {
+   "id": "c000u0044",
+   "text": "tremadamente difícil. Por otro lado, los algoritmos clási-"
+  },
+  {
+   "id": "c000u0045",
+   "text": "cos de planificación han disfrutado de gran"
+  },
+  {
+   "id": "c000u0046",
+   "text": "éxito en tareas de horizonte largo con objetivos lejanos"
+  },
+  {
+   "id": "c000u0047",
+   "text": "mediante la reducción a búsqueda en grafos [18,25]. Por ejem-"
+  },
+  {
+   "id": "c000u0048",
+   "text": "plo, A* se usó con éxito para controlar al"
+  },
+  {
+   "id": "c000u0049",
+   "text": "robot Shakey para navegar en el mundo real hace"
+  },
+  {
+   "id": "c000u0050",
+   "text": "cinco décadas [7]. Desafortunadamente, los nodos del grafo"
+  },
+  {
+   "id": "c000u0051",
+   "text": "sobre los que operan estos algoritmos de búsqueda"
+  },
+  {
+   "id": "c000u0052",
+   "text": "*Contribución igual. El orden de los autores se determinó al azar. {emmons, ajayj, mlaskin}@berkeley.edu"
+  },
+  {
+   "id": "c000u0053",
+   "text": "34.ª Conferencia sobre Neural Information Processing Systems (NeurIPS 2020), Vancouver, Canadá. arXiv:2003.06417v3  [cs.LG]  12 nov 2020"
+  },
+  {
+   "id": "c000u0054",
+   "text": "A B C"
+  },
+  {
+   "id": "c000u0055",
+   "text": "Grafo original: nueva imagen"
+  },
+  {
+   "id": "c000u0056",
+   "text": "A B C"
+  },
+  {
+   "id": "c000u0057",
+   "text": "Grafo modificado: (a) Ejemplo de fusión de nodos"
+  },
+  {
+   "id": "c000u0058",
+   "text": "A B C"
+  },
+  {
+   "id": "c000u0059",
+   "text": "Grafo original: nueva imagen"
+  },
+  {
+   "id": "c000u0060",
+   "text": "A B C"
+  },
+  {
+   "id": "c000u0061",
+   "text": "Grafo modificado: D (b) Ejemplo de creación de nodo"
+  },
+  {
+   "id": "c000u0062",
+   "text": "Figura 2: Ejemplos en los que la consistencia bidireccional (TWC) fusiona nodos (izquierda) y crea un nodo nuevo"
+  },
+  {
+   "id": "c000u0063",
+   "text": "(derecha). Considere un grafo dirigido con tres nodos conectados como A→B→C. Dada una nueva imagen"
+  },
+  {
+   "id": "c000u0064",
+   "text": "en el recuadro amarillo punteado, ¿debe fusionarse con un nodo existente o crearse un nodo nuevo? (a) A la"
+  },
+  {
+   "id": "c000u0065",
+   "text": "izquierda, podemos fusionar la nueva imagen con el nodo A sin riesgo. (b) A la derecha, la nueva imagen D contiene"
+  },
+  {
+   "id": "c000u0066",
+   "text": "una botella que está a punto de caer por el borde de la mesa. Aunque B es perceptualmente similar a la nueva imagen,"
+  },
+  {
+   "id": "c000u0067",
+   "text": "el agente no puede mover la botella de D a A, pero sí puede moverla de B a A. Como no podemos pasar"
+  },
+  {
+   "id": "c000u0068",
+   "text": "a los vecinos de la misma manera, nuestro criterio TWC no se cumple y se crea un nodo nuevo."
+  },
+  {
+   "id": "c000u0069",
+   "text": "se abstrae de los datos sensoriales brutos mediante priors específicos del dominio, y la planificación sobre estos nodos"
+  },
+  {
+   "id": "c000u0070",
+   "text": "supone acceso a aristas bien definidas y a un controlador perfecto para moverse entre nodos. Por ello,"
+  },
+  {
+   "id": "c000u0071",
+   "text": "estos métodos de planificación tienen dificultades con agentes que operan directamente desde entradas de alta dimensionalidad,"
+  },
+  {
+   "id": "c000u0072",
+   "text": "imágenes sensoriales brutas [32]."
+  },
+  {
+   "id": "c000u0073",
+   "text": "¿Cómo podemos tener lo mejor de ambos mundos, es decir, combinar la capacidad de horizonte largo de la planificación clásica basada en grafos"
+  },
+  {
+   "id": "c000u0074",
+   "text": "con la flexibilidad del control moderno, paramétrico y basado en aprendizaje? Una forma es construir un"
+  },
+  {
+   "id": "c000u0075",
+   "text": "grafo a partir de la experiencia del agente en el entorno, construyendo un nodo para cada estado, y usar un"
+  },
+  {
+   "id": "c000u0076",
+   "text": "controlador basado en aprendizaje (ya sea RL o imitación) para moverse entre esos nodos. Algunos trabajos recientes"
+  },
+  {
+   "id": "c000u0077",
+   "text": "han investigado esta combinación en el contexto de la navegación [9,41]; sin embargo, estos grafos crecen"
+  },
+  {
+   "id": "c000u0078",
+   "text": "cuadráticamente en número de aristas y pronto se vuelven inescalables más allá de laberintos pequeños [9]. Esta estrategia"
+  },
+  {
+   "id": "c000u0079",
+   "text": "o bien conduce a planes extremadamente frágiles, porque grafos tan grandes contienen muchos errores (transiciones"
+  },
+  {
+   "id": "c000u0080",
+   "text": "infactibles representadas por aristas), o bien depende de demostraciones humanas para arrancar [41]."
+  },
+  {
+   "id": "c000u0081",
+   "text": "En este trabajo, proponemos abordar los desafíos de combinar los paradigmas clásico y moderno"
+  },
+  {
+   "id": "c000u0082",
+   "text": "dispersando dinámicamente el grafo a medida que el agente recoge más experiencia en el entorno para construir"
+  },
+  {
+   "id": "c000u0083",
+   "text": "lo que llamamos memoria gráfica dispersa (SGM), ilustrada en la Figura 1. De hecho, construir una memoria dispersa"
+  },
+  {
+   "id": "c000u0084",
+   "text": "de eventos clave es algo que los neurocientíficos han defendido desde hace tiempo como fundamental para la cognición animal."
+  },
+  {
+   "id": "c000u0085",
+   "text": "La idea de construir mapas topológicos cognitivos se demostró por primera vez en ratas en el trabajo pionero de [47]."
+  },
+  {
+   "id": "c000u0086",
+   "text": "El aspecto clave que hace factible construir y razonar sobre estos mapas en el mundo real, siempre cambiante,"
+  },
+  {
+   "id": "c000u0087",
+   "text": "dinámico es la estructura dispersa impuesta por embeddings basados en puntos de referencia [12,14,48]. Sin embargo,"
+  },
+  {
+   "id": "c000u0088",
+   "text": "en los agentes artificiales, el descubrimiento automático de nodos de referencia dispersos sigue siendo un desafío clave."
+  },
+  {
+   "id": "c000u0089",
+   "text": "Una forma de descubrir una estructura de grafo dispersa es fusionar dinámicamente nodos similares. Pero ¿cómo se"
+  },
+  {
+   "id": "c000u0090",
+   "text": "obtiene una medida de similitud? Esta es una pieza sutil pero central del problema. Los estados que se ven parecidos"
+  },
+  {
+   "id": "c000u0091",
+   "text": "en el espacio de observaciones pueden estar lejos en el espacio de acciones, y viceversa. Considere el ejemplo"
+  },
+  {
+   "id": "c000u0092",
+   "text": "de la Figura 2, donde el grafo ya contiene 3 nodos {A,B,C}. En 2a, nodos de aspecto similar pueden"
+  },
+  {
+   "id": "c000u0093",
+   "text": "fusionarse sin riesgo. En cambio, en 2b, aunque el nuevo nodo D es visualmente similar a B, fusionarlo con"
+  },
+  {
+   "id": "c000u0094",
+   "text": "B implicaría que la botella puede salvarse de romperse. Por tanto, una comparación puramente visual"
+  },
+  {
+   "id": "c000u0095",
+   "text": "de las escenas no puede servir como métrica viable. Proponemos usar una función de distancia asimétrica"
+  },
+  {
+   "id": "c000u0096",
+   "text": "entre nodos y emplear la consistencia bidireccional (TWC) como medida de similitud para fusionar nodos"
+  },
+  {
+   "id": "c000u0097",
+   "text": "dinámicamente. La idea básica es que dos nodos son similares si ambos pueden alcanzarse con un número similar"
+  },
+  {
+   "id": "c000u0098",
+   "text": "de pasos desde todos sus vecinos, y también si todos sus vecinos pueden alcanzarse desde los dos nodos"
+  },
+  {
+   "id": "c000u0099",
+   "text": "con un esfuerzo similar. En nuestro ejemplo conceptual, no es posible volver de la botella que cae a la"
+  },
+  {
+   "id": "c000u0100",
+   "text": "botella que está de pie, y por tanto la consistencia bidireccional no se cumple para la escena B"
+  },
+  {
+   "id": "c000u0101",
+   "text": "y el nuevo estado. A pesar de la apariencia visual similar, no se fusionarán. Derivamos la consistencia bidireccional"
+  },
+  {
+   "id": "c000u0102",
+   "text": "como extensión de criterios de agregación previos basados en funciones Q a tareas condicionadas a objetivos,"
+  },
+  {
+   "id": "c000u0103",
+   "text": "y demostramos que los grafos dispersos resultantes de TWC conservan (salvo un factor de error que escala"
+  },
+  {
+   "id": "c000u0104",
+   "text": "linealmente con el umbral de fusión) la calidad de los grafos densos originales."
+  },
+  {
+   "id": "c000u0105",
+   "text": "Evaluamos el éxito de nuestro método, SGM, en una variedad de entornos de navegación. Primero,"
+  },
+  {
+   "id": "c000u0106",
+   "text": "observamos en la Tabla 1 que SGM tiene una tasa de éxito significativamente mayor que los métodos anteriores, en promedio,"
+  },
+  {
+   "id": "c000u0107",
+   "text": "aumentando la tasa de éxito 2.1x en los entornos probados. Como demuestran nuestros experimentos de ablación,"
+  },
+  {
+   "id": "c000u0108",
+   "text": "el éxito de SGM se debe en gran medida a su estructura dispersa, que permite una corrección eficiente"
+  },
+  {
+   "id": "c000u0109",
+   "text": "de los errores de la métrica de distancia. Además, vemos que las mejoras de rendimiento de SGM se mantienen en un rango"
+  },
+  {
+   "id": "c000u0110",
+   "text": "de dificultad de entorno, desde un laberinto de puntos simple hasta entornos visuales complejos como ViZDoom"
+  },
+  {
+   "id": "c000u0111",
+   "text": "y SafetyGym. Por último, en comparación con los métodos previos, planificar con nuestra memoria dispersa propuesta puede"
+  },
+  {
+   "id": "c000u0112",
+   "text": "llevar a un aumento de casi un orden de magnitud en velocidad (véase el Apéndice E)."
+  },
+  {
+   "id": "c000u0113",
+   "text": "2 Trabajos relacionados"
+  }
+ ]
+}
