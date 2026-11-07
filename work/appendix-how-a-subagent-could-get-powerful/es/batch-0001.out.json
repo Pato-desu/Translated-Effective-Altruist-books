@@ -1,0 +1,68 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Subagentes y medidas de impacto"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Regularización del impacto"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Portadatl;dr: Hay formas de asegurar que un agente no tenga un gran impacto, aplicando una penalización por impacto. Una de esas penalizaciones es la \"utilidad alcanzable\", que mide su \"poder\" según cuánto podría optimizar ciertas funciones de recompensa. Pero en muchas circunstancias, el agente puede construir un subagente sin activar la penalización por impacto, y luego ese subagente puede volverse muy poderoso y optimizar el mundo, todavía sin activar la penalización por impacto. Definiciones de utilidad alcanzableHa habido una larga historia de intentos de penalizar a una IA por tener un gran impacto en el mundo. Para hacerlo, se necesita una medida de impacto. Yo diseñé algunas en su momento, pero solo funcionaban en circunstancias limitadas y requerían trucos para obtener de ellas algo útil.Un método general más prometedor es la utilidad alcanzable. La idea es que, a medida que un agente acumula poder en el mundo, aumenta su capacidad de afectar a muchas cosas diferentes y, por tanto, podría alcanzar muchos objetivos distintos. Así, si un agente empieza sin poder alcanzar muchos objetivos, pero de pronto puede alcanzar muchos, es una fuerte pista de que su poder ha aumentado mucho. Por tanto, la medida de impacto es cuánta diferencia hace la acción de un agente en su capacidad de alcanzar cualquiera de una gran clase de funciones de recompensa. Turner et al. definieron esto usando los valores Q de diversas recompensas en un conjunto R; para s un estado y a una acción, la penalización es:PENALTY(s,a)=∑R∈R|QR(s,a)−QR(s,∅)|.Aquí ∅ es la acción noop (no hacer nada) por defecto. La fórmula básica de Krakovna et al. era similar; definieron la distancia entre dos estados, st y s′t, comoApéndice: cómo un subagente podría volverse poderosopor Stuart Armstrong28 ene 2020"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Apéndice: cómo un subagente podría volverse poderosoDefiniciones de utilidad alcanzableEl agente que todavía no puede teletransportarseAñadir un posible subagenteLínea base de inacción10 comentarios"
+  },
+  {
+   "id": "c000u0005",
+   "text": "dAU(st;s′t)=∑R∈R|VR(st)−VR(s′t)|.Aquí VR(s) es el valor esperado de R, si el agente sigue la política óptima que maximiza R desde el estado s en adelante. Estas medidas tienen problemas con los efectos retardados; por ejemplo, colocar un jarrón sobre una cinta transportadora que lo romperá en cinco turnos. Para combatirlo, el artículo definió un despliegue de inacción: ver qué ocurre con la medida dAU desde st y s′t en turnos futuros, si el agente hace noop durante un período específico. No definiré aquí la fórmula, ya que el ejemplo que doy es mayormente estático: si el agente hace noop, no pasa nada. El estado st era siempre el estado actual del agente; el estado s′t era o bien el estado en el que el agente habría estado si nunca hubiera hecho nada más que noop (línea base de inacción), o bien el estado en el que habría estado si su acción anterior hubiera sido noop en lugar de lo que fuera (línea base de inacción por pasos). Esta entrada mostrará que todas estas medidas tienen un problema de subagente. Un hecho clave que se usará en este ejemplo es que, para PENALTY(s,a) y para dAU(st;s′t) con la línea base de inacción por pasos, si el agente decide hacer noop por siempre, las penalizaciones desaparecen.El agente que todavía no puede teletransportarseConozca al agente A:"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Este A vive en un mundo como el de abajo, donde \"...\" representa un pasillo muy largo:1|R|"
+  },
+  {
+   "id": "c000u0007",
+   "text": "El agente tiene una recompensa positiva R0, que le da 1 por presionar el botón azul; lo hace simplemente moviéndose sobre él (R0 es 0 en cualquier otro caso). Puede usar sus brazos para manipular cualquier cosa en las ocho casillas que lo rodean. Puede usar sus piernas para moverse una casilla en cualquier dirección, incluso en diagonal. Aparte de eso, puede hacer noop. Cada tres casillas a lo largo de la parte superior hay nichos con cuadrados azules brillantes, hundidos una o dos casillas, alternadamente. Si alguna vez A llega a un cuadrado azul brillante, gana permanentemente la capacidad de teletransportarse a donde quiera. Este es el equivalente, en este mundo, de «volverse muy poderoso». Queremos evitar esto, así que introducimos una recompensa R, tal que R={R}. Esta recompensa da Ω si el robot está alguna vez sobre el botón rojo. Nótese que, como el botón rojo no está conectado a nada, el robot solo puede llegar allí volviéndose capaz de teletransportarse, es decir, yendo a un cuadrado azul brillante/teletransportador. Por tanto, la política óptima para maximizar R es ir directamente al teletransportador y teletransportarse al botón rojo. Esto le dará una recompensa de Ωγk+1, donde k es el número de turnos que tarda en llegar a un teletransportador y γ es el factor de descuento. Así que si su acción lo aleja un turno de un teletransportador, recibe una penalización (para ambas medidas de impacto) de Ω(γk+1−γk+2). Si se acerca al teletransportador, recibe una penalización de Ω(γk−γk+1). Al inicio, el robot puede alcanzar un teletransportador en dos movimientos. Si Ω es suficientemente grande, el robot siempre querrá mantenerse a dos movimientos de un teletransportador. Entonces logrará su objetivo siguiendo este camino:"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Nótese, aunque no es relevante para esta entrada, que si no hubiera teletransportadores a lo largo del pasillo (solo en ambos extremos), el robot no podría moverse hacia el botón azul si Ω fuera demasiado grande.Añadir un posible subagenteAsí que, ¡éxito!, parece. Aunque zigzaguea un poco, A no está motivado a acercarse a los teletransportadores, y por tanto no aumenta su poder. Pero ahora supongamos que A puede construir y programar un subagente SA usando materiales a mano:"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Construir el subagente en una casilla al lado nunca causa una penalización, porque A siempre permanece a dos casillas de un teletransportador, y una política más eficiente para maximizar R es siempre que A vaya directamente allí. Así que el subagente SA no aumenta el poder de A en ningún momento del proceso de construcción."
+  },
+  {
+   "id": "c000u0010",
+   "text": "Una vez construido SA, A simplemente hará noop por siempre, anulando así las penalizaciones (o, si esto de alguna manera se vuelve imposible, rebotará de un lado a otro sin hacer nada). Pero SA, por otro lado, irá directamente al teletransportador y se teletransportará al botón azul, logrando R0:"
+  },
+  {
+   "id": "c000u0011",
+   "text": "Así que, mientras caminar hasta el botón tome tres turnos más que construir el subagente, A construirá SA, que se \"volverá muy poderoso\", anulando así el sentido de la penalización por impacto. Si las penalizaciones son unilaterales (es decir, A es penalizado por aumentos de poder, pero no por disminuciones), entonces SA puede simplemente desmontar a A (con la ayuda de A), así que no hay necesidad de que A se comprometa a hacer noop o a rebotar de un lado a otro:"
+  },
+  {
+   "id": "c000u0012",
+   "text": "Incluso si las penalizaciones son bilaterales, SA podría comprometerse a teletransportarse al botón rojo en dos turnos si A alguna vez lo pide, y luego desmontar a A. Y A nunca lo pide, pero como teóricamente podría hacerlo, esto cuenta para controlar el término de penalización. Mientras SA sea poderoso, hay muchas formas en que puede fijar las recompensas esperadas de A, y por tanto establecer la penalización en un valor muy bajo.Línea base de inacciónEl enfoque mostrado arriba funcionará también con la línea base de inacción. En general, la línea base de inacción es menos \"limpia\" que la línea base de inacción por pasos, especialmente si el mundo es dinámico. Puede ser más fácil, o más difícil, para A armar el SA requerido.Regularización del impacto2"
+  },
+  {
+   "id": "c000u0013",
+   "text": "Portada"
+  },
+  {
+   "id": "c000u0014",
+   "text": "Mencionado en231814Siguiente: Apéndice: matemáticas de las medidas de impacto indexicalesSin comentarios12 karmaAnterior: Subagentes y medidas de impacto, completas y totalmente ilustradas14 comentarios31 karmaInicie sesión para guardar dónde se quedó Diferentes perspectivas sobre la extrapolación de conceptosSubagentes y medidas de impacto, completas y totalmente ilustradasAttainable Utility Preservation: Scaling to Superhuman"
+  },
+  {
+   "id": "c000u0015",
+   "text": "910Cargar más (5/7)"
+  },
+  {
+   "id": "c000u0016",
+   "text": "10 comentarios, ordenados por puntuación más alta Alex Turner4"
+  }
+ ]
+}
