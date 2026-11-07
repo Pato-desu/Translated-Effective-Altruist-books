@@ -2286,10 +2286,10 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · allfed / Feeding_Everyone_No_Matter_What.txt · 1gtq9HyKhXaMXdK4rNeDc-n-St_7dZS6f · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/Feeding_Everyone_No_Matter_What.txt`)
 - [x] es · allfed / BaumEtal_AltFoodSolutions_2016-07-08.pdf.txt · 1uxf-Mv-lI6qXyDRFf3qD9Ua7VCW0fCvo · 16 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/BaumEtal_AltFoodSolutions_2016-07-08.pdf.txt`)
 - [x] es · allfed / Vitamins-in-Agricultural-Catastrophes-final.pdf.txt · 1tiPOTBdeYlz6NvwwwM2LxLFsA_9lncjA · 17 KB · txt · es done 2026-10-31 (3/3 batches, `Español/archive/Vitamins-in-Agricultural-Catastrophes-final.pdf.txt`)
-- [ ] es · allfed / Global_Catastrophic_and_Existential_Risks_Communication_Scale.txt · 1HirDeldCOPM1lYY_lHpzmd7HrCvWy0Rz · 25 KB · txt
+- [x] es · allfed / Global_Catastrophic_and_Existential_Risks_Communication_Scale.txt · 1HirDeldCOPM1lYY_lHpzmd7HrCvWy0Rz · 25 KB · txt · es done 2026-11-07 (4/4 batches, `Español/archive/Global_Catastrophic_and_Existential_Risks_Communication_Scale.txt`)
 - [x] es · allfed / ALLFED_20COVID-19_20Cascading_20Food_20System_20Risk_20Report.pdf.txt · 1Y5diZU7GRVwTAjQfuEHusANLV11Hfkht · 27 KB · txt · es done 2026-10-31 (4/4 batches, `Español/archive/ALLFED_20COVID-19_20Cascading_20Food_20System_20Risk_20Report.pdf.txt`)
 - [x] es · allfed / Davos-10-percent-submit.pdf.txt · 1rRfROb6VrHy21PgEGs5bjHL4JYD98uqR · 28 KB · txt · es done 2026-10-31 (4/4 batches, `Español/archive/Davos-10-percent-submit.pdf.txt`)
-- [ ] es · allfed / needs_20other_20than_20food_20if_20industry_20is_20disabled_20final.pdf.txt · 10QszleQWS_jUd8X2JF4choV9PUpFI7h8 · 29 KB · txt
+- [x] es · allfed / needs_20other_20than_20food_20if_20industry_20is_20disabled_20final.pdf.txt · 10QszleQWS_jUd8X2JF4choV9PUpFI7h8 · 29 KB · txt · es done 2026-11-07 (4/4 batches, `Español/archive/needs_20other_20than_20food_20if_20industry_20is_20disabled_20final.pdf.txt`)
 - [ ] es · allfed / Feeding_Everyone_if_Industry_is_Disabled.pdf.txt · 1ZUkspTqoioTH2o7bcrvcxbFTxe9xtDaZ · 33 KB · txt
 - [x] es · allfed / bluefutures2023.pdf.txt · 1VzS_U4-5a6yMAyHqn_5WQc5BRMzI1kIN · 42 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/bluefutures2023.pdf.txt`)
 - [ ] es · allfed / Global_20distribution_20forests_20leaf_20protein.pdf.txt · 1-nKpCApGW8BknYMdWveSq6NQ-rH_ckaX · 43 KB · txt
@@ -2297,10 +2297,10 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · allfed / LPC_20yield_20NA.pdf.txt · 1VB1FXFwz__0L3NdPhQlOCCGT96tWjUmX · 45 KB · txt
 - [x] es · allfed / Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt · 1apRPFwRNLNrEzAfBDWF7kx-azDrLKyTn · 48 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt`)
 - [x] es · allfed / MES_20EAB_20space_20preprint.pdf.txt · 1mxiQ0x0pkm8A3_jZvWv_1_Vft0_9A_QH · 50 KB · txt · es done 2026-10-31 (8/8 batches, `Español/archive/MES_20EAB_20space_20preprint.pdf.txt`)
-- [ ] es · allfed / agriculture-353686-vitamins-update.pdf.txt · 1vW0dsuTbd50jPbWKQAHxTlraDOgoN4P7 · 51 KB · txt
+- [x] es · allfed / agriculture-353686-vitamins-update.pdf.txt · 1vW0dsuTbd50jPbWKQAHxTlraDOgoN4P7 · 51 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/agriculture-353686-vitamins-update.pdf.txt`)
 - [x] es · allfed / Cost-Effectiveness_20global.pdf.txt · 1MkS0xXZW3Gcjm1JvOmLHyqU3_HTx18D7 · 51 KB · txt · es done 2026-10-31 (7/7 batches, `Español/archive/Cost-Effectiveness_20global.pdf.txt`)
 - [x] es · allfed / Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf.txt · 1Jj-SFGwTdfXKRweB1ziCRAHpLAa5nTVd · 54 KB · txt · es done 2026-10-31 (7/7 batches, `Español/archive/Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf.txt`)
-- [ ] es · allfed / plants-08-00110.pdf.txt · 1AzzJrOeP7uISPSlkgNu9UjBV379m9uFp · 60 KB · txt
+- [x] es · allfed / plants-08-00110.pdf.txt · 1AzzJrOeP7uISPSlkgNu9UjBV379m9uFp · 60 KB · txt · es done 2026-11-07 (8/8 batches, `Español/archive/plants-08-00110.pdf.txt`)
 - [ ] es · allfed / Nuclear_20Winter_20Seaweed.pdf.txt · 1S0f3C_o1WHBa225Gzm5CUVfG9Szv95xs · 61 KB · txt
 - [ ] es · allfed / Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt · 1wD7z5yPzVENUXUbApR2opQLdRQgktPRZ · 62 KB · txt
 - [ ] es · allfed / chemical_synthesis.pdf.txt · 1ji3k7NWEFHUA2ERc2EmBVArCJVYYl7af · 62 KB · txt
@@ -2384,18 +2384,18 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · chai / Bridging_Safety_and_RL.pdf.txt · 1LlMmfw9eambOn6QJkEhBMaZXIByGvX2I · 2 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/Bridging_Safety_and_RL.pdf.txt`)
 - [ ] es · chai / forum_id=Hygv3xrtDr.txt · 1j6_9NJmw2PzF6NrZrFwtH8EfV4_NmtVd · 2 KB · txt
 - [ ] es · chai / data-driven-photorealistic-social-face-trait-encoding-prediction-.txt · 19o7YC0ZZmJ6NVvxMdGGyKipyVowiWBI0 · 3 KB · txt
-- [ ] es · chai / 11633.txt · 1rFLoo34O9W2sEpBfU0ephH84R0NimtV2 · 3 KB · txt
+- [x] es · chai / 11633.txt · 1rFLoo34O9W2sEpBfU0ephH84R0NimtV2 · 3 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/chai 11633.txt`)
 - [x] es · chai / 1806.05635.txt · 1-eL-DtqEgwtvAMxy_CLiyx7HBWEbkva0 · 4 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1806.05635.txt`)
 - [x] es · chai / 1801.03583.txt · 1SwroyCVWFn3AllAkznCeZom_ysFKS5f1 · 4 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1801.03583.txt`)
 - [x] es · chai / 1907.11826.txt · 174Nf728fsDMQKP4Wjwgxwlv4t87NxTNi · 4 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1907.11826.txt`)
 - [x] es · chai / 2111.00585.txt · 1HDb5ZB4DCI7z-kwV_ew5Ne9hzkPv3rSJ · 4 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2111.00585.txt`)
-- [ ] es · chai / 1807.05185.txt · 1TBxLJboLUljbKyNvTfGWAlZRqbuIpGsa · 4 KB · txt
+- [x] es · chai / 1807.05185.txt · 1TBxLJboLUljbKyNvTfGWAlZRqbuIpGsa · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/1807.05185.txt`)
 - [x] es · chai / 1906.02069.txt · 1AvXhrFlJzf_BuTU508rgFnSA_6ygBK63 · 4 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1906.02069.txt`)
 - [x] es · chai / 2005.14363.txt · 1aHe92vMq8-y0qqF4yzgeBBvv_If59Ajk · 4 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2005.14363.txt`)
-- [ ] es · chai / 2209.07096.txt · 1P9BGUE1OOnjd4LUAMVTniMKSwk4TLwTv · 5 KB · txt
+- [x] es · chai / 2209.07096.txt · 1P9BGUE1OOnjd4LUAMVTniMKSwk4TLwTv · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/2209.07096.txt`)
 - [x] es · chai / 2210.07424.txt · 1sR4Q1YWKmuqx6SNixc_JcU8Kwi7dy8QN · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2210.07424.txt`)
 - [x] es · chai / 1808.08460.txt · 1KfacETU1lF8Ym12ntJyvItZ8TfcibGTb · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1808.08460.txt`)
-- [ ] es · chai / 2108.13956.txt · 1unTjeGpJwS89PfYZ5qG_3JyDVUM26wzk · 5 KB · txt
+- [x] es · chai / 2108.13956.txt · 1unTjeGpJwS89PfYZ5qG_3JyDVUM26wzk · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/2108.13956.txt`)
 - [x] es · chai / 2205.13013.txt · 1qUlH5iJPn_TdJuJ6ZUgYPXnNi3uZF0VM · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2205.13013.txt`)
 - [x] es · chai / 1704.06960.txt · 1EGKv1ByfuLIriF5xAbLkhEU7KoTdSw8p · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1704.06960.txt`)
 - [x] es · chai / 2203.13236.txt · 1Mb3Njljt45UWn5FamU-SdgB_1T3FfpXH · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2203.13236.txt`)
@@ -2412,14 +2412,14 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · chai / 2208.02246.txt · 1K9DFUdavVaW-D3tHMGYT6eDtUHiaPBvL · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2208.02246.txt`)
 - [x] es · chai / 2102.04999.txt · 1B6bGUZveM3yA9uK9kSBFjAuUEkVHmmgh · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2102.04999.txt`)
 - [x] es · chai / 2106.01345.txt · 1S0YSvNjX7th-L6z08dK5rTFhViVmXjg8 · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2106.01345.txt`)
-- [ ] es · chai / 2102.06741.txt · 1-orHjCG24904R-7iGfLUcBGVjvR6ElqR · 5 KB · txt
+- [x] es · chai / 2102.06741.txt · 1-orHjCG24904R-7iGfLUcBGVjvR6ElqR · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/2102.06741.txt`)
 - [x] es · chai / 2102.04897.txt · 1kS1vJH6d-ktlQ3Q3X_ZtE4rz1d05tzmu · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2102.04897.txt`)
 - [ ] es · chai / 2107.00591.txt · 171MrN2xng_D137vRn3IHA1yrZ7ZAEX4Z · 5 KB · txt
-- [ ] es · chai / 1910.10362.txt · 11M8oF8jNjE6RvTv2Dtt24ge27Fi-9nYm · 5 KB · txt
+- [x] es · chai / 1910.10362.txt · 11M8oF8jNjE6RvTv2Dtt24ge27Fi-9nYm · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/1910.10362.txt`)
 - [ ] es · chai / 2205.11558.txt · 1lRvlrVrcfj3QBUJi43dTTnEibn0K51-C · 5 KB · txt
 - [x] es · chai / 1807.00553.txt · 1nKZW9SMkqtGPgmH_mSdYWyDsfv0rJhGp · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1807.00553.txt`)
 - [x] es · chai / 1911.09005.txt · 1MCyfkJfiRSP5jNTPg8y7O-BG-bsvWWyp · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1911.09005.txt`)
-- [ ] es · chai / 2111.00210.txt · 1LL0wdxOTGWm_7JR-Tf47lX6s4rCyQgfY · 5 KB · txt
+- [x] es · chai / 2111.00210.txt · 1LL0wdxOTGWm_7JR-Tf47lX6s4rCyQgfY · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/2111.00210.txt`)
 - [ ] es · chai / 2106.06499.txt · 1B5jQgfaMYB5N2SGB1joFZwwNg5u6VKIq · 5 KB · txt
 - [x] es · chai / 2103.02886.txt · 1xlNYlxXTK_3KwjqhOBzbVDLjOhWnPM7r · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2103.02886.txt`)
 - [ ] es · chai / 2003.04881.txt · 1h1mzynnSZ4zIA8iDHuHs3M2MqPahQ-sC · 5 KB · txt
@@ -2436,20 +2436,20 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · chai / 1910.07581.txt · 1AFh9KDt_vMPmZNqZyiZXt0bdB4pAflzh · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1910.07581.txt`)
 - [x] es · chai / 1807.09341.txt · 1cmNaTQzvO46r2C42wIFUImnN3n0CsB2Y · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1807.09341.txt`)
 - [x] es · chai / 1902.11277.txt · 1SGIo2VP0zW8yAohpVowXS8HhK5--rF7g · 5 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/1902.11277.txt`)
-- [ ] es · chai / 1911.11132.txt · 1reEYXsN0b1Qdj4aBKQKQiupFZ44nvh9A · 5 KB · txt
-- [ ] es · chai / 2105.09938.txt · 1GaebPqbRt31iORQiJ8QLYrGJSWbXOLTo · 6 KB · txt
-- [ ] es · chai / 2112.00659.txt · 1sDxC1_UeX8A6Nn99O-7ovlxaHrgmubfg · 6 KB · txt
-- [ ] es · chai / 2106.10365.txt · 1u5DYmAXx2oCVgq4fz9N_nF4Rx8M_dcI2 · 6 KB · txt
+- [x] es · chai / 1911.11132.txt · 1reEYXsN0b1Qdj4aBKQKQiupFZ44nvh9A · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/1911.11132.txt`)
+- [x] es · chai / 2105.09938.txt · 1GaebPqbRt31iORQiJ8QLYrGJSWbXOLTo · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/2105.09938.txt`)
+- [x] es · chai / 2112.00659.txt · 1sDxC1_UeX8A6Nn99O-7ovlxaHrgmubfg · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/2112.00659.txt`)
+- [x] es · chai / 2106.10365.txt · 1u5DYmAXx2oCVgq4fz9N_nF4Rx8M_dcI2 · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/2106.10365.txt`)
 - [x] es · chai / 2204.07705.txt · 1_RCoDy35HmQosGyQrVRBCZ31WUoY0hng · 6 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2204.07705.txt`)
 - [x] es · chai / 2004.07213.txt · 1WUxxu76SRpOPs5aTT_m-fbwc1fYHhFl5 · 6 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/2004.07213.txt`)
 - [ ] es · chai / 2103.12021.txt · 12iGr5ChzW8FoPhI1MjrnAS40KLkp5jzR · 6 KB · txt
 - [ ] es · chai / 2110.14051.txt · 1kYgs04MC4ww106A-_c0Mbjb3SKvQAHAc · 6 KB · txt
 - [ ] es · chai / tu19a.txt · 1D10wKFZlpWcsLKJ3WiiHQhflcMRjmH2b · 6 KB · txt
-- [ ] es · chai / 2022.06.08.495348v1.txt · 1Cfebbxtd-h19gPyfA5ix1NU_u8Sy_9Ge · 8 KB · txt
-- [ ] es · chai / recommendation-systems-transparency.txt · 1QTAIbM3RbzE7PC-Y3czVL7SowSFP11PA · 11 KB · txt
+- [x] es · chai / 2022.06.08.495348v1.txt · 1Cfebbxtd-h19gPyfA5ix1NU_u8Sy_9Ge · 8 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/2022.06.08.495348v1.txt`)
+- [x] es · chai / recommendation-systems-transparency.txt · 1QTAIbM3RbzE7PC-Y3czVL7SowSFP11PA · 11 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/recommendation-systems-transparency.txt`)
 - [ ] es · chai / 3306618.3314275.txt · 1eEP8JBa45s9DzkNRXNXqoEGWoi-9DzSj · 12 KB · txt
-- [ ] es · chai / 10.1007_2F978-3-030-33432-1.txt · 1hV4R78X44llpNY4BY2nqGnNsL7llLwx- · 13 KB · txt
-- [ ] es · chai / 3306618.3314294.txt · 11nZpTQqafZXL3QFHC8oP6xL7nkZqoqjk · 13 KB · txt
+- [x] es · chai / 10.1007_2F978-3-030-33432-1.txt · 1hV4R78X44llpNY4BY2nqGnNsL7llLwx- · 13 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/10.1007_2F978-3-030-33432-1.txt`)
+- [x] es · chai / 3306618.3314294.txt · 11nZpTQqafZXL3QFHC8oP6xL7nkZqoqjk · 13 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/3306618.3314294.txt`)
 - [ ] es · chai / citation.cfm_id=3331715.txt · 1rgBPJLS2icpiAYUoqQ7B0CpKvddW51wp · 16 KB · txt
 - [ ] es · chai / thompson2022complex.txt · 1sZG_HF6A1eTr0AlFUhtiY9J6TLi3YHll · 18 KB · txt
 - [ ] es · chai / mohan-why19.txt · 1Noe_OFffknJkDMHyfdq8YyvUPGICdwkK · 19 KB · txt
@@ -2457,12 +2457,12 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · chai / marjieh2022predicting.txt · 1wEpjLU7K28K1KH3g1zRHjcQqYF46R_jI · 29 KB · txt
 - [ ] es · chai / devraj_dynamics.txt · 1luKVSVpbflmxGyk0M8q3n59NYaasn9-x · 29 KB · txt
 - [ ] es · chai / Accelerating_Metacognitive_RL-CameraReady.txt · 1SV3CCJ-4yLqiy2YpVyHRqibwyWgFi9yE · 33 KB · txt
-- [ ] es · chai / kumarusing.txt · 1BwB71xcygbgoEAkH_q4VmO3CGx0WgLWm · 33 KB · txt
-- [ ] es · chai / 2108.00366.txt · 1QEL8JZP8DGlkG1a3UCf-pdELx7I0nvN- · 33 KB · txt
-- [ ] es · chai / cogsciReichman.txt · 1GHC4MfkUwlWwf-JhcTW3C8tCafzRl0AS · 33 KB · txt
+- [x] es · chai / kumarusing.txt · 1BwB71xcygbgoEAkH_q4VmO3CGx0WgLWm · 33 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/kumarusing.txt`)
+- [x] es · chai / 2108.00366.txt · 1QEL8JZP8DGlkG1a3UCf-pdELx7I0nvN- · 33 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/2108.00366.txt`)
+- [x] es · chai / cogsciReichman.txt · 1GHC4MfkUwlWwf-JhcTW3C8tCafzRl0AS · 33 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/cogsciReichman.txt`)
 - [ ] es · chai / SSS19_Paper_Upload_198.txt · 1ZEcS_lwC4t171mp90oBh8S9SXcQ-yW1Z · 35 KB · txt
 - [ ] es · chai / liu18e.txt · 1vqNBWPTj_d1EUh7VP6J9x_Oq64jMYS6a · 38 KB · txt
-- [ ] es · chai / 2004.06100.txt · 173xaapYv0vAIO-wR0L2TWJhbOf2NxId8 · 38 KB · txt
+- [x] es · chai / 2004.06100.txt · 173xaapYv0vAIO-wR0L2TWJhbOf2NxId8 · 38 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/2004.06100.txt`)
 - [ ] es · chai / gates2022memory.txt · 1unVQGPaG7HNrI42WPFPCFvj4Q3iR-bwc · 39 KB · txt
 - [x] mapping-political-economy-reinforcement-learning-systems-case-autonomous-vehicles.txt · 17NTCeibxtMWvwDOjh2OXq3SMpMePX6yT · 42 KB · txt · chai · es done 2026-10-28 (6/6 batches, `Español/archive/mapping-political-economy-reinforcement-learning-systems-case-autonomous-vehicles.txt`; scraped web page, menus included)
 - [ ] es · chai / 2210.03109.txt · 1MbvEkekmD3S6rZvX1fIN30jGj3R_e6rI · 42 KB · txt
@@ -2547,83 +2547,83 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · Alignment Forum / A Walkthrough of In-Context Learning and Induction Heads (w- Charles Frye) Part 1 of 2 - AI Alignment Forum.txt · 123nKT-dLd1C8rSE20zpkV2jpgPTBJnu1 · 2 KB · txt · under 2 KB: empty page or stub
 - [x] es · Alignment Forum / Forecasting AI Progress﹕ A Research Agenda - AI Alignment Forum.txt · 1uNiOb41r0NW2FU7ywRGIVmpBZ1sjrcTw · 2 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/Forecasting AI Progress﹕ A Research Agenda - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / Making a New Table Leaf - AI Alignment Forum.txt · 1qqrqbd9LUCbddanym7UqHySHl4grsF8I · 2 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/Making a New Table Leaf - AI Alignment Forum.txt`)
-- [ ] es · Alignment Forum / Rigging is a form of wireheading - AI Alignment Forum.txt · 1w6y_YhzyOpCIKvPeX3pMtFFTg-qjGQc8 · 2 KB · txt
+- [x] es · Alignment Forum / Rigging is a form of wireheading - AI Alignment Forum.txt · 1w6y_YhzyOpCIKvPeX3pMtFFTg-qjGQc8 · 2 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Rigging is a form of wireheading - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / A review of the Bio-Anchors report - AI Alignment Forum.txt · 1rtfYdBYj9uXha6QeaF9wnKoOXCL_NuwB · 2 KB · txt
-- [ ] es · Alignment Forum / A framework for thinking about wireheading - AI Alignment Forum.txt · 1F7JMhDQuwYlpuNRnm2jwjzD_8Y3kTI3A · 3 KB · txt
-- [ ] es · Alignment Forum / How to destroy the universe with a hypercomputer - AI Alignment Forum.txt · 1ZLd365_jJN3ellwYXfuOLwX9kQSyZ5rG · 3 KB · txt
-- [ ] es · Alignment Forum / Founding a rationalist group at the University of Michigan - AI Alignment Forum.txt · 1r3UPOdAbcu1c8CHjW3uB2il2RD1hxAyv · 3 KB · txt
-- [ ] es · Alignment Forum / Logical Updatelessness as a Robust Delegation Problem - AI Alignment Forum.txt · 14w7VSwT6InRD4WTveXMySvZ8Nkze13yQ · 3 KB · txt
-- [ ] es · Alignment Forum / Optimizing arbitrary expressions with a linear number of queries to a Logical Induction Oracle (Cartoon Guide) - AI Alignment Forum.txt · 1Ix-xU_2m9eSkxV7LEnJICdKld0uywobo · 3 KB · txt
+- [x] es · Alignment Forum / A framework for thinking about wireheading - AI Alignment Forum.txt · 1F7JMhDQuwYlpuNRnm2jwjzD_8Y3kTI3A · 3 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A framework for thinking about wireheading - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / How to destroy the universe with a hypercomputer - AI Alignment Forum.txt · 1ZLd365_jJN3ellwYXfuOLwX9kQSyZ5rG · 3 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/How to destroy the universe with a hypercomputer - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Founding a rationalist group at the University of Michigan - AI Alignment Forum.txt · 1r3UPOdAbcu1c8CHjW3uB2il2RD1hxAyv · 3 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Founding a rationalist group at the University of Michigan - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Logical Updatelessness as a Robust Delegation Problem - AI Alignment Forum.txt · 14w7VSwT6InRD4WTveXMySvZ8Nkze13yQ · 3 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Logical Updatelessness as a Robust Delegation Problem - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Optimizing arbitrary expressions with a linear number of queries to a Logical Induction Oracle (Cartoon Guide) - AI Alignment Forum.txt · 1Ix-xU_2m9eSkxV7LEnJICdKld0uywobo · 3 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Optimizing arbitrary expressions with a linear number of queries to a Logical Induction Oracle (Cartoon Guide) - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A Walkthrough of A Mathematical Framework for Transformer Circuits - AI Alignment Forum.txt · 145zBcaubX9y-agm_8pt4Y-TsK6CRnFZh · 3 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/A Walkthrough of A Mathematical Framework for Transformer Circuits - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / HIRING﹕ Inform and shape a new project on AI safety at Partnership on AI - AI Alignment Forum.txt · 137qVt4TECVY6-qQACQusQ2tJHbbZERBf · 3 KB · txt · es done 2026-10-31 (1/1 batches, `Español/archive/HIRING﹕ Inform and shape a new project on AI safety at Partnership on AI - AI Alignment Forum.txt`)
-- [ ] es · Alignment Forum / Introducing Pastcasting﹕ A tool for forecasting practice - AI Alignment Forum.txt · 1QFFLr-UMAM5Ag1S1L0DKOpML4sb_gWcb · 3 KB · txt
-- [ ] es · Alignment Forum / Allowing a formal proof system to self improve while avoiding Lobian obstacles. - AI Alignment Forum.txt · 1AN-MAhNd-H4DNYrnKOKV2KVy6OmRk6Yc · 4 KB · txt
-- [ ] es · Alignment Forum / RandomWalkNFT﹕ A Game Theory Exercise - AI Alignment Forum.txt · 1KGasqS2C8jnZDIKLLyyHX4D8xTWIlBMh · 4 KB · txt
-- [ ] es · Alignment Forum / HCH as a measure of manipulation - AI Alignment Forum.txt · 17zsJcR7FQGqT0L-0kUgQo1n5X9u0mrhc · 4 KB · txt
-- [ ] es · Alignment Forum / Second Failure of Inductive Learning with a Delay in Feedback - AI Alignment Forum.txt · 1lTfUXefy2t_FIUj42uXR9ma4sZ-rrho8 · 4 KB · txt
-- [ ] es · Alignment Forum / How to Build a Lumenator - AI Alignment Forum.txt · 16wny8XMTAhpbetEmndjIq_thNssztcZY · 4 KB · txt
-- [ ] es · Alignment Forum / A general model of safety-oriented AI development - AI Alignment Forum.txt · 1MXW8s6HewGmbPfvVYUtC1sTqhYFDF5fj · 4 KB · txt
-- [ ] es · Alignment Forum / A non-logarithmic argument for Kelly - AI Alignment Forum.txt · 162dvaBSCQ7wzl5vbTNpgtsKuicr7GPmP · 4 KB · txt
-- [ ] es · Alignment Forum / A Rational Argument - AI Alignment Forum.txt · 1A36-7I8nkwa5M9xVhgsVt0F_RBlCdrHE · 4 KB · txt
-- [ ] es · Alignment Forum / Quantilizer ≡ Optimizer with a Bounded Amount of Output - AI Alignment Forum.txt · 1I_8Y3wAaUDV3211RymAbqHjjavgUmTKm · 4 KB · txt
-- [ ] es · Alignment Forum / Interspecies diplomacy as a potentially productive lens on AGI alignment - AI Alignment Forum.txt · 1iGCcbOyLckaSjTnMwyPeYU_8Tr-w3TzK · 4 KB · txt
-- [ ] es · Alignment Forum / Towards a Formalisation of Logical Counterfactuals - AI Alignment Forum.txt · 19AmOb-JC_9etrnPiD_WgURj8OZ1MB7yf · 5 KB · txt
-- [ ] es · Alignment Forum / Using GPT-N to Solve Interpretability of Neural Networks﹕ A Research Agenda - AI Alignment Forum.txt · 1g_Viuu_DJmRsxPjyaEBA9EwBu8VptQfk · 5 KB · txt
-- [ ] es · Alignment Forum / If I were a well-intentioned AI... II﹕ Acting in a world - AI Alignment Forum.txt · 1UhwpW7RrGBvekqqP2ZcdgnWeAX45yATi · 5 KB · txt
+- [x] es · Alignment Forum / Introducing Pastcasting﹕ A tool for forecasting practice - AI Alignment Forum.txt · 1QFFLr-UMAM5Ag1S1L0DKOpML4sb_gWcb · 3 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Introducing Pastcasting﹕ A tool for forecasting practice - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Allowing a formal proof system to self improve while avoiding Lobian obstacles. - AI Alignment Forum.txt · 1AN-MAhNd-H4DNYrnKOKV2KVy6OmRk6Yc · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Allowing a formal proof system to self improve while avoiding Lobian obstacles. - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / RandomWalkNFT﹕ A Game Theory Exercise - AI Alignment Forum.txt · 1KGasqS2C8jnZDIKLLyyHX4D8xTWIlBMh · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/RandomWalkNFT﹕ A Game Theory Exercise - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / HCH as a measure of manipulation - AI Alignment Forum.txt · 17zsJcR7FQGqT0L-0kUgQo1n5X9u0mrhc · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/HCH as a measure of manipulation - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Second Failure of Inductive Learning with a Delay in Feedback - AI Alignment Forum.txt · 1lTfUXefy2t_FIUj42uXR9ma4sZ-rrho8 · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Second Failure of Inductive Learning with a Delay in Feedback - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / How to Build a Lumenator - AI Alignment Forum.txt · 16wny8XMTAhpbetEmndjIq_thNssztcZY · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/How to Build a Lumenator - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A general model of safety-oriented AI development - AI Alignment Forum.txt · 1MXW8s6HewGmbPfvVYUtC1sTqhYFDF5fj · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A general model of safety-oriented AI development - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A non-logarithmic argument for Kelly - AI Alignment Forum.txt · 162dvaBSCQ7wzl5vbTNpgtsKuicr7GPmP · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A non-logarithmic argument for Kelly - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A Rational Argument - AI Alignment Forum.txt · 1A36-7I8nkwa5M9xVhgsVt0F_RBlCdrHE · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A Rational Argument - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Quantilizer ≡ Optimizer with a Bounded Amount of Output - AI Alignment Forum.txt · 1I_8Y3wAaUDV3211RymAbqHjjavgUmTKm · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Quantilizer ≡ Optimizer with a Bounded Amount of Output - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Interspecies diplomacy as a potentially productive lens on AGI alignment - AI Alignment Forum.txt · 1iGCcbOyLckaSjTnMwyPeYU_8Tr-w3TzK · 4 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Interspecies diplomacy as a potentially productive lens on AGI alignment - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Towards a Formalisation of Logical Counterfactuals - AI Alignment Forum.txt · 19AmOb-JC_9etrnPiD_WgURj8OZ1MB7yf · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Towards a Formalisation of Logical Counterfactuals - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Using GPT-N to Solve Interpretability of Neural Networks﹕ A Research Agenda - AI Alignment Forum.txt · 1g_Viuu_DJmRsxPjyaEBA9EwBu8VptQfk · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Using GPT-N to Solve Interpretability of Neural Networks﹕ A Research Agenda - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / If I were a well-intentioned AI... II﹕ Acting in a world - AI Alignment Forum.txt · 1UhwpW7RrGBvekqqP2ZcdgnWeAX45yATi · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/If I were a well-intentioned AI... II﹕ Acting in a world - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / A Counterexample to an Informal Conjecture on Proof Length and Logical Counterfactuals - AI Alignment Forum.txt · 1v-iTfSXX4GkYL-VRels2DK-DMlCSuyI- · 5 KB · txt
-- [ ] es · Alignment Forum / A Problem with the Modified Demski Prior - AI Alignment Forum.txt · 1a_fiNhO2flhKFX_bRDbqe2rJ9qIjWaEF · 5 KB · txt
-- [ ] es · Alignment Forum / (A -_ B) -_ A - AI Alignment Forum.txt · 1FxVwnmfH7-DT-jR544tubXmhI6rA89am · 5 KB · txt
-- [ ] es · Alignment Forum / A test for symbol grounding methods﹕ true zero-sum games - AI Alignment Forum.txt · 15b9jDQrSYRq5uhXWqn356qnHQ-To3PrV · 6 KB · txt
-- [ ] es · Alignment Forum / Encultured AI Pre-planning, Part 2﹕ Providing a Service - AI Alignment Forum.txt · 1_NvpDv4TnMeTWPfRzyzyZ_yHxSPQeJOt · 6 KB · txt
-- [ ] es · Alignment Forum / A Good Future (rough draft) - AI Alignment Forum.txt · 1eiGR4ChWzLprovYeO4eTshGTCwBtMjiv · 6 KB · txt
-- [ ] es · Alignment Forum / No Constant Distribution Can be a Logical Inductor - AI Alignment Forum.txt · 16iKRRczoA-6Sul-njrdnqPSL6EVuj6Yb · 6 KB · txt
-- [ ] es · Alignment Forum / Fisherian Runaway as a decision-theoretic problem - AI Alignment Forum.txt · 1VteaXZjufgktn4Non2Cro7gX6tQ53Vr7 · 6 KB · txt
-- [ ] es · Alignment Forum / Gratification﹕ a useful concept, maybe new - AI Alignment Forum.txt · 1smIkir9CBxkIlDbhPGKmi8GYfYTsQJAq · 6 KB · txt
-- [ ] es · Alignment Forum / Can_t Unbirth a Child - AI Alignment Forum.txt · 1V6OWYOxM0wdg0PYfXx0FZczpu1nbeTmN · 6 KB · txt
-- [ ] es · Alignment Forum / Active Inference as a formalisation of instrumental convergence - AI Alignment Forum.txt · 1QkBXwqXDj0AybRaOUVL1vo_v91llcsGw · 6 KB · txt
+- [x] es · Alignment Forum / A Problem with the Modified Demski Prior - AI Alignment Forum.txt · 1a_fiNhO2flhKFX_bRDbqe2rJ9qIjWaEF · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A Problem with the Modified Demski Prior - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / (A -_ B) -_ A - AI Alignment Forum.txt · 1FxVwnmfH7-DT-jR544tubXmhI6rA89am · 5 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/(A -_ B) -_ A - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A test for symbol grounding methods﹕ true zero-sum games - AI Alignment Forum.txt · 15b9jDQrSYRq5uhXWqn356qnHQ-To3PrV · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A test for symbol grounding methods﹕ true zero-sum games - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Encultured AI Pre-planning, Part 2﹕ Providing a Service - AI Alignment Forum.txt · 1_NvpDv4TnMeTWPfRzyzyZ_yHxSPQeJOt · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Encultured AI Pre-planning, Part 2﹕ Providing a Service - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A Good Future (rough draft) - AI Alignment Forum.txt · 1eiGR4ChWzLprovYeO4eTshGTCwBtMjiv · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A Good Future (rough draft) - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / No Constant Distribution Can be a Logical Inductor - AI Alignment Forum.txt · 16iKRRczoA-6Sul-njrdnqPSL6EVuj6Yb · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/No Constant Distribution Can be a Logical Inductor - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Fisherian Runaway as a decision-theoretic problem - AI Alignment Forum.txt · 1VteaXZjufgktn4Non2Cro7gX6tQ53Vr7 · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Fisherian Runaway as a decision-theoretic problem - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Gratification﹕ a useful concept, maybe new - AI Alignment Forum.txt · 1smIkir9CBxkIlDbhPGKmi8GYfYTsQJAq · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Gratification﹕ a useful concept, maybe new - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Can_t Unbirth a Child - AI Alignment Forum.txt · 1V6OWYOxM0wdg0PYfXx0FZczpu1nbeTmN · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Can_t Unbirth a Child - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Active Inference as a formalisation of instrumental convergence - AI Alignment Forum.txt · 1QkBXwqXDj0AybRaOUVL1vo_v91llcsGw · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Active Inference as a formalisation of instrumental convergence - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / A different angle on UDT - AI Alignment Forum.txt · 1qMm34jhgItE_vlyA7oPFTzNG7BkQP9TO · 6 KB · txt
-- [ ] es · Alignment Forum / Abstraction = Information at a Distance - AI Alignment Forum.txt · 14mmOWo-YidRPxPu-yhedz1VAOTiWcl-7 · 6 KB · txt
-- [ ] es · Alignment Forum / Bits of Optimization Can Only Be Lost Over A Distance - AI Alignment Forum.txt · 1mdULyFIbnRwZBcF6HgthDKcHilTiMBVL · 6 KB · txt
-- [ ] es · Alignment Forum / Yes, a blog. - AI Alignment Forum.txt · 1MzBafQLsrniII4TUTHAGVnT1MX39FLNs · 7 KB · txt
-- [ ] es · Alignment Forum / A Small Negative Result on Debate - AI Alignment Forum.txt · 1jaMs3-Dj4EEQQLvj4KTtOtVJuB3AJW0i · 7 KB · txt
-- [ ] es · Alignment Forum / A correlated analogue of reflective oracles - AI Alignment Forum.txt · 1biffKndDDnDDkMMTJr6ZDPJm-OTrxvOW · 7 KB · txt
-- [ ] es · Alignment Forum / A possible preference algorithm - AI Alignment Forum.txt · 10yQKGhfqqgMKr7-jJp-kk_OL4v7adHpI · 7 KB · txt
+- [x] es · Alignment Forum / Abstraction = Information at a Distance - AI Alignment Forum.txt · 14mmOWo-YidRPxPu-yhedz1VAOTiWcl-7 · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Abstraction = Information at a Distance - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Bits of Optimization Can Only Be Lost Over A Distance - AI Alignment Forum.txt · 1mdULyFIbnRwZBcF6HgthDKcHilTiMBVL · 6 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Bits of Optimization Can Only Be Lost Over A Distance - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Yes, a blog. - AI Alignment Forum.txt · 1MzBafQLsrniII4TUTHAGVnT1MX39FLNs · 7 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/Yes, a blog. - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A Small Negative Result on Debate - AI Alignment Forum.txt · 1jaMs3-Dj4EEQQLvj4KTtOtVJuB3AJW0i · 7 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A Small Negative Result on Debate - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A correlated analogue of reflective oracles - AI Alignment Forum.txt · 1biffKndDDnDDkMMTJr6ZDPJm-OTrxvOW · 7 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A correlated analogue of reflective oracles - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A possible preference algorithm - AI Alignment Forum.txt · 10yQKGhfqqgMKr7-jJp-kk_OL4v7adHpI · 7 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A possible preference algorithm - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / (A -_ B) -_ A in Causal DAGs - AI Alignment Forum.txt · 1UerBLFWkPHpn8wMFwy0VvZ9kvM3hEx6R · 8 KB · txt
-- [ ] es · Alignment Forum / Announcing Encultured AI﹕ Building a Video Game - AI Alignment Forum.txt · 1ts_3TvxzduZoiEz9_gzsvmUw1ID--nBB · 8 KB · txt
+- [x] es · Alignment Forum / Announcing Encultured AI﹕ Building a Video Game - AI Alignment Forum.txt · 1ts_3TvxzduZoiEz9_gzsvmUw1ID--nBB · 8 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Announcing Encultured AI﹕ Building a Video Game - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / (Another) Using a Memory Palace to Memorize a Textbook - AI Alignment Forum.txt · 1ba7kod7dm8Q_CtckWsYMKaWV74A8mApR · 8 KB · txt
 - [ ] es · Alignment Forum / A taxonomy of Oracle AIs - AI Alignment Forum.txt · 1P2lFfhf_Lsq62XwgN_gCI051h9uMMM8Z · 8 KB · txt
 - [ ] es · Alignment Forum / The underlying model of a morphism - AI Alignment Forum.txt · 1dYMLwaDxEUEW3aevUUglNTWUSOH0-arN · 9 KB · txt
-- [ ] es · Alignment Forum / Some reasons why a predictor wants to be a consequentialist - AI Alignment Forum.txt · 12Nittat3B5qttqJxvU3kmaJhvJ1Kh684 · 9 KB · txt
-- [ ] es · Alignment Forum / If I were a well-intentioned AI... III﹕ Extremal Goodhart - AI Alignment Forum.txt · 12bMvF8cDJnHyaU-3l_rIFFfpNW4KyEcM · 9 KB · txt
+- [x] es · Alignment Forum / Some reasons why a predictor wants to be a consequentialist - AI Alignment Forum.txt · 12Nittat3B5qttqJxvU3kmaJhvJ1Kh684 · 9 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Some reasons why a predictor wants to be a consequentialist - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / If I were a well-intentioned AI... III﹕ Extremal Goodhart - AI Alignment Forum.txt · 12bMvF8cDJnHyaU-3l_rIFFfpNW4KyEcM · 9 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/If I were a well-intentioned AI... III﹕ Extremal Goodhart - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / A world in which the alignment problem seems lower-stakes - AI Alignment Forum.txt · 1OS_BFWzBcGMdxg2OCpEdq2hVHIE8i4Jo · 9 KB · txt
 - [ ] es · Alignment Forum / Minimization of prediction error as a foundation for human values in AI alignment - AI Alignment Forum.txt · 1CKg9DvTv_Ul4zZjXiA5iC31aV_d-pwHD · 9 KB · txt
-- [ ] es · Alignment Forum / Generalised models as a category - AI Alignment Forum.txt · 1kTQCRQY4-YMXftJVH-GqP3gSHcVgVx5L · 10 KB · txt
-- [ ] es · Alignment Forum / A Layman’s Guide to Recreational Mathematics Videos - AI Alignment Forum.txt · 1xztgYKtZ6neNZpgLFCMcxMTX_hFfuYwt · 10 KB · txt
-- [ ] es · Alignment Forum / A shift in arguments for AI risk - AI Alignment Forum.txt · 1FAf3rim1iCp1ImSYg3GTcnTgGlUmmcVl · 10 KB · txt
+- [x] es · Alignment Forum / Generalised models as a category - AI Alignment Forum.txt · 1kTQCRQY4-YMXftJVH-GqP3gSHcVgVx5L · 10 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Generalised models as a category - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A Layman’s Guide to Recreational Mathematics Videos - AI Alignment Forum.txt · 1xztgYKtZ6neNZpgLFCMcxMTX_hFfuYwt · 10 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A Layman’s Guide to Recreational Mathematics Videos - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A shift in arguments for AI risk - AI Alignment Forum.txt · 1FAf3rim1iCp1ImSYg3GTcnTgGlUmmcVl · 10 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A shift in arguments for AI risk - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A simple example of conditional orthogonality in finite factored sets - AI Alignment Forum.txt · 14LFA2HIAuYYvao8qtsA_jmzsEH6xV8W1 · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/A simple example of conditional orthogonality in finite factored sets - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / Corrigible but misaligned﹕ a superintelligent messiah - AI Alignment Forum.txt · 1T87903O00M_efbQiTZ3PEp8pzSyWFF8x · 11 KB · txt
 - [ ] es · Alignment Forum / A measure-theoretic generalization of logical induction - AI Alignment Forum.txt · 18spo985EjhhPRgyd-lx6DzJKE7MqBgx1 · 11 KB · txt
-- [ ] es · Alignment Forum / Towards a New Decision Theory - AI Alignment Forum.txt · 1va1yEHMo6rTPjmU8xEEd1ot-JhyRP7OV · 11 KB · txt
-- [ ] es · Alignment Forum / A primer on provability logic - AI Alignment Forum.txt · 1rRISr_viJvOGUT2o2PEpTsXC1P5fHBzT · 11 KB · txt
+- [x] es · Alignment Forum / Towards a New Decision Theory - AI Alignment Forum.txt · 1va1yEHMo6rTPjmU8xEEd1ot-JhyRP7OV · 11 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Towards a New Decision Theory - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / A primer on provability logic - AI Alignment Forum.txt · 1rRISr_viJvOGUT2o2PEpTsXC1P5fHBzT · 11 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A primer on provability logic - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / Easy guide for running a local Rationality meetup - AI Alignment Forum.txt · 16JJZYnWcAbHzMrYzY6QuE3C0NgT1-BnW · 11 KB · txt
 - [ ] es · Alignment Forum / A Possible Resolution To Spurious Counterfactuals - AI Alignment Forum.txt · 11tFWZxW_-NRgvuFVzL7VRbLHMtuFlD8M · 11 KB · txt
 - [ ] es · Alignment Forum / Counterfactuals are an Answer, Not a Question - AI Alignment Forum.txt · 1T8Gyqdvp1jSRgOCxotulXaStg2LrA9fd · 12 KB · txt
-- [ ] es · Alignment Forum / A first look at the hard problem of corrigibility - AI Alignment Forum.txt · 1MGKlfqDNCAGyiJffvvnbrz47iAXiq0vQ · 12 KB · txt
-- [ ] es · Alignment Forum / AI Safety and Neighboring Communities﹕ A Quick-Start Guide, as of Summer 2022 - AI Alignment Forum.txt · 1U4Or9A-Gdlt9fL0PPAwk7AIBduo8OHVu · 12 KB · txt
-- [ ] es · Alignment Forum / Appendix﹕ How to run a successful Hamming circle - AI Alignment Forum.txt · 19jtpHRWkEEOTQOr74fiAfAKwWs_fXS3- · 12 KB · txt
-- [ ] es · Alignment Forum / Anatomy of a Gear - AI Alignment Forum.txt · 1jzxA64FdjauzY4QbNHzhzqwbLVNJCRQn · 12 KB · txt
+- [x] es · Alignment Forum / A first look at the hard problem of corrigibility - AI Alignment Forum.txt · 1MGKlfqDNCAGyiJffvvnbrz47iAXiq0vQ · 12 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A first look at the hard problem of corrigibility - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / AI Safety and Neighboring Communities﹕ A Quick-Start Guide, as of Summer 2022 - AI Alignment Forum.txt · 1U4Or9A-Gdlt9fL0PPAwk7AIBduo8OHVu · 12 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/AI Safety and Neighboring Communities﹕ A Quick-Start Guide, as of Summer 2022 - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Appendix﹕ How to run a successful Hamming circle - AI Alignment Forum.txt · 19jtpHRWkEEOTQOr74fiAfAKwWs_fXS3- · 12 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Appendix﹕ How to run a successful Hamming circle - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Anatomy of a Gear - AI Alignment Forum.txt · 1jzxA64FdjauzY4QbNHzhzqwbLVNJCRQn · 12 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Anatomy of a Gear - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / A naive alignment strategy and optimism about generalization - AI Alignment Forum.txt · 1b7K-nYmX2nf9uAQFlhsWFgD13xS39Nnv · 12 KB · txt
 - [ ] es · Alignment Forum / If I were a well-intentioned AI... I﹕ Image classifier - AI Alignment Forum.txt · 104LqZGFGPVSSh5D9mXiFFy4eH3XSWciU · 12 KB · txt
-- [ ] es · Alignment Forum / Updated Deference is not a strong argument against the utility uncertainty approach to alignment - AI Alignment Forum.txt · 1dQNfGtmhauOIurszokuYotpU_OKhwqvp · 12 KB · txt
+- [x] es · Alignment Forum / Updated Deference is not a strong argument against the utility uncertainty approach to alignment - AI Alignment Forum.txt · 1dQNfGtmhauOIurszokuYotpU_OKhwqvp · 12 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Updated Deference is not a strong argument against the utility uncertainty approach to alignment - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / Learning a concept using only positive examples - AI Alignment Forum.txt · 1zdD5sZPQ_1EM5Q1ayizKkCefjsTZR-_I · 13 KB · txt
 - [ ] es · Alignment Forum / Why we need a _theory_ of human values - AI Alignment Forum.txt · 1KFjpHtjucEYAxyJ9X9V3x92K6D7C14eZ · 13 KB · txt
-- [ ] es · Alignment Forum / Procedurally evaluating factual accuracy﹕ a request for research - AI Alignment Forum.txt · 11a_dLCqooRjeJ-R-k4DS1UPBO90Vj-T- · 13 KB · txt
-- [ ] es · Alignment Forum / Wireless is a trap - AI Alignment Forum.txt · 1pODwVliF-JOwg5PftZnakncKVaqGj7vd · 13 KB · txt
-- [ ] es · Alignment Forum / Failure modes in a shard theory alignment plan - AI Alignment Forum.txt · 1AulNkWVx9yuosjUdl5ruESCcd7us2y3J · 13 KB · txt
-- [ ] es · Alignment Forum / BASALT﹕ A Benchmark for Learning from Human Feedback - AI Alignment Forum.txt · 1AjNmUiuoB47WCgkU348687-n5rExSUvK · 13 KB · txt
-- [ ] es · Alignment Forum / Player vs. Character﹕ A Two-Level Model of Ethics - AI Alignment Forum.txt · 16t9wYUYe1cNaEsKUklOPMrX-jKNOfvNn · 14 KB · txt
+- [x] es · Alignment Forum / Procedurally evaluating factual accuracy﹕ a request for research - AI Alignment Forum.txt · 11a_dLCqooRjeJ-R-k4DS1UPBO90Vj-T- · 13 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Procedurally evaluating factual accuracy﹕ a request for research - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Wireless is a trap - AI Alignment Forum.txt · 1pODwVliF-JOwg5PftZnakncKVaqGj7vd · 13 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Wireless is a trap - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Failure modes in a shard theory alignment plan - AI Alignment Forum.txt · 1AulNkWVx9yuosjUdl5ruESCcd7us2y3J · 13 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Failure modes in a shard theory alignment plan - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / BASALT﹕ A Benchmark for Learning from Human Feedback - AI Alignment Forum.txt · 1AjNmUiuoB47WCgkU348687-n5rExSUvK · 13 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/BASALT﹕ A Benchmark for Learning from Human Feedback - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Player vs. Character﹕ A Two-Level Model of Ethics - AI Alignment Forum.txt · 16t9wYUYe1cNaEsKUklOPMrX-jKNOfvNn · 14 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Player vs. Character﹕ A Two-Level Model of Ethics - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / A Summary Of Anthropic_s First Paper - AI Alignment Forum.txt · 196dn7BLG6FyFYBie7DVuHfD9bXLk2e7H · 14 KB · txt
-- [ ] es · Alignment Forum / Swimming Upstream﹕ A Case Study in Instrumental Rationality - AI Alignment Forum.txt · 18Yz9MS3ddVQuVvwP5iodpSv7VS7UaCR3 · 14 KB · txt
+- [x] es · Alignment Forum / Swimming Upstream﹕ A Case Study in Instrumental Rationality - AI Alignment Forum.txt · 18Yz9MS3ddVQuVvwP5iodpSv7VS7UaCR3 · 14 KB · txt · es done 2026-11-07 (3/3 batches, `Español/archive/Swimming Upstream﹕ A Case Study in Instrumental Rationality - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / Thoughts from a Two Boxer - AI Alignment Forum.txt · 1USMvB4GFZPmkpJRJoW4pXlo1aLje7gGR · 14 KB · txt
 - [ ] es · Alignment Forum / Appendix﹕ how a subagent could get powerful - AI Alignment Forum.txt · 1ZnB341sNZadQ6XuTz8UImduXu886dNp1 · 14 KB · txt
 - [ ] es · Alignment Forum / A Data limited future - AI Alignment Forum.txt · 1X4zOFIS0sxG2zm31-JMknWVp8yJ757I_ · 14 KB · txt
