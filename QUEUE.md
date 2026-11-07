@@ -2453,7 +2453,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · chai / citation.cfm_id=3331715.txt · 1rgBPJLS2icpiAYUoqQ7B0CpKvddW51wp · 16 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/citation.cfm_id=3331715.txt`)
 - [x] es · chai / thompson2022complex.txt · 1sZG_HF6A1eTr0AlFUhtiY9J6TLi3YHll · 18 KB · txt · es done 2026-11-07 (3/3 batches, `Español/archive/thompson2022complex.txt`)
 - [x] es · chai / mohan-why19.txt · 1Noe_OFffknJkDMHyfdq8YyvUPGICdwkK · 19 KB · txt · es done 2026-11-07 (3/3 batches, `Español/archive/mohan-why19.txt`)
-- [ ] es · chai / ftc_final.txt · 1bdk-qFeJFkXuE5wob8pi3yr5_3n8Jivg · 20 KB · txt
+- [x] es · chai / ftc_final.txt · 1bdk-qFeJFkXuE5wob8pi3yr5_3n8Jivg · 20 KB · txt · es done 2026-11-07 (3/3 batches, `Español/archive/ftc_final.txt`)
 - [x] es · chai / marjieh2022predicting.txt · 1wEpjLU7K28K1KH3g1zRHjcQqYF46R_jI · 29 KB · txt · es done 2026-11-07 (4/4 batches, `Español/archive/marjieh2022predicting.txt`)
 - [x] es · chai / devraj_dynamics.txt · 1luKVSVpbflmxGyk0M8q3n59NYaasn9-x · 29 KB · txt · es done 2026-11-07 (4/4 batches, `Español/archive/devraj_dynamics.txt`)
 - [x] es · chai / Accelerating_Metacognitive_RL-CameraReady.txt · 1SV3CCJ-4yLqiy2YpVyHRqibwyWgFi9yE · 33 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/Accelerating_Metacognitive_RL-CameraReady.txt`)
@@ -2478,18 +2478,18 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · chai / pdf_id=c7hpFp_eRCo.txt · 1g7bdj786ohYPh2GnZBISXa463rv5Zml0 · 49 KB · txt · es done 2026-11-07 (6/6 batches, `Español/archive/pdf_id=c7hpFp_eRCo.txt`)
 - [x] es · chai / zheng20b.txt · 1GXIaHipqKSvlyV8gRyYmp0xJLSx9bC3S · 49 KB · txt · es done 2026-11-07 (6/6 batches, `Español/archive/zheng20b.txt`)
 - [x] es · chai / nvs_aaai22.txt · 1a7kS9fc-P9E6RbBAQ47NsXT7hQE2Pvmg · 49 KB · txt · es done 2026-11-07 (6/6 batches, `Español/archive/nvs_aaai22.txt`)
-- [ ] es · chai / vms_aaai21.txt · 1i7Ffbu3Ad98wMPcw469HUGcZoLJlg89D · 50 KB · txt
+- [x] es · chai / vms_aaai21.txt · 1i7Ffbu3Ad98wMPcw469HUGcZoLJlg89D · 50 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/vms_aaai21.txt`)
 - [x] es · chai / 0e915db6326b6fb6a3c56546980a8c93-Paper.txt · 12oyKYUGpWcJBqbcSnZTLIaw4V_zKPJ1T · 52 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/0e915db6326b6fb6a3c56546980a8c93-Paper.txt`)
 - [x] es · chai / s13428-019-01201-9.txt · 1l08mcqIP9nt0K1IW6pEhcSc-I3qerWor · 52 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/s13428-019-01201-9.txt`)
 - [x] es · chai / yamakoshiprobing.txt · 1Q8iPIBTDaD9-BdGkQk1Jnj3Qub_w9TYm · 53 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/yamakoshiprobing.txt`)
-- [ ] es · chai / iccv19-brm.txt · 1si5eiC3hy7ZLwfr_xeAIBbZsXw2DMlYo · 53 KB · txt
+- [x] es · chai / iccv19-brm.txt · 1si5eiC3hy7ZLwfr_xeAIBbZsXw2DMlYo · 53 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/iccv19-brm.txt`)
 - [x] es · chai / pdf_id=gT6j4_tskUt.txt · 18fZqFw1kW9mhHorJM96ZQLOviobVVAbd · 54 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/pdf_id=gT6j4_tskUt.txt`)
 - [x] es · chai / petersondeepmodels22.txt · 1U_NMwXhUCSGTIgrjlO3r72lX2kxIEm0C · 56 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/petersondeepmodels22.txt`)
-- [ ] es · chai / 2205.07395.txt · 1ky66OYqvw88f0wEznmQdXnS6ZEmUgB4m · 57 KB · txt
+- [x] es · chai / 2205.07395.txt · 1ky66OYqvw88f0wEznmQdXnS6ZEmUgB4m · 57 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/2205.07395.txt`)
 - [x] es · chai / 1903.12261.txt · 13f02ix3-Qx2AKyu9Rq2jc7Lkh_oqKdr_ · 58 KB · txt · es done 2026-11-07 (8/8 batches, `Español/archive/1903.12261.txt`)
 - [x] es · chai / 2012.10800.txt · 1AtrOHZJFfVzcS-RGYd8ys4Ondize2Rfm · 58 KB · txt · es done 2026-11-07 (8/8 batches, `Español/archive/2012.10800.txt`)
 - [x] es · chai / 94130ea17023c4837f0dcdda95034b65-Paper.txt · 1bpyYaJL3AsePA_8URn5WYXEkkAfD8vHP · 60 KB · txt · es done 2026-11-07 (8/8 batches, `Español/archive/94130ea17023c4837f0dcdda95034b65-Paper.txt`)
-- [ ] es · chai / 2003.06417.txt · 1j9s3itDN22nF-jiubrwRA9BcBWWKrPhO · 60 KB · txt
+- [x] es · chai / 2003.06417.txt · 1j9s3itDN22nF-jiubrwRA9BcBWWKrPhO · 60 KB · txt · es done 2026-11-07 (8/8 batches, `Español/archive/2003.06417.txt`)
 - [ ] es · chai / 1812.04606.txt · 1rNVfjiQbVluSaLtmygfeYUTtNFZ7An4r · 64 KB · txt
 - [ ] es · chai / 2006.16241.txt · 1HnLj0IxQuJDO_QNUcs0Ex1BU4982Le7A · 64 KB · txt
 - [ ] es · chai / 2103.03386.txt · 1o1DhgJiMIFcj3WUscoYJx9jtesMLg3WA · 65 KB · txt
@@ -2607,7 +2607,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Alignment Forum / A primer on provability logic - AI Alignment Forum.txt · 1rRISr_viJvOGUT2o2PEpTsXC1P5fHBzT · 11 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A primer on provability logic - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / Easy guide for running a local Rationality meetup - AI Alignment Forum.txt · 16JJZYnWcAbHzMrYzY6QuE3C0NgT1-BnW · 11 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Easy guide for running a local Rationality meetup - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A Possible Resolution To Spurious Counterfactuals - AI Alignment Forum.txt · 11tFWZxW_-NRgvuFVzL7VRbLHMtuFlD8M · 11 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A Possible Resolution To Spurious Counterfactuals - AI Alignment Forum.txt`)
-- [ ] es · Alignment Forum / Counterfactuals are an Answer, Not a Question - AI Alignment Forum.txt · 1T8Gyqdvp1jSRgOCxotulXaStg2LrA9fd · 12 KB · txt
+- [x] es · Alignment Forum / Counterfactuals are an Answer, Not a Question - AI Alignment Forum.txt · 1T8Gyqdvp1jSRgOCxotulXaStg2LrA9fd · 12 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Counterfactuals are an Answer, Not a Question - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A first look at the hard problem of corrigibility - AI Alignment Forum.txt · 1MGKlfqDNCAGyiJffvvnbrz47iAXiq0vQ · 12 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A first look at the hard problem of corrigibility - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / AI Safety and Neighboring Communities﹕ A Quick-Start Guide, as of Summer 2022 - AI Alignment Forum.txt · 1U4Or9A-Gdlt9fL0PPAwk7AIBduo8OHVu · 12 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/AI Safety and Neighboring Communities﹕ A Quick-Start Guide, as of Summer 2022 - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / Appendix﹕ How to run a successful Hamming circle - AI Alignment Forum.txt · 19jtpHRWkEEOTQOr74fiAfAKwWs_fXS3- · 12 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Appendix﹕ How to run a successful Hamming circle - AI Alignment Forum.txt`)
