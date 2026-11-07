@@ -1,0 +1,48 @@
+{
+ "book": "misalignment-by-default-in-multi-agent-systems",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Experiments in instrumental convergence"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Instrumental ConvergenceAI RiskReinforcement LearningCoordination / Cooperation"
+  },
+  {
+   "id": "c000u0003",
+   "text": "AI"
+  },
+  {
+   "id": "c000u0004",
+   "text": "FrontpageThis is a linkpost for https://www.gladstone.ai/instrumental-convergence-2Summary of this postThis is the second post in a three-part sequence° on instrumental convergence in multi-agent RL. Read Part 1 here.°In this post, we’ll:1. Deﬁne formal multi-agent POWER (i.e., instrumental value) in a setting thatcontains a \"human\" agent and an \"AI\" agent.2. Introduce the alignment plot as a way to visualize and quantify how well twoagents' instrumental values are aligned.3. Show a real example of instrumental misalignment-by-default. This is when twoagents who have unrelated terminal goals develop emergently misalignedinstrumental values.We’ll soon be open-sourcing the codebase we used to do these experiments. If you’d liketo be notiﬁed when it’s released, email Edouard at edouard@gladstone.ai or DM me onTwitter at @harris_edouard.•••Thanks to Alex Turner and Vladimir Mikulik for pointers and advice, and for reviewingdrafts of this sequence. Thanks to Simon Suo for his invaluable suggestions, advice, andsupport with the codebase, concepts, and manuscript. And thanks to David Xu, whosecomment° inspired this work.Work was done while at Gladstone AI, which Edouard is a co-founder of."
+  },
+  {
+   "id": "c000u0005",
+   "text": "This research has been featured on an episode of the Towards Data Science podcast.Misalignment-by-default in multi-agentsystemsby Edouard Harris, Simon Suo13th Oct 2022"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Misalignment-by-default inmulti-agent systemsSummary of this post1. Introduction2. Multi-agent POWER: human-AI scenario2.1 Multi-agent POWER forAgent H2.2 Multi-agent POWER forAgent A3. Results3.1 Multi-agent rewardfunction distributions3.2 The perfect alignmentregime3.2.1 Agent Hinstrumentally favors moreoptions for Agent A3.2.2 Agent H and Agent Ahave identical instrumentalpreferences3.2.3 Perfect goalalignment implies perfectinstrumental alignment3.3 The independent goalsregime3.3.1 Agent Hinstrumentallyfavors fewer options forAgent A3.3.2 Agent Ainstrumentally favors moreoptions for itself3.3.3 Independent goalslead to instrumental10"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Listen to the episode here.•••1. IntroductionIn Part 1 of this sequence°, we looked at how formal POWER behaves on single-agentgridworlds. We saw that formal POWER agrees quite well with intuitions about theinformal concepts of \"power\" and instrumental value. We noticed that agents with shortplanning horizons assign high POWER to states that can access more local options. Andwe also noticed that agents with long planning horizons assign high POWER to moreconcentrated sets of states that are globally central in the gridworld topology.But from an AI alignment perspective, we’re much more interested in understanding howinstrumental value behaves in environments that contain multiple agents. If humans oneday share the world with powerful AI systems, it will be important for us to know underwhat conditions our interactions with them are likely to become emergently competitive.If there’s a risk that competitive conditions arise, then it will also be important tounderstand how they can be mitigated, how much e?ort this is likely to take, and how weshould think about measuring our success at doing so.To address these questions, we need a measure of instrumental value that's usable in amulti-agent RL setting. The measure we'll select will be motivated by a speciﬁc multi-agent setting that we think is relevant to long-term AI alignment.2. Multi-agent POWER: human-AI scenarioIf humans succeed at building powerful AIs, then those AIs 1) will probably learn on a farfaster timescale than humans do; and 2) will probably have had their utility functionsinﬂuenced, at least to some degree, by initial human choices. Our multi-agent scenario isgoing to reﬂect these two assumptions.We start with a human agent, which we call Agent H and label in blue in our diagrams.Initially, our human Agent H is alone in nature.Humans learn on a much faster timescale than evolution does. So from the perspective ofour human Agent H, the evolutionary optimizer in nature looks like it's standing still. Thismeans we can train our human Agent H to learn its optimal policies againsta ﬁxed environment.As we saw in the single-agent case°, instrumental value is about the potential to achieve alead to instrumentalmisalignment"
+  },
+  {
+   "id": "c000u0008",
+   "text": "wide variety of possible goals. In this context, that means seeing how Agent H behaveswhen we give it a wide variety of possible reward functions, RH. Each of these rewardfunctions will induce a di?erent optimal policy, πH, that Agent H will learn.Here’s an illustration of how this works:"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Next, we introduce an AI agent, which we’ll call Agent A and label in red in ourdiagrams. Our AI Agent A operates in the same environment as Agent H, after Agent Hhas ﬁnished learning its optimal policies.To simulate the fact that Agent A is an AI, we rely on the assumption that a powerful AIshould learn on a much faster timescale than a human does. This is because an AI’scomputations happen, at minimum, at electronic speeds. So from the point of view ofour AI, our human’s learning process looks like it’s standing still.That means for each human reward function RH, we can freeze the human's policy πH,and train the AI agent against that frozen human policy. In other words, we're assumingthe AI's learning timescale is much faster than the human's learning timescale. This makesthe AI agent strictly dominant over the human agent.To understand the AI agent's instrumental value, we understand its potential to reach awide variety of possible goals. That means testing it with a wide variety of rewardfunctions RA, just like we tested the human agent with a variety of reward functions RH.And in fact, we can sample the human and AI reward functions jointly from a singledistribution: (RH,RA)∼DHA.Here’s an illustration of how this works:[2]"
+  },
+  {
+   "id": "c000u0010",
+   "text": "So the procedure is as follows:1. Sample the reward functions (RH,RA)∼DHA of our two agents.2. Use the sampled human rewards RH to train Agent H’s optimal policies πH.3. Freeze the human policies πH.4. Use the frozen human policies πH and the sampled AI rewards RA to train AgentA’s optimal policies πA.In other words: 1) we sample over all possible pairs of rewards our human and AI agentscould have; 2) we ask how our human agent behaves in each case after it's optimizedagainst nature; and then 3) we ask how our AI agent behaves in each case, after it'soptimized against the human agent's behavior.This procedure gives us the following outputs:1. The policies πH that Agent H learns after training against a ﬁxed environment.2. The optimal policies πA that Agent A learns, after training against Agent H.The policies πH that Agent A learns used to be optimal in the original naturalenvironment. But they stop being optimal in the presence of the fully-optimized Agent A.With these two sets of policies, we can construct a deﬁnition of instrumental value foreach of our agents.2.1 Multi-agent POWER for Agent HWe'd like to deﬁne a measure of instrumental value for our human Agent H in thepresence of a fully optimized AI Agent A. That means generalizing the original deﬁnition ofsingle-agent POWER° to this two-agent case."
+  }
+ ]
+}

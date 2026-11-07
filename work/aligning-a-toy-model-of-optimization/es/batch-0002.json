@@ -1,0 +1,76 @@
+{
+ "book": "aligning-a-toy-model-of-optimization",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 2,
+ "units": [
+  {
+   "id": "c000u0015",
+   "text": "Most of this post seems to besimpliﬁed/streamlined versions of whatyou've written before.I mostly want to call attention to this similar-but-slightly-simpler problem of aligning Opt. Most ofthe content is pretty similar to what I've describedin the ML case, simpliﬁed partly as an expositionthing, and partly because everything is simpler forOpt. I want this problem statement to standrelatively independently since I think it can beworked on relatively independently (especially if itends up being an impossibility argument).\"training a sequence of agents\" is badbecause it might require multipleinvocations of Opt so it's not competitivewith an unaligned AI that uses Opt a smallconstant number of times?Yes.It could be OK if the number of bits increasedexponentially with each invocation (if an n bitpolicy is overseen by a bunch of copies of an n/2bit policy, then the total cost is 2x). I think it'smore likely you'l just avoid doing anything likeampliﬁcation.Can you explain more how iterated4y"
+  },
+  {
+   "id": "c000u0016",
+   "text": "ampliﬁcation exploits properties of localsearch?At each step of local search you have some currentpolicy and you are going to produce a new one(e.g. by taking a gradient descent step, or bygenerating a bunch of perturbations). You can usethe current policy to help deﬁne the objective forthe next one, rather than needing to make a wholeseparate call to Opt.Is this because (or one way to thinkabout it is) Opt corresponds to NP anditerated ampliﬁcation or debatecorrespond to something higher in thepolynomial hierarchy?Yes.You described Opt as returning theargmax for U using only n times morecompute than U, without any caveats.Surely this isn't actually possible becausein the worst case it does require 2n timesmore than U? So the only way to becompetitive with the Opt-basedbenchmark is to make use of Opt as ablack box?Yes.Why is it easier? (If you treat them bothas black boxes, the di-culty should bethe same?) Is it because we don't have totreat the slow naive version of Opt as ablack box that we have to make use of,and therefore there are more things wecan do to try to be competitive with it?Yes.Why wouldn't just be impossible? Is itbecause ML occupies a di,erent point onthe speed/capability Pareto frontier and itmight be easier to build an aligned AInear that point (compared to the pointthat the really slow AI occupies) ?Because of ML involving local search. It seemsunhappy because a single step of local search feelsvery similar to \"generate a bunch of options andsee which one is best,\" so it would be surprising if"
+  },
+  {
+   "id": "c000u0017",
+   "text": "see which one is best,\" so it would be surprising ifyou could align local search without being able toalign \"generate a bunch of options and see whichone is best.\" But it might be helpful that you aredoing a long sequence of steps."
+  },
+  {
+   "id": "c000u0018",
+   "text": "Wei Dai2"
+  },
+  {
+   "id": "c000u0019",
+   "text": "I want this problem statement to standrelatively independently since I think itcan be worked on relativelyindependently (especially if it ends upbeing an impossibility argument).That makes sense. Are you describing it as aproblem that you (or others you already have inmind such as people at OpenAI) will work on, orare you putting it out there for people looking fora problem to attack?At each step of local search you havesome current policy and you are goingto produce a new one (e.g. by taking agradient descent step, or by generatinga bunch of perturbations). You can usethe current policy to help deﬁne theobjective for the next one, rather thanneeding to make a whole separate callto Opt.So, something like, when training the next levelagent in IDA, you initialize the model parameterswith the current parameters rather than randomparameters?"
+  },
+  {
+   "id": "c000u0020",
+   "text": "Paul Christiano1"
+  },
+  {
+   "id": "c000u0021",
+   "text": "Are you describing it as a problemthat you (or others you already havein mind such as people at OpenAI)will work on, or are you putting it outthere for people looking for a problemto attack?I will work on it at least a little, I'm encouragingothers to think about it.So, something like, when training thenext level agent in IDA, you initializethe model parameters with the4y"
+  },
+  {
+   "id": "c000u0022",
+   "text": "4y"
+  },
+  {
+   "id": "c000u0023",
+   "text": "the model parameters with thecurrent parameters rather thanrandom parameters?You don't even need to explicitly maintainseparate levels of agent. You just always use thecurrent model to compute the rewards, and usethat reward function to compute a gradient andupdate."
+  },
+  {
+   "id": "c000u0024",
+   "text": "Wei Dai1"
+  },
+  {
+   "id": "c000u0025",
+   "text": "You don’t even need to explicitlymaintain separate levels of agent.You just always use the currentmodel to compute the rewards, anduse that reward function tocompute a gradient and update.You're using current model to performsubtasks of \"compute the reward for thecurrent task(s) being trained\" and thenupdating, and local optimization ensures theupdate will make the model better (or at leastno worse) at the task being trained, but howdo you know the update won't also make themodel worse at the subtasks of \"compute thereward for the current task(s) being trained\"?Is the answer something like, the current tasksbeing trained includes all previously trainedtasks? But even then, it's not clear that as youadd more tasks to the training set,performance on previously trained tasks won'tdegrade."
+  },
+  {
+   "id": "c000u0026",
+   "text": "Paul Christiano1"
+  },
+  {
+   "id": "c000u0027",
+   "text": "The idea is that \"the task being trained\" issomething like: 50% what you care about atthe object level, 50% the subtasks that occurin the evaluation process. The model maysometimes get worse at the evaluationprocess, or at the object level task, you arejust trying to optimize some weightedcombination.There are a bunch of distinct di-cultieshere. One is that the distribution of\"subtasks that occur in the evaluationprocess\" is nonstationary. Another is that weneed to set up the game so that doing bothevaluation and the object level task is not-much-harder than just doing the object level4y"
+  },
+  {
+   "id": "c000u0028",
+   "text": "4y"
+  },
+  {
+   "id": "c000u0029",
+   "text": "Rohin Shah3"
+  },
+  {
+   "id": "c000u0030",
+   "text": "much-harder than just doing the object leveltask."
+  },
+  {
+   "id": "c000u0031",
+   "text": "Planned summary:Current ML capabilities are centered around **localsearch**: we get a gradient (or an approximation toone, as with evolutionary algorithms), and take astep in that direction to ﬁnd a new model. Iteratedampliﬁcation takes advantage of this fact: rather thana sequence of gradient steps on a ﬁxed reward, wecan do a sequence of ampliﬁcation steps anddistillation gradient steps.However, we can consider an even simpler model ofML capabilities: function maximization. Given afunction from n-bit strings to real numbers, wemodel ML as allowing us to ﬁnd the input n-bit stringwith the maximum output value, in only O(n) time(rather than the O(2n) time that brute force searchwould take). If this were all we knew about MLcapabilities, could we still design an aligned,competitive version of it? While this is not the actualproblem we face, due to its simplicity it is moreamenable to theoretical analysis, and so is worththinking about.We could make an unaligned AI that maximizes someexplicit reward using only 2 calls to Opt: ﬁrst, useOpt to ﬁnd a good world model M that can predictthe dynamics and reward, and then use Opt to ﬁnd apolicy that does well when interacting with M. This isunaligned for all the usual reasons: most obviously, itwill try to seize control of the reward channel.An aligned version does need to use Opt, since that'sthe only way of turning a naively-exponential searchinto a linear one; without using Opt the resultingsystem won't be competitive. We can't justgeneralize iterated ampliﬁcation to this case, sinceiterated ampliﬁcation relies on a _sequence_ ofapplications of ML capabilities: this would lead to analigned AI that uses Opt many times, which will notbe competitive since the unaligned AI only requires 2calls to Opt.One possible approach is to design an AI with goodincentives (in the same way that iteratedampliﬁcation aims to approximate HCH) that3y"
+  }
+ ]
+}

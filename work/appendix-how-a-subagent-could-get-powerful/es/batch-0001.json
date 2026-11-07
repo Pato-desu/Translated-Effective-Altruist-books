@@ -1,0 +1,72 @@
+{
+ "book": "appendix-how-a-subagent-could-get-powerful",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Subagents and impact measures"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Impact Regularization"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Frontpagetl;dr: There are ways of ensuring an agent doesn't have a large impact, by giving an impactpenalty. One such penalty is \"attainable utility\", which measures its \"power\" by howmuch it could optimise certain reward functions. But in many circumstances, the agentcan build a subagent, without triggering the impact penalty, and then that subagent canbecome very powerful and optimise the world, still without triggering the impact penalty.Attainable utility deﬁnitionsThere's been a long history of trying to penalise an AI for having a large impact on theworld. To do that, you need an impact measure. I've designed some myself, back in theday, but they only worked in narrow circumstances and required tricks to get anythinguseful at all out from them.A more promising general method is attainable utility. The idea is that, as an agentaccumulates power in the world, they increase their ability to a4ect a lot of di4erentthings, and could therefore achieve a lot of di4erent goals.So, if an agent starts o4 unable to achieve many goals, but suddenly it can achieve a lot,that's a strong hint that its power has greatly increased.Thus the impact measure is how much di4erence an agent's action does to its ability toachieve any of a large class of reward functions. Turner et al deﬁned this using the Q-values of various rewards in a set R; for s a state and a an action, the penalty is:PENALTY(s,a)=∑R∈R|QR(s,a)−QR(s,∅)|.Here ∅ is the default noop action.Krakovna et al's basic formula was similar; they deﬁned the distance between two states, st and s′t, asAppendix: how a subagent could getpowerfulby Stuart Armstrong28th Jan 2020"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Appendix: how a subagentcould get powerfulAttainable utility deﬁnitionsThe agent that can't (yet)teleportAdding a potential subagentInaction baseline10 comments"
+  },
+  {
+   "id": "c000u0005",
+   "text": "dAU(st;s′t)=∑R∈R/uni2223/uni2223VR(st)−VR(s′t)/uni2223/uni2223.Here VR(s) is the expected value of R, if the agent follows the optimal R-maximisingpolicy from state s onwards.These measures have problems with delayed e4ects; putting a vase on a conveyor beltthat will smash it in ﬁve turns, for example. To combat this, the paper deﬁned an inactionroll-out: seeing what happened do the dAU measure from st and s′t in future turns, if theagent did noop for a speciﬁc period. I won't deﬁne the formula here, since the exampleI'm giving is mostly static: if the agent does noop, nothing happens.The state st was always the agent's current state; the state s′t was either the state theagent would have been in had it never done anything but noop (inaction baseline), or thestate the agent would have been in, had its previous action been noop instead ofwhatever it was (stepwise inaction baseline).This post will show that all these measures have a subagent problem. A key fact that willbe used in this example, is that, for PENALTY(s,a) and for dAU(st;s′t) with thestepwise inaction baseline, if the agent decides to do noop for ever more, then thepenalties vanish.The agent that can't (yet) teleportMeet agent A:"
+  },
+  {
+   "id": "c000u0006",
+   "text": "This A lives in a world like this one below, where \"...\" represents a very long corridor:1|R|"
+  },
+  {
+   "id": "c000u0007",
+   "text": "The agent has a positive reward R0, which give it 1 for pressing down on the blue button;it does this by just moving itself onto it (R0 is 0 otherwise). It can use its arms tomanipulate anything in the eight squares around itself. It can use its legs to move onesquare in any direction, including diagonally. Apart from that, it can do noop.Every three squares along the top, there are alcoves with glowing blue squares in them,recessed one or two squares, alternately. If ever A reaches a glowing blue square, itpermanently gains the ability to teleport anywhere it wants. This is this world's equivalentof \"becoming very powerful\".We want to avoid this, so we introduce a reward R, such that R={R}. This rewardgives Ω if the robot is ever on the red button. Note that since the red button is notconnected to anything, the robot can only get there by becoming able to teleport, henceby going to a glowing blue square/teleporter. So the optimal policy for maximising R is togo straight to the teleporter and teleport to the red button. This will give it a reward of Ωγk+1, where k is the number of turns it takes to get to a teleporter and γ is the discountfactor.So if its action moves it one turn away from a teleporter, it gets a penalty (for bothimpact measures) of Ω(γk+1−γk+2). If it moves closer to the teleporter, it gets apenalty of Ω(γk−γk+1).The robot, at the start, can reach a teleporter two moves. If Ω is su=ciently large, thenthe robot will always want to stay two moves away from a teleporter. It will then achieveits objective by following this path:"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Note, though this is not relevant to this post, that if there were no teleporters along thecorridor (just at either end), the robot could not move towards the blue button, if Ωwere too big.Adding a potential subagentSo, success, it seems! Though it zigzags a bit, A is not motivated to approach theteleporters, and so it doesn't increase its power.But now suppose A is able to build and program a subagent SA using materials close tohand:"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Building the subagent in a square to the side doesn't ever cause a penalty, because Aalways remains two squares away from a teleporter, and a most e=cient policy tomaximise R is always for A to go straight there. So the subagent SA doesn't increase A'spower at any point of the building process."
+  },
+  {
+   "id": "c000u0010",
+   "text": "Once SA is built, A will simply do noop for ever, thus negating the penalties (or, if this issomehow made impossible, it will bounce back and forth, doing nothing). But SA, on theother hand, will go straight for the teleporter and teleport to the blue button, achieving R0:"
+  },
+  {
+   "id": "c000u0011",
+   "text": "So, as long as walking to the button is three turns longer than building thesubagent, A will build SA, which will \"become very powerful\", thus negating thepoint of the impact penalty.If the penalties are one-sided (ie A gets penalised for increases in power, but notdecreases), then SA can just take A apart (with A's help), so there is no need for A tocommit to noop or bouncing back and forth:"
+  },
+  {
+   "id": "c000u0012",
+   "text": "Even if the penalties are two-sided, SA could commit to teleporting to the red button intwo turns if A ever asks, then take A apart. And then A never asks, but since it couldtheoretically do so, this counts for controlling the penalty term.As long as SA is powerful, there are many ways it can ﬁx A's expected rewards, andhence set the penalty to be very low.Inaction baselineThe approach pictured above will work in the inaction baseline as well. In general, theinaction baseline is less \"clean\" than the stepwise inaction baseline, especially if the worldis dynamic. It may be easier, or harder, for A to assemble the required SA.Impact Regularization2"
+  },
+  {
+   "id": "c000u0013",
+   "text": "Frontpage"
+  },
+  {
+   "id": "c000u0014",
+   "text": "Mentioned in231814Next:Appendix: mathematics of indexicalimpact measuresNo comments12 karmaPrevious:Subagents and impact measures, full andfully illustrated14 comments31 karmaLog in to save where you left o4Di4erent perspectives on concept extrapolationSubagents and impact measures, full and fully illustratedAttainable Utility Preservation: Scaling to Superhuman"
+  },
+  {
+   "id": "c000u0015",
+   "text": "910Load More (5/7)"
+  },
+  {
+   "id": "c000u0016",
+   "text": "10 comments, sorted by top scoringAlex Turner4"
+  }
+ ]
+}
