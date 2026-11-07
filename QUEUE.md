@@ -2290,11 +2290,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · allfed / ALLFED_20COVID-19_20Cascading_20Food_20System_20Risk_20Report.pdf.txt · 1Y5diZU7GRVwTAjQfuEHusANLV11Hfkht · 27 KB · txt · es done 2026-10-31 (4/4 batches, `Español/archive/ALLFED_20COVID-19_20Cascading_20Food_20System_20Risk_20Report.pdf.txt`)
 - [x] es · allfed / Davos-10-percent-submit.pdf.txt · 1rRfROb6VrHy21PgEGs5bjHL4JYD98uqR · 28 KB · txt · es done 2026-10-31 (4/4 batches, `Español/archive/Davos-10-percent-submit.pdf.txt`)
 - [x] es · allfed / needs_20other_20than_20food_20if_20industry_20is_20disabled_20final.pdf.txt · 10QszleQWS_jUd8X2JF4choV9PUpFI7h8 · 29 KB · txt · es done 2026-11-07 (4/4 batches, `Español/archive/needs_20other_20than_20food_20if_20industry_20is_20disabled_20final.pdf.txt`)
-- [ ] es · allfed / Feeding_Everyone_if_Industry_is_Disabled.pdf.txt · 1ZUkspTqoioTH2o7bcrvcxbFTxe9xtDaZ · 33 KB · txt
+- [x] es · allfed / Feeding_Everyone_if_Industry_is_Disabled.pdf.txt · 1ZUkspTqoioTH2o7bcrvcxbFTxe9xtDaZ · 33 KB · txt · es done 2026-11-07 (4/4 batches, `Español/archive/Feeding_Everyone_if_Industry_is_Disabled.pdf.txt`)
 - [x] es · allfed / bluefutures2023.pdf.txt · 1VzS_U4-5a6yMAyHqn_5WQc5BRMzI1kIN · 42 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/bluefutures2023.pdf.txt`)
 - [ ] es · allfed / Global_20distribution_20forests_20leaf_20protein.pdf.txt · 1-nKpCApGW8BknYMdWveSq6NQ-rH_ckaX · 43 KB · txt
 - [x] es · allfed / H2_20SCP_20space.pdf.txt · 17S75me4DDvm4oZF66iO0lri-nAdFNjd_ · 44 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/H2_20SCP_20space.pdf.txt`)
-- [ ] es · allfed / LPC_20yield_20NA.pdf.txt · 1VB1FXFwz__0L3NdPhQlOCCGT96tWjUmX · 45 KB · txt
+- [x] es · allfed / LPC_20yield_20NA.pdf.txt · 1VB1FXFwz__0L3NdPhQlOCCGT96tWjUmX · 45 KB · txt · es done 2026-11-07 (6/6 batches, `Español/archive/LPC_20yield_20NA.pdf.txt`)
 - [x] es · allfed / Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt · 1apRPFwRNLNrEzAfBDWF7kx-azDrLKyTn · 48 KB · txt · es done 2026-10-31 (6/6 batches, `Español/archive/Food_20without_20sun_20price_20and_20life_20saving_20potential.pdf.txt`)
 - [x] es · allfed / MES_20EAB_20space_20preprint.pdf.txt · 1mxiQ0x0pkm8A3_jZvWv_1_Vft0_9A_QH · 50 KB · txt · es done 2026-10-31 (8/8 batches, `Español/archive/MES_20EAB_20space_20preprint.pdf.txt`)
 - [x] es · allfed / agriculture-353686-vitamins-update.pdf.txt · 1vW0dsuTbd50jPbWKQAHxTlraDOgoN4P7 · 51 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/agriculture-353686-vitamins-update.pdf.txt`)
@@ -2447,47 +2447,47 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · chai / tu19a.txt · 1D10wKFZlpWcsLKJ3WiiHQhflcMRjmH2b · 6 KB · txt
 - [x] es · chai / 2022.06.08.495348v1.txt · 1Cfebbxtd-h19gPyfA5ix1NU_u8Sy_9Ge · 8 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/2022.06.08.495348v1.txt`)
 - [x] es · chai / recommendation-systems-transparency.txt · 1QTAIbM3RbzE7PC-Y3czVL7SowSFP11PA · 11 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/recommendation-systems-transparency.txt`)
-- [ ] es · chai / 3306618.3314275.txt · 1eEP8JBa45s9DzkNRXNXqoEGWoi-9DzSj · 12 KB · txt
+- [x] es · chai / 3306618.3314275.txt · 1eEP8JBa45s9DzkNRXNXqoEGWoi-9DzSj · 12 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/3306618.3314275.txt`)
 - [x] es · chai / 10.1007_2F978-3-030-33432-1.txt · 1hV4R78X44llpNY4BY2nqGnNsL7llLwx- · 13 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/10.1007_2F978-3-030-33432-1.txt`)
 - [x] es · chai / 3306618.3314294.txt · 11nZpTQqafZXL3QFHC8oP6xL7nkZqoqjk · 13 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/3306618.3314294.txt`)
 - [ ] es · chai / citation.cfm_id=3331715.txt · 1rgBPJLS2icpiAYUoqQ7B0CpKvddW51wp · 16 KB · txt
 - [ ] es · chai / thompson2022complex.txt · 1sZG_HF6A1eTr0AlFUhtiY9J6TLi3YHll · 18 KB · txt
-- [ ] es · chai / mohan-why19.txt · 1Noe_OFffknJkDMHyfdq8YyvUPGICdwkK · 19 KB · txt
+- [x] es · chai / mohan-why19.txt · 1Noe_OFffknJkDMHyfdq8YyvUPGICdwkK · 19 KB · txt · es done 2026-11-07 (3/3 batches, `Español/archive/mohan-why19.txt`)
 - [ ] es · chai / ftc_final.txt · 1bdk-qFeJFkXuE5wob8pi3yr5_3n8Jivg · 20 KB · txt
 - [ ] es · chai / marjieh2022predicting.txt · 1wEpjLU7K28K1KH3g1zRHjcQqYF46R_jI · 29 KB · txt
-- [ ] es · chai / devraj_dynamics.txt · 1luKVSVpbflmxGyk0M8q3n59NYaasn9-x · 29 KB · txt
-- [ ] es · chai / Accelerating_Metacognitive_RL-CameraReady.txt · 1SV3CCJ-4yLqiy2YpVyHRqibwyWgFi9yE · 33 KB · txt
+- [x] es · chai / devraj_dynamics.txt · 1luKVSVpbflmxGyk0M8q3n59NYaasn9-x · 29 KB · txt · es done 2026-11-07 (4/4 batches, `Español/archive/devraj_dynamics.txt`)
+- [x] es · chai / Accelerating_Metacognitive_RL-CameraReady.txt · 1SV3CCJ-4yLqiy2YpVyHRqibwyWgFi9yE · 33 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/Accelerating_Metacognitive_RL-CameraReady.txt`)
 - [x] es · chai / kumarusing.txt · 1BwB71xcygbgoEAkH_q4VmO3CGx0WgLWm · 33 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/kumarusing.txt`)
 - [x] es · chai / 2108.00366.txt · 1QEL8JZP8DGlkG1a3UCf-pdELx7I0nvN- · 33 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/2108.00366.txt`)
 - [x] es · chai / cogsciReichman.txt · 1GHC4MfkUwlWwf-JhcTW3C8tCafzRl0AS · 33 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/cogsciReichman.txt`)
 - [ ] es · chai / SSS19_Paper_Upload_198.txt · 1ZEcS_lwC4t171mp90oBh8S9SXcQ-yW1Z · 35 KB · txt
-- [ ] es · chai / liu18e.txt · 1vqNBWPTj_d1EUh7VP6J9x_Oq64jMYS6a · 38 KB · txt
+- [x] es · chai / liu18e.txt · 1vqNBWPTj_d1EUh7VP6J9x_Oq64jMYS6a · 38 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/liu18e.txt`)
 - [x] es · chai / 2004.06100.txt · 173xaapYv0vAIO-wR0L2TWJhbOf2NxId8 · 38 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/2004.06100.txt`)
-- [ ] es · chai / gates2022memory.txt · 1unVQGPaG7HNrI42WPFPCFvj4Q3iR-bwc · 39 KB · txt
+- [x] es · chai / gates2022memory.txt · 1unVQGPaG7HNrI42WPFPCFvj4Q3iR-bwc · 39 KB · txt · es done 2026-11-07 (5/5 batches, `Español/archive/gates2022memory.txt`)
 - [x] mapping-political-economy-reinforcement-learning-systems-case-autonomous-vehicles.txt · 17NTCeibxtMWvwDOjh2OXq3SMpMePX6yT · 42 KB · txt · chai · es done 2026-10-28 (6/6 batches, `Español/archive/mapping-political-economy-reinforcement-learning-systems-case-autonomous-vehicles.txt`; scraped web page, menus included)
 - [ ] es · chai / 2210.03109.txt · 1MbvEkekmD3S6rZvX1fIN30jGj3R_e6rI · 42 KB · txt
-- [ ] es · chai / 2006.02689.txt · 1VhgitDvElj430EQwv9hD-pf6yoatsOBV · 43 KB · txt
-- [ ] es · chai / 1912.02781.txt · 19zQ7zV3Q86SVN4Z_RYcocLPqe5Z-fyQj · 44 KB · txt
+- [x] es · chai / 2006.02689.txt · 1VhgitDvElj430EQwv9hD-pf6yoatsOBV · 43 KB · txt · es done 2026-11-07 (6/6 batches, `Español/archive/2006.02689.txt`)
+- [x] es · chai / 1912.02781.txt · 19zQ7zV3Q86SVN4Z_RYcocLPqe5Z-fyQj · 44 KB · txt · es done 2026-11-07 (6/6 batches, `Español/archive/1912.02781.txt`)
 - [ ] es · chai / lewry_intuitions.txt · 1Dr2k6dmWPGw-pVTxW-49c_cZfAI1ZBaL · 45 KB · txt
 - [ ] es · chai / 1802.05300.txt · 1ypRqy_K2d-4ZQQvOzlkon3PT847qnPSU · 45 KB · txt
 - [ ] es · chai / dubeyimportantcurious.txt · 1jlBum8mZ39GuZXmmZ0rYpkKcjACTsmlT · 45 KB · txt
-- [ ] es · chai / hendrycks19a.txt · 1HttAhMnV0VQhO-3i47y6mXuW2NApBtCk · 45 KB · txt
-- [ ] es · chai / 1906.12340.txt · 1YmNAPl5knxExgH3UiOtrKYQuFtM4KG-f · 48 KB · txt
+- [x] es · chai / hendrycks19a.txt · 1HttAhMnV0VQhO-3i47y6mXuW2NApBtCk · 45 KB · txt · es done 2026-11-07 (6/6 batches, `Español/archive/hendrycks19a.txt`)
+- [x] es · chai / 1906.12340.txt · 1YmNAPl5knxExgH3UiOtrKYQuFtM4KG-f · 48 KB · txt · es done 2026-11-07 (6/6 batches, `Español/archive/1906.12340.txt`)
 - [ ] es · chai / stooke20a.txt · 1ngztxHK3g-DaJQINKCOjBC9PkN7Xnd1w · 48 KB · txt
-- [ ] es · chai / 2006.02000.txt · 1GU4jJ9CHeXYU-DAu5TaUVUyGKXtbw6UF · 48 KB · txt
+- [x] es · chai / 2006.02000.txt · 1GU4jJ9CHeXYU-DAu5TaUVUyGKXtbw6UF · 48 KB · txt · es done 2026-11-07 (6/6 batches, `Español/archive/2006.02000.txt`)
 - [ ] es · chai / pdf_id=c7hpFp_eRCo.txt · 1g7bdj786ohYPh2GnZBISXa463rv5Zml0 · 49 KB · txt
 - [ ] es · chai / zheng20b.txt · 1GXIaHipqKSvlyV8gRyYmp0xJLSx9bC3S · 49 KB · txt
 - [ ] es · chai / nvs_aaai22.txt · 1a7kS9fc-P9E6RbBAQ47NsXT7hQE2Pvmg · 49 KB · txt
 - [ ] es · chai / vms_aaai21.txt · 1i7Ffbu3Ad98wMPcw469HUGcZoLJlg89D · 50 KB · txt
-- [ ] es · chai / 0e915db6326b6fb6a3c56546980a8c93-Paper.txt · 12oyKYUGpWcJBqbcSnZTLIaw4V_zKPJ1T · 52 KB · txt
-- [ ] es · chai / s13428-019-01201-9.txt · 1l08mcqIP9nt0K1IW6pEhcSc-I3qerWor · 52 KB · txt
+- [x] es · chai / 0e915db6326b6fb6a3c56546980a8c93-Paper.txt · 12oyKYUGpWcJBqbcSnZTLIaw4V_zKPJ1T · 52 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/0e915db6326b6fb6a3c56546980a8c93-Paper.txt`)
+- [x] es · chai / s13428-019-01201-9.txt · 1l08mcqIP9nt0K1IW6pEhcSc-I3qerWor · 52 KB · txt · es done 2026-11-07 (7/7 batches, `Español/archive/s13428-019-01201-9.txt`)
 - [ ] es · chai / yamakoshiprobing.txt · 1Q8iPIBTDaD9-BdGkQk1Jnj3Qub_w9TYm · 53 KB · txt
 - [ ] es · chai / iccv19-brm.txt · 1si5eiC3hy7ZLwfr_xeAIBbZsXw2DMlYo · 53 KB · txt
 - [ ] es · chai / pdf_id=gT6j4_tskUt.txt · 18fZqFw1kW9mhHorJM96ZQLOviobVVAbd · 54 KB · txt
 - [ ] es · chai / petersondeepmodels22.txt · 1U_NMwXhUCSGTIgrjlO3r72lX2kxIEm0C · 56 KB · txt
 - [ ] es · chai / 2205.07395.txt · 1ky66OYqvw88f0wEznmQdXnS6ZEmUgB4m · 57 KB · txt
 - [ ] es · chai / 1903.12261.txt · 13f02ix3-Qx2AKyu9Rq2jc7Lkh_oqKdr_ · 58 KB · txt
-- [ ] es · chai / 2012.10800.txt · 1AtrOHZJFfVzcS-RGYd8ys4Ondize2Rfm · 58 KB · txt
+- [x] es · chai / 2012.10800.txt · 1AtrOHZJFfVzcS-RGYd8ys4Ondize2Rfm · 58 KB · txt · es done 2026-11-07 (8/8 batches, `Español/archive/2012.10800.txt`)
 - [ ] es · chai / 94130ea17023c4837f0dcdda95034b65-Paper.txt · 1bpyYaJL3AsePA_8URn5WYXEkkAfD8vHP · 60 KB · txt
 - [ ] es · chai / 2003.06417.txt · 1j9s3itDN22nF-jiubrwRA9BcBWWKrPhO · 60 KB · txt
 - [ ] es · chai / 1812.04606.txt · 1rNVfjiQbVluSaLtmygfeYUTtNFZ7An4r · 64 KB · txt
@@ -2602,7 +2602,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Alignment Forum / A shift in arguments for AI risk - AI Alignment Forum.txt · 1FAf3rim1iCp1ImSYg3GTcnTgGlUmmcVl · 10 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A shift in arguments for AI risk - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A simple example of conditional orthogonality in finite factored sets - AI Alignment Forum.txt · 14LFA2HIAuYYvao8qtsA_jmzsEH6xV8W1 · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/archive/A simple example of conditional orthogonality in finite factored sets - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / Corrigible but misaligned﹕ a superintelligent messiah - AI Alignment Forum.txt · 1T87903O00M_efbQiTZ3PEp8pzSyWFF8x · 11 KB · txt
-- [ ] es · Alignment Forum / A measure-theoretic generalization of logical induction - AI Alignment Forum.txt · 18spo985EjhhPRgyd-lx6DzJKE7MqBgx1 · 11 KB · txt
+- [x] es · Alignment Forum / A measure-theoretic generalization of logical induction - AI Alignment Forum.txt · 18spo985EjhhPRgyd-lx6DzJKE7MqBgx1 · 11 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A measure-theoretic generalization of logical induction - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / Towards a New Decision Theory - AI Alignment Forum.txt · 1va1yEHMo6rTPjmU8xEEd1ot-JhyRP7OV · 11 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Towards a New Decision Theory - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A primer on provability logic - AI Alignment Forum.txt · 1rRISr_viJvOGUT2o2PEpTsXC1P5fHBzT · 11 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A primer on provability logic - AI Alignment Forum.txt`)
 - [ ] es · Alignment Forum / Easy guide for running a local Rationality meetup - AI Alignment Forum.txt · 16JJZYnWcAbHzMrYzY6QuE3C0NgT1-BnW · 11 KB · txt
