@@ -1718,3 +1718,14 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **1688259795_introduction** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259795_introduction.txt) · [Inglés TXT](English%2C%20Original/archive/1688259795_introduction.txt) |
 | **transcripts 1688148062_** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/transcripts%201688148062_.txt) · [Inglés TXT](English%2C%20Original/archive/transcripts%201688148062_.txt) |
 | **1688259767_erwan** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259767_erwan.txt) · [Inglés TXT](English%2C%20Original/archive/1688259767_erwan.txt) |
+| **transcripts 1688148099_** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/transcripts%201688148099_.txt) · [Inglés TXT](English%2C%20Original/archive/transcripts%201688148099_.txt) |
+| **1688259790_toke** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259790_toke.txt) · [Inglés TXT](English%2C%20Original/archive/1688259790_toke.txt) |
+| **transcripts 1688148025_** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/transcripts%201688148025_.txt) · [Inglés TXT](English%2C%20Original/archive/transcripts%201688148025_.txt) |
+| **rs203transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs203transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs203transcript.txt) |
+| **rs173transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs173transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs173transcript.txt) |
+| **rs169transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs169transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs169transcript.txt) |
+| **rs215transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs215transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs215transcript.txt) |
+| **rs134transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs134transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs134transcript.txt) |
+| **rs201transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs201transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs201transcript.txt) |
+| **rs133transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs133transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs133transcript.txt) |
+| **rs206transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs206transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs206transcript.txt) |
