@@ -1729,3 +1729,38 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **rs201transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs201transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs201transcript.txt) |
 | **rs133transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs133transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs133transcript.txt) |
 | **rs206transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs206transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs206transcript.txt) |
+| **rs164transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs164transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs164transcript.txt) |
+| **1688259766_robichaud** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259766_robichaud.txt) · [Inglés TXT](English%2C%20Original/archive/1688259766_robichaud.txt) |
+| **1688259780_matt** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259780_matt.txt) · [Inglés TXT](English%2C%20Original/archive/1688259780_matt.txt) |
+| **1688259794_tobias** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259794_tobias.txt) · [Inglés TXT](English%2C%20Original/archive/1688259794_tobias.txt) |
+| **1688259780_armond** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259780_armond.txt) · [Inglés TXT](English%2C%20Original/archive/1688259780_armond.txt) |
+| **1688259777_christoph** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259777_christoph.txt) · [Inglés TXT](English%2C%20Original/archive/1688259777_christoph.txt) |
+| **1688259777_gillian** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259777_gillian.txt) · [Inglés TXT](English%2C%20Original/archive/1688259777_gillian.txt) |
+| **1688259776_mike** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259776_mike.txt) · [Inglés TXT](English%2C%20Original/archive/1688259776_mike.txt) |
+| **1688259778_bryan** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259778_bryan.txt) · [Inglés TXT](English%2C%20Original/archive/1688259778_bryan.txt) |
+| **1688259779_sachs** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259779_sachs.txt) · [Inglés TXT](English%2C%20Original/archive/1688259779_sachs.txt) |
+| **1688259792_diane** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259792_diane.txt) · [Inglés TXT](English%2C%20Original/archive/1688259792_diane.txt) |
+| **transcripts 1688148042_** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/transcripts%201688148042_.txt) · [Inglés TXT](English%2C%20Original/archive/transcripts%201688148042_.txt) |
+| **1688259789_sanjay** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259789_sanjay.txt) · [Inglés TXT](English%2C%20Original/archive/1688259789_sanjay.txt) |
+| **1688259793_kent** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259793_kent.txt) · [Inglés TXT](English%2C%20Original/archive/1688259793_kent.txt) |
+| **1688259793_vasilis** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259793_vasilis.txt) · [Inglés TXT](English%2C%20Original/archive/1688259793_vasilis.txt) |
+| **1688259786_ace** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259786_ace.txt) · [Inglés TXT](English%2C%20Original/archive/1688259786_ace.txt) |
+| **1688259789_carolina** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259789_carolina.txt) · [Inglés TXT](English%2C%20Original/archive/1688259789_carolina.txt) |
+| **1688259792_dan** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259792_dan.txt) · [Inglés TXT](English%2C%20Original/archive/1688259792_dan.txt) |
+| **1688259785_sebastian** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259785_sebastian.txt) · [Inglés TXT](English%2C%20Original/archive/1688259785_sebastian.txt) |
+| **1688259787_sriya** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259787_sriya.txt) · [Inglés TXT](English%2C%20Original/archive/1688259787_sriya.txt) |
+| **1688259784_julia** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259784_julia.txt) · [Inglés TXT](English%2C%20Original/archive/1688259784_julia.txt) |
+| **transcripts 1688148079_** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/transcripts%201688148079_.txt) · [Inglés TXT](English%2C%20Original/archive/transcripts%201688148079_.txt) |
+| **1688259785_marcus** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259785_marcus.txt) · [Inglés TXT](English%2C%20Original/archive/1688259785_marcus.txt) |
+| **1688259790_eve** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259790_eve.txt) · [Inglés TXT](English%2C%20Original/archive/1688259790_eve.txt) |
+| **1688259791_neel** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259791_neel.txt) · [Inglés TXT](English%2C%20Original/archive/1688259791_neel.txt) |
+| **1688259788_jessie** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259788_jessie.txt) · [Inglés TXT](English%2C%20Original/archive/1688259788_jessie.txt) |
+| **1688259765_miller** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259765_miller.txt) · [Inglés TXT](English%2C%20Original/archive/1688259765_miller.txt) |
+| **1688259782_anna** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259782_anna.txt) · [Inglés TXT](English%2C%20Original/archive/1688259782_anna.txt) |
+| **transcripts 1688148060_** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/transcripts%201688148060_.txt) · [Inglés TXT](English%2C%20Original/archive/transcripts%201688148060_.txt) |
+| **1688259786_bruce** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259786_bruce.txt) · [Inglés TXT](English%2C%20Original/archive/1688259786_bruce.txt) |
+| **1688259791_george** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259791_george.txt) · [Inglés TXT](English%2C%20Original/archive/1688259791_george.txt) |
+| **1688259793_tads** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259793_tads.txt) · [Inglés TXT](English%2C%20Original/archive/1688259793_tads.txt) |
+| **1688259794_victoria** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259794_victoria.txt) · [Inglés TXT](English%2C%20Original/archive/1688259794_victoria.txt) |
+| **1688259779_anders** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/1688259779_anders.txt) · [Inglés TXT](English%2C%20Original/archive/1688259779_anders.txt) |
+| **rs198transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs198transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs198transcript.txt) |
