@@ -1765,3 +1765,17 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **1688259794_victoria** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/1688259794_victoria.txt) · [English TXT](English%2C%20Original/archive/1688259794_victoria.txt) |
 | **1688259779_anders** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/1688259779_anders.txt) · [English TXT](English%2C%20Original/archive/1688259779_anders.txt) |
 | **rs198transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs198transcript.txt) · [English TXT](English%2C%20Original/archive/rs198transcript.txt) |
+| **rs170transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs170transcript.txt) · [English TXT](English%2C%20Original/archive/rs170transcript.txt) |
+| **rs211transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs211transcript.txt) · [English TXT](English%2C%20Original/archive/rs211transcript.txt) |
+| **rs177transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs177transcript.txt) · [English TXT](English%2C%20Original/archive/rs177transcript.txt) |
+| **rs179transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs179transcript.txt) · [English TXT](English%2C%20Original/archive/rs179transcript.txt) |
+| **rs174transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs174transcript.txt) · [English TXT](English%2C%20Original/archive/rs174transcript.txt) |
+| **1688259783_eva** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/1688259783_eva.txt) · [English TXT](English%2C%20Original/archive/1688259783_eva.txt) |
+| **rs149transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs149transcript.txt) · [English TXT](English%2C%20Original/archive/rs149transcript.txt) |
+| **rs171transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs171transcript.txt) · [English TXT](English%2C%20Original/archive/rs171transcript.txt) |
+| **rs199transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs199transcript.txt) · [English TXT](English%2C%20Original/archive/rs199transcript.txt) |
+| **rs172transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs172transcript.txt) · [English TXT](English%2C%20Original/archive/rs172transcript.txt) |
+| **rs166transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs166transcript.txt) · [English TXT](English%2C%20Original/archive/rs166transcript.txt) |
+| **rs150transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs150transcript.txt) · [English TXT](English%2C%20Original/archive/rs150transcript.txt) |
+| **rs200transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs200transcript.txt) · [English TXT](English%2C%20Original/archive/rs200transcript.txt) |
+| **1688259778_ben** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/1688259778_ben.txt) · [English TXT](English%2C%20Original/archive/1688259778_ben.txt) |

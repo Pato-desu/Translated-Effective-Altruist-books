@@ -2763,7 +2763,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688259777_gillian.txt · 13vUPPlaRPGfeOGht8fU4DJ16E2yyiWeG · 10 KB · txt · es done 2026-11-08 (2/2 batches, `Español/archive/1688259777_gillian.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259776_mike.txt · 1ZnYtslOdtEo1mOBdqyveuNBsgZM1mrkj · 11 KB · txt · es done 2026-11-08 (2/2 batches, `Español/archive/1688259776_mike.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259778_bryan.txt · 1jy1UPhjyIWaY4Qe9asnB_QysG4x3kG3E · 12 KB · txt · es done 2026-11-08 (2/2 batches, `Español/archive/1688259778_bryan.txt`)
-- [ ] es · transcripts / hear this idea transcripts / 1688259778_ben.txt · 1Y7J-Waltq3jKFZXjcPmkkwLu5MACA2lT · 12 KB · txt
+- [x] es · transcripts / hear this idea transcripts / 1688259778_ben.txt · 1Y7J-Waltq3jKFZXjcPmkkwLu5MACA2lT · 12 KB · txt · es done 2026-11-08 (2/2 batches, `Español/archive/1688259778_ben.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259790_toke.txt · 1rO9fFA71kjLM_m-4nnUzISuiu08ZpyGb · 13 KB · txt · es done 2026-11-08 (2/2 batches, `Español/archive/1688259790_toke.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259794_victoria.txt · 1f0-WbzSHQgySDKWCUTc5kwfODeyAV8O9 · 14 KB · txt · es done 2026-11-08 (2/2 batches, `Español/archive/1688259794_victoria.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259779_sachs.txt · 1No4ZZF8NVGY7_6Lyqgj0Y7vsufm9eDG8 · 15 KB · txt · es done 2026-11-08 (2/2 batches, `Español/archive/1688259779_sachs.txt`)
@@ -2786,33 +2786,33 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688259785_marcus.txt · 1N5nzh9t9KMtn7OZndigGH4VvRhflfVsH · 34 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/1688259785_marcus.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259790_eve.txt · 1ZCsEK-T4kSFo9xtPxoLFUnHjgY5ccAbk · 35 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/1688259790_eve.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259791_neel.txt · 1Izgtnzswr-vBi_IQ4we3GJl2d2uMEE8Y · 35 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/1688259791_neel.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs170transcript.txt · 1J-4ebpJjuCzrOKmwYr95rVWMRwjPOsZo · 36 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs211transcript.txt · 1txR_SioI5pKxqbUw2qaATe4743gihglH · 36 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs170transcript.txt · 1J-4ebpJjuCzrOKmwYr95rVWMRwjPOsZo · 36 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/rs170transcript.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs211transcript.txt · 1txR_SioI5pKxqbUw2qaATe4743gihglH · 36 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/rs211transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259788_jessie.txt · 1hFWZVuaREroMe6tniyIrrVcx8iHh8X6Y · 36 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/1688259788_jessie.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259765_miller.txt · 1Y12bqjmcYHVgcCw_NfBVR0sbtmyXgYYC · 37 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/1688259765_miller.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs177transcript.txt · 1g4cYvZBDm4fK47hOG3FGfDcBpldiDvBi · 37 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs179transcript.txt · 1dSkLrE8lCHR0FF3N8Z6Y5qq8AWf6bi7G · 38 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs177transcript.txt · 1g4cYvZBDm4fK47hOG3FGfDcBpldiDvBi · 37 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/rs177transcript.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs179transcript.txt · 1dSkLrE8lCHR0FF3N8Z6Y5qq8AWf6bi7G · 38 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/rs179transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259782_anna.txt · 1OSvh9ThBSee9eyjzULsRL_xwOchvDhDP · 38 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/1688259782_anna.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs169transcript.txt · 12ecC21QxeorBbVICtZn8fgVQ-kS2DPCM · 38 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/rs169transcript.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs174transcript.txt · 1-2MLucj8SNCaZvJmHVPu3p8NG4EiITXt · 40 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs174transcript.txt · 1-2MLucj8SNCaZvJmHVPu3p8NG4EiITXt · 40 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/rs174transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688148060_.txt · 1VwipD2a2avk1B7bei2APnzBVwIuhS3bL · 40 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/transcripts 1688148060_.txt`)
-- [ ] es · transcripts / hear this idea transcripts / 1688259783_eva.txt · 1jxRI7n2cIDV4p3SWUQzahr5Rl2sci4Ze · 40 KB · txt
+- [x] es · transcripts / hear this idea transcripts / 1688259783_eva.txt · 1jxRI7n2cIDV4p3SWUQzahr5Rl2sci4Ze · 40 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/1688259783_eva.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs215transcript.txt · 1KnJe_EtwpvVla9hpHlDEvKumdyU8GJJw · 41 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/rs215transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259786_bruce.txt · 1O5_NcD0KEu79nWEOmiuC4C3AIoHyodxI · 41 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/1688259786_bruce.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs149transcript.txt · 1XspnUDxCWe37JzjvFn9W3D4htt8D5__E · 41 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs171transcript.txt · 1GUFCnTWyz5m8JtfFXGJ5E8ENmJT9oL6r · 42 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs149transcript.txt · 1XspnUDxCWe37JzjvFn9W3D4htt8D5__E · 41 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/rs149transcript.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs171transcript.txt · 1GUFCnTWyz5m8JtfFXGJ5E8ENmJT9oL6r · 42 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs171transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259791_george.txt · 1zeeHmLx2ZM8RI-tErKdjN1ckX35SGZ6Z · 42 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/1688259791_george.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs199transcript.txt · 1ovFG-_PQTcboEbfPrx3qmw3ZWcA36sEk · 42 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs199transcript.txt · 1ovFG-_PQTcboEbfPrx3qmw3ZWcA36sEk · 42 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs199transcript.txt`)
 - [ ] es · transcripts / Lunar Society selected transcripts / 32_ Sam Bankman-Fried - Crypto, Altruism, and Leadership.txt · 1fvc3AwqRu78a_OuoSJMw_P95wm-eXy6N · 42 KB · txt
 - [x] es · transcripts / rationally speaking transcripts / rs134transcript.txt · 1ecio8lruD_Cr62HI7fSysl69f7Vcpsw6 · 42 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs134transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs201transcript.txt · 1YU8s2f-t8RLa8k6HmOR4zV3OJh_l4nIV · 42 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs201transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs198transcript.txt · 1S5O-Vc_PoCqejv9xq0xXMgIh4Uk7pINx · 42 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs198transcript.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs172transcript.txt · 1zE17zr2VAlZ1v9GXC_A3ZRCl0ZGKL0EQ · 43 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs172transcript.txt · 1zE17zr2VAlZ1v9GXC_A3ZRCl0ZGKL0EQ · 43 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs172transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs133transcript.txt · 1_jEW2yARTS3wfuyfS_12K_bv870x6bt4 · 44 KB · txt · es done 2026-11-08 (7/7 batches, `Español/archive/rs133transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs206transcript.txt · 1CwC_5WzUrG_s4zpDrScnZdGzSInhJuhi · 45 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs206transcript.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs166transcript.txt · 1muEefi-kV6BIQKRhR3fvvkoEPDcNdPeu · 45 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs150transcript.txt · 1bRDF3S1NCVJOFVSHSbmgnKKNDZm6ANxZ · 45 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs200transcript.txt · 1wSw7JLOvLBjBCUUJx968xp2JDE6k6ib7 · 45 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs166transcript.txt · 1muEefi-kV6BIQKRhR3fvvkoEPDcNdPeu · 45 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs166transcript.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs150transcript.txt · 1bRDF3S1NCVJOFVSHSbmgnKKNDZm6ANxZ · 45 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/rs150transcript.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs200transcript.txt · 1wSw7JLOvLBjBCUUJx968xp2JDE6k6ib7 · 45 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs200transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs164transcript.txt · 1abY3Yl263jlgmuSRpZER3OZhk-Dslewy · 45 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs164transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs135transcript.txt · 11hVf0iouOzWc0Hr8GPSSuc8xhHrxyjgg · 45 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs194transcript.txt · 1I4OanAyvQhQ12NlcaZFzxKiBq8FX2K9d · 46 KB · txt
