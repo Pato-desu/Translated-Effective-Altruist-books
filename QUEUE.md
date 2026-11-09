@@ -2821,19 +2821,19 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / rationally speaking transcripts / rs148transcript.txt · 1dISucBLzcoT5CE0sVK_B4nfdOHv0m992 · 47 KB · txt · es done 2026-11-09 (8/8 batches, `Español/archive/rs148transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs214transcript.txt · 12zgNAwNdIpqznSYhKtxYf4bOjw6E3jIp · 48 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs214transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs178transcript.txt · 1viAJZ6QOyLCW5yjvzBxZfeX1avSkq5p7 · 48 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs205transcript.txt · 1LQeeYFw30XYLptScfDrxOlkVbxi4eTX2 · 48 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs205transcript.txt · 1LQeeYFw30XYLptScfDrxOlkVbxi4eTX2 · 48 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs205transcript.txt`)
 - [ ] es · transcripts / hear this idea transcripts / 1688259787_luke.txt · 1UWVr85-cYQHhLP1OshO5aWnUZZa5FSFg · 49 KB · txt
 - [x] es · transcripts / rationally speaking transcripts / rs208transcript.txt · 1HwR1AmVktNcR7_4HIsm3TqDBmg41T2i9 · 49 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs208transcript.txt`)
 - [x] es · transcripts / Lunar Society selected transcripts / Ilya Sutskever (OpenAI Chief Scientist) - Building AGI, Alignment, & Future Models.txt · 1aXxAvMAiHYwRuc-U22RzzMjR4CpYg4pz · 49 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/Ilya Sutskever (OpenAI Chief Scientist) - Building AGI, Alignment, & Future Models.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs192transcript.txt · 1Am56TKvDJD3jNTo16Kmf_EoAfINKSgUc · 49 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs192transcript.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs157transcript.txt · 1BkRR4mlMcR3O8cNuFD3IP8hBkUJ0qt1s · 49 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs157transcript.txt · 1BkRR4mlMcR3O8cNuFD3IP8hBkUJ0qt1s · 49 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs157transcript.txt`)
 - [ ] es · transcripts / hear this idea transcripts / 1688259783_thomas.txt · 12_VSe1Oo1EFAmOsS11QDZUkIGndBXgTS · 49 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs158transcript.txt · 1yXqbHr1aCLFvbQqeSNL8hxEghPrH_kw3 · 50 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs158transcript.txt · 1yXqbHr1aCLFvbQqeSNL8hxEghPrH_kw3 · 50 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs158transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs180transcript.txt · 1AtX1jR7-3_N4Cllr7_y0T-cyvpNbl4R0 · 50 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs180transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs188transcript.txt · 1JqelZQN17Apwfp1uMBi79k8oDlDGtK1a · 50 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs197transcript.txt · 1IMQsONx6_MNXs9qxyibNQvQWsF3aenPD · 51 KB · txt
 - [x] es · transcripts / rationally speaking transcripts / rs151transcript.txt · 1xyh1QOhvAIFA-N8IFZGU2RwnRXALtTaF · 51 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs151transcript.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs146transcript.txt · 1QpTyPEGgKXhuMDNiblHxeK0nocJruLtI · 51 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs146transcript.txt · 1QpTyPEGgKXhuMDNiblHxeK0nocJruLtI · 51 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs146transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs209transcript.txt · 1AuBIe24mh53alCr6OLTGUf19nAYOJfrN · 51 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs209transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs195transcript.txt · 1iUBjhp67YPtIRAoaearkLahNyuMiw4PM · 52 KB · txt
 - [x] es · transcripts / rationally speaking transcripts / rs212transcript.txt · 1poHn7ErNK19E_kRGn-FsRBZB1HS7uOm3 · 52 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs212transcript.txt`)
@@ -2842,7 +2842,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · transcripts / hear this idea transcripts / 1688259784_nikhil.txt · 1u_2KLq7hrkWCE2X4SK_54Fa4Sivew2_g · 53 KB · txt
 - [x] es · transcripts / rationally speaking transcripts / rs202transcript.txt · 1HxIs0QXfBZAf5Y8C4OTesTiJDid0vKFB · 53 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs202transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs152transcript.txt · 1iQziohbCeg_LLnps81BPaQHgmjKNM64i · 53 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs152transcript.txt`)
-- [ ] es · transcripts / hear this idea transcripts / 1688148046_.txt · 1O_dpx5hZdzML2andVtgdH8QSsvv6kkPc · 54 KB · txt
+- [x] es · transcripts / hear this idea transcripts / 1688148046_.txt · 1O_dpx5hZdzML2andVtgdH8QSsvv6kkPc · 54 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/transcripts 1688148046_.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs153transcript.txt · 1mIjFFh8gsi5D7DA3pmhL7juw1MXQQItP · 54 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs153transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs181transcript.txt · 15N9VUzB-KYGIuQKwbjUI5yeOeUmI4MMK · 54 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs210transcript.txt · 1pTX15asUH7ggMGowXc_kPLHSJSlSQKrt · 54 KB · txt
@@ -2950,7 +2950,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · arxiv papers (rough) / ADA631225.txt · 1OFsn0x5HrdZLRbZ3aMwmyxNOljRVrLll · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · arxiv papers (rough) / _5BP_5D_5BW_5D_20The_20Colombian_20case_20adopting_20collaborative_20governance_20as_20a_20path_20for_20implementing_20ethical_20artificial_20intelligence.txt · 1xv7FYiiMsGNjalTJy3XFRAYh44KTuVbx · 1 KB · txt · under 2 KB: empty page or stub
 - [ ] es · arxiv papers (rough) / 2112.txt · 1A4n4j71bUKtCP_EsPgYeqf8QbYYT6NOg · 9 KB · txt
-- [ ] es · arxiv papers (rough) / viewcontent.cgi_article=2114&context=jss.txt · 1Yl0Z_fBSErozR1-hJtmJxtHOWgz15qYE · 11 KB · txt
+- [x] es · arxiv papers (rough) / viewcontent.cgi_article=2114&context=jss.txt · 1Yl0Z_fBSErozR1-hJtmJxtHOWgz15qYE · 11 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/viewcontent.cgi_article=2114&context=jss.txt`)
 - [ ] es · arxiv papers (rough) / HAWWHI-3.txt · 1-SMgi9WLoRc3W_M5GBuD0IY2W-or6odK · 11 KB · txt
 - [ ] es · arxiv papers (rough) / 3rd-13to18-jason-h.txt · 1E9wRdsbR6pAY5v46XGFbU_VwKSFpAn_C · 15 KB · txt
 - [ ] es · arxiv papers (rough) / Ahmed_20Zewail_20Prize_20Essay__20Lobna_20Dawoud_202018.txt · 1Uf3hLKOw5BLR2ZpwEQKEk8VJCec2ttEb · 17 KB · txt
@@ -2966,7 +2966,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · arxiv papers (rough) / pdf_id=OE9V81spp6B.txt · 1lSpsLgzal6X2aC_DSU_p0oI6TuiS340X · 33 KB · txt
 - [ ] es · arxiv papers (rough) / 1153.txt · 1wn1pwcbnX1L5CfPAuUb0S3PaFbzwPKYL · 35 KB · txt
 - [ ] es · arxiv papers (rough) / w24352.txt · 18N31R48R91wr0ukA7ih8bE7TifimOijD · 35 KB · txt
-- [ ] es · arxiv papers (rough) / MAHINI.txt · 1KNRsgW9WLkRt5DyAwUqpA34pqbTHKMxZ · 35 KB · txt
+- [x] es · arxiv papers (rough) / MAHINI.txt · 1KNRsgW9WLkRt5DyAwUqpA34pqbTHKMxZ · 35 KB · txt · es done 2026-11-09 (5/5 batches, `Español/archive/MAHINI.txt`)
 - [ ] es · arxiv papers (rough) / S-JOURNAL-ICTS.V1I1-2018-9-PDF-E.txt · 1SmtrQRsNOUVvniTA0QM_619fpfj0TWGW · 37 KB · txt
 - [ ] es · arxiv papers (rough) / 296_37e16.txt · 1w4FnsRTqgcZL6i1QJtZXSsP_X3pahpha · 41 KB · txt
 - [ ] es · arxiv papers (rough) / DL_WP_the-state-of-artificial-intelligence.txt · 1ZpCzC6x2f_-zv4016a5TVtFPWTitdAI0 · 42 KB · txt

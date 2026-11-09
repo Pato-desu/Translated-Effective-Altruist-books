@@ -1794,3 +1794,10 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **rs153transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs153transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs153transcript.txt) |
 | **rs161transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs161transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs161transcript.txt) |
 | **rs213transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs213transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs213transcript.txt) |
+| **rs205transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs205transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs205transcript.txt) |
+| **rs157transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs157transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs157transcript.txt) |
+| **rs158transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs158transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs158transcript.txt) |
+| **rs146transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/rs146transcript.txt) · [Inglés TXT](English%2C%20Original/archive/rs146transcript.txt) |
+| **transcripts 1688148046_** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/transcripts%201688148046_.txt) · [Inglés TXT](English%2C%20Original/archive/transcripts%201688148046_.txt) |
+| **viewcontent.cgi_article=2114&context=jss** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/viewcontent.cgi_article%3D2114%26context%3Djss.txt) · [Inglés TXT](English%2C%20Original/archive/viewcontent.cgi_article%3D2114%26context%3Djss.txt) |
+| **MAHINI** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/archive/MAHINI.txt) · [Inglés TXT](English%2C%20Original/archive/MAHINI.txt) |

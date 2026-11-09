@@ -1794,3 +1794,10 @@
 | **rs153transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs153transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs153transcript.txt) |
 | **rs161transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs161transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs161transcript.txt) |
 | **rs213transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs213transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs213transcript.txt) |
+| **rs205transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs205transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs205transcript.txt) |
+| **rs157transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs157transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs157transcript.txt) |
+| **rs158transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs158transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs158transcript.txt) |
+| **rs146transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs146transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs146transcript.txt) |
+| **transcripts 1688148046_** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/transcripts%201688148046_.txt) · [英语 TXT](English%2C%20Original/archive/transcripts%201688148046_.txt) |
+| **viewcontent.cgi_article=2114&context=jss** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/viewcontent.cgi_article%3D2114%26context%3Djss.txt) · [英语 TXT](English%2C%20Original/archive/viewcontent.cgi_article%3D2114%26context%3Djss.txt) |
+| **MAHINI** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/MAHINI.txt) · [英语 TXT](English%2C%20Original/archive/MAHINI.txt) |
