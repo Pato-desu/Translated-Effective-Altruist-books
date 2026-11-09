@@ -1779,3 +1779,19 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **rs150transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs150transcript.txt) · [English TXT](English%2C%20Original/archive/rs150transcript.txt) |
 | **rs200transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs200transcript.txt) · [English TXT](English%2C%20Original/archive/rs200transcript.txt) |
 | **1688259778_ben** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/1688259778_ben.txt) · [English TXT](English%2C%20Original/archive/1688259778_ben.txt) |
+| **rs135transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs135transcript.txt) · [English TXT](English%2C%20Original/archive/rs135transcript.txt) |
+| **rs168transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs168transcript.txt) · [English TXT](English%2C%20Original/archive/rs168transcript.txt) |
+| **rs148transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs148transcript.txt) · [English TXT](English%2C%20Original/archive/rs148transcript.txt) |
+| **rs214transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs214transcript.txt) · [English TXT](English%2C%20Original/archive/rs214transcript.txt) |
+| **rs208transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs208transcript.txt) · [English TXT](English%2C%20Original/archive/rs208transcript.txt) |
+| **Ilya Sutskever (OpenAI Chief Scientist) - Building AGI, Alignment, & Future Models** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/Ilya%20Sutskever%20%28OpenAI%20Chief%20Scientist%29%20-%20Building%20AGI%2C%20Alignment%2C%20%26%20Future%20Models.txt) · [English TXT](English%2C%20Original/archive/Ilya%20Sutskever%20%28OpenAI%20Chief%20Scientist%29%20-%20Building%20AGI%2C%20Alignment%2C%20%26%20Future%20Models.txt) |
+| **rs192transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs192transcript.txt) · [English TXT](English%2C%20Original/archive/rs192transcript.txt) |
+| **rs180transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs180transcript.txt) · [English TXT](English%2C%20Original/archive/rs180transcript.txt) |
+| **rs151transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs151transcript.txt) · [English TXT](English%2C%20Original/archive/rs151transcript.txt) |
+| **rs209transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs209transcript.txt) · [English TXT](English%2C%20Original/archive/rs209transcript.txt) |
+| **rs212transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs212transcript.txt) · [English TXT](English%2C%20Original/archive/rs212transcript.txt) |
+| **rs202transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs202transcript.txt) · [English TXT](English%2C%20Original/archive/rs202transcript.txt) |
+| **rs152transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs152transcript.txt) · [English TXT](English%2C%20Original/archive/rs152transcript.txt) |
+| **rs153transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs153transcript.txt) · [English TXT](English%2C%20Original/archive/rs153transcript.txt) |
+| **rs161transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs161transcript.txt) · [English TXT](English%2C%20Original/archive/rs161transcript.txt) |
+| **rs213transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/archive/rs213transcript.txt) · [English TXT](English%2C%20Original/archive/rs213transcript.txt) |

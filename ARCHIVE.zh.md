@@ -1778,3 +1778,19 @@
 | **rs150transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs150transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs150transcript.txt) |
 | **rs200transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs200transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs200transcript.txt) |
 | **1688259778_ben** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/1688259778_ben.txt) · [英语 TXT](English%2C%20Original/archive/1688259778_ben.txt) |
+| **rs135transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs135transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs135transcript.txt) |
+| **rs168transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs168transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs168transcript.txt) |
+| **rs148transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs148transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs148transcript.txt) |
+| **rs214transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs214transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs214transcript.txt) |
+| **rs208transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs208transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs208transcript.txt) |
+| **Ilya Sutskever (OpenAI Chief Scientist) - Building AGI, Alignment, & Future Models** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/Ilya%20Sutskever%20%28OpenAI%20Chief%20Scientist%29%20-%20Building%20AGI%2C%20Alignment%2C%20%26%20Future%20Models.txt) · [英语 TXT](English%2C%20Original/archive/Ilya%20Sutskever%20%28OpenAI%20Chief%20Scientist%29%20-%20Building%20AGI%2C%20Alignment%2C%20%26%20Future%20Models.txt) |
+| **rs192transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs192transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs192transcript.txt) |
+| **rs180transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs180transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs180transcript.txt) |
+| **rs151transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs151transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs151transcript.txt) |
+| **rs209transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs209transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs209transcript.txt) |
+| **rs212transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs212transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs212transcript.txt) |
+| **rs202transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs202transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs202transcript.txt) |
+| **rs152transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs152transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs152transcript.txt) |
+| **rs153transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs153transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs153transcript.txt) |
+| **rs161transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs161transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs161transcript.txt) |
+| **rs213transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/archive/rs213transcript.txt) · [英语 TXT](English%2C%20Original/archive/rs213transcript.txt) |

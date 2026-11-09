@@ -2814,40 +2814,40 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / rationally speaking transcripts / rs150transcript.txt · 1bRDF3S1NCVJOFVSHSbmgnKKNDZm6ANxZ · 45 KB · txt · es done 2026-11-08 (5/5 batches, `Español/archive/rs150transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs200transcript.txt · 1wSw7JLOvLBjBCUUJx968xp2JDE6k6ib7 · 45 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs200transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs164transcript.txt · 1abY3Yl263jlgmuSRpZER3OZhk-Dslewy · 45 KB · txt · es done 2026-11-08 (6/6 batches, `Español/archive/rs164transcript.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs135transcript.txt · 11hVf0iouOzWc0Hr8GPSSuc8xhHrxyjgg · 45 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs135transcript.txt · 11hVf0iouOzWc0Hr8GPSSuc8xhHrxyjgg · 45 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs135transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs194transcript.txt · 1I4OanAyvQhQ12NlcaZFzxKiBq8FX2K9d · 46 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs168transcript.txt · 1lz_2dXibUE4iH70N78Jb7Lr0wL4Gn_uD · 46 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs168transcript.txt · 1lz_2dXibUE4iH70N78Jb7Lr0wL4Gn_uD · 46 KB · txt · es done 2026-11-09 (5/5 batches, `Español/archive/rs168transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs190transcript.txt · 1tdREgJj3KesQsOyt4iQSTRkuLkNbkXrx · 46 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs148transcript.txt · 1dISucBLzcoT5CE0sVK_B4nfdOHv0m992 · 47 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs214transcript.txt · 12zgNAwNdIpqznSYhKtxYf4bOjw6E3jIp · 48 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs148transcript.txt · 1dISucBLzcoT5CE0sVK_B4nfdOHv0m992 · 47 KB · txt · es done 2026-11-09 (8/8 batches, `Español/archive/rs148transcript.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs214transcript.txt · 12zgNAwNdIpqznSYhKtxYf4bOjw6E3jIp · 48 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs214transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs178transcript.txt · 1viAJZ6QOyLCW5yjvzBxZfeX1avSkq5p7 · 48 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs205transcript.txt · 1LQeeYFw30XYLptScfDrxOlkVbxi4eTX2 · 48 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259787_luke.txt · 1UWVr85-cYQHhLP1OshO5aWnUZZa5FSFg · 49 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs208transcript.txt · 1HwR1AmVktNcR7_4HIsm3TqDBmg41T2i9 · 49 KB · txt
-- [ ] es · transcripts / Lunar Society selected transcripts / Ilya Sutskever (OpenAI Chief Scientist) - Building AGI, Alignment, & Future Models.txt · 1aXxAvMAiHYwRuc-U22RzzMjR4CpYg4pz · 49 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs192transcript.txt · 1Am56TKvDJD3jNTo16Kmf_EoAfINKSgUc · 49 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs208transcript.txt · 1HwR1AmVktNcR7_4HIsm3TqDBmg41T2i9 · 49 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs208transcript.txt`)
+- [x] es · transcripts / Lunar Society selected transcripts / Ilya Sutskever (OpenAI Chief Scientist) - Building AGI, Alignment, & Future Models.txt · 1aXxAvMAiHYwRuc-U22RzzMjR4CpYg4pz · 49 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/Ilya Sutskever (OpenAI Chief Scientist) - Building AGI, Alignment, & Future Models.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs192transcript.txt · 1Am56TKvDJD3jNTo16Kmf_EoAfINKSgUc · 49 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs192transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs157transcript.txt · 1BkRR4mlMcR3O8cNuFD3IP8hBkUJ0qt1s · 49 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259783_thomas.txt · 12_VSe1Oo1EFAmOsS11QDZUkIGndBXgTS · 49 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs158transcript.txt · 1yXqbHr1aCLFvbQqeSNL8hxEghPrH_kw3 · 50 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs180transcript.txt · 1AtX1jR7-3_N4Cllr7_y0T-cyvpNbl4R0 · 50 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs180transcript.txt · 1AtX1jR7-3_N4Cllr7_y0T-cyvpNbl4R0 · 50 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs180transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs188transcript.txt · 1JqelZQN17Apwfp1uMBi79k8oDlDGtK1a · 50 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs197transcript.txt · 1IMQsONx6_MNXs9qxyibNQvQWsF3aenPD · 51 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs151transcript.txt · 1xyh1QOhvAIFA-N8IFZGU2RwnRXALtTaF · 51 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs151transcript.txt · 1xyh1QOhvAIFA-N8IFZGU2RwnRXALtTaF · 51 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs151transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs146transcript.txt · 1QpTyPEGgKXhuMDNiblHxeK0nocJruLtI · 51 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs209transcript.txt · 1AuBIe24mh53alCr6OLTGUf19nAYOJfrN · 51 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs209transcript.txt · 1AuBIe24mh53alCr6OLTGUf19nAYOJfrN · 51 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs209transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs195transcript.txt · 1iUBjhp67YPtIRAoaearkLahNyuMiw4PM · 52 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs212transcript.txt · 1poHn7ErNK19E_kRGn-FsRBZB1HS7uOm3 · 52 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs212transcript.txt · 1poHn7ErNK19E_kRGn-FsRBZB1HS7uOm3 · 52 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs212transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs167transcript.txt · 1LiOFRtYdVgDNY0qScHphciNPzg9AITNX · 53 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs175transcript.txt · 1BXG8xpTRqPOMrF73kiiXlKwPpgUT8PUq · 53 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259784_nikhil.txt · 1u_2KLq7hrkWCE2X4SK_54Fa4Sivew2_g · 53 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs202transcript.txt · 1HxIs0QXfBZAf5Y8C4OTesTiJDid0vKFB · 53 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs152transcript.txt · 1iQziohbCeg_LLnps81BPaQHgmjKNM64i · 53 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs202transcript.txt · 1HxIs0QXfBZAf5Y8C4OTesTiJDid0vKFB · 53 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs202transcript.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs152transcript.txt · 1iQziohbCeg_LLnps81BPaQHgmjKNM64i · 53 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs152transcript.txt`)
 - [ ] es · transcripts / hear this idea transcripts / 1688148046_.txt · 1O_dpx5hZdzML2andVtgdH8QSsvv6kkPc · 54 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs153transcript.txt · 1mIjFFh8gsi5D7DA3pmhL7juw1MXQQItP · 54 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs153transcript.txt · 1mIjFFh8gsi5D7DA3pmhL7juw1MXQQItP · 54 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs153transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs181transcript.txt · 15N9VUzB-KYGIuQKwbjUI5yeOeUmI4MMK · 54 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs210transcript.txt · 1pTX15asUH7ggMGowXc_kPLHSJSlSQKrt · 54 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs161transcript.txt · 1AlMKzFxXSSZUMNbWIeMPvnWvEcNIFHwe · 54 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs213transcript.txt · 1B61zHDIfUF52PgxswOUXOwUpMou1Oo9r · 54 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs161transcript.txt · 1AlMKzFxXSSZUMNbWIeMPvnWvEcNIFHwe · 54 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs161transcript.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs213transcript.txt · 1B61zHDIfUF52PgxswOUXOwUpMou1Oo9r · 54 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs213transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs176transcript.txt · 17NwoBRCeJI1H0qT7xK7W_dVTpdIIyiG5 · 55 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs159transcript.txt · 19tIbrVpvnZSkCsIu-9j9_9wQ7TCAuUJi · 55 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs183transcript.txt · 1_IfetpkqetUn4hrZkB9WkHPVGAY2P-p6 · 55 KB · txt
