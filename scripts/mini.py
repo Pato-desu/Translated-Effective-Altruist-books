@@ -92,6 +92,30 @@ def _ensure_src(f: dict) -> bool:
     return src.is_file()
 
 
+DONE = re.compile(r"^- \[x\] es · (?P<path>.+?) · (?P<id>[0-9A-Za-z_-]{25,}) · (?P<size>[\d.]+ (?:KB|MB)) · ")
+
+
+def _used(slug: str, name: str, taken: set) -> bool:
+    return slug in taken or (ROOT / "work" / slug).exists() or (ROOT / "Español" / "archive" / name).exists()
+
+
+def _orphan(slug: str, name: str, taken: set) -> bool:
+    """work/<slug> was started for this very file, but the file is neither in flight nor finished."""
+    index = ROOT / "work" / slug / "es" / "index.json"
+    if slug in taken or not index.is_file() or (ROOT / "Español" / "archive" / name).exists():
+        return False
+    return json.loads(index.read_text(encoding="utf-8")).get("source") == f"inbox/{name}"
+
+
+def _done_twin(slug: str, size: str) -> str | None:
+    """Path of a ticked QUEUE.md line whose file has the same slug and size, if any."""
+    for line in QUEUE.read_text(encoding="utf-8").splitlines():
+        m = DONE.match(line)
+        if m and m["size"] == size and config.slugify(m["path"].split(" / ")[-1]) == slug:
+            return m["path"]
+    return None
+
+
 def cmd_next(files: int, max_kb: float) -> list[dict]:
     state = load()
     busy = {f["id"] for f in state["files"]}
@@ -109,9 +133,25 @@ def cmd_next(files: int, max_kb: float) -> list[dict]:
         if re.fullmatch(r"[\d\s_-]+", Path(name).stem):  # numbered scrapes (13.txt) repeat across folders
             name = f"{q['path'].split(' / ')[0]} {name}"
         slug = config.slugify(name)
-        if slug in taken or (ROOT / "work" / slug).exists() or (ROOT / "Español" / "archive" / name).exists():
-            print(f"mini: skip {name}: slug {slug} or output already used", file=sys.stderr)
+        if _orphan(slug, name, taken):  # claimed by an earlier run that lost track of it: resume, never redo
+            f = {"id": q["id"], "src": f"inbox/{name}", "path": q["path"], "slug": slug}
+            if _ensure_src(f):
+                state["files"].append(f)
+                taken.add(slug)
+                jobs += _claim(f, reclaim=True)
+                print(f"mini: {name}: resumed earlier work/{slug}", file=sys.stderr)
             continue
+        if _used(slug, name, taken):
+            dup = _done_twin(slug, q["size"])
+            if dup:  # same name and size as a file already translated: the archive holds it twice
+                tick(q["id"], f"duplicate of `{dup}` (same name and size), not translated again")
+                print(f"mini: {name}: duplicate of {dup}, ticked", file=sys.stderr)
+                continue
+            name = f"{q['path'].split(' / ')[0]} {name}"  # same name, other file: prefix the folder
+            slug = config.slugify(name)
+            if _used(slug, name, taken):
+                print(f"mini: skip {name}: slug {slug} or output already used", file=sys.stderr)
+                continue
         sh("scripts/drive.py", "fetch", q["id"])
         src = ROOT / "inbox" / name
         fetched = ROOT / "inbox" / q["path"].split(" / ")[-1]
