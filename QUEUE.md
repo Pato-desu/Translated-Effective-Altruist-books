@@ -1542,14 +1542,14 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 159.txt · 1wNe5e1A6C1TOA5ATDMMxoPuXSk6IOg0_ · 11 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/Rethink Priorities 159.txt`)
 - [x] es · Rethink Priorities / 132.txt · 1G9JlQkXO3Wg8Z9QyCiUBwgBlib8SBZHk · 12 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/Rethink Priorities 132.txt`)
 - [x] es · Rethink Priorities / Global Health and Development — Rethink Priorities.txt · 1FOFxfYxmOgdpsELB-MnsIwVLg6l9RsYL · 12 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/Global Health and Development — Rethink Priorities.txt`)
-- [ ] es · Rethink Priorities / 149.txt · 19wPunZ7UI9DMheTTqfhF26u6mA4ZASAw · 12 KB · txt
+- [x] es · Rethink Priorities / 149.txt · 19wPunZ7UI9DMheTTqfhF26u6mA4ZASAw · 12 KB · txt · es done 2026-11-10 (2/2 batches, `Español/archive/Rethink Priorities 149.txt`)
 - [x] es · Rethink Priorities / EA Survey 2018﹕ Geographic Differences in EA — Rethink Priorities.txt · 1rw3QiaeNRrDqTN1UNNWWhH9MWMI1zzpl · 12 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/EA Survey 2018﹕ Geographic Differences in EA — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 143.txt · 1usHyW8g_HLSkMUz6VThUtk6dVJgGr64U · 12 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/Rethink Priorities 143.txt`)
 - [x] es · Rethink Priorities / 6.txt · 1Z0sDfP1-v_f2GLk-FAll05qmmSZtBrFm · 12 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/Rethink Priorities 6.txt`)
 - [x] es · Rethink Priorities / 53.txt · 1-OlNOFKAk5crp8d4CWV_kaHIJn1EIKSK · 12 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/Rethink Priorities 53.txt`)
 - [x] es · Rethink Priorities / Potentially great ways forecasting can improve the longterm future — Rethink Priorities.txt · 1wKVxwfJrhXNiSdO6F6DnI3sk7gWLH31R · 13 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/Potentially great ways forecasting can improve the longterm future — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 78.txt · 1jGomMJ0Ycb2nU8oDvYZmZzDYtSBHX9TD · 13 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/Rethink Priorities 78.txt`)
-- [ ] es · Rethink Priorities / 155.txt · 1BOTi1sYnEjbYzm3QfwSYVFaDEAjAMvBY · 13 KB · txt
+- [x] es · Rethink Priorities / 155.txt · 1BOTi1sYnEjbYzm3QfwSYVFaDEAjAMvBY · 13 KB · txt · es done 2026-11-10 (2/2 batches, `Español/archive/Rethink Priorities 155.txt`)
 - [x] es · Rethink Priorities / 69.txt · 1DQsRI0a5wlNVtqkU86Xbgr6Jbr1E0MQT · 13 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/Rethink Priorities 69.txt`)
 - [x] es · Rethink Priorities / An examination of Metaculus_ resolved AI predictions and their implications for AI timelines — Rethink Priorities.txt · 1weNUeYWygKjDJpvNtj3LNGuhCitCZs_9 · 13 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/An examination of Metaculus_ resolved AI predictions and their implications for AI timelines — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 88.txt · 1TEXkTR564IyF-D0kmI3dIzrkVIUF1vuU · 13 KB · txt · es done 2026-11-09 (2/2 batches, `Español/archive/Rethink Priorities 88.txt`)
@@ -1584,18 +1584,18 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · Rethink Priorities / EA groups survey 2020 — Rethink Priorities.txt · 1LzCmCLHyivg0G3WOiQr89GH1-fmmL0wK · 18 KB · txt
 - [ ] es · Rethink Priorities / 42.txt · 1oTvz5umK59Yu0D2VmhUrm2XAu4ZS8BXV · 19 KB · txt
 - [ ] es · Rethink Priorities / 161.txt · 1PDbegoRRYJb6uqr1PZM_soIBOtwUAP-1 · 19 KB · txt
-- [ ] es · Rethink Priorities / 153.txt · 1fzIoigBUjgrpKvZUgiyX7ii_rEKeFdK4 · 19 KB · txt
+- [x] es · Rethink Priorities / 153.txt · 1fzIoigBUjgrpKvZUgiyX7ii_rEKeFdK4 · 19 KB · txt · es done 2026-11-10 (3/3 batches, `Español/archive/Rethink Priorities 153.txt`)
 - [ ] es · Rethink Priorities / EA Survey 2018﹕ Cause Selection — Rethink Priorities.txt · 1HZWu-7MqWG-gmWsfy2inTOYPo0itNsl3 · 19 KB · txt
 - [ ] es · Rethink Priorities / Longtermism — Rethink Priorities.txt · 1l3PUZgacsUiH7tQtYKFX55Mot2o5Dwfp · 19 KB · txt
 - [ ] es · Rethink Priorities / 100.txt · 12v-w_HUmp8X-lHXXE92zT4x1yxUqM7RC · 20 KB · txt
-- [ ] es · Rethink Priorities / 33.txt · 1J_2soM3PefBo0awm5ZSEXqStIAb-pmOE · 21 KB · txt
+- [x] es · Rethink Priorities / 33.txt · 1J_2soM3PefBo0awm5ZSEXqStIAb-pmOE · 21 KB · txt · es done 2026-11-10 (3/3 batches, `Español/archive/Rethink Priorities 33.txt`)
 - [ ] es · Rethink Priorities / 52.txt · 1tylx8lFREHCuhrOByUT332SU7fDHXr2N · 21 KB · txt
 - [ ] es · Rethink Priorities / Surveys and EA Movement Research — Rethink Priorities.txt · 1eZhv7jj9xC6SZFQ1Rju7kSw0zntqAg6J · 21 KB · txt
 - [ ] es · Rethink Priorities / 96.txt · 1rFsh3q_NdNGGwXJoLNqtXJ8uEJS9PGl2 · 22 KB · txt
 - [ ] es · Rethink Priorities / 44.txt · 1c-kw3ePyGNgeqRRssqZqObNBdWb6Ratt · 22 KB · txt
 - [ ] es · Rethink Priorities / 152.txt · 1cAv8ouSTim1gE1b2nX6bVUctapuIk-HQ · 22 KB · txt
-- [ ] es · Rethink Priorities / 24.txt · 1jSv5laILKLlya12SSUVaR2n-EclK4oXA · 22 KB · txt
-- [ ] es · Rethink Priorities / 99.txt · 1dPxJq1T25vLWHduuedRnLrIJ3R2EV8JB · 22 KB · txt
+- [x] es · Rethink Priorities / 24.txt · 1jSv5laILKLlya12SSUVaR2n-EclK4oXA · 22 KB · txt · es done 2026-11-10 (3/3 batches, `Español/archive/Rethink Priorities 24.txt`)
+- [x] es · Rethink Priorities / 99.txt · 1dPxJq1T25vLWHduuedRnLrIJ3R2EV8JB · 22 KB · txt · es done 2026-11-10 (3/3 batches, `Español/archive/Rethink Priorities 99.txt`)
 - [ ] es · Rethink Priorities / EA Survey 2019﹕ Engagement Levels — Rethink Priorities.txt · 1kiTcLUPcvzuH53ez61vEMRDZW_WfwBbB · 22 KB · txt
 - [ ] es · Rethink Priorities / Animal Welfare — Rethink Priorities.txt · 1SJMFDy6_qVGwTmdJyJH9Pa9OgaQ6K4dO · 24 KB · txt
 - [ ] es · Rethink Priorities / 142.txt · 1A4Kgmy7lMz9RqVIILmTyApNp5RjF7Arb · 24 KB · txt
@@ -2588,7 +2588,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Alignment Forum / A Small Negative Result on Debate - AI Alignment Forum.txt · 1jaMs3-Dj4EEQQLvj4KTtOtVJuB3AJW0i · 7 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A Small Negative Result on Debate - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A correlated analogue of reflective oracles - AI Alignment Forum.txt · 1biffKndDDnDDkMMTJr6ZDPJm-OTrxvOW · 7 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A correlated analogue of reflective oracles - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A possible preference algorithm - AI Alignment Forum.txt · 10yQKGhfqqgMKr7-jJp-kk_OL4v7adHpI · 7 KB · txt · es done 2026-11-07 (1/1 batches, `Español/archive/A possible preference algorithm - AI Alignment Forum.txt`)
-- [ ] es · Alignment Forum / (A -_ B) -_ A in Causal DAGs - AI Alignment Forum.txt · 1UerBLFWkPHpn8wMFwy0VvZ9kvM3hEx6R · 8 KB · txt
+- [x] es · Alignment Forum / (A -_ B) -_ A in Causal DAGs - AI Alignment Forum.txt · 1UerBLFWkPHpn8wMFwy0VvZ9kvM3hEx6R · 8 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/Alignment Forum (A -_ B) -_ A in Causal DAGs - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / Announcing Encultured AI﹕ Building a Video Game - AI Alignment Forum.txt · 1ts_3TvxzduZoiEz9_gzsvmUw1ID--nBB · 8 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/Announcing Encultured AI﹕ Building a Video Game - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / (Another) Using a Memory Palace to Memorize a Textbook - AI Alignment Forum.txt · 1ba7kod7dm8Q_CtckWsYMKaWV74A8mApR · 8 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/(Another) Using a Memory Palace to Memorize a Textbook - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A taxonomy of Oracle AIs - AI Alignment Forum.txt · 1P2lFfhf_Lsq62XwgN_gCI051h9uMMM8Z · 8 KB · txt · es done 2026-11-07 (2/2 batches, `Español/archive/A taxonomy of Oracle AIs - AI Alignment Forum.txt`)
@@ -2845,7 +2845,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688148046_.txt · 1O_dpx5hZdzML2andVtgdH8QSsvv6kkPc · 54 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/transcripts 1688148046_.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs153transcript.txt · 1mIjFFh8gsi5D7DA3pmhL7juw1MXQQItP · 54 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs153transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs181transcript.txt · 15N9VUzB-KYGIuQKwbjUI5yeOeUmI4MMK · 54 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs181transcript.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs210transcript.txt · 1pTX15asUH7ggMGowXc_kPLHSJSlSQKrt · 54 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs210transcript.txt · 1pTX15asUH7ggMGowXc_kPLHSJSlSQKrt · 54 KB · txt · es done 2026-11-10 (7/7 batches, `Español/archive/rs210transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs161transcript.txt · 1AlMKzFxXSSZUMNbWIeMPvnWvEcNIFHwe · 54 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs161transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs213transcript.txt · 1B61zHDIfUF52PgxswOUXOwUpMou1Oo9r · 54 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs213transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs176transcript.txt · 17NwoBRCeJI1H0qT7xK7W_dVTpdIIyiG5 · 55 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs176transcript.txt`)
@@ -2853,7 +2853,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / rationally speaking transcripts / rs183transcript.txt · 1_IfetpkqetUn4hrZkB9WkHPVGAY2P-p6 · 55 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs183transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs137transcript.txt · 1vQOX4tEGy7dAV9jfG8KT9emWR_sQJm77 · 55 KB · txt · es done 2026-11-09 (4/4 batches, `Español/archive/rs137transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs165transcript.txt · 1G4frGVo1bYbxJRdxCclS1ro8ku4BWywa · 56 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/rs165transcript.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs156transcript.txt · 1T9SZEnX5gEQ3SBmuQ0rJXh0NzBMTR3oE · 57 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs156transcript.txt · 1T9SZEnX5gEQ3SBmuQ0rJXh0NzBMTR3oE · 57 KB · txt · es done 2026-11-10 (6/6 batches, `Español/archive/rs156transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs204transcript.txt · 1J9jcgzn856ukN1gDxO5x1EkRopSWgXlX · 57 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs204transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs185transcript.txt · 1XzDazVZk5Wv5wH7oqCbzRAkbySmtnQn_ · 57 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs185transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs189transcript.txt · 1olS6TDy0OU-IoYshFf4e92WjrbJGVrJW · 57 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs189transcript.txt`)
@@ -2861,12 +2861,12 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / rationally speaking transcripts / rs191transcript.txt · 1vPU4UYMCwYxFIppB-G8lmAjs5UCzwFhE · 58 KB · txt · es done 2026-11-09 (8/8 batches, `Español/archive/rs191transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs184transcript.txt · 1rY6yfZwEBpwf7r5pX2iu-9KkfHCQxkEb · 58 KB · txt · es done 2026-11-09 (8/8 batches, `Español/archive/rs184transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259764_stewart.txt · 1Tg2lsEzHd3_QeIMiEkLIdg5MlZDm5DHv · 58 KB · txt · es done 2026-11-09 (8/8 batches, `Español/archive/1688259764_stewart.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs162transcript.txt · 1PRric6qQT_KirEAUZ1dsiPeh2ghu8FJO · 59 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs162transcript.txt · 1PRric6qQT_KirEAUZ1dsiPeh2ghu8FJO · 59 KB · txt · es done 2026-11-10 (7/7 batches, `Español/archive/rs162transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs196transcript.txt · 1LVXHfcpJ1V-JK2l8dqWP5TGl1kcVEUSu · 59 KB · txt · es done 2026-11-09 (8/8 batches, `Español/archive/rs196transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259772_bird.txt · 1pwAF-LczgcadvfdH7f7yimYfbRTnmo7T · 59 KB · txt · es done 2026-11-09 (8/8 batches, `Español/archive/1688259772_bird.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs182transcript.txt · 1U1DKJREudyLarI51MO8PqQqdxdP8yt3e · 59 KB · txt · es done 2026-11-09 (8/8 batches, `Español/archive/rs182transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs154transcript.txt · 1EGIpNtnSgXz877M-tQ9Uo6cMdaM5Wx-P · 60 KB · txt · es done 2026-11-09 (7/7 batches, `Español/archive/rs154transcript.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs207transcript.txt · 12FZsoFfvuybufJhEgpxGXGC6YngqLK_E · 60 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs207transcript.txt · 12FZsoFfvuybufJhEgpxGXGC6YngqLK_E · 60 KB · txt · es done 2026-11-10 (8/8 batches, `Español/archive/rs207transcript.txt`)
 - [ ] es · transcripts / hear this idea transcripts / 1688259764_sandberg-live.txt · 1ZLczVamKiLggKK1WSkkZMk-5zARSp4Jy · 61 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs163transcript.txt · 1qNxHx6cepkiVF79zE8xNUutwjr-qv_ZW · 61 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs136transcript.txt · 1Jj0tTc1MJWUUoF7QX3G5jhf6F8wnHheZ · 61 KB · txt
@@ -2971,7 +2971,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / 296_37e16.txt · 1w4FnsRTqgcZL6i1QJtZXSsP_X3pahpha · 41 KB · txt · es done 2026-11-09 (5/5 batches, `Español/archive/296_37e16.txt`)
 - [x] es · arxiv papers (rough) / DL_WP_the-state-of-artificial-intelligence.txt · 1ZpCzC6x2f_-zv4016a5TVtFPWTitdAI0 · 42 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/DL_WP_the-state-of-artificial-intelligence.txt`)
 - [x] es · arxiv papers (rough) / 25_20T1_20P10_20ID_20226.txt · 1c3QwohHGTamwfqg_j1xPDz7Vl78hfV3w · 42 KB · txt · es done 2026-11-09 (6/6 batches, `Español/archive/25_20T1_20P10_20ID_20226.txt`)
-- [ ] es · arxiv papers (rough) / WORRTF.txt · 14r8M62M4MQxpFrTeBW5zAVUJaduqwF5i · 42 KB · txt
+- [x] es · arxiv papers (rough) / WORRTF.txt · 14r8M62M4MQxpFrTeBW5zAVUJaduqwF5i · 42 KB · txt · es done 2026-11-10 (6/6 batches, `Español/archive/WORRTF.txt`)
 - [ ] es · arxiv papers (rough) / file_1511610457049.txt · 19RIVtQPTpOp6qtEoNI1Qx--uot2VBL-D · 43 KB · txt
 - [ ] es · arxiv papers (rough) / PETSAS-12.txt · 1kCuK2_z08eBq5tUdv7f7rmcwSr3DwFYZ · 44 KB · txt
 - [ ] es · arxiv papers (rough) / LIPIcs-AofA-2018-5.txt · 1aeb7kSraLNDJ7RcOGA7pqrl4Xs_VrpaA · 44 KB · txt
@@ -3093,52 +3093,52 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · 2024 additions (may be redundant or disorganized) / acx / open-thread-207.txt · 1DG0Dlfo7FgXov-QfoBFa_UR9Jav071MY · 2 KB · txt · under 2 KB: empty page or stub
 - [-] es · 2024 additions (may be redundant or disorganized) / acx / open-thread-208.txt · 1y1XUQgYBZVg_m478sZpAG9Jb1PtQi2lt · 2 KB · txt · under 2 KB: empty page or stub
 - [-] es · 2024 additions (may be redundant or disorganized) / acx / open-thread-209.txt · 1bJkhVaomcDhKQd5HAwiDyuzSllkZb2Ep · 2 KB · txt · under 2 KB: empty page or stub
-- [ ] es · 2024 additions (may be redundant or disorganized) / acx / addendum-to-luvox-post.txt · 12IP3CqMbqKi-LI1tNWaiHPvFlV8wIb2e · 2 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / acx / addendum-to-luvox-post.txt · 12IP3CqMbqKi-LI1tNWaiHPvFlV8wIb2e · 2 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/addendum-to-luvox-post.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / openphil / macroscience-podcast-matt-clancy-e9a88c14.txt · 17cche2ClhOS8-QOIaRH8BJFSgAbDLC0e · 3 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / acx / book-review-contest-rules-2022.txt · 13VXY_CdDOvAyxrhzBhMbCp_kCMJg1HCW · 3 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / will-scaling-work-narration-2a200a83.txt · 12GsN3JsdAXCR2PnDD3FEEV6CLsAn6bbf · 3 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / volunteering-for-infection-participant-perspectives-on-a-hepatitis-c-virus-controlled-human-infection-model-32300aa6.txt · 1pJIyAU46E5ZYtZLhFCxmhrjJK_QEz2ih · 3 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / acx / book-review-contest-rules-2022.txt · 13VXY_CdDOvAyxrhzBhMbCp_kCMJg1HCW · 3 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/book-review-contest-rules-2022.txt`)
+- [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / will-scaling-work-narration-2a200a83.txt · 12GsN3JsdAXCR2PnDD3FEEV6CLsAn6bbf · 3 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/will-scaling-work-narration-2a200a83.txt`)
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / volunteering-for-infection-participant-perspectives-on-a-hepatitis-c-virus-controlled-human-infection-model-32300aa6.txt · 1pJIyAU46E5ZYtZLhFCxmhrjJK_QEz2ih · 3 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/volunteering-for-infection-participant-perspectives-on-a-hepatitis-c-virus-controlled-human-infection-model-32300aa6.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / lyndon-johnson-narration-df83050b.txt · 19HvRkra4djcfON4NsaS2mTiHywYFvF0b · 3 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / eu-farmed-fish-policy-reform-roadmap-brief-23dab114.txt · 1U2WxBwkSPt7FS4Nw_rC_f75R8vhit4Kj · 3 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / eradicating-rodenticides-from-us-pest-management-is-less-practical-than-we-thought-695d18a4.txt · 1G01s6f26X3nOW8S2G_-sTbtPzascT_fF · 3 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / eradicating-rodenticides-from-us-pest-management-is-less-practical-than-we-thought-695d18a4.txt · 1G01s6f26X3nOW8S2G_-sTbtPzascT_fF · 3 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/eradicating-rodenticides-from-us-pest-management-is-less-practical-than-we-thought-695d18a4.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / acx / open-thread-205.txt · 1XQX7HTwwQAMioHxuY2JTDHxv52guygtA · 3 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / joseph-carlsmith-666d0174.txt · 17ttV644-EAqkE7KASc0_n2gtidfIaLCI · 3 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / optimizing-rabies-vaccination-of-dogs-in-india-e93ad808.txt · 120rL6qdn-M5D-PGW6h94ACeI1CjCyqjv · 3 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / jimmy-soni-789870f5.txt · 17ezQrOYWx7dpXhUha2DlXLDoUHpqjUOF · 3 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / razib-khan-0d964ff5.txt · 1VDz0eaMf-CbwzC3smC6SAYCTeJvgaxuu · 3 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / razib-khan-0d964ff5.txt · 1VDz0eaMf-CbwzC3smC6SAYCTeJvgaxuu · 3 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/razib-khan-0d964ff5.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / ananyo-bhattacharya-a31f4f52.txt · 1Bax1EMZkcBpivHxvjEwaCGeYrc8YMiG2 · 3 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / agustin-lebron-2454d4ad.txt · 1drWwLImUtSehH7G1_n41C6W00_ImDAoR · 4 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / alexander-mikaberidze-57d80a58.txt · 1s2nDaRUDVH_3gwMBZPvjZTj4DG4Pev3Z · 4 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / acx / resubmit-and-summarize-your-proposals-for.txt · 1BsLadgFrimGxfSskwDipKYpdGuxI8ibx · 4 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / bryan-caplan-2-65b4bd3f.txt · 1NWVCeRnA0PCjpaz7ofCVOWgxV10qXUAh · 4 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / openphil / tom-davidson-on-how-quickly-ai-could-automate-the-economy-15dfd30f.txt · 18w_I3Xd4GC6bK2iPKaiY-7rJEnMAl6Sq · 4 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / openphil / tom-davidson-on-how-quickly-ai-could-automate-the-economy-15dfd30f.txt · 18w_I3Xd4GC6bK2iPKaiY-7rJEnMAl6Sq · 4 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/tom-davidson-on-how-quickly-ai-could-automate-the-economy-15dfd30f.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / stephen-grugett-b2c5be11.txt · 1GaWKZnQeraU5TD-nPHN3FDsUCLFrKZQO · 4 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / fin-moorhouse-12e75f3b.txt · 1GnA0pLykJ74D5GIEpa3EgeVlBYP8YDdZ · 4 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / pradyu-prasad-61ffe5a8.txt · 1zsg8Acnp5eP5qid3L_ORvOg4z7EU4NQL · 4 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / richard-hanania-eeefd90f.txt · 1J8AuBa8dF_iiIPfcio4oX2OVmqy0l93l · 4 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / acx / open-thread-210.txt · 1vfakT0JMZp-FnLpSgVvW4iY_nnnOCAID · 4 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / acx / open-thread-210.txt · 1vfakT0JMZp-FnLpSgVvW4iY_nnnOCAID · 4 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/open-thread-210.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / acx / motivated-reasoning-as-misapplied.txt · 1U2O7QuDZJPYOGjD76Q9z5WymtiGxeY3e · 4 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / acx / lewis-carroll-invented-retroactive-public-goods.txt · 1l3B5jUljtQGcjwWbtfzlvlhQffLmg1XH · 4 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / survey-on-intermediate-goals-in-ai-governance-ef585df7.txt · 1soEQOm7zJ1Essx_Sq8SX9IOhqhg5EscX · 5 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / survey-on-intermediate-goals-in-ai-governance-ef585df7.txt · 1soEQOm7zJ1Essx_Sq8SX9IOhqhg5EscX · 5 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/survey-on-intermediate-goals-in-ai-governance-ef585df7.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / ea forum scrape 10-4-24 / parse.txt · 1IIg7kgSeIqtSHNgfRtoiWa1eKrvSXsqz · 5 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / corporate-social-responsibility-bfcdf5fb.txt · 1kkKCagxiRLCFcmYd85J9Beq2S62ehmX6 · 5 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / carbon-capture-landscape-and-challenges-a16cc582.txt · 15uB2ErUEExv2jNi69NeN5bMg1zTHjPVg · 5 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / risk-alignment-in-agentic-ai-systems-10a6efb9.txt · 1YL99cEqgjzB2_7QoeHDj_EDj1ZUZkt-H · 6 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / corporate-social-responsibility-bfcdf5fb.txt · 1kkKCagxiRLCFcmYd85J9Beq2S62ehmX6 · 5 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/corporate-social-responsibility-bfcdf5fb.txt`)
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / carbon-capture-landscape-and-challenges-a16cc582.txt · 15uB2ErUEExv2jNi69NeN5bMg1zTHjPVg · 5 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/carbon-capture-landscape-and-challenges-a16cc582.txt`)
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / risk-alignment-in-agentic-ai-systems-10a6efb9.txt · 1YL99cEqgjzB2_7QoeHDj_EDj1ZUZkt-H · 6 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/risk-alignment-in-agentic-ai-systems-10a6efb9.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / openphil / superforecasting-ai-2159e495.txt · 1W-2nz3r7hATUpIXl6xObL8plT45JF5pE · 6 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / paths-to-reducing-rodenticide-use-in-the-us-05c4dabd.txt · 1YHU3yW9HBhM-pFoe6n_zHK8gxyYhXKFv · 6 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / clean-energy-price-trajectories-516dea15.txt · 14Z7KlYE-yc_-nfGfTUEqoI0DrP0M3ean · 6 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / openphil / development-through-economic-growth-e21459ec.txt · 1JgGoCFB2XC0lQw34NKUojDNSkwC520J3 · 6 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / how-bad-would-human-extinction-be-e4765c46.txt · 1kgyhr7qAR1XkAqBzAvrtF2z3ROzmZ0qS · 6 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / openphil / development-through-economic-growth-e21459ec.txt · 1JgGoCFB2XC0lQw34NKUojDNSkwC520J3 · 6 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/development-through-economic-growth-e21459ec.txt`)
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / how-bad-would-human-extinction-be-e4765c46.txt · 1kgyhr7qAR1XkAqBzAvrtF2z3ROzmZ0qS · 6 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/how-bad-would-human-extinction-be-e4765c46.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / vitamin-a-usage-different-countries-5ab2c5a3.txt · 1xsT92UKDCWhfH3TUzCxUuuS145kXe93i · 7 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / openphil / exploring-cause-prioritization-in-the-journal-of-economic-perspectives-ee6e42ff.txt · 1u3ILfs2eObHZh5zkay_6yTTFC1QR0bPO · 7 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / climate-philanthropy-landscape-1bfe82d7.txt · 1t5bnbCjmptAsGkdRIiXVaUrzebA-xCLV · 7 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / evidence-review-family-planning-interventions-41cc4d01.txt · 1koDErd0a0OPuLhlNA_yjCmyMpi6NwTJV · 7 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / openphil / announcing-the-open-philanthropy-ai-worldviews-contest-5b8a9006.txt · 1PNZM4ImN78hsYCi-a0B8JVQQ5BB1Tu6t · 7 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / climate-philanthropy-landscape-1bfe82d7.txt · 1t5bnbCjmptAsGkdRIiXVaUrzebA-xCLV · 7 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/climate-philanthropy-landscape-1bfe82d7.txt`)
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / evidence-review-family-planning-interventions-41cc4d01.txt · 1koDErd0a0OPuLhlNA_yjCmyMpi6NwTJV · 7 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/evidence-review-family-planning-interventions-41cc4d01.txt`)
+- [x] es · 2024 additions (may be redundant or disorganized) / openphil / announcing-the-open-philanthropy-ai-worldviews-contest-5b8a9006.txt · 1PNZM4ImN78hsYCi-a0B8JVQQ5BB1Tu6t · 7 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/announcing-the-open-philanthropy-ai-worldviews-contest-5b8a9006.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / larval-source-management-88f6b9a9.txt · 1yKyc505dj6ggiTkqrDYxgL1Xq-9sP_m0 · 7 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / openphil / holden-karnofsky-is-leaving-open-phil-for-the-carnegie-endowment-for-international-peace-22fd3bb4.txt · 1cqkPLcYAB3IGjfJ_KM1_8LqH-cHBmt-H · 7 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / acx / grading-my-2021-predictions.txt · 1sgPApmZM5RTeymKy6wRqRZ1LCE01EenX · 8 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / scientific-capacity-in-sub-saharan-africa-4062a688.txt · 11hcYeBrX4jTWkeNw8IACUSWsoAnraJUu · 8 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / openphil / new-positions-on-our-cause-prioritization-team-global-health-and-wellbeing-55af1d0e.txt · 1FanfESjY0MNKqrhK2t5bntdo5-6xg2ju · 8 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / acx / grading-my-2021-predictions.txt · 1sgPApmZM5RTeymKy6wRqRZ1LCE01EenX · 8 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/grading-my-2021-predictions.txt`)
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / scientific-capacity-in-sub-saharan-africa-4062a688.txt · 11hcYeBrX4jTWkeNw8IACUSWsoAnraJUu · 8 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/scientific-capacity-in-sub-saharan-africa-4062a688.txt`)
+- [x] es · 2024 additions (may be redundant or disorganized) / openphil / new-positions-on-our-cause-prioritization-team-global-health-and-wellbeing-55af1d0e.txt · 1FanfESjY0MNKqrhK2t5bntdo5-6xg2ju · 8 KB · txt · es done 2026-11-10 (1/1 batches, `Español/archive/new-positions-on-our-cause-prioritization-team-global-health-and-wellbeing-55af1d0e.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / openphil / new-grantmaking-program-forecasting-b2ab5f8e.txt · 1lz0G5CXdFhPQG71EAxnBugX5ca4qQw8j · 8 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / openphil / what-is-a-living-literature-review-52d5837c.txt · 1Q45cJfMsKxVPAGTZFuJh5bkYy_KJHu8A · 9 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / openphil / alexander-berger-is-now-sole-ceo-of-open-philanthropy-0b65dd90.txt · 1JF7n1sIDFZpFidii-FGQIA8wroWLbgVV · 9 KB · txt
