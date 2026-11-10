@@ -1,0 +1,228 @@
+{
+ "book": "incorporating-and-visualizing-uncertainty-in-cost-effectiveness-analyses-0c5f7b70",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 3,
+ "units": [
+  {
+   "id": "c000u0147",
+   "text": "Using Distributr, I was able to visualize and assess the correspondence of a range of different distributions to the best, pessimistic, and optimistic guesses from GiveWell’s CEA of Strongminds. For example, GiveWell suggests a social desirability bias correction to the effect of the Strongminds intervention of approximately 80% [70%-90%]. I used a beta distribution to reflect this estimate being a proportion/percentage. Assuming that the pessimistic and optimistic ranges represent a 90% interval, this would correspond roughly to a beta distribution with a mean of .8 and precision of 40:"
+  },
+  {
+   "id": "c000u0148",
+   "text": "By using a range of distributions to make similar approximations to the estimates provided by GiveWell, it is possible to generate an entire set of probabilistic distributions corresponding to each of the input variables used in the Strongminds CEA. These can then be combined together to produce probabilistic estimates of cost effectiveness."
+  },
+  {
+   "id": "c000u0149",
+   "text": "Approximating and running a probabilistic CEA for Strongminds based on GiveWell’s numbers"
+  },
+  {
+   "id": "c000u0150",
+   "text": "Approximating the GiveWell inputs"
+  },
+  {
+   "id": "c000u0151",
+   "text": "The table below shows HLI point estimates for different inputs to a CEA for Strongminds as reported in the GiveWell post, with additional inputs that GiveWell included in their CEA, along with GiveWell’s best, optimistic, and pessimistic estimates for these inputs. I include distributions that roughly correspond to these GiveWell estimates and an example piece of R code that would generate the respective distribution (in the Appendix, I show that similar conclusions to those below apply if just agnostic, uniform distributions are used instead)."
+  },
+  {
+   "id": "c000u0152",
+   "text": "I stress that these really are only approximate matches, and also that they are based on an assumption of the GiveWell estimates representing something like a mean for the best guess, and a 90% central interval for the optimistic and pessimistic bounds. These numbers would have to be changed if this were not the case, and in practice one would seek to generate these distributions in collaboration with the person proposing the plausible values, to ensure the distributions reflect the knowledge and expectations they are intended to encode. This process can also help to refine and become more explicit about one’s expectations. Some points to consider here would be not only what the uncertainty bounds represent, but also whether the point estimate reflects the mean, the median, the mode - which can diverge meaningfully when using distributions that are not symmetrical. As an example of where this kind of consultation would be useful, the"
+  },
+  {
+   "id": "c000u0153",
+   "text": "Duration multiplier"
+  },
+  {
+   "id": "c000u0154",
+   "text": "point estimate and bounds were particularly difficult to generate within a reasonable degree of similarity using a formal statistical distribution, and the generated values from the chosen distribution have a long tail that can skew into negative durations (which is not possible for this input). I therefore capped how low these values were allowed to go to 0.2 after sampling them from the distribution. A more appropriate distribution that would not need to be artificially capped, or a different cap, might be chosen after further discussion."
+  },
+  {
+   "id": "c000u0155",
+   "text": "The point of this procedure is therefore not to directly update the estimates provided by either GiveWell or by HLI, but to demonstrate - with a concrete and relevant example - how incorporating uncertainty might be done, and how such a probabilistic approach might plausibly lead to different conclusions and levels of uncertainty in the final estimates."
+  },
+  {
+   "id": "c000u0156",
+   "text": "Performing the cost effectiveness calculations"
+  },
+  {
+   "id": "c000u0157",
+   "text": "In the CEA, we first need to calculate the expected effect for an individual directly undergoing the intervention. This is simply the product of"
+  },
+  {
+   "id": "c000u0158",
+   "text": "Initial effect"
+  },
+  {
+   "id": "c000u0159",
+   "text": "Social desirability"
+  },
+  {
+   "id": "c000u0160",
+   "text": "Publication bias"
+  },
+  {
+   "id": "c000u0161",
+   "text": "Context change"
+  },
+  {
+   "id": "c000u0162",
+   "text": "Duration multiplier"
+  },
+  {
+   "id": "c000u0163",
+   "text": ". Next, we can use this"
+  },
+  {
+   "id": "c000u0164",
+   "text": "Individual effect"
+  },
+  {
+   "id": "c000u0165",
+   "text": "estimate to calculate an expected"
+  },
+  {
+   "id": "c000u0166",
+   "text": "Indirect household effect"
+  },
+  {
+   "id": "c000u0167",
+   "text": ": how much those in the receiver’s household indirectly benefit from the receiver directly getting the intervention. This is the result of:"
+  },
+  {
+   "id": "c000u0168",
+   "text": "Individual effect"
+  },
+  {
+   "id": "c000u0169",
+   "text": "Household benefit"
+  },
+  {
+   "id": "c000u0170",
+   "text": "(N household - 1)."
+  },
+  {
+   "id": "c000u0171",
+   "text": "The"
+  },
+  {
+   "id": "c000u0172",
+   "text": "Total effect"
+  },
+  {
+   "id": "c000u0173",
+   "text": "of the intervention is then"
+  },
+  {
+   "id": "c000u0174",
+   "text": "Individual effect"
+  },
+  {
+   "id": "c000u0175",
+   "text": "Indirect household effect"
+  },
+  {
+   "id": "c000u0176",
+   "text": "Now that we have this estimated"
+  },
+  {
+   "id": "c000u0177",
+   "text": "Total effect"
+  },
+  {
+   "id": "c000u0178",
+   "text": ", we convert it to a general scale of ‘life satisfaction units’. This is done by getting the product of:"
+  },
+  {
+   "id": "c000u0179",
+   "text": "Total effect"
+  },
+  {
+   "id": "c000u0180",
+   "text": "Satisfaction per SD"
+  },
+  {
+   "id": "c000u0181",
+   "text": ". Next, we convert this to an estimate of how many of these ‘life satisfaction units’ we get per $1000 spent on the intervention:"
+  },
+  {
+   "id": "c000u0182",
+   "text": "Total effect in satisfaction units"
+  },
+  {
+   "id": "c000u0183",
+   "text": "(1000 / Cost)"
+  },
+  {
+   "id": "c000u0184",
+   "text": "Finally, if we wish, we can compare this"
+  },
+  {
+   "id": "c000u0185",
+   "text": "Life satisfaction units per $1k"
+  },
+  {
+   "id": "c000u0186",
+   "text": "estimate with other interventions that have been estimated in terms of this same metric. In the GiveWell post, this is done relative to both GiveDirectly and the Against Malaria Foundation (AMF):"
+  },
+  {
+   "id": "c000u0187",
+   "text": "Life satisfaction units per $1k Strongminds / Life satisfaction units per $1k of comparison intervention"
+  },
+  {
+   "id": "c000u0188",
+   "text": ". HLI and GiveWell suggested that GiveDirectly achieved 8"
+  },
+  {
+   "id": "c000u0189",
+   "text": "Life satisfaction units per $1k"
+  },
+  {
+   "id": "c000u0190",
+   "text": ", and AMF was given 81 on this metric by HLI, and 70 by GiveWell. We stick with the GiveWell estimate in our probabilistic analysis."
+  },
+  {
+   "id": "c000u0191",
+   "text": "Now, we can see how these intermediate and final estimates compare when running a probabilistic approximation based on the optimistic and pessimistic scenarios of GiveWell, relative to using these scenario bounds as direct inputs in the above calculations."
+  },
+  {
+   "id": "c000u0192",
+   "text": "Moving from the initial stages of the CEA (the"
+  },
+  {
+   "id": "c000u0193",
+   "text": "Individual effect"
+  },
+  {
+   "id": "c000u0194",
+   "text": ") to the final stages (comparing life satisfaction units per $1000 relative to AMF or GiveDirectly), the width of the uncertainty bounds go from 1.7 times to 2.8 times larger for the estimates made via an interval-based approach relative to the probabilistic approximation. The upper estimates based upon a fuller probabilistic estimation of the effects of Strongminds are consequently much further from the HLI point estimates than are the upper bounds suggested in the GiveWell post."
+  },
+  {
+   "id": "c000u0195",
+   "text": "Again, the extent of possible overestimation of uncertainty based upon using an interval-based approach would depend on exactly what those intervals represent, and would be different if taken to be something other than a 90% interval. This may even highlight a further limitation of the interval-based approach: we may not know exactly what the points and intervals are intended to represent. They could reflect the 90% or the 95% range of the data; one person’s understanding of ‘pessimistic’ may be very different from another’s. They could be the central 90% of values, cutting off the top and bottom 5%, or they could be the 90%"
+  },
+  {
+   "id": "c000u0196",
+   "text": "most likely"
+  },
+  {
+   "id": "c000u0197",
+   "text": "expected"
+  },
+  {
+   "id": "c000u0198",
+   "text": "values. However, the only way this approach would not lead to at least some overestimation of uncertainty is if the bounds indicated the absolute maximum and minimum possible values for each input."
+  },
+  {
+   "id": "c000u0199",
+   "text": "If the estimates from an interval-based approach show greater uncertainty than seems reasonable based upon a fuller probabilistic assessment, does this even matter? After all, the mean estimates come out effectively the same. It might even be argued that these wider uncertainty intervals are a good thing, perhaps representing a conservative or more humble reflection of our uncertainty."
+  },
+  {
+   "id": "c000u0200",
+   "text": "I argue that it does matter - especially when it comes to assessing different programs relative to one another. We will discuss some approaches to comparing programs in the section"
+  },
+  {
+   "id": "c000u0201",
+   "text": "Making probabilistic comparisons with other programs/interventions"
+  }
+ ]
+}
