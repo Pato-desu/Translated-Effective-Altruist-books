@@ -9,7 +9,7 @@
 
 每种语言有一个发布版本（release），包含该语言的全部书籍。只想下载一本书，请用下方表格里的链接。
 
-- **英语（原版）**: 14 本书和 1845 篇短篇文本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
+- **英语（原版）**: 14 本书和 1938 篇短篇文本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
 - **西班牙语**: 13 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
 - **中文**: 2 本, [全部下载](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest)
 <!-- downloads:end -->
