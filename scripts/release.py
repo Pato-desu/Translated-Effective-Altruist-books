@@ -69,7 +69,7 @@ def block(readme: str, root: Path = ROOT) -> str:
         if not files:
             continue
         n = len(files)
-        books = sum(1 for f in files if f.suffix.lower() in {".epub", ".pdf"})
+        books = sum(1 for f in files if f.parent.name != "posts")  # [D21]: shorter texts live in posts/
         count = (t["texts"].format(b=books, t=n - books) if books < n
                  else f"{n} {t['one'] if n == 1 else t['many']}")
         rows.append(f"- **{t['names'][lang]}**: {count}, "

@@ -39,3 +39,25 @@ def test_readme_tables_hold_only_books():
         s, e = readme_split._table(lines, ("Book", "Libro", "书名"))
         not_books = [l[:80] for l in lines[s + 2:e] if not readme_split.is_book(l)]
         assert not not_books, f"{name}: move these rows to the ARCHIVE page (python scripts/readme_split.py): {not_books}"
+
+
+def test_books_together_posts_in_their_own_folder():
+    """Owner request 2026-11-10 ([D21]): books at the top of each language folder, shorter texts in posts/."""
+    wrong = []
+    for folder in ("English, Original", "Español", "Chinese"):
+        base = ROOT / folder
+        assert not (base / "archive").exists(), f"{folder}/archive/ should be gone (books at the top, posts in posts/)"
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        page = (ROOT / "ARCHIVE.md").read_text(encoding="utf-8")
+        for p in base.rglob("*"):
+            if not p.is_file():
+                continue
+            link = quote(p.relative_to(ROOT).as_posix())
+            in_posts = p.parent == base / "posts"
+            if in_posts and link not in page:
+                wrong.append(f"{p.relative_to(ROOT)} is in posts/ but not on ARCHIVE.md")
+            if not in_posts and p.parent != base:
+                wrong.append(f"{p.relative_to(ROOT)} is in an unexpected subfolder")
+            if not in_posts and link not in readme:
+                wrong.append(f"{p.relative_to(ROOT)} is a book file but has no README row")
+    assert not wrong, "\n".join(wrong[:20])

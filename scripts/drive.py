@@ -9,7 +9,7 @@ The key comes from the environment variable GOOGLE_DRIVE_API_KEY (DRIVE_API_KEY 
 X-Goog-Api-Key header, never in a URL, and never printed, logged or written to a file. An API key only reads files
 shared as "anyone with the link": it cannot see private files or change anything in Drive.
 Downloads land in inbox/, which git ignores: a run fetches the next file, translates it, and archive.py finish keeps
-the original in `English, Original/archive/`.
+the original in `English, Original/` (books) or `English, Original/posts/` (shorter texts).
 """
 from __future__ import annotations
 

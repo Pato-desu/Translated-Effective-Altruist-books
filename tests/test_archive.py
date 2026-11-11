@@ -26,8 +26,8 @@ def run(src, root, lang="es"):
 
 
 def test_out_path_keeps_format_and_pdf_becomes_epub(tmp_path):
-    assert archive.out_path(tmp_path / "a.txt", "es", tmp_path) == tmp_path / "Español" / "archive" / "a.txt"
-    assert archive.out_path(tmp_path / "a.pdf", "es", tmp_path) == tmp_path / "Español" / "archive" / "a.epub"
+    assert archive.out_path(tmp_path / "a.txt", "es", tmp_path) == tmp_path / "Español" / "posts" / "a.txt"
+    assert archive.out_path(tmp_path / "a.pdf", "es", tmp_path) == tmp_path / "Español" / "a.epub"
     with pytest.raises(SystemExit):
         archive.prepare(tmp_path / "a.docx", tmp_path)
 
@@ -37,7 +37,7 @@ def test_text_and_html_roundtrip_keep_structure(tmp_path):
         src = tmp_path / name
         src.write_text(content, encoding="utf-8")
         out = run(src, tmp_path)
-        assert out == tmp_path / "Español" / "archive" / name
+        assert out == tmp_path / "Español" / "posts" / name
         got = out.read_text(encoding="utf-8")
         if name.endswith(".txt"):
             assert got == content
@@ -52,7 +52,7 @@ def test_pdf_becomes_epub(tmp_path):
     from pdffix import make_pdf
     src = make_pdf(tmp_path / "fix.pdf")
     out = run(src, tmp_path)
-    assert out == tmp_path / "Español" / "archive" / "fix.epub"
+    assert out == tmp_path / "Español" / "fix.epub"
     assert epubcore.check(out).ok
     nav = epubcore.Epub.open(out).entries["OEBPS/nav.xhtml"].decode()
     assert "Introduction" in nav and "The Risks" in nav
@@ -68,13 +68,13 @@ def test_finish_keeps_the_english_original(tmp_path):
     src.parent.mkdir(parents=True)
     src.write_text(TXT, encoding="utf-8")
     run(src, tmp_path)
-    kept = tmp_path / "English, Original" / "archive" / "memo.txt"
+    kept = tmp_path / "English, Original" / "posts" / "memo.txt"
     assert kept.read_text(encoding="utf-8") == TXT
     assert archive.keep_original(kept, tmp_path) == kept.resolve()     # already there: left in place
 
 
 def test_resolve_book_looks_in_subfolders(tmp_path):
-    f = tmp_path / "English, Original" / "archive" / "Some Book.pdf"
+    f = tmp_path / "English, Original" / "posts" / "Some Book.pdf"
     f.parent.mkdir(parents=True)
     f.write_bytes(b"%PDF")
     (tmp_path / "inbox").mkdir()

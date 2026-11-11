@@ -1,4 +1,5 @@
-"""Archive path (M4.2): one Drive-archive file (txt, html, md or pdf) into `<language folder>/archive/`.
+"""Archive path (M4.2): one Drive-archive file (txt, html, md or pdf) into its language folder: a PDF becomes a book
+(EPUB at the top of `<language folder>/`), shorter texts keep their format in `<language folder>/posts/` ([D21]).
 
     python scripts/archive.py prepare <file> <lang>   # prints the file to split (a PDF becomes work/<slug>/<slug>.md)
     python scripts/archive.py finish <file> <lang> [--force] [--allow-missing]
@@ -6,7 +7,7 @@
 Between the two, translate as for any book: `epub.py split|begin|next-batches|collect|qa <prepared file> <lang>`.
 Text, HTML and Markdown stay in their format ([D12]); a PDF is read as text into Markdown chapters and the
 published result is one EPUB ([D12], [D15]). Scanned PDFs are refused by pdfread and skipped in QUEUE.md.
-`finish` also keeps the English original in `English, Original/archive/`, which is published with the translations.
+`finish` also keeps the English original in `English, Original/` (books) or `English, Original/posts/`, which is published with the translations.
 """
 from __future__ import annotations
 
@@ -26,14 +27,22 @@ import segment  # noqa: E402
 SUPPORTED = (".txt", ".text", ".md", ".markdown", ".html", ".htm", ".xhtml", ".pdf")
 
 
-def archive_dir(lang: str, root: Path = config.ROOT) -> Path:
-    return root / config.lang_cfg(lang)["folder"] / "archive"
+POSTS = "posts"  # shorter texts live here; books sit at the top of the language folder ([D21])
+
+
+def is_book(src: Path) -> bool:
+    return Path(src).suffix.lower() in (".pdf", ".epub")
+
+
+def archive_dir(lang: str, root: Path = config.ROOT, src: Path | None = None) -> Path:
+    base = root / config.lang_cfg(lang)["folder"]
+    return base if src is not None and is_book(src) else base / POSTS
 
 
 def out_path(src: Path, lang: str, root: Path = config.ROOT) -> Path:
     src = Path(src)
     name = src.with_suffix(".epub").name if src.suffix.lower() == ".pdf" else src.name
-    return archive_dir(lang, root) / name
+    return archive_dir(lang, root, src) / name
 
 
 def prepared_path(src: Path, root: Path = config.ROOT) -> Path:
@@ -63,13 +72,13 @@ def strip_cid(md: str) -> str:
 
 
 def keep_original(src: Path, root: Path = config.ROOT) -> Path:
-    """Copy the English original into `English, Original/archive/` (published like the translations).
+    """Copy the English original into `English, Original/` (books) or its `posts/` (published like the translations).
     A file already under `English, Original/` stays where it is."""
     src = Path(src).resolve()
     originals = (root / config.SOURCE_DIR).resolve()
     if originals in src.parents:
         return src
-    dst = originals / "archive" / src.name
+    dst = (originals if is_book(src) else originals / POSTS) / src.name
     if not (dst.is_file() and dst.stat().st_size == src.stat().st_size):
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)

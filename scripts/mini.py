@@ -96,13 +96,13 @@ DONE = re.compile(r"^- \[x\] es · (?P<path>.+?) · (?P<id>[0-9A-Za-z_-]{25,}) �
 
 
 def _used(slug: str, name: str, taken: set) -> bool:
-    return slug in taken or (ROOT / "work" / slug).exists() or (ROOT / "Español" / "archive" / name).exists()
+    return slug in taken or (ROOT / "work" / slug).exists() or (ROOT / "Español" / "posts" / name).exists()
 
 
 def _orphan(slug: str, name: str, taken: set) -> bool:
     """work/<slug> was started for this very file, but the file is neither in flight nor finished."""
     index = ROOT / "work" / slug / "es" / "index.json"
-    if slug in taken or not index.is_file() or (ROOT / "Español" / "archive" / name).exists():
+    if slug in taken or not index.is_file() or (ROOT / "Español" / "posts" / name).exists():
         return False
     return json.loads(index.read_text(encoding="utf-8")).get("source") == f"inbox/{name}"
 
@@ -228,11 +228,11 @@ def cmd_finish() -> list[str]:
         name = Path(f["src"]).name
         folder = f["path"].split(" / ")[0]
         title = title_for(ROOT / f["src"])
-        add_rows(f"English, Original/archive/{name}", f"Español/archive/{name}", folder, title)
-        tick(f["id"], f"es done {today} ({n}/{n} batches, `Español/archive/{name}`)")
+        add_rows(f"English, Original/posts/{name}", f"Español/posts/{name}", folder, title)
+        tick(f["id"], f"es done {today} ({n}/{n} batches, `Español/posts/{name}`)")
         with (ROOT / "sources.md").open("a", encoding="utf-8") as fh:
             fh.write(f"| {title} | EA Archive, Main content mini / {f['path'].rsplit(' / ', 1)[0]}, Drive id {f['id']}, "
-                     f"via scripts/drive.py, original in `English, Original/archive/` | web page text; licence not stated | es (`Español/archive/`) |\n")
+                     f"via scripts/drive.py, original in `English, Original/posts/` | web page text; licence not stated | es (`Español/posts/`) |\n")
         f["done"] = today
         done.append(out)
     state["files"] = [f for f in state["files"] if not f.get("done")]
