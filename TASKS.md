@@ -134,6 +134,9 @@
   - **Done:** Report: `python scripts/drive.py check` passes; `drive.py list` of Main content mini, Non-EA and Main content (book pdfs first) saved to `work/drive-tree.tsv`; QUEUE.md expanded into file lines (short first, owner's folder order, [D9]/[D14]) with Drive ids and sizes; A Rationalist's Tale PDF fetched into `English, Original/archive/` and linked in the READMEs. If `check` fails (key missing or Drive API not enabled), the exact error goes to INBOX with the fix, and runs fall back to the connector.
   - Evidence 2026-10-29: `drive.py check` passes (root: Audio 27 GB, Main content 2 GB, Main content mini 129 MB, Non-EA 21 GB). `work/drive-tree.tsv` holds 35,000+ entries (Main content mini 3,299 text files, Non-EA 46 PDFs, Main content 30,893 files). `scripts/queue.py build` writes QUEUE.md: every Main content mini and Non-EA file and Main content's book pdfs as file lines with id and size, the other Main content subfolders one line each until reached (D19). A Rationalist's Tale PDF: Drive refuses it with 403 "identified as malware or spam" (needs the file owner's acknowledgement), so only its translation is published. `scripts/mini.py next|finish` runs many small files per run (fetch, prepare, split, claim; then collect, finish, README rows, sources.md, QUEUE tick); 143 tests pass.
 
+- [ ] **M4.8 Books with books, posts in their own folder (owner request 2026-11-10, [D21])** · 2h
+  - **Done:** Test: in `English, Original/` and `Español/`, every book (README table row) sits at the language folder's top level next to the owner's two books, and every shorter text (ARCHIVE page row) sits in `<language>/posts/`; no `archive/` folder is left; `archive.py finish`, `mini.py finish`, `release.py`, `publish.py` and `tests/test_readme.py` use the new layout; README and ARCHIVE links resolve; pytest passes. Public repo: `publish.py --prune` removes the old paths.
+
 ## Blocked (owner)
 ## Stuck
 ## Parked
