@@ -161,8 +161,9 @@ def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Re
         if "<" in TOKEN.sub("", t):
             res.errors.append(f"{uid}: stray '<' in the text (write &lt; for a literal one)")
         ls, lt = _vlen(s, lang), _vlen(t, lang)
-        tot_src += ls
-        tot_out += lt
+        if uid not in accept:  # accepted units (references, garbled source) do not count toward the batch ratio
+            tot_src += ls
+            tot_out += lt
         if ls >= 40 and lt and uid not in accept:
             r = lt / ls
             if not (lo * slo <= r <= hi * shi):
