@@ -751,7 +751,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · charity entrepreneurship / Why charity entrepreneurship is one of the highest-impact things you can do.txt · 1isHvIIlF8PeRZLxF_0gyxTniOpI7oC1z · 36 KB · txt · es done 2026-10-29 (5/5 batches, `Español/posts/Why charity entrepreneurship is one of the highest-impact things you can do.txt`)
 - [x] es · charity entrepreneurship / 9475db_a1f6dde1f00e4e768b807327dd17a13e.txt · 1Xbp_nrLMd8_6PQfFWEuEH5njE6DF4Obk · 65 KB · txt · es done 2026-11-12 (8/8 batches, `Español/posts/9475db_a1f6dde1f00e4e768b807327dd17a13e.txt`)
 - [x] es · charity entrepreneurship / 26c75f_9fabb713c4c245f4beab12d0b0ca491d.txt · 18mtf-QlMqBSpfuET279Z2x02GVEc-HLp · 67 KB · txt · es done 2026-11-12 (9/9 batches, `Español/posts/26c75f_9fabb713c4c245f4beab12d0b0ca491d.txt`)
-- [ ] es · charity entrepreneurship / 9475db_eb7241bc20dd485ea5a58b064a7ac7cf.txt · 1pY3gHQkCpijNI4qd3tsGnFkPC5Wozt4o · 70 KB · txt
+- [x] es · charity entrepreneurship / 9475db_eb7241bc20dd485ea5a58b064a7ac7cf.txt · 1pY3gHQkCpijNI4qd3tsGnFkPC5Wozt4o · 70 KB · txt · es done 2026-11-13 (8/8 batches, `Español/posts/9475db_eb7241bc20dd485ea5a58b064a7ac7cf.txt`)
 - [ ] es · charity entrepreneurship / 9475db_78d4ea33d14746dc98622c2e6fa85e72.txt · 1vzLTlMFYH7UzLO1V8BlT2yFqqzQmLvvr · 92 KB · txt
 - [ ] es · charity entrepreneurship / 9475db_e180d0f6ed634523a1e5ffa6f56c1dcf.txt · 1j9FQ77yPwvw2dy5yvCueEYHH64LCpWKj · 93 KB · txt
 - [-] es · LessWrong top posts / There_s No Fire Alarm for Artificial General Intelligence - LessWrong.txt · 1jU_5Cqq70yEpMABYqIPYuzOA4WMCOxkP · 1 KB · txt · under 2 KB: empty page or stub
@@ -831,11 +831,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · LessWrong top posts / Use curiosity - LessWrong.txt · 1vKTolv2QHIQDwyjjKJe7Tr2SMwI6ODKw · 56 KB · txt · es done 2026-10-29 (8/8 batches, `Español/posts/Use curiosity - LessWrong.txt`)
 - [x] es · LessWrong top posts / What 2026 looks like - LessWrong.txt · 1nBTOvHt-qmMkzCYpySEcZrE8CVTf557V · 58 KB · txt · es done 2026-10-29 (9/9 batches, `Español/posts/What 2026 looks like - LessWrong.txt`)
 - [x] es · LessWrong top posts / A Return to Discussion - LessWrong.txt · 1DuZEyr93aXQbahvOZ0sgf9dfcP2YZ0y1 · 59 KB · txt · es done 2026-10-29 (8/8 batches, `Español/posts/A Return to Discussion - LessWrong.txt`)
-- [ ] es · LessWrong top posts / A Second Year of Spaced Repetition Software in the Classroom - LessWrong.txt · 1U2v8MpG0NLSiZDj3Jy4es5BxAEDFfL-l · 61 KB · txt
+- [x] es · LessWrong top posts / A Second Year of Spaced Repetition Software in the Classroom - LessWrong.txt · 1U2v8MpG0NLSiZDj3Jy4es5BxAEDFfL-l · 61 KB · txt · es done 2026-11-13 (9/9 batches, `Español/posts/A Second Year of Spaced Repetition Software in the Classroom - LessWrong.txt`)
 - [ ] es · LessWrong top posts / On saving the world - LessWrong.txt · 1szw4LtUGNArbFxNDPKlFpSEYEWHDwVKN · 61 KB · txt
-- [ ] es · LessWrong top posts / Unifying Bargaining Notions(1 of 2) - LessWrong.txt · 1E857_mVZ9aZvPb9k0FAbvjMgEgruLQxi · 70 KB · txt
+- [x] es · LessWrong top posts / Unifying Bargaining Notions(1 of 2) - LessWrong.txt · 1E857_mVZ9aZvPb9k0FAbvjMgEgruLQxi · 70 KB · txt · es done 2026-11-13 (10/10 batches, `Español/posts/Unifying Bargaining Notions(1 of 2) - LessWrong.txt`)
 - [ ] es · LessWrong top posts / Counter-theses on Sleep - LessWrong.txt · 1W0i_HT0Ht6lxOsswD8spvDgoAoypcbsS · 70 KB · txt
-- [ ] es · LessWrong top posts / Two-year update on my personal AI timelines - LessWrong.txt · 17KW1ylxQfpajLq_1DBf1iCFJdb6RKn1V · 75 KB · txt
+- [x] es · LessWrong top posts / Two-year update on my personal AI timelines - LessWrong.txt · 17KW1ylxQfpajLq_1DBf1iCFJdb6RKn1V · 75 KB · txt · es done 2026-11-13 (10/10 batches, `Español/posts/Two-year update on my personal AI timelines - LessWrong.txt`)
 - [ ] es · LessWrong top posts / Prediction is hard, especially of medicine - LessWrong.txt · 1jqEDkfq3hvQv1T-Z7k8_yVEnu8JdFEVE · 75 KB · txt
 - [ ] es · LessWrong top posts / Building up to an Internal Family Systems model - LessWrong.txt · 1T83q1lMopm0X-wX6BM-DaBgOUbCGxYGf · 78 KB · txt
 - [ ] es · LessWrong top posts / A Crash Course in the Neuroscience of Human Motivation - LessWrong.txt · 12PzBIQlRE-7Zz9tpQGaE1SC2P9YnxQH2 · 95 KB · txt
