@@ -832,19 +832,19 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · LessWrong top posts / What 2026 looks like - LessWrong.txt · 1nBTOvHt-qmMkzCYpySEcZrE8CVTf557V · 58 KB · txt · es done 2026-10-29 (9/9 batches, `Español/posts/What 2026 looks like - LessWrong.txt`)
 - [x] es · LessWrong top posts / A Return to Discussion - LessWrong.txt · 1DuZEyr93aXQbahvOZ0sgf9dfcP2YZ0y1 · 59 KB · txt · es done 2026-10-29 (8/8 batches, `Español/posts/A Return to Discussion - LessWrong.txt`)
 - [x] es · LessWrong top posts / A Second Year of Spaced Repetition Software in the Classroom - LessWrong.txt · 1U2v8MpG0NLSiZDj3Jy4es5BxAEDFfL-l · 61 KB · txt · es done 2026-11-13 (9/9 batches, `Español/posts/A Second Year of Spaced Repetition Software in the Classroom - LessWrong.txt`)
-- [ ] es · LessWrong top posts / On saving the world - LessWrong.txt · 1szw4LtUGNArbFxNDPKlFpSEYEWHDwVKN · 61 KB · txt
+- [x] es · LessWrong top posts / On saving the world - LessWrong.txt · 1szw4LtUGNArbFxNDPKlFpSEYEWHDwVKN · 61 KB · txt · es done 2026-11-13 (9/9 batches, `Español/posts/On saving the world - LessWrong.txt`)
 - [x] es · LessWrong top posts / Unifying Bargaining Notions(1 of 2) - LessWrong.txt · 1E857_mVZ9aZvPb9k0FAbvjMgEgruLQxi · 70 KB · txt · es done 2026-11-13 (10/10 batches, `Español/posts/Unifying Bargaining Notions(1 of 2) - LessWrong.txt`)
-- [ ] es · LessWrong top posts / Counter-theses on Sleep - LessWrong.txt · 1W0i_HT0Ht6lxOsswD8spvDgoAoypcbsS · 70 KB · txt
+- [x] es · LessWrong top posts / Counter-theses on Sleep - LessWrong.txt · 1W0i_HT0Ht6lxOsswD8spvDgoAoypcbsS · 70 KB · txt · es done 2026-11-13 (10/10 batches, `Español/posts/Counter-theses on Sleep - LessWrong.txt`)
 - [x] es · LessWrong top posts / Two-year update on my personal AI timelines - LessWrong.txt · 17KW1ylxQfpajLq_1DBf1iCFJdb6RKn1V · 75 KB · txt · es done 2026-11-13 (10/10 batches, `Español/posts/Two-year update on my personal AI timelines - LessWrong.txt`)
-- [ ] es · LessWrong top posts / Prediction is hard, especially of medicine - LessWrong.txt · 1jqEDkfq3hvQv1T-Z7k8_yVEnu8JdFEVE · 75 KB · txt
-- [ ] es · LessWrong top posts / Building up to an Internal Family Systems model - LessWrong.txt · 1T83q1lMopm0X-wX6BM-DaBgOUbCGxYGf · 78 KB · txt
+- [x] es · LessWrong top posts / Prediction is hard, especially of medicine - LessWrong.txt · 1jqEDkfq3hvQv1T-Z7k8_yVEnu8JdFEVE · 75 KB · txt · es done 2026-11-13 (10/10 batches, `Español/posts/Prediction is hard, especially of medicine - LessWrong.txt`)
+- [x] es · LessWrong top posts / Building up to an Internal Family Systems model - LessWrong.txt · 1T83q1lMopm0X-wX6BM-DaBgOUbCGxYGf · 78 KB · txt · es done 2026-11-13 (12/12 batches, `Español/posts/Building up to an Internal Family Systems model - LessWrong.txt`)
 - [ ] es · LessWrong top posts / A Crash Course in the Neuroscience of Human Motivation - LessWrong.txt · 12PzBIQlRE-7Zz9tpQGaE1SC2P9YnxQH2 · 95 KB · txt
-- [ ] es · LessWrong top posts / Common knowledge about Leverage Research 1.0 - LessWrong.txt · 1q-mowQkvN3p_U9XZp1bw4mL9ZMjIG5xi · 99 KB · txt
-- [ ] es · LessWrong top posts / Be Happier - LessWrong.txt · 1yCzsuQfYYFnQzxZT8PmyvO-KRYE4vmKf · 101 KB · txt
+- [x] es · LessWrong top posts / Common knowledge about Leverage Research 1.0 - LessWrong.txt · 1q-mowQkvN3p_U9XZp1bw4mL9ZMjIG5xi · 99 KB · txt · es done 2026-11-13 (13/13 batches, `Español/posts/Common knowledge about Leverage Research 1.0 - LessWrong.txt`)
+- [x] es · LessWrong top posts / Be Happier - LessWrong.txt · 1yCzsuQfYYFnQzxZT8PmyvO-KRYE4vmKf · 101 KB · txt · es done 2026-11-13 (14/14 batches, `Español/posts/Be Happier - LessWrong.txt`)
 - [ ] es · LessWrong top posts / Scientific Self-Help﹕ The State of Our Knowledge - LessWrong.txt · 1uPsRq3iQi9-RUrsQMV_Ijgoge9J7G8b5 · 104 KB · txt
 - [ ] es · LessWrong top posts / Concept Safety﹕ Producing similar AI-human concept spaces - LessWrong.txt · 1CWeQUIYXE-sz7yFr4pPhhAtTyY0OP4Za · 108 KB · txt
-- [ ] es · LessWrong top posts / Where I agree and disagree with Eliezer - LessWrong.txt · 1IXFv6k_r2VkivaqG8sp3W5Qs-9Lk2O6v · 117 KB · txt
-- [ ] es · LessWrong top posts / Pascal_s Muggle﹕ Infinitesimal Priors and Strong Evidence - LessWrong.txt · 1BzHgbcE5CWY8tlR2JM3NarQvnk6CWPX9 · 125 KB · txt
+- [x] es · LessWrong top posts / Where I agree and disagree with Eliezer - LessWrong.txt · 1IXFv6k_r2VkivaqG8sp3W5Qs-9Lk2O6v · 117 KB · txt · es done 2026-11-13 (16/16 batches, `Español/posts/Where I agree and disagree with Eliezer - LessWrong.txt`)
+- [x] es · LessWrong top posts / Pascal_s Muggle﹕ Infinitesimal Priors and Strong Evidence - LessWrong.txt · 1BzHgbcE5CWY8tlR2JM3NarQvnk6CWPX9 · 125 KB · txt · es done 2026-11-13 (18/18 batches, `Español/posts/Pascal_s Muggle﹕ Infinitesimal Priors and Strong Evidence - LessWrong.txt`)
 - [ ] es · LessWrong top posts / 2018 AI Alignment Literature Review and Charity Comparison - LessWrong.txt · 1EKJbwSPMZ3hdTM4YSoqdpsvjyKW311eT · 148 KB · txt
 - [-] es · EA Forum top 1600ish posts / 659.txt · 1ylpzzxY0wiz3j6J-ChjsfsrLcq_IR_Dj · 2 KB · txt · under 2 KB: empty page or stub
 - [-] es · EA Forum top 1600ish posts / 635.txt · 1QYsCyAt4rucmW3G5xTRhiy5mPxTr5EEU · 2 KB · txt · under 2 KB: empty page or stub
@@ -993,13 +993,13 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Forum top 1600ish posts / 520.txt · 1uxJCqVDZL_dkQsFpXM-JRK5M1Ecc5lR7 · 57 KB · txt · es done 2026-10-29 (8/8 batches, `Español/posts/EA Forum top 1600ish posts 520.txt`)
 - [x] es · EA Forum top 1600ish posts / 616.txt · 1CUsWdMgQOqsJNNXSt--WW7QLavn6AzLV · 57 KB · txt · es done 2026-10-29 (8/8 batches, `Español/posts/EA Forum top 1600ish posts 616.txt`)
 - [x] es · EA Forum top 1600ish posts / 505.txt · 1oibHRvTDxHAzi_Zc9G5xnRKB2OmEkIV0 · 57 KB · txt · es done 2026-10-29 (8/8 batches, `Español/posts/EA Forum top 1600ish posts 505.txt`)
-- [ ] es · EA Forum top 1600ish posts / 649.txt · 18IsZfPB3VzjC_hBRVbGCdVGp8qh8Tf8n · 61 KB · txt
+- [x] es · EA Forum top 1600ish posts / 649.txt · 18IsZfPB3VzjC_hBRVbGCdVGp8qh8Tf8n · 61 KB · txt · es done 2026-11-13 (9/9 batches, `Español/posts/EA Forum top 1600ish posts 649.txt`)
 - [ ] es · EA Forum top 1600ish posts / 470.txt · 1jPyTY1ZT40yTSrkDvFAwehOlhBfweNWf · 62 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 577.txt · 1wPRh2CSEEmQAMZIjp_MxARU7SBd8eL3T · 63 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 611.txt · 1YXLHq1B1LhoLdU_8IqHyGiYTx8yKLVHV · 72 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 535.txt · 1Psqy8q1qNuMXf-YGQGUq0wUiEAAnn8DA · 74 KB · txt
+- [x] es · EA Forum top 1600ish posts / 577.txt · 1wPRh2CSEEmQAMZIjp_MxARU7SBd8eL3T · 63 KB · txt · es done 2026-11-13 (9/9 batches, `Español/posts/EA Forum top 1600ish posts 577.txt`)
+- [x] es · EA Forum top 1600ish posts / 611.txt · 1YXLHq1B1LhoLdU_8IqHyGiYTx8yKLVHV · 72 KB · txt · es done 2026-11-13 (10/10 batches, `Español/posts/EA Forum top 1600ish posts 611.txt`)
+- [x] es · EA Forum top 1600ish posts / 535.txt · 1Psqy8q1qNuMXf-YGQGUq0wUiEAAnn8DA · 74 KB · txt · es done 2026-11-13 (11/11 batches, `Español/posts/EA Forum top 1600ish posts 535.txt`)
 - [ ] es · EA Forum top 1600ish posts / 637.txt · 1ml7q2IC39VNXywQEXLo571oDJgKScz-u · 97 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 622.txt · 1gM7texYXOHDsUCRN1hUl5fgowoTEDVxt · 105 KB · txt
+- [x] es · EA Forum top 1600ish posts / 622.txt · 1gM7texYXOHDsUCRN1hUl5fgowoTEDVxt · 105 KB · txt · es done 2026-11-13 (15/15 batches, `Español/posts/EA Forum top 1600ish posts 622.txt`)
 - [ ] es · EA Forum top 1600ish posts / 609.txt · 1wLlMMGAt094exJEXlKZVG7i4Wg82rDpq · 107 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 457.txt · 188sErESFDCsUw_y76dCNHmy0iRA-mCaX · 111 KB · txt
 - [ ] es · EA Forum top 1600ish posts / 538.txt · 1Hul8yfSVcoCoP4LY_xHhuPccv0rO_8of · 114 KB · txt
