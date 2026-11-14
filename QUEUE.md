@@ -1309,16 +1309,16 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · happier lives / 1688148028_.txt · 1NNkOx6-P5e7Gy9hY5oKNsr1R2dTdDA1s · 58 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/happier lives 1688148028_.txt`)
 - [x] es · happier lives / 1688148054_.txt · 1ZAMASLT12EyZjQA8lxSP-vgaoHu0yAgs · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/happier lives 1688148054_.txt`)
 - [x] es · happier lives / 1688148040_.txt · 1zZ2XcvTdrK5-hid0U4t0dsbkg2-wHPbN · 64 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/happier lives 1688148040_.txt`)
-- [ ] es · happier lives / 1688148095_.txt · 1NcWmpJR-_--I9kZSRvuUJsf0iWeBV5XH · 72 KB · txt
+- [x] es · happier lives / 1688148095_.txt · 1NcWmpJR-_--I9kZSRvuUJsf0iWeBV5XH · 72 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/happier lives 1688148095_.txt`)
 - [x] es · happier lives / 1688148044_.txt · 1zDLV7UXlyt-mF1pgi4akm6v2gsxEBpH4 · 74 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/happier lives 1688148044_.txt`)
-- [ ] es · happier lives / 1688148089_.txt · 1FUSZJd0bkkqbMc3mZpleQFpseA-yKVSJ · 80 KB · txt
-- [ ] es · happier lives / 1688148077_.txt · 1dV2F8zju7WhbemTeCYoSq0QvTn8hjVE9 · 81 KB · txt
+- [x] es · happier lives / 1688148089_.txt · 1FUSZJd0bkkqbMc3mZpleQFpseA-yKVSJ · 80 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/happier lives 1688148089_.txt`)
+- [x] es · happier lives / 1688148077_.txt · 1dV2F8zju7WhbemTeCYoSq0QvTn8hjVE9 · 81 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/happier lives 1688148077_.txt`)
 - [ ] es · happier lives / 1688148094_.txt · 1bQdJT5HpNCYsTEwe2ZOxVGb2qSNnejk6 · 82 KB · txt
-- [ ] es · happier lives / 1688148030_.txt · 17v7qVXL3SM-0txO_l-y7KouS-UF6mh8H · 82 KB · txt
-- [ ] es · happier lives / 1688148027_.txt · 1LRxUjHC0HuFRtRBrPNzE4B13FjGFTuT0 · 83 KB · txt
-- [ ] es · happier lives / 1688148074_.txt · 1UGtg1VG8x72FgvPoRnTtFtRzK9kSwDl8 · 88 KB · txt
-- [ ] es · happier lives / 1688148033_.txt · 1SoHxLcCda__Sjw8q8pOcpK5A54SfsImQ · 89 KB · txt
-- [ ] es · happier lives / 1688148032_.txt · 1DbCUme1ianE6whuoTtyCNijggAlyqGgw · 90 KB · txt
+- [x] es · happier lives / 1688148030_.txt · 17v7qVXL3SM-0txO_l-y7KouS-UF6mh8H · 82 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/happier lives 1688148030_.txt`)
+- [x] es · happier lives / 1688148027_.txt · 1LRxUjHC0HuFRtRBrPNzE4B13FjGFTuT0 · 83 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/happier lives 1688148027_.txt`)
+- [x] es · happier lives / 1688148074_.txt · 1UGtg1VG8x72FgvPoRnTtFtRzK9kSwDl8 · 88 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/happier lives 1688148074_.txt`)
+- [x] es · happier lives / 1688148033_.txt · 1SoHxLcCda__Sjw8q8pOcpK5A54SfsImQ · 89 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/happier lives 1688148033_.txt`)
+- [x] es · happier lives / 1688148032_.txt · 1DbCUme1ianE6whuoTtyCNijggAlyqGgw · 90 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/happier lives 1688148032_.txt`)
 - [ ] es · happier lives / 1688148076_.txt · 1P__RBcvsKjxdcP0dVHPUiUhek1xyFSrr · 101 KB · txt
 - [ ] es · happier lives / 1688148064_.txt · 1OfDOFWgAdnQcwH6GwpeKjN1xrkHmG0Mk · 111 KB · txt
 - [ ] es · happier lives / 1688148090_.txt · 13ahuJ894keVhU-sKbn5HZFNlYqw2Tcn2 · 126 KB · txt
@@ -1466,16 +1466,16 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Reducing-Suffering / Consciousness Is a Process, Not a Moment.txt · 1g_7jLi5Rd5_ahCHf4f2JRgnRnCSdrJOx · 58 KB · txt · es done 2026-10-30 (9/9 batches, `Español/posts/Consciousness Is a Process, Not a Moment.txt`)
 - [x] es · Reducing-Suffering / Vegans Should Not Eat Insects﹕ A Reply to Fischer (2016).txt · 1kbJxBdRQOG6RCUZ0EKhzn-bIrSOQdEcB · 59 KB · txt · es done 2026-10-30 (9/9 batches, `Español/posts/Vegans Should Not Eat Insects﹕ A Reply to Fischer (2016).txt`)
 - [x] es · Reducing-Suffering / How to Interpret a Physical System as a Mind.txt · 1UvA6e3OVUAZzPOv1xzamoN-8gjx469_f · 61 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/How to Interpret a Physical System as a Mind.txt`)
-- [ ] es · Reducing-Suffering / Ranking Explanations of the Fermi Paradox.txt · 1jToJQqCj-8BEmg1rDd9gby6pmFNPlBAs · 63 KB · txt
+- [x] es · Reducing-Suffering / Ranking Explanations of the Fermi Paradox.txt · 1jToJQqCj-8BEmg1rDd9gby6pmFNPlBAs · 63 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Ranking Explanations of the Fermi Paradox.txt`)
 - [x] es · Reducing-Suffering / Speculations on Invertebrate Population Dynamics Relevant to Reducing Suffering.txt · 1QRZsFrB2N1FBilUGt7EoMbtkSzMBdUN8 · 69 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Speculations on Invertebrate Population Dynamics Relevant to Reducing Suffering.txt`)
-- [ ] es · Reducing-Suffering / Ethical Issues in Artificial Reinforcement Learning.txt · 1Aqi0Dq3QmPQmhMUaLboXjEl_4vhWnJzm · 74 KB · txt
-- [ ] es · Reducing-Suffering / Water Use Often Kills Zooplankton.txt · 19su7IpsVlgnmQsO2JZwioemVpDTssdND · 82 KB · txt
-- [ ] es · Reducing-Suffering / Applied Welfare Biology and Why Wild-Animal Advocates Should Focus on Not Spreading Nature.txt · 1B7BrYngLn39uHKnN7zUq7r_7fujil_9I · 84 KB · txt
-- [ ] es · Reducing-Suffering / Higher-Order Theories of Consciousness by Themselves Are Too Parochial.txt · 1fDnDv2SZhrynTCboFXUtOBYcQOowqPTV · 84 KB · txt
-- [ ] es · Reducing-Suffering / Crop Cultivation and Wild Animals.txt · 10LoT5-0DVbv7lXXWIiVfxhnKhqZPSsEq · 85 KB · txt
-- [ ] es · Reducing-Suffering / Dissolving Confusion about Consciousness.txt · 1_65ctCBJJJICbx1--T52eM0HlY71srQq · 96 KB · txt
-- [ ] es · Reducing-Suffering / How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt · 14QjDK5TLG8VOU6QjG-8BLu7P-lX99Jhw · 100 KB · txt
-- [ ] es · Reducing-Suffering / Anthropics without Reference Classes.txt · 1A9zRJ6eSmWNEFl7wYfRiTPFNI8WXmPup · 100 KB · txt
+- [x] es · Reducing-Suffering / Ethical Issues in Artificial Reinforcement Learning.txt · 1Aqi0Dq3QmPQmhMUaLboXjEl_4vhWnJzm · 74 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Ethical Issues in Artificial Reinforcement Learning.txt`)
+- [x] es · Reducing-Suffering / Water Use Often Kills Zooplankton.txt · 19su7IpsVlgnmQsO2JZwioemVpDTssdND · 82 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/Water Use Often Kills Zooplankton.txt`)
+- [x] es · Reducing-Suffering / Applied Welfare Biology and Why Wild-Animal Advocates Should Focus on Not Spreading Nature.txt · 1B7BrYngLn39uHKnN7zUq7r_7fujil_9I · 84 KB · txt · es done 2026-11-14 (13/13 batches, `Español/posts/Applied Welfare Biology and Why Wild-Animal Advocates Should Focus on Not Spreading Nature.txt`)
+- [x] es · Reducing-Suffering / Higher-Order Theories of Consciousness by Themselves Are Too Parochial.txt · 1fDnDv2SZhrynTCboFXUtOBYcQOowqPTV · 84 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/Higher-Order Theories of Consciousness by Themselves Are Too Parochial.txt`)
+- [x] es · Reducing-Suffering / Crop Cultivation and Wild Animals.txt · 10LoT5-0DVbv7lXXWIiVfxhnKhqZPSsEq · 85 KB · txt · es done 2026-11-14 (13/13 batches, `Español/posts/Crop Cultivation and Wild Animals.txt`)
+- [x] es · Reducing-Suffering / Dissolving Confusion about Consciousness.txt · 1_65ctCBJJJICbx1--T52eM0HlY71srQq · 96 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/Dissolving Confusion about Consciousness.txt`)
+- [x] es · Reducing-Suffering / How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt · 14QjDK5TLG8VOU6QjG-8BLu7P-lX99Jhw · 100 KB · txt · es done 2026-11-14 (15/15 batches, `Español/posts/How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt`)
+- [x] es · Reducing-Suffering / Anthropics without Reference Classes.txt · 1A9zRJ6eSmWNEFl7wYfRiTPFNI8WXmPup · 100 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/Anthropics without Reference Classes.txt`)
 - [ ] es · Reducing-Suffering / Assorted tips on personal finance.txt · 1nhrsXDq48cJlZV3Lrt0ndrCCwPwT6zc9 · 107 KB · txt
 - [ ] es · Reducing-Suffering / How Rainforest Beef Production Affects Wild-Animal Suffering.txt · 19gmTRqVNYpDehXcSTvkDwB1VR6dYo5pX · 142 KB · txt
 - [-] es · Centre on Long-Term Risk / The evidentialist’s wager - William MacAskill, Aron Vallinder (Global Priorities Institute, Oxford University) Caspar Österheld (Duke University), Carl Shulman (Future of Humanity Institute, Oxford University), Johannes Treutlein (T_78aabe7492884404.txt · 1bBOAeQqcRNBr_Yryfu2-g2XY83CWpLPh · 1 KB · txt · under 2 KB: empty page or stub
@@ -1497,11 +1497,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Centre on Long-Term Risk / Soft takeoff can still lead to decisive strategic advantage - AI Alignment Forum.txt · 1mP3xkybE6z2yP6dTQfGXcbwYp-nOFwvZ · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/posts/Soft takeoff can still lead to decisive strategic advantage - AI Alignment Forum.txt`)
 - [x] es · Centre on Long-Term Risk / Normative Disagreement as a Challenge for Cooperative AI – Center on Long-Term Risk.txt · 1jvEwaPRDBU25RgUAWhT1gF0qZyvG6Su6 · 58 KB · txt · es done 2026-10-30 (9/9 batches, `Español/posts/Normative Disagreement as a Challenge for Cooperative AI – Center on Long-Term Risk.txt`)
 - [x] es · Centre on Long-Term Risk / Evolutionary Stability of Other-Regarding Preferences Under Complexity Costs – Center on Long-Term Risk.txt · 1LA57AxStBns5BeqrQEo_sBzkHENfApGr · 62 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/Evolutionary Stability of Other-Regarding Preferences Under Complexity Costs – Center on Long-Term Risk.txt`)
-- [ ] es · Centre on Long-Term Risk / Commitment games with conditional information revelation – Center on Long-Term Risk.txt · 1pMyvHnxODqkcYDjWp3750YqAURTgEJuv · 63 KB · txt
+- [x] es · Centre on Long-Term Risk / Commitment games with conditional information revelation – Center on Long-Term Risk.txt · 1pMyvHnxODqkcYDjWp3750YqAURTgEJuv · 63 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/Commitment games with conditional information revelation – Center on Long-Term Risk.txt`)
 - [x] es · Centre on Long-Term Risk / Tranquilism – Center on Long-Term Risk.txt · 1rZ7gGa19l16gXz7mCYHZXXyQz_VkSMpu · 65 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Tranquilism – Center on Long-Term Risk.txt`)
-- [ ] es · Centre on Long-Term Risk / The optimal timing of spending on AGI safety work / index﹔ why we should probably be spending more now – Center on Long-Term Risk.txt · 1iEjFSZnq-tYczkUmyhX3bgl67Aumgn9I · 81 KB · txt
-- [ ] es · Centre on Long-Term Risk / Replicating and extending the grabby aliens model – Center on Long-Term Risk.txt · 1HBDur2RO8vWpt4citcGSkozH3TSZDVa8 · 99 KB · txt
-- [ ] es · Centre on Long-Term Risk / How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt · 1fs2ssZKU7LK0JLkyqm7BhPR0KqcCWA5b · 100 KB · txt
+- [x] es · Centre on Long-Term Risk / The optimal timing of spending on AGI safety work / index﹔ why we should probably be spending more now – Center on Long-Term Risk.txt · 1iEjFSZnq-tYczkUmyhX3bgl67Aumgn9I · 81 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/index﹔ why we should probably be spending more now – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Replicating and extending the grabby aliens model – Center on Long-Term Risk.txt · 1HBDur2RO8vWpt4citcGSkozH3TSZDVa8 · 99 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/Replicating and extending the grabby aliens model – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt · 1fs2ssZKU7LK0JLkyqm7BhPR0KqcCWA5b · 100 KB · txt · es done 2026-11-14 (15/15 batches, `Español/posts/Centre on Long-Term Risk How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt`)
 - [ ] es · Centre on Long-Term Risk / Cooperation, Conflict, and Transformative Artificial Intelligence﹕ A Research Agenda – Center on Long-Term Risk.txt · 1ImDHBFStMHyxUbNdXzXadErMC4ZotZAQ · 135 KB · txt
 - [ ] es · Centre on Long-Term Risk / Safe Pareto Improvements for Delegated Game Playing – Center on Long-Term Risk.txt · 1KU2M6ezkRva6oLlcB_5qTNtcPfpOBmT1 · 139 KB · txt
 - [-] es · Rethink Priorities / Transparency — Rethink Priorities.txt · 1ECEwZbRmnxJ1NBa3vYbUveo7IqngetFe · 1 KB · txt · under 2 KB: empty page or stub
@@ -1683,20 +1683,20 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 10.txt · 1B6txgViyfW8FuYnuKb-DU1VOKIzEoJGD · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Rethink Priorities 10.txt`)
 - [x] es · Rethink Priorities / 97.txt · 19axL8mbvf0nV5eFXp7b_zSPik-bo1Xs6 · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Rethink Priorities 97.txt`)
 - [x] es · Rethink Priorities / 113.txt · 1HGt96bYIBtV2VuF67wcW-TA12V4BEz0M · 63 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/Rethink Priorities 113.txt`)
-- [ ] es · Rethink Priorities / 43.txt · 1JGM7dNPt6GGO5JnysdekyzNcG-ziQfD6 · 63 KB · txt
+- [x] es · Rethink Priorities / 43.txt · 1JGM7dNPt6GGO5JnysdekyzNcG-ziQfD6 · 63 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 43.txt`)
 - [x] es · Rethink Priorities / Using artificial intelligence (machine vision) to increase the effectiveness of human-wildlife conflict mitigations could benefit WAW — Rethink Priorities.txt · 1crEVz4WXrvXDpxNZKwG1nnTGn1G_Su0M · 63 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/Using artificial intelligence (machine vision) to increase the effectiveness of human-wildlife conflict mitigations could benefit WAW — Rethink Priorities.txt`)
-- [ ] es · Rethink Priorities / 140.txt · 1NeDu0bs2FBnAMtKHfpwIZRBKS5KN_Epz · 64 KB · txt
+- [x] es · Rethink Priorities / 140.txt · 1NeDu0bs2FBnAMtKHfpwIZRBKS5KN_Epz · 64 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 140.txt`)
 - [x] es · Rethink Priorities / Invertebrate sentience﹕ a useful empirical resource — Rethink Priorities.txt · 12gYzvmTahQWatJ_1Xw9OcnB88epB0zvP · 64 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Invertebrate sentience﹕ a useful empirical resource — Rethink Priorities.txt`)
-- [ ] es · Rethink Priorities / 27.txt · 1rWFB9svu1kY53BjghwI_LgBqMrxouv76 · 68 KB · txt
+- [x] es · Rethink Priorities / 27.txt · 1rWFB9svu1kY53BjghwI_LgBqMrxouv76 · 68 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 27.txt`)
 - [x] es · Rethink Priorities / 146.txt · 13SgDH9mbTC-XoKPALbzwaTJEE5Ov3aFn · 69 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 146.txt`)
-- [ ] es · Rethink Priorities / 93.txt · 1VqdH3mx1Rd3h2kGF5b7Npyi9_sfcpiv8 · 69 KB · txt
+- [x] es · Rethink Priorities / 93.txt · 1VqdH3mx1Rd3h2kGF5b7Npyi9_sfcpiv8 · 69 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 93.txt`)
 - [x] es · Rethink Priorities / 68.txt · 1jPHr5d2CjeoWg3B9NznXfhFjn9ioAqQk · 71 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 68.txt`)
-- [ ] es · Rethink Priorities / Towards a longtermist framework for evaluating democracy-related interventions — Rethink Priorities.txt · 1a1j0WTrY5vKPupd2N6Z78yWK8neh4UYG · 71 KB · txt
+- [x] es · Rethink Priorities / Towards a longtermist framework for evaluating democracy-related interventions — Rethink Priorities.txt · 1a1j0WTrY5vKPupd2N6Z78yWK8neh4UYG · 71 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Towards a longtermist framework for evaluating democracy-related interventions — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 22.txt · 14SxOck3sMBGensqjg9k7mvDcFpdjmJGv · 77 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 22.txt`)
-- [ ] es · Rethink Priorities / 102.txt · 14X-0pqwpjkKu-PC4GMjuMHcK5uopLwah · 78 KB · txt
-- [ ] es · Rethink Priorities / 28.txt · 1bd1FGb0ScgtIkb_FW_OR5UPQz6z4plzI · 78 KB · txt
+- [x] es · Rethink Priorities / 102.txt · 14X-0pqwpjkKu-PC4GMjuMHcK5uopLwah · 78 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 102.txt`)
+- [x] es · Rethink Priorities / 28.txt · 1bd1FGb0ScgtIkb_FW_OR5UPQz6z4plzI · 78 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 28.txt`)
 - [x] es · Rethink Priorities / 162.txt · 1eM13_J1JO_JTdNv2zR1plz_cu4R8_0Fb · 79 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 162.txt`)
-- [ ] es · Rethink Priorities / 83.txt · 1cExwkqLS9nP1ij-2LnzAbHLlT1qZtX16 · 80 KB · txt
+- [x] es · Rethink Priorities / 83.txt · 1cExwkqLS9nP1ij-2LnzAbHLlT1qZtX16 · 80 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 83.txt`)
 - [ ] es · Rethink Priorities / 49.txt · 1lc0ZXBbO11bNRupJ1CdyP-hEfATcWxTA · 81 KB · txt
 - [ ] es · Rethink Priorities / My thoughts on nanotechnology strategy research as an EA cause area — Rethink Priorities.txt · 1_CAyIUKsChdBhBM9h0PNRiqhYl9ti101 · 81 KB · txt
 - [ ] es · Rethink Priorities / 130.txt · 13cSp_D4Z5Fd3mmqHAqvNUMN9H5dRje2F · 82 KB · txt
