@@ -1308,7 +1308,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · happier lives / 1688148067_.txt · 1BeKKcR77L8rNrCOQpUNyR3nIfcHxqnUU · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/happier lives 1688148067_.txt`)
 - [x] es · happier lives / 1688148028_.txt · 1NNkOx6-P5e7Gy9hY5oKNsr1R2dTdDA1s · 58 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/happier lives 1688148028_.txt`)
 - [x] es · happier lives / 1688148054_.txt · 1ZAMASLT12EyZjQA8lxSP-vgaoHu0yAgs · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/happier lives 1688148054_.txt`)
-- [ ] es · happier lives / 1688148040_.txt · 1zZ2XcvTdrK5-hid0U4t0dsbkg2-wHPbN · 64 KB · txt
+- [x] es · happier lives / 1688148040_.txt · 1zZ2XcvTdrK5-hid0U4t0dsbkg2-wHPbN · 64 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/happier lives 1688148040_.txt`)
 - [ ] es · happier lives / 1688148095_.txt · 1NcWmpJR-_--I9kZSRvuUJsf0iWeBV5XH · 72 KB · txt
 - [ ] es · happier lives / 1688148044_.txt · 1zDLV7UXlyt-mF1pgi4akm6v2gsxEBpH4 · 74 KB · txt
 - [ ] es · happier lives / 1688148089_.txt · 1FUSZJd0bkkqbMc3mZpleQFpseA-yKVSJ · 80 KB · txt
@@ -1467,7 +1467,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Reducing-Suffering / Vegans Should Not Eat Insects﹕ A Reply to Fischer (2016).txt · 1kbJxBdRQOG6RCUZ0EKhzn-bIrSOQdEcB · 59 KB · txt · es done 2026-10-30 (9/9 batches, `Español/posts/Vegans Should Not Eat Insects﹕ A Reply to Fischer (2016).txt`)
 - [ ] es · Reducing-Suffering / How to Interpret a Physical System as a Mind.txt · 1UvA6e3OVUAZzPOv1xzamoN-8gjx469_f · 61 KB · txt
 - [ ] es · Reducing-Suffering / Ranking Explanations of the Fermi Paradox.txt · 1jToJQqCj-8BEmg1rDd9gby6pmFNPlBAs · 63 KB · txt
-- [ ] es · Reducing-Suffering / Speculations on Invertebrate Population Dynamics Relevant to Reducing Suffering.txt · 1QRZsFrB2N1FBilUGt7EoMbtkSzMBdUN8 · 69 KB · txt
+- [x] es · Reducing-Suffering / Speculations on Invertebrate Population Dynamics Relevant to Reducing Suffering.txt · 1QRZsFrB2N1FBilUGt7EoMbtkSzMBdUN8 · 69 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Speculations on Invertebrate Population Dynamics Relevant to Reducing Suffering.txt`)
 - [ ] es · Reducing-Suffering / Ethical Issues in Artificial Reinforcement Learning.txt · 1Aqi0Dq3QmPQmhMUaLboXjEl_4vhWnJzm · 74 KB · txt
 - [ ] es · Reducing-Suffering / Water Use Often Kills Zooplankton.txt · 19su7IpsVlgnmQsO2JZwioemVpDTssdND · 82 KB · txt
 - [ ] es · Reducing-Suffering / Applied Welfare Biology and Why Wild-Animal Advocates Should Focus on Not Spreading Nature.txt · 1B7BrYngLn39uHKnN7zUq7r_7fujil_9I · 84 KB · txt
@@ -1682,20 +1682,20 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 4.txt · 18I4x_aZU38-vVdjTciH4GEPneYLul_O5 · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Rethink Priorities 4.txt`)
 - [x] es · Rethink Priorities / 10.txt · 1B6txgViyfW8FuYnuKb-DU1VOKIzEoJGD · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Rethink Priorities 10.txt`)
 - [x] es · Rethink Priorities / 97.txt · 19axL8mbvf0nV5eFXp7b_zSPik-bo1Xs6 · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Rethink Priorities 97.txt`)
-- [ ] es · Rethink Priorities / 113.txt · 1HGt96bYIBtV2VuF67wcW-TA12V4BEz0M · 63 KB · txt
+- [x] es · Rethink Priorities / 113.txt · 1HGt96bYIBtV2VuF67wcW-TA12V4BEz0M · 63 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/Rethink Priorities 113.txt`)
 - [ ] es · Rethink Priorities / 43.txt · 1JGM7dNPt6GGO5JnysdekyzNcG-ziQfD6 · 63 KB · txt
-- [ ] es · Rethink Priorities / Using artificial intelligence (machine vision) to increase the effectiveness of human-wildlife conflict mitigations could benefit WAW — Rethink Priorities.txt · 1crEVz4WXrvXDpxNZKwG1nnTGn1G_Su0M · 63 KB · txt
+- [x] es · Rethink Priorities / Using artificial intelligence (machine vision) to increase the effectiveness of human-wildlife conflict mitigations could benefit WAW — Rethink Priorities.txt · 1crEVz4WXrvXDpxNZKwG1nnTGn1G_Su0M · 63 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/Using artificial intelligence (machine vision) to increase the effectiveness of human-wildlife conflict mitigations could benefit WAW — Rethink Priorities.txt`)
 - [ ] es · Rethink Priorities / 140.txt · 1NeDu0bs2FBnAMtKHfpwIZRBKS5KN_Epz · 64 KB · txt
-- [ ] es · Rethink Priorities / Invertebrate sentience﹕ a useful empirical resource — Rethink Priorities.txt · 12gYzvmTahQWatJ_1Xw9OcnB88epB0zvP · 64 KB · txt
+- [x] es · Rethink Priorities / Invertebrate sentience﹕ a useful empirical resource — Rethink Priorities.txt · 12gYzvmTahQWatJ_1Xw9OcnB88epB0zvP · 64 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Invertebrate sentience﹕ a useful empirical resource — Rethink Priorities.txt`)
 - [ ] es · Rethink Priorities / 27.txt · 1rWFB9svu1kY53BjghwI_LgBqMrxouv76 · 68 KB · txt
-- [ ] es · Rethink Priorities / 146.txt · 13SgDH9mbTC-XoKPALbzwaTJEE5Ov3aFn · 69 KB · txt
+- [x] es · Rethink Priorities / 146.txt · 13SgDH9mbTC-XoKPALbzwaTJEE5Ov3aFn · 69 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 146.txt`)
 - [ ] es · Rethink Priorities / 93.txt · 1VqdH3mx1Rd3h2kGF5b7Npyi9_sfcpiv8 · 69 KB · txt
 - [ ] es · Rethink Priorities / 68.txt · 1jPHr5d2CjeoWg3B9NznXfhFjn9ioAqQk · 71 KB · txt
 - [ ] es · Rethink Priorities / Towards a longtermist framework for evaluating democracy-related interventions — Rethink Priorities.txt · 1a1j0WTrY5vKPupd2N6Z78yWK8neh4UYG · 71 KB · txt
-- [ ] es · Rethink Priorities / 22.txt · 14SxOck3sMBGensqjg9k7mvDcFpdjmJGv · 77 KB · txt
+- [x] es · Rethink Priorities / 22.txt · 14SxOck3sMBGensqjg9k7mvDcFpdjmJGv · 77 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 22.txt`)
 - [ ] es · Rethink Priorities / 102.txt · 14X-0pqwpjkKu-PC4GMjuMHcK5uopLwah · 78 KB · txt
 - [ ] es · Rethink Priorities / 28.txt · 1bd1FGb0ScgtIkb_FW_OR5UPQz6z4plzI · 78 KB · txt
-- [ ] es · Rethink Priorities / 162.txt · 1eM13_J1JO_JTdNv2zR1plz_cu4R8_0Fb · 79 KB · txt
+- [x] es · Rethink Priorities / 162.txt · 1eM13_J1JO_JTdNv2zR1plz_cu4R8_0Fb · 79 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 162.txt`)
 - [ ] es · Rethink Priorities / 83.txt · 1cExwkqLS9nP1ij-2LnzAbHLlT1qZtX16 · 80 KB · txt
 - [ ] es · Rethink Priorities / 49.txt · 1lc0ZXBbO11bNRupJ1CdyP-hEfATcWxTA · 81 KB · txt
 - [ ] es · Rethink Priorities / My thoughts on nanotechnology strategy research as an EA cause area — Rethink Priorities.txt · 1_CAyIUKsChdBhBM9h0PNRiqhYl9ti101 · 81 KB · txt
