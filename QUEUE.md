@@ -1102,8 +1102,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-08-06-on-first-looking-into-chapmans-pop-bayesianism-.txt · 1lwTJI8GToz8YTFvgpiLvR6u0sNoC3zAa · 120 KB · txt · es done 2026-11-14 (17/17 batches, `Español/posts/2013-08-06-on-first-looking-into-chapmans-pop-bayesianism-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-30-the-lottery-of-fascinations-.txt · 1h4eKz5oa93S9XWnvC5hgq9yapXNLZFvb · 124 KB · txt · es done 2026-11-14 (17/17 batches, `Español/posts/2013-06-30-the-lottery-of-fascinations-.txt`)
 - [x] es · kelsey piper / movement-capture-civil-rights-philanthropy-funding.txt · 1WDsUAEf0Bvk_6Ty9xfqIOOAhaurvBEic · 135 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/movement-capture-civil-rights-philanthropy-funding.txt`)
-- [ ] es · kelsey piper / jeff-bezos-elon-musk-colonizing-mars-moon-space-blue-origin-spacex.txt · 1yIBfYhxI-lPW0_NNFgXh0BxmwjNpeL-o · 145 KB · txt
-- [ ] es · kelsey piper / florida-beaches-reopening-coronavirus-social-distancing.txt · 1g3Wc55m3DInc_5paeWCCxykJi55PeiDp · 145 KB · txt
+- [x] es · kelsey piper / jeff-bezos-elon-musk-colonizing-mars-moon-space-blue-origin-spacex.txt · 1yIBfYhxI-lPW0_NNFgXh0BxmwjNpeL-o · 145 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/jeff-bezos-elon-musk-colonizing-mars-moon-space-blue-origin-spacex.txt`)
+- [x] es · kelsey piper / florida-beaches-reopening-coronavirus-social-distancing.txt · 1g3Wc55m3DInc_5paeWCCxykJi55PeiDp · 145 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/florida-beaches-reopening-coronavirus-social-distancing.txt`)
 - [ ] es · kelsey piper / coronavirus-forecasting-models-predictions.txt · 19c0amP6EosAioInEI8wuQM6DrAPzyBL_ · 155 KB · txt
 - [ ] es · kelsey piper / andrew-cuomo-has-a-plan-to-start-reopening-new-york-eventually.txt · 1Opi3HJXfFH4NEEk-7ZByfIYalyRlfbiQ · 157 KB · txt
 - [ ] es · kelsey piper / ai-artificial-intelligence-humanity-threat.txt · 175GfgrnblUjV4N2-1zy2016mKQDtMjnq · 159 KB · txt
