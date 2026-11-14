@@ -1005,7 +1005,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Forum top 1600ish posts / 538.txt · 1Hul8yfSVcoCoP4LY_xHhuPccv0rO_8of · 114 KB · txt · es done 2026-11-14 (16/16 batches, `Español/posts/EA Forum top 1600ish posts 538.txt`)
 - [x] es · EA Forum top 1600ish posts / 377.txt · 1Xv9RqXfzWchlJEwZl6rR1sHbLN9tWJ1E · 122 KB · txt · es done 2026-11-14 (17/17 batches, `Español/posts/EA Forum top 1600ish posts 377.txt`)
 - [x] es · EA Forum top 1600ish posts / 570.txt · 1PuZBl1sY5lyjERBg_MWcVG-27V02Zc0k · 139 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/EA Forum top 1600ish posts 570.txt`)
-- [ ] es · EA Forum top 1600ish posts / 453.txt · 1pX8EScmEvHkWUlAPFPy3TguwdAvKRfId · 205 KB · txt
+- [x] es · EA Forum top 1600ish posts / 453.txt · 1pX8EScmEvHkWUlAPFPy3TguwdAvKRfId · 205 KB · txt · es done 2026-11-14 (28/28 batches, `Español/posts/EA Forum top 1600ish posts 453.txt`)
 - [-] es · Slate Star Codex and ACX / 2013-12-28-meetup-southeast-michigan-.txt · 1SHpXghYALbSHtEG0npvalOodmXUiTUno · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Slate Star Codex and ACX / 2013-05-15-overheard-in-the-box-part-ii-.txt · 1xvmHmD30tq4FXGxcjQKaeEXWL0Eg0U_6 · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Slate Star Codex and ACX / 2013-05-15-index-posts-on-raikoth-.txt · 11T7obsmUC8XcWmo2EL88pSet8ipkDSu8 · 1 KB · txt · under 2 KB: empty page or stub
@@ -1094,13 +1094,13 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-03-13-valleys-have-two-sides-.txt · 1pal09ZqiNRAoLDHI05Vsy95pYAukdB5X · 70 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/2013-03-13-valleys-have-two-sides-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-07-17-who-by-very-slow-decay-.txt · 1yWrr-NZw3A3FhCNTNFiucTafyYEq0_Ee · 70 KB · txt
 - [x] es · Slate Star Codex and ACX / 2013-10-31-the-poor-you-will-always-have-with-you-.txt · 1ET0GrTs3_Ulb7ViB3wbqgJ2-iL6QKbWr · 70 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/2013-10-31-the-poor-you-will-always-have-with-you-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2014-01-08-links-for-january-.txt · 1tOqDV2mpY-TTsuqj7dAudVV1LYEbfP8Q · 89 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2014-01-05-marijuana-much-more-than-you-wanted-to-know-.txt · 1zmZqeThs1pr32z4ifE7Y5vjcnTNeh-V0 · 94 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-06-09-all-debates-are-bravery-debates-.txt · 1XfwWKt4-Qi0Tl0jnDYqIdDnwmcWmCgiN · 96 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-09-24-prediction-is-very-difficult-especially-of-the-past-.txt · 1jMxIX8idzVfiWJy0wmb4XgWy_ugpDCMk · 97 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-05-30-fetal-attraction-abortion-and-the-principle-of-charity-.txt · 11LxDGPWyyPVYh3Pna07fKQzzfQXFOEjN · 117 KB · txt
+- [x] es · Slate Star Codex and ACX / 2014-01-08-links-for-january-.txt · 1tOqDV2mpY-TTsuqj7dAudVV1LYEbfP8Q · 89 KB · txt · es done 2026-11-14 (13/13 batches, `Español/posts/2014-01-08-links-for-january-.txt`)
+- [x] es · Slate Star Codex and ACX / 2014-01-05-marijuana-much-more-than-you-wanted-to-know-.txt · 1zmZqeThs1pr32z4ifE7Y5vjcnTNeh-V0 · 94 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/2014-01-05-marijuana-much-more-than-you-wanted-to-know-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-06-09-all-debates-are-bravery-debates-.txt · 1XfwWKt4-Qi0Tl0jnDYqIdDnwmcWmCgiN · 96 KB · txt · es done 2026-11-14 (13/13 batches, `Español/posts/2013-06-09-all-debates-are-bravery-debates-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-09-24-prediction-is-very-difficult-especially-of-the-past-.txt · 1jMxIX8idzVfiWJy0wmb4XgWy_ugpDCMk · 97 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/2013-09-24-prediction-is-very-difficult-especially-of-the-past-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-05-30-fetal-attraction-abortion-and-the-principle-of-charity-.txt · 11LxDGPWyyPVYh3Pna07fKQzzfQXFOEjN · 117 KB · txt · es done 2026-11-14 (17/17 batches, `Español/posts/2013-05-30-fetal-attraction-abortion-and-the-principle-of-charity-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-08-06-on-first-looking-into-chapmans-pop-bayesianism-.txt · 1lwTJI8GToz8YTFvgpiLvR6u0sNoC3zAa · 120 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-06-30-the-lottery-of-fascinations-.txt · 1h4eKz5oa93S9XWnvC5hgq9yapXNLZFvb · 124 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-06-30-the-lottery-of-fascinations-.txt · 1h4eKz5oa93S9XWnvC5hgq9yapXNLZFvb · 124 KB · txt · es done 2026-11-14 (17/17 batches, `Español/posts/2013-06-30-the-lottery-of-fascinations-.txt`)
 - [ ] es · kelsey piper / movement-capture-civil-rights-philanthropy-funding.txt · 1WDsUAEf0Bvk_6Ty9xfqIOOAhaurvBEic · 135 KB · txt
 - [ ] es · kelsey piper / jeff-bezos-elon-musk-colonizing-mars-moon-space-blue-origin-spacex.txt · 1yIBfYhxI-lPW0_NNFgXh0BxmwjNpeL-o · 145 KB · txt
 - [ ] es · kelsey piper / florida-beaches-reopening-coronavirus-social-distancing.txt · 1g3Wc55m3DInc_5paeWCCxykJi55PeiDp · 145 KB · txt
