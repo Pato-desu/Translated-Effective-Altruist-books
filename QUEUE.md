@@ -1002,9 +1002,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Forum top 1600ish posts / 622.txt · 1gM7texYXOHDsUCRN1hUl5fgowoTEDVxt · 105 KB · txt · es done 2026-11-13 (15/15 batches, `Español/posts/EA Forum top 1600ish posts 622.txt`)
 - [x] es · EA Forum top 1600ish posts / 609.txt · 1wLlMMGAt094exJEXlKZVG7i4Wg82rDpq · 107 KB · txt · es done 2026-11-13 (16/16 batches, `Español/posts/EA Forum top 1600ish posts 609.txt`)
 - [x] es · EA Forum top 1600ish posts / 457.txt · 188sErESFDCsUw_y76dCNHmy0iRA-mCaX · 111 KB · txt · es done 2026-11-13 (15/15 batches, `Español/posts/EA Forum top 1600ish posts 457.txt`)
-- [ ] es · EA Forum top 1600ish posts / 538.txt · 1Hul8yfSVcoCoP4LY_xHhuPccv0rO_8of · 114 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 377.txt · 1Xv9RqXfzWchlJEwZl6rR1sHbLN9tWJ1E · 122 KB · txt
-- [ ] es · EA Forum top 1600ish posts / 570.txt · 1PuZBl1sY5lyjERBg_MWcVG-27V02Zc0k · 139 KB · txt
+- [x] es · EA Forum top 1600ish posts / 538.txt · 1Hul8yfSVcoCoP4LY_xHhuPccv0rO_8of · 114 KB · txt · es done 2026-11-14 (16/16 batches, `Español/posts/EA Forum top 1600ish posts 538.txt`)
+- [x] es · EA Forum top 1600ish posts / 377.txt · 1Xv9RqXfzWchlJEwZl6rR1sHbLN9tWJ1E · 122 KB · txt · es done 2026-11-14 (17/17 batches, `Español/posts/EA Forum top 1600ish posts 377.txt`)
+- [x] es · EA Forum top 1600ish posts / 570.txt · 1PuZBl1sY5lyjERBg_MWcVG-27V02Zc0k · 139 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/EA Forum top 1600ish posts 570.txt`)
 - [ ] es · EA Forum top 1600ish posts / 453.txt · 1pX8EScmEvHkWUlAPFPy3TguwdAvKRfId · 205 KB · txt
 - [-] es · Slate Star Codex and ACX / 2013-12-28-meetup-southeast-michigan-.txt · 1SHpXghYALbSHtEG0npvalOodmXUiTUno · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Slate Star Codex and ACX / 2013-05-15-overheard-in-the-box-part-ii-.txt · 1xvmHmD30tq4FXGxcjQKaeEXWL0Eg0U_6 · 1 KB · txt · under 2 KB: empty page or stub
@@ -1089,11 +1089,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-12-29-the-spirit-of-the-first-amendment-.txt · 16oR-KhYjeB55msF75BpXdFoIeJZcoV5f · 60 KB · txt · es done 2026-10-30 (9/9 batches, `Español/posts/2013-12-29-the-spirit-of-the-first-amendment-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt · 1mPgUeFGG_OuSIWoBYm_tp6sVdbJMZwno · 60 KB · txt · es done 2026-10-29 (9/9 batches, `Español/posts/2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-11-26-a-letter-i-will-probably-send-to-the-fda-.txt · 1R3d5Qa49fseDqTWKPytZD7pWSHrXzria · 62 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2014-01-26-more-links-for-january-.txt · 1YTapV4x2lbTlC8kz1Cx1X8MkpMGUyG8g · 65 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-08-25-fake-consensualism-.txt · 1SHORBOxwdWI1kihk6FAF4LrZLYq2-GhW · 69 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-03-13-valleys-have-two-sides-.txt · 1pal09ZqiNRAoLDHI05Vsy95pYAukdB5X · 70 KB · txt
+- [x] es · Slate Star Codex and ACX / 2014-01-26-more-links-for-january-.txt · 1YTapV4x2lbTlC8kz1Cx1X8MkpMGUyG8g · 65 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/2014-01-26-more-links-for-january-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-08-25-fake-consensualism-.txt · 1SHORBOxwdWI1kihk6FAF4LrZLYq2-GhW · 69 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/2013-08-25-fake-consensualism-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-03-13-valleys-have-two-sides-.txt · 1pal09ZqiNRAoLDHI05Vsy95pYAukdB5X · 70 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/2013-03-13-valleys-have-two-sides-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2013-07-17-who-by-very-slow-decay-.txt · 1yWrr-NZw3A3FhCNTNFiucTafyYEq0_Ee · 70 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-10-31-the-poor-you-will-always-have-with-you-.txt · 1ET0GrTs3_Ulb7ViB3wbqgJ2-iL6QKbWr · 70 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-10-31-the-poor-you-will-always-have-with-you-.txt · 1ET0GrTs3_Ulb7ViB3wbqgJ2-iL6QKbWr · 70 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/2013-10-31-the-poor-you-will-always-have-with-you-.txt`)
 - [ ] es · Slate Star Codex and ACX / 2014-01-08-links-for-january-.txt · 1tOqDV2mpY-TTsuqj7dAudVV1LYEbfP8Q · 89 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2014-01-05-marijuana-much-more-than-you-wanted-to-know-.txt · 1zmZqeThs1pr32z4ifE7Y5vjcnTNeh-V0 · 94 KB · txt
 - [ ] es · Slate Star Codex and ACX / 2013-06-09-all-debates-are-bravery-debates-.txt · 1XfwWKt4-Qi0Tl0jnDYqIdDnwmcWmCgiN · 96 KB · txt
