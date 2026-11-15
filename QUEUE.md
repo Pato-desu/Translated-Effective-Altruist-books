@@ -1105,25 +1105,25 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · kelsey piper / jeff-bezos-elon-musk-colonizing-mars-moon-space-blue-origin-spacex.txt · 1yIBfYhxI-lPW0_NNFgXh0BxmwjNpeL-o · 145 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/jeff-bezos-elon-musk-colonizing-mars-moon-space-blue-origin-spacex.txt`)
 - [x] es · kelsey piper / florida-beaches-reopening-coronavirus-social-distancing.txt · 1g3Wc55m3DInc_5paeWCCxykJi55PeiDp · 145 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/florida-beaches-reopening-coronavirus-social-distancing.txt`)
 - [ ] es · kelsey piper / coronavirus-forecasting-models-predictions.txt · 19c0amP6EosAioInEI8wuQM6DrAPzyBL_ · 155 KB · txt
-- [ ] es · kelsey piper / andrew-cuomo-has-a-plan-to-start-reopening-new-york-eventually.txt · 1Opi3HJXfFH4NEEk-7ZByfIYalyRlfbiQ · 157 KB · txt
-- [ ] es · kelsey piper / ai-artificial-intelligence-humanity-threat.txt · 175GfgrnblUjV4N2-1zy2016mKQDtMjnq · 159 KB · txt
-- [ ] es · kelsey piper / doomsday-clock-2019-two-minutes-from-midnight.txt · 1jkghGeG13nZG8ftdUfsBtNvErV7IcAcR · 159 KB · txt
-- [ ] es · kelsey piper / 10-year-challenge-global-poverty-good-news.txt · 1aIszA4qnd6xLVW7AH1uCHt87v4seDuCu · 159 KB · txt
-- [ ] es · kelsey piper / child-mortality-global-poverty-literacy-good-news.txt · 1c_cuEQz7g1n9DUMaqHiL8JR-Gb_dAUJc · 159 KB · txt
-- [ ] es · kelsey piper / bill-gates-stanford-ai-like-nuclear-weapons.txt · 1mMmj-NhVYKhpVT4f1MALNx4ugsr0HQpd · 160 KB · txt
-- [ ] es · kelsey piper / dennys-beyond-burgers-meatless-meat-vegan.txt · 15knXkRVTjiBkesFSiy-W3WPOl7YdYCQ- · 160 KB · txt
-- [ ] es · kelsey piper / washington-jay-inslee-hens-animal-cruelty.txt · 19xhaNQ086umr7XIjf4JDRpntL5vBeDMc · 160 KB · txt
-- [ ] es · kelsey piper / dog-cat-meat-illegal-farm-bill-animal-cruelty.txt · 1tL_XXo4p6lKAhKHCUdiZYVKcz4u_o97K · 161 KB · txt
-- [ ] es · kelsey piper / quebec-figured-out-a-simple-way-to-get-people-to-donate-more-to-charity.txt · 17fpkiek304sQszvPHa8WSwPoSas6b9Lp · 161 KB · txt
-- [ ] es · kelsey piper / india-man-suing-parents-giving-birth-antinatalism-raphael-samuel.txt · 1r1PWsw1YGhck6hanc2T2gj6QMqKRUn_S · 161 KB · txt
+- [x] es · kelsey piper / andrew-cuomo-has-a-plan-to-start-reopening-new-york-eventually.txt · 1Opi3HJXfFH4NEEk-7ZByfIYalyRlfbiQ · 157 KB · txt · es done 2026-11-15 (21/21 batches, `Español/posts/andrew-cuomo-has-a-plan-to-start-reopening-new-york-eventually.txt`)
+- [x] es · kelsey piper / ai-artificial-intelligence-humanity-threat.txt · 175GfgrnblUjV4N2-1zy2016mKQDtMjnq · 159 KB · txt · es done 2026-11-15 (22/22 batches, `Español/posts/ai-artificial-intelligence-humanity-threat.txt`)
+- [x] es · kelsey piper / doomsday-clock-2019-two-minutes-from-midnight.txt · 1jkghGeG13nZG8ftdUfsBtNvErV7IcAcR · 159 KB · txt · es done 2026-11-15 (22/22 batches, `Español/posts/doomsday-clock-2019-two-minutes-from-midnight.txt`)
+- [x] es · kelsey piper / 10-year-challenge-global-poverty-good-news.txt · 1aIszA4qnd6xLVW7AH1uCHt87v4seDuCu · 159 KB · txt · es done 2026-11-15 (21/21 batches, `Español/posts/10-year-challenge-global-poverty-good-news.txt`)
+- [x] es · kelsey piper / child-mortality-global-poverty-literacy-good-news.txt · 1c_cuEQz7g1n9DUMaqHiL8JR-Gb_dAUJc · 159 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/child-mortality-global-poverty-literacy-good-news.txt`)
+- [x] es · kelsey piper / bill-gates-stanford-ai-like-nuclear-weapons.txt · 1mMmj-NhVYKhpVT4f1MALNx4ugsr0HQpd · 160 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/bill-gates-stanford-ai-like-nuclear-weapons.txt`)
+- [x] es · kelsey piper / dennys-beyond-burgers-meatless-meat-vegan.txt · 15knXkRVTjiBkesFSiy-W3WPOl7YdYCQ- · 160 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/dennys-beyond-burgers-meatless-meat-vegan.txt`)
+- [x] es · kelsey piper / washington-jay-inslee-hens-animal-cruelty.txt · 19xhaNQ086umr7XIjf4JDRpntL5vBeDMc · 160 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/washington-jay-inslee-hens-animal-cruelty.txt`)
+- [x] es · kelsey piper / dog-cat-meat-illegal-farm-bill-animal-cruelty.txt · 1tL_XXo4p6lKAhKHCUdiZYVKcz4u_o97K · 161 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/dog-cat-meat-illegal-farm-bill-animal-cruelty.txt`)
+- [x] es · kelsey piper / quebec-figured-out-a-simple-way-to-get-people-to-donate-more-to-charity.txt · 17fpkiek304sQszvPHa8WSwPoSas6b9Lp · 161 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/quebec-figured-out-a-simple-way-to-get-people-to-donate-more-to-charity.txt`)
+- [x] es · kelsey piper / india-man-suing-parents-giving-birth-antinatalism-raphael-samuel.txt · 1r1PWsw1YGhck6hanc2T2gj6QMqKRUn_S · 161 KB · txt · es done 2026-11-15 (22/22 batches, `Español/posts/india-man-suing-parents-giving-birth-antinatalism-raphael-samuel.txt`)
 - [ ] es · kelsey piper / air-pollution-dust-nber-study-child-deaths.txt · 1BQiRhwtDtU-3z00Fk6JbO8Q-2ZpL3IDW · 161 KB · txt
-- [ ] es · kelsey piper / warning-people-off-tainted-drinking-water-may-have-killed-children.txt · 108G7pqW9ioifD399IXCE0qE7AQcwbmk9 · 162 KB · txt
-- [ ] es · kelsey piper / impossible-foods-beyond-meat-sodexo-aramark-meatless.txt · 1GyJikiQEfMPJNMts4XWHIoEZx_QSsyj9 · 162 KB · txt
-- [ ] es · kelsey piper / publication-bias-economics-journal.txt · 1FAQrnmaXoZ4T_hwlnNpicM_ZD_Qvv05H · 162 KB · txt
-- [ ] es · kelsey piper / marriott-cage-free-eggs-vegan-protesters-animal-welfare.txt · 1n4ESm2YQ1pnSiu8rM8cbhZGRVM2--5y5 · 162 KB · txt
-- [ ] es · kelsey piper / biological-weapons-xrisks-future-of-life-institute.txt · 1xhk2QSsxB5EcdeJc9LMXHgHmdou_kcjX · 162 KB · txt
-- [ ] es · kelsey piper / chickens-died-hurricane-florence-factory-farms.txt · 1jOSfDHy681-934gG6zCvTtpPtyXV1lP2 · 162 KB · txt
-- [ ] es · kelsey piper / global-catastrophic-risks-national-policy.txt · 1gV5H-I5n-VFDZH2xK0DdPf6emBeRi022 · 163 KB · txt
+- [x] es · kelsey piper / warning-people-off-tainted-drinking-water-may-have-killed-children.txt · 108G7pqW9ioifD399IXCE0qE7AQcwbmk9 · 162 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/warning-people-off-tainted-drinking-water-may-have-killed-children.txt`)
+- [x] es · kelsey piper / impossible-foods-beyond-meat-sodexo-aramark-meatless.txt · 1GyJikiQEfMPJNMts4XWHIoEZx_QSsyj9 · 162 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/impossible-foods-beyond-meat-sodexo-aramark-meatless.txt`)
+- [x] es · kelsey piper / publication-bias-economics-journal.txt · 1FAQrnmaXoZ4T_hwlnNpicM_ZD_Qvv05H · 162 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/publication-bias-economics-journal.txt`)
+- [x] es · kelsey piper / marriott-cage-free-eggs-vegan-protesters-animal-welfare.txt · 1n4ESm2YQ1pnSiu8rM8cbhZGRVM2--5y5 · 162 KB · txt · es done 2026-11-15 (22/22 batches, `Español/posts/marriott-cage-free-eggs-vegan-protesters-animal-welfare.txt`)
+- [x] es · kelsey piper / biological-weapons-xrisks-future-of-life-institute.txt · 1xhk2QSsxB5EcdeJc9LMXHgHmdou_kcjX · 162 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/biological-weapons-xrisks-future-of-life-institute.txt`)
+- [x] es · kelsey piper / chickens-died-hurricane-florence-factory-farms.txt · 1jOSfDHy681-934gG6zCvTtpPtyXV1lP2 · 162 KB · txt · es done 2026-11-15 (22/22 batches, `Español/posts/chickens-died-hurricane-florence-factory-farms.txt`)
+- [x] es · kelsey piper / global-catastrophic-risks-national-policy.txt · 1gV5H-I5n-VFDZH2xK0DdPf6emBeRi022 · 163 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/global-catastrophic-risks-national-policy.txt`)
 - [ ] es · kelsey piper / jerry-brown-nuclear-war-doomsday-clock-climate-change-existential-risk.txt · 10H8-1HFSMtq9NhStIVNTvC9CvDTf8jX6 · 163 KB · txt
 - [ ] es · kelsey piper / usaid-predict-pandemic-preparedness.txt · 1cI4CYMRwJUN2OfLpidqlc7kjCnIupCPm · 164 KB · txt
 - [ ] es · kelsey piper / covid-19-poverty-hunger-developing-nations.txt · 1siK0g_yfKcZ0QqXCmz4mhox26zMmPP8J · 164 KB · txt
