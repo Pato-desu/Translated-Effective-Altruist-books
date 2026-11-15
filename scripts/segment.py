@@ -567,9 +567,18 @@ class EpubDocs:
                 yield path, u
 
 
-def open_document(path_name: str, data: bytes, prefix: str = "c000") -> Doc:
-    """Standalone file (not an EPUB): by extension."""
+def looks_like_html(data: bytes) -> bool:
+    """A web page saved under another extension (the archive has Vox pages saved as .txt)."""
+    head = data[:2048].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    return head.startswith((b"<!doctype html", b"<html"))
+
+
+def open_document(path_name: str, data: bytes, prefix: str = "c000", html_txt: bool = False) -> Doc:
+    """Standalone file (not an EPUB): by extension. With html_txt, a .txt that holds a web page is
+    segmented as HTML (split records this as index mode "html"; older splits stay plain text)."""
     low = path_name.lower()
+    if html_txt and low.endswith((".txt", ".text")):
+        return open_markup(data, prefix, in_epub=False)
     if low.endswith((".md", ".markdown")):
         return MarkdownDoc(data, prefix)
     if low.endswith((".html", ".htm", ".xhtml")):

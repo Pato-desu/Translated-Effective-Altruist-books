@@ -62,8 +62,9 @@ def batch_name(n: int, kind: str = "") -> str:
 class Source:
     """A source file opened for segmenting: an EPUB or a single supported file."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, html_txt: bool = False):
         self.path = Path(path)
+        self.html_txt = html_txt
         self.data = self.path.read_bytes()
         self.sha = hashlib.sha256(self.data).hexdigest()
         self.is_epub = self.path.suffix.lower() == ".epub"
@@ -73,7 +74,7 @@ class Source:
         else:
             if self.path.suffix.lower() not in SUPPORTED_FILES:
                 raise SystemExit(f"unsupported source format: {self.path.name}")
-            self.doc = segment.open_document(self.path.name, self.data)
+            self.doc = segment.open_document(self.path.name, self.data, html_txt=html_txt)
 
     def units(self) -> list[segment.Unit]:
         return [u for _, u in self.docs.units()] if self.is_epub else list(self.doc.units)
@@ -85,7 +86,9 @@ class Source:
 def split_source(src_path: Path, slug: str, lang: str, wdir: Path, rel_source: str,
                  budget: int = config.BATCH_CHARS) -> dict:
     config.lang_cfg(lang)
-    src = Source(src_path)
+    src_path = Path(src_path)
+    html_txt = src_path.suffix.lower() in (".txt", ".text") and segment.looks_like_html(src_path.read_bytes())
+    src = Source(src_path, html_txt=html_txt)
     units = src.units()
     wdir.mkdir(parents=True, exist_ok=True)
     flat = []
@@ -104,6 +107,8 @@ def split_source(src_path: Path, slug: str, lang: str, wdir: Path, rel_source: s
         "version": 1, "book": slug, "lang": lang, "source": rel_source, "source_sha256": src.sha,
         "budget": budget, "unit_count": len(units), "files": src.files(), "batches": entries,
     }
+    if html_txt:
+        index["mode"] = "html"
     _write_if_changed(wdir / "index.json", _dump(index))
     stale = [p.name for p in wdir.glob("batch-*.json")
              if re.fullmatch(r"batch-(\d+)\.json", p.name) and int(p.name[6:10]) > len(groups)]
@@ -143,7 +148,7 @@ def merge_source(src_path: Path, wdir: Path, lang: str, out_path: Path, *, force
                  glossary_path: Path | None = None, accept_ids=()) -> dict:
     """Rebuild the source with the translations applied. Returns a summary dict."""
     index = load_index(wdir)
-    src = Source(src_path)
+    src = Source(src_path, html_txt=index.get("mode") == "html")
     if src.sha != index["source_sha256"] and not force:
         raise segment.MergeError("source file changed since split; split again (or use --force)")
     if out_path.exists() and not force:
