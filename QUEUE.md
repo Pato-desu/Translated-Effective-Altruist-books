@@ -1705,7 +1705,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / Intervention profile﹕ ballot initiatives — Rethink Priorities.txt · 1YlCMxG_yA9Q5iyIQk6c8AAW-N59SnbrV · 83 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Intervention profile﹕ ballot initiatives — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 25.txt · 1cy_ZGGLpjkCSzN2WFGtNee45ciC18pG4 · 85 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Rethink Priorities 25.txt`)
 - [x] es · Rethink Priorities / 127.txt · 16Mnx-oAn1w4zba7IYcNQgd80kRvAGBCd · 85 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 127.txt`)
-- [ ] es · Rethink Priorities / Invertebrate welfare cause profile — Rethink Priorities.txt · 16vfC77OL4cbwAq9OXYm9xva2IqajCzAb · 85 KB · txt
+- [x] es · Rethink Priorities / Invertebrate welfare cause profile — Rethink Priorities.txt · 16vfC77OL4cbwAq9OXYm9xva2IqajCzAb · 85 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Invertebrate welfare cause profile — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 50.txt · 1jvXhtGlyuFstKYg58QRfXZdPIhjNw4-M · 86 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Rethink Priorities 50.txt`)
 - [x] es · Rethink Priorities / The rodent birth control landscape — Rethink Priorities.txt · 1nDQ7Tq_cs5Xr4lWVjzqQpByWb9ziZv9N · 86 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/The rodent birth control landscape — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 54.txt · 1x1IE54jYFYj-PSQyNk2zkH63JpQCwkHk · 86 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Rethink Priorities 54.txt`)
@@ -1715,13 +1715,13 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 122.txt · 1vI9mwE8F7uqSEt05uWdFR2HeD8ymajtD · 89 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 122.txt`)
 - [x] es · Rethink Priorities / Deliberation may improve decision-making — Rethink Priorities.txt · 1XYEi-BhGXFbTKI4KS2edHk713c9oe_X9 · 89 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Deliberation may improve decision-making — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 71.txt · 1HKAW-umjJALOzWDvm5Rj9HnIA4SaIB21 · 89 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 71.txt`)
-- [ ] es · Rethink Priorities / 119.txt · 1GuaI-7xeJJATj1DqARsNOWITlS71Ln43 · 92 KB · txt
+- [x] es · Rethink Priorities / 119.txt · 1GuaI-7xeJJATj1DqARsNOWITlS71Ln43 · 92 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 119.txt`)
 - [x] es · Rethink Priorities / 76.txt · 1rTRjr9i0AZTTWhnEYyX_q6ZD1QM1eN7p · 93 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 76.txt`)
 - [x] es · Rethink Priorities / Global lead exposure report — Rethink Priorities.txt · 1GGYWy8_fuK9bNolNYr_N40bf9XcDbaPn · 93 KB · txt · es done 2026-11-15 (14/14 batches, `Español/posts/Global lead exposure report — Rethink Priorities.txt`)
 - [x] es · Rethink Priorities / 56.txt · 1yFs9eg82zZfRHVbM81ylWaHJiMAhRolg · 93 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 56.txt`)
 - [x] es · Rethink Priorities / EA Survey 2020﹕ Donation Data — Rethink Priorities.txt · 1EGeXZoMwiZI3c9Jry2qlY3syNmzyQJ7J · 93 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/EA Survey 2020﹕ Donation Data — Rethink Priorities.txt`)
-- [ ] es · Rethink Priorities / 123.txt · 1ngrAkIQF8acJFDuNdL6KEcBuRqBee1Ka · 98 KB · txt
-- [ ] es · Rethink Priorities / 3.txt · 156bxy2bCwUBnMtA3V_xpucWEEL5CqdWX · 99 KB · txt
+- [x] es · Rethink Priorities / 123.txt · 1ngrAkIQF8acJFDuNdL6KEcBuRqBee1Ka · 98 KB · txt · es done 2026-11-15 (14/14 batches, `Español/posts/Rethink Priorities 123.txt`)
+- [x] es · Rethink Priorities / 3.txt · 156bxy2bCwUBnMtA3V_xpucWEEL5CqdWX · 99 KB · txt · es done 2026-11-15 (14/14 batches, `Español/posts/Rethink Priorities 3.txt`)
 - [x] es · Rethink Priorities / 128.txt · 1cSwoxtnvqIKY1PoYOTOtJGg5QSQ1Mtgv · 100 KB · txt · es done 2026-11-15 (14/14 batches, `Español/posts/Rethink Priorities 128.txt`)
 - [ ] es · Rethink Priorities / 8.txt · 1lGz4EjKerSeyLL6SFySZcb11O3sSE1-K · 100 KB · txt
 - [ ] es · Rethink Priorities / 20.txt · 196M05SDg7ULjX3uHp-pPMMehqwH6wBj9 · 101 KB · txt
