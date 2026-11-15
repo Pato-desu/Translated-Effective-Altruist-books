@@ -138,6 +138,10 @@
   - **Done:** Test: in `English, Original/` and `Español/`, every book (README table row) sits at the language folder's top level next to the owner's two books, and every shorter text (ARCHIVE page row) sits in `<language>/posts/`; no `archive/` folder is left; `archive.py finish`, `mini.py finish`, `release.py`, `publish.py` and `tests/test_readme.py` use the new layout; README and ARCHIVE links resolve; pytest passes. Public repo: `publish.py --prune` removes the old paths.
   - Evidence 2026-11-11: 4,119 files moved with `git mv` (22 book files to the top of `English, Original/` and `Español/`, the rest to `posts/`; A Rationalist's Tale EPUB is a post); README, ARCHIVE, QUEUE.md, sources.md and book-notes links rewritten; `archive.py`, `mini.py`, `release.py` (counts by folder) updated; new test `test_books_together_posts_in_their_own_folder`; 146 tests pass.
 
+- [ ] **M4.9 Web pages saved as .txt: segment them as HTML** · 2h
+  - **Done:** Test: a `.txt` whose content starts with `<!doctype html` or `<html` is split by the HTML segmenter (markup becomes placeholders or protected blocks, `script`/`style`/`svg` never sent), merges back byte-identical with an identity translation, and files already split as plain text (index.json) keep their old path so in-flight work still merges; pytest passes.
+  - Why (2026-11-15, wave 50): the "kelsey piper" folder holds full Vox HTML pages saved as .txt (155-200 KB each, about 23 batches, nearly all scripts, SVG and nav markup; the article itself is 2-3 batches). Plain-text splitting sends that markup to the translators, which copied it by hand. HTML segmentation should cut these to a few batches each and remove the risk of broken markup. Do this before claiming the next wave of 60-200 KB files.
+
 ## Blocked (owner)
 ## Stuck
 ## Parked
