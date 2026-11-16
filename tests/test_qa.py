@@ -199,3 +199,10 @@ def test_glossary_term_inside_url_is_ignored():
     batch = {"units": [{"id": "a", "text": "https://blogs.kent.ac.uk/philanthropy/"}]}
     out = {"units": [{"id": "a", "text": "https://blogs.kent.ac.uk/philanthropy/"}]}
     assert not [e for e in qa.check_batch(batch, out, "es", glossary=gl).errors if "glossary" in e]
+
+
+def test_layout_whitespace_does_not_count_toward_length():
+    src = "<1>\n    \n      By\n      <2>\n        \n          <3>Kelsey Piper</3>\n        \n      </2>\n  Oct 29, 2019,  8:00am EDT\n    \n  </1>"
+    out = "<1>Por <2><3>Kelsey Piper</3></2> 29 oct 2019, 8:00 a. m. EDT</1>"
+    r = qa._vlen(out, "es") / qa._vlen(src, "es")
+    assert 0.9 <= r <= 1.5

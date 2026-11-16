@@ -85,7 +85,8 @@ def _en_ratio(s: str) -> tuple[int, float]:
 
 def _vlen(s: str, lang: str) -> int:
     t = _clean(s)
-    return len(re.sub(r"\s+", "", t)) if lang == "zh" else len(t.strip())
+    # Whitespace runs count as one space: layout whitespace in HTML markup is not content (2026-11-16)
+    return len(re.sub(r"\s+", "", t)) if lang == "zh" else len(re.sub(r"\s+", " ", t).strip())
 
 
 def _nesting_error(s: str) -> str | None:
