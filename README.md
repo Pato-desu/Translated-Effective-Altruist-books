@@ -9,7 +9,7 @@ AI-generated EPUB translations of key books on **Effective Altruism** and **Rati
 
 Each language has one release with all its books as files. To get a single book, use its link in the table below.
 
-- **English (originals)**: 14 books and 2422 shorter texts, [download all](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
+- **English (originals)**: 14 books and 2427 shorter texts, [download all](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
 - **Spanish**: 12 books and 1 shorter texts, [download all](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
 - **Chinese**: 2 books, [download all](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest)
 <!-- downloads:end -->
