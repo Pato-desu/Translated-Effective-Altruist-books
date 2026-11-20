@@ -16,7 +16,9 @@ EN_STOP = set("""the and of to is that with was are this which you your they hav
  were has had will its our not but what when who whom these those than then them into about because while
  also more most such only over very can could should does did how why where each other some any""".split())
 _WORD = re.compile(r"[A-Za-z][A-Za-z'’]*")
-_URL = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")
+# PDF text often breaks URLs as "https:/ /host" (2026-11-20): match that form too, so a repaired URL
+# in the output and the broken one in the source both drop out of the length ratio.
+_URL = re.compile(r"https?:/ ?/\S+|www\.\S+|\S+@\S+\.\S+")
 _CJK = re.compile(r"[㐀-鿿豈-﫿]")
 _CJK_RANGE = r"㐀-鿿豈-﫿"
 

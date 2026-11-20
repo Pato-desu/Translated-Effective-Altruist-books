@@ -206,3 +206,10 @@ def test_layout_whitespace_does_not_count_toward_length():
     out = "<1>Por <2><3>Kelsey Piper</3></2> 29 oct 2019, 8:00 a. m. EDT</1>"
     r = qa._vlen(out, "es") / qa._vlen(src, "es")
     assert 0.9 <= r <= 1.5
+
+
+def test_pdf_broken_url_does_not_count_toward_length():
+    src = "Smith, J. (2020). Report. https:/ /doi.org/10.1234/abcd.efgh.2020.123456"
+    out = "Smith, J. (2020). Informe. https://doi.org/10.1234/abcd.efgh.2020.123456"
+    r = qa._vlen(out, "es") / qa._vlen(src, "es")
+    assert 0.9 <= r <= 1.5
