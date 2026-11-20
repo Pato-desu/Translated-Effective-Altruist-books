@@ -1322,7 +1322,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · happier lives / 1688148076_.txt · 1P__RBcvsKjxdcP0dVHPUiUhek1xyFSrr · 101 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/happier lives 1688148076_.txt`)
 - [x] es · happier lives / 1688148064_.txt · 1OfDOFWgAdnQcwH6GwpeKjN1xrkHmG0Mk · 111 KB · txt · es done 2026-11-15 (15/15 batches, `Español/posts/happier lives 1688148064_.txt`)
 - [ ] es · happier lives / 1688148090_.txt · 13ahuJ894keVhU-sKbn5HZFNlYqw2Tcn2 · 126 KB · txt
-- [ ] es · happier lives / 1688148047_.txt · 1g-zyq_0khR6GcVwwhlex39okGriwWJE1 · 127 KB · txt
+- [x] es · happier lives / 1688148047_.txt · 1g-zyq_0khR6GcVwwhlex39okGriwWJE1 · 127 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/happier lives 1688148047_.txt`)
 - [ ] es · happier lives / 1688148085_.txt · 1zhDNH_-mp9isi_Gg6SqLIwcoW3HZbUMk · 158 KB · txt
 - [ ] es · happier lives / .html.txt · 1-IjWvCwYzg0nZkyvHq028HHRYLFCnQwa · 698 KB · txt
 - [-] es · Reducing-Suffering / The ﹪22Phenomenal Overflow﹪22 Debate is Disputing Definitions.pdf.txt · 1QBxhzCo7gROMuuk_5jXZ6BedWvgVbGXA · 1 KB · txt · under 2 KB: empty page or stub
@@ -1502,8 +1502,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Centre on Long-Term Risk / The optimal timing of spending on AGI safety work / index﹔ why we should probably be spending more now – Center on Long-Term Risk.txt · 1iEjFSZnq-tYczkUmyhX3bgl67Aumgn9I · 81 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/index﹔ why we should probably be spending more now – Center on Long-Term Risk.txt`)
 - [x] es · Centre on Long-Term Risk / Replicating and extending the grabby aliens model – Center on Long-Term Risk.txt · 1HBDur2RO8vWpt4citcGSkozH3TSZDVa8 · 99 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/Replicating and extending the grabby aliens model – Center on Long-Term Risk.txt`)
 - [x] es · Centre on Long-Term Risk / How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt · 1fs2ssZKU7LK0JLkyqm7BhPR0KqcCWA5b · 100 KB · txt · es done 2026-11-14 (15/15 batches, `Español/posts/Centre on Long-Term Risk How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt`)
-- [ ] es · Centre on Long-Term Risk / Cooperation, Conflict, and Transformative Artificial Intelligence﹕ A Research Agenda – Center on Long-Term Risk.txt · 1ImDHBFStMHyxUbNdXzXadErMC4ZotZAQ · 135 KB · txt
-- [ ] es · Centre on Long-Term Risk / Safe Pareto Improvements for Delegated Game Playing – Center on Long-Term Risk.txt · 1KU2M6ezkRva6oLlcB_5qTNtcPfpOBmT1 · 139 KB · txt
+- [x] es · Centre on Long-Term Risk / Cooperation, Conflict, and Transformative Artificial Intelligence﹕ A Research Agenda – Center on Long-Term Risk.txt · 1ImDHBFStMHyxUbNdXzXadErMC4ZotZAQ · 135 KB · txt · es done 2026-11-20 (20/20 batches, `Español/posts/Cooperation, Conflict, and Transformative Artificial Intelligence﹕ A Research Agenda – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Safe Pareto Improvements for Delegated Game Playing – Center on Long-Term Risk.txt · 1KU2M6ezkRva6oLlcB_5qTNtcPfpOBmT1 · 139 KB · txt · es done 2026-11-20 (21/21 batches, `Español/posts/Safe Pareto Improvements for Delegated Game Playing – Center on Long-Term Risk.txt`)
 - [-] es · Rethink Priorities / Transparency — Rethink Priorities.txt · 1ECEwZbRmnxJ1NBa3vYbUveo7IqngetFe · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Rethink Priorities / About Rethink Priorities — Rethink Priorities.txt · 15CYTH_GQytifyOYqpyY4eiAkBTS_tFYg · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Rethink Priorities / 12.txt · 1hHeG67jGcpvIoy5e8QQWJt4ZM2WCCihH · 2 KB · txt · under 2 KB: empty page or stub
@@ -1726,23 +1726,23 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 8.txt · 1lGz4EjKerSeyLL6SFySZcb11O3sSE1-K · 100 KB · txt · es done 2026-11-20 (14/14 batches, `Español/posts/Rethink Priorities 8.txt`)
 - [x] es · Rethink Priorities / 20.txt · 196M05SDg7ULjX3uHp-pPMMehqwH6wBj9 · 101 KB · txt · es done 2026-11-20 (14/14 batches, `Español/posts/Rethink Priorities 20.txt`)
 - [x] es · Rethink Priorities / 126.txt · 19oB_P63rUxvsUBCAd9EBM0jALR2OHBqO · 109 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 126.txt`)
-- [ ] es · Rethink Priorities / Corporate campaigns affect 9 to 120 years of chicken life per dollar spent — Rethink Priorities.txt · 1kjQqXneagSFg-Urh9HJtKbwD3xV9Ugib · 109 KB · txt
-- [ ] es · Rethink Priorities / 1.txt · 1t9OuY7R-bpMTx0rSQJ9M7LnwGv790k4- · 111 KB · txt
-- [ ] es · Rethink Priorities / 104.txt · 1nvMlRm2FxSDEyZ5X2JSwS1aqwEEXIaJv · 112 KB · txt
-- [ ] es · Rethink Priorities / 74.txt · 1ZVdp53aQPiK-xtGroXJ_95XfmhGyTkXs · 114 KB · txt
+- [x] es · Rethink Priorities / Corporate campaigns affect 9 to 120 years of chicken life per dollar spent — Rethink Priorities.txt · 1kjQqXneagSFg-Urh9HJtKbwD3xV9Ugib · 109 KB · txt · es done 2026-11-20 (15/15 batches, `Español/posts/Corporate campaigns affect 9 to 120 years of chicken life per dollar spent — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 1.txt · 1t9OuY7R-bpMTx0rSQJ9M7LnwGv790k4- · 111 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 1.txt`)
+- [x] es · Rethink Priorities / 104.txt · 1nvMlRm2FxSDEyZ5X2JSwS1aqwEEXIaJv · 112 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 104.txt`)
+- [x] es · Rethink Priorities / 74.txt · 1ZVdp53aQPiK-xtGroXJ_95XfmhGyTkXs · 114 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 74.txt`)
 - [ ] es · Rethink Priorities / Intervention report﹕ charter cities — Rethink Priorities.txt · 1V7dd22W7IO0eqbAetSr8zlIX0uELceDE · 114 KB · txt
 - [ ] es · Rethink Priorities / 15.txt · 1t7astlyEumHi57HwnEb7wI4nkGS_9FlF · 116 KB · txt
 - [ ] es · Rethink Priorities / 94.txt · 1tglthZBSiR7jPDdhWzRAxgWSPdoAv8ff · 122 KB · txt
-- [ ] es · Rethink Priorities / 105.txt · 11u9ZRO7hEYPSDACreLvPtFuMvxf0oAdh · 126 KB · txt
-- [ ] es · Rethink Priorities / 118.txt · 1brl7c6HQDA7jYBSyED4tHLULqhFjGzHR · 130 KB · txt
-- [ ] es · Rethink Priorities / 37.txt · 1gwaivh3x0FQEUqro93Eoaoh3OtKAvioA · 143 KB · txt
-- [ ] es · Rethink Priorities / 85.txt · 1_7rF9Av5-GZqAzNh4j8iEZ7EUNktPNDi · 148 KB · txt
+- [x] es · Rethink Priorities / 105.txt · 11u9ZRO7hEYPSDACreLvPtFuMvxf0oAdh · 126 KB · txt · es done 2026-11-20 (18/18 batches, `Español/posts/Rethink Priorities 105.txt`)
+- [x] es · Rethink Priorities / 118.txt · 1brl7c6HQDA7jYBSyED4tHLULqhFjGzHR · 130 KB · txt · es done 2026-11-20 (18/18 batches, `Español/posts/Rethink Priorities 118.txt`)
+- [x] es · Rethink Priorities / 37.txt · 1gwaivh3x0FQEUqro93Eoaoh3OtKAvioA · 143 KB · txt · es done 2026-11-20 (20/20 batches, `Español/posts/Rethink Priorities 37.txt`)
+- [x] es · Rethink Priorities / 85.txt · 1_7rF9Av5-GZqAzNh4j8iEZ7EUNktPNDi · 148 KB · txt · es done 2026-11-20 (20/20 batches, `Español/posts/Rethink Priorities 85.txt`)
 - [ ] es · Rethink Priorities / 84.txt · 1BqJNgbM1wXJxSYbo_JaURonKGwabairs · 157 KB · txt
-- [ ] es · Rethink Priorities / Health and happiness research topics—part 2﹕ the HALY+﹕ improving preference-based health metrics — Rethink Priorities.txt · 1VHWDpmEjVdDHS27jmxnT5frcqU_uqxXo · 157 KB · txt
-- [ ] es · Rethink Priorities / 87.txt · 1PK7gDI1p8IiablRvZBqVmdpImmyFIpvy · 158 KB · txt
-- [ ] es · Rethink Priorities / Differences in the intensity of valenced experience across species — Rethink Priorities.txt · 1yCAJbeOeGlf0G0ecrR_yyMqW1apikWDN · 158 KB · txt
-- [ ] es · Rethink Priorities / 90.txt · 1necv8Kx3k6QQ1qIh4zsSEqUTlKTvAKSh · 169 KB · txt
-- [ ] es · Rethink Priorities / 41.txt · 1qQzgP9-boF6YXzjVHxHpPILqdKfbpXx6 · 181 KB · txt
+- [x] es · Rethink Priorities / Health and happiness research topics—part 2﹕ the HALY+﹕ improving preference-based health metrics — Rethink Priorities.txt · 1VHWDpmEjVdDHS27jmxnT5frcqU_uqxXo · 157 KB · txt · es done 2026-11-20 (23/23 batches, `Español/posts/Health and happiness research topics—part 2﹕ the HALY+﹕ improving preference-based health metrics — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 87.txt · 1PK7gDI1p8IiablRvZBqVmdpImmyFIpvy · 158 KB · txt · es done 2026-11-20 (24/24 batches, `Español/posts/Rethink Priorities 87.txt`)
+- [x] es · Rethink Priorities / Differences in the intensity of valenced experience across species — Rethink Priorities.txt · 1yCAJbeOeGlf0G0ecrR_yyMqW1apikWDN · 158 KB · txt · es done 2026-11-20 (22/22 batches, `Español/posts/Differences in the intensity of valenced experience across species — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 90.txt · 1necv8Kx3k6QQ1qIh4zsSEqUTlKTvAKSh · 169 KB · txt · es done 2026-11-20 (24/24 batches, `Español/posts/Rethink Priorities 90.txt`)
+- [x] es · Rethink Priorities / 41.txt · 1qQzgP9-boF6YXzjVHxHpPILqdKfbpXx6 · 181 KB · txt · es done 2026-11-20 (25/25 batches, `Español/posts/Rethink Priorities 41.txt`)
 - [ ] es · Rethink Priorities / 32.txt · 1DEM7mBxmznBP81hwtM193UPeQpQyVVwL · 339 KB · txt
 - [x] es · gpi / Owen-Cotton-Barratt-HIlary-Greaves-A-bargaining-theoretic-approach-to-moral-uncertainty-1.txt · 1GIqvcvMPY0niwFRe2stRMy7ZHiRgXPLh · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/Owen-Cotton-Barratt-HIlary-Greaves-A-bargaining-theoretic-approach-to-moral-uncertainty-1.txt`)
 - [x] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt · 1Y50Zx2Pn95f3Kb7F543dJTbEswewkkt_ · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt`)
@@ -1786,12 +1786,12 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Andreas-Mogensen-Respect-for-others-risk-attitudes-and-the-long-run-future.txt · 1GyDdoN9Rp2aCLRHCy9erpHvCJQJ-aU1C · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Andreas-Mogensen-Respect-for-others-risk-attitudes-and-the-long-run-future.txt`)
 - [x] es · gpi / David-Thorstad-Andreas-Mogensen-Heuristics-for-clueless-agents.txt · 1aQ_H4bdkbX1D2rZH8PC7CdsFUKZ38PRv · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/David-Thorstad-Andreas-Mogensen-Heuristics-for-clueless-agents.txt`)
 - [x] es · gpi / Karri-Heikkiken-GPI-working-paper-1.txt · 1Rr4-zcs9mKouy3SZuBjFklFOIJrp7yt5 · 60 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Karri-Heikkiken-GPI-working-paper-1.txt`)
-- [ ] es · gpi / Maya-Eden_The-cross-sectional-implications-of-the-social-discount-rate.txt · 1tRwzJa3OFTPnyCrW2aDQte7XBWZ-60Gk · 61 KB · txt
-- [ ] es · gpi / Mogensen_doomsday_rings_twice.txt · 18DlxmggYlKGCw66G5dlFU0sMAXPScKIO · 61 KB · txt
+- [x] es · gpi / Maya-Eden_The-cross-sectional-implications-of-the-social-discount-rate.txt · 1tRwzJa3OFTPnyCrW2aDQte7XBWZ-60Gk · 61 KB · txt · es done 2026-11-20 (8/8 batches, `Español/posts/Maya-Eden_The-cross-sectional-implications-of-the-social-discount-rate.txt`)
+- [x] es · gpi / Mogensen_doomsday_rings_twice.txt · 18DlxmggYlKGCw66G5dlFU0sMAXPScKIO · 61 KB · txt · es done 2026-11-20 (6/6 batches, `Español/posts/Mogensen_doomsday_rings_twice.txt`)
 - [ ] es · gpi / Thomas-Doomsday-and-Objective-Chance-Version-2.txt · 1ctjzxxVvZ5ylHDEEXEt8mkLsBJLgpigs · 61 KB · txt
 - [ ] es · gpi / Emma-J-Curran-Longtermism-aggregation-and-catastrophic-risk.txt · 1wp4tfbRZ9gesmuW_jY5xOxn2KP092-m2 · 63 KB · txt
-- [ ] es · gpi / Hayden-Wilkinson-Can-an-evidentialist-be-risk-averse.txt · 1L5zlvx0781A29SQTzdNGY9gLCI-P7lw0 · 63 KB · txt
-- [ ] es · gpi / Mogensen_Maximal_Cluelessness.txt · 1oFQ-YA27fexbSRpOx8GjfsYpnXjy47LJ · 66 KB · txt
+- [x] es · gpi / Hayden-Wilkinson-Can-an-evidentialist-be-risk-averse.txt · 1L5zlvx0781A29SQTzdNGY9gLCI-P7lw0 · 63 KB · txt · es done 2026-11-20 (8/8 batches, `Español/posts/Hayden-Wilkinson-Can-an-evidentialist-be-risk-averse.txt`)
+- [x] es · gpi / Mogensen_Maximal_Cluelessness.txt · 1oFQ-YA27fexbSRpOx8GjfsYpnXjy47LJ · 66 KB · txt · es done 2026-11-20 (9/9 batches, `Español/posts/Mogensen_Maximal_Cluelessness.txt`)
 - [ ] es · gpi / Andreas_Mogensen_maximal_cluelessness.txt · 1s31e8t7_UKzMLH53Lu6CRSVFZN1K6_mK · 67 KB · txt
 - [ ] es · gpi / Andreas-Mogensen_Maximal-cluelessness.txt · 1fkZaSHLsJBLmFwYII0M9X2FQAB2Wn0St · 67 KB · txt
 - [ ] es · gpi / Mogensen_Meaning_Medicine_Merit.txt · 1puj5jccSepfib2iZS79Zhy3xyWfDAW1d · 68 KB · txt
