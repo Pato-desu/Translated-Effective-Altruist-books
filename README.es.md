@@ -9,7 +9,7 @@ Traducciones en EPUB, hechas con IA, de libros clave sobre **Altruismo Eficaz** 
 
 Cada idioma tiene una release con todos sus libros. Para un solo libro, usa su enlace en la tabla de abajo.
 
-- **Inglés (originales)**: 14 libros y 2427 textos breves, [descargar todos](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
+- **Inglés (originales)**: 14 libros y 2449 textos breves, [descargar todos](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/en-latest)
 - **Español**: 12 libros y 1 textos breves, [descargar todos](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/es-latest)
 - **Chino**: 2 libros, [descargar todos](https://github.com/Pato-desu/Translated-Effective-Altruist-books/releases/tag/zh-latest)
 <!-- downloads:end -->
