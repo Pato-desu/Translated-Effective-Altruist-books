@@ -1,0 +1,644 @@
+{
+ "book": "2012-10800",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Probabilistic Dependency Graphs"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Oliver Richardson, Joseph Y. Halpern"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Computer Science Department"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Cornell University"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Ithaca, NY 14853"
+  },
+  {
+   "id": "c000u0006",
+   "text": "foli, halperng@cs.cornell.edu"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0008",
+   "text": "We introduce Probabilistic Dependency Graphs (PDGs), a"
+  },
+  {
+   "id": "c000u0009",
+   "text": "new class of directed graphical models. PDGs can capture"
+  },
+  {
+   "id": "c000u0010",
+   "text": "inconsistent beliefs in a natural way and are more modular"
+  },
+  {
+   "id": "c000u0011",
+   "text": "than Bayesian Networks (BNs), in that they make it easier to"
+  },
+  {
+   "id": "c000u0012",
+   "text": "incorporate new information and restructure the representa-"
+  },
+  {
+   "id": "c000u0013",
+   "text": "tion. We show by example how PDGs are an especially natural"
+  },
+  {
+   "id": "c000u0014",
+   "text": "modeling tool. We provide three semantics for PDGs, each of"
+  },
+  {
+   "id": "c000u0015",
+   "text": "which can be derived from a scoring function (on joint distri-"
+  },
+  {
+   "id": "c000u0016",
+   "text": "butions over the variables in the network) that can be viewed"
+  },
+  {
+   "id": "c000u0017",
+   "text": "as representing a distribution’s incompatibility with the PDG."
+  },
+  {
+   "id": "c000u0018",
+   "text": "For the PDG corresponding to a BN, this function is uniquely"
+  },
+  {
+   "id": "c000u0019",
+   "text": "minimized by the distribution the BN represents, showing that"
+  },
+  {
+   "id": "c000u0020",
+   "text": "PDG semantics extend BN semantics. We show further that"
+  },
+  {
+   "id": "c000u0021",
+   "text": "factor graphs and their exponential families can also be faith-"
+  },
+  {
+   "id": "c000u0022",
+   "text": "fully represented as PDGs, while there are signiﬁcant barriers"
+  },
+  {
+   "id": "c000u0023",
+   "text": "to modeling a PDG with a factor graph."
+  },
+  {
+   "id": "c000u0024",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0025",
+   "text": "In this paper we introduce yet another graphical tool for"
+  },
+  {
+   "id": "c000u0026",
+   "text": "modeling beliefs, Probabilistic Dependency Graphs (PDGs)."
+  },
+  {
+   "id": "c000u0027",
+   "text": "There are already many such models in the literature, in-"
+  },
+  {
+   "id": "c000u0028",
+   "text": "cluding Bayesian networks (BNs) and factor graphs. (For an"
+  },
+  {
+   "id": "c000u0029",
+   "text": "overview, see (Koller and Friedman 2009).) Why does the"
+  },
+  {
+   "id": "c000u0030",
+   "text": "world need one more?"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Our original motivation for introducing PDGs was to be"
+  },
+  {
+   "id": "c000u0032",
+   "text": "able capture inconsistency. We want to be able to model"
+  },
+  {
+   "id": "c000u0033",
+   "text": "the process of resolving inconsistency; to do so, we have to"
+  },
+  {
+   "id": "c000u0034",
+   "text": "model the inconsistency itself. But our approach to modeling"
+  },
+  {
+   "id": "c000u0035",
+   "text": "inconsistency has many other advantages. In particular, PDGs"
+  },
+  {
+   "id": "c000u0036",
+   "text": "are signiﬁcantly more modular than other directed graphical"
+  },
+  {
+   "id": "c000u0037",
+   "text": "models: operations like restriction and union that are easily"
+  },
+  {
+   "id": "c000u0038",
+   "text": "done with PDGs are difﬁcult or impossible to do with other"
+  },
+  {
+   "id": "c000u0039",
+   "text": "representations. The following examples motivate PDGs and"
+  },
+  {
+   "id": "c000u0040",
+   "text": "illustrate some of their advantages."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Example 1. Grok is visiting a neighboring district. From"
+  },
+  {
+   "id": "c000u0042",
+   "text": "prior reading, she thinks it likely (probability .95) that guns"
+  },
+  {
+   "id": "c000u0043",
+   "text": "are illegal here. Some brief conversations with locals lead her"
+  },
+  {
+   "id": "c000u0044",
+   "text": "to believe that, with probility .1, the law prohibits ﬂoomps."
+  },
+  {
+   "id": "c000u0045",
+   "text": "The obvious way to represent this as a BN is to use two"
+  },
+  {
+   "id": "c000u0046",
+   "text": "random variables FandG(respectively taking values ff;fg"
+  },
+  {
+   "id": "c000u0047",
+   "text": "Copyright ©2021, Association for the Advancement of Artiﬁcial"
+  },
+  {
+   "id": "c000u0048",
+   "text": "Intelligence (www.aaai.org). All rights reserved.andg;g), indicating whether ﬂoomps and guns are prohibited."
+  },
+  {
+   "id": "c000u0049",
+   "text": "The semantics of a BN offer her two choices: either assume"
+  },
+  {
+   "id": "c000u0050",
+   "text": "thatFandGto be independent and give (unconditional)"
+  },
+  {
+   "id": "c000u0051",
+   "text": "probabilities of FandG, or choose a direction of dependency,"
+  },
+  {
+   "id": "c000u0052",
+   "text": "and give one of the two unconditional probabilities and a"
+  },
+  {
+   "id": "c000u0053",
+   "text": "conditional probability distribution. As there is no reason to"
+  },
+  {
+   "id": "c000u0054",
+   "text": "choose either direction of dependence, the natural choice is"
+  },
+  {
+   "id": "c000u0055",
+   "text": "to assume independence, giving her the BN on the left of"
+  },
+  {
+   "id": "c000u0056",
+   "text": "Figure 1."
+  },
+  {
+   "id": "c000u0057",
+   "text": "ff"
+  },
+  {
+   "id": "c000u0058",
+   "text": ".9 .1g g"
+  },
+  {
+   "id": "c000u0059",
+   "text": "F G"
+  },
+  {
+   "id": "c000u0060",
+   "text": "F Gff/bracketleftbig"
+  },
+  {
+   "id": "c000u0061",
+   "text": ".90.10/bracketrightbig"
+  },
+  {
+   "id": "c000u0062",
+   "text": "⋆gg/bracketleftbig"
+  },
+  {
+   "id": "c000u0063",
+   "text": ".05.95/bracketrightbig"
+  },
+  {
+   "id": "c000u0064",
+   "text": "pp/prime"
+  },
+  {
+   "id": "c000u0065",
+   "text": "p=gg/bracketleftbigg"
+  },
+  {
+   "id": "c000u0066",
+   "text": ".08.92/bracketrightbigg"
+  },
+  {
+   "id": "c000u0067",
+   "text": "f"
+  },
+  {
+   "id": "c000u0068",
+   "text": "f= (p/prime)T"
+  },
+  {
+   "id": "c000u0069",
+   "text": "Figure 1: A BN (left) and corresponding PDG (right), which"
+  },
+  {
+   "id": "c000u0070",
+   "text": "can include more cpds; porp0make it inconsistent."
+  },
+  {
+   "id": "c000u0071",
+   "text": "A traumatic experience a few hours later leaves Grok be-"
+  },
+  {
+   "id": "c000u0072",
+   "text": "lieving that “ﬂoomp” is likely (probability .92) to be another"
+  },
+  {
+   "id": "c000u0073",
+   "text": "word for gun. Let p(GjF)be the conditional probability"
+  },
+  {
+   "id": "c000u0074",
+   "text": "distribution (cpd) that describes the belief that if ﬂoomps are"
+  },
+  {
+   "id": "c000u0075",
+   "text": "legal (resp., illegal), then with probability .92, guns are as"
+  },
+  {
+   "id": "c000u0076",
+   "text": "well, andp0(FjG)be the reverse. Starting with p, Grok’s"
+  },
+  {
+   "id": "c000u0077",
+   "text": "ﬁrst instinct is to simply incorporate the conditional informa-"
+  },
+  {
+   "id": "c000u0078",
+   "text": "tion by adding Fas a parent of G, and then associating the"
+  },
+  {
+   "id": "c000u0079",
+   "text": "cpdpwithG. But then what should she do with the original"
+  },
+  {
+   "id": "c000u0080",
+   "text": "probability she had for G? Should she just discard it? It is"
+  },
+  {
+   "id": "c000u0081",
+   "text": "easy to check that there is no joint distribution that is consis-"
+  },
+  {
+   "id": "c000u0082",
+   "text": "tent with both the two original priors on FandGand also"
+  },
+  {
+   "id": "c000u0083",
+   "text": "p. So if she is to represent the information with a BN, which"
+  },
+  {
+   "id": "c000u0084",
+   "text": "always represents a consistent distribution, she must resolve"
+  },
+  {
+   "id": "c000u0085",
+   "text": "the inconsistency."
+  },
+  {
+   "id": "c000u0086",
+   "text": "However, sorting this out immediately may not be ideal."
+  },
+  {
+   "id": "c000u0087",
+   "text": "For instance, if the inconsistency arises from a conﬂation"
+  },
+  {
+   "id": "c000u0088",
+   "text": "between two deﬁnitions of “gun”, a resolution will have"
+  },
+  {
+   "id": "c000u0089",
+   "text": "destroyed the original cpds. A better use of computation may"
+  },
+  {
+   "id": "c000u0090",
+   "text": "be to notice the inconsistency and look up the actual law."
+  },
+  {
+   "id": "c000u0091",
+   "text": "By way of contrast, consider the corresponding PDG. In"
+  },
+  {
+   "id": "c000u0092",
+   "text": "a PDG, the cpds are attached to edges, rather than nodes of"
+  },
+  {
+   "id": "c000u0093",
+   "text": "the graph. In order to represent unconditional probabilities,arXiv:2012.10800v1  [cs.AI]  19 Dec 2020"
+  },
+  {
+   "id": "c000u0094",
+   "text": "we introduce a unit variable 1 1which takes only one value,"
+  },
+  {
+   "id": "c000u0095",
+   "text": "denoted?. This leads Grok to the PDG depicted in Figure 1,"
+  },
+  {
+   "id": "c000u0096",
+   "text": "where the edges from 1 1toFandGare associated with"
+  },
+  {
+   "id": "c000u0097",
+   "text": "the unconditional probabilities of FandG, and the edges"
+  },
+  {
+   "id": "c000u0098",
+   "text": "betweenFandGare associated with pandp0."
+  },
+  {
+   "id": "c000u0099",
+   "text": "The original state of knowledge consists of all three nodes"
+  },
+  {
+   "id": "c000u0100",
+   "text": "and the two solid edges from 1 1. This is like Bayes Net that"
+  },
+  {
+   "id": "c000u0101",
+   "text": "we considered above, except that we no longer explicitly take"
+  },
+  {
+   "id": "c000u0102",
+   "text": "FandGto be independent; we merely record the constraints"
+  },
+  {
+   "id": "c000u0103",
+   "text": "imposed by the given probabilities."
+  },
+  {
+   "id": "c000u0104",
+   "text": "The key point is that we can incorporate the new informa-"
+  },
+  {
+   "id": "c000u0105",
+   "text": "tion into our original representation (the graph in Figure 1"
+  },
+  {
+   "id": "c000u0106",
+   "text": "without the edge from FtoG) simply by adding the edge"
+  },
+  {
+   "id": "c000u0107",
+   "text": "fromFtoGand the associated cpd p(the new infromation"
+  },
+  {
+   "id": "c000u0108",
+   "text": "is shown in blue). Doing so does not change the meaning of"
+  },
+  {
+   "id": "c000u0109",
+   "text": "the original edges. Unlike a Bayesian update, the operation is"
+  },
+  {
+   "id": "c000u0110",
+   "text": "even reversible: all we need to do recover our original belief"
+  },
+  {
+   "id": "c000u0111",
+   "text": "state is delete the new edge, making it possible to mull over"
+  },
+  {
+   "id": "c000u0112",
+   "text": "and then reject an observation. \u0003"
+  },
+  {
+   "id": "c000u0113",
+   "text": "The ability of PDGs to model inconsistency, as illustrated"
+  },
+  {
+   "id": "c000u0114",
+   "text": "in Example 1, appears to have come at a signiﬁcant cost."
+  },
+  {
+   "id": "c000u0115",
+   "text": "We seem to have lost a key beneﬁt of BNs: the ease with"
+  },
+  {
+   "id": "c000u0116",
+   "text": "which they can capture (conditional) independencies, which,"
+  },
+  {
+   "id": "c000u0117",
+   "text": "as Pearl (1988) has argued forcefully, are omnipresent."
+  },
+  {
+   "id": "c000u0118",
+   "text": "Example 2 (emulating a BN) .We now consider the classic"
+  },
+  {
+   "id": "c000u0119",
+   "text": "(quantitative) Bayesian network B, which has four binary"
+  },
+  {
+   "id": "c000u0120",
+   "text": "variables indicating whether a person ( C) develops cancer,"
+  },
+  {
+   "id": "c000u0121",
+   "text": "(S) smokes, ( SH) is exposed to second-hand smoke, and"
+  },
+  {
+   "id": "c000u0122",
+   "text": "(PS) has parents who smoke, presented graphically in Fig-"
+  },
+  {
+   "id": "c000u0123",
+   "text": "ure 2(a). We now walk through what is required to represent"
+  },
+  {
+   "id": "c000u0124",
+   "text": "Bas a PDG, which we call MB, shown as the solid nodes"
+  },
+  {
+   "id": "c000u0125",
+   "text": "and edges in Figure 2(b)."
+  },
+  {
+   "id": "c000u0126",
+   "text": "PS"
+  },
+  {
+   "id": "c000u0127",
+   "text": "SH S"
+  },
+  {
+   "id": "c000u0128",
+   "text": "C"
+  },
+  {
+   "id": "c000u0129",
+   "text": "PSS"
+  },
+  {
+   "id": "c000u0130",
+   "text": "SHC TRestricted PDG in Examples 3 and 4"
+  },
+  {
+   "id": "c000u0131",
+   "text": "Figure 2: (a) The Bayesian Network Bin Example 2 (left),"
+  },
+  {
+   "id": "c000u0132",
+   "text": "and (b)MB, its corresponding PDG (right). The shaded box"
+  },
+  {
+   "id": "c000u0133",
+   "text": "indicates a restriction of MBto only the nodes and edges it"
+  },
+  {
+   "id": "c000u0134",
+   "text": "contains, and the dashed node Tand its arrow to Ccan be"
+  },
+  {
+   "id": "c000u0135",
+   "text": "added in the PDG, without taking into account SandSH."
+  },
+  {
+   "id": "c000u0136",
+   "text": "We start with the nodes corresponding to the variables in B,"
+  },
+  {
+   "id": "c000u0137",
+   "text": "together with the special node 1 1from Example 1; we add an"
+  },
+  {
+   "id": "c000u0138",
+   "text": "edge from 1 1toPS, to which we associate the unconditional"
+  },
+  {
+   "id": "c000u0139",
+   "text": "probability given by the cpd for PSinB. We can also re-"
+  },
+  {
+   "id": "c000u0140",
+   "text": "use the cpds for SandSH, assigning them, respectively, to"
+  },
+  {
+   "id": "c000u0141",
+   "text": "the edgesPS!SandPS!SHinMB. There are two"
+  },
+  {
+   "id": "c000u0142",
+   "text": "remaining problems: (1) modeling the remaining table in B,"
+  },
+  {
+   "id": "c000u0143",
+   "text": "which corresponds to the conditional probability of Cgiven"
+  },
+  {
+   "id": "c000u0144",
+   "text": "SandSH; and (2) recovering the additional conditional"
+  },
+  {
+   "id": "c000u0145",
+   "text": "independence assumptions in the BN.For (1), we cannot just add the edges S!Cand"
+  },
+  {
+   "id": "c000u0146",
+   "text": "SH!Cthat are present in B. As we saw in Example 1,"
+  },
+  {
+   "id": "c000u0147",
+   "text": "this would mean supplying two separate tables, one indicat-"
+  },
+  {
+   "id": "c000u0148",
+   "text": "ing the probability of CgivenS, and the other indicating"
+  },
+  {
+   "id": "c000u0149",
+   "text": "the probability of Cgiven SH. We would lose signiﬁcant"
+  },
+  {
+   "id": "c000u0150",
+   "text": "information that is present in Babout howCdepends jointly"
+  },
+  {
+   "id": "c000u0151",
+   "text": "onSandSH. To distinguish the joint dependence on Sand"
+  },
+  {
+   "id": "c000u0152",
+   "text": "SH, for now, we draw an edge with two tails—a (directed)"
+  },
+  {
+   "id": "c000u0153",
+   "text": "hyperedge —that completes the diagram in Figure 2(b). With"
+  },
+  {
+   "id": "c000u0154",
+   "text": "regard to (2), there are many distributions consistent with"
+  },
+  {
+   "id": "c000u0155",
+   "text": "the conditional marginal probabilities in the cpds, and the"
+  },
+  {
+   "id": "c000u0156",
+   "text": "independences presumed by Bneed not hold for them. Rather"
+  },
+  {
+   "id": "c000u0157",
+   "text": "than trying to distinguish between them with additional con-"
+  },
+  {
+   "id": "c000u0158",
+   "text": "straints, we develop a a scoring-function semantics for PDGs"
+  },
+  {
+   "id": "c000u0159",
+   "text": "which is in this case uniquely minimized by the distribu-"
+  }
+ ]
+}

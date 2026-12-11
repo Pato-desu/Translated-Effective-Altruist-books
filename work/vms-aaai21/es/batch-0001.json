@@ -1,0 +1,576 @@
+{
+ "book": "vms-aaai21",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Asking the Right Questions:"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Learning Interpretable Action Models Through Query Answering"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Pulkit Verma, Shashank Rao Marpally, andSiddharth Srivastava"
+  },
+  {
+   "id": "c000u0004",
+   "text": "School of Computing, Informatics, and Decision Systems Engineering"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Arizona State University, Tempe, AZ 85281, USA"
+  },
+  {
+   "id": "c000u0006",
+   "text": "fverma.pulkit, smarpall, siddharths g@asu.edu"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0008",
+   "text": "This paper develops a new approach for estimating an inter-"
+  },
+  {
+   "id": "c000u0009",
+   "text": "pretable, relational model of a black-box autonomous agent"
+  },
+  {
+   "id": "c000u0010",
+   "text": "that can plan and act. Our main contributions are a new"
+  },
+  {
+   "id": "c000u0011",
+   "text": "paradigm for estimating such models using a rudimentary"
+  },
+  {
+   "id": "c000u0012",
+   "text": "query interface with the agent and a hierarchical querying"
+  },
+  {
+   "id": "c000u0013",
+   "text": "algorithm that generates an interrogation policy for estimat-"
+  },
+  {
+   "id": "c000u0014",
+   "text": "ing the agent’s internal model in a user-interpretable vocab-"
+  },
+  {
+   "id": "c000u0015",
+   "text": "ulary. Empirical evaluation of our approach shows that de-"
+  },
+  {
+   "id": "c000u0016",
+   "text": "spite the intractable search space of possible agent models,"
+  },
+  {
+   "id": "c000u0017",
+   "text": "our approach allows correct and scalable estimation of in-"
+  },
+  {
+   "id": "c000u0018",
+   "text": "terpretable agent models for a wide class of black-box au-"
+  },
+  {
+   "id": "c000u0019",
+   "text": "tonomous agents. Our results also show that this approach"
+  },
+  {
+   "id": "c000u0020",
+   "text": "can use predicate classiﬁers to learn interpretable models of"
+  },
+  {
+   "id": "c000u0021",
+   "text": "planning agents that represent states as images."
+  },
+  {
+   "id": "c000u0022",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0023",
+   "text": "The growing deployment of AI systems ranging from per-"
+  },
+  {
+   "id": "c000u0024",
+   "text": "sonal digital assistants to self-driving cars leads to a per-"
+  },
+  {
+   "id": "c000u0025",
+   "text": "vasive problem: how would a user ascertain whether an AI"
+  },
+  {
+   "id": "c000u0026",
+   "text": "system will be safe, reliable, or useful in a given situa-"
+  },
+  {
+   "id": "c000u0027",
+   "text": "tion? This problem becomes particularly challenging when"
+  },
+  {
+   "id": "c000u0028",
+   "text": "we consider that most autonomous systems are not designed"
+  },
+  {
+   "id": "c000u0029",
+   "text": "by their users; their internal software may be unavailable or"
+  },
+  {
+   "id": "c000u0030",
+   "text": "difﬁcult to understand, and it may even change from initial"
+  },
+  {
+   "id": "c000u0031",
+   "text": "speciﬁcations as a result of learning. Such scenarios feature"
+  },
+  {
+   "id": "c000u0032",
+   "text": "black-box AI agents whose models may not be available in"
+  },
+  {
+   "id": "c000u0033",
+   "text": "terminology that the user understands. They also show that"
+  },
+  {
+   "id": "c000u0034",
+   "text": "in addition to developing better AI systems, we need to de-"
+  },
+  {
+   "id": "c000u0035",
+   "text": "velop new algorithmic paradigms for assessing arbitrary AI"
+  },
+  {
+   "id": "c000u0036",
+   "text": "systems and for determining the minimal requirements for"
+  },
+  {
+   "id": "c000u0037",
+   "text": "AI systems in order to ensure interpretability and to support"
+  },
+  {
+   "id": "c000u0038",
+   "text": "such assessments (Srivastava 2021)."
+  },
+  {
+   "id": "c000u0039",
+   "text": "This paper presents a new approach for addressing these"
+  },
+  {
+   "id": "c000u0040",
+   "text": "questions. It develops an algorithm for estimating inter-"
+  },
+  {
+   "id": "c000u0041",
+   "text": "pretable, relational models of AI agents by querying them."
+  },
+  {
+   "id": "c000u0042",
+   "text": "In doing so, it requires the AI system to have only a prim-"
+  },
+  {
+   "id": "c000u0043",
+   "text": "itive query-response capability to ensure interpretability."
+  },
+  {
+   "id": "c000u0044",
+   "text": "Consider a situation where Hari(ette) ( H) wants a grocery-"
+  },
+  {
+   "id": "c000u0045",
+   "text": "delivery robot (A) to bring some groceries, but s/he is unsure"
+  },
+  {
+   "id": "c000u0046",
+   "text": "whether it is up to the task and wishes to estimate A’s inter-"
+  },
+  {
+   "id": "c000u0047",
+   "text": "nal model in an interpretable representation that s/he is com-"
+  },
+  {
+   "id": "c000u0048",
+   "text": "Copyright © 2021, Association for the Advancement of Artiﬁcial"
+  },
+  {
+   "id": "c000u0049",
+   "text": "Intelligence (www.aaai.org). All rights reserved."
+  },
+  {
+   "id": "c000u0050",
+   "text": "Figure 1: The agent-assessment module uses its user’s pre-"
+  },
+  {
+   "id": "c000u0051",
+   "text": "ferred vocabulary, queries the AI system, and delivers a user-"
+  },
+  {
+   "id": "c000u0052",
+   "text": "interpretable causal model of the AI system’s capabilities."
+  },
+  {
+   "id": "c000u0053",
+   "text": "The AI system does not need to know the user’s vocabulary"
+  },
+  {
+   "id": "c000u0054",
+   "text": "or modeling language."
+  },
+  {
+   "id": "c000u0055",
+   "text": "fortable with (e.g., a relational STRIPS-like language (Fikes"
+  },
+  {
+   "id": "c000u0056",
+   "text": "and Nilsson 1971; McDermott et al. 1998; Fox and Long"
+  },
+  {
+   "id": "c000u0057",
+   "text": "2003)). IfHwas dealing with a delivery person, s/he might"
+  },
+  {
+   "id": "c000u0058",
+   "text": "ask them questions such as “would you pick up orders from"
+  },
+  {
+   "id": "c000u0059",
+   "text": "multiple persons?” and “do you think it would be alright to"
+  },
+  {
+   "id": "c000u0060",
+   "text": "bring refrigerated items in a regular bag?” If the answers"
+  },
+  {
+   "id": "c000u0061",
+   "text": "are “yes” during summer, it would be a cause for concern."
+  },
+  {
+   "id": "c000u0062",
+   "text": "Na¨ıve approaches for generating such questions to ascertain"
+  },
+  {
+   "id": "c000u0063",
+   "text": "the limits and capabilities of an agent are infeasible.1"
+  },
+  {
+   "id": "c000u0064",
+   "text": "We propose an agent-assessment module (AAM), shown"
+  },
+  {
+   "id": "c000u0065",
+   "text": "in Fig. 1, which can be connected with an arbitrary AI agent"
+  },
+  {
+   "id": "c000u0066",
+   "text": "that has a rudimentary query-response capability: the assess-"
+  },
+  {
+   "id": "c000u0067",
+   "text": "ment module connects Awith a simulator and provides a"
+  },
+  {
+   "id": "c000u0068",
+   "text": "sequence of instructions, or a plan as a query .Aexecutes"
+  },
+  {
+   "id": "c000u0069",
+   "text": "the plan in the simulator and the assessment module uses"
+  },
+  {
+   "id": "c000u0070",
+   "text": "the simulated outcome as the response to the query. Thus,"
+  },
+  {
+   "id": "c000u0071",
+   "text": "given an agent, the assessment module uses as input: a user-"
+  },
+  {
+   "id": "c000u0072",
+   "text": "deﬁned vocabulary, the agent’s instruction set, and a com-"
+  },
+  {
+   "id": "c000u0073",
+   "text": "patible simulator. These inputs reﬂect natural requirements"
+  },
+  {
+   "id": "c000u0074",
+   "text": "of the task and are already quite commonly supported: AI"
+  },
+  {
+   "id": "c000u0075",
+   "text": "systems are already designed and tested using compatible"
+  },
+  {
+   "id": "c000u0076",
+   "text": "simulators, and they need to specify their instruction sets in"
+  },
+  {
+   "id": "c000u0077",
+   "text": "order to be usable. The user provides the concepts that they"
+  },
+  {
+   "id": "c000u0078",
+   "text": "1Just 2 actions and 5 grounded propositions would yield"
+  },
+  {
+   "id": "c000u0079",
+   "text": "72\u00025\u0018108possible STRIPS-like models – each proposition could"
+  },
+  {
+   "id": "c000u0080",
+   "text": "be absent, positive or negative in the precondition and effects of"
+  },
+  {
+   "id": "c000u0081",
+   "text": "each action, and cannot be positive (or negative) in both precon-"
+  },
+  {
+   "id": "c000u0082",
+   "text": "ditions and effect simultaneously. A query strategy that inquires"
+  },
+  {
+   "id": "c000u0083",
+   "text": "about each occurrence of each proposition would be not only un-"
+  },
+  {
+   "id": "c000u0084",
+   "text": "scalable but also inapplicable to simulator-based agents that do not"
+  },
+  {
+   "id": "c000u0085",
+   "text": "know their actions’ preconditions and effects."
+  },
+  {
+   "id": "c000u0086",
+   "text": "can understand and these concepts can be deﬁned as func-"
+  },
+  {
+   "id": "c000u0087",
+   "text": "tions on simulator states."
+  },
+  {
+   "id": "c000u0088",
+   "text": "In developing the ﬁrst steps towards this paradigm, we as-"
+  },
+  {
+   "id": "c000u0089",
+   "text": "sume that the user wishes to estimate A’s internal model as"
+  },
+  {
+   "id": "c000u0090",
+   "text": "a STRIPS-like relational model with conjunctive precondi-"
+  },
+  {
+   "id": "c000u0091",
+   "text": "tions, add lists, and delete lists, and that the agent’s model"
+  },
+  {
+   "id": "c000u0092",
+   "text": "is expressible as such. Such models can be easily trans-"
+  },
+  {
+   "id": "c000u0093",
+   "text": "lated into interpretable descriptions such as “under situations"
+  },
+  {
+   "id": "c000u0094",
+   "text": "where preconditions hold, if the agent Aexecutes actions"
+  },
+  {
+   "id": "c000u0095",
+   "text": "a1;:::;akit would result in effects ,” where preconditions"
+  },
+  {
+   "id": "c000u0096",
+   "text": "and effects use only the user-provided concepts. Further-"
+  },
+  {
+   "id": "c000u0097",
+   "text": "more, such models can be used to investigate counterfactuals"
+  },
+  {
+   "id": "c000u0098",
+   "text": "and support assessments of causality (Halpern 2016)."
+  },
+  {
+   "id": "c000u0099",
+   "text": "This fundamental framework (Sec. 3) can be developed to"
+  },
+  {
+   "id": "c000u0100",
+   "text": "support different types of agents as well as various query"
+  },
+  {
+   "id": "c000u0101",
+   "text": "and response modalities. E.g., queries and responses could"
+  },
+  {
+   "id": "c000u0102",
+   "text": "use a speech interface for greater accessibility, and agents"
+  },
+  {
+   "id": "c000u0103",
+   "text": "with reliable inbuilt simulators/lookahead models may not"
+  },
+  {
+   "id": "c000u0104",
+   "text": "need external simulators. This would allow AAM to pose"
+  },
+  {
+   "id": "c000u0105",
+   "text": "queries such as “what do you think would happen if you"
+  },
+  {
+   "id": "c000u0106",
+   "text": "didhquery plani”, and the learnt model would reﬂect A’s"
+  },
+  {
+   "id": "c000u0107",
+   "text": "self-assessment. The “agent” could be an arbitrary entity, al-"
+  },
+  {
+   "id": "c000u0108",
+   "text": "though the expressiveness of the user-interpretable vocabu-"
+  },
+  {
+   "id": "c000u0109",
+   "text": "lary would govern the scope of the learnt models and their"
+  },
+  {
+   "id": "c000u0110",
+   "text": "accuracy. Using AAM with such agents would also help"
+  },
+  {
+   "id": "c000u0111",
+   "text": "make them compliant with Level II assistive AI – systems"
+  },
+  {
+   "id": "c000u0112",
+   "text": "that make it easy for operators to learn how to use them"
+  },
+  {
+   "id": "c000u0113",
+   "text": "safely (Srivastava 2021)."
+  },
+  {
+   "id": "c000u0114",
+   "text": "Our algorithm for the assessment module (Sec. 3.1) gen-"
+  },
+  {
+   "id": "c000u0115",
+   "text": "erates a sequence of queries ( Q) depending on the agent’s"
+  },
+  {
+   "id": "c000u0116",
+   "text": "responses (\u0012) during the query process; the result of the over-"
+  },
+  {
+   "id": "c000u0117",
+   "text": "all process is a complete model of A. To generate queries,"
+  },
+  {
+   "id": "c000u0118",
+   "text": "we use a top-down process that eliminates large classes of"
+  },
+  {
+   "id": "c000u0119",
+   "text": "agent-inconsistent models by computing queries that dis-"
+  },
+  {
+   "id": "c000u0120",
+   "text": "criminate between pairs of abstract models . When an ab-"
+  },
+  {
+   "id": "c000u0121",
+   "text": "stract model’s answer to a query differs from the agent’s"
+  },
+  {
+   "id": "c000u0122",
+   "text": "answer, we effectively eliminate the entire set of possible"
+  },
+  {
+   "id": "c000u0123",
+   "text": "concrete models that are reﬁnements of this abstract model."
+  },
+  {
+   "id": "c000u0124",
+   "text": "Sec. 3 presents our overall framework with algorithms and"
+  },
+  {
+   "id": "c000u0125",
+   "text": "theoretical results about their convergence properties."
+  },
+  {
+   "id": "c000u0126",
+   "text": "Our empirical evaluation (Sec. 4) shows that this method"
+  },
+  {
+   "id": "c000u0127",
+   "text": "can efﬁciently learn correct models for black-box versions"
+  },
+  {
+   "id": "c000u0128",
+   "text": "of agents using hidden models from the IPC2. It also shows"
+  },
+  {
+   "id": "c000u0129",
+   "text": "that AAM can use image-based predicate classiﬁers to infer"
+  },
+  {
+   "id": "c000u0130",
+   "text": "correct models for simulator-based agents that respond with"
+  },
+  {
+   "id": "c000u0131",
+   "text": "an image representing the result of query plan’s execution."
+  },
+  {
+   "id": "c000u0132",
+   "text": "2 Related Work"
+  },
+  {
+   "id": "c000u0133",
+   "text": "A number of researchers have explored the problem of learn-"
+  },
+  {
+   "id": "c000u0134",
+   "text": "ing agent models from observations of its behavior (Gil"
+  },
+  {
+   "id": "c000u0135",
+   "text": "1994; Yang, Wu, and Jiang 2007; Cresswell, McCluskey,"
+  },
+  {
+   "id": "c000u0136",
+   "text": "and West 2009; Zhuo and Kambhampati 2013). Such action-"
+  },
+  {
+   "id": "c000u0137",
+   "text": "model learning approaches have also found practical appli-"
+  },
+  {
+   "id": "c000u0138",
+   "text": "cations in robot navigation (Balac, Gaines, and Fisher 2000),"
+  },
+  {
+   "id": "c000u0139",
+   "text": "player behavior modeling (Krishnan, Williams, and Martens"
+  },
+  {
+   "id": "c000u0140",
+   "text": "2020), etc. To the best of our knowledge, ours is the ﬁrst ap-"
+  },
+  {
+   "id": "c000u0141",
+   "text": "proach to address the problem of generating query strategies"
+  },
+  {
+   "id": "c000u0142",
+   "text": "2https://www.icaps-conference.org/competitionsfor inferring relational models of black-box agents."
+  }
+ ]
+}

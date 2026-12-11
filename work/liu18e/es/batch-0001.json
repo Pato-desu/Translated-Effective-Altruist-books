@@ -1,0 +1,600 @@
+{
+ "book": "liu18e",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Open Category Detection with PAC Guarantees"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Si Liu* 1Risheek Garrepalli* 2Thomas G. Dietterich2Alan Fern2Dan Hendrycks3"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Open category detection is the problem of detect-"
+  },
+  {
+   "id": "c000u0005",
+   "text": "ing “alien” test instances that belong to categories"
+  },
+  {
+   "id": "c000u0006",
+   "text": "or classes that were not present in the training"
+  },
+  {
+   "id": "c000u0007",
+   "text": "data. In many applications, reliably detecting"
+  },
+  {
+   "id": "c000u0008",
+   "text": "such aliens is central to ensuring the safety and"
+  },
+  {
+   "id": "c000u0009",
+   "text": "accuracy of test set predictions. Unfortunately,"
+  },
+  {
+   "id": "c000u0010",
+   "text": "there are no algorithms that provide theoretical"
+  },
+  {
+   "id": "c000u0011",
+   "text": "guarantees on their ability to detect aliens under"
+  },
+  {
+   "id": "c000u0012",
+   "text": "general assumptions. Further, while there are al-"
+  },
+  {
+   "id": "c000u0013",
+   "text": "gorithms for open category detection, there are"
+  },
+  {
+   "id": "c000u0014",
+   "text": "few empirical results that directly report alien de-"
+  },
+  {
+   "id": "c000u0015",
+   "text": "tection rates. Thus, there are signiﬁcant theoret-"
+  },
+  {
+   "id": "c000u0016",
+   "text": "ical and empirical gaps in our understanding of"
+  },
+  {
+   "id": "c000u0017",
+   "text": "open category detection. In this paper, we take"
+  },
+  {
+   "id": "c000u0018",
+   "text": "a step toward addressing this gap by studying a"
+  },
+  {
+   "id": "c000u0019",
+   "text": "simple, but practically-relevant variant of open"
+  },
+  {
+   "id": "c000u0020",
+   "text": "category detection. In our setting, we are pro-"
+  },
+  {
+   "id": "c000u0021",
+   "text": "vided with a “clean” training set that contains"
+  },
+  {
+   "id": "c000u0022",
+   "text": "only the target categories of interest and an un-"
+  },
+  {
+   "id": "c000u0023",
+   "text": "labeled “contaminated” training set that contains"
+  },
+  {
+   "id": "c000u0024",
+   "text": "a fraction\u000bof alien examples. Under the as-"
+  },
+  {
+   "id": "c000u0025",
+   "text": "sumption that we know an upper bound on \u000b, we"
+  },
+  {
+   "id": "c000u0026",
+   "text": "develop an algorithm with PAC-style guarantees"
+  },
+  {
+   "id": "c000u0027",
+   "text": "on the alien detection rate, while aiming to mini-"
+  },
+  {
+   "id": "c000u0028",
+   "text": "mize false alarms. Empirical results on synthetic"
+  },
+  {
+   "id": "c000u0029",
+   "text": "and standard benchmark datasets demonstrate the"
+  },
+  {
+   "id": "c000u0030",
+   "text": "regimes in which the algorithm can be effective"
+  },
+  {
+   "id": "c000u0031",
+   "text": "and provide a baseline for further advancements."
+  },
+  {
+   "id": "c000u0032",
+   "text": "1. Introduction"
+  },
+  {
+   "id": "c000u0033",
+   "text": "Most machine learning systems implicitly or explicitly as-"
+  },
+  {
+   "id": "c000u0034",
+   "text": "sume that their training experience is representative of their"
+  },
+  {
+   "id": "c000u0035",
+   "text": "test experience. This assumption is rarely true in real-world"
+  },
+  {
+   "id": "c000u0036",
+   "text": "deployments of machine learning, where “unknown un-"
+  },
+  {
+   "id": "c000u0037",
+   "text": "knowns”, or “alien” data, can arise without warning. Ig-"
+  },
+  {
+   "id": "c000u0038",
+   "text": "*Equal contribution1Department of Statistics, Oregon State"
+  },
+  {
+   "id": "c000u0039",
+   "text": "University, Oregon, USA2School of EECS, Oregon State Univer-"
+  },
+  {
+   "id": "c000u0040",
+   "text": "sity, Oregon, USA3University of California, Berkeley, California,"
+  },
+  {
+   "id": "c000u0041",
+   "text": "USA. Correspondence to: Si Liu &lt;lius2@oregonstate.edu &gt;."
+  },
+  {
+   "id": "c000u0042",
+   "text": "Proceedings of the 35thInternational Conference on Machine"
+  },
+  {
+   "id": "c000u0043",
+   "text": "Learning , Stockholm, Sweden, PMLR 80, 2018. Copyright 2018"
+  },
+  {
+   "id": "c000u0044",
+   "text": "by the author(s).noring the potential for such aliens can lead to serious safety"
+  },
+  {
+   "id": "c000u0045",
+   "text": "concerns in many applications and signiﬁcantly degrade"
+  },
+  {
+   "id": "c000u0046",
+   "text": "the accuracy of test set predictions in others. For exam-"
+  },
+  {
+   "id": "c000u0047",
+   "text": "ple, consider a scientiﬁc application where a classiﬁer is"
+  },
+  {
+   "id": "c000u0048",
+   "text": "trained to recognize speciﬁc categories of insects in fresh-"
+  },
+  {
+   "id": "c000u0049",
+   "text": "water samples in order to detect important environmental"
+  },
+  {
+   "id": "c000u0050",
+   "text": "changes (Lytle et al., 2010). Test samples will typically"
+  },
+  {
+   "id": "c000u0051",
+   "text": "contain some fraction of specimens belonging to species"
+  },
+  {
+   "id": "c000u0052",
+   "text": "not represented in the training data. A classiﬁer that is un-"
+  },
+  {
+   "id": "c000u0053",
+   "text": "aware of these new species will misclassify the specimens"
+  },
+  {
+   "id": "c000u0054",
+   "text": "as belonging to existing species. This will produce incorrect"
+  },
+  {
+   "id": "c000u0055",
+   "text": "scientiﬁc conclusions."
+  },
+  {
+   "id": "c000u0056",
+   "text": "The problem of open category detection is to detect such"
+  },
+  {
+   "id": "c000u0057",
+   "text": "alien examples at test time. An ideal algorithm for this prob-"
+  },
+  {
+   "id": "c000u0058",
+   "text": "lem would guarantee a user-speciﬁed alien-detection rate"
+  },
+  {
+   "id": "c000u0059",
+   "text": "(e.g., 95%), while attempting to minimize the false alarm"
+  },
+  {
+   "id": "c000u0060",
+   "text": "rate. Unfortunately, no existing algorithm provides such"
+  },
+  {
+   "id": "c000u0061",
+   "text": "guarantees under general conditions. In addition, empir-"
+  },
+  {
+   "id": "c000u0062",
+   "text": "ical evaluations of existing algorithms for open category"
+  },
+  {
+   "id": "c000u0063",
+   "text": "detection typically do not directly evaluate alien detection"
+  },
+  {
+   "id": "c000u0064",
+   "text": "rates, which are perhaps the most relevant for safety-critical"
+  },
+  {
+   "id": "c000u0065",
+   "text": "applications. Overall, our current theoretical and practical"
+  },
+  {
+   "id": "c000u0066",
+   "text": "understanding of open category detection is lacking from a"
+  },
+  {
+   "id": "c000u0067",
+   "text": "safety and accuracy perspective."
+  },
+  {
+   "id": "c000u0068",
+   "text": "Is it possible to achieve open category detection with guar-"
+  },
+  {
+   "id": "c000u0069",
+   "text": "antees? In this paper, we take a step toward answering"
+  },
+  {
+   "id": "c000u0070",
+   "text": "this question by studying a simpliﬁed, but practically rel-"
+  },
+  {
+   "id": "c000u0071",
+   "text": "evant, problem setting. To motivate our setting, consider"
+  },
+  {
+   "id": "c000u0072",
+   "text": "the above insect identiﬁcation problem. At training time it"
+  },
+  {
+   "id": "c000u0073",
+   "text": "is reasonable to expect that a clean training set is available"
+  },
+  {
+   "id": "c000u0074",
+   "text": "that contains only the insect categories of interest. At test"
+  },
+  {
+   "id": "c000u0075",
+   "text": "time, a new sample will include insects from the training"
+  },
+  {
+   "id": "c000u0076",
+   "text": "categories along with some percentage of insects from new"
+  },
+  {
+   "id": "c000u0077",
+   "text": "alien categories. Further, scientists may have reasonable"
+  },
+  {
+   "id": "c000u0078",
+   "text": "estimates for this percentage based on their scientiﬁc knowl-"
+  },
+  {
+   "id": "c000u0079",
+   "text": "edge and practical experience. We would like to guarantee"
+  },
+  {
+   "id": "c000u0080",
+   "text": "that the system is able to raise an alarm for, say, 95% of the"
+  },
+  {
+   "id": "c000u0081",
+   "text": "insects from alien classes, with each alarm being examined"
+  },
+  {
+   "id": "c000u0082",
+   "text": "by a scientist. At the same time, we would like to avoid as"
+  },
+  {
+   "id": "c000u0083",
+   "text": "many “false alarms” as possible, since each alarm requires"
+  },
+  {
+   "id": "c000u0084",
+   "text": "scientist effort."
+  },
+  {
+   "id": "c000u0085",
+   "text": "To formalize the example, our setting assumes two training"
+  },
+  {
+   "id": "c000u0086",
+   "text": "sets: a clean training dataset involving a ﬁnite set of cate-"
+  },
+  {
+   "id": "c000u0087",
+   "text": "Open Category Detection with PAC Guarantees"
+  },
+  {
+   "id": "c000u0088",
+   "text": "gories and a contaminated dataset that contains a fraction"
+  },
+  {
+   "id": "c000u0089",
+   "text": "of aliens. Our ﬁrst contribution is to show that, in this setting,"
+  },
+  {
+   "id": "c000u0090",
+   "text": "theoretical guarantees are possible given knowledge of an"
+  },
+  {
+   "id": "c000u0091",
+   "text": "upper bound on \u000b. In particular, we give an algorithm that"
+  },
+  {
+   "id": "c000u0092",
+   "text": "uses this knowledge to provide Probably Approximately"
+  },
+  {
+   "id": "c000u0093",
+   "text": "Correct (PAC) guarantees for achieving a user-speciﬁed"
+  },
+  {
+   "id": "c000u0094",
+   "text": "alien detection rate. While knowledge of a non-trivial upper"
+  },
+  {
+   "id": "c000u0095",
+   "text": "bound on\u000bmay not always be possible, in many situations"
+  },
+  {
+   "id": "c000u0096",
+   "text": "it will be possible to select a reasonable value based on"
+  },
+  {
+   "id": "c000u0097",
+   "text": "domain knowledge, prior data, or by inspecting a sample of"
+  },
+  {
+   "id": "c000u0098",
+   "text": "the test data."
+  },
+  {
+   "id": "c000u0099",
+   "text": "The key idea behind our algorithm is to leverage modern"
+  },
+  {
+   "id": "c000u0100",
+   "text": "anomaly detectors, which are trained on the clean data. Our"
+  },
+  {
+   "id": "c000u0101",
+   "text": "algorithm combines the anomaly-score distributions over"
+  },
+  {
+   "id": "c000u0102",
+   "text": "the clean and contaminated training data in order to derive"
+  },
+  {
+   "id": "c000u0103",
+   "text": "an alarm threshold that achieves the desired guarantee on"
+  },
+  {
+   "id": "c000u0104",
+   "text": "the alien detection rate on new test queries. In theory the"
+  },
+  {
+   "id": "c000u0105",
+   "text": "detection rate guarantee will be met regardless of the quality"
+  },
+  {
+   "id": "c000u0106",
+   "text": "of the anomaly detector. The quality of the detector, how-"
+  },
+  {
+   "id": "c000u0107",
+   "text": "ever, has a signiﬁcant impact on the false alarm rate, with"
+  },
+  {
+   "id": "c000u0108",
+   "text": "better detectors leading to fewer false alarms."
+  },
+  {
+   "id": "c000u0109",
+   "text": "We carry out experiments1on synthetic and benchmark"
+  },
+  {
+   "id": "c000u0110",
+   "text": "datasets using a state-of-the-art anomaly detector, the Iso-"
+  },
+  {
+   "id": "c000u0111",
+   "text": "lation Forest (Liu et al., 2008). We vary the amount of"
+  },
+  {
+   "id": "c000u0112",
+   "text": "training data, the fraction \u000bof alien data points, along with"
+  },
+  {
+   "id": "c000u0113",
+   "text": "the accuracy of the upper bound on \u000bprovided to our algo-"
+  },
+  {
+   "id": "c000u0114",
+   "text": "rithm. The results indicate that our algorithm can achieve"
+  },
+  {
+   "id": "c000u0115",
+   "text": "the guaranteed performance when enough data is available,"
+  },
+  {
+   "id": "c000u0116",
+   "text": "as predicted by the theory. The results also show that for"
+  },
+  {
+   "id": "c000u0117",
+   "text": "the considered benchmarks, the Isolation Forest anomaly"
+  },
+  {
+   "id": "c000u0118",
+   "text": "detector is able to support non-trivial false positive rates"
+  },
+  {
+   "id": "c000u0119",
+   "text": "given enough data. The results also illustrate the inherent"
+  },
+  {
+   "id": "c000u0120",
+   "text": "difﬁculty of the problem for small datasets and/or small"
+  },
+  {
+   "id": "c000u0121",
+   "text": "values of\u000b. Overall, our results provide a useful baseline"
+  },
+  {
+   "id": "c000u0122",
+   "text": "for driving future work on open category detection with"
+  },
+  {
+   "id": "c000u0123",
+   "text": "guarantees."
+  },
+  {
+   "id": "c000u0124",
+   "text": "2. Related Work"
+  },
+  {
+   "id": "c000u0125",
+   "text": "Open category detection is related to the problem of one-"
+  },
+  {
+   "id": "c000u0126",
+   "text": "class classiﬁcation, which aims to detect outliers relative"
+  },
+  {
+   "id": "c000u0127",
+   "text": "to a single training class. One-class SVMs (OCSVMs)"
+  },
+  {
+   "id": "c000u0128",
+   "text": "(Sch ¨olkopf et al., 2001) are popular for this problem. How-"
+  },
+  {
+   "id": "c000u0129",
+   "text": "ever, they have been found to perform poorly for open"
+  },
+  {
+   "id": "c000u0130",
+   "text": "category detection due to poor generalization (Zhou &"
+  },
+  {
+   "id": "c000u0131",
+   "text": "Huang, 2003), which has been partly addressed by later"
+  },
+  {
+   "id": "c000u0132",
+   "text": "work (Manevitz & Yousef, 2002; Wu & Ye, 2009; Jin et al.,"
+  },
+  {
+   "id": "c000u0133",
+   "text": "2004; Cevikalp & Triggs, 2012). OCSVMs have been em-"
+  },
+  {
+   "id": "c000u0134",
+   "text": "ployed in a multi-class setting similar to open category de-"
+  },
+  {
+   "id": "c000u0135",
+   "text": "tection (Heﬂin et al., 2012; Pritsos & Stamatatos, 2013)."
+  },
+  {
+   "id": "c000u0136",
+   "text": "1Code for reproducing our experiments can be found at"
+  },
+  {
+   "id": "c000u0137",
+   "text": "https://github.com/liusi2019/ocd.However, there are no direct mechanisms to control the alien"
+  },
+  {
+   "id": "c000u0138",
+   "text": "detection rate of these methods, which is a key requirement"
+  },
+  {
+   "id": "c000u0139",
+   "text": "for our problem setting."
+  },
+  {
+   "id": "c000u0140",
+   "text": "Work on classiﬁcation with rejection/abstaining options"
+  },
+  {
+   "id": "c000u0141",
+   "text": "(Chow, 1970; Wegkamp, 2007; Tax & Duin, 2008;"
+  },
+  {
+   "id": "c000u0142",
+   "text": "Pietraszek, 2005; Geifman & El-Yaniv, 2017) allows classi-"
+  },
+  {
+   "id": "c000u0143",
+   "text": "ﬁers to abstain from making predictions when they are not"
+  },
+  {
+   "id": "c000u0144",
+   "text": "conﬁdent. While loosely related to open category detection,"
+  },
+  {
+   "id": "c000u0145",
+   "text": "these approaches do not directly consider the possibility of"
+  },
+  {
+   "id": "c000u0146",
+   "text": "novel categories, but rather focus on assessing conﬁdence"
+  },
+  {
+   "id": "c000u0147",
+   "text": "with respect to the known categories. Due to their closed-"
+  },
+  {
+   "id": "c000u0148",
+   "text": "world discriminative nature, it is easy to construct scenarios"
+  }
+ ]
+}

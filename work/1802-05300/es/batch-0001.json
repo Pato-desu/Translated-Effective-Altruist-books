@@ -1,0 +1,492 @@
+{
+ "book": "1802-05300",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Using Trusted Data to Train Deep Networks on"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Labels Corrupted by Severe Noise"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Dan Hendrycks\u0003"
+  },
+  {
+   "id": "c000u0004",
+   "text": "University of California, Berkeley"
+  },
+  {
+   "id": "c000u0005",
+   "text": "hendrycks@berkeley.eduMantas Mazeika\u0003"
+  },
+  {
+   "id": "c000u0006",
+   "text": "University of Chicago"
+  },
+  {
+   "id": "c000u0007",
+   "text": "mantas@ttic.eduDuncan Wilson"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Foundational Research Institute"
+  },
+  {
+   "id": "c000u0009",
+   "text": "duncanw@nevada.unr.edu"
+  },
+  {
+   "id": "c000u0010",
+   "text": "Kevin Gimpel"
+  },
+  {
+   "id": "c000u0011",
+   "text": "Toyota Technological Institute at Chicago"
+  },
+  {
+   "id": "c000u0012",
+   "text": "kgimpel@ttic.edu"
+  },
+  {
+   "id": "c000u0013",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0014",
+   "text": "The growing importance of massive datasets used for deep learning makes robust-"
+  },
+  {
+   "id": "c000u0015",
+   "text": "ness to label noise a critical property for classiﬁers to have. Sources of label noise"
+  },
+  {
+   "id": "c000u0016",
+   "text": "include automatic labeling, non-expert labeling, and label corruption by data poi-"
+  },
+  {
+   "id": "c000u0017",
+   "text": "soning adversaries. Numerous previous works assume that no source of labels can"
+  },
+  {
+   "id": "c000u0018",
+   "text": "be trusted. We relax this assumption and assume that a small subset of the training"
+  },
+  {
+   "id": "c000u0019",
+   "text": "data is trusted. This enables substantial label corruption robustness performance"
+  },
+  {
+   "id": "c000u0020",
+   "text": "gains. In addition, particularly severe label noise can be combated by using a set of"
+  },
+  {
+   "id": "c000u0021",
+   "text": "trusted data with clean labels. We utilize trusted data by proposing a loss correction"
+  },
+  {
+   "id": "c000u0022",
+   "text": "technique that utilizes trusted examples in a data-efﬁcient manner to mitigate the"
+  },
+  {
+   "id": "c000u0023",
+   "text": "effects of label noise on deep neural network classiﬁers. Across vision and natural"
+  },
+  {
+   "id": "c000u0024",
+   "text": "language processing tasks, we experiment with various label noises at several"
+  },
+  {
+   "id": "c000u0025",
+   "text": "strengths, and show that our method signiﬁcantly outperforms existing methods."
+  },
+  {
+   "id": "c000u0026",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0027",
+   "text": "Robustness to label noise is set to become an increasingly important property of supervised learning"
+  },
+  {
+   "id": "c000u0028",
+   "text": "models. With the advent of deep learning, the need for more labeled data makes it inevitable that"
+  },
+  {
+   "id": "c000u0029",
+   "text": "not all examples will have high-quality labels. This is especially true of data sources that admit"
+  },
+  {
+   "id": "c000u0030",
+   "text": "automatic label extraction, such as web crawling for images, and tasks for which high-quality labels"
+  },
+  {
+   "id": "c000u0031",
+   "text": "are expensive to produce, such as semantic segmentation or parsing. Additionally, label corruption"
+  },
+  {
+   "id": "c000u0032",
+   "text": "may arise in data poisoning [9, 23]. Both natural and malicious label corruptions tend to sharply"
+  },
+  {
+   "id": "c000u0033",
+   "text": "degrade the performance of classiﬁcation systems [29]."
+  },
+  {
+   "id": "c000u0034",
+   "text": "Most prior work on label corruption robustness assumes that all training data are potentially corrupted."
+  },
+  {
+   "id": "c000u0035",
+   "text": "However, it is usually the case that a number of trusted examples are available. Trusted data are"
+  },
+  {
+   "id": "c000u0036",
+   "text": "gathered to create validation and test sets. When it is possible to curate trusted data, a small set of"
+  },
+  {
+   "id": "c000u0037",
+   "text": "trusted data could be created for training. We depart from the assumption that all training data are"
+  },
+  {
+   "id": "c000u0038",
+   "text": "potentially corrupted by assuming that a subset of the training is trusted. In turn we demonstrate"
+  },
+  {
+   "id": "c000u0039",
+   "text": "that having some amount of trusted training data enables signiﬁcant robustness gains."
+  },
+  {
+   "id": "c000u0040",
+   "text": "To leverage the additional information from trusted labels, we propose a new loss correction and"
+  },
+  {
+   "id": "c000u0041",
+   "text": "empirically verify it on a number of vision and natural language datasets with label corruption."
+  },
+  {
+   "id": "c000u0042",
+   "text": "Speciﬁcally, we demonstrate recovery from extremely high levels of label noise, including the dire"
+  },
+  {
+   "id": "c000u0043",
+   "text": "case when the untrusted data has a majority of its labels corrupted. Such severe corruption can occur"
+  },
+  {
+   "id": "c000u0044",
+   "text": "in adversarial situations like data poisoning, or when the number of classes is large. In comparison to"
+  },
+  {
+   "id": "c000u0045",
+   "text": "\u0003Equal contribution."
+  },
+  {
+   "id": "c000u0046",
+   "text": "32nd Conference on Neural Information Processing Systems (NIPS 2018), Montréal, Canada.arXiv:1802.05300v4  [cs.LG]  28 Jan 2019"
+  },
+  {
+   "id": "c000u0047",
+   "text": "loss corrections that do not employ trusted data [17], our method is signiﬁcantly more accurate in"
+  },
+  {
+   "id": "c000u0048",
+   "text": "problem settings with moderate to severe label noise. Relative to a recent method which also uses"
+  },
+  {
+   "id": "c000u0049",
+   "text": "trusted data [10], our method is far more data-efﬁcient and generally more accurate. These results"
+  },
+  {
+   "id": "c000u0050",
+   "text": "demonstrate that systems can weather label corruption with access only to a small number of gold"
+  },
+  {
+   "id": "c000u0051",
+   "text": "standard labels. Experiment code is available at https://github.com/mmazeika/glc."
+  },
+  {
+   "id": "c000u0052",
+   "text": "2 Related Work"
+  },
+  {
+   "id": "c000u0053",
+   "text": "The performance of machine learning systems reliant on labeled data has been shown to degrade"
+  },
+  {
+   "id": "c000u0054",
+   "text": "noticeably in the presence of label noise [16, 18]. In the case of adversarial label noise, this"
+  },
+  {
+   "id": "c000u0055",
+   "text": "degradation can be even worse [19]. Accordingly, modeling, correcting, and learning with noisy"
+  },
+  {
+   "id": "c000u0056",
+   "text": "labels has been well studied [15, 1, 3]."
+  },
+  {
+   "id": "c000u0057",
+   "text": "The methods of [14, 8, 17, 24] allow for label noise robustness by modifying the model’s architecture"
+  },
+  {
+   "id": "c000u0058",
+   "text": "or by implementing a loss correction. Unlike Mnih and Hinton [14] who focus on binary classiﬁcation"
+  },
+  {
+   "id": "c000u0059",
+   "text": "of aerial images and Larsen et al. [8] who assume symmetric label noise, [17, 24] consider label noise"
+  },
+  {
+   "id": "c000u0060",
+   "text": "in the multi-class problem setting with asymmetric noise."
+  },
+  {
+   "id": "c000u0061",
+   "text": "Sukhbaatar et al. [24] introduce a stochastic matrix measuring label corruption, note its inability"
+  },
+  {
+   "id": "c000u0062",
+   "text": "to be calculated without access to the true labels, and propose a method of forward loss correction."
+  },
+  {
+   "id": "c000u0063",
+   "text": "Forward loss correction adds a linear layer to the end of the model and the loss is adjusted accordingly"
+  },
+  {
+   "id": "c000u0064",
+   "text": "to incorporate learning about the label noise. Patrini et al. [17] also make use of the forward loss"
+  },
+  {
+   "id": "c000u0065",
+   "text": "correction mechanism, and propose an estimate of the label corruption estimation matrix which relies"
+  },
+  {
+   "id": "c000u0066",
+   "text": "on strong assumptions, and does not make use of clean labels."
+  },
+  {
+   "id": "c000u0067",
+   "text": "Contra [24, 17], we make the assumption that during training the model has access to a small set"
+  },
+  {
+   "id": "c000u0068",
+   "text": "of clean labels. See Charikar, Steinhardt, and Valiant [2] for a general analysis of this assumption."
+  },
+  {
+   "id": "c000u0069",
+   "text": "This assumption has been leveraged by others for the purpose of label noise robustness, most notably"
+  },
+  {
+   "id": "c000u0070",
+   "text": "[25, 10, 26, 20]. Veit et al. [25] use human-veriﬁed labels to train a label cleaning network by"
+  },
+  {
+   "id": "c000u0071",
+   "text": "estimating the residuals between the noisy and clean labels in a multi-label classiﬁcation setting. In"
+  },
+  {
+   "id": "c000u0072",
+   "text": "the multi-class setting that we focus on in this work, Li et al. [10] propose distilling the predictions of"
+  },
+  {
+   "id": "c000u0073",
+   "text": "a model trained on clean labels into a second network trained on these predictions and the noisy labels."
+  },
+  {
+   "id": "c000u0074",
+   "text": "Our work differs from these two in that we do not train neural networks on the clean labels alone."
+  },
+  {
+   "id": "c000u0075",
+   "text": "3 Gold Loss Correction"
+  },
+  {
+   "id": "c000u0076",
+   "text": "True"
+  },
+  {
+   "id": "c000u0077",
+   "text": "GLC (Ours)"
+  },
+  {
+   "id": "c000u0078",
+   "text": "Forward"
+  },
+  {
+   "id": "c000u0079",
+   "text": "Confusion Matrix"
+  },
+  {
+   "id": "c000u0080",
+   "text": "Figure 1: A label corruption matrix (top"
+  },
+  {
+   "id": "c000u0081",
+   "text": "left) and three matrix estimates for a"
+  },
+  {
+   "id": "c000u0082",
+   "text": "corrupted CIFAR-10 dataset. Entry Cij"
+  },
+  {
+   "id": "c000u0083",
+   "text": "is the probability that a label of class i"
+  },
+  {
+   "id": "c000u0084",
+   "text": "is corrupted to class j, or symbolically"
+  },
+  {
+   "id": "c000u0085",
+   "text": "Cij=p(ey=jjy=i).We are given an untrusted dataset eDofuexamples (x;ey),"
+  },
+  {
+   "id": "c000u0086",
+   "text": "and we assume that these examples are potentially cor-"
+  },
+  {
+   "id": "c000u0087",
+   "text": "rupted examples from the true data distribution p(x;y)"
+  },
+  {
+   "id": "c000u0088",
+   "text": "withKclasses. Corruption is speciﬁed by a label noise"
+  },
+  {
+   "id": "c000u0089",
+   "text": "distributionp(eyjy;x). We are also given a trusted dataset"
+  },
+  {
+   "id": "c000u0090",
+   "text": "Doftexamples drawn from p(x;y), wheret=(t+u)\u001c1."
+  },
+  {
+   "id": "c000u0091",
+   "text": "We refer tot=(t+u)as the trusted fraction. Concretely, a"
+  },
+  {
+   "id": "c000u0092",
+   "text": "web scraper labeling images from metadata may produce"
+  },
+  {
+   "id": "c000u0093",
+   "text": "an untrusted set, while expert-annotated examples would"
+  },
+  {
+   "id": "c000u0094",
+   "text": "form a trusted dataset and be a gold standard ."
+  },
+  {
+   "id": "c000u0095",
+   "text": "We explore two avenues of utilizing Dto improve this"
+  },
+  {
+   "id": "c000u0096",
+   "text": "approach. The ﬁrst directly uses the trusted data while"
+  },
+  {
+   "id": "c000u0097",
+   "text": "training the ﬁnal classiﬁer. As this could be applied to ex-"
+  },
+  {
+   "id": "c000u0098",
+   "text": "isting methods, we run ablations to demonstrate its effect."
+  },
+  {
+   "id": "c000u0099",
+   "text": "The second avenue uses the additional information con-"
+  },
+  {
+   "id": "c000u0100",
+   "text": "ferred by the clean labels to better model the label noise"
+  },
+  {
+   "id": "c000u0101",
+   "text": "for use in a corrected classiﬁer."
+  },
+  {
+   "id": "c000u0102",
+   "text": "Our method makes use of Dto estimate the K\u0002Kmatrix"
+  },
+  {
+   "id": "c000u0103",
+   "text": "of corruption probabilities Cij=p(ey=jjy=i). Once"
+  },
+  {
+   "id": "c000u0104",
+   "text": "this estimate is obtained, we use it to train a modiﬁed"
+  },
+  {
+   "id": "c000u0105",
+   "text": "classiﬁer from which we recover an estimate of the desired"
+  },
+  {
+   "id": "c000u0106",
+   "text": "conditional distribution p(yjx). We call this method the"
+  },
+  {
+   "id": "c000u0107",
+   "text": "Gold Loss Correction (GLC), so named because we make use of trusted or gold standard labels."
+  },
+  {
+   "id": "c000u0108",
+   "text": "Estimating The Corruption Matrix. First, we train a classiﬁer bp(eyjx)oneD. Leteyandybe in"
+  },
+  {
+   "id": "c000u0109",
+   "text": "the set of possible labels. To estimate the probability p(eyjy), we use the identity p(eyjy;x)p(xj"
+  },
+  {
+   "id": "c000u0110",
+   "text": "y) =p(eyjy)p(xjey;y). Integrating over all xgives usZ"
+  },
+  {
+   "id": "c000u0111",
+   "text": "p(eyjy;x)p(xjy) dx=p(eyjy)Z"
+  },
+  {
+   "id": "c000u0112",
+   "text": "p(xjey;y) dx=p(eyjy):"
+  },
+  {
+   "id": "c000u0113",
+   "text": "We can approximate the integral on the left with the expectation of p(eyjy;x)over the empirical"
+  },
+  {
+   "id": "c000u0114",
+   "text": "distribution of xgiveny. Assuming conditional independence of eyandygivenx, we havep(eyj"
+  },
+  {
+   "id": "c000u0115",
+   "text": "y;x) =p(eyjx), which is directly approximated by bp(eyjx), the classiﬁer trained on eD. More"
+  },
+  {
+   "id": "c000u0116",
+   "text": "explicitly, let Aibe the subset of xinDwith labeli. Denote our estimate of CbybC. We have"
+  },
+  {
+   "id": "c000u0117",
+   "text": "bCij=1"
+  },
+  {
+   "id": "c000u0118",
+   "text": "jAijX"
+  },
+  {
+   "id": "c000u0119",
+   "text": "x2Aibp(ey=jjx) =1"
+  },
+  {
+   "id": "c000u0120",
+   "text": "jAijX"
+  },
+  {
+   "id": "c000u0121",
+   "text": "x2Aibp(ey=jjy=i;x)\u0019p(ey=jjy=i):"
+  }
+ ]
+}

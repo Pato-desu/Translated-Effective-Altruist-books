@@ -1,0 +1,60 @@
+{
+ "units": [
+  {
+   "id": "c000u0078",
+   "text": "Bien, esta es mi reconstrucción del modelo que está usando: la IA realizará una acción A_AI; luego el humano realizará una acción A_H; luego resultará un estado del mundo W. La función de utilidad humana U se toma como una función de W a R. La IA tiene una «prior» sobre funciones de utilidad, Q(U), y un «modelo de racionalidad», Q(A_H|U,A_AI), que dice qué acción tomaría un humano dada una función de utilidad y la acción que tomó la IA (en este caso, supongamos que el humano observa directamente la acción de la IA). Por ejemplo, Q podría decir que el humano toma la acción óptima el 80% de las veces y en caso contrario toma una acción subóptima. Por separado, la IA tiene un modelo predictivo P(A_H|A_AI), que dice qué acción va a tomar realmente el humano. El modelo predictivo es «bueno» en el sentido de que, por ejemplo, debería predecir que el humano dirá que quiere heroína si se la dan. La IA también tiene un modelo predictivo del mundo P(W|A_AI,A_H). Notablemente, Q es incompatible con P. Si definimos Q(A_H|A_AI):=∑_U Q(U)Q(A_H|U,A_AI), entonces en general P(A_H|A_AI)≠Q(A_H|A_AI). Por ejemplo, P predice correctamente que el humano dirá que le gusta la heroína si la IA se la administra; mientras que Q dice que probablemente no lo dirá (ya que acierta el 80% de las veces, y no le gusta la heroína con una probabilidad del 60%). La «estimación» que la IA hace de la función de utilidad del humano, dada la acción A_H, es: Q(U|A_H,A_AI):=Q(U)Q(A_H|U,A_AI)/∑_{U′}Q(U′)Q(A_H|U′,A_AI). El objetivo de la IA es optimizar su «estimación» de la utilidad esperada: 6a"
+  },
+  {
+   "id": "c000u0079",
+   "text": "6a"
+  },
+  {
+   "id": "c000u0080",
+   "text": "Y puntúa las acciones tomando la esperanza de esto, usando P: ¡Corríjame si me equivoco sobre el modelo que estoy usando! Si este es el modelo que usa, entonces es (a) incompatible con la literatura de IRL/CIRL, y (b) parece realmente raro (como señala Paul). En ese caso debería dejar claro que no critica el IRL/CIRL, sino un modelo distinto que, según tengo entendido, nadie ha defendido como una buena forma de aprender los valores humanos. U_AI:=∑_U Q(U|A_H,A_AI)U(W) score(A_AI):=E_P[U_AI|A_AI]:=∑_{A_H}P(A_H|A_AI)∑_W P(W|A_H,A_AI)∑_U Q(U|A_H,A_AI)U(W)"
+  },
+  {
+   "id": "c000u0081",
+   "text": "Stuart Armstrong0"
+  },
+  {
+   "id": "c000u0082",
+   "text": "¡No, no es eso! Permítame intentar hacerlo más claro. Sea Q bastante simple: el humano siempre toma la acción óptima. El modelo predictivo P predice que, si se le da heroína, el humano tomará más, y si no, no. Parece que P y Q están en contradicción entre sí, pero eso se debe a que estamos usando un modelo distinto Q′ de las preferencias humanas. Un modelo válido de las preferencias humanas, bajo Q, es que a los humanos les gusta la heroína si se la imponen. O, si quiere aislar esto de las acciones directas de la IA, que a los humanos les gusta la heroína si ocurre X, donde X es un evento no relacionado que sucede si la IA impone heroína al humano, pero no en otro caso."
+  },
+  {
+   "id": "c000u0083",
+   "text": "Paul Christiano1"
+  },
+  {
+   "id": "c000u0084",
+   "text": "Tener modelos P y Q separados ya es bastante raro; normalmente habría un único modelo en el que los valores aparecen como estructura latente. Puede objetar legítimamente que parece muy difícil construir tal modelo. Y de hecho dudo que sea posible. Pero si quiere arreglar problemas que surgen al especificar Q en lugar de P, parece que debería decir algo sobre por qué especificar un Q aparte es más fácil, o por qué alguien lo haría. A primera vista parece igualmente difícil. (Además, no está del todo claro a qué algoritmo se refiere en este comentario. ¿Puede especificar qué cómputo realmente hace la IA y qué tipo de objetos son este P y Q? La forma en que puedo ver que funcione es que P sea una distribución sobre observaciones y Q una distribución sobre valores condicionada a las observaciones. ¿Es correcto?)"
+  },
+  {
+   "id": "c000u0085",
+   "text": "Stuart Armstrong0"
+  },
+  {
+   "id": "c000u0086",
+   "text": "El modelo P es simplemente un modelo del comportamiento humano. Es objetivo en el sentido de que solo intenta predecir lo que los humanos harán en la práctica. Sin embargo, es inútil para averiguar cuáles son los valores humanos, ya que solo predice observaciones. El modelo Q es una explicación o modelo para deducir las preferencias o valores humanos a partir de observaciones (o de observaciones predichas). Así, dados P y Q, se puede construir R, la función de recompensa humana (nótese que P, Q y R son tipos de objetos muy diferentes). Posibles Q simples serían Q1 = «todo lo que hace el humano es racional» o Q2 = «todo lo que hace el humano es aleatorio».6a"
+  },
+  {
+   "id": "c000u0087",
+   "text": "6a"
+  },
+  {
+   "id": "c000u0088",
+   "text": "6a"
+  },
+  {
+   "id": "c000u0089",
+   "text": "Así, cada Q contiene estimaciones de racionalidad, ruido, sesgo, cantidad de conocimiento, etc. En general, querrá tener varios Q y actualizarlos también en función de las observaciones."
+  },
+  {
+   "id": "c000u0090",
+   "text": "Paul Christiano0"
+  },
+  {
+   "id": "c000u0091",
+   "text": "¿Qué tipo de objeto es Q? (Supongo que no es una cadena.) ¿Está especificando directamente una distribución de preferencias condicionada a observaciones? ¿Está especificando una distribución sobre observaciones condicionada a preferencias y luego usando inferencia? Supongo que es el segundo caso. Entonces, dado que Q es un modelo predictivo, ¿por qué no usaría también Q como su modelo para planificar? ¿Cuál es la ventaja de usar dos modelos separados? ¿Ha propuesto alguien usar modelos separados de esta manera? En la medida en que su modelo Q sea malo, parece que está condenado a funcionar mal, y o bien necesita abandonar el enfoque basado en modelos o idear un modelo mejor. Añadir un segundo modelo P no suena prometedor a primera vista. Puede que sea interesante o útil tener dos modelos de esta manera, pero creo que es una arquitectura inusual que requiere alguna discusión.6a"
+  }
+ ]
+}

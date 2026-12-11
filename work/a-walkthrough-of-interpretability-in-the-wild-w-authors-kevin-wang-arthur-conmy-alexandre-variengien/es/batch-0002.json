@@ -1,0 +1,128 @@
+{
+ "book": "a-walkthrough-of-interpretability-in-the-wild-w-authors-kevin-wang-arthur-conmy-alexandre-variengien",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 2,
+ "units": [
+  {
+   "id": "c000u0020",
+   "text": "I'd argue that most of the updating should already have been done already, not even based on Chris Olah'swork, but on neuroscientists working out things like the toad's prey-detection circuits.Huh, can you say more about this? I'm not familiar with that example (though have a fairly strong prior on there being atbest a weak association between speciﬁc neuroscience results + speciﬁc AI interp results)"
+  },
+  {
+   "id": "c000u0021",
+   "text": "Charlie Steiner10"
+  },
+  {
+   "id": "c000u0022",
+   "text": "I'm thinking about the paper Ewert 1987, which I know about because it spurred Dennet's great essay Eliminate theMiddletoad, but I don't really know the gory details of, sorry.I agree the analogy is weak, and there can be disanalogies even between di.erent ANN architectures. I think myintuition is based more on some general factor of \"human science being able to ﬁnd something interesting insituations kinda like this,\" which is less dependent on facts of the systems themselves and more about, like, do wehave a paradigm for interpreting signals in a big mysterious network?"
+  },
+  {
+   "id": "c000u0023",
+   "text": "Understand IOI in GPT-Neo: it's a same size model but does IOI via composition of MLPsGPT-Neo might be weird because it was trained without dropout iirc. In general, it seems to be a very unusual modelcompared to others of its size; e.g. logit lens° totally fails on it, and probing experiments ﬁnd most of its later layers add verylittle information to its logit predictions. Relatedly, I would think dropout is responsible for backup heads existing and takingover if other heads are knocked out."
+  },
+  {
+   "id": "c000u0024",
+   "text": "Neel Nanda20"
+  },
+  {
+   "id": "c000u0025",
+   "text": "Honestly I expect that training without dropout makes it notably better. Dropout is fucked! Interesting that you say logitlens fails and later layers don't matter - can you say more about that?Arthur mentions something in the walkthrough about how GPT-Neo does seem to have some backup heads, which is wild -I agree that intuitively backup heads should come from dropout."
+  },
+  {
+   "id": "c000u0026",
+   "text": "Aryaman Arora00"
+  },
+  {
+   "id": "c000u0027",
+   "text": "Huh interesting about the backup heads in GPT-Neo! I would not expect a dropout-less model to have that--some ideas toconsider:the backup heads could have other main functions but incidentally are useful for the speciﬁc task we're looking at,so they end up taking the place of the main headsthinking of virtual attention heads, the computations performed are not easily interpretable at the individual head-level once you have a lot of layers, sort of like how neurons aren't interpretable in big models due to superpositionRe: GPT-Neo being weird, one of the colabs in the original logit lens post shows that logit lens is pretty decent forstandard GPT-2 of varying sizes but basically useless for GPT-Neo, i.e. outputs some extremely unlikely tokens for everylayer before the last one. The bigger GPT-Neos are a bit better (some layers are kinda intepretable with logit lens) but stillbad. Basically, the residual stream is just in a totally wacky basis until the last layer's computations, unlike GPT-2 whichshows more stability (the whole reason logit lens works).2mo"
+  },
+  {
+   "id": "c000u0028",
+   "text": "2mo"
+  },
+  {
+   "id": "c000u0029",
+   "text": "2mo"
+  },
+  {
+   "id": "c000u0030",
+   "text": "2mo"
+  },
+  {
+   "id": "c000u0031",
+   "text": "One weird thing I noticed with GPT-Neo 125M's embedding matrix is that the input static embeddings are superconcentrated in vector space, avg. pairwise cosine similarity is 0.960 compared to GPT-2 small's 0.225.On the later layers not doing much, I saw some discussion on the EleutherAI discord that probes can recover really goodlogit distributions from the middle layers of the big GPT-Neo models. I haven't looked into this more myself so I don'tknow how it compares to GPT-2. Just seems to be an overall profoundly strange model."
+  },
+  {
+   "id": "c000u0032",
+   "text": "Neel Nanda10Neel Nanda10"
+  },
+  {
+   "id": "c000u0033",
+   "text": "Just dug into it more, the GPT-Neo embed just has a large constant o.set. Average norm is 11.4, norm of mean is 11.Avg cosine sim is 0.93 before, after subtracting the mean it's 0.0024 (avg absolute value of cosine sim is 0.1831)"
+  },
+  {
+   "id": "c000u0034",
+   "text": "avg. pairwise cosine similarity is 0.960Wait, WTF? Are you sure? 0.96 is super high. The only explanation I can see for that is a massive constant o.setdominating the cosine sim (which isn't crazy tbh).The Colab claims that the logit lens doesn't work for GPT-Neo, but does work if you include the ﬁnal block, which seemssane to me. I think that in GPT-2 the MLP0 is basically part of the embed, so it doesn't seem crazy for the inverse to betrue (esp if you do the dumb thing of making your embedding + unembedding matrix the same)"
+  },
+  {
+   "id": "c000u0035",
+   "text": "Aryaman Arora10"
+  },
+  {
+   "id": "c000u0036",
+   "text": "I'm pretty sure! I don't think I messed up anywhere in my code (just nested for loop lol). An interesting consequenceof this is that for GPT-2, applying logit lens to the embedding matrix (i.e. softmax(WEWU)=softmax(WEWTE))gives us a near-perfect autoencoder (the top output is the token fed in itself), but for GPT-Neo it always gets us thevector with the largest magnitude since in the dot product x⋅y=/uni2225x/uni2225/uni2225y/uni2225cos(θ) the cosine similarity is a uselessterm.What do you mean about MLP0 being basically part of the embed btw? There is no MLP before the ﬁrst attention layerright?"
+  },
+  {
+   "id": "c000u0037",
+   "text": "Neel Nanda10"
+  },
+  {
+   "id": "c000u0038",
+   "text": "See my other comment - it turns out to be the boring fact that there's a large constant o.set in the GPT-Neoembeddings. If you subtract the mean of the GPT-Neo embed it looks normal. (Though the fact that this exists isinteresting! I wonder what that direction is used for?)What do you mean about MLP0 being basically part of the embed btw? There is no MLP before the ﬁrstattention layer right?I mean that, as far as I can tell (medium conﬁdence) attn0 in GPT-2 isn't used for much, and MLP0 contains most ofthe information about the value of the token at each position. Eg, ablating MLP0 completely kills performance, whileablating other MLPs doesn't. And generally the kind of tasks that I'd expect to depend on tokens depend substantiallyon MLP0"
+  },
+  {
+   "id": "c000u0039",
+   "text": "Aryaman Arora00"
+  },
+  {
+   "id": "c000u0040",
+   "text": "Cool that you ﬁgured that out, easily explains the high cosine similarity! It does seem to me that a large constant2mo 2mo"
+  },
+  {
+   "id": "c000u0041",
+   "text": "2mo"
+  },
+  {
+   "id": "c000u0042",
+   "text": "2mo"
+  },
+  {
+   "id": "c000u0043",
+   "text": "2mo"
+  },
+  {
+   "id": "c000u0044",
+   "text": "Arthur Conmy01"
+  },
+  {
+   "id": "c000u0045",
+   "text": "o.set to all the embeddings is interesting, since that means GPT-Neo's later layers have to do computation takingthat into account, which seems not at all like an e5cient decision. I will def poke around more.Interesting on MLP0 (I swear I use zero indexing lol just got momentarily confused)! Does that hold across thedi.erent GPT sizes?"
+  },
+  {
+   "id": "c000u0046",
+   "text": "Neel Nanda10"
+  },
+  {
+   "id": "c000u0047",
+   "text": "Haven't checked lol"
+  },
+  {
+   "id": "c000u0048",
+   "text": "Thanks for the comment! I have spent some time trying to do mechanistic interp on GPT-Neo, to try and answer whether compensation only occursbecause of dropout. TLDR: my current impression is that compensation still occurs in models trained withoutdropout, just to a lesser extent. In depth, when GPT-Neo is fed a sequence of tokens t1t2...t10t11t12...t20 where t1,...,t10 are uniformly random and ti=ti−10 for i≥11, there are four heads in Layer 6 that have the induction attention pattern (i.e attend from ti to ti−9).Three of these heads (6.0, 6.6, 6.11) when ablated decrease loss, and one of these heads increases loss on ablation (6.1).Interestingly, when 6.1 is ablated, the additional ablation of 6.0, 6.6 and 6.11 causes loss to increase (perhaps this isconfusing, see this table!). My guess is the model is able to use the outputs of 6.0, 6.6 and 6.11 di.erently in the two regimes, so they \"compensate\"when 6.1 is ablated.2mo"
+  },
+  {
+   "id": "c000u0049",
+   "text": "2mo"
+  }
+ ]
+}

@@ -1005,7 +1005,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · EA Forum top 1600ish posts / 538.txt · 1Hul8yfSVcoCoP4LY_xHhuPccv0rO_8of · 114 KB · txt · es done 2026-11-14 (16/16 batches, `Español/posts/EA Forum top 1600ish posts 538.txt`)
 - [x] es · EA Forum top 1600ish posts / 377.txt · 1Xv9RqXfzWchlJEwZl6rR1sHbLN9tWJ1E · 122 KB · txt · es done 2026-11-14 (17/17 batches, `Español/posts/EA Forum top 1600ish posts 377.txt`)
 - [x] es · EA Forum top 1600ish posts / 570.txt · 1PuZBl1sY5lyjERBg_MWcVG-27V02Zc0k · 139 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/EA Forum top 1600ish posts 570.txt`)
-- [ ] es · EA Forum top 1600ish posts / 453.txt · 1pX8EScmEvHkWUlAPFPy3TguwdAvKRfId · 205 KB · txt
+- [x] es · EA Forum top 1600ish posts / 453.txt · 1pX8EScmEvHkWUlAPFPy3TguwdAvKRfId · 205 KB · txt · es done 2026-11-14 (28/28 batches, `Español/posts/EA Forum top 1600ish posts 453.txt`)
 - [-] es · Slate Star Codex and ACX / 2013-12-28-meetup-southeast-michigan-.txt · 1SHpXghYALbSHtEG0npvalOodmXUiTUno · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Slate Star Codex and ACX / 2013-05-15-overheard-in-the-box-part-ii-.txt · 1xvmHmD30tq4FXGxcjQKaeEXWL0Eg0U_6 · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Slate Star Codex and ACX / 2013-05-15-index-posts-on-raikoth-.txt · 11T7obsmUC8XcWmo2EL88pSet8ipkDSu8 · 1 KB · txt · under 2 KB: empty page or stub
@@ -1088,185 +1088,185 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Slate Star Codex and ACX / 2013-12-12-papal-pr-.txt · 1BwVRIQi3wY5wSc_RRVYPga7eR2eHIUJ0 · 54 KB · txt · es done 2026-10-29 (8/8 batches, `Español/posts/2013-12-12-papal-pr-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-12-29-the-spirit-of-the-first-amendment-.txt · 16oR-KhYjeB55msF75BpXdFoIeJZcoV5f · 60 KB · txt · es done 2026-10-30 (9/9 batches, `Español/posts/2013-12-29-the-spirit-of-the-first-amendment-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt · 1mPgUeFGG_OuSIWoBYm_tp6sVdbJMZwno · 60 KB · txt · es done 2026-10-29 (9/9 batches, `Español/posts/2013-06-17-the-what-youd-implicitly-heard-before-telling-thing-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-11-26-a-letter-i-will-probably-send-to-the-fda-.txt · 1R3d5Qa49fseDqTWKPytZD7pWSHrXzria · 62 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-11-26-a-letter-i-will-probably-send-to-the-fda-.txt · 1R3d5Qa49fseDqTWKPytZD7pWSHrXzria · 62 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/2013-11-26-a-letter-i-will-probably-send-to-the-fda-.txt`)
 - [x] es · Slate Star Codex and ACX / 2014-01-26-more-links-for-january-.txt · 1YTapV4x2lbTlC8kz1Cx1X8MkpMGUyG8g · 65 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/2014-01-26-more-links-for-january-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-08-25-fake-consensualism-.txt · 1SHORBOxwdWI1kihk6FAF4LrZLYq2-GhW · 69 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/2013-08-25-fake-consensualism-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-03-13-valleys-have-two-sides-.txt · 1pal09ZqiNRAoLDHI05Vsy95pYAukdB5X · 70 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/2013-03-13-valleys-have-two-sides-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2013-07-17-who-by-very-slow-decay-.txt · 1yWrr-NZw3A3FhCNTNFiucTafyYEq0_Ee · 70 KB · txt
+- [x] es · Slate Star Codex and ACX / 2013-07-17-who-by-very-slow-decay-.txt · 1yWrr-NZw3A3FhCNTNFiucTafyYEq0_Ee · 70 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/2013-07-17-who-by-very-slow-decay-.txt`)
 - [x] es · Slate Star Codex and ACX / 2013-10-31-the-poor-you-will-always-have-with-you-.txt · 1ET0GrTs3_Ulb7ViB3wbqgJ2-iL6QKbWr · 70 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/2013-10-31-the-poor-you-will-always-have-with-you-.txt`)
-- [ ] es · Slate Star Codex and ACX / 2014-01-08-links-for-january-.txt · 1tOqDV2mpY-TTsuqj7dAudVV1LYEbfP8Q · 89 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2014-01-05-marijuana-much-more-than-you-wanted-to-know-.txt · 1zmZqeThs1pr32z4ifE7Y5vjcnTNeh-V0 · 94 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-06-09-all-debates-are-bravery-debates-.txt · 1XfwWKt4-Qi0Tl0jnDYqIdDnwmcWmCgiN · 96 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-09-24-prediction-is-very-difficult-especially-of-the-past-.txt · 1jMxIX8idzVfiWJy0wmb4XgWy_ugpDCMk · 97 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-05-30-fetal-attraction-abortion-and-the-principle-of-charity-.txt · 11LxDGPWyyPVYh3Pna07fKQzzfQXFOEjN · 117 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-08-06-on-first-looking-into-chapmans-pop-bayesianism-.txt · 1lwTJI8GToz8YTFvgpiLvR6u0sNoC3zAa · 120 KB · txt
-- [ ] es · Slate Star Codex and ACX / 2013-06-30-the-lottery-of-fascinations-.txt · 1h4eKz5oa93S9XWnvC5hgq9yapXNLZFvb · 124 KB · txt
-- [ ] es · kelsey piper / movement-capture-civil-rights-philanthropy-funding.txt · 1WDsUAEf0Bvk_6Ty9xfqIOOAhaurvBEic · 135 KB · txt
-- [ ] es · kelsey piper / jeff-bezos-elon-musk-colonizing-mars-moon-space-blue-origin-spacex.txt · 1yIBfYhxI-lPW0_NNFgXh0BxmwjNpeL-o · 145 KB · txt
-- [ ] es · kelsey piper / florida-beaches-reopening-coronavirus-social-distancing.txt · 1g3Wc55m3DInc_5paeWCCxykJi55PeiDp · 145 KB · txt
-- [ ] es · kelsey piper / coronavirus-forecasting-models-predictions.txt · 19c0amP6EosAioInEI8wuQM6DrAPzyBL_ · 155 KB · txt
-- [ ] es · kelsey piper / andrew-cuomo-has-a-plan-to-start-reopening-new-york-eventually.txt · 1Opi3HJXfFH4NEEk-7ZByfIYalyRlfbiQ · 157 KB · txt
-- [ ] es · kelsey piper / ai-artificial-intelligence-humanity-threat.txt · 175GfgrnblUjV4N2-1zy2016mKQDtMjnq · 159 KB · txt
-- [ ] es · kelsey piper / doomsday-clock-2019-two-minutes-from-midnight.txt · 1jkghGeG13nZG8ftdUfsBtNvErV7IcAcR · 159 KB · txt
-- [ ] es · kelsey piper / 10-year-challenge-global-poverty-good-news.txt · 1aIszA4qnd6xLVW7AH1uCHt87v4seDuCu · 159 KB · txt
-- [ ] es · kelsey piper / child-mortality-global-poverty-literacy-good-news.txt · 1c_cuEQz7g1n9DUMaqHiL8JR-Gb_dAUJc · 159 KB · txt
-- [ ] es · kelsey piper / bill-gates-stanford-ai-like-nuclear-weapons.txt · 1mMmj-NhVYKhpVT4f1MALNx4ugsr0HQpd · 160 KB · txt
-- [ ] es · kelsey piper / dennys-beyond-burgers-meatless-meat-vegan.txt · 15knXkRVTjiBkesFSiy-W3WPOl7YdYCQ- · 160 KB · txt
-- [ ] es · kelsey piper / washington-jay-inslee-hens-animal-cruelty.txt · 19xhaNQ086umr7XIjf4JDRpntL5vBeDMc · 160 KB · txt
-- [ ] es · kelsey piper / dog-cat-meat-illegal-farm-bill-animal-cruelty.txt · 1tL_XXo4p6lKAhKHCUdiZYVKcz4u_o97K · 161 KB · txt
-- [ ] es · kelsey piper / quebec-figured-out-a-simple-way-to-get-people-to-donate-more-to-charity.txt · 17fpkiek304sQszvPHa8WSwPoSas6b9Lp · 161 KB · txt
-- [ ] es · kelsey piper / india-man-suing-parents-giving-birth-antinatalism-raphael-samuel.txt · 1r1PWsw1YGhck6hanc2T2gj6QMqKRUn_S · 161 KB · txt
-- [ ] es · kelsey piper / air-pollution-dust-nber-study-child-deaths.txt · 1BQiRhwtDtU-3z00Fk6JbO8Q-2ZpL3IDW · 161 KB · txt
-- [ ] es · kelsey piper / warning-people-off-tainted-drinking-water-may-have-killed-children.txt · 108G7pqW9ioifD399IXCE0qE7AQcwbmk9 · 162 KB · txt
-- [ ] es · kelsey piper / impossible-foods-beyond-meat-sodexo-aramark-meatless.txt · 1GyJikiQEfMPJNMts4XWHIoEZx_QSsyj9 · 162 KB · txt
-- [ ] es · kelsey piper / publication-bias-economics-journal.txt · 1FAQrnmaXoZ4T_hwlnNpicM_ZD_Qvv05H · 162 KB · txt
-- [ ] es · kelsey piper / marriott-cage-free-eggs-vegan-protesters-animal-welfare.txt · 1n4ESm2YQ1pnSiu8rM8cbhZGRVM2--5y5 · 162 KB · txt
-- [ ] es · kelsey piper / biological-weapons-xrisks-future-of-life-institute.txt · 1xhk2QSsxB5EcdeJc9LMXHgHmdou_kcjX · 162 KB · txt
-- [ ] es · kelsey piper / chickens-died-hurricane-florence-factory-farms.txt · 1jOSfDHy681-934gG6zCvTtpPtyXV1lP2 · 162 KB · txt
-- [ ] es · kelsey piper / global-catastrophic-risks-national-policy.txt · 1gV5H-I5n-VFDZH2xK0DdPf6emBeRi022 · 163 KB · txt
-- [ ] es · kelsey piper / jerry-brown-nuclear-war-doomsday-clock-climate-change-existential-risk.txt · 10H8-1HFSMtq9NhStIVNTvC9CvDTf8jX6 · 163 KB · txt
-- [ ] es · kelsey piper / usaid-predict-pandemic-preparedness.txt · 1cI4CYMRwJUN2OfLpidqlc7kjCnIupCPm · 164 KB · txt
-- [ ] es · kelsey piper / covid-19-poverty-hunger-developing-nations.txt · 1siK0g_yfKcZ0QqXCmz4mhox26zMmPP8J · 164 KB · txt
-- [ ] es · kelsey piper / ai-turing-award-neural-networks.txt · 1ZwV_stOttIKqH49pY1Ne_87iyCNMOi4A · 165 KB · txt
-- [ ] es · kelsey piper / dennys-beyond-meat-plant-based-vegan-climate-animals.txt · 1r4W68g0frPZvzkhOhLk6fSCs5A-uL0GI · 165 KB · txt
-- [ ] es · kelsey piper / basic-income-kenya-weather-covid-19-crisis.txt · 1c7TNQU2jqXDWhf9Vdm4zJ1I4SDwAdSQ8 · 165 KB · txt
-- [ ] es · kelsey piper / philanthropy-charity-case-for-bandaid.txt · 1TOdXjUtQEdN-M9VP5pacPmUyyQxz7ZBZ · 166 KB · txt
-- [ ] es · kelsey piper / cory-booker-donations-charity.txt · 1rUZmQA2tVBh5oVDpaD34NwEgn6c88Tvr · 166 KB · txt
-- [ ] es · kelsey piper / google-cancels-ai-ethics-board.txt · 1XW0_PmkZSjWCmJrxLO_cDV4_HEunVp39 · 166 KB · txt
-- [ ] es · kelsey piper / novocaine-shortage-pain-animal-cruelty-welfare.txt · 1eR9ffnGvjSQtuTtQjOvSiCAd3_jknwyQ · 167 KB · txt
-- [ ] es · kelsey piper / elon-musk-artificial-intelligence-google-deepmind-openai.txt · 11nOgzZ253G8QI8f7AO-ALv0KufFgjixC · 167 KB · txt
-- [ ] es · kelsey piper / california-factory-farming-animal-welfare-foie-gras-ban.txt · 1T0nNMLleXm530CKEpUdFWnPobtW1ellB · 167 KB · txt
-- [ ] es · kelsey piper / robot-rubiks-cube-one-handed.txt · 1ItxYhG05jk7n7GKv88BI-l47w3CmjFaw · 167 KB · txt
-- [ ] es · kelsey piper / nuclear-winter-famine-apocalypse-allfed.txt · 1ibA0yMZ2QC9J8Ii8YJDqtqZpTNNsFxA2 · 167 KB · txt
-- [ ] es · kelsey piper / bill-gates-wealth-tax-new-years-philanthropy.txt · 1pX2j6T7MuoYxWaLprHw4-n42RJtQ7pda · 167 KB · txt
-- [ ] es · kelsey piper / ai-brain-protein-folding-google-deepmind.txt · 1RdV4yfu1EGyBux8H9hEngoTFFDj64Uno · 167 KB · txt
-- [ ] es · kelsey piper / billionaires-charity-aid-kumar.txt · 1GpNhXS6btkq9QMMAFMk2Y2pOt3eoac0u · 167 KB · txt
-- [ ] es · kelsey piper / midterms-amendment-13-proposition-12-california-florida-animal-welfare.txt · 1mwa0fAH80pwqEVzt1ox7dD7dC2NQlIQ2 · 167 KB · txt
-- [ ] es · kelsey piper / cdc-vaccine-guidelines-masks-distancing-covid.txt · 1YXR82PM29CP3R9Wl9QEKekxDuKOnvHl5 · 168 KB · txt
-- [ ] es · kelsey piper / michael-bloomberg-not-running-president-philanthropy-billionaire.txt · 12a4-6n1FDt_jCOBfPDz6jajU8DFP9Bqw · 168 KB · txt
-- [ ] es · kelsey piper / ai-aristo-science-test-allen-institute.txt · 1rjXQW9Cb4_-gZ-ENB8ch0VELtJI2HN8W · 168 KB · txt
-- [ ] es · kelsey piper / malaria-vaccine-malawi-pilot-program.txt · 1vUXN0filY1XwzClPLmErbRBK1NxcuSS5 · 168 KB · txt
-- [ ] es · kelsey piper / mcdonalds-beyond-meat-impossible-foods-meatless-burgers.txt · 1xfmFL7RSUBGloIwX_vkpy5xfbpCzzxRh · 168 KB · txt
-- [ ] es · kelsey piper / study-losing-sleep-might-make-worse-citizens.txt · 1D9P4QcLK32MIBdJqKr-kVl3vhdwPDKXX · 168 KB · txt
-- [ ] es · kelsey piper / octopus-factory-farms.txt · 1NE0tMRWgd5CXINsc00NNh3ZShivpfyKU · 168 KB · txt
-- [ ] es · kelsey piper / cash-benchmarking-usaid-global-poverty.txt · 1I10yEOmGREZjgu19wf8g7tkNKuXiKrjH · 168 KB · txt
-- [ ] es · kelsey piper / charity-navigator-impact-matters-nonprofit.txt · 1Y7cyAijVm2mcmnjdgbkO6eUrdNWab0Of · 168 KB · txt
-- [ ] es · kelsey piper / soros-koch-end-interventionist-wars-military.txt · 1TMXgSf2PIgvtGsy7_pKQBcEgGZRUqzxN · 169 KB · txt
-- [ ] es · kelsey piper / donations-deciding-when-give.txt · 1WwQa5dEQXXqmG5-phF67TsdJiRHRp-Ji · 169 KB · txt
-- [ ] es · kelsey piper / giving-tuesday-charity-recurring-donation.txt · 1xSAl7-Wf5LpMBBRCfehnZTmWFkWOjpkS · 169 KB · txt
-- [ ] es · kelsey piper / bednets-tools-fight-mosquitoes-malaria-myths-fishing.txt · 13nvLMbo2muUrwZF5r6Kr5T_Kf5_sHzUC · 169 KB · txt
-- [ ] es · kelsey piper / malaria-pregnancy-loss-miscarriage-stillbirth.txt · 1QqKXKKGEHNdFKKY-33NhQZLXnErekufe · 170 KB · txt
-- [ ] es · kelsey piper / forecasting-tetlock-prediction-markets-betting.txt · 1k2X74m_YU68CVkiw9aShqDc70jW7YPdw · 170 KB · txt
-- [ ] es · kelsey piper / microloans-microcredit-poverty-us-global.txt · 1cXCnqQv3bMl9vZ4TEsfXplrvRRVzIzK9 · 170 KB · txt
-- [ ] es · kelsey piper / fhi-govai-ai-safety-american-public-worried-ai-catastrophe.txt · 1Katbqhz-oT2YWrgmRaSX7zrNwg6-nvF9 · 170 KB · txt
-- [ ] es · kelsey piper / bill-gates-foundation-reddit-ama-billionaire-taxes.txt · 1Ypz3wILSMJraT9wdmPcUGcXzV4JqnUW5 · 170 KB · txt
-- [ ] es · kelsey piper / chicken-beef-factory-farming-plant-based-meats.txt · 1QVKCc1A_r1nGVDQNqHHLKJDaHhkuPe1p · 170 KB · txt
-- [ ] es · kelsey piper / lab-grown-chicken-meat-singapore-bioreactor-approve.txt · 1wWV279AS3tpv3Nb8qRNIu-novKi_FxhH · 170 KB · txt
-- [ ] es · kelsey piper / human-history-in-one-chart-industrial-revolution.txt · 144EJac3M17nBbUc98IIU7VJ4zBi6bL_h · 170 KB · txt
-- [ ] es · kelsey piper / global-health-poverty-development-scaling-economics-research-yrise-yale.txt · 14ZVJ3ZMhzrdJvp4nIg8dPnjlzUHOCvkd · 170 KB · txt
-- [ ] es · kelsey piper / climate-change-extinction-nuclear-war-ai-existential-risk-doomsday-clock.txt · 1KFcTr7voJca4NV5vHpDRCBOFIZXnYVBX · 171 KB · txt
-- [ ] es · kelsey piper / larry-summers-ford-wealth-tax-billionaire-philanthropy.txt · 1zxsxOZbGdv7PtrrFgzja_zM_L1JEsWjb · 171 KB · txt
-- [ ] es · kelsey piper / universal-basic-income-ubi-nber-study.txt · 14D1y9k1p_JEnM_gwm8SCEdS5RRU8bGez · 171 KB · txt
-- [ ] es · kelsey piper / beyond-meat-ipo-vegan-sustainable-food.txt · 1mgIrYNAMLIv40gG-WoTGstafqxjupdce · 171 KB · txt
-- [ ] es · kelsey piper / voting-age-youth-rights-kids-vote.txt · 1hVfDQVX2pzo35nS6b7iJh3R22ol5VDou · 171 KB · txt
-- [ ] es · kelsey piper / impact-investing-socially-responsible-sri-report.txt · 1L7K4Qt6K8zBE6vup6l-RZw9K_yKHfUbX · 171 KB · txt
-- [ ] es · kelsey piper / coronavirus-modeling-us-deaths-ihme-pandemic.txt · 1zgmmiHiJ9QC0RzSlNc6W6VrTRSrBLcwm · 171 KB · txt
-- [ ] es · kelsey piper / mississippi-veggie-burgers-illegal-meatless-meat.txt · 1U7Xg20mLv4p7jYzLJ2t2P6pgfjsDl-oM · 171 KB · txt
-- [ ] es · kelsey piper / kansas-animal-abuse-law-unconstitutional-factory-farming.txt · 1YLT14p-APh3UIwQTAEOwNn4Wgyfr-5I8 · 172 KB · txt
-- [ ] es · kelsey piper / gates-donations-charity-billionaire-philanthropy.txt · 1FiZ3sDxn86IlNs6X8GpUP5rjhK6cOVuE · 172 KB · txt
-- [ ] es · kelsey piper / open-ai-dota-triumph-og.txt · 1WOBGuYhZniayOKzjYQS2hzj69EgUlaJ5 · 172 KB · txt
-- [ ] es · kelsey piper / eggless-eggs-just-vegan-plant-based-protein.txt · 1dIuiuzYxdo-jn8dmmP9jI5gb4MqyA3y9 · 172 KB · txt
-- [ ] es · kelsey piper / massachusetts-question-2-ranked-choice-voting-results.txt · 1J4XgQEBb7h-SReZkhTfzyQ5Wuc3gsvzC · 172 KB · txt
-- [ ] es · kelsey piper / trump-administrations-slaughterhouse-rules-usda-pigs.txt · 1GeA5akplH0t1SZjLHTsI0PWx7tzettvJ · 172 KB · txt
-- [ ] es · kelsey piper / impossible-foods-burger-plant-based-meat.txt · 1QRZh0T2OWNvg_CGL0PE9-BRJ1-jsYiin · 173 KB · txt
-- [ ] es · kelsey piper / gender-diversity-tech-bad-research-recruiting-new-york-times.txt · 1M_obIOhV8TpE8L-xmZbYg-8_kKPZ5FKx · 173 KB · txt
-- [ ] es · kelsey piper / india-poor-money-health-care-cash-transfers.txt · 1OF86nmPjz_I2F_O_tddzbm2_u_wgxxT3 · 173 KB · txt
-- [ ] es · kelsey piper / givewell-cost-effective-charity-policy-advocacy-giving.txt · 1IqYcASnsRNyfosWmhySv7sndfFxX9_LJ · 173 KB · txt
-- [ ] es · kelsey piper / coronavirus-social-distancing-pandemic-covid19.txt · 1Xw8Mq0532NzTqqbFIOzUO3q_QSYp8CqO · 173 KB · txt
-- [ ] es · kelsey piper / eradicating-malaria-one-step-closer.txt · 1DGc5qEQsTl2ujXNb6SVGGM0dgxQkb0XO · 173 KB · txt
-- [ ] es · kelsey piper / tyson-vegan-vegetarian-lab-meat-climate-change-animals.txt · 19vnVNCSOg4rzOsfWXJTl-BS2BWRsxrZo · 173 KB · txt
-- [ ] es · kelsey piper / vegan-vegetarian-clean-meat-cultured-plant-based.txt · 10RYaZUJ1592b-0kaQ-SZwstfgTBiplMD · 173 KB · txt
-- [ ] es · kelsey piper / vaccine-malaria-research-trials-volunteers.txt · 1serIQqIXCAP3m-9GOXKTRMkk5v4QAxHF · 174 KB · txt
-- [ ] es · kelsey piper / global-extreme-poverty-getting-worse-hunger-death-covid-19.txt · 1PJCxX4vLk107PE7OnB0XDptUIxJuzgWC · 174 KB · txt
-- [ ] es · kelsey piper / zika-dengue-yellow-fever-mosquitos-climate-change.txt · 1RYJ3-8iOU-cycwaoPUq4TpCzsLw6Y0i_ · 174 KB · txt
-- [ ] es · kelsey piper / 2018-year-in-review-for-animals.txt · 17pnhWpanqnsLT8HBIN4NFHQ3K1NWQoSl · 174 KB · txt
-- [ ] es · kelsey piper / google-ai-ethics-board-letter-acquisti-kay-coles-james.txt · 1miPjmY5E6vuguoO16rMkmykFdbi5YwVR · 174 KB · txt
-- [ ] es · kelsey piper / animal-rights-philosopher-peter-singer-why-vegan-book.txt · 1TbDAbhKvApidJa-HLZ-eo-zJYtEqHKhJ · 174 KB · txt
-- [ ] es · kelsey piper / near-earth-asteroid-tracking.txt · 1gqp6R_5eUb3oT7sF8p_zgjraWCg_e3el · 174 KB · txt
-- [ ] es · kelsey piper / fda-usda-lab-grown-meat-cell-based-vegan-vegetarian.txt · 13RIdwDuED5IuHkZN9Oo6s3y0Hrg2bV0j · 174 KB · txt
-- [ ] es · kelsey piper / sackler-opioids-purdue-museums-donation.txt · 1Ausia7dpzQz_RwCT3sMSVa0mzvQHxonG · 174 KB · txt
-- [ ] es · kelsey piper / amazon-bezos-wildfires-donation-backlash.txt · 10-EzUJVoRxxFzFS5tC5kX0MTGgX1-apM · 174 KB · txt
-- [ ] es · kelsey piper / elizabeth-warren-ban-nuclear-weapons-no-first-use.txt · 1hD8fMvJTYTjydd350gGTgfjz5taMQO2E · 174 KB · txt
-- [ ] es · kelsey piper / poverty-charity-randomized-controlled-trial-evidence-action.txt · 16Pmef-OSQvLrDqpdYX2NHzayRtVQ5Jhi · 174 KB · txt
-- [ ] es · kelsey piper / nuclear-war-polling-americans-support-civilian-deaths.txt · 1HMW7oD-mlEmq5sUHVWQfIe-eXCRqT2T- · 174 KB · txt
-- [ ] es · kelsey piper / alaska-measure-2-ranked-choice-voting-results.txt · 1y8ghNsMnRVshE8v94bMfxynmE3xRVZNr · 174 KB · txt
-- [ ] es · kelsey piper / beyond-meat-ipo-vegan-burger.txt · 1YTlP--5WoNg69N0nu0UOvM8u36Yts7pG · 174 KB · txt
-- [ ] es · kelsey piper / california-florida-voters-animal-welfare-election-day.txt · 1e4iYC2ri723ADyBRvo1loedw2nGTEQ4p · 175 KB · txt
-- [ ] es · kelsey piper / self-driving-cars-philosophy-safety-trolley-problem-mit.txt · 1dD4IaKbR1v51AlBECBKcy-4wHfJSlsbF · 175 KB · txt
-- [ ] es · kelsey piper / wild-polio-eradicated-africa-who.txt · 1x3UlXDNSLSFTpt-Wm0Wop5jyzbUyHTBR · 175 KB · txt
-- [ ] es · kelsey piper / study-head-start-child-poverty.txt · 11OHMqMdPAzyBokakISiaTSk6auVA8vmi · 175 KB · txt
-- [ ] es · kelsey piper / stimulus-eligibility-checks-economic-impact-payments-homeless-access.txt · 1JoMlkudtDrLwvKXOziWXo3DXmSffNiFP · 175 KB · txt
-- [ ] es · kelsey piper / infant-mortality-brazil-election-fraud.txt · 1bAT8SY_NSPhVDIIPzsvFuaPkrZ_iwyTW · 175 KB · txt
-- [ ] es · kelsey piper / when-is-giving-tuesday.txt · 1KR2g6HfigYKBrQ6mZfllZrOCxjGCLFTR · 176 KB · txt
-- [ ] es · kelsey piper / chickens-factory-farming-animal-cruelty-welfare.txt · 1GDOXQVo7fvK4Wu20UCeLiJDDiNe0GJKu · 176 KB · txt
-- [ ] es · kelsey piper / giving-tuesday-best-animal-charity.txt · 1NmdYRMAIaYaZEVO1HrQ0RQFbwUXrBnuP · 177 KB · txt
-- [ ] es · kelsey piper / coronavirus-social-distancing-flatten-curve-new-york.txt · 1eFlMldFfEVtYwSSxwkIDBuIdE_bQgckc · 177 KB · txt
-- [ ] es · kelsey piper / covid-vaccines-pfizer-moderna-johnson-astrazeneca-efficacy-deaths.txt · 1H4sm8_y1KY-s4FHOvwE6eJiM-OVJDxpQ · 177 KB · txt
-- [ ] es · kelsey piper / jeff-bezos-amazon-philanthropy-gift-2-billion.txt · 1AO0szEvrHSwDh5_A7gL3pHZvFh0l4iNp · 177 KB · txt
-- [ ] es · kelsey piper / end-animal-farming-vegetarian-vegan-meat-alternatives-jacy-reese.txt · 1RwtJn43eyipuzhLOXYA3DPih7IDLZgDD · 177 KB · txt
-- [ ] es · kelsey piper / arnold-foundation-corporation-nonprofit-charity.txt · 15FBafn71xCGB2sAcU4CeoC-LdvH2Xoje · 177 KB · txt
-- [ ] es · kelsey piper / artificial-intelligence-open-ai-natural-language-processing.txt · 14dTlPQJpvO42Hq1PNTtyd_YYlrLr5wqE · 177 KB · txt
-- [ ] es · kelsey piper / eu-veggie-burger-label-ban.txt · 1LGrBJ0PEMKXElgqr7EF1lDqkBfCnO_c2 · 177 KB · txt
-- [ ] es · kelsey piper / extinction-risks-humanity-asteroids-supervolcanos-gamma-rays.txt · 1aybEBxCeuU4l38kq_41f_U5a-rms4sq6 · 177 KB · txt
-- [ ] es · kelsey piper / overhead-charities-effectiveness-donations-giving-tuesday.txt · 1BN9YCfrgP6xHk6sEzlPlm4h5k8SpOJ2I · 178 KB · txt
-- [ ] es · kelsey piper / midterm-elections-vote-fargo-approval-voting-ranked-choice.txt · 1RYEo925PiwWBsjxQ9FF7YWM0YTvoXW4d · 178 KB · txt
-- [ ] es · kelsey piper / california-coronavirus-vaccine-availability-moderna-pfizer.txt · 1cQTeygY9Z0rH7vMx45bCvrlbcpXuqZv7 · 178 KB · txt
-- [ ] es · kelsey piper / ai-machine-learning-enhance-button.txt · 1oAQpN8auMX7QYU1wWwyDKiQJ6vHsKI6x · 178 KB · txt
-- [ ] es · kelsey piper / silicon-valley-sam-altman-yc-climate-change-carbon-moonshot.txt · 1UJkjD4MU5Q4Gukdm4_bvBmnJyhuLaOv6 · 178 KB · txt
-- [ ] es · kelsey piper / global-poor-skills-training-world-bank.txt · 13vOXltxPiQOH0kSnoAtTe6kKVEhUj_f1 · 178 KB · txt
-- [ ] es · kelsey piper / beyond-impossible-plant-based-meat-factory-farming.txt · 1fVWCI4pkbwHf2zc9DGlFckUWEqpzNI_j · 179 KB · txt
-- [ ] es · kelsey piper / lottery-megamillions-powerball-win-charity-donate-private-foundation.txt · 1Ga0IcCCNbp2StkbUNTMwDfMajd2vPr6f · 179 KB · txt
-- [ ] es · kelsey piper / vegan-vegetarian-animal-welfare-corporate-advocacy.txt · 1HnsUgdvYJjSQE8E-Monj9mW6NA_jJ_Cg · 179 KB · txt
-- [ ] es · kelsey piper / cern-large-hadron-collider-future-circular-collider-physics.txt · 1EvFd-6TwSqISKhYYp6nXJYyhYtadDmRS · 180 KB · txt
-- [ ] es · kelsey piper / elon-musk-charity-donations-richest-person.txt · 1mn1Xo48XWEInydkKAXMurJkBnYYRtjfS · 181 KB · txt
-- [ ] es · kelsey piper / trump-coronavirus-speech-oval-office-travel-ban.txt · 1j2zqZM7pEnQsJxR7TqjRoGfAoUxm4jFP · 181 KB · txt
-- [ ] es · kelsey piper / 2020-vaccines-biotech-research-preparedness-silver-linings.txt · 1xYPCBqHnyi_E89BV2xJbe_QWe_x3cyl1 · 181 KB · txt
-- [ ] es · kelsey piper / coronavirus-lockdowns-developing-world.txt · 1Bo_J4rDojNGQEY0AT8x1U5NAtbUyDL6N · 181 KB · txt
-- [ ] es · kelsey piper / california-ballot-initiative-proposition-direct-democracy.txt · 1gpzQlPjxSvMWnMbMHUG6Y7fue6aOlUIa · 182 KB · txt
-- [ ] es · kelsey piper / mit-media-lab-joi-ito-epstein.txt · 1aTUsf_CXxE4PTwNdvaO4nV8lYbGaGaV4 · 182 KB · txt
-- [ ] es · kelsey piper / presymptomatic-coronavirus-spread-symptoms.txt · 1U4QFLdP883Kf3Vd4iVky0wdHNje2B-nZ · 182 KB · txt
-- [ ] es · kelsey piper / peter-singer-life-you-can-save-effective-altruism.txt · 1DgdFu8yRhDhd6Xl8eymBbO0vLe_OolZP · 182 KB · txt
-- [ ] es · kelsey piper / science-funding-grant-lotteries-research.txt · 1ZAbdzlU7Z6ni5WlTZzb54dZWzi2UBQr1 · 182 KB · txt
-- [ ] es · kelsey piper / improve-schools-invest-in-teachers.txt · 1kfJDcBztVEjj1aaYkql4JtvxuHgNcYP4 · 183 KB · txt
-- [ ] es · kelsey piper / peter-thiel-ai-arms-race-china.txt · 1KlIdr2PK_Dv-cuczM6gTaKaFFMFLdHA9 · 183 KB · txt
-- [ ] es · kelsey piper / biologists-are-trying-to-make-bird-flu-easier-to-spread-can-we-not.txt · 17jAmrUh3QVEXMuSIAsIq5Zc64i0cfewG · 183 KB · txt
-- [ ] es · kelsey piper / gates-buffett-giving-pledge-billionaire-philanthropy.txt · 1cUHE31QCA7-0MyKOnB_6pJeRvf-ostVX · 185 KB · txt
-- [ ] es · kelsey piper / nick-bostrom-vulnerable-world-global-catastrophic-risks.txt · 1SEUTewgk2wjMemZwWpNkozczoMDXFnnc · 186 KB · txt
-- [ ] es · kelsey piper / louisiana-veggie-burger-ban-tofurky-lawsuit.txt · 1tfgUk_0X31gVr5pK-Op52CEkxYYXC35D · 186 KB · txt
-- [ ] es · kelsey piper / ai-artificial-intelligence-google-deepmind-starcraft-game.txt · 1DNxdDzFYf1kTc3P5WhILnVrIlg4iyoVJ · 186 KB · txt
-- [ ] es · kelsey piper / matt-yglesias-one-billion-americans.txt · 1LmSOrQtBGlH1QA3NCsGBTdpkUQoc1eOk · 186 KB · txt
-- [ ] es · kelsey piper / coronavirus-fast-grants-tyler-cowen-patrick-collison.txt · 1b5NZI-uj_Cqe0wZwthAbEUm4YwKUQUge · 186 KB · txt
-- [ ] es · kelsey piper / aliens-oumuamua-fast-radio-bursts-space.txt · 1YNEMJP9NTtmDIfA8rzcimXielpVzR0ha · 187 KB · txt
-- [ ] es · kelsey piper / kenya-mobile-banking-unbanked-cellphone-money.txt · 1DqFCpgN-dbfu7ck2NXt-3qg0jj7GIOhA · 188 KB · txt
-- [ ] es · kelsey piper / openai-greg-brockman-ilya-sutskever.txt · 1JbawqB6V4tif4-2UEmkqJp3JwPI8MCo1 · 188 KB · txt
-- [ ] es · kelsey piper / covid-vaccine-pfizer-moderna-dosing-science-delays.txt · 1qE3xGPAQJEhdJekwkSEGbV6mWAj7ClrG · 189 KB · txt
-- [ ] es · kelsey piper / coronavirus-lockdowns-stay-home-new-cases.txt · 1PXYi84h1SS5l419YTn2ydD3O8lPQQXXX · 190 KB · txt
-- [ ] es · kelsey piper / ag-gag-laws-factory-farms-explained.txt · 1iYVgdyNUiFT6hatYS0F8hyUoYIfNkIMh · 191 KB · txt
-- [ ] es · kelsey piper / possible-minds-architects-intelligence-ai-experts.txt · 1qtGl1Z9_w46hk7o19TU-QD5G1mKUY_gr · 191 KB · txt
-- [ ] es · kelsey piper / early-childhood-education-doesnt-teach-kids-fund-it.txt · 1rQtc2lbd38VNcBII8qy8_n4FT374RRNC · 191 KB · txt
-- [ ] es · kelsey piper / deadly-pathogens-escape-lab-smallpox-bird-flu.txt · 1ypssUxE3q5S3HaCbQVrEwoB5pleN1p2c · 192 KB · txt
-- [ ] es · kelsey piper / live-results-ballot-initiatives-democracy-reform.txt · 1ZcdHBp8eQvlhxBNQlYWpCRw19M_ytZ8j · 193 KB · txt
-- [ ] es · kelsey piper / science-replication-crisis-peer-review-statistics.txt · 1UtBVdCWImiECJn-HtLL0a1r9S4RwWXGq · 193 KB · txt
-- [ ] es · kelsey piper / killer-robots-lethal-autonomous-weapons-ai-war.txt · 1EJUt6owMauuLXYUQ6UsKWrYEDkI1_TVx · 194 KB · txt
-- [ ] es · kelsey piper / nobel-prize-economics-banerjee-duflo-kremer-rcts.txt · 1jS2AMKMP07QvGLykgUmIJP9jhG2iaEgK · 194 KB · txt
-- [ ] es · kelsey piper / 2019-predictions-forecast-democratic-nominee-brexit.txt · 1xqVC1fo-jOHsEzMqhkwdDhEN4nTlrJje · 194 KB · txt
-- [ ] es · kelsey piper / trump-coronavirus-superspreader.txt · 1zubnewx0OYxXN2EGmGPML9KWrPHOlw8s · 195 KB · txt
-- [ ] es · kelsey piper / california-coronavirus-cases-lockdown.txt · 1ElJ4OIOz3LIvc_wx82yBYHk2IBDbyPkW · 197 KB · txt
-- [ ] es · kelsey piper / why-some-labs-work-on-making-viruses-deadlier-and-why-they-should-stop.txt · 1vex1Di5JSZXCq1fQ7cqH9nsPQQesbsnl · 197 KB · txt
-- [ ] es · kelsey piper / covid-19-black-death-plagues-in-history.txt · 1dcqSo15X2uNNrQ8F9bt2QQFwJOk-xozn · 199 KB · txt
-- [ ] es · kelsey piper / billionaire-philanthropy-reproductive-health-care-politics.txt · 1S0IGIZL24irnA0WQwwIoDwiTGovxQp8F · 199 KB · txt
-- [ ] es · kelsey piper / climate-change-human-civilization-existential-risk.txt · 1BsqHIFSZC5I3VQTnf2wX6DgciF_JN1Ik · 200 KB · txt
-- [ ] es · kelsey piper / coronavirus-wuhan-panic-pandemic-outbreak.txt · 1pvRPTMHW-3SyFIpBLJV_ntl7L_G31mTV · 200 KB · txt
+- [x] es · Slate Star Codex and ACX / 2014-01-08-links-for-january-.txt · 1tOqDV2mpY-TTsuqj7dAudVV1LYEbfP8Q · 89 KB · txt · es done 2026-11-14 (13/13 batches, `Español/posts/2014-01-08-links-for-january-.txt`)
+- [x] es · Slate Star Codex and ACX / 2014-01-05-marijuana-much-more-than-you-wanted-to-know-.txt · 1zmZqeThs1pr32z4ifE7Y5vjcnTNeh-V0 · 94 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/2014-01-05-marijuana-much-more-than-you-wanted-to-know-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-06-09-all-debates-are-bravery-debates-.txt · 1XfwWKt4-Qi0Tl0jnDYqIdDnwmcWmCgiN · 96 KB · txt · es done 2026-11-14 (13/13 batches, `Español/posts/2013-06-09-all-debates-are-bravery-debates-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-09-24-prediction-is-very-difficult-especially-of-the-past-.txt · 1jMxIX8idzVfiWJy0wmb4XgWy_ugpDCMk · 97 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/2013-09-24-prediction-is-very-difficult-especially-of-the-past-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-05-30-fetal-attraction-abortion-and-the-principle-of-charity-.txt · 11LxDGPWyyPVYh3Pna07fKQzzfQXFOEjN · 117 KB · txt · es done 2026-11-14 (17/17 batches, `Español/posts/2013-05-30-fetal-attraction-abortion-and-the-principle-of-charity-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-08-06-on-first-looking-into-chapmans-pop-bayesianism-.txt · 1lwTJI8GToz8YTFvgpiLvR6u0sNoC3zAa · 120 KB · txt · es done 2026-11-14 (17/17 batches, `Español/posts/2013-08-06-on-first-looking-into-chapmans-pop-bayesianism-.txt`)
+- [x] es · Slate Star Codex and ACX / 2013-06-30-the-lottery-of-fascinations-.txt · 1h4eKz5oa93S9XWnvC5hgq9yapXNLZFvb · 124 KB · txt · es done 2026-11-14 (17/17 batches, `Español/posts/2013-06-30-the-lottery-of-fascinations-.txt`)
+- [x] es · kelsey piper / movement-capture-civil-rights-philanthropy-funding.txt · 1WDsUAEf0Bvk_6Ty9xfqIOOAhaurvBEic · 135 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/movement-capture-civil-rights-philanthropy-funding.txt`)
+- [x] es · kelsey piper / jeff-bezos-elon-musk-colonizing-mars-moon-space-blue-origin-spacex.txt · 1yIBfYhxI-lPW0_NNFgXh0BxmwjNpeL-o · 145 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/jeff-bezos-elon-musk-colonizing-mars-moon-space-blue-origin-spacex.txt`)
+- [x] es · kelsey piper / florida-beaches-reopening-coronavirus-social-distancing.txt · 1g3Wc55m3DInc_5paeWCCxykJi55PeiDp · 145 KB · txt · es done 2026-11-14 (19/19 batches, `Español/posts/florida-beaches-reopening-coronavirus-social-distancing.txt`)
+- [x] es · kelsey piper / coronavirus-forecasting-models-predictions.txt · 19c0amP6EosAioInEI8wuQM6DrAPzyBL_ · 155 KB · txt · es done 2026-11-16 (20/20 batches, `Español/posts/coronavirus-forecasting-models-predictions.txt`)
+- [x] es · kelsey piper / andrew-cuomo-has-a-plan-to-start-reopening-new-york-eventually.txt · 1Opi3HJXfFH4NEEk-7ZByfIYalyRlfbiQ · 157 KB · txt · es done 2026-11-15 (21/21 batches, `Español/posts/andrew-cuomo-has-a-plan-to-start-reopening-new-york-eventually.txt`)
+- [x] es · kelsey piper / ai-artificial-intelligence-humanity-threat.txt · 175GfgrnblUjV4N2-1zy2016mKQDtMjnq · 159 KB · txt · es done 2026-11-15 (22/22 batches, `Español/posts/ai-artificial-intelligence-humanity-threat.txt`)
+- [x] es · kelsey piper / doomsday-clock-2019-two-minutes-from-midnight.txt · 1jkghGeG13nZG8ftdUfsBtNvErV7IcAcR · 159 KB · txt · es done 2026-11-15 (22/22 batches, `Español/posts/doomsday-clock-2019-two-minutes-from-midnight.txt`)
+- [x] es · kelsey piper / 10-year-challenge-global-poverty-good-news.txt · 1aIszA4qnd6xLVW7AH1uCHt87v4seDuCu · 159 KB · txt · es done 2026-11-15 (21/21 batches, `Español/posts/10-year-challenge-global-poverty-good-news.txt`)
+- [x] es · kelsey piper / child-mortality-global-poverty-literacy-good-news.txt · 1c_cuEQz7g1n9DUMaqHiL8JR-Gb_dAUJc · 159 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/child-mortality-global-poverty-literacy-good-news.txt`)
+- [x] es · kelsey piper / bill-gates-stanford-ai-like-nuclear-weapons.txt · 1mMmj-NhVYKhpVT4f1MALNx4ugsr0HQpd · 160 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/bill-gates-stanford-ai-like-nuclear-weapons.txt`)
+- [x] es · kelsey piper / dennys-beyond-burgers-meatless-meat-vegan.txt · 15knXkRVTjiBkesFSiy-W3WPOl7YdYCQ- · 160 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/dennys-beyond-burgers-meatless-meat-vegan.txt`)
+- [x] es · kelsey piper / washington-jay-inslee-hens-animal-cruelty.txt · 19xhaNQ086umr7XIjf4JDRpntL5vBeDMc · 160 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/washington-jay-inslee-hens-animal-cruelty.txt`)
+- [x] es · kelsey piper / dog-cat-meat-illegal-farm-bill-animal-cruelty.txt · 1tL_XXo4p6lKAhKHCUdiZYVKcz4u_o97K · 161 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/dog-cat-meat-illegal-farm-bill-animal-cruelty.txt`)
+- [x] es · kelsey piper / quebec-figured-out-a-simple-way-to-get-people-to-donate-more-to-charity.txt · 17fpkiek304sQszvPHa8WSwPoSas6b9Lp · 161 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/quebec-figured-out-a-simple-way-to-get-people-to-donate-more-to-charity.txt`)
+- [x] es · kelsey piper / india-man-suing-parents-giving-birth-antinatalism-raphael-samuel.txt · 1r1PWsw1YGhck6hanc2T2gj6QMqKRUn_S · 161 KB · txt · es done 2026-11-15 (22/22 batches, `Español/posts/india-man-suing-parents-giving-birth-antinatalism-raphael-samuel.txt`)
+- [x] es · kelsey piper / air-pollution-dust-nber-study-child-deaths.txt · 1BQiRhwtDtU-3z00Fk6JbO8Q-2ZpL3IDW · 161 KB · txt · es done 2026-11-16 (23/23 batches, `Español/posts/air-pollution-dust-nber-study-child-deaths.txt`)
+- [x] es · kelsey piper / warning-people-off-tainted-drinking-water-may-have-killed-children.txt · 108G7pqW9ioifD399IXCE0qE7AQcwbmk9 · 162 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/warning-people-off-tainted-drinking-water-may-have-killed-children.txt`)
+- [x] es · kelsey piper / impossible-foods-beyond-meat-sodexo-aramark-meatless.txt · 1GyJikiQEfMPJNMts4XWHIoEZx_QSsyj9 · 162 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/impossible-foods-beyond-meat-sodexo-aramark-meatless.txt`)
+- [x] es · kelsey piper / publication-bias-economics-journal.txt · 1FAQrnmaXoZ4T_hwlnNpicM_ZD_Qvv05H · 162 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/publication-bias-economics-journal.txt`)
+- [x] es · kelsey piper / marriott-cage-free-eggs-vegan-protesters-animal-welfare.txt · 1n4ESm2YQ1pnSiu8rM8cbhZGRVM2--5y5 · 162 KB · txt · es done 2026-11-15 (22/22 batches, `Español/posts/marriott-cage-free-eggs-vegan-protesters-animal-welfare.txt`)
+- [x] es · kelsey piper / biological-weapons-xrisks-future-of-life-institute.txt · 1xhk2QSsxB5EcdeJc9LMXHgHmdou_kcjX · 162 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/biological-weapons-xrisks-future-of-life-institute.txt`)
+- [x] es · kelsey piper / chickens-died-hurricane-florence-factory-farms.txt · 1jOSfDHy681-934gG6zCvTtpPtyXV1lP2 · 162 KB · txt · es done 2026-11-15 (22/22 batches, `Español/posts/chickens-died-hurricane-florence-factory-farms.txt`)
+- [x] es · kelsey piper / global-catastrophic-risks-national-policy.txt · 1gV5H-I5n-VFDZH2xK0DdPf6emBeRi022 · 163 KB · txt · es done 2026-11-15 (23/23 batches, `Español/posts/global-catastrophic-risks-national-policy.txt`)
+- [x] es · kelsey piper / jerry-brown-nuclear-war-doomsday-clock-climate-change-existential-risk.txt · 10H8-1HFSMtq9NhStIVNTvC9CvDTf8jX6 · 163 KB · txt · es done 2026-11-16 (2/2 batches, `Español/posts/jerry-brown-nuclear-war-doomsday-clock-climate-change-existential-risk.txt`)
+- [x] es · kelsey piper / usaid-predict-pandemic-preparedness.txt · 1cI4CYMRwJUN2OfLpidqlc7kjCnIupCPm · 164 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/usaid-predict-pandemic-preparedness.txt`)
+- [x] es · kelsey piper / covid-19-poverty-hunger-developing-nations.txt · 1siK0g_yfKcZ0QqXCmz4mhox26zMmPP8J · 164 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/covid-19-poverty-hunger-developing-nations.txt`)
+- [x] es · kelsey piper / ai-turing-award-neural-networks.txt · 1ZwV_stOttIKqH49pY1Ne_87iyCNMOi4A · 165 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/ai-turing-award-neural-networks.txt`)
+- [x] es · kelsey piper / dennys-beyond-meat-plant-based-vegan-climate-animals.txt · 1r4W68g0frPZvzkhOhLk6fSCs5A-uL0GI · 165 KB · txt · es done 2026-11-16 (2/2 batches, `Español/posts/dennys-beyond-meat-plant-based-vegan-climate-animals.txt`)
+- [x] es · kelsey piper / basic-income-kenya-weather-covid-19-crisis.txt · 1c7TNQU2jqXDWhf9Vdm4zJ1I4SDwAdSQ8 · 165 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/basic-income-kenya-weather-covid-19-crisis.txt`)
+- [x] es · kelsey piper / philanthropy-charity-case-for-bandaid.txt · 1TOdXjUtQEdN-M9VP5pacPmUyyQxz7ZBZ · 166 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/philanthropy-charity-case-for-bandaid.txt`)
+- [x] es · kelsey piper / cory-booker-donations-charity.txt · 1rUZmQA2tVBh5oVDpaD34NwEgn6c88Tvr · 166 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/cory-booker-donations-charity.txt`)
+- [x] es · kelsey piper / google-cancels-ai-ethics-board.txt · 1XW0_PmkZSjWCmJrxLO_cDV4_HEunVp39 · 166 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/google-cancels-ai-ethics-board.txt`)
+- [x] es · kelsey piper / novocaine-shortage-pain-animal-cruelty-welfare.txt · 1eR9ffnGvjSQtuTtQjOvSiCAd3_jknwyQ · 167 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/novocaine-shortage-pain-animal-cruelty-welfare.txt`)
+- [x] es · kelsey piper / elon-musk-artificial-intelligence-google-deepmind-openai.txt · 11nOgzZ253G8QI8f7AO-ALv0KufFgjixC · 167 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/elon-musk-artificial-intelligence-google-deepmind-openai.txt`)
+- [x] es · kelsey piper / california-factory-farming-animal-welfare-foie-gras-ban.txt · 1T0nNMLleXm530CKEpUdFWnPobtW1ellB · 167 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/california-factory-farming-animal-welfare-foie-gras-ban.txt`)
+- [x] es · kelsey piper / robot-rubiks-cube-one-handed.txt · 1ItxYhG05jk7n7GKv88BI-l47w3CmjFaw · 167 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/robot-rubiks-cube-one-handed.txt`)
+- [x] es · kelsey piper / nuclear-winter-famine-apocalypse-allfed.txt · 1ibA0yMZ2QC9J8Ii8YJDqtqZpTNNsFxA2 · 167 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/nuclear-winter-famine-apocalypse-allfed.txt`)
+- [x] es · kelsey piper / bill-gates-wealth-tax-new-years-philanthropy.txt · 1pX2j6T7MuoYxWaLprHw4-n42RJtQ7pda · 167 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/bill-gates-wealth-tax-new-years-philanthropy.txt`)
+- [x] es · kelsey piper / ai-brain-protein-folding-google-deepmind.txt · 1RdV4yfu1EGyBux8H9hEngoTFFDj64Uno · 167 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/ai-brain-protein-folding-google-deepmind.txt`)
+- [x] es · kelsey piper / billionaires-charity-aid-kumar.txt · 1GpNhXS6btkq9QMMAFMk2Y2pOt3eoac0u · 167 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/billionaires-charity-aid-kumar.txt`)
+- [x] es · kelsey piper / midterms-amendment-13-proposition-12-california-florida-animal-welfare.txt · 1mwa0fAH80pwqEVzt1ox7dD7dC2NQlIQ2 · 167 KB · txt · es done 2026-11-16 (2/2 batches, `Español/posts/midterms-amendment-13-proposition-12-california-florida-animal-welfare.txt`)
+- [x] es · kelsey piper / cdc-vaccine-guidelines-masks-distancing-covid.txt · 1YXR82PM29CP3R9Wl9QEKekxDuKOnvHl5 · 168 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/cdc-vaccine-guidelines-masks-distancing-covid.txt`)
+- [x] es · kelsey piper / michael-bloomberg-not-running-president-philanthropy-billionaire.txt · 12a4-6n1FDt_jCOBfPDz6jajU8DFP9Bqw · 168 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/michael-bloomberg-not-running-president-philanthropy-billionaire.txt`)
+- [x] es · kelsey piper / ai-aristo-science-test-allen-institute.txt · 1rjXQW9Cb4_-gZ-ENB8ch0VELtJI2HN8W · 168 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/ai-aristo-science-test-allen-institute.txt`)
+- [x] es · kelsey piper / malaria-vaccine-malawi-pilot-program.txt · 1vUXN0filY1XwzClPLmErbRBK1NxcuSS5 · 168 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/malaria-vaccine-malawi-pilot-program.txt`)
+- [x] es · kelsey piper / mcdonalds-beyond-meat-impossible-foods-meatless-burgers.txt · 1xfmFL7RSUBGloIwX_vkpy5xfbpCzzxRh · 168 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/mcdonalds-beyond-meat-impossible-foods-meatless-burgers.txt`)
+- [x] es · kelsey piper / study-losing-sleep-might-make-worse-citizens.txt · 1D9P4QcLK32MIBdJqKr-kVl3vhdwPDKXX · 168 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/study-losing-sleep-might-make-worse-citizens.txt`)
+- [x] es · kelsey piper / octopus-factory-farms.txt · 1NE0tMRWgd5CXINsc00NNh3ZShivpfyKU · 168 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/octopus-factory-farms.txt`)
+- [x] es · kelsey piper / cash-benchmarking-usaid-global-poverty.txt · 1I10yEOmGREZjgu19wf8g7tkNKuXiKrjH · 168 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/cash-benchmarking-usaid-global-poverty.txt`)
+- [x] es · kelsey piper / charity-navigator-impact-matters-nonprofit.txt · 1Y7cyAijVm2mcmnjdgbkO6eUrdNWab0Of · 168 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/charity-navigator-impact-matters-nonprofit.txt`)
+- [x] es · kelsey piper / soros-koch-end-interventionist-wars-military.txt · 1TMXgSf2PIgvtGsy7_pKQBcEgGZRUqzxN · 169 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/soros-koch-end-interventionist-wars-military.txt`)
+- [x] es · kelsey piper / donations-deciding-when-give.txt · 1WwQa5dEQXXqmG5-phF67TsdJiRHRp-Ji · 169 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/donations-deciding-when-give.txt`)
+- [x] es · kelsey piper / giving-tuesday-charity-recurring-donation.txt · 1xSAl7-Wf5LpMBBRCfehnZTmWFkWOjpkS · 169 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/giving-tuesday-charity-recurring-donation.txt`)
+- [x] es · kelsey piper / bednets-tools-fight-mosquitoes-malaria-myths-fishing.txt · 13nvLMbo2muUrwZF5r6Kr5T_Kf5_sHzUC · 169 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/bednets-tools-fight-mosquitoes-malaria-myths-fishing.txt`)
+- [x] es · kelsey piper / malaria-pregnancy-loss-miscarriage-stillbirth.txt · 1QqKXKKGEHNdFKKY-33NhQZLXnErekufe · 170 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/malaria-pregnancy-loss-miscarriage-stillbirth.txt`)
+- [x] es · kelsey piper / forecasting-tetlock-prediction-markets-betting.txt · 1k2X74m_YU68CVkiw9aShqDc70jW7YPdw · 170 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/forecasting-tetlock-prediction-markets-betting.txt`)
+- [x] es · kelsey piper / microloans-microcredit-poverty-us-global.txt · 1cXCnqQv3bMl9vZ4TEsfXplrvRRVzIzK9 · 170 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/microloans-microcredit-poverty-us-global.txt`)
+- [x] es · kelsey piper / fhi-govai-ai-safety-american-public-worried-ai-catastrophe.txt · 1Katbqhz-oT2YWrgmRaSX7zrNwg6-nvF9 · 170 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/fhi-govai-ai-safety-american-public-worried-ai-catastrophe.txt`)
+- [x] es · kelsey piper / bill-gates-foundation-reddit-ama-billionaire-taxes.txt · 1Ypz3wILSMJraT9wdmPcUGcXzV4JqnUW5 · 170 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/bill-gates-foundation-reddit-ama-billionaire-taxes.txt`)
+- [x] es · kelsey piper / chicken-beef-factory-farming-plant-based-meats.txt · 1QVKCc1A_r1nGVDQNqHHLKJDaHhkuPe1p · 170 KB · txt · es done 2026-11-16 (2/2 batches, `Español/posts/chicken-beef-factory-farming-plant-based-meats.txt`)
+- [x] es · kelsey piper / lab-grown-chicken-meat-singapore-bioreactor-approve.txt · 1wWV279AS3tpv3Nb8qRNIu-novKi_FxhH · 170 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/lab-grown-chicken-meat-singapore-bioreactor-approve.txt`)
+- [x] es · kelsey piper / human-history-in-one-chart-industrial-revolution.txt · 144EJac3M17nBbUc98IIU7VJ4zBi6bL_h · 170 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/human-history-in-one-chart-industrial-revolution.txt`)
+- [x] es · kelsey piper / global-health-poverty-development-scaling-economics-research-yrise-yale.txt · 14ZVJ3ZMhzrdJvp4nIg8dPnjlzUHOCvkd · 170 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/global-health-poverty-development-scaling-economics-research-yrise-yale.txt`)
+- [x] es · kelsey piper / climate-change-extinction-nuclear-war-ai-existential-risk-doomsday-clock.txt · 1KFcTr7voJca4NV5vHpDRCBOFIZXnYVBX · 171 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/climate-change-extinction-nuclear-war-ai-existential-risk-doomsday-clock.txt`)
+- [x] es · kelsey piper / larry-summers-ford-wealth-tax-billionaire-philanthropy.txt · 1zxsxOZbGdv7PtrrFgzja_zM_L1JEsWjb · 171 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/larry-summers-ford-wealth-tax-billionaire-philanthropy.txt`)
+- [x] es · kelsey piper / universal-basic-income-ubi-nber-study.txt · 14D1y9k1p_JEnM_gwm8SCEdS5RRU8bGez · 171 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/universal-basic-income-ubi-nber-study.txt`)
+- [x] es · kelsey piper / beyond-meat-ipo-vegan-sustainable-food.txt · 1mgIrYNAMLIv40gG-WoTGstafqxjupdce · 171 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/beyond-meat-ipo-vegan-sustainable-food.txt`)
+- [x] es · kelsey piper / voting-age-youth-rights-kids-vote.txt · 1hVfDQVX2pzo35nS6b7iJh3R22ol5VDou · 171 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/voting-age-youth-rights-kids-vote.txt`)
+- [x] es · kelsey piper / impact-investing-socially-responsible-sri-report.txt · 1L7K4Qt6K8zBE6vup6l-RZw9K_yKHfUbX · 171 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/impact-investing-socially-responsible-sri-report.txt`)
+- [x] es · kelsey piper / coronavirus-modeling-us-deaths-ihme-pandemic.txt · 1zgmmiHiJ9QC0RzSlNc6W6VrTRSrBLcwm · 171 KB · txt · es done 2026-11-16 (4/4 batches, `Español/posts/coronavirus-modeling-us-deaths-ihme-pandemic.txt`)
+- [x] es · kelsey piper / mississippi-veggie-burgers-illegal-meatless-meat.txt · 1U7Xg20mLv4p7jYzLJ2t2P6pgfjsDl-oM · 171 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/mississippi-veggie-burgers-illegal-meatless-meat.txt`)
+- [x] es · kelsey piper / kansas-animal-abuse-law-unconstitutional-factory-farming.txt · 1YLT14p-APh3UIwQTAEOwNn4Wgyfr-5I8 · 172 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/kansas-animal-abuse-law-unconstitutional-factory-farming.txt`)
+- [x] es · kelsey piper / gates-donations-charity-billionaire-philanthropy.txt · 1FiZ3sDxn86IlNs6X8GpUP5rjhK6cOVuE · 172 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/gates-donations-charity-billionaire-philanthropy.txt`)
+- [x] es · kelsey piper / open-ai-dota-triumph-og.txt · 1WOBGuYhZniayOKzjYQS2hzj69EgUlaJ5 · 172 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/open-ai-dota-triumph-og.txt`)
+- [x] es · kelsey piper / eggless-eggs-just-vegan-plant-based-protein.txt · 1dIuiuzYxdo-jn8dmmP9jI5gb4MqyA3y9 · 172 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/eggless-eggs-just-vegan-plant-based-protein.txt`)
+- [x] es · kelsey piper / massachusetts-question-2-ranked-choice-voting-results.txt · 1J4XgQEBb7h-SReZkhTfzyQ5Wuc3gsvzC · 172 KB · txt · es done 2026-11-16 (2/2 batches, `Español/posts/massachusetts-question-2-ranked-choice-voting-results.txt`)
+- [x] es · kelsey piper / trump-administrations-slaughterhouse-rules-usda-pigs.txt · 1GeA5akplH0t1SZjLHTsI0PWx7tzettvJ · 172 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/trump-administrations-slaughterhouse-rules-usda-pigs.txt`)
+- [x] es · kelsey piper / impossible-foods-burger-plant-based-meat.txt · 1QRZh0T2OWNvg_CGL0PE9-BRJ1-jsYiin · 173 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/impossible-foods-burger-plant-based-meat.txt`)
+- [x] es · kelsey piper / gender-diversity-tech-bad-research-recruiting-new-york-times.txt · 1M_obIOhV8TpE8L-xmZbYg-8_kKPZ5FKx · 173 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/gender-diversity-tech-bad-research-recruiting-new-york-times.txt`)
+- [x] es · kelsey piper / india-poor-money-health-care-cash-transfers.txt · 1OF86nmPjz_I2F_O_tddzbm2_u_wgxxT3 · 173 KB · txt · es done 2026-11-16 (2/2 batches, `Español/posts/india-poor-money-health-care-cash-transfers.txt`)
+- [x] es · kelsey piper / givewell-cost-effective-charity-policy-advocacy-giving.txt · 1IqYcASnsRNyfosWmhySv7sndfFxX9_LJ · 173 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/givewell-cost-effective-charity-policy-advocacy-giving.txt`)
+- [x] es · kelsey piper / coronavirus-social-distancing-pandemic-covid19.txt · 1Xw8Mq0532NzTqqbFIOzUO3q_QSYp8CqO · 173 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/coronavirus-social-distancing-pandemic-covid19.txt`)
+- [x] es · kelsey piper / eradicating-malaria-one-step-closer.txt · 1DGc5qEQsTl2ujXNb6SVGGM0dgxQkb0XO · 173 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/eradicating-malaria-one-step-closer.txt`)
+- [x] es · kelsey piper / tyson-vegan-vegetarian-lab-meat-climate-change-animals.txt · 19vnVNCSOg4rzOsfWXJTl-BS2BWRsxrZo · 173 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/tyson-vegan-vegetarian-lab-meat-climate-change-animals.txt`)
+- [x] es · kelsey piper / vegan-vegetarian-clean-meat-cultured-plant-based.txt · 10RYaZUJ1592b-0kaQ-SZwstfgTBiplMD · 173 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/vegan-vegetarian-clean-meat-cultured-plant-based.txt`)
+- [x] es · kelsey piper / vaccine-malaria-research-trials-volunteers.txt · 1serIQqIXCAP3m-9GOXKTRMkk5v4QAxHF · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/vaccine-malaria-research-trials-volunteers.txt`)
+- [x] es · kelsey piper / global-extreme-poverty-getting-worse-hunger-death-covid-19.txt · 1PJCxX4vLk107PE7OnB0XDptUIxJuzgWC · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/global-extreme-poverty-getting-worse-hunger-death-covid-19.txt`)
+- [x] es · kelsey piper / zika-dengue-yellow-fever-mosquitos-climate-change.txt · 1RYJ3-8iOU-cycwaoPUq4TpCzsLw6Y0i_ · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/zika-dengue-yellow-fever-mosquitos-climate-change.txt`)
+- [x] es · kelsey piper / 2018-year-in-review-for-animals.txt · 17pnhWpanqnsLT8HBIN4NFHQ3K1NWQoSl · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/2018-year-in-review-for-animals.txt`)
+- [x] es · kelsey piper / google-ai-ethics-board-letter-acquisti-kay-coles-james.txt · 1miPjmY5E6vuguoO16rMkmykFdbi5YwVR · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/google-ai-ethics-board-letter-acquisti-kay-coles-james.txt`)
+- [x] es · kelsey piper / animal-rights-philosopher-peter-singer-why-vegan-book.txt · 1TbDAbhKvApidJa-HLZ-eo-zJYtEqHKhJ · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/animal-rights-philosopher-peter-singer-why-vegan-book.txt`)
+- [x] es · kelsey piper / near-earth-asteroid-tracking.txt · 1gqp6R_5eUb3oT7sF8p_zgjraWCg_e3el · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/near-earth-asteroid-tracking.txt`)
+- [x] es · kelsey piper / fda-usda-lab-grown-meat-cell-based-vegan-vegetarian.txt · 13RIdwDuED5IuHkZN9Oo6s3y0Hrg2bV0j · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/fda-usda-lab-grown-meat-cell-based-vegan-vegetarian.txt`)
+- [x] es · kelsey piper / sackler-opioids-purdue-museums-donation.txt · 1Ausia7dpzQz_RwCT3sMSVa0mzvQHxonG · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/sackler-opioids-purdue-museums-donation.txt`)
+- [x] es · kelsey piper / amazon-bezos-wildfires-donation-backlash.txt · 10-EzUJVoRxxFzFS5tC5kX0MTGgX1-apM · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/amazon-bezos-wildfires-donation-backlash.txt`)
+- [x] es · kelsey piper / elizabeth-warren-ban-nuclear-weapons-no-first-use.txt · 1hD8fMvJTYTjydd350gGTgfjz5taMQO2E · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/elizabeth-warren-ban-nuclear-weapons-no-first-use.txt`)
+- [x] es · kelsey piper / poverty-charity-randomized-controlled-trial-evidence-action.txt · 16Pmef-OSQvLrDqpdYX2NHzayRtVQ5Jhi · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/poverty-charity-randomized-controlled-trial-evidence-action.txt`)
+- [x] es · kelsey piper / nuclear-war-polling-americans-support-civilian-deaths.txt · 1HMW7oD-mlEmq5sUHVWQfIe-eXCRqT2T- · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/nuclear-war-polling-americans-support-civilian-deaths.txt`)
+- [x] es · kelsey piper / alaska-measure-2-ranked-choice-voting-results.txt · 1y8ghNsMnRVshE8v94bMfxynmE3xRVZNr · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/alaska-measure-2-ranked-choice-voting-results.txt`)
+- [x] es · kelsey piper / beyond-meat-ipo-vegan-burger.txt · 1YTlP--5WoNg69N0nu0UOvM8u36Yts7pG · 174 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/beyond-meat-ipo-vegan-burger.txt`)
+- [x] es · kelsey piper / california-florida-voters-animal-welfare-election-day.txt · 1e4iYC2ri723ADyBRvo1loedw2nGTEQ4p · 175 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/california-florida-voters-animal-welfare-election-day.txt`)
+- [x] es · kelsey piper / self-driving-cars-philosophy-safety-trolley-problem-mit.txt · 1dD4IaKbR1v51AlBECBKcy-4wHfJSlsbF · 175 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/self-driving-cars-philosophy-safety-trolley-problem-mit.txt`)
+- [x] es · kelsey piper / wild-polio-eradicated-africa-who.txt · 1x3UlXDNSLSFTpt-Wm0Wop5jyzbUyHTBR · 175 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/wild-polio-eradicated-africa-who.txt`)
+- [x] es · kelsey piper / study-head-start-child-poverty.txt · 11OHMqMdPAzyBokakISiaTSk6auVA8vmi · 175 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/study-head-start-child-poverty.txt`)
+- [x] es · kelsey piper / stimulus-eligibility-checks-economic-impact-payments-homeless-access.txt · 1JoMlkudtDrLwvKXOziWXo3DXmSffNiFP · 175 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/stimulus-eligibility-checks-economic-impact-payments-homeless-access.txt`)
+- [x] es · kelsey piper / infant-mortality-brazil-election-fraud.txt · 1bAT8SY_NSPhVDIIPzsvFuaPkrZ_iwyTW · 175 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/infant-mortality-brazil-election-fraud.txt`)
+- [x] es · kelsey piper / when-is-giving-tuesday.txt · 1KR2g6HfigYKBrQ6mZfllZrOCxjGCLFTR · 176 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/when-is-giving-tuesday.txt`)
+- [x] es · kelsey piper / chickens-factory-farming-animal-cruelty-welfare.txt · 1GDOXQVo7fvK4Wu20UCeLiJDDiNe0GJKu · 176 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/chickens-factory-farming-animal-cruelty-welfare.txt`)
+- [x] es · kelsey piper / giving-tuesday-best-animal-charity.txt · 1NmdYRMAIaYaZEVO1HrQ0RQFbwUXrBnuP · 177 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/giving-tuesday-best-animal-charity.txt`)
+- [x] es · kelsey piper / coronavirus-social-distancing-flatten-curve-new-york.txt · 1eFlMldFfEVtYwSSxwkIDBuIdE_bQgckc · 177 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/coronavirus-social-distancing-flatten-curve-new-york.txt`)
+- [x] es · kelsey piper / covid-vaccines-pfizer-moderna-johnson-astrazeneca-efficacy-deaths.txt · 1H4sm8_y1KY-s4FHOvwE6eJiM-OVJDxpQ · 177 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/covid-vaccines-pfizer-moderna-johnson-astrazeneca-efficacy-deaths.txt`)
+- [x] es · kelsey piper / jeff-bezos-amazon-philanthropy-gift-2-billion.txt · 1AO0szEvrHSwDh5_A7gL3pHZvFh0l4iNp · 177 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/jeff-bezos-amazon-philanthropy-gift-2-billion.txt`)
+- [x] es · kelsey piper / end-animal-farming-vegetarian-vegan-meat-alternatives-jacy-reese.txt · 1RwtJn43eyipuzhLOXYA3DPih7IDLZgDD · 177 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/end-animal-farming-vegetarian-vegan-meat-alternatives-jacy-reese.txt`)
+- [x] es · kelsey piper / arnold-foundation-corporation-nonprofit-charity.txt · 15FBafn71xCGB2sAcU4CeoC-LdvH2Xoje · 177 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/arnold-foundation-corporation-nonprofit-charity.txt`)
+- [x] es · kelsey piper / artificial-intelligence-open-ai-natural-language-processing.txt · 14dTlPQJpvO42Hq1PNTtyd_YYlrLr5wqE · 177 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/artificial-intelligence-open-ai-natural-language-processing.txt`)
+- [x] es · kelsey piper / eu-veggie-burger-label-ban.txt · 1LGrBJ0PEMKXElgqr7EF1lDqkBfCnO_c2 · 177 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/eu-veggie-burger-label-ban.txt`)
+- [x] es · kelsey piper / extinction-risks-humanity-asteroids-supervolcanos-gamma-rays.txt · 1aybEBxCeuU4l38kq_41f_U5a-rms4sq6 · 177 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/extinction-risks-humanity-asteroids-supervolcanos-gamma-rays.txt`)
+- [x] es · kelsey piper / overhead-charities-effectiveness-donations-giving-tuesday.txt · 1BN9YCfrgP6xHk6sEzlPlm4h5k8SpOJ2I · 178 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/overhead-charities-effectiveness-donations-giving-tuesday.txt`)
+- [x] es · kelsey piper / midterm-elections-vote-fargo-approval-voting-ranked-choice.txt · 1RYEo925PiwWBsjxQ9FF7YWM0YTvoXW4d · 178 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/midterm-elections-vote-fargo-approval-voting-ranked-choice.txt`)
+- [x] es · kelsey piper / california-coronavirus-vaccine-availability-moderna-pfizer.txt · 1cQTeygY9Z0rH7vMx45bCvrlbcpXuqZv7 · 178 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/california-coronavirus-vaccine-availability-moderna-pfizer.txt`)
+- [x] es · kelsey piper / ai-machine-learning-enhance-button.txt · 1oAQpN8auMX7QYU1wWwyDKiQJ6vHsKI6x · 178 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/ai-machine-learning-enhance-button.txt`)
+- [x] es · kelsey piper / silicon-valley-sam-altman-yc-climate-change-carbon-moonshot.txt · 1UJkjD4MU5Q4Gukdm4_bvBmnJyhuLaOv6 · 178 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/silicon-valley-sam-altman-yc-climate-change-carbon-moonshot.txt`)
+- [x] es · kelsey piper / global-poor-skills-training-world-bank.txt · 13vOXltxPiQOH0kSnoAtTe6kKVEhUj_f1 · 178 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/global-poor-skills-training-world-bank.txt`)
+- [x] es · kelsey piper / beyond-impossible-plant-based-meat-factory-farming.txt · 1fVWCI4pkbwHf2zc9DGlFckUWEqpzNI_j · 179 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/beyond-impossible-plant-based-meat-factory-farming.txt`)
+- [x] es · kelsey piper / lottery-megamillions-powerball-win-charity-donate-private-foundation.txt · 1Ga0IcCCNbp2StkbUNTMwDfMajd2vPr6f · 179 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/lottery-megamillions-powerball-win-charity-donate-private-foundation.txt`)
+- [x] es · kelsey piper / vegan-vegetarian-animal-welfare-corporate-advocacy.txt · 1HnsUgdvYJjSQE8E-Monj9mW6NA_jJ_Cg · 179 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/vegan-vegetarian-animal-welfare-corporate-advocacy.txt`)
+- [x] es · kelsey piper / cern-large-hadron-collider-future-circular-collider-physics.txt · 1EvFd-6TwSqISKhYYp6nXJYyhYtadDmRS · 180 KB · txt · es done 2026-11-16 (4/4 batches, `Español/posts/cern-large-hadron-collider-future-circular-collider-physics.txt`)
+- [x] es · kelsey piper / elon-musk-charity-donations-richest-person.txt · 1mn1Xo48XWEInydkKAXMurJkBnYYRtjfS · 181 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/elon-musk-charity-donations-richest-person.txt`)
+- [x] es · kelsey piper / trump-coronavirus-speech-oval-office-travel-ban.txt · 1j2zqZM7pEnQsJxR7TqjRoGfAoUxm4jFP · 181 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/trump-coronavirus-speech-oval-office-travel-ban.txt`)
+- [x] es · kelsey piper / 2020-vaccines-biotech-research-preparedness-silver-linings.txt · 1xYPCBqHnyi_E89BV2xJbe_QWe_x3cyl1 · 181 KB · txt · es done 2026-11-16 (4/4 batches, `Español/posts/2020-vaccines-biotech-research-preparedness-silver-linings.txt`)
+- [x] es · kelsey piper / coronavirus-lockdowns-developing-world.txt · 1Bo_J4rDojNGQEY0AT8x1U5NAtbUyDL6N · 181 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/coronavirus-lockdowns-developing-world.txt`)
+- [x] es · kelsey piper / california-ballot-initiative-proposition-direct-democracy.txt · 1gpzQlPjxSvMWnMbMHUG6Y7fue6aOlUIa · 182 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/california-ballot-initiative-proposition-direct-democracy.txt`)
+- [x] es · kelsey piper / mit-media-lab-joi-ito-epstein.txt · 1aTUsf_CXxE4PTwNdvaO4nV8lYbGaGaV4 · 182 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/mit-media-lab-joi-ito-epstein.txt`)
+- [x] es · kelsey piper / presymptomatic-coronavirus-spread-symptoms.txt · 1U4QFLdP883Kf3Vd4iVky0wdHNje2B-nZ · 182 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/presymptomatic-coronavirus-spread-symptoms.txt`)
+- [x] es · kelsey piper / peter-singer-life-you-can-save-effective-altruism.txt · 1DgdFu8yRhDhd6Xl8eymBbO0vLe_OolZP · 182 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/peter-singer-life-you-can-save-effective-altruism.txt`)
+- [x] es · kelsey piper / science-funding-grant-lotteries-research.txt · 1ZAbdzlU7Z6ni5WlTZzb54dZWzi2UBQr1 · 182 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/science-funding-grant-lotteries-research.txt`)
+- [x] es · kelsey piper / improve-schools-invest-in-teachers.txt · 1kfJDcBztVEjj1aaYkql4JtvxuHgNcYP4 · 183 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/improve-schools-invest-in-teachers.txt`)
+- [x] es · kelsey piper / peter-thiel-ai-arms-race-china.txt · 1KlIdr2PK_Dv-cuczM6gTaKaFFMFLdHA9 · 183 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/peter-thiel-ai-arms-race-china.txt`)
+- [x] es · kelsey piper / biologists-are-trying-to-make-bird-flu-easier-to-spread-can-we-not.txt · 17jAmrUh3QVEXMuSIAsIq5Zc64i0cfewG · 183 KB · txt · es done 2026-11-16 (4/4 batches, `Español/posts/biologists-are-trying-to-make-bird-flu-easier-to-spread-can-we-not.txt`)
+- [x] es · kelsey piper / gates-buffett-giving-pledge-billionaire-philanthropy.txt · 1cUHE31QCA7-0MyKOnB_6pJeRvf-ostVX · 185 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/gates-buffett-giving-pledge-billionaire-philanthropy.txt`)
+- [x] es · kelsey piper / nick-bostrom-vulnerable-world-global-catastrophic-risks.txt · 1SEUTewgk2wjMemZwWpNkozczoMDXFnnc · 186 KB · txt · es done 2026-11-16 (4/4 batches, `Español/posts/nick-bostrom-vulnerable-world-global-catastrophic-risks.txt`)
+- [x] es · kelsey piper / louisiana-veggie-burger-ban-tofurky-lawsuit.txt · 1tfgUk_0X31gVr5pK-Op52CEkxYYXC35D · 186 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/louisiana-veggie-burger-ban-tofurky-lawsuit.txt`)
+- [x] es · kelsey piper / ai-artificial-intelligence-google-deepmind-starcraft-game.txt · 1DNxdDzFYf1kTc3P5WhILnVrIlg4iyoVJ · 186 KB · txt · es done 2026-11-16 (4/4 batches, `Español/posts/ai-artificial-intelligence-google-deepmind-starcraft-game.txt`)
+- [x] es · kelsey piper / matt-yglesias-one-billion-americans.txt · 1LmSOrQtBGlH1QA3NCsGBTdpkUQoc1eOk · 186 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/matt-yglesias-one-billion-americans.txt`)
+- [x] es · kelsey piper / coronavirus-fast-grants-tyler-cowen-patrick-collison.txt · 1b5NZI-uj_Cqe0wZwthAbEUm4YwKUQUge · 186 KB · txt · es done 2026-11-20 (3/3 batches, `Español/posts/coronavirus-fast-grants-tyler-cowen-patrick-collison.txt`)
+- [x] es · kelsey piper / aliens-oumuamua-fast-radio-bursts-space.txt · 1YNEMJP9NTtmDIfA8rzcimXielpVzR0ha · 187 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/aliens-oumuamua-fast-radio-bursts-space.txt`)
+- [x] es · kelsey piper / kenya-mobile-banking-unbanked-cellphone-money.txt · 1DqFCpgN-dbfu7ck2NXt-3qg0jj7GIOhA · 188 KB · txt · es done 2026-11-16 (4/4 batches, `Español/posts/kenya-mobile-banking-unbanked-cellphone-money.txt`)
+- [x] es · kelsey piper / openai-greg-brockman-ilya-sutskever.txt · 1JbawqB6V4tif4-2UEmkqJp3JwPI8MCo1 · 188 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/openai-greg-brockman-ilya-sutskever.txt`)
+- [x] es · kelsey piper / covid-vaccine-pfizer-moderna-dosing-science-delays.txt · 1qE3xGPAQJEhdJekwkSEGbV6mWAj7ClrG · 189 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/covid-vaccine-pfizer-moderna-dosing-science-delays.txt`)
+- [x] es · kelsey piper / coronavirus-lockdowns-stay-home-new-cases.txt · 1PXYi84h1SS5l419YTn2ydD3O8lPQQXXX · 190 KB · txt · es done 2026-11-20 (3/3 batches, `Español/posts/coronavirus-lockdowns-stay-home-new-cases.txt`)
+- [x] es · kelsey piper / ag-gag-laws-factory-farms-explained.txt · 1iYVgdyNUiFT6hatYS0F8hyUoYIfNkIMh · 191 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/ag-gag-laws-factory-farms-explained.txt`)
+- [x] es · kelsey piper / possible-minds-architects-intelligence-ai-experts.txt · 1qtGl1Z9_w46hk7o19TU-QD5G1mKUY_gr · 191 KB · txt · es done 2026-11-17 (4/4 batches, `Español/posts/possible-minds-architects-intelligence-ai-experts.txt`)
+- [x] es · kelsey piper / early-childhood-education-doesnt-teach-kids-fund-it.txt · 1rQtc2lbd38VNcBII8qy8_n4FT374RRNC · 191 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/early-childhood-education-doesnt-teach-kids-fund-it.txt`)
+- [x] es · kelsey piper / deadly-pathogens-escape-lab-smallpox-bird-flu.txt · 1ypssUxE3q5S3HaCbQVrEwoB5pleN1p2c · 192 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/deadly-pathogens-escape-lab-smallpox-bird-flu.txt`)
+- [x] es · kelsey piper / live-results-ballot-initiatives-democracy-reform.txt · 1ZcdHBp8eQvlhxBNQlYWpCRw19M_ytZ8j · 193 KB · txt · es done 2026-11-16 (2/2 batches, `Español/posts/live-results-ballot-initiatives-democracy-reform.txt`)
+- [x] es · kelsey piper / science-replication-crisis-peer-review-statistics.txt · 1UtBVdCWImiECJn-HtLL0a1r9S4RwWXGq · 193 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/science-replication-crisis-peer-review-statistics.txt`)
+- [x] es · kelsey piper / killer-robots-lethal-autonomous-weapons-ai-war.txt · 1EJUt6owMauuLXYUQ6UsKWrYEDkI1_TVx · 194 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/killer-robots-lethal-autonomous-weapons-ai-war.txt`)
+- [x] es · kelsey piper / nobel-prize-economics-banerjee-duflo-kremer-rcts.txt · 1jS2AMKMP07QvGLykgUmIJP9jhG2iaEgK · 194 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/nobel-prize-economics-banerjee-duflo-kremer-rcts.txt`)
+- [x] es · kelsey piper / 2019-predictions-forecast-democratic-nominee-brexit.txt · 1xqVC1fo-jOHsEzMqhkwdDhEN4nTlrJje · 194 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/2019-predictions-forecast-democratic-nominee-brexit.txt`)
+- [x] es · kelsey piper / trump-coronavirus-superspreader.txt · 1zubnewx0OYxXN2EGmGPML9KWrPHOlw8s · 195 KB · txt · es done 2026-11-16 (3/3 batches, `Español/posts/trump-coronavirus-superspreader.txt`)
+- [x] es · kelsey piper / california-coronavirus-cases-lockdown.txt · 1ElJ4OIOz3LIvc_wx82yBYHk2IBDbyPkW · 197 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/california-coronavirus-cases-lockdown.txt`)
+- [x] es · kelsey piper / why-some-labs-work-on-making-viruses-deadlier-and-why-they-should-stop.txt · 1vex1Di5JSZXCq1fQ7cqH9nsPQQesbsnl · 197 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/why-some-labs-work-on-making-viruses-deadlier-and-why-they-should-stop.txt`)
+- [x] es · kelsey piper / covid-19-black-death-plagues-in-history.txt · 1dcqSo15X2uNNrQ8F9bt2QQFwJOk-xozn · 199 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/covid-19-black-death-plagues-in-history.txt`)
+- [x] es · kelsey piper / billionaire-philanthropy-reproductive-health-care-politics.txt · 1S0IGIZL24irnA0WQwwIoDwiTGovxQp8F · 199 KB · txt · es done 2026-11-17 (4/4 batches, `Español/posts/billionaire-philanthropy-reproductive-health-care-politics.txt`)
+- [x] es · kelsey piper / climate-change-human-civilization-existential-risk.txt · 1BsqHIFSZC5I3VQTnf2wX6DgciF_JN1Ik · 200 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/climate-change-human-civilization-existential-risk.txt`)
+- [x] es · kelsey piper / coronavirus-wuhan-panic-pandemic-outbreak.txt · 1pvRPTMHW-3SyFIpBLJV_ntl7L_G31mTV · 200 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/coronavirus-wuhan-panic-pandemic-outbreak.txt`)
 - [ ] es · kelsey piper / who-should-get-covid-19-vaccine-first-debate-explained.txt · 11i5FJspuskwLrnJvssTpxZ8ngtm_cB1n · 201 KB · txt
 - [ ] es · kelsey piper / covid-vaccines-transmission-protect-spread-virus-moderna-pfizer.txt · 1gxeGzsicDbb408BUdZEEg_vnyIcWUf-q · 201 KB · txt
 - [ ] es · kelsey piper / bill-gates-coronavirus-vaccines-treatments-billionaires.txt · 1RdhpWWIlQ0YdB8GvPzzNi2You9WsetKI · 203 KB · txt
@@ -1308,21 +1308,21 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · happier lives / 1688148067_.txt · 1BeKKcR77L8rNrCOQpUNyR3nIfcHxqnUU · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/happier lives 1688148067_.txt`)
 - [x] es · happier lives / 1688148028_.txt · 1NNkOx6-P5e7Gy9hY5oKNsr1R2dTdDA1s · 58 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/happier lives 1688148028_.txt`)
 - [x] es · happier lives / 1688148054_.txt · 1ZAMASLT12EyZjQA8lxSP-vgaoHu0yAgs · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/happier lives 1688148054_.txt`)
-- [ ] es · happier lives / 1688148040_.txt · 1zZ2XcvTdrK5-hid0U4t0dsbkg2-wHPbN · 64 KB · txt
-- [ ] es · happier lives / 1688148095_.txt · 1NcWmpJR-_--I9kZSRvuUJsf0iWeBV5XH · 72 KB · txt
-- [ ] es · happier lives / 1688148044_.txt · 1zDLV7UXlyt-mF1pgi4akm6v2gsxEBpH4 · 74 KB · txt
-- [ ] es · happier lives / 1688148089_.txt · 1FUSZJd0bkkqbMc3mZpleQFpseA-yKVSJ · 80 KB · txt
-- [ ] es · happier lives / 1688148077_.txt · 1dV2F8zju7WhbemTeCYoSq0QvTn8hjVE9 · 81 KB · txt
-- [ ] es · happier lives / 1688148094_.txt · 1bQdJT5HpNCYsTEwe2ZOxVGb2qSNnejk6 · 82 KB · txt
-- [ ] es · happier lives / 1688148030_.txt · 17v7qVXL3SM-0txO_l-y7KouS-UF6mh8H · 82 KB · txt
-- [ ] es · happier lives / 1688148027_.txt · 1LRxUjHC0HuFRtRBrPNzE4B13FjGFTuT0 · 83 KB · txt
-- [ ] es · happier lives / 1688148074_.txt · 1UGtg1VG8x72FgvPoRnTtFtRzK9kSwDl8 · 88 KB · txt
-- [ ] es · happier lives / 1688148033_.txt · 1SoHxLcCda__Sjw8q8pOcpK5A54SfsImQ · 89 KB · txt
-- [ ] es · happier lives / 1688148032_.txt · 1DbCUme1ianE6whuoTtyCNijggAlyqGgw · 90 KB · txt
-- [ ] es · happier lives / 1688148076_.txt · 1P__RBcvsKjxdcP0dVHPUiUhek1xyFSrr · 101 KB · txt
-- [ ] es · happier lives / 1688148064_.txt · 1OfDOFWgAdnQcwH6GwpeKjN1xrkHmG0Mk · 111 KB · txt
+- [x] es · happier lives / 1688148040_.txt · 1zZ2XcvTdrK5-hid0U4t0dsbkg2-wHPbN · 64 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/happier lives 1688148040_.txt`)
+- [x] es · happier lives / 1688148095_.txt · 1NcWmpJR-_--I9kZSRvuUJsf0iWeBV5XH · 72 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/happier lives 1688148095_.txt`)
+- [x] es · happier lives / 1688148044_.txt · 1zDLV7UXlyt-mF1pgi4akm6v2gsxEBpH4 · 74 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/happier lives 1688148044_.txt`)
+- [x] es · happier lives / 1688148089_.txt · 1FUSZJd0bkkqbMc3mZpleQFpseA-yKVSJ · 80 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/happier lives 1688148089_.txt`)
+- [x] es · happier lives / 1688148077_.txt · 1dV2F8zju7WhbemTeCYoSq0QvTn8hjVE9 · 81 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/happier lives 1688148077_.txt`)
+- [x] es · happier lives / 1688148094_.txt · 1bQdJT5HpNCYsTEwe2ZOxVGb2qSNnejk6 · 82 KB · txt · es done 2026-11-15 (11/11 batches, `Español/posts/happier lives 1688148094_.txt`)
+- [x] es · happier lives / 1688148030_.txt · 17v7qVXL3SM-0txO_l-y7KouS-UF6mh8H · 82 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/happier lives 1688148030_.txt`)
+- [x] es · happier lives / 1688148027_.txt · 1LRxUjHC0HuFRtRBrPNzE4B13FjGFTuT0 · 83 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/happier lives 1688148027_.txt`)
+- [x] es · happier lives / 1688148074_.txt · 1UGtg1VG8x72FgvPoRnTtFtRzK9kSwDl8 · 88 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/happier lives 1688148074_.txt`)
+- [x] es · happier lives / 1688148033_.txt · 1SoHxLcCda__Sjw8q8pOcpK5A54SfsImQ · 89 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/happier lives 1688148033_.txt`)
+- [x] es · happier lives / 1688148032_.txt · 1DbCUme1ianE6whuoTtyCNijggAlyqGgw · 90 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/happier lives 1688148032_.txt`)
+- [x] es · happier lives / 1688148076_.txt · 1P__RBcvsKjxdcP0dVHPUiUhek1xyFSrr · 101 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/happier lives 1688148076_.txt`)
+- [x] es · happier lives / 1688148064_.txt · 1OfDOFWgAdnQcwH6GwpeKjN1xrkHmG0Mk · 111 KB · txt · es done 2026-11-15 (15/15 batches, `Español/posts/happier lives 1688148064_.txt`)
 - [ ] es · happier lives / 1688148090_.txt · 13ahuJ894keVhU-sKbn5HZFNlYqw2Tcn2 · 126 KB · txt
-- [ ] es · happier lives / 1688148047_.txt · 1g-zyq_0khR6GcVwwhlex39okGriwWJE1 · 127 KB · txt
+- [x] es · happier lives / 1688148047_.txt · 1g-zyq_0khR6GcVwwhlex39okGriwWJE1 · 127 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/happier lives 1688148047_.txt`)
 - [ ] es · happier lives / 1688148085_.txt · 1zhDNH_-mp9isi_Gg6SqLIwcoW3HZbUMk · 158 KB · txt
 - [ ] es · happier lives / .html.txt · 1-IjWvCwYzg0nZkyvHq028HHRYLFCnQwa · 698 KB · txt
 - [-] es · Reducing-Suffering / The ﹪22Phenomenal Overflow﹪22 Debate is Disputing Definitions.pdf.txt · 1QBxhzCo7gROMuuk_5jXZ6BedWvgVbGXA · 1 KB · txt · under 2 KB: empty page or stub
@@ -1465,19 +1465,19 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Reducing-Suffering / Why Charities Usually Don_t Differ Astronomically in Expected Cost-Effectiveness.txt · 1_SRLx4fLFrrkwKCnsKZFx6ia0xna34jE · 55 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Why Charities Usually Don_t Differ Astronomically in Expected Cost-Effectiveness.txt`)
 - [x] es · Reducing-Suffering / Consciousness Is a Process, Not a Moment.txt · 1g_7jLi5Rd5_ahCHf4f2JRgnRnCSdrJOx · 58 KB · txt · es done 2026-10-30 (9/9 batches, `Español/posts/Consciousness Is a Process, Not a Moment.txt`)
 - [x] es · Reducing-Suffering / Vegans Should Not Eat Insects﹕ A Reply to Fischer (2016).txt · 1kbJxBdRQOG6RCUZ0EKhzn-bIrSOQdEcB · 59 KB · txt · es done 2026-10-30 (9/9 batches, `Español/posts/Vegans Should Not Eat Insects﹕ A Reply to Fischer (2016).txt`)
-- [ ] es · Reducing-Suffering / How to Interpret a Physical System as a Mind.txt · 1UvA6e3OVUAZzPOv1xzamoN-8gjx469_f · 61 KB · txt
-- [ ] es · Reducing-Suffering / Ranking Explanations of the Fermi Paradox.txt · 1jToJQqCj-8BEmg1rDd9gby6pmFNPlBAs · 63 KB · txt
-- [ ] es · Reducing-Suffering / Speculations on Invertebrate Population Dynamics Relevant to Reducing Suffering.txt · 1QRZsFrB2N1FBilUGt7EoMbtkSzMBdUN8 · 69 KB · txt
-- [ ] es · Reducing-Suffering / Ethical Issues in Artificial Reinforcement Learning.txt · 1Aqi0Dq3QmPQmhMUaLboXjEl_4vhWnJzm · 74 KB · txt
-- [ ] es · Reducing-Suffering / Water Use Often Kills Zooplankton.txt · 19su7IpsVlgnmQsO2JZwioemVpDTssdND · 82 KB · txt
-- [ ] es · Reducing-Suffering / Applied Welfare Biology and Why Wild-Animal Advocates Should Focus on Not Spreading Nature.txt · 1B7BrYngLn39uHKnN7zUq7r_7fujil_9I · 84 KB · txt
-- [ ] es · Reducing-Suffering / Higher-Order Theories of Consciousness by Themselves Are Too Parochial.txt · 1fDnDv2SZhrynTCboFXUtOBYcQOowqPTV · 84 KB · txt
-- [ ] es · Reducing-Suffering / Crop Cultivation and Wild Animals.txt · 10LoT5-0DVbv7lXXWIiVfxhnKhqZPSsEq · 85 KB · txt
-- [ ] es · Reducing-Suffering / Dissolving Confusion about Consciousness.txt · 1_65ctCBJJJICbx1--T52eM0HlY71srQq · 96 KB · txt
-- [ ] es · Reducing-Suffering / How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt · 14QjDK5TLG8VOU6QjG-8BLu7P-lX99Jhw · 100 KB · txt
-- [ ] es · Reducing-Suffering / Anthropics without Reference Classes.txt · 1A9zRJ6eSmWNEFl7wYfRiTPFNI8WXmPup · 100 KB · txt
-- [ ] es · Reducing-Suffering / Assorted tips on personal finance.txt · 1nhrsXDq48cJlZV3Lrt0ndrCCwPwT6zc9 · 107 KB · txt
-- [ ] es · Reducing-Suffering / How Rainforest Beef Production Affects Wild-Animal Suffering.txt · 19gmTRqVNYpDehXcSTvkDwB1VR6dYo5pX · 142 KB · txt
+- [x] es · Reducing-Suffering / How to Interpret a Physical System as a Mind.txt · 1UvA6e3OVUAZzPOv1xzamoN-8gjx469_f · 61 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/How to Interpret a Physical System as a Mind.txt`)
+- [x] es · Reducing-Suffering / Ranking Explanations of the Fermi Paradox.txt · 1jToJQqCj-8BEmg1rDd9gby6pmFNPlBAs · 63 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Ranking Explanations of the Fermi Paradox.txt`)
+- [x] es · Reducing-Suffering / Speculations on Invertebrate Population Dynamics Relevant to Reducing Suffering.txt · 1QRZsFrB2N1FBilUGt7EoMbtkSzMBdUN8 · 69 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Speculations on Invertebrate Population Dynamics Relevant to Reducing Suffering.txt`)
+- [x] es · Reducing-Suffering / Ethical Issues in Artificial Reinforcement Learning.txt · 1Aqi0Dq3QmPQmhMUaLboXjEl_4vhWnJzm · 74 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Ethical Issues in Artificial Reinforcement Learning.txt`)
+- [x] es · Reducing-Suffering / Water Use Often Kills Zooplankton.txt · 19su7IpsVlgnmQsO2JZwioemVpDTssdND · 82 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/Water Use Often Kills Zooplankton.txt`)
+- [x] es · Reducing-Suffering / Applied Welfare Biology and Why Wild-Animal Advocates Should Focus on Not Spreading Nature.txt · 1B7BrYngLn39uHKnN7zUq7r_7fujil_9I · 84 KB · txt · es done 2026-11-14 (13/13 batches, `Español/posts/Applied Welfare Biology and Why Wild-Animal Advocates Should Focus on Not Spreading Nature.txt`)
+- [x] es · Reducing-Suffering / Higher-Order Theories of Consciousness by Themselves Are Too Parochial.txt · 1fDnDv2SZhrynTCboFXUtOBYcQOowqPTV · 84 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/Higher-Order Theories of Consciousness by Themselves Are Too Parochial.txt`)
+- [x] es · Reducing-Suffering / Crop Cultivation and Wild Animals.txt · 10LoT5-0DVbv7lXXWIiVfxhnKhqZPSsEq · 85 KB · txt · es done 2026-11-14 (13/13 batches, `Español/posts/Crop Cultivation and Wild Animals.txt`)
+- [x] es · Reducing-Suffering / Dissolving Confusion about Consciousness.txt · 1_65ctCBJJJICbx1--T52eM0HlY71srQq · 96 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/Dissolving Confusion about Consciousness.txt`)
+- [x] es · Reducing-Suffering / How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt · 14QjDK5TLG8VOU6QjG-8BLu7P-lX99Jhw · 100 KB · txt · es done 2026-11-14 (15/15 batches, `Español/posts/How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt`)
+- [x] es · Reducing-Suffering / Anthropics without Reference Classes.txt · 1A9zRJ6eSmWNEFl7wYfRiTPFNI8WXmPup · 100 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/Anthropics without Reference Classes.txt`)
+- [x] es · Reducing-Suffering / Assorted tips on personal finance.txt · 1nhrsXDq48cJlZV3Lrt0ndrCCwPwT6zc9 · 107 KB · txt · es done 2026-11-15 (16/16 batches, `Español/posts/Assorted tips on personal finance.txt`)
+- [x] es · Reducing-Suffering / How Rainforest Beef Production Affects Wild-Animal Suffering.txt · 19gmTRqVNYpDehXcSTvkDwB1VR6dYo5pX · 142 KB · txt · es done 2026-11-20 (21/21 batches, `Español/posts/How Rainforest Beef Production Affects Wild-Animal Suffering.txt`)
 - [-] es · Centre on Long-Term Risk / The evidentialist’s wager - William MacAskill, Aron Vallinder (Global Priorities Institute, Oxford University) Caspar Österheld (Duke University), Carl Shulman (Future of Humanity Institute, Oxford University), Johannes Treutlein (T_78aabe7492884404.txt · 1bBOAeQqcRNBr_Yryfu2-g2XY83CWpLPh · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Centre on Long-Term Risk / Multiple Resolution.txt · 1jGni1V7y6B9vIHbxE5OTIuwta49k2Dn4 · 1 KB · txt · under 2 KB: empty page or stub
 - [x] es · Centre on Long-Term Risk / Suffering-Focused AI Safety﹕ In Favor of “Fail-Safe” Measures – Center on Long-Term Risk.txt · 16mhYCD2_mh56MCtAu-uOmcGYloucAJBu · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/Suffering-Focused AI Safety﹕ In Favor of “Fail-Safe” Measures – Center on Long-Term Risk.txt`)
@@ -1496,14 +1496,14 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Centre on Long-Term Risk / The Commitment Races problem - AI Alignment Forum.txt · 1uMyT1md8JEw9U-s09uwXU8S7ZEWc-T_J · 48 KB · txt · es done 2026-10-30 (7/7 batches, `Español/posts/The Commitment Races problem - AI Alignment Forum.txt`)
 - [x] es · Centre on Long-Term Risk / Soft takeoff can still lead to decisive strategic advantage - AI Alignment Forum.txt · 1mP3xkybE6z2yP6dTQfGXcbwYp-nOFwvZ · 49 KB · txt · es done 2026-10-30 (7/7 batches, `Español/posts/Soft takeoff can still lead to decisive strategic advantage - AI Alignment Forum.txt`)
 - [x] es · Centre on Long-Term Risk / Normative Disagreement as a Challenge for Cooperative AI – Center on Long-Term Risk.txt · 1jvEwaPRDBU25RgUAWhT1gF0qZyvG6Su6 · 58 KB · txt · es done 2026-10-30 (9/9 batches, `Español/posts/Normative Disagreement as a Challenge for Cooperative AI – Center on Long-Term Risk.txt`)
-- [ ] es · Centre on Long-Term Risk / Evolutionary Stability of Other-Regarding Preferences Under Complexity Costs – Center on Long-Term Risk.txt · 1LA57AxStBns5BeqrQEo_sBzkHENfApGr · 62 KB · txt
-- [ ] es · Centre on Long-Term Risk / Commitment games with conditional information revelation – Center on Long-Term Risk.txt · 1pMyvHnxODqkcYDjWp3750YqAURTgEJuv · 63 KB · txt
-- [ ] es · Centre on Long-Term Risk / Tranquilism – Center on Long-Term Risk.txt · 1rZ7gGa19l16gXz7mCYHZXXyQz_VkSMpu · 65 KB · txt
-- [ ] es · Centre on Long-Term Risk / The optimal timing of spending on AGI safety work / index﹔ why we should probably be spending more now – Center on Long-Term Risk.txt · 1iEjFSZnq-tYczkUmyhX3bgl67Aumgn9I · 81 KB · txt
-- [ ] es · Centre on Long-Term Risk / Replicating and extending the grabby aliens model – Center on Long-Term Risk.txt · 1HBDur2RO8vWpt4citcGSkozH3TSZDVa8 · 99 KB · txt
-- [ ] es · Centre on Long-Term Risk / How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt · 1fs2ssZKU7LK0JLkyqm7BhPR0KqcCWA5b · 100 KB · txt
-- [ ] es · Centre on Long-Term Risk / Cooperation, Conflict, and Transformative Artificial Intelligence﹕ A Research Agenda – Center on Long-Term Risk.txt · 1ImDHBFStMHyxUbNdXzXadErMC4ZotZAQ · 135 KB · txt
-- [ ] es · Centre on Long-Term Risk / Safe Pareto Improvements for Delegated Game Playing – Center on Long-Term Risk.txt · 1KU2M6ezkRva6oLlcB_5qTNtcPfpOBmT1 · 139 KB · txt
+- [x] es · Centre on Long-Term Risk / Evolutionary Stability of Other-Regarding Preferences Under Complexity Costs – Center on Long-Term Risk.txt · 1LA57AxStBns5BeqrQEo_sBzkHENfApGr · 62 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/Evolutionary Stability of Other-Regarding Preferences Under Complexity Costs – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Commitment games with conditional information revelation – Center on Long-Term Risk.txt · 1pMyvHnxODqkcYDjWp3750YqAURTgEJuv · 63 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/Commitment games with conditional information revelation – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Tranquilism – Center on Long-Term Risk.txt · 1rZ7gGa19l16gXz7mCYHZXXyQz_VkSMpu · 65 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Tranquilism – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / The optimal timing of spending on AGI safety work / index﹔ why we should probably be spending more now – Center on Long-Term Risk.txt · 1iEjFSZnq-tYczkUmyhX3bgl67Aumgn9I · 81 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/index﹔ why we should probably be spending more now – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Replicating and extending the grabby aliens model – Center on Long-Term Risk.txt · 1HBDur2RO8vWpt4citcGSkozH3TSZDVa8 · 99 KB · txt · es done 2026-11-14 (14/14 batches, `Español/posts/Replicating and extending the grabby aliens model – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt · 1fs2ssZKU7LK0JLkyqm7BhPR0KqcCWA5b · 100 KB · txt · es done 2026-11-14 (15/15 batches, `Español/posts/Centre on Long-Term Risk How the Simulation Argument Dampens Future Fanaticism – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Cooperation, Conflict, and Transformative Artificial Intelligence﹕ A Research Agenda – Center on Long-Term Risk.txt · 1ImDHBFStMHyxUbNdXzXadErMC4ZotZAQ · 135 KB · txt · es done 2026-11-20 (20/20 batches, `Español/posts/Cooperation, Conflict, and Transformative Artificial Intelligence﹕ A Research Agenda – Center on Long-Term Risk.txt`)
+- [x] es · Centre on Long-Term Risk / Safe Pareto Improvements for Delegated Game Playing – Center on Long-Term Risk.txt · 1KU2M6ezkRva6oLlcB_5qTNtcPfpOBmT1 · 139 KB · txt · es done 2026-11-20 (21/21 batches, `Español/posts/Safe Pareto Improvements for Delegated Game Playing – Center on Long-Term Risk.txt`)
 - [-] es · Rethink Priorities / Transparency — Rethink Priorities.txt · 1ECEwZbRmnxJ1NBa3vYbUveo7IqngetFe · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Rethink Priorities / About Rethink Priorities — Rethink Priorities.txt · 15CYTH_GQytifyOYqpyY4eiAkBTS_tFYg · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Rethink Priorities / 12.txt · 1hHeG67jGcpvIoy5e8QQWJt4ZM2WCCihH · 2 KB · txt · under 2 KB: empty page or stub
@@ -1682,67 +1682,67 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 4.txt · 18I4x_aZU38-vVdjTciH4GEPneYLul_O5 · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Rethink Priorities 4.txt`)
 - [x] es · Rethink Priorities / 10.txt · 1B6txgViyfW8FuYnuKb-DU1VOKIzEoJGD · 57 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Rethink Priorities 10.txt`)
 - [x] es · Rethink Priorities / 97.txt · 19axL8mbvf0nV5eFXp7b_zSPik-bo1Xs6 · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Rethink Priorities 97.txt`)
-- [ ] es · Rethink Priorities / 113.txt · 1HGt96bYIBtV2VuF67wcW-TA12V4BEz0M · 63 KB · txt
-- [ ] es · Rethink Priorities / 43.txt · 1JGM7dNPt6GGO5JnysdekyzNcG-ziQfD6 · 63 KB · txt
-- [ ] es · Rethink Priorities / Using artificial intelligence (machine vision) to increase the effectiveness of human-wildlife conflict mitigations could benefit WAW — Rethink Priorities.txt · 1crEVz4WXrvXDpxNZKwG1nnTGn1G_Su0M · 63 KB · txt
-- [ ] es · Rethink Priorities / 140.txt · 1NeDu0bs2FBnAMtKHfpwIZRBKS5KN_Epz · 64 KB · txt
-- [ ] es · Rethink Priorities / Invertebrate sentience﹕ a useful empirical resource — Rethink Priorities.txt · 12gYzvmTahQWatJ_1Xw9OcnB88epB0zvP · 64 KB · txt
-- [ ] es · Rethink Priorities / 27.txt · 1rWFB9svu1kY53BjghwI_LgBqMrxouv76 · 68 KB · txt
-- [ ] es · Rethink Priorities / 146.txt · 13SgDH9mbTC-XoKPALbzwaTJEE5Ov3aFn · 69 KB · txt
-- [ ] es · Rethink Priorities / 93.txt · 1VqdH3mx1Rd3h2kGF5b7Npyi9_sfcpiv8 · 69 KB · txt
-- [ ] es · Rethink Priorities / 68.txt · 1jPHr5d2CjeoWg3B9NznXfhFjn9ioAqQk · 71 KB · txt
-- [ ] es · Rethink Priorities / Towards a longtermist framework for evaluating democracy-related interventions — Rethink Priorities.txt · 1a1j0WTrY5vKPupd2N6Z78yWK8neh4UYG · 71 KB · txt
-- [ ] es · Rethink Priorities / 22.txt · 14SxOck3sMBGensqjg9k7mvDcFpdjmJGv · 77 KB · txt
-- [ ] es · Rethink Priorities / 102.txt · 14X-0pqwpjkKu-PC4GMjuMHcK5uopLwah · 78 KB · txt
-- [ ] es · Rethink Priorities / 28.txt · 1bd1FGb0ScgtIkb_FW_OR5UPQz6z4plzI · 78 KB · txt
-- [ ] es · Rethink Priorities / 162.txt · 1eM13_J1JO_JTdNv2zR1plz_cu4R8_0Fb · 79 KB · txt
-- [ ] es · Rethink Priorities / 83.txt · 1cExwkqLS9nP1ij-2LnzAbHLlT1qZtX16 · 80 KB · txt
-- [ ] es · Rethink Priorities / 49.txt · 1lc0ZXBbO11bNRupJ1CdyP-hEfATcWxTA · 81 KB · txt
-- [ ] es · Rethink Priorities / My thoughts on nanotechnology strategy research as an EA cause area — Rethink Priorities.txt · 1_CAyIUKsChdBhBM9h0PNRiqhYl9ti101 · 81 KB · txt
-- [ ] es · Rethink Priorities / 130.txt · 13cSp_D4Z5Fd3mmqHAqvNUMN9H5dRje2F · 82 KB · txt
-- [ ] es · Rethink Priorities / 82.txt · 1jhWMBU3yhxGojUF46lyNhJg8GjLIh7Jm · 82 KB · txt
-- [ ] es · Rethink Priorities / 110.txt · 1gn8juNfxDdoJS3_fEdjUIdfxlF7bgMd_ · 82 KB · txt
-- [ ] es · Rethink Priorities / Intervention profile﹕ ballot initiatives — Rethink Priorities.txt · 1YlCMxG_yA9Q5iyIQk6c8AAW-N59SnbrV · 83 KB · txt
-- [ ] es · Rethink Priorities / 25.txt · 1cy_ZGGLpjkCSzN2WFGtNee45ciC18pG4 · 85 KB · txt
-- [ ] es · Rethink Priorities / 127.txt · 16Mnx-oAn1w4zba7IYcNQgd80kRvAGBCd · 85 KB · txt
-- [ ] es · Rethink Priorities / Invertebrate welfare cause profile — Rethink Priorities.txt · 16vfC77OL4cbwAq9OXYm9xva2IqajCzAb · 85 KB · txt
-- [ ] es · Rethink Priorities / 50.txt · 1jvXhtGlyuFstKYg58QRfXZdPIhjNw4-M · 86 KB · txt
-- [ ] es · Rethink Priorities / The rodent birth control landscape — Rethink Priorities.txt · 1nDQ7Tq_cs5Xr4lWVjzqQpByWb9ziZv9N · 86 KB · txt
-- [ ] es · Rethink Priorities / 54.txt · 1x1IE54jYFYj-PSQyNk2zkH63JpQCwkHk · 86 KB · txt
-- [ ] es · Rethink Priorities / Effectiveness of a theory-informed documentary to reduce consumption of meat and animal products﹕ three randomized controlled experiments — Rethink Priorities.txt · 1Pn-ER5D64qpmiJt03529rQWZsnXd2GtL · 86 KB · txt
-- [ ] es · Rethink Priorities / 134.txt · 1hRkrkPKotHPrhYJVtI293LBvJnTjGTDC · 88 KB · txt
-- [ ] es · Rethink Priorities / Invertebrate sentience﹕ summary of findings, part 2 — Rethink Priorities.txt · 1ozxSOO271ikJqZkshYqTs6X4r2Ff9mz_ · 88 KB · txt
-- [ ] es · Rethink Priorities / 122.txt · 1vI9mwE8F7uqSEt05uWdFR2HeD8ymajtD · 89 KB · txt
-- [ ] es · Rethink Priorities / Deliberation may improve decision-making — Rethink Priorities.txt · 1XYEi-BhGXFbTKI4KS2edHk713c9oe_X9 · 89 KB · txt
-- [ ] es · Rethink Priorities / 71.txt · 1HKAW-umjJALOzWDvm5Rj9HnIA4SaIB21 · 89 KB · txt
-- [ ] es · Rethink Priorities / 119.txt · 1GuaI-7xeJJATj1DqARsNOWITlS71Ln43 · 92 KB · txt
-- [ ] es · Rethink Priorities / 76.txt · 1rTRjr9i0AZTTWhnEYyX_q6ZD1QM1eN7p · 93 KB · txt
-- [ ] es · Rethink Priorities / Global lead exposure report — Rethink Priorities.txt · 1GGYWy8_fuK9bNolNYr_N40bf9XcDbaPn · 93 KB · txt
-- [ ] es · Rethink Priorities / 56.txt · 1yFs9eg82zZfRHVbM81ylWaHJiMAhRolg · 93 KB · txt
-- [ ] es · Rethink Priorities / EA Survey 2020﹕ Donation Data — Rethink Priorities.txt · 1EGeXZoMwiZI3c9Jry2qlY3syNmzyQJ7J · 93 KB · txt
-- [ ] es · Rethink Priorities / 123.txt · 1ngrAkIQF8acJFDuNdL6KEcBuRqBee1Ka · 98 KB · txt
-- [ ] es · Rethink Priorities / 3.txt · 156bxy2bCwUBnMtA3V_xpucWEEL5CqdWX · 99 KB · txt
-- [ ] es · Rethink Priorities / 128.txt · 1cSwoxtnvqIKY1PoYOTOtJGg5QSQ1Mtgv · 100 KB · txt
-- [ ] es · Rethink Priorities / 8.txt · 1lGz4EjKerSeyLL6SFySZcb11O3sSE1-K · 100 KB · txt
-- [ ] es · Rethink Priorities / 20.txt · 196M05SDg7ULjX3uHp-pPMMehqwH6wBj9 · 101 KB · txt
-- [ ] es · Rethink Priorities / 126.txt · 19oB_P63rUxvsUBCAd9EBM0jALR2OHBqO · 109 KB · txt
-- [ ] es · Rethink Priorities / Corporate campaigns affect 9 to 120 years of chicken life per dollar spent — Rethink Priorities.txt · 1kjQqXneagSFg-Urh9HJtKbwD3xV9Ugib · 109 KB · txt
-- [ ] es · Rethink Priorities / 1.txt · 1t9OuY7R-bpMTx0rSQJ9M7LnwGv790k4- · 111 KB · txt
-- [ ] es · Rethink Priorities / 104.txt · 1nvMlRm2FxSDEyZ5X2JSwS1aqwEEXIaJv · 112 KB · txt
-- [ ] es · Rethink Priorities / 74.txt · 1ZVdp53aQPiK-xtGroXJ_95XfmhGyTkXs · 114 KB · txt
+- [x] es · Rethink Priorities / 113.txt · 1HGt96bYIBtV2VuF67wcW-TA12V4BEz0M · 63 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/Rethink Priorities 113.txt`)
+- [x] es · Rethink Priorities / 43.txt · 1JGM7dNPt6GGO5JnysdekyzNcG-ziQfD6 · 63 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 43.txt`)
+- [x] es · Rethink Priorities / Using artificial intelligence (machine vision) to increase the effectiveness of human-wildlife conflict mitigations could benefit WAW — Rethink Priorities.txt · 1crEVz4WXrvXDpxNZKwG1nnTGn1G_Su0M · 63 KB · txt · es done 2026-11-14 (9/9 batches, `Español/posts/Using artificial intelligence (machine vision) to increase the effectiveness of human-wildlife conflict mitigations could benefit WAW — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 140.txt · 1NeDu0bs2FBnAMtKHfpwIZRBKS5KN_Epz · 64 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 140.txt`)
+- [x] es · Rethink Priorities / Invertebrate sentience﹕ a useful empirical resource — Rethink Priorities.txt · 12gYzvmTahQWatJ_1Xw9OcnB88epB0zvP · 64 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Invertebrate sentience﹕ a useful empirical resource — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 27.txt · 1rWFB9svu1kY53BjghwI_LgBqMrxouv76 · 68 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 27.txt`)
+- [x] es · Rethink Priorities / 146.txt · 13SgDH9mbTC-XoKPALbzwaTJEE5Ov3aFn · 69 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 146.txt`)
+- [x] es · Rethink Priorities / 93.txt · 1VqdH3mx1Rd3h2kGF5b7Npyi9_sfcpiv8 · 69 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 93.txt`)
+- [x] es · Rethink Priorities / 68.txt · 1jPHr5d2CjeoWg3B9NznXfhFjn9ioAqQk · 71 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Rethink Priorities 68.txt`)
+- [x] es · Rethink Priorities / Towards a longtermist framework for evaluating democracy-related interventions — Rethink Priorities.txt · 1a1j0WTrY5vKPupd2N6Z78yWK8neh4UYG · 71 KB · txt · es done 2026-11-14 (10/10 batches, `Español/posts/Towards a longtermist framework for evaluating democracy-related interventions — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 22.txt · 14SxOck3sMBGensqjg9k7mvDcFpdjmJGv · 77 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 22.txt`)
+- [x] es · Rethink Priorities / 102.txt · 14X-0pqwpjkKu-PC4GMjuMHcK5uopLwah · 78 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 102.txt`)
+- [x] es · Rethink Priorities / 28.txt · 1bd1FGb0ScgtIkb_FW_OR5UPQz6z4plzI · 78 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 28.txt`)
+- [x] es · Rethink Priorities / 162.txt · 1eM13_J1JO_JTdNv2zR1plz_cu4R8_0Fb · 79 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 162.txt`)
+- [x] es · Rethink Priorities / 83.txt · 1cExwkqLS9nP1ij-2LnzAbHLlT1qZtX16 · 80 KB · txt · es done 2026-11-14 (11/11 batches, `Español/posts/Rethink Priorities 83.txt`)
+- [x] es · Rethink Priorities / 49.txt · 1lc0ZXBbO11bNRupJ1CdyP-hEfATcWxTA · 81 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Rethink Priorities 49.txt`)
+- [x] es · Rethink Priorities / My thoughts on nanotechnology strategy research as an EA cause area — Rethink Priorities.txt · 1_CAyIUKsChdBhBM9h0PNRiqhYl9ti101 · 81 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/My thoughts on nanotechnology strategy research as an EA cause area — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 130.txt · 13cSp_D4Z5Fd3mmqHAqvNUMN9H5dRje2F · 82 KB · txt · es done 2026-11-15 (11/11 batches, `Español/posts/Rethink Priorities 130.txt`)
+- [x] es · Rethink Priorities / 82.txt · 1jhWMBU3yhxGojUF46lyNhJg8GjLIh7Jm · 82 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Rethink Priorities 82.txt`)
+- [x] es · Rethink Priorities / 110.txt · 1gn8juNfxDdoJS3_fEdjUIdfxlF7bgMd_ · 82 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Rethink Priorities 110.txt`)
+- [x] es · Rethink Priorities / Intervention profile﹕ ballot initiatives — Rethink Priorities.txt · 1YlCMxG_yA9Q5iyIQk6c8AAW-N59SnbrV · 83 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Intervention profile﹕ ballot initiatives — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 25.txt · 1cy_ZGGLpjkCSzN2WFGtNee45ciC18pG4 · 85 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Rethink Priorities 25.txt`)
+- [x] es · Rethink Priorities / 127.txt · 16Mnx-oAn1w4zba7IYcNQgd80kRvAGBCd · 85 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 127.txt`)
+- [x] es · Rethink Priorities / Invertebrate welfare cause profile — Rethink Priorities.txt · 16vfC77OL4cbwAq9OXYm9xva2IqajCzAb · 85 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Invertebrate welfare cause profile — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 50.txt · 1jvXhtGlyuFstKYg58QRfXZdPIhjNw4-M · 86 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Rethink Priorities 50.txt`)
+- [x] es · Rethink Priorities / The rodent birth control landscape — Rethink Priorities.txt · 1nDQ7Tq_cs5Xr4lWVjzqQpByWb9ziZv9N · 86 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/The rodent birth control landscape — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 54.txt · 1x1IE54jYFYj-PSQyNk2zkH63JpQCwkHk · 86 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Rethink Priorities 54.txt`)
+- [x] es · Rethink Priorities / Effectiveness of a theory-informed documentary to reduce consumption of meat and animal products﹕ three randomized controlled experiments — Rethink Priorities.txt · 1Pn-ER5D64qpmiJt03529rQWZsnXd2GtL · 86 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Effectiveness of a theory-informed documentary to reduce consumption of meat and animal products﹕ three randomized controlled experiments — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 134.txt · 1hRkrkPKotHPrhYJVtI293LBvJnTjGTDC · 88 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 134.txt`)
+- [x] es · Rethink Priorities / Invertebrate sentience﹕ summary of findings, part 2 — Rethink Priorities.txt · 1ozxSOO271ikJqZkshYqTs6X4r2Ff9mz_ · 88 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Invertebrate sentience﹕ summary of findings, part 2 — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 122.txt · 1vI9mwE8F7uqSEt05uWdFR2HeD8ymajtD · 89 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 122.txt`)
+- [x] es · Rethink Priorities / Deliberation may improve decision-making — Rethink Priorities.txt · 1XYEi-BhGXFbTKI4KS2edHk713c9oe_X9 · 89 KB · txt · es done 2026-11-15 (12/12 batches, `Español/posts/Deliberation may improve decision-making — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 71.txt · 1HKAW-umjJALOzWDvm5Rj9HnIA4SaIB21 · 89 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 71.txt`)
+- [x] es · Rethink Priorities / 119.txt · 1GuaI-7xeJJATj1DqARsNOWITlS71Ln43 · 92 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 119.txt`)
+- [x] es · Rethink Priorities / 76.txt · 1rTRjr9i0AZTTWhnEYyX_q6ZD1QM1eN7p · 93 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 76.txt`)
+- [x] es · Rethink Priorities / Global lead exposure report — Rethink Priorities.txt · 1GGYWy8_fuK9bNolNYr_N40bf9XcDbaPn · 93 KB · txt · es done 2026-11-15 (14/14 batches, `Español/posts/Global lead exposure report — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 56.txt · 1yFs9eg82zZfRHVbM81ylWaHJiMAhRolg · 93 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/Rethink Priorities 56.txt`)
+- [x] es · Rethink Priorities / EA Survey 2020﹕ Donation Data — Rethink Priorities.txt · 1EGeXZoMwiZI3c9Jry2qlY3syNmzyQJ7J · 93 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/EA Survey 2020﹕ Donation Data — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 123.txt · 1ngrAkIQF8acJFDuNdL6KEcBuRqBee1Ka · 98 KB · txt · es done 2026-11-15 (14/14 batches, `Español/posts/Rethink Priorities 123.txt`)
+- [x] es · Rethink Priorities / 3.txt · 156bxy2bCwUBnMtA3V_xpucWEEL5CqdWX · 99 KB · txt · es done 2026-11-15 (14/14 batches, `Español/posts/Rethink Priorities 3.txt`)
+- [x] es · Rethink Priorities / 128.txt · 1cSwoxtnvqIKY1PoYOTOtJGg5QSQ1Mtgv · 100 KB · txt · es done 2026-11-15 (14/14 batches, `Español/posts/Rethink Priorities 128.txt`)
+- [x] es · Rethink Priorities / 8.txt · 1lGz4EjKerSeyLL6SFySZcb11O3sSE1-K · 100 KB · txt · es done 2026-11-20 (14/14 batches, `Español/posts/Rethink Priorities 8.txt`)
+- [x] es · Rethink Priorities / 20.txt · 196M05SDg7ULjX3uHp-pPMMehqwH6wBj9 · 101 KB · txt · es done 2026-11-20 (14/14 batches, `Español/posts/Rethink Priorities 20.txt`)
+- [x] es · Rethink Priorities / 126.txt · 19oB_P63rUxvsUBCAd9EBM0jALR2OHBqO · 109 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 126.txt`)
+- [x] es · Rethink Priorities / Corporate campaigns affect 9 to 120 years of chicken life per dollar spent — Rethink Priorities.txt · 1kjQqXneagSFg-Urh9HJtKbwD3xV9Ugib · 109 KB · txt · es done 2026-11-20 (15/15 batches, `Español/posts/Corporate campaigns affect 9 to 120 years of chicken life per dollar spent — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 1.txt · 1t9OuY7R-bpMTx0rSQJ9M7LnwGv790k4- · 111 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 1.txt`)
+- [x] es · Rethink Priorities / 104.txt · 1nvMlRm2FxSDEyZ5X2JSwS1aqwEEXIaJv · 112 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 104.txt`)
+- [x] es · Rethink Priorities / 74.txt · 1ZVdp53aQPiK-xtGroXJ_95XfmhGyTkXs · 114 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 74.txt`)
 - [ ] es · Rethink Priorities / Intervention report﹕ charter cities — Rethink Priorities.txt · 1V7dd22W7IO0eqbAetSr8zlIX0uELceDE · 114 KB · txt
 - [ ] es · Rethink Priorities / 15.txt · 1t7astlyEumHi57HwnEb7wI4nkGS_9FlF · 116 KB · txt
 - [ ] es · Rethink Priorities / 94.txt · 1tglthZBSiR7jPDdhWzRAxgWSPdoAv8ff · 122 KB · txt
-- [ ] es · Rethink Priorities / 105.txt · 11u9ZRO7hEYPSDACreLvPtFuMvxf0oAdh · 126 KB · txt
-- [ ] es · Rethink Priorities / 118.txt · 1brl7c6HQDA7jYBSyED4tHLULqhFjGzHR · 130 KB · txt
-- [ ] es · Rethink Priorities / 37.txt · 1gwaivh3x0FQEUqro93Eoaoh3OtKAvioA · 143 KB · txt
-- [ ] es · Rethink Priorities / 85.txt · 1_7rF9Av5-GZqAzNh4j8iEZ7EUNktPNDi · 148 KB · txt
+- [x] es · Rethink Priorities / 105.txt · 11u9ZRO7hEYPSDACreLvPtFuMvxf0oAdh · 126 KB · txt · es done 2026-11-20 (18/18 batches, `Español/posts/Rethink Priorities 105.txt`)
+- [x] es · Rethink Priorities / 118.txt · 1brl7c6HQDA7jYBSyED4tHLULqhFjGzHR · 130 KB · txt · es done 2026-11-20 (18/18 batches, `Español/posts/Rethink Priorities 118.txt`)
+- [x] es · Rethink Priorities / 37.txt · 1gwaivh3x0FQEUqro93Eoaoh3OtKAvioA · 143 KB · txt · es done 2026-11-20 (20/20 batches, `Español/posts/Rethink Priorities 37.txt`)
+- [x] es · Rethink Priorities / 85.txt · 1_7rF9Av5-GZqAzNh4j8iEZ7EUNktPNDi · 148 KB · txt · es done 2026-11-20 (20/20 batches, `Español/posts/Rethink Priorities 85.txt`)
 - [ ] es · Rethink Priorities / 84.txt · 1BqJNgbM1wXJxSYbo_JaURonKGwabairs · 157 KB · txt
-- [ ] es · Rethink Priorities / Health and happiness research topics—part 2﹕ the HALY+﹕ improving preference-based health metrics — Rethink Priorities.txt · 1VHWDpmEjVdDHS27jmxnT5frcqU_uqxXo · 157 KB · txt
-- [ ] es · Rethink Priorities / 87.txt · 1PK7gDI1p8IiablRvZBqVmdpImmyFIpvy · 158 KB · txt
-- [ ] es · Rethink Priorities / Differences in the intensity of valenced experience across species — Rethink Priorities.txt · 1yCAJbeOeGlf0G0ecrR_yyMqW1apikWDN · 158 KB · txt
-- [ ] es · Rethink Priorities / 90.txt · 1necv8Kx3k6QQ1qIh4zsSEqUTlKTvAKSh · 169 KB · txt
-- [ ] es · Rethink Priorities / 41.txt · 1qQzgP9-boF6YXzjVHxHpPILqdKfbpXx6 · 181 KB · txt
+- [x] es · Rethink Priorities / Health and happiness research topics—part 2﹕ the HALY+﹕ improving preference-based health metrics — Rethink Priorities.txt · 1VHWDpmEjVdDHS27jmxnT5frcqU_uqxXo · 157 KB · txt · es done 2026-11-20 (23/23 batches, `Español/posts/Health and happiness research topics—part 2﹕ the HALY+﹕ improving preference-based health metrics — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 87.txt · 1PK7gDI1p8IiablRvZBqVmdpImmyFIpvy · 158 KB · txt · es done 2026-11-20 (24/24 batches, `Español/posts/Rethink Priorities 87.txt`)
+- [x] es · Rethink Priorities / Differences in the intensity of valenced experience across species — Rethink Priorities.txt · 1yCAJbeOeGlf0G0ecrR_yyMqW1apikWDN · 158 KB · txt · es done 2026-11-20 (22/22 batches, `Español/posts/Differences in the intensity of valenced experience across species — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 90.txt · 1necv8Kx3k6QQ1qIh4zsSEqUTlKTvAKSh · 169 KB · txt · es done 2026-11-20 (24/24 batches, `Español/posts/Rethink Priorities 90.txt`)
+- [x] es · Rethink Priorities / 41.txt · 1qQzgP9-boF6YXzjVHxHpPILqdKfbpXx6 · 181 KB · txt · es done 2026-11-20 (25/25 batches, `Español/posts/Rethink Priorities 41.txt`)
 - [ ] es · Rethink Priorities / 32.txt · 1DEM7mBxmznBP81hwtM193UPeQpQyVVwL · 339 KB · txt
 - [x] es · gpi / Owen-Cotton-Barratt-HIlary-Greaves-A-bargaining-theoretic-approach-to-moral-uncertainty-1.txt · 1GIqvcvMPY0niwFRe2stRMy7ZHiRgXPLh · 3 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/Owen-Cotton-Barratt-HIlary-Greaves-A-bargaining-theoretic-approach-to-moral-uncertainty-1.txt`)
 - [x] es · gpi / Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt · 1Y50Zx2Pn95f3Kb7F543dJTbEswewkkt_ · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/Research-Prioritisation-at-the-Global-Priorities-Institute-1.txt`)
@@ -1786,12 +1786,12 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Andreas-Mogensen-Respect-for-others-risk-attitudes-and-the-long-run-future.txt · 1GyDdoN9Rp2aCLRHCy9erpHvCJQJ-aU1C · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Andreas-Mogensen-Respect-for-others-risk-attitudes-and-the-long-run-future.txt`)
 - [x] es · gpi / David-Thorstad-Andreas-Mogensen-Heuristics-for-clueless-agents.txt · 1aQ_H4bdkbX1D2rZH8PC7CdsFUKZ38PRv · 59 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/David-Thorstad-Andreas-Mogensen-Heuristics-for-clueless-agents.txt`)
 - [x] es · gpi / Karri-Heikkiken-GPI-working-paper-1.txt · 1Rr4-zcs9mKouy3SZuBjFklFOIJrp7yt5 · 60 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Karri-Heikkiken-GPI-working-paper-1.txt`)
-- [ ] es · gpi / Maya-Eden_The-cross-sectional-implications-of-the-social-discount-rate.txt · 1tRwzJa3OFTPnyCrW2aDQte7XBWZ-60Gk · 61 KB · txt
-- [ ] es · gpi / Mogensen_doomsday_rings_twice.txt · 18DlxmggYlKGCw66G5dlFU0sMAXPScKIO · 61 KB · txt
+- [x] es · gpi / Maya-Eden_The-cross-sectional-implications-of-the-social-discount-rate.txt · 1tRwzJa3OFTPnyCrW2aDQte7XBWZ-60Gk · 61 KB · txt · es done 2026-11-20 (8/8 batches, `Español/posts/Maya-Eden_The-cross-sectional-implications-of-the-social-discount-rate.txt`)
+- [x] es · gpi / Mogensen_doomsday_rings_twice.txt · 18DlxmggYlKGCw66G5dlFU0sMAXPScKIO · 61 KB · txt · es done 2026-11-20 (6/6 batches, `Español/posts/Mogensen_doomsday_rings_twice.txt`)
 - [ ] es · gpi / Thomas-Doomsday-and-Objective-Chance-Version-2.txt · 1ctjzxxVvZ5ylHDEEXEt8mkLsBJLgpigs · 61 KB · txt
 - [ ] es · gpi / Emma-J-Curran-Longtermism-aggregation-and-catastrophic-risk.txt · 1wp4tfbRZ9gesmuW_jY5xOxn2KP092-m2 · 63 KB · txt
-- [ ] es · gpi / Hayden-Wilkinson-Can-an-evidentialist-be-risk-averse.txt · 1L5zlvx0781A29SQTzdNGY9gLCI-P7lw0 · 63 KB · txt
-- [ ] es · gpi / Mogensen_Maximal_Cluelessness.txt · 1oFQ-YA27fexbSRpOx8GjfsYpnXjy47LJ · 66 KB · txt
+- [x] es · gpi / Hayden-Wilkinson-Can-an-evidentialist-be-risk-averse.txt · 1L5zlvx0781A29SQTzdNGY9gLCI-P7lw0 · 63 KB · txt · es done 2026-11-20 (8/8 batches, `Español/posts/Hayden-Wilkinson-Can-an-evidentialist-be-risk-averse.txt`)
+- [x] es · gpi / Mogensen_Maximal_Cluelessness.txt · 1oFQ-YA27fexbSRpOx8GjfsYpnXjy47LJ · 66 KB · txt · es done 2026-11-20 (9/9 batches, `Español/posts/Mogensen_Maximal_Cluelessness.txt`)
 - [ ] es · gpi / Andreas_Mogensen_maximal_cluelessness.txt · 1s31e8t7_UKzMLH53Lu6CRSVFZN1K6_mK · 67 KB · txt
 - [ ] es · gpi / Andreas-Mogensen_Maximal-cluelessness.txt · 1fkZaSHLsJBLmFwYII0M9X2FQAB2Wn0St · 67 KB · txt
 - [ ] es · gpi / Mogensen_Meaning_Medicine_Merit.txt · 1puj5jccSepfib2iZS79Zhy3xyWfDAW1d · 68 KB · txt

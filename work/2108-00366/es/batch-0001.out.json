@@ -1,0 +1,600 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Estimación del estado consciente de los agentes en vehículos autónomos"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Shane Parr1, Ishan Khatri1, Justin Svegliato2, y Shlomo Zilberstein2"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Resumen — Los sistemas autónomos suelen operar en entornos"
+  },
+  {
+   "id": "c000u0004",
+   "text": "en los que el comportamiento de varios agentes está coordinado por"
+  },
+  {
+   "id": "c000u0005",
+   "text": "un estado global compartido. La estimación confiable del estado global es"
+  },
+  {
+   "id": "c000u0006",
+   "text": "por ello crítica para operar con éxito en un entorno multiagente."
+  },
+  {
+   "id": "c000u0007",
+   "text": "Presentamos la estimación del estado consciente de los agentes, un marco para"
+  },
+  {
+   "id": "c000u0008",
+   "text": "calcular estimaciones indirectas del estado a partir de observaciones del"
+  },
+  {
+   "id": "c000u0009",
+   "text": "comportamiento de otros agentes en el entorno. También presentamos"
+  },
+  {
+   "id": "c000u0010",
+   "text": "la estimación del estado consciente de los agentes independiente de la transición, una"
+  },
+  {
+   "id": "c000u0011",
+   "text": "clase tratable de estimación del estado consciente de los agentes, y demostramos que permite"
+  },
+  {
+   "id": "c000u0012",
+   "text": "que la velocidad de inferencia escale linealmente con el número de"
+  },
+  {
+   "id": "c000u0013",
+   "text": "agentes en el entorno. Como ejemplo, modelamos la clasificación de semáforos"
+  },
+  {
+   "id": "c000u0014",
+   "text": "en casos de pérdida total de la observación directa."
+  },
+  {
+   "id": "c000u0015",
+   "text": "Al tener en cuenta las observaciones del comportamiento vehicular desde"
+  },
+  {
+   "id": "c000u0016",
+   "text": "varias direcciones de tráfico, nuestro enfoque muestra una precisión"
+  },
+  {
+   "id": "c000u0017",
+   "text": "superior a la de los métodos HMM existentes que solo usan el semáforo"
+  },
+  {
+   "id": "c000u0018",
+   "text": "sobre un conjunto de datos reales de vehículos autónomos, bajo diversos"
+  },
+  {
+   "id": "c000u0019",
+   "text": "escenarios simulados de oclusión."
+  },
+  {
+   "id": "c000u0020",
+   "text": "I. INTRODUCCIÓN"
+  },
+  {
+   "id": "c000u0021",
+   "text": "Los sistemas autónomos suelen operar en entornos en los que"
+  },
+  {
+   "id": "c000u0022",
+   "text": "el comportamiento de los agentes está regido tanto por su estado local"
+  },
+  {
+   "id": "c000u0023",
+   "text": "como por un estado global compartido que encapsula aspectos"
+  },
+  {
+   "id": "c000u0024",
+   "text": "importantes del entorno. La estimación confiable del estado global"
+  },
+  {
+   "id": "c000u0025",
+   "text": "es crítica para los sistemas multiagente robustos. Las señales de"
+  },
+  {
+   "id": "c000u0026",
+   "text": "coordinación gestionadas centralmente, como los semáforos para"
+  },
+  {
+   "id": "c000u0027",
+   "text": "vehículos autónomos [1], [2], [3], las balizas de radio para los robots aéreos au-"
+  },
+  {
+   "id": "c000u0028",
+   "text": "tónomos [4], [5] y las señales de socorro para operaciones de búsqueda"
+  },
+  {
+   "id": "c000u0029",
+   "text": "y rescate [6], [7], son ejemplos particularmente importantes"
+  },
+  {
+   "id": "c000u0030",
+   "text": "de estado global compartido. Recibir o interpretar mal estas señales"
+  },
+  {
+   "id": "c000u0031",
+   "text": "puede causar fallos catastróficos."
+  },
+  {
+   "id": "c000u0032",
+   "text": "Existen varios métodos para mitigar tales fallos catas-"
+  },
+  {
+   "id": "c000u0033",
+   "text": "tróficos. 1) Los sistemas pueden optar por transferir parte del"
+  },
+  {
+   "id": "c000u0034",
+   "text": "control a un asistente humano [8], [9]. 2) Los sistemas pueden optar"
+  },
+  {
+   "id": "c000u0035",
+   "text": "por recopilar información adicional para reducir la incertidumbre [10]. 3)"
+  },
+  {
+   "id": "c000u0036",
+   "text": "Los sistemas pueden optar por usar una comunicación limitada para compartir"
+  },
+  {
+   "id": "c000u0037",
+   "text": "información crítica entre agentes para mitigar el riesgo [11]. En"
+  },
+  {
+   "id": "c000u0038",
+   "text": "entornos de alto riesgo y parcialmente observables, donde la intervención"
+  },
+  {
+   "id": "c000u0039",
+   "text": "humana, la recopilación de información y la colaboración están"
+  },
+  {
+   "id": "c000u0040",
+   "text": "limitadas, estos métodos por sí solos son insuficientes. La estimación del estado"
+  },
+  {
+   "id": "c000u0041",
+   "text": "debe ser lo bastante robusta como para recuperar un estado global cuando la"
+  },
+  {
+   "id": "c000u0042",
+   "text": "percepción directa falla, lo que motiva el objetivo de nuestro trabajo."
+  },
+  {
+   "id": "c000u0043",
+   "text": "La Figura 1 muestra un escenario de ejemplo. Un vehículo autónomo azul"
+  },
+  {
+   "id": "c000u0044",
+   "text": ", modelado como un observador externo, se aproxima a una"
+  },
+  {
+   "id": "c000u0045",
+   "text": "Este trabajo fue financiado en parte por las becas NSF IIS-1724101, IIS-"
+  },
+  {
+   "id": "c000u0046",
+   "text": "1813490 y DGE-1451512."
+  },
+  {
+   "id": "c000u0047",
+   "text": "*Ambos autores contribuyeron por igual."
+  },
+  {
+   "id": "c000u0048",
+   "text": "1Trabajo realizado mientras eran estudiantes en la Universidad de Massachusetts Amherst."
+  },
+  {
+   "id": "c000u0049",
+   "text": "Correo electrónico: shane@sparr.io, ishan@khatri.io"
+  },
+  {
+   "id": "c000u0050",
+   "text": "2College of Information and Computer Sciences, University of"
+  },
+  {
+   "id": "c000u0051",
+   "text": "Massachusetts Amherst, MA, EE. UU. Correo electrónico: fjsvegliato,"
+  },
+  {
+   "id": "c000u0052",
+   "text": "shlomo g@cs.umass.edu"
+  },
+  {
+   "id": "c000u0053",
+   "text": "Fig. 1. Al observar agentes inteligentes del entorno, un sistema autónomo"
+  },
+  {
+   "id": "c000u0054",
+   "text": "puede recuperar señales de coordinación pese a una obstrucción total prolongada."
+  },
+  {
+   "id": "c000u0055",
+   "text": "intersección de tres vías con otros dos agentes: los vehículos"
+  },
+  {
+   "id": "c000u0056",
+   "text": "rojo y blanco operados por humanos. Debido al deslumbramiento en sus sensores,"
+  },
+  {
+   "id": "c000u0057",
+   "text": "el vehículo azul no puede observar el semáforo, un elemento crucial"
+  },
+  {
+   "id": "c000u0058",
+   "text": "del estado global. Sin embargo, al observar cómo gira el vehículo"
+  },
+  {
+   "id": "c000u0059",
+   "text": "rojo y cómo se detiene el blanco, el vehículo azul"
+  },
+  {
+   "id": "c000u0060",
+   "text": "puede recuperar correctamente el estado del semáforo sin"
+  },
+  {
+   "id": "c000u0061",
+   "text": "observación directa ni comunicación entre vehículos."
+  },
+  {
+   "id": "c000u0062",
+   "text": "Un enfoque sencillo para la estimación del estado es usar un modelo oculto de"
+  },
+  {
+   "id": "c000u0063",
+   "text": "Markov (HMM) u otro modelo gráfico para"
+  },
+  {
+   "id": "c000u0064",
+   "text": "suavizar observaciones faltantes o erróneas. Aunque los HMM"
+  },
+  {
+   "id": "c000u0065",
+   "text": "pueden suavizar una señal en presencia de ruido, tienen dificultades"
+  },
+  {
+   "id": "c000u0066",
+   "text": "con la obstrucción total durante largos periodos [12]. También"
+  },
+  {
+   "id": "c000u0067",
+   "text": "tienen dificultades para incorporar información compleja porque,"
+  },
+  {
+   "id": "c000u0068",
+   "text": "en general, el número de estados crece exponencialmente con el"
+  },
+  {
+   "id": "c000u0069",
+   "text": "número de variables [13], [14], y por ello la mayoría de los modelos"
+  },
+  {
+   "id": "c000u0070",
+   "text": "evitan usar información adicional para representar el"
+  },
+  {
+   "id": "c000u0071",
+   "text": "comportamiento de otros agentes. Sin embargo, como los HMM funcionan"
+  },
+  {
+   "id": "c000u0072",
+   "text": "bien para el suavizado temporal, se han usado ampliamente en"
+  },
+  {
+   "id": "c000u0073",
+   "text": "escenarios multiagente, como la clasificación de semáforos [15],"
+  },
+  {
+   "id": "c000u0074",
+   "text": "[16]. Las redes bayesianas dinámicas (DBN) son una"
+  },
+  {
+   "id": "c000u0075",
+   "text": "generalización de los HMM y de las redes bayesianas que añaden"
+  },
+  {
+   "id": "c000u0076",
+   "text": "una estructura interna de red bayesiana al HMM. La"
+  },
+  {
+   "id": "c000u0077",
+   "text": "estructura de las DBN debe darse o aprenderse, y la inferencia exacta"
+  },
+  {
+   "id": "c000u0078",
+   "text": "puede no ser viable en tiempo real [17]."
+  },
+  {
+   "id": "c000u0079",
+   "text": "Alternativamente, la estimación del estado y la toma de decisiones pueden"
+  },
+  {
+   "id": "c000u0080",
+   "text": "gestionarse de forma concurrente. Un proceso de decisión de Markov parcialmente"
+  },
+  {
+   "id": "c000u0081",
+   "text": "observable (POMDP) [10] funciona manteniendo y"
+  },
+  {
+   "id": "c000u0082",
+   "text": "actualizando una creencia sobre los estados y puede extenderse a múltiples"
+  },
+  {
+   "id": "c000u0083",
+   "text": "agentes descentralizados como un POMDP descentralizado (Dec-"
+  },
+  {
+   "id": "c000u0084",
+   "text": "POMDP) [18]. Los POMDP y los Dec-POMDP, respectivamente,"
+  },
+  {
+   "id": "c000u0085",
+   "text": "siendo NP y NEXP difíciles de resolver de forma óptima [19], [20], son arXiv:2108.00366v1  [cs.RO]  1 Aug 2021"
+  },
+  {
+   "id": "c000u0086",
+   "text": "a menudo intratables sin supuestos simplificadores y"
+  },
+  {
+   "id": "c000u0087",
+   "text": "un modelo conjunto preciso de todas las interacciones plausibles entre agentes."
+  },
+  {
+   "id": "c000u0088",
+   "text": "En este trabajo proponemos un marco novedoso para la estimación del estado consciente de los"
+  },
+  {
+   "id": "c000u0089",
+   "text": "agentes, en el que las observaciones ruidosas del estado pueden"
+  },
+  {
+   "id": "c000u0090",
+   "text": "combinarse con observaciones directas de otros agentes mientras"
+  },
+  {
+   "id": "c000u0091",
+   "text": "ejecutan una política. El marco de estimación del estado consciente de los agentes"
+  },
+  {
+   "id": "c000u0092",
+   "text": "nos permite combinar las ventajas de un HMM con"
+  },
+  {
+   "id": "c000u0093",
+   "text": "información adicional (políticas que resuelven un Dec-MDP) mediante"
+  },
+  {
+   "id": "c000u0094",
+   "text": "una representación DBN para reconstruir la señal de coordinación global"
+  },
+  {
+   "id": "c000u0095",
+   "text": "de forma robusta y con un enfoque de teoría de la decisión."
+  },
+  {
+   "id": "c000u0096",
+   "text": "Nuestras contribuciones clave incluyen formalizar un marco general"
+  },
+  {
+   "id": "c000u0097",
+   "text": "para la estimación del estado consciente de los agentes y destacar las"
+  },
+  {
+   "id": "c000u0098",
+   "text": "ventajas de la propiedad de independencia de la transición. Proporcionamos"
+  },
+  {
+   "id": "c000u0099",
+   "text": "una construcción DBN (Figura 2) para la cual la inferencia es equiv-"
+  },
+  {
+   "id": "c000u0100",
+   "text": "alente a resolver el problema de estimación del estado consciente de los agentes independiente de la transición"
+  },
+  {
+   "id": "c000u0101",
+   "text": "y aplicamos este enfoque al problema"
+  },
+  {
+   "id": "c000u0102",
+   "text": "de clasificación de semáforos por un vehículo autónomo cuando"
+  },
+  {
+   "id": "c000u0103",
+   "text": "el semáforo puede estar oculto. Ofrecemos resultados sobre un conjunto de datos"
+  },
+  {
+   "id": "c000u0104",
+   "text": "reales de escenarios de semáforos, en el que el comportamiento"
+  },
+  {
+   "id": "c000u0105",
+   "text": "de otros vehículos desde varias direcciones de tráfico se usa"
+  },
+  {
+   "id": "c000u0106",
+   "text": "para obtener información sobre el estado de la intersección. Nuestros"
+  },
+  {
+   "id": "c000u0107",
+   "text": "resultados muestran que nuestro enfoque exhibe una mayor precisión"
+  },
+  {
+   "id": "c000u0108",
+   "text": "y es más robusto que los enfoques competidores que solo usan"
+  },
+  {
+   "id": "c000u0109",
+   "text": "datos de imagen directos del semáforo."
+  },
+  {
+   "id": "c000u0110",
+   "text": "II. ANTECEDENTES"
+  },
+  {
+   "id": "c000u0111",
+   "text": "Basamos nuestra representación de un problema de estimación del estado consciente de los agentes en un"
+  },
+  {
+   "id": "c000u0112",
+   "text": "proceso de decisión de Markov descentralizado factorizado de n agentes (Dec-MDP),"
+  },
+  {
+   "id": "c000u0113",
+   "text": "un marco formal de toma de decisiones"
+  },
+  {
+   "id": "c000u0114",
+   "text": "estrechamente relacionado con los Dec-POMDP. Los Dec-MDP factorizados de n-"
+  },
+  {
+   "id": "c000u0115",
+   "text": "agentes modelan la resolución cooperativa de problemas multiagente"
+  },
+  {
+   "id": "c000u0116",
+   "text": "en entornos estocásticos y parcialmente observables, usando"
+  },
+  {
+   "id": "c000u0117",
+   "text": "una representación factorizada del estado, con la propiedad especial de que"
+  },
+  {
+   "id": "c000u0118",
+   "text": "ninguna parte del entorno está oculta para cada agente [20],"
+  },
+  {
+   "id": "c000u0119",
+   "text": "[21]. Cuando se combinan con una política conocida, estos marcos"
+  },
+  {
+   "id": "c000u0120",
+   "text": "permiten una estimación del estado precisa y eficiente."
+  },
+  {
+   "id": "c000u0121",
+   "text": "Un Dec-POMDP factorizado de n agentes se define mediante una tupla"
+  },
+  {
+   "id": "c000u0122",
+   "text": "hI;S;A;T;R;"
+  },
+  {
+   "id": "c000u0123",
+   "text": ";Oi. I es un conjunto de n agentes. S=S0"
+  },
+  {
+   "id": "c000u0124",
+   "text": "S1S n es un conjunto finito de estados factorizados: un espacio global"
+  },
+  {
+   "id": "c000u0125",
+   "text": "de estados global S0 y un espacio de estados local Si&gt;0 para cada agente"
+  },
+  {
+   "id": "c000u0126",
+   "text": "i2I. A=A1A n es un conjunto finito de acciones conjuntas:"
+  },
+  {
+   "id": "c000u0127",
+   "text": "un conjunto de acciones Ai para cada agente i2I. T:SAS!"
+  },
+  {
+   "id": "c000u0128",
+   "text": "[0;1] es una función de transición que representa la probabilidad"
+  },
+  {
+   "id": "c000u0129",
+   "text": "T(s0js;~ a) =Pr(s0js;~ a) de alcanzar el estado factorizado s02S"
+  },
+  {
+   "id": "c000u0130",
+   "text": "tras ejecutar la acción conjunta ~ a2A en el estado factorizado s2S."
+  },
+  {
+   "id": "c000u0131",
+   "text": "R:SAS! R es una función de recompensa que representa la"
+  },
+  {
+   "id": "c000u0132",
+   "text": "recompensa inmediata esperada R(s;~ a;s0) de alcanzar el"
+  },
+  {
+   "id": "c000u0133",
+   "text": "estado factorizado s02S tras ejecutar la acción conjunta ~ a2A en el"
+  },
+  {
+   "id": "c000u0134",
+   "text": "estado s2 S."
+  },
+  {
+   "id": "c000u0135",
+   "text": "n es un conjunto finito de"
+  },
+  {
+   "id": "c000u0136",
+   "text": "observaciones conjuntas: un conjunto de observaciones"
+  },
+  {
+   "id": "c000u0137",
+   "text": "i para cada agente i2I."
+  },
+  {
+   "id": "c000u0138",
+   "text": "O:AS"
+  },
+  {
+   "id": "c000u0139",
+   "text": "![0;1] es una función de observación que"
+  },
+  {
+   "id": "c000u0140",
+   "text": "representa la probabilidad O(~ !j~ a;s) =Pr(~ !j~ a;s) de la observación conjunta"
+  },
+  {
+   "id": "c000u0141",
+   "text": "~ !2"
+  },
+  {
+   "id": "c000u0142",
+   "text": "tras tomar la acción conjunta ~ a2A y terminar"
+  },
+  {
+   "id": "c000u0143",
+   "text": "en el estado factorizado s2S. Un Dec-MDP es una clase específica de Dec-POMDP en la que, para cada observación conjunta ~ !2"
+  },
+  {
+   "id": "c000u0144",
+   "text": ", existe"
+  },
+  {
+   "id": "c000u0145",
+   "text": "algún s2S tal que Pr(sj~ !) = 1 ."
+  },
+  {
+   "id": "c000u0146",
+   "text": "Un Dec-MDP factorizado de n agentes es localmente totalmente observable"
+  },
+  {
+   "id": "c000u0147",
+   "text": "si, para cada observación local !i2"
+  },
+  {
+   "id": "c000u0148",
+   "text": "i y estado global s0,"
+  },
+  {
+   "id": "c000u0149",
+   "text": "existe algún estado local si tal que Pr(si;s0j!i) ="
+  }
+ ]
+}

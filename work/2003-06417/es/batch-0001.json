@@ -1,0 +1,460 @@
+{
+ "book": "2003-06417",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Sparse Graphical Memory for Robust Planning"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Scott Emmons*"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Berkeley AI ResearchAjay Jain*"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Berkeley AI ResearchMichael Laskin*"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Berkeley AI Research"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Thanard Kurutach"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Berkeley AI ResearchPieter Abbeel"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Berkeley AI ResearchDeepak Pathak"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Carnegie Mellon University"
+  },
+  {
+   "id": "c000u0010",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0011",
+   "text": "To operate effectively in the real world, agents should be able to act from high-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "dimensional raw sensory input such as images and achieve diverse goals across long"
+  },
+  {
+   "id": "c000u0013",
+   "text": "time-horizons. Current deep reinforcement and imitation learning methods can"
+  },
+  {
+   "id": "c000u0014",
+   "text": "learn directly from high-dimensional inputs but do not scale well to long-horizon"
+  },
+  {
+   "id": "c000u0015",
+   "text": "tasks. In contrast, classical graphical methods like A* search are able to solve"
+  },
+  {
+   "id": "c000u0016",
+   "text": "long-horizon tasks, but assume that the state space is abstracted away from raw"
+  },
+  {
+   "id": "c000u0017",
+   "text": "sensory input. Recent works have attempted to combine the strengths of deep"
+  },
+  {
+   "id": "c000u0018",
+   "text": "learning and classical planning; however, dominant methods in this domain are"
+  },
+  {
+   "id": "c000u0019",
+   "text": "still quite brittle and scale poorly with the size of the environment. We introduce"
+  },
+  {
+   "id": "c000u0020",
+   "text": "Sparse Graphical Memory (SGM), a new data structure that stores states and"
+  },
+  {
+   "id": "c000u0021",
+   "text": "feasible transitions in a sparse memory. SGM aggregates states according to a"
+  },
+  {
+   "id": "c000u0022",
+   "text": "novel two-way consistency objective, adapting classic state aggregation criteria"
+  },
+  {
+   "id": "c000u0023",
+   "text": "to goal-conditioned RL: two states are redundant when they are interchangeable"
+  },
+  {
+   "id": "c000u0024",
+   "text": "both as goals and as starting states. Theoretically, we prove that merging nodes"
+  },
+  {
+   "id": "c000u0025",
+   "text": "according to two-way consistency leads to an increase in shortest path lengths that"
+  },
+  {
+   "id": "c000u0026",
+   "text": "scales only linearly with the merging threshold. Experimentally, we show that SGM"
+  },
+  {
+   "id": "c000u0027",
+   "text": "signiﬁcantly outperforms current state of the art methods on long horizon, sparse-"
+  },
+  {
+   "id": "c000u0028",
+   "text": "reward visual navigation tasks. Project video and code are available at https:"
+  },
+  {
+   "id": "c000u0029",
+   "text": "//mishalaskin.github.io/sgm/ ."
+  },
+  {
+   "id": "c000u0030",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Figure 1: Illustration of Sparse Graphical Memory"
+  },
+  {
+   "id": "c000u0032",
+   "text": "(SGM). New states are either merged with existing"
+  },
+  {
+   "id": "c000u0033",
+   "text": "graph nodes according to our two-way consistency"
+  },
+  {
+   "id": "c000u0034",
+   "text": "criterion, or a new node is generated. After graph"
+  },
+  {
+   "id": "c000u0035",
+   "text": "construction, incorrect edges representing infeasi-"
+  },
+  {
+   "id": "c000u0036",
+   "text": "ble transitions are corrected.Learning-driven approaches to control, like imi-"
+  },
+  {
+   "id": "c000u0037",
+   "text": "tation learning and reinforcement learning, have"
+  },
+  {
+   "id": "c000u0038",
+   "text": "been quite successful in both training agents to"
+  },
+  {
+   "id": "c000u0039",
+   "text": "act from raw, high-dimensional input [ 34] as"
+  },
+  {
+   "id": "c000u0040",
+   "text": "well as to reach multiple goals by condition-"
+  },
+  {
+   "id": "c000u0041",
+   "text": "ing on them [ 1,35]. However, this success has"
+  },
+  {
+   "id": "c000u0042",
+   "text": "been limited to short horizon scenarios, and scal-"
+  },
+  {
+   "id": "c000u0043",
+   "text": "ing these methods to distant goals remains ex-"
+  },
+  {
+   "id": "c000u0044",
+   "text": "tremely challenging. On the other hand, clas-"
+  },
+  {
+   "id": "c000u0045",
+   "text": "sical planning algorithms have enjoyed great"
+  },
+  {
+   "id": "c000u0046",
+   "text": "success in long-horizon tasks with distant goals"
+  },
+  {
+   "id": "c000u0047",
+   "text": "by reduction to graph search [ 18,25]. For in-"
+  },
+  {
+   "id": "c000u0048",
+   "text": "stance, A* was successfully used to control"
+  },
+  {
+   "id": "c000u0049",
+   "text": "Shakey the robot for real-world navigation over"
+  },
+  {
+   "id": "c000u0050",
+   "text": "ﬁve decades ago [ 7]. Unfortunately, the graph"
+  },
+  {
+   "id": "c000u0051",
+   "text": "nodes on which these search algorithms operate"
+  },
+  {
+   "id": "c000u0052",
+   "text": "*Equal contribution. Author order determined randomly. {emmons, ajayj, mlaskin}@berkeley.edu"
+  },
+  {
+   "id": "c000u0053",
+   "text": "34th Conference on Neural Information Processing Systems (NeurIPS 2020), Vancouver, Canada.arXiv:2003.06417v3  [cs.LG]  12 Nov 2020"
+  },
+  {
+   "id": "c000u0054",
+   "text": "A B C"
+  },
+  {
+   "id": "c000u0055",
+   "text": "Original graph: New image"
+  },
+  {
+   "id": "c000u0056",
+   "text": "A B C"
+  },
+  {
+   "id": "c000u0057",
+   "text": "Modified graph :(a) Node merging example"
+  },
+  {
+   "id": "c000u0058",
+   "text": "A B C"
+  },
+  {
+   "id": "c000u0059",
+   "text": "Original graph: New image"
+  },
+  {
+   "id": "c000u0060",
+   "text": "A B C"
+  },
+  {
+   "id": "c000u0061",
+   "text": "Modified graph : D (b) Node creation example"
+  },
+  {
+   "id": "c000u0062",
+   "text": "Figure 2: Examples where two-way consistency (TWC) merges nodes (left) and creates a new node"
+  },
+  {
+   "id": "c000u0063",
+   "text": "(right). Consider a directed graph with three nodes connected as A$B!C. Given a new image"
+  },
+  {
+   "id": "c000u0064",
+   "text": "in the dashed yellow box, should it be merged into an existing node or a new node be created? (a) On"
+  },
+  {
+   "id": "c000u0065",
+   "text": "the left, we can merge the new image with node A safely. (b) On the right, the new image D contains"
+  },
+  {
+   "id": "c000u0066",
+   "text": "a bottle which is about to fall off the table edge. While B is perceptually similar to the new image,"
+  },
+  {
+   "id": "c000u0067",
+   "text": "the agent cannot move the bottle from D to A, but it can move from B to A. As we cannot transition"
+  },
+  {
+   "id": "c000u0068",
+   "text": "to neighbors in the same manner, our TWC criterion is not satisﬁed and a new node is created."
+  },
+  {
+   "id": "c000u0069",
+   "text": "is abstracted away from raw sensory data via domain-speciﬁc priors, and planning over these nodes"
+  },
+  {
+   "id": "c000u0070",
+   "text": "assumes access to well-deﬁned edges as well as a perfect controller to move between nodes. Hence,"
+  },
+  {
+   "id": "c000u0071",
+   "text": "these planning methods struggle when applied to agents operating directly from high-dimensional,"
+  },
+  {
+   "id": "c000u0072",
+   "text": "raw-sensory images [32]."
+  },
+  {
+   "id": "c000u0073",
+   "text": "How can we have best of both worlds, i.e., combine the long-horizon ability of classic graph-based"
+  },
+  {
+   "id": "c000u0074",
+   "text": "planning with the ﬂexibility of modern, parametric, learning-driven control? One way is to build a"
+  },
+  {
+   "id": "c000u0075",
+   "text": "graph out of an agent’s experience in the environment by constructing a node for every state and use a"
+  },
+  {
+   "id": "c000u0076",
+   "text": "learning-based controller (whether RL or imitation) to move between those nodes. Some recent work"
+  },
+  {
+   "id": "c000u0077",
+   "text": "has investigated this combination in the context of navigation [ 9,41]; however, these graphs grow"
+  },
+  {
+   "id": "c000u0078",
+   "text": "quadratically in terms of edges and quickly become unscalable beyond small mazes [ 9]. This strategy"
+  },
+  {
+   "id": "c000u0079",
+   "text": "either leads to extremely brittle plans because such large graphs contain many errors (infeasible"
+  },
+  {
+   "id": "c000u0080",
+   "text": "transitions represented by edges), or relies on human demonstrations for bootstrapping [41]."
+  },
+  {
+   "id": "c000u0081",
+   "text": "In this work, we propose to address challenges in combining the classical and modern paradigms by"
+  },
+  {
+   "id": "c000u0082",
+   "text": "dynamically sparsifying the graph as the agent collects more experience in the environment to build"
+  },
+  {
+   "id": "c000u0083",
+   "text": "what we call Sparse Graphical Memory (SGM), illustrated in Figure 1. In fact, building a sparse"
+  },
+  {
+   "id": "c000u0084",
+   "text": "memory of key events has long been argued by neuroscientists to be fundamental to animal cognition."
+  },
+  {
+   "id": "c000u0085",
+   "text": "The idea of building cognitive topological maps was ﬁrst demonstrated in rats by seminal work of [ 47]."
+  },
+  {
+   "id": "c000u0086",
+   "text": "The key aspect that makes building and reasoning over these maps feasible in the ever-changing,"
+  },
+  {
+   "id": "c000u0087",
+   "text": "dynamic real world is the sparse structure enforced by landmark-based embedding [ 12,14,48]. Yet,"
+  },
+  {
+   "id": "c000u0088",
+   "text": "in artiﬁcial agents, automatic discovery of sparse landmark nodes remains a key challenge."
+  },
+  {
+   "id": "c000u0089",
+   "text": "One way to discover a sparse graph structure is to dynamically merge similar nodes. But how does one"
+  },
+  {
+   "id": "c000u0090",
+   "text": "obtain a similarity measure? This is a subtle but central piece of the puzzle. States that look similar"
+  },
+  {
+   "id": "c000u0091",
+   "text": "in the observation space may be far apart in the action space, and vice-versa. Consider the example"
+  },
+  {
+   "id": "c000u0092",
+   "text": "in Figure 2, where the graph already contains 3 nodes fA;B;Cg. In 2a, similar looking nodes can"
+  },
+  {
+   "id": "c000u0093",
+   "text": "be merged safely. While in 2b, although the new node Dis visually similar to B, but merging with"
+  },
+  {
+   "id": "c000u0094",
+   "text": "Bwould imply that the bottle can be saved from breaking. Therefore, a purely visual comparison"
+  },
+  {
+   "id": "c000u0095",
+   "text": "of the scenes cannot serve as a viable metric. We propose to use an asymmetric distance function"
+  },
+  {
+   "id": "c000u0096",
+   "text": "between nodes and employ two-way consistency (TWC) as the similarity measure for merging nodes"
+  },
+  {
+   "id": "c000u0097",
+   "text": "dynamically. The basic idea is that two nodes are similar if they both can be reached with a similar"
+  },
+  {
+   "id": "c000u0098",
+   "text": "number of steps from all their neighbors as well as if all their neighbors can be reached from both"
+  },
+  {
+   "id": "c000u0099",
+   "text": "of them with similar effort. For our conceptual example, it is not possible to go back from the"
+  },
+  {
+   "id": "c000u0100",
+   "text": "falling-bottle to the standing-bottle, and hence the two-way consistency does not align for scene B"
+  },
+  {
+   "id": "c000u0101",
+   "text": "and the new state. Despite similar visual appearance, they will not be merged. We derive two-way"
+  },
+  {
+   "id": "c000u0102",
+   "text": "consistency as an extension of prior Q-function based aggregation criteria to goal-conditioned tasks,"
+  },
+  {
+   "id": "c000u0103",
+   "text": "and we prove that the sparse graphs that result from TWC preserve (up to an error factor that scales"
+  },
+  {
+   "id": "c000u0104",
+   "text": "linearly with the merging threshold) the quality of the original dense graphs."
+  },
+  {
+   "id": "c000u0105",
+   "text": "We evaluate the success of our method, SGM, in a variety of navigation environments. First, we"
+  },
+  {
+   "id": "c000u0106",
+   "text": "observe in Table 1 that SGM has a signiﬁcantly higher success rate than previous methods, on average"
+  },
+  {
+   "id": "c000u0107",
+   "text": "increasing the success rate by 2.1x across the environments tested. As our ablation experiments"
+  },
+  {
+   "id": "c000u0108",
+   "text": "demonstrate, SGM’s success is due in large part to its sparse structure that enables efﬁcient correction"
+  },
+  {
+   "id": "c000u0109",
+   "text": "of distance metric errors. In addition, we see that the performance gains of SGM hold across a range"
+  },
+  {
+   "id": "c000u0110",
+   "text": "of environment difﬁculties from a simple point maze to complex visual environments like ViZDoom"
+  },
+  {
+   "id": "c000u0111",
+   "text": "and SafetyGym. Finally, compared to prior methods, planning with our proposed sparse memory can"
+  },
+  {
+   "id": "c000u0112",
+   "text": "lead to nearly an order of magnitude increase in speed (see Appendix E)."
+  },
+  {
+   "id": "c000u0113",
+   "text": "2 Related work"
+  }
+ ]
+}

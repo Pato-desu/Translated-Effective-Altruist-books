@@ -1,0 +1,596 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Detección de categorías abiertas con garantías PAC"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Si Liu* 1Risheek Garrepalli* 2Thomas G. Dietterich2Alan Fern2Dan Hendrycks3"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0004",
+   "text": "La detección de categorías abiertas es el problema de detec-"
+  },
+  {
+   "id": "c000u0005",
+   "text": "tar instancias de prueba “extrañas” que pertenecen a categorías"
+  },
+  {
+   "id": "c000u0006",
+   "text": "o clases que no estaban presentes en los datos de"
+  },
+  {
+   "id": "c000u0007",
+   "text": "entrenamiento. En muchas aplicaciones, detectar de forma fiable"
+  },
+  {
+   "id": "c000u0008",
+   "text": "a estos extraños es esencial para garantizar la seguridad y"
+  },
+  {
+   "id": "c000u0009",
+   "text": "la precisión de las predicciones sobre el conjunto de prueba. Por desgracia,"
+  },
+  {
+   "id": "c000u0010",
+   "text": "no existen algoritmos que ofrezcan garantías teóricas sobre"
+  },
+  {
+   "id": "c000u0011",
+   "text": "su capacidad para detectar extraños bajo supuestos"
+  },
+  {
+   "id": "c000u0012",
+   "text": "generales. Además, aunque existen algo-"
+  },
+  {
+   "id": "c000u0013",
+   "text": "ritmos para la detección de categorías abiertas, hay"
+  },
+  {
+   "id": "c000u0014",
+   "text": "pocos resultados empíricos que informen directamente sobre las tasas de detección de extraños."
+  },
+  {
+   "id": "c000u0015",
+   "text": "Así pues, existen brechas significativas, teóricas"
+  },
+  {
+   "id": "c000u0016",
+   "text": "y empíricas en nuestra comprensión de la detección de categorías abiertas. En este artículo damos"
+  },
+  {
+   "id": "c000u0017",
+   "text": "un paso para cerrar esta brecha al estudiar"
+  },
+  {
+   "id": "c000u0018",
+   "text": "una forma de abordar esta brecha mediante el estudio de una"
+  },
+  {
+   "id": "c000u0019",
+   "text": "variante simple, pero de relevancia práctica, de la detección de categorías abiertas."
+  },
+  {
+   "id": "c000u0020",
+   "text": "En nuestro planteamiento disponemos de un conjunto de entrenamiento “limpio” que contiene solo"
+  },
+  {
+   "id": "c000u0021",
+   "text": "se proporciona un conjunto de entrenamiento “limpio” que contiene"
+  },
+  {
+   "id": "c000u0022",
+   "text": "solo las categorías objetivo de interés, y un"
+  },
+  {
+   "id": "c000u0023",
+   "text": "conjunto de entrenamiento “contaminado” sin etiquetar que contiene"
+  },
+  {
+   "id": "c000u0024",
+   "text": "una fracción de ejemplos extraños. Bajo el"
+  },
+  {
+   "id": "c000u0025",
+   "text": "supuesto de que conocemos una cota superior de , "
+  },
+  {
+   "id": "c000u0026",
+   "text": "desarrollamos un algoritmo con garantías de tipo PAC"
+  },
+  {
+   "id": "c000u0027",
+   "text": "sobre la tasa de detección de extraños, mientras buscamos"
+  },
+  {
+   "id": "c000u0028",
+   "text": "minimizar las falsas alarmas. Los resultados empíricos sobre datos sintéticos"
+  },
+  {
+   "id": "c000u0029",
+   "text": "y en conjuntos de referencia estándar muestran la"
+  },
+  {
+   "id": "c000u0030",
+   "text": "eficacia de los regímenes en los que el algoritmo puede funcionar"
+  },
+  {
+   "id": "c000u0031",
+   "text": "y proporciona una línea base para futuros avances."
+  },
+  {
+   "id": "c000u0032",
+   "text": "1. Introducción"
+  },
+  {
+   "id": "c000u0033",
+   "text": "La mayoría de los sistemas de aprendizaje automático asumen, implícita o explícitamente,"
+  },
+  {
+   "id": "c000u0034",
+   "text": "que su experiencia de entrenamiento es representativa de su experiencia"
+  },
+  {
+   "id": "c000u0035",
+   "text": "de prueba. Este supuesto rara vez se cumple en los despliegues reales"
+  },
+  {
+   "id": "c000u0036",
+   "text": "del aprendizaje automático, donde “incógnitas desconocidas”"
+  },
+  {
+   "id": "c000u0037",
+   "text": "o datos “extraños” pueden surgir sin aviso. Ignorar"
+  },
+  {
+   "id": "c000u0038",
+   "text": "*Igual contribución. 1Departamento de Estadística, Universidad Estatal de Oregón, Oregón, EE. UU."
+  },
+  {
+   "id": "c000u0039",
+   "text": "2Escuela de EECS, Universidad Estatal de Oregón, Oregón, EE. UU."
+  },
+  {
+   "id": "c000u0040",
+   "text": "3Universidad de California, Berkeley, California, EE. UU."
+  },
+  {
+   "id": "c000u0041",
+   "text": "EE. UU. Correspondencia a: Si Liu &lt;lius2@oregonstate.edu &gt;."
+  },
+  {
+   "id": "c000u0042",
+   "text": "Actas de la 35.ª Conferencia Internacional sobre Aprendizaje Automático"
+  },
+  {
+   "id": "c000u0043",
+   "text": "Estocolmo, Suecia, PMLR 80, 2018. Copyright 2018"
+  },
+  {
+   "id": "c000u0044",
+   "text": "por los autores. Ignorar la posibilidad de tales extraños puede acarrear graves problemas de seguridad"
+  },
+  {
+   "id": "c000u0045",
+   "text": "en muchas aplicaciones y degradar de forma significativa"
+  },
+  {
+   "id": "c000u0046",
+   "text": "la precisión de las predicciones sobre el conjunto de prueba en otras. Por ejemplo,"
+  },
+  {
+   "id": "c000u0047",
+   "text": "considere una aplicación científica en la que un clasificador"
+  },
+  {
+   "id": "c000u0048",
+   "text": "se entrena para reconocer categorías específicas de insectos en muestras de agua dulce"
+  },
+  {
+   "id": "c000u0049",
+   "text": "con el fin de detectar cambios ambientales importantes"
+  },
+  {
+   "id": "c000u0050",
+   "text": "(Lytle et al., 2010). Las muestras de prueba suelen"
+  },
+  {
+   "id": "c000u0051",
+   "text": "contener cierta fracción de especímenes que pertenecen a especies"
+  },
+  {
+   "id": "c000u0052",
+   "text": "no representadas en los datos de entrenamiento. Un clasificador que desconozca"
+  },
+  {
+   "id": "c000u0053",
+   "text": "estas nuevas especies clasificará erróneamente los especímenes"
+  },
+  {
+   "id": "c000u0054",
+   "text": "como pertenecientes a especies existentes. Esto producirá"
+  },
+  {
+   "id": "c000u0055",
+   "text": "conclusiones científicas incorrectas."
+  },
+  {
+   "id": "c000u0056",
+   "text": "El problema de la detección de categorías abiertas consiste en detectar"
+  },
+  {
+   "id": "c000u0057",
+   "text": "dichos ejemplos extraños en el momento de la prueba. Un algoritmo ideal"
+  },
+  {
+   "id": "c000u0058",
+   "text": "para este problema garantizaría una tasa de detección de extraños especificada por el usuario"
+  },
+  {
+   "id": "c000u0059",
+   "text": "(por ejemplo, 95 %), al tiempo que se intentaría minimizar la tasa"
+  },
+  {
+   "id": "c000u0060",
+   "text": "de falsas alarmas. Por desgracia, ningún algoritmo existente ofrece tales"
+  },
+  {
+   "id": "c000u0061",
+   "text": "garantías en condiciones generales. Además, las evaluaciones empíricas de los algoritmos existentes"
+  },
+  {
+   "id": "c000u0062",
+   "text": "para la detección de categorías abiertas"
+  },
+  {
+   "id": "c000u0063",
+   "text": "no suelen evaluar directamente las tasas de detección de extraños"
+  },
+  {
+   "id": "c000u0064",
+   "text": "que quizá sean las más relevantes para las aplicaciones críticas para la seguridad"
+  },
+  {
+   "id": "c000u0065",
+   "text": "aplicaciones. En conjunto, nuestra comprensión teórica y práctica de la detección de categorías abiertas"
+  },
+  {
+   "id": "c000u0066",
+   "text": "es insuficiente desde una perspectiva"
+  },
+  {
+   "id": "c000u0067",
+   "text": "de seguridad y precisión."
+  },
+  {
+   "id": "c000u0068",
+   "text": "¿Es posible lograr la detección de categorías abiertas con garantías?"
+  },
+  {
+   "id": "c000u0069",
+   "text": "En este artículo damos un paso hacia la respuesta a esta pregunta,"
+  },
+  {
+   "id": "c000u0070",
+   "text": "estudiando un planteamiento simplificado, pero de relevancia práctica."
+  },
+  {
+   "id": "c000u0071",
+   "text": "Para motivar nuestro planteamiento, consideremos el problema anterior de identificación de insectos."
+  },
+  {
+   "id": "c000u0072",
+   "text": "En el momento del entrenamiento es razonable esperar que se disponga de un conjunto de entrenamiento limpio"
+  },
+  {
+   "id": "c000u0073",
+   "text": "que contenga solo las categorías de insectos de interés."
+  },
+  {
+   "id": "c000u0074",
+   "text": "En el momento de la prueba, una nueva muestra incluirá insectos de las categorías de entrenamiento"
+  },
+  {
+   "id": "c000u0075",
+   "text": "junto con cierto porcentaje de insectos de nuevas categorías extrañas."
+  },
+  {
+   "id": "c000u0076",
+   "text": "Además, los científicos pueden tener estimaciones razonables de este porcentaje"
+  },
+  {
+   "id": "c000u0077",
+   "text": "basadas en su conocimiento científico y su experiencia práctica."
+  },
+  {
+   "id": "c000u0078",
+   "text": "Nos gustaría garantizar que el sistema sea capaz de emitir una alarma"
+  },
+  {
+   "id": "c000u0079",
+   "text": "para, digamos, el 95 % de los insectos de clases extrañas,"
+  },
+  {
+   "id": "c000u0080",
+   "text": "y que cada alarma sea examinada por un científico."
+  },
+  {
+   "id": "c000u0081",
+   "text": "Al mismo tiempo, quisiéramos evitar en lo posible las “falsas alarmas”,"
+  },
+  {
+   "id": "c000u0082",
+   "text": "ya que cada alarma requiere esfuerzo del científico."
+  },
+  {
+   "id": "c000u0083",
+   "text": "tantas “falsas alarmas” como sea posible, ya que cada alarma exige"
+  },
+  {
+   "id": "c000u0084",
+   "text": "esfuerzo del científico."
+  },
+  {
+   "id": "c000u0085",
+   "text": "Para formalizar el ejemplo, nuestro planteamiento supone dos conjuntos de entrenamiento:"
+  },
+  {
+   "id": "c000u0086",
+   "text": "un conjunto de datos de entrenamiento limpio que involucra un conjunto finito de categorías"
+  },
+  {
+   "id": "c000u0087",
+   "text": "Detección de categorías abiertas con garantías PAC"
+  },
+  {
+   "id": "c000u0088",
+   "text": "y un conjunto de datos contaminado que contiene una fracción"
+  },
+  {
+   "id": "c000u0089",
+   "text": "de extraños. Nuestra primera contribución es mostrar que, en este planteamiento,"
+  },
+  {
+   "id": "c000u0090",
+   "text": "son posibles garantías teóricas si se conoce una cota superior de ."
+  },
+  {
+   "id": "c000u0091",
+   "text": "cota superior de . En particular, damos un algoritmo que"
+  },
+  {
+   "id": "c000u0092",
+   "text": "usa este conocimiento para ofrecer garantías probablemente aproximadamente"
+  },
+  {
+   "id": "c000u0093",
+   "text": "correctas (PAC) para alcanzar una tasa de detección especificada por el usuario"
+  },
+  {
+   "id": "c000u0094",
+   "text": "de extraños. Aunque conocer una cota superior no trivial"
+  },
+  {
+   "id": "c000u0095",
+   "text": "de puede no ser siempre posible; en muchas situaciones"
+  },
+  {
+   "id": "c000u0096",
+   "text": "será posible elegir un valor razonable a partir"
+  },
+  {
+   "id": "c000u0097",
+   "text": "del conocimiento del dominio, de datos previos o inspeccionando una muestra de"
+  },
+  {
+   "id": "c000u0098",
+   "text": "los datos de prueba."
+  },
+  {
+   "id": "c000u0099",
+   "text": "La idea clave de nuestro algoritmo es aprovechar los detectores de anomalías modernos"
+  },
+  {
+   "id": "c000u0100",
+   "text": "que se entrenan con los datos limpios. Nuestro"
+  },
+  {
+   "id": "c000u0101",
+   "text": "algoritmo combina las distribuciones de puntuación de anomalía sobre"
+  },
+  {
+   "id": "c000u0102",
+   "text": "los datos de entrenamiento limpios y contaminados para derivar"
+  },
+  {
+   "id": "c000u0103",
+   "text": "un umbral de alarma que logra la garantía deseada sobre"
+  },
+  {
+   "id": "c000u0104",
+   "text": "la tasa de detección de extraños en nuevas consultas. En teoría,"
+  },
+  {
+   "id": "c000u0105",
+   "text": "la garantía de tasa de detección se cumplirá con independencia de la calidad"
+  },
+  {
+   "id": "c000u0106",
+   "text": "del detector de anomalías. La calidad del detector, sin"
+  },
+  {
+   "id": "c000u0107",
+   "text": "embargo, tiene un impacto significativo en la tasa de falsas alarmas, con"
+  },
+  {
+   "id": "c000u0108",
+   "text": "mejores detectores que conducen a menos falsas alarmas."
+  },
+  {
+   "id": "c000u0109",
+   "text": "Realizamos experimentos con datos sintéticos y conjuntos de referencia"
+  },
+  {
+   "id": "c000u0110",
+   "text": "usando un detector de anomalías de última generación, el Isolation Forest"
+  },
+  {
+   "id": "c000u0111",
+   "text": "(Liu et al., 2008). Variamos la cantidad de datos de entrenamiento,"
+  },
+  {
+   "id": "c000u0112",
+   "text": "la fracción de datos extraños, junto con"
+  },
+  {
+   "id": "c000u0113",
+   "text": "la precisión de la cota superior proporcionada a nuestro algoritmo."
+  },
+  {
+   "id": "c000u0114",
+   "text": "Los resultados indican que nuestro algoritmo puede alcanzar"
+  },
+  {
+   "id": "c000u0115",
+   "text": "el rendimiento garantizado cuando hay datos suficientes disponibles,"
+  },
+  {
+   "id": "c000u0116",
+   "text": "como predice la teoría. Los resultados también muestran que, para"
+  },
+  {
+   "id": "c000u0117",
+   "text": "los casos de referencia considerados, el detector de anomalías Isolation Forest"
+  },
+  {
+   "id": "c000u0118",
+   "text": "es capaz de sostener tasas de falsos positivos no triviales"
+  },
+  {
+   "id": "c000u0119",
+   "text": "con datos suficientes. Los resultados también ilustran la dificultad inherente"
+  },
+  {
+   "id": "c000u0120",
+   "text": "del problema con conjuntos de datos pequeños y/o valores pequeños"
+  },
+  {
+   "id": "c000u0121",
+   "text": "de . En conjunto, nuestros resultados ofrecen una línea base útil"
+  },
+  {
+   "id": "c000u0122",
+   "text": "para impulsar el trabajo futuro sobre la detección de categorías abiertas con"
+  },
+  {
+   "id": "c000u0123",
+   "text": "garantías."
+  },
+  {
+   "id": "c000u0124",
+   "text": "2. Trabajo relacionado"
+  },
+  {
+   "id": "c000u0125",
+   "text": "La detección de categorías abiertas está relacionada con el problema de la clasificación"
+  },
+  {
+   "id": "c000u0126",
+   "text": "de una sola clase, que busca detectar valores atípicos respecto"
+  },
+  {
+   "id": "c000u0127",
+   "text": "a una única clase de entrenamiento. Las SVM de una clase (OCSVM)"
+  },
+  {
+   "id": "c000u0128",
+   "text": "(Schölkopf et al., 2001) son populares para este problema. Sin"
+  },
+  {
+   "id": "c000u0129",
+   "text": "sin embargo, se ha observado que funcionan mal para la detección de categorías abiertas"
+  },
+  {
+   "id": "c000u0130",
+   "text": "debido a una mala generalización (Zhou &amp; Huang, 2003), lo que ha sido"
+  },
+  {
+   "id": "c000u0131",
+   "text": "abordado en parte por trabajos posteriores (Manevitz &amp; Yousef, 2002; Wu &amp; Ye, 2009; Jin et al.,"
+  },
+  {
+   "id": "c000u0132",
+   "text": "2004; Cevikalp &amp; Triggs, 2012). Las OCSVM se han empleado"
+  },
+  {
+   "id": "c000u0133",
+   "text": "en un entorno multiclase similar a la detección de categorías abiertas"
+  },
+  {
+   "id": "c000u0134",
+   "text": "(Heflin et al., 2012; Pritsos &amp; Stamatatos, 2013)."
+  },
+  {
+   "id": "c000u0135",
+   "text": "1El código para reproducir nuestros experimentos puede encontrarse en"
+  },
+  {
+   "id": "c000u0136",
+   "text": "https://github.com/liusi2019/ocd. Sin embargo, no existen mecanismos directos"
+  },
+  {
+   "id": "c000u0137",
+   "text": "para controlar la tasa de detección de extraños de estos métodos, que es"
+  },
+  {
+   "id": "c000u0138",
+   "text": "un requisito clave para nuestro planteamiento."
+  },
+  {
+   "id": "c000u0139",
+   "text": "Los trabajos sobre clasificación con opciones de rechazo o abstención"
+  },
+  {
+   "id": "c000u0140",
+   "text": "(Chow, 1970; Wegkamp, 2007; Tax &amp; Duin, 2008;"
+  },
+  {
+   "id": "c000u0141",
+   "text": "Pietraszek, 2005; Geifman &amp; El-Yaniv, 2017) permiten que los clasificadores"
+  },
+  {
+   "id": "c000u0142",
+   "text": "se abstengan de hacer predicciones cuando no están seguros."
+  },
+  {
+   "id": "c000u0143",
+   "text": "Aunque están vagamente relacionados con la detección de categorías abiertas,"
+  },
+  {
+   "id": "c000u0144",
+   "text": "estos enfoques no consideran directamente la posibilidad de categorías nuevas,"
+  },
+  {
+   "id": "c000u0145",
+   "text": "sino que se centran en evaluar la confianza"
+  },
+  {
+   "id": "c000u0146",
+   "text": "respecto a las categorías conocidas. Debido a su naturaleza"
+  },
+  {
+   "id": "c000u0147",
+   "text": "discriminativa de mundo cerrado, es fácil construir escenarios en los que"
+  },
+  {
+   "id": "c000u0148",
+   "text": "los clasificadores se equivocan con confianza ante categorías nuevas."
+  }
+ ]
+}

@@ -1,0 +1,552 @@
+{
+ "book": "2006-02000",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "MultiXNet: Multiclass Multistage Multimodal Motion Prediction"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Nemanja Djuric, Henggang Cui, Zhaoen Su, Shangxuan Wu, Huahua Wang,"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Fang-Chieh Chou, Luisa San Martin, Song Feng, Rui Hu, Yang Xu, Alyssa Dayan,"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Sidney Zhang, Brian C. Becker, Gregory P. Meyer, Carlos Vallespi-Gonzalez, Carl K. Wellington"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Uber Advanced Technologies Group"
+  },
+  {
+   "id": "c000u0006",
+   "text": "fndjuric, hcui2, suzhaoen, shangxuan.wu, anteaglewang, fchou, luisasm g@uber.com"
+  },
+  {
+   "id": "c000u0007",
+   "text": "fsongf, rui.hu, yang.xu, ada, sidney, bbecker, gmeyer, cvallespi, cwellington g@uber.com"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Abstract — One of the critical pieces of the self-driving puzzle"
+  },
+  {
+   "id": "c000u0009",
+   "text": "is understanding the surroundings of a self-driving vehicle"
+  },
+  {
+   "id": "c000u0010",
+   "text": "(SDV) and predicting how these surroundings will change in"
+  },
+  {
+   "id": "c000u0011",
+   "text": "the near future. To address this task we propose MultiXNet,"
+  },
+  {
+   "id": "c000u0012",
+   "text": "an end-to-end approach for detection and motion prediction"
+  },
+  {
+   "id": "c000u0013",
+   "text": "based directly on lidar sensor data. This approach builds"
+  },
+  {
+   "id": "c000u0014",
+   "text": "on prior work by handling multiple classes of trafﬁc actors,"
+  },
+  {
+   "id": "c000u0015",
+   "text": "adding a jointly trained second-stage trajectory reﬁnement"
+  },
+  {
+   "id": "c000u0016",
+   "text": "step, and producing a multimodal probability distribution over"
+  },
+  {
+   "id": "c000u0017",
+   "text": "future actor motion that includes both multiple discrete trafﬁc"
+  },
+  {
+   "id": "c000u0018",
+   "text": "behaviors and calibrated continuous position uncertainties. The"
+  },
+  {
+   "id": "c000u0019",
+   "text": "method was evaluated on large-scale, real-world data collected"
+  },
+  {
+   "id": "c000u0020",
+   "text": "by a ﬂeet of SDVs in several cities, with the results indicating"
+  },
+  {
+   "id": "c000u0021",
+   "text": "that it outperforms existing state-of-the-art approaches."
+  },
+  {
+   "id": "c000u0022",
+   "text": "I. INTRODUCTION"
+  },
+  {
+   "id": "c000u0023",
+   "text": "Predicting future states of other trafﬁc actors, such as"
+  },
+  {
+   "id": "c000u0024",
+   "text": "vehicles, pedestrians, and bicyclists, represents a key capa-"
+  },
+  {
+   "id": "c000u0025",
+   "text": "bility for the self-driving technology. This is a challenging"
+  },
+  {
+   "id": "c000u0026",
+   "text": "task, found to play an important role in accident avoidance"
+  },
+  {
+   "id": "c000u0027",
+   "text": "both for human drivers [1], [2] and for their autonomous"
+  },
+  {
+   "id": "c000u0028",
+   "text": "counterparts [3]. Within the context of a self-driving vehicle"
+  },
+  {
+   "id": "c000u0029",
+   "text": "(SDV) it is important to capture the range of possibilities"
+  },
+  {
+   "id": "c000u0030",
+   "text": "for other actors, and not just a single most likely trajectory."
+  },
+  {
+   "id": "c000u0031",
+   "text": "Consider an opposing vehicle approaching an intersection,"
+  },
+  {
+   "id": "c000u0032",
+   "text": "which may continue driving straight or turn in front of the"
+  },
+  {
+   "id": "c000u0033",
+   "text": "SDV (exempliﬁed in Fig. 1). To ensure safety, the SDV needs"
+  },
+  {
+   "id": "c000u0034",
+   "text": "to accurately reason about both of these possible modes and"
+  },
+  {
+   "id": "c000u0035",
+   "text": "modulate its behavior accordingly. In addition to the discrete"
+  },
+  {
+   "id": "c000u0036",
+   "text": "modes, a downstream motion planner may react differently"
+  },
+  {
+   "id": "c000u0037",
+   "text": "to a prediction depending on the position uncertainty within"
+  },
+  {
+   "id": "c000u0038",
+   "text": "a predicted trajectory. As an example, if an opposing vehicle"
+  },
+  {
+   "id": "c000u0039",
+   "text": "looks like it might take a wide turn and come into the SDV’s"
+  },
+  {
+   "id": "c000u0040",
+   "text": "lane, the SDV can preemptively slow down to reduce the"
+  },
+  {
+   "id": "c000u0041",
+   "text": "risk. On the other hand, if the prediction shows conﬁdence"
+  },
+  {
+   "id": "c000u0042",
+   "text": "that the opposing vehicle will stay in its lane the SDV could"
+  },
+  {
+   "id": "c000u0043",
+   "text": "choose to maintain its current speed."
+  },
+  {
+   "id": "c000u0044",
+   "text": "Bringing the above requirements together, Fig. 1 shows an"
+  },
+  {
+   "id": "c000u0045",
+   "text": "example of the task addressed by this work. The input is a"
+  },
+  {
+   "id": "c000u0046",
+   "text": "map and a sequence of lidar data which are projected into a"
+  },
+  {
+   "id": "c000u0047",
+   "text": "common global coordinate frame using the SDV pose. The"
+  },
+  {
+   "id": "c000u0048",
+   "text": "output is a multimodal distribution over potential future states"
+  },
+  {
+   "id": "c000u0049",
+   "text": "for the other actors in the scene. An important challenge"
+  },
+  {
+   "id": "c000u0050",
+   "text": "is that various actor types such as pedestrians and vehicles"
+  },
+  {
+   "id": "c000u0051",
+   "text": "exhibit signiﬁcantly different behavior, while a deployed"
+  },
+  {
+   "id": "c000u0052",
+   "text": "approach needs to handle all actors present in a given scene."
+  },
+  {
+   "id": "c000u0053",
+   "text": "Fig. 1: Example output of the proposed MultiXNet model,"
+  },
+  {
+   "id": "c000u0054",
+   "text": "showing detections and multimodal, uncertainty-aware mo-"
+  },
+  {
+   "id": "c000u0055",
+   "text": "tion predictions for multiple actor types overlaid on top of"
+  },
+  {
+   "id": "c000u0056",
+   "text": "lidar and map data, including pedestrians on the sidewalks"
+  },
+  {
+   "id": "c000u0057",
+   "text": "and a vehicle and a bicyclist approaching the SDV; note that"
+  },
+  {
+   "id": "c000u0058",
+   "text": "the turning vehicle prediction is a low-probability trajectory"
+  },
+  {
+   "id": "c000u0059",
+   "text": "that is unlikely, yet still possible to observe in the real world"
+  },
+  {
+   "id": "c000u0060",
+   "text": "Prior work in this area has demonstrated strong perfor-"
+  },
+  {
+   "id": "c000u0061",
+   "text": "mance by using end-to-end methods that jointly learn detec-"
+  },
+  {
+   "id": "c000u0062",
+   "text": "tion and motion prediction directly from sensor data [4], [5],"
+  },
+  {
+   "id": "c000u0063",
+   "text": "including the addition of a jointly learned reﬁnement stage of"
+  },
+  {
+   "id": "c000u0064",
+   "text": "the network that leads to improved trajectory prediction [6]."
+  },
+  {
+   "id": "c000u0065",
+   "text": "However, these approaches have generally focused only on"
+  },
+  {
+   "id": "c000u0066",
+   "text": "vehicles and produce a single trajectory rather than full mo-"
+  },
+  {
+   "id": "c000u0067",
+   "text": "tion distributions. More recent work has shown the ability to"
+  },
+  {
+   "id": "c000u0068",
+   "text": "learn a continuous distribution directly from sensor data for"
+  },
+  {
+   "id": "c000u0069",
+   "text": "multiple classes [7], but the distributions are not multimodal."
+  },
+  {
+   "id": "c000u0070",
+   "text": "Prediction methods that operate on detections rather than"
+  },
+  {
+   "id": "c000u0071",
+   "text": "the raw sensor data have shown improved performance by"
+  },
+  {
+   "id": "c000u0072",
+   "text": "introducing multiclass predictions [8], estimates of uncer-"
+  },
+  {
+   "id": "c000u0073",
+   "text": "tainty [9], [10], or incorporating multiple modes [11]. While"
+  },
+  {
+   "id": "c000u0074",
+   "text": "each of these concepts has been considered individually, this"
+  },
+  {
+   "id": "c000u0075",
+   "text": "work looks to unify them into a single approach which we"
+  },
+  {
+   "id": "c000u0076",
+   "text": "empirically show to outperform the competing baselines."
+  },
+  {
+   "id": "c000u0077",
+   "text": "Our work builds on IntentNet [5] to produce an end-to-end"
+  },
+  {
+   "id": "c000u0078",
+   "text": "motion prediction model with the following contributions:"
+  },
+  {
+   "id": "c000u0079",
+   "text": "\u000fjoint detection and motion prediction of multiple actor"
+  },
+  {
+   "id": "c000u0080",
+   "text": "classes: vehicles, pedestrians, and bicyclists;"
+  },
+  {
+   "id": "c000u0081",
+   "text": "\u000fmultimodal trajectory prediction to capture distinct po-"
+  },
+  {
+   "id": "c000u0082",
+   "text": "tential future trajectories of trafﬁc actors along with"
+  },
+  {
+   "id": "c000u0083",
+   "text": "their corresponding continuous position uncertainties."
+  },
+  {
+   "id": "c000u0084",
+   "text": "Using a large-scale, real-world data set, the proposed ap-"
+  },
+  {
+   "id": "c000u0085",
+   "text": "proach was shown to outperform the current state-of-the-art.arXiv:2006.02000v4  [cs.CV]  24 May 2021"
+  },
+  {
+   "id": "c000u0086",
+   "text": "II. RELATED WORK"
+  },
+  {
+   "id": "c000u0087",
+   "text": "Object detection is a critical task for an SDV system, with"
+  },
+  {
+   "id": "c000u0088",
+   "text": "a number of papers proposed recently in the literature. A"
+  },
+  {
+   "id": "c000u0089",
+   "text": "popular approach is using a bird’s-eye view (BEV) represen-"
+  },
+  {
+   "id": "c000u0090",
+   "text": "tation, where lidar points are encoded in 3D voxels [5], which"
+  },
+  {
+   "id": "c000u0091",
+   "text": "has a strong beneﬁt of being a range-invariant representation"
+  },
+  {
+   "id": "c000u0092",
+   "text": "of objects. PointPillars [12] proposed to learn the BEV"
+  },
+  {
+   "id": "c000u0093",
+   "text": "encoding through a computation scheme that provides better"
+  },
+  {
+   "id": "c000u0094",
+   "text": "speed while keeping accuracy high. Range view (RV) is"
+  },
+  {
+   "id": "c000u0095",
+   "text": "another popular lidar point representation that provides a"
+  },
+  {
+   "id": "c000u0096",
+   "text": "compact input while preserving all sensor information. The"
+  },
+  {
+   "id": "c000u0097",
+   "text": "authors of [13] showed that RV is good at detection of both"
+  },
+  {
+   "id": "c000u0098",
+   "text": "near- and long-range objects, which can further be improved"
+  },
+  {
+   "id": "c000u0099",
+   "text": "by combining a camera image with RV lidar [14]. Recent"
+  },
+  {
+   "id": "c000u0100",
+   "text": "work applies both BEV and RV representations [15], [16],"
+  },
+  {
+   "id": "c000u0101",
+   "text": "extracting features using separate branches of the network"
+  },
+  {
+   "id": "c000u0102",
+   "text": "that are fused at a later stage. This fusion method preserves"
+  },
+  {
+   "id": "c000u0103",
+   "text": "information for both near- and long-range objects, at the cost"
+  },
+  {
+   "id": "c000u0104",
+   "text": "of a more complex and heavy network structure. In this work"
+  },
+  {
+   "id": "c000u0105",
+   "text": "we focus on the BEV approach and discuss several ideas on"
+  },
+  {
+   "id": "c000u0106",
+   "text": "how to improve the current state-of-the-art."
+  },
+  {
+   "id": "c000u0107",
+   "text": "Movement prediction is another major topic in the SDV"
+  },
+  {
+   "id": "c000u0108",
+   "text": "community. Typically, the prediction models take current and"
+  },
+  {
+   "id": "c000u0109",
+   "text": "past detections as inputs, and then output trajectories for the"
+  },
+  {
+   "id": "c000u0110",
+   "text": "next several seconds. A common approach is to train recur-"
+  },
+  {
+   "id": "c000u0111",
+   "text": "rent models to process the inputs and extract learned features"
+  },
+  {
+   "id": "c000u0112",
+   "text": "[17], [18], [19], [20], [21], [22]. A number of methods"
+  },
+  {
+   "id": "c000u0113",
+   "text": "have been proposed that take actor surroundings and other"
+  },
+  {
+   "id": "c000u0114",
+   "text": "contextual information through BEV images as an input,"
+  },
+  {
+   "id": "c000u0115",
+   "text": "and extract useful scene features using convolutional neural"
+  },
+  {
+   "id": "c000u0116",
+   "text": "nets (CNNs) [4], [8], [9], [10], [11], [18]. Interestingly,"
+  },
+  {
+   "id": "c000u0117",
+   "text": "the majority of former research on trajectory prediction has"
+  },
+  {
+   "id": "c000u0118",
+   "text": "focused on predicting the motion of a particular type of road"
+  },
+  {
+   "id": "c000u0119",
+   "text": "actor (e.g., vehicle or pedestrian). However, multiple types of"
+  },
+  {
+   "id": "c000u0120",
+   "text": "trafﬁc actors exist together on public roads, and SDVs need"
+  },
+  {
+   "id": "c000u0121",
+   "text": "to accurately predict all relevant actors’ motions in order"
+  },
+  {
+   "id": "c000u0122",
+   "text": "to drive safely. Moreover, different actor types have distinct"
+  },
+  {
+   "id": "c000u0123",
+   "text": "motion patterns (e.g., bicyclists and pedestrians behave quite"
+  },
+  {
+   "id": "c000u0124",
+   "text": "differently [8]), and it is important to model them separately."
+  },
+  {
+   "id": "c000u0125",
+   "text": "A few recent papers tackled this challenge using recurrent"
+  },
+  {
+   "id": "c000u0126",
+   "text": "methods [18], [23], [24]. However, unlike in our work, an"
+  },
+  {
+   "id": "c000u0127",
+   "text": "existence of a detection system was assumed and they were"
+  },
+  {
+   "id": "c000u0128",
+   "text": "not trained end-to-end using raw sensor data."
+  },
+  {
+   "id": "c000u0129",
+   "text": "Another aspect of the prediction task that is important for"
+  },
+  {
+   "id": "c000u0130",
+   "text": "ensuring safe SDV operations is modeling the stochasticity"
+  },
+  {
+   "id": "c000u0131",
+   "text": "of trafﬁc behavior, either by considering multimodality of"
+  },
+  {
+   "id": "c000u0132",
+   "text": "actor movement (e.g., whether they are going to turn left"
+  },
+  {
+   "id": "c000u0133",
+   "text": "or right at an intersection) or position uncertainty within a"
+  },
+  {
+   "id": "c000u0134",
+   "text": "single mode. When it comes to the multimodality of future"
+  },
+  {
+   "id": "c000u0135",
+   "text": "trajectories there are two common classes of approaches."
+  },
+  {
+   "id": "c000u0136",
+   "text": "The ﬁrst is the use of generative models, either explicitly"
+  }
+ ]
+}

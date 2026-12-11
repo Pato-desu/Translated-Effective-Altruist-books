@@ -1,0 +1,420 @@
+{
+ "book": "1912-02781",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 2,
+ "units": [
+  {
+   "id": "c000u0123",
+   "text": "AUGMIXis a data augmentation technique which improves model robustness and uncertainty esti-"
+  },
+  {
+   "id": "c000u0124",
+   "text": "mates, and slots in easily to existing training pipelines. At a high level, AugMix is characterized by its"
+  },
+  {
+   "id": "c000u0125",
+   "text": "utilization of simple augmentation operations in concert with a consistency loss. These augmentation"
+  },
+  {
+   "id": "c000u0126",
+   "text": "operations are sampled stochastically and layered to produce a high diversity of augmented images."
+  },
+  {
+   "id": "c000u0127",
+   "text": "We then enforce a consistent embedding by the classiﬁer across diverse augmentations of the same"
+  },
+  {
+   "id": "c000u0128",
+   "text": "input image through the use of Jensen-Shannon divergence as a consistency loss."
+  },
+  {
+   "id": "c000u0129",
+   "text": "Mixing augmentations allows us to generate diverse transformations, which are important for inducing"
+  },
+  {
+   "id": "c000u0130",
+   "text": "robustness, as a common failure mode of deep models in the arena of corruption robustness is the"
+  },
+  {
+   "id": "c000u0131",
+   "text": "memorization of ﬁxed augmentations (Vasiljevic et al., 2016; Geirhos et al., 2018). Previous methods"
+  },
+  {
+   "id": "c000u0132",
+   "text": "have attempted to increase diversity by directly composing augmentation primitives in a chain, but"
+  },
+  {
+   "id": "c000u0133",
+   "text": "this can cause the image to quickly degrade and drift off the data manifold, as depicted in Figure 3."
+  },
+  {
+   "id": "c000u0134",
+   "text": "Such image degradation can be mitigated and the augmentation diversity can be maintained by mixing"
+  },
+  {
+   "id": "c000u0135",
+   "text": "together the results of several augmentation chains in convex combinations. A concrete account of"
+  },
+  {
+   "id": "c000u0136",
+   "text": "the algorithm is given in the pseudocode below."
+  },
+  {
+   "id": "c000u0137",
+   "text": "Algorithm AUGMIXPseudocode"
+  },
+  {
+   "id": "c000u0138",
+   "text": "1:Input: Model ^p, Classiﬁcation Loss L, Imagexorig, OperationsO=frotate;:::; posterizeg"
+  },
+  {
+   "id": "c000u0139",
+   "text": "2:function AugmentAndMix( xorig,k= 3;\u000b= 1)"
+  },
+  {
+   "id": "c000u0140",
+   "text": "3: Fillxaugwith zeros"
+  },
+  {
+   "id": "c000u0141",
+   "text": "4: Sample mixing weights (w1;w2;:::;w k)\u0018Dirichlet (\u000b;\u000b;:::;\u000b )"
+  },
+  {
+   "id": "c000u0142",
+   "text": "5: fori= 1;:::;k do"
+  },
+  {
+   "id": "c000u0143",
+   "text": "6: Sample operations op1;op2;op3\u0018O"
+  },
+  {
+   "id": "c000u0144",
+   "text": "7: Compose operations with varying depth op12=op2\u000eop1and op123=op3\u000eop2\u000eop1"
+  },
+  {
+   "id": "c000u0145",
+   "text": "8: Sample uniformly from one of these operations chain \u0018fop1;op12;op123g"
+  },
+  {
+   "id": "c000u0146",
+   "text": "9:xaug+=wi\u0001chain(xorig) .Addition is elementwise"
+  },
+  {
+   "id": "c000u0147",
+   "text": "10: end for"
+  },
+  {
+   "id": "c000u0148",
+   "text": "11: Sample weight m\u0018Beta(\u000b;\u000b)"
+  },
+  {
+   "id": "c000u0149",
+   "text": "12: Interpolate with rule xaugmix =mx orig+ (1\u0000m)xaug"
+  },
+  {
+   "id": "c000u0150",
+   "text": "13: returnxaugmix"
+  },
+  {
+   "id": "c000u0151",
+   "text": "14:end function"
+  },
+  {
+   "id": "c000u0152",
+   "text": "15:xaugmix1 =AugmentAndMix (xorig) .x augmix1 is stochastically generated"
+  },
+  {
+   "id": "c000u0153",
+   "text": "16:xaugmix2 =AugmentAndMix (xorig) .x augmix16=xaugmix2"
+  },
+  {
+   "id": "c000u0154",
+   "text": "17:Loss Output:L(^p(yjxorig);y) +\u0015Jensen-Shannon (^p(yjxorig); ^p(yjxaugmix1 ); ^p(yjxaugmix2 ))"
+  },
+  {
+   "id": "c000u0155",
+   "text": "Published as a conference paper at ICLR 2020"
+  },
+  {
+   "id": "c000u0156",
+   "text": "Figure 4: A realization of AUGMIX. Augmentation operations such as translate x and weights such as"
+  },
+  {
+   "id": "c000u0157",
+   "text": "mare randomly sampled. Randomly sampled operations and their compositions allow us to explore"
+  },
+  {
+   "id": "c000u0158",
+   "text": "the semantically equivalent input space around an image. Mixing these images together produces a"
+  },
+  {
+   "id": "c000u0159",
+   "text": "new image without veering too far from the original."
+  },
+  {
+   "id": "c000u0160",
+   "text": "Augmentations. Our method consists of mixing the results from augmentation chains or composi-"
+  },
+  {
+   "id": "c000u0161",
+   "text": "tions of augmentation operations. We use operations from AutoAugment. Each operation is visualized"
+  },
+  {
+   "id": "c000u0162",
+   "text": "in Appendix C. Crucially, we exclude operations which overlap with ImageNet-C corruptions . In par-"
+  },
+  {
+   "id": "c000u0163",
+   "text": "ticular, we remove the contrast ,color ,brightness ,sharpness , andCutout operations"
+  },
+  {
+   "id": "c000u0164",
+   "text": "so that our set of operations and the ImageNet-C corruptions are disjoint. In turn, we do not use any"
+  },
+  {
+   "id": "c000u0165",
+   "text": "image noising nor image blurring operations so that ImageNet-C corruptions are encountered only"
+  },
+  {
+   "id": "c000u0166",
+   "text": "at test time. Operations such as rotate can be realized with varying severities, like 2\u000eor\u000015\u000e. For"
+  },
+  {
+   "id": "c000u0167",
+   "text": "operations with varying severities, we uniformly sample the severity upon each application. Next,"
+  },
+  {
+   "id": "c000u0168",
+   "text": "we randomly sample kaugmentation chains, where k= 3by default. Each augmentation chain is"
+  },
+  {
+   "id": "c000u0169",
+   "text": "constructed by composing from one to three randomly selected augmentation operations."
+  },
+  {
+   "id": "c000u0170",
+   "text": "Mixing. The resulting images from these augmentation chains are combined by mixing. While"
+  },
+  {
+   "id": "c000u0171",
+   "text": "we considered mixing by alpha compositing, we chose to use elementwise convex combinations"
+  },
+  {
+   "id": "c000u0172",
+   "text": "for simplicity. The k-dimensional vector of convex coefﬁcients is randomly sampled from a"
+  },
+  {
+   "id": "c000u0173",
+   "text": "Dirichlet (\u000b;:::;\u000b )distribution. Once these images are mixed, we use a “skip connection” to"
+  },
+  {
+   "id": "c000u0174",
+   "text": "combine the result of the augmentation chain and the original image through a second random convex"
+  },
+  {
+   "id": "c000u0175",
+   "text": "combination sampled from a Beta(\u000b;\u000b)distribution. The ﬁnal image incorporates several sources"
+  },
+  {
+   "id": "c000u0176",
+   "text": "of randomness from the choice of operations, the severity of these operations, the lengths of the"
+  },
+  {
+   "id": "c000u0177",
+   "text": "augmentation chains, and the mixing weights."
+  },
+  {
+   "id": "c000u0178",
+   "text": "Jensen-Shannon Divergence Consistency Loss. We couple with this augmentation scheme a"
+  },
+  {
+   "id": "c000u0179",
+   "text": "loss that enforces smoother neural network responses. Since the semantic content of an image is"
+  },
+  {
+   "id": "c000u0180",
+   "text": "approximately preserved with AUGMIX, we should like the model to embed xorig,xaugmix1 ,xaugmix2"
+  },
+  {
+   "id": "c000u0181",
+   "text": "similarly. Toward this end, we minimize the Jensen-Shannon divergence among the posterior"
+  },
+  {
+   "id": "c000u0182",
+   "text": "distributions of the original sample xorigand its augmented variants. That is, for porig= ^p(yj"
+  },
+  {
+   "id": "c000u0183",
+   "text": "xorig);paugmix1 = ^p(yjxaugmix1 );paugmix2 = ^p(yjxaugmix2 ), we replace the original loss Lwith the loss"
+  },
+  {
+   "id": "c000u0184",
+   "text": "L(porig;y) +\u0015JS(porig;paugmix1 ;paugmix2 ): (1)"
+  },
+  {
+   "id": "c000u0185",
+   "text": "To interpret this loss, imagine a sample from one of the three distributions porig;paugmix1;paugmix2 . The"
+  },
+  {
+   "id": "c000u0186",
+   "text": "Jensen-Shannon divergence can be understood to measure the average information that the sample"
+  },
+  {
+   "id": "c000u0187",
+   "text": "reveals about the identity of the distribution from which it was sampled."
+  },
+  {
+   "id": "c000u0188",
+   "text": "This loss can be computed by ﬁrst obtaining M= (porig+paugmix1 +paugmix2 )=3and then computing"
+  },
+  {
+   "id": "c000u0189",
+   "text": "JS(porig;paugmix1 ;paugmix2 ) =1"
+  },
+  {
+   "id": "c000u0190",
+   "text": "KL[porigkM] +KL[paugmix1kM] +KL[paugmix2kM]\u0011"
+  },
+  {
+   "id": "c000u0191",
+   "text": "Unlike an arbitrary KL Divergence between porigandpaugmix , the Jensen-Shannon divergence is"
+  },
+  {
+   "id": "c000u0192",
+   "text": "upper bounded, in this case by the logarithm of the number of classes. Note that we could in-"
+  },
+  {
+   "id": "c000u0193",
+   "text": "stead compute JS(porig;paugmix1 ), though this does not perform as well. The gain of training with"
+  },
+  {
+   "id": "c000u0194",
+   "text": "JS(porig;paugmix1 ;paugmix2 ;paugmix3 )is marginal. The Jensen-Shannon Consistency Loss impels to"
+  },
+  {
+   "id": "c000u0195",
+   "text": "model to be stable, consistent, and insensitive across a diverse range of inputs (Bachman et al., 2014;"
+  },
+  {
+   "id": "c000u0196",
+   "text": "Zheng et al., 2016; Kannan et al., 2018). Ablations are in Section 4.3 and Appendix A."
+  },
+  {
+   "id": "c000u0197",
+   "text": "Published as a conference paper at ICLR 2020"
+  },
+  {
+   "id": "c000u0198",
+   "text": "4 E XPERIMENTS"
+  },
+  {
+   "id": "c000u0199",
+   "text": "Datasets. The two CIFAR (Krizhevsky & Hinton, 2009) datasets contain small 32\u000232\u00023color"
+  },
+  {
+   "id": "c000u0200",
+   "text": "natural images, both with 50,000 training images and 10,000 testing images. CIFAR-10 has 10"
+  },
+  {
+   "id": "c000u0201",
+   "text": "categories, and CIFAR-100 has 100. The ImageNet (Deng et al., 2009) dataset contains 1,000 classes"
+  },
+  {
+   "id": "c000u0202",
+   "text": "of approximately 1.2 million large-scale color images."
+  },
+  {
+   "id": "c000u0203",
+   "text": "In order to measure a model’s resilience to data shift, we evaluate on the CIFAR-10-C ,CIFAR-100-"
+  },
+  {
+   "id": "c000u0204",
+   "text": "C, and ImageNet-C datasets (Hendrycks & Dietterich, 2019). These datasets are constructed by"
+  },
+  {
+   "id": "c000u0205",
+   "text": "corrupting the original CIFAR and ImageNet test sets. For each dataset, there are a total of 15 noise,"
+  },
+  {
+   "id": "c000u0206",
+   "text": "blur, weather, and digital corruption types, each appearing at 5 severity levels or intensities. Since"
+  },
+  {
+   "id": "c000u0207",
+   "text": "these datasets are used to measure network behavior under data shift, we take care not to introduce"
+  },
+  {
+   "id": "c000u0208",
+   "text": "these 15 corruptions into the training procedure."
+  },
+  {
+   "id": "c000u0209",
+   "text": "The CIFAR-10-P ,CIFAR-100-P , and ImageNet-P datasets also modify the original CIFAR and"
+  },
+  {
+   "id": "c000u0210",
+   "text": "ImageNet datasets. These datasets contain smaller perturbations than CIFAR-C and are used to"
+  },
+  {
+   "id": "c000u0211",
+   "text": "measure the classiﬁer’s prediction stability. Each example in these datasets is a video. For instance, a"
+  },
+  {
+   "id": "c000u0212",
+   "text": "video with the brightness perturbation shows an image getting progressively brighter over time. We"
+  },
+  {
+   "id": "c000u0213",
+   "text": "should like the network not to give inconsistent or volatile predictions between frames of the video as"
+  },
+  {
+   "id": "c000u0214",
+   "text": "the brightness increases. Thus these datasets enable the measurement of the “jaggedness” (Azulay &"
+  },
+  {
+   "id": "c000u0215",
+   "text": "Weiss, 2018) of a network’s prediction stream."
+  },
+  {
+   "id": "c000u0216",
+   "text": "Metrics. TheClean Error is the usual classiﬁcation error on the clean or uncorrupted test data. In our"
+  },
+  {
+   "id": "c000u0217",
+   "text": "experiments, corrupted test data appears at ﬁve different intensities or severity levels 1\u0014s\u00145. For"
+  },
+  {
+   "id": "c000u0218",
+   "text": "a given corruption c, the error rate at corruption severity sisEc;s. We can compute the average error"
+  },
+  {
+   "id": "c000u0219",
+   "text": "across these severities to create the unnormalized corruption error uCEc=P5"
+  },
+  {
+   "id": "c000u0220",
+   "text": "s=1Ec;s. On CIFAR-10-"
+  },
+  {
+   "id": "c000u0221",
+   "text": "C and CIFAR-100-C we average these values over all 15 corruptions. Meanwhile, on ImageNet we fol-"
+  },
+  {
+   "id": "c000u0222",
+   "text": "low the convention of normalizing the corruption error by the corruption error of AlexNet (Krizhevsky"
+  },
+  {
+   "id": "c000u0223",
+   "text": "et al., 2012). We compute CEc=P5"
+  },
+  {
+   "id": "c000u0224",
+   "text": "s=1Ec;s=P5"
+  },
+  {
+   "id": "c000u0225",
+   "text": "s=1EAlexNet"
+  }
+ ]
+}

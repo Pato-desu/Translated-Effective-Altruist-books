@@ -1,0 +1,416 @@
+{
+ "units": [
+  {
+   "id": "c000u0123",
+   "text": "AUGMIX es una técnica de aumento de datos que mejora la robustez de los modelos y la estima-"
+  },
+  {
+   "id": "c000u0124",
+   "text": "ción de la incertidumbre, y se integra con facilidad en los flujos de entrenamiento existentes. En términos generales, AugMix se caracteriza por"
+  },
+  {
+   "id": "c000u0125",
+   "text": "el uso de operaciones de aumento sencillas en conjunto con una pérdida de consistencia. Estas operaciones de aumento"
+  },
+  {
+   "id": "c000u0126",
+   "text": "se muestrean de forma estocástica y se superponen para producir una gran diversidad de imágenes aumentadas."
+  },
+  {
+   "id": "c000u0127",
+   "text": "Luego imponemos una incrustación consistente por parte del clasificador a través de diversas variantes aumentadas de la misma"
+  },
+  {
+   "id": "c000u0128",
+   "text": "imagen de entrada mediante el uso de la divergencia de Jensen-Shannon como pérdida de consistencia."
+  },
+  {
+   "id": "c000u0129",
+   "text": "Mezclar aumentos permite generar transformaciones diversas, que son importantes para inducir"
+  },
+  {
+   "id": "c000u0130",
+   "text": "robustez, ya que un modo de fallo común de los modelos profundos en el ámbito de la robustez frente a corrupciones es la"
+  },
+  {
+   "id": "c000u0131",
+   "text": "memorización de aumentos fijos (Vasiljevic et al., 2016; Geirhos et al., 2018). Métodos anteriores"
+  },
+  {
+   "id": "c000u0132",
+   "text": "han intentado aumentar la diversidad componiendo directamente primitivas de aumento en una cadena, pero"
+  },
+  {
+   "id": "c000u0133",
+   "text": "esto puede hacer que la imagen se degrade rápidamente y se aleje de la variedad de datos, como se muestra en la Figura 3."
+  },
+  {
+   "id": "c000u0134",
+   "text": "Esta degradación de la imagen puede mitigarse, y la diversidad de aumentos puede mantenerse, mezclando"
+  },
+  {
+   "id": "c000u0135",
+   "text": "juntos los resultados de varias cadenas de aumento mediante combinaciones convexas. Una descripción concreta del"
+  },
+  {
+   "id": "c000u0136",
+   "text": "algoritmo se presenta en el pseudocódigo siguiente."
+  },
+  {
+   "id": "c000u0137",
+   "text": "Algoritmo AUGMIX: pseudocódigo"
+  },
+  {
+   "id": "c000u0138",
+   "text": "1:Entrada: Modelo ^p, Pérdida de clasificación L, Imagen xorig, Operaciones O=frotate;:::; posterizeg"
+  },
+  {
+   "id": "c000u0139",
+   "text": "2:función AugmentAndMix( xorig,k= 3;\u000b= 1)"
+  },
+  {
+   "id": "c000u0140",
+   "text": "3: Rellenar xaug con ceros"
+  },
+  {
+   "id": "c000u0141",
+   "text": "4: Muestrear los pesos de mezcla (w1;w2;:::;wk)\u0018Dirichlet (\u000b;\u000b;:::;\u000b )"
+  },
+  {
+   "id": "c000u0142",
+   "text": "5: para i= 1;:::;k hacer"
+  },
+  {
+   "id": "c000u0143",
+   "text": "6: Muestrear operaciones op1;op2;op3\u0018O"
+  },
+  {
+   "id": "c000u0144",
+   "text": "7: Componer operaciones con profundidad variable op12=op2\u000eop1 y op123=op3\u000eop2\u000eop1"
+  },
+  {
+   "id": "c000u0145",
+   "text": "8: Muestrear uniformemente una de estas cadenas de operaciones \u0018fop1;op12;op123g"
+  },
+  {
+   "id": "c000u0146",
+   "text": "9:xaug+=wi\u0001chain(xorig) .La suma es elemento a elemento"
+  },
+  {
+   "id": "c000u0147",
+   "text": "10: fin para"
+  },
+  {
+   "id": "c000u0148",
+   "text": "11: Muestrear el peso m\u0018Beta(\u000b;\u000b)"
+  },
+  {
+   "id": "c000u0149",
+   "text": "12: Interpolar con la regla xaugmix =mx orig+ (1\u0000m)xaug"
+  },
+  {
+   "id": "c000u0150",
+   "text": "13: devolver xaugmix"
+  },
+  {
+   "id": "c000u0151",
+   "text": "14:fin de función"
+  },
+  {
+   "id": "c000u0152",
+   "text": "15:xaugmix1 =AugmentAndMix (xorig) .x augmix1 se genera de forma estocástica"
+  },
+  {
+   "id": "c000u0153",
+   "text": "16:xaugmix2 =AugmentAndMix (xorig) .x augmix16=xaugmix2"
+  },
+  {
+   "id": "c000u0154",
+   "text": "17:Salida de pérdida: L(^p(yjxorig);y) +\u0015Jensen-Shannon (^p(yjxorig); ^p(yjxaugmix1 ); ^p(yjxaugmix2 ))"
+  },
+  {
+   "id": "c000u0155",
+   "text": "Publicado como artículo de conferencia en ICLR 2020"
+  },
+  {
+   "id": "c000u0156",
+   "text": "Figura 4: Una realización de AUGMIX. Operaciones de aumento como traslación x y pesos como"
+  },
+  {
+   "id": "c000u0157",
+   "text": "m se muestrean aleatoriamente. Las operaciones muestreadas al azar y sus composiciones permiten explorar"
+  },
+  {
+   "id": "c000u0158",
+   "text": "el espacio de entrada semánticamente equivalente alrededor de una imagen. Mezclar estas imágenes produce una"
+  },
+  {
+   "id": "c000u0159",
+   "text": "nueva imagen sin alejarse demasiado de la original."
+  },
+  {
+   "id": "c000u0160",
+   "text": "Aumentos. Nuestro método consiste en mezclar los resultados de cadenas de aumento o composi-"
+  },
+  {
+   "id": "c000u0161",
+   "text": "ciones de operaciones de aumento. Usamos operaciones de AutoAugment. Cada operación se visualiza"
+  },
+  {
+   "id": "c000u0162",
+   "text": "en el Apéndice C. De forma crucial, excluimos las operaciones que se solapan con las corrupciones de ImageNet-C. En par-"
+  },
+  {
+   "id": "c000u0163",
+   "text": "ticular, eliminamos las operaciones de contraste, color, brillo, nitidez y Cutout"
+  },
+  {
+   "id": "c000u0164",
+   "text": "de modo que nuestro conjunto de operaciones y las corrupciones de ImageNet-C sean disjuntos. Por tanto, no usamos ninguna"
+  },
+  {
+   "id": "c000u0165",
+   "text": "operación de ruido ni de desenfoque de imagen, de modo que las corrupciones de ImageNet-C se encuentren solo"
+  },
+  {
+   "id": "c000u0166",
+   "text": "en el momento de la prueba. Operaciones como la rotación pueden realizarse con distintas severidades, como 2\u000e o 15\u000e. Para"
+  },
+  {
+   "id": "c000u0167",
+   "text": "operaciones con severidades variables, muestreamos uniformemente la severidad en cada aplicación. A continuación,"
+  },
+  {
+   "id": "c000u0168",
+   "text": "muestreamos aleatoriamente k cadenas de aumento, donde k= 3 por defecto. Cada cadena de aumento se"
+  },
+  {
+   "id": "c000u0169",
+   "text": "construye componiendo de una a tres operaciones de aumento seleccionadas aleatoriamente."
+  },
+  {
+   "id": "c000u0170",
+   "text": "Mezcla. Las imágenes resultantes de estas cadenas de aumento se combinan mediante mezcla. Aunque"
+  },
+  {
+   "id": "c000u0171",
+   "text": "consideramos mezclar mediante composición alfa, optamos por usar combinaciones convexas elemento a elemento"
+  },
+  {
+   "id": "c000u0172",
+   "text": "por simplicidad. El vector k-dimensional de coeficientes convexos se muestrea aleatoriamente de una"
+  },
+  {
+   "id": "c000u0173",
+   "text": "distribución Dirichlet (\u000b;:::;\u000b ). Una vez mezcladas estas imágenes, usamos una “conexión de salto” para"
+  },
+  {
+   "id": "c000u0174",
+   "text": "combinar el resultado de la cadena de aumento y la imagen original mediante una segunda combinación convexa aleatoria"
+  },
+  {
+   "id": "c000u0175",
+   "text": "muestreada de una distribución Beta(\u000b;\u000b). La imagen final incorpora varias fuentes"
+  },
+  {
+   "id": "c000u0176",
+   "text": "de aleatoriedad: la elección de las operaciones, la severidad de estas, la longitud de las"
+  },
+  {
+   "id": "c000u0177",
+   "text": "cadenas de aumento y los pesos de mezcla."
+  },
+  {
+   "id": "c000u0178",
+   "text": "Pérdida de consistencia por divergencia de Jensen-Shannon. Acoplamos a este esquema de aumento una"
+  },
+  {
+   "id": "c000u0179",
+   "text": "pérdida que impone respuestas más suaves a la red neuronal. Como el contenido semántico de una imagen se"
+  },
+  {
+   "id": "c000u0180",
+   "text": "conserva aproximadamente con AUGMIX, queremos que el modelo incruste xorig, xaugmix1, xaugmix2"
+  },
+  {
+   "id": "c000u0181",
+   "text": "de manera similar. Con este fin, minimizamos la divergencia de Jensen-Shannon entre las distribuciones a posteriori"
+  },
+  {
+   "id": "c000u0182",
+   "text": "de la muestra original xorig y sus variantes aumentadas. Es decir, para porig= ^p(yj"
+  },
+  {
+   "id": "c000u0183",
+   "text": "xorig); paugmix1 = ^p(yjxaugmix1 ); paugmix2 = ^p(yjxaugmix2 ), reemplazamos la pérdida original L por la pérdida"
+  },
+  {
+   "id": "c000u0184",
+   "text": "L(porig;y) +\u0015JS(porig;paugmix1 ;paugmix2 ): (1)"
+  },
+  {
+   "id": "c000u0185",
+   "text": "Para interpretar esta pérdida, imaginemos una muestra de una de las tres distribuciones porig; paugmix1; paugmix2. La"
+  },
+  {
+   "id": "c000u0186",
+   "text": "divergencia de Jensen-Shannon puede entenderse como la información media que la muestra"
+  },
+  {
+   "id": "c000u0187",
+   "text": "revela sobre la identidad de la distribución de la que fue muestreada."
+  },
+  {
+   "id": "c000u0188",
+   "text": "Esta pérdida puede calcularse obteniendo primero M= (porig+paugmix1 +paugmix2 )=3 y luego calculando"
+  },
+  {
+   "id": "c000u0189",
+   "text": "JS(porig;paugmix1 ;paugmix2 ) =1"
+  },
+  {
+   "id": "c000u0190",
+   "text": "KL[porigkM] +KL[paugmix1kM] +KL[paugmix2kM]\u0011"
+  },
+  {
+   "id": "c000u0191",
+   "text": "A diferencia de una divergencia KL arbitraria entre porig y paugmix, la divergencia de Jensen-Shannon está"
+  },
+  {
+   "id": "c000u0192",
+   "text": "acotada superiormente, en este caso por el logaritmo del número de clases. Nótese que podríamos calcular en su lugar"
+  },
+  {
+   "id": "c000u0193",
+   "text": "JS(porig;paugmix1), aunque esto no funciona tan bien. La ganancia de entrenar con"
+  },
+  {
+   "id": "c000u0194",
+   "text": "JS(porig;paugmix1 ;paugmix2 ;paugmix3 ) es marginal. La pérdida de consistencia de Jensen-Shannon induce al"
+  },
+  {
+   "id": "c000u0195",
+   "text": "modelo a ser estable, consistente e insensible a una amplia gama de entradas (Bachman et al., 2014;"
+  },
+  {
+   "id": "c000u0196",
+   "text": "Zheng et al., 2016; Kannan et al., 2018). Los estudios de ablación están en la Sección 4.3 y el Apéndice A."
+  },
+  {
+   "id": "c000u0197",
+   "text": "Publicado como artículo de conferencia en ICLR 2020"
+  },
+  {
+   "id": "c000u0198",
+   "text": "4 EXPERIMENTOS"
+  },
+  {
+   "id": "c000u0199",
+   "text": "Conjuntos de datos. Los dos conjuntos de datos CIFAR (Krizhevsky & Hinton, 2009) contienen pequeñas imágenes"
+  },
+  {
+   "id": "c000u0200",
+   "text": "naturales en color de 32\u000232\u00023, ambas con 50,000 imágenes de entrenamiento y 10,000 de prueba. CIFAR-10 tiene 10"
+  },
+  {
+   "id": "c000u0201",
+   "text": "categorías, y CIFAR-100 tiene 100. El conjunto de datos ImageNet (Deng et al., 2009) contiene 1,000 clases"
+  },
+  {
+   "id": "c000u0202",
+   "text": "de aproximadamente 1.2 millones de imágenes grandes a color."
+  },
+  {
+   "id": "c000u0203",
+   "text": "Para medir la resistencia de un modelo al cambio de datos, evaluamos en los conjuntos CIFAR-10-C, CIFAR-100-"
+  },
+  {
+   "id": "c000u0204",
+   "text": "C e ImageNet-C (Hendrycks & Dietterich, 2019). Estos conjuntos se construyen corrompiendo los"
+  },
+  {
+   "id": "c000u0205",
+   "text": "conjuntos de prueba originales de CIFAR e ImageNet. Para cada conjunto de datos hay un total de 15 tipos de corrupción: de ruido,"
+  },
+  {
+   "id": "c000u0206",
+   "text": "de desenfoque, de tipo meteorológico y digital, cada uno con 5 niveles de severidad o intensidad. Como"
+  },
+  {
+   "id": "c000u0207",
+   "text": "estos conjuntos se usan para medir el comportamiento de la red bajo cambio de datos, tenemos cuidado de no introducir"
+  },
+  {
+   "id": "c000u0208",
+   "text": "estas 15 corrupciones en el procedimiento de entrenamiento."
+  },
+  {
+   "id": "c000u0209",
+   "text": "Los conjuntos CIFAR-10-P, CIFAR-100-P e ImageNet-P también modifican los conjuntos originales CIFAR e"
+  },
+  {
+   "id": "c000u0210",
+   "text": "ImageNet. Estos conjuntos contienen perturbaciones más pequeñas que CIFAR-C y se usan para"
+  },
+  {
+   "id": "c000u0211",
+   "text": "medir la estabilidad de las predicciones del clasificador. Cada ejemplo en estos conjuntos es un video. Por ejemplo, un"
+  },
+  {
+   "id": "c000u0212",
+   "text": "video con la perturbación de brillo muestra una imagen que se vuelve progresivamente más brillante con el tiempo. Nos"
+  },
+  {
+   "id": "c000u0213",
+   "text": "gustaría que la red no diera predicciones inconsistentes o volátiles entre fotogramas del video a medida que"
+  },
+  {
+   "id": "c000u0214",
+   "text": "aumenta el brillo. Así, estos conjuntos permiten medir la “irregularidad” (Azulay & Weiss, 2018) del flujo de"
+  },
+  {
+   "id": "c000u0215",
+   "text": "predicciones de una red."
+  },
+  {
+   "id": "c000u0216",
+   "text": "Métricas. El Error limpio es el error de clasificación habitual sobre los datos de prueba limpios o no corrompidos. En nuestros"
+  },
+  {
+   "id": "c000u0217",
+   "text": "experimentos, los datos de prueba corrompidos aparecen en cinco intensidades o niveles de severidad 1\u0014s\u00145. Para"
+  },
+  {
+   "id": "c000u0218",
+   "text": "una corrupción c dada, la tasa de error con severidad de corrupción s es Ec;s. Podemos calcular el error medio"
+  },
+  {
+   "id": "c000u0219",
+   "text": "a través de estas severidades para crear el error de corrupción no normalizado uCEc=P5"
+  },
+  {
+   "id": "c000u0220",
+   "text": "s=1Ec;s. En CIFAR-10-"
+  },
+  {
+   "id": "c000u0221",
+   "text": "C y CIFAR-100-C promediamos estos valores sobre las 15 corrupciones. En cambio, en ImageNet seguimos"
+  },
+  {
+   "id": "c000u0222",
+   "text": "la convención de normalizar el error de corrupción por el error de corrupción de AlexNet (Krizhevsky"
+  },
+  {
+   "id": "c000u0223",
+   "text": "et al., 2012). Calculamos CEc=P5"
+  },
+  {
+   "id": "c000u0224",
+   "text": "s=1Ec;s=P5"
+  },
+  {
+   "id": "c000u0225",
+   "text": "s=1EAlexNet"
+  }
+ ]
+}

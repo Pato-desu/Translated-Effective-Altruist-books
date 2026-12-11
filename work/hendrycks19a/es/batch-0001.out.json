@@ -1,0 +1,596 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "El preentrenamiento puede mejorar la robustez y la incertidumbre de los modelos"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Dan Hendrycks1Kimin Lee2Mantas Mazeika3"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0004",
+   "text": "He et al. (2018) han cuestionado la"
+  },
+  {
+   "id": "c000u0005",
+   "text": "utilidad del preentrenamiento al mostrar que entrenar"
+  },
+  {
+   "id": "c000u0006",
+   "text": "desde cero puede producir a menudo un rendimiento similar"
+  },
+  {
+   "id": "c000u0007",
+   "text": "al del preentrenamiento. Mostramos que, aunque"
+  },
+  {
+   "id": "c000u0008",
+   "text": "el preentrenamiento puede no mejorar el rendimiento"
+  },
+  {
+   "id": "c000u0009",
+   "text": "en las métricas tradicionales de clasificación, sí mejora"
+  },
+  {
+   "id": "c000u0010",
+   "text": "la robustez del modelo y la estimación de la"
+  },
+  {
+   "id": "c000u0011",
+   "text": "incertidumbre. Mediante amplios experimentos sobre la"
+  },
+  {
+   "id": "c000u0012",
+   "text": "corrupción de etiquetas, el desbalance de clases, los ejemplos adversarios,"
+  },
+  {
+   "id": "c000u0013",
+   "text": "la detección fuera de distribución y la calibración de la"
+  },
+  {
+   "id": "c000u0014",
+   "text": "confianza, demostramos grandes ganancias gracias al"
+  },
+  {
+   "id": "c000u0015",
+   "text": "preentrenamiento y efectos complementarios con métodos"
+  },
+  {
+   "id": "c000u0016",
+   "text": "específicos de cada tarea. Mostramos una mejora de"
+  },
+  {
+   "id": "c000u0017",
+   "text": "aproximadamente un 10 % absoluto sobre el"
+  },
+  {
+   "id": "c000u0018",
+   "text": "estado del arte previo en robustez adversarial"
+  },
+  {
+   "id": "c000u0019",
+   "text": ". En algunos casos, usar preentrenamiento sin"
+  },
+  {
+   "id": "c000u0020",
+   "text": "métodos específicos también supera al"
+  },
+  {
+   "id": "c000u0021",
+   "text": "estado del arte, lo que subraya la necesidad de preentrenar"
+  },
+  {
+   "id": "c000u0022",
+   "text": "al evaluar métodos futuros en robustez"
+  },
+  {
+   "id": "c000u0023",
+   "text": "e incertidumbre."
+  },
+  {
+   "id": "c000u0024",
+   "text": "1. Introducción"
+  },
+  {
+   "id": "c000u0025",
+   "text": "El preentrenamiento es una técnica central en la investigación y las aplica-"
+  },
+  {
+   "id": "c000u0026",
+   "text": "ciones de las redes neuronales convolucionales profundas (Krizhevsky"
+  },
+  {
+   "id": "c000u0027",
+   "text": "et al., 2012). En la investigación, el preentrenamiento se aplica de manera ubicua"
+  },
+  {
+   "id": "c000u0028",
+   "text": "en la detección y segmentación de objetos de última generación"
+  },
+  {
+   "id": "c000u0029",
+   "text": "(He et al., 2017). Además, algunos investigadores"
+  },
+  {
+   "id": "c000u0030",
+   "text": "buscan usar el preentrenamiento para crear «representaciones universales»"
+  },
+  {
+   "id": "c000u0031",
+   "text": "que se transfieran a múltiples dominios (Rebuffi et al., 2017). En"
+  },
+  {
+   "id": "c000u0032",
+   "text": "las aplicaciones, el paradigma «preentrenar y ajustar» es omnipresente,"
+  },
+  {
+   "id": "c000u0033",
+   "text": "sobre todo cuando los datos de la tarea objetivo son muy escasos"
+  },
+  {
+   "id": "c000u0034",
+   "text": "(Zeiler & Fergus, 2014). Esta técnica, de aplicación amplia,"
+  },
+  {
+   "id": "c000u0035",
+   "text": "permite alcanzar una convergencia del modelo de última generación."
+  },
+  {
+   "id": "c000u0036",
+   "text": "Sin embargo, He et al. (2018) sostienen que la convergencia del modelo"
+  },
+  {
+   "id": "c000u0037",
+   "text": "solo es más rápida con preentrenamiento, de modo que el beneficio en"
+  },
+  {
+   "id": "c000u0038",
+   "text": "los conjuntos de datos modernos es solo una mejora del tiempo de cómputo real."
+  },
+  {
+   "id": "c000u0039",
+   "text": "1UC Berkeley2KAIST3University of Chicago. Corres-"
+  },
+  {
+   "id": "c000u0040",
+   "text": "pondencia a: Dan Hendrycks &lt;hendrycks@berkeley.edu &gt;."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Actas de la 36.ª Conferencia Internacional sobre Aprendizaje"
+  },
+  {
+   "id": "c000u0042",
+   "text": "Automático, Long Beach, California, PMLR 97, 2019. Derechos de autor"
+  },
+  {
+   "id": "c000u0043",
+   "text": "2019 de los autores. Sorprendentemente, el preentrenamiento no aporta ninguna mejora de rendimiento"
+  },
+  {
+   "id": "c000u0044",
+   "text": "en diversas tareas y arquitecturas frente a entrenar desde"
+  },
+  {
+   "id": "c000u0045",
+   "text": "cero, siempre que el modelo se entrene durante el tiempo suficiente. Incluso"
+  },
+  {
+   "id": "c000u0046",
+   "text": "los modelos entrenados desde cero con solo el 10 % del conjunto COCO"
+  },
+  {
+   "id": "c000u0047",
+   "text": "(Lin et al., 2014) alcanzan el mismo rendimiento que los"
+  },
+  {
+   "id": "c000u0048",
+   "text": "modelos preentrenados. Esto pone en duda nuestra comprensión del preentrenamiento"
+  },
+  {
+   "id": "c000u0049",
+   "text": "y plantea la importante pregunta de si existen usos del preentrenamiento"
+  },
+  {
+   "id": "c000u0050",
+   "text": "más allá de afinar con conjuntos de datos"
+  },
+  {
+   "id": "c000u0051",
+   "text": "extremadamente pequeños. Concluyen que, con los conjuntos de datos modernos,"
+  },
+  {
+   "id": "c000u0052",
+   "text": "el preentrenamiento con ImageNet no es necesario."
+  },
+  {
+   "id": "c000u0053",
+   "text": "En este trabajo demostramos que el preentrenamiento no es"
+  },
+  {
+   "id": "c000u0054",
+   "text": "innecesario. Aunque He et al. (2018) tienen razón en que los modelos"
+  },
+  {
+   "id": "c000u0055",
+   "text": "para tareas tradicionales, como la clasificación, funcionan bien"
+  },
+  {
+   "id": "c000u0056",
+   "text": "sin preentrenamiento, pero el preentrenamiento mejora sustancialmente"
+  },
+  {
+   "id": "c000u0057",
+   "text": "la calidad de diversos componentes complementarios del modelo."
+  },
+  {
+   "id": "c000u0058",
+   "text": "Por ejemplo, mostramos que, aunque la precisión puede no cambiar de forma notable"
+  },
+  {
+   "id": "c000u0059",
+   "text": "con el preentrenamiento, lo que sí mejora enormemente es"
+  },
+  {
+   "id": "c000u0060",
+   "text": "con el preentrenamiento la robustez adversarial del modelo."
+  },
+  {
+   "id": "c000u0061",
+   "text": ". Además, aunque entrenar durante más tiempo"
+  },
+  {
+   "id": "c000u0062",
+   "text": "con conjuntos de datos limpios permite que los modelos sin preentrenamiento alcancen"
+  },
+  {
+   "id": "c000u0063",
+   "text": "a los demás, pero entrenar durante más tiempo con un conjunto de datos corrupto lleva"
+  },
+  {
+   "id": "c000u0064",
+   "text": "a la degradación del modelo. Y la afirmación de que «el preentrenamiento"
+  },
+  {
+   "id": "c000u0065",
+   "text": "no necesariamente ayuda a reducir el sobreajuste» (He et al.,"
+  },
+  {
+   "id": "c000u0066",
+   "text": "2018) es válida cuando solo se mide la precisión del modelo,"
+  },
+  {
+   "id": "c000u0067",
+   "text": "pero se hace evidente que el preentrenamiento sí reduce"
+  },
+  {
+   "id": "c000u0068",
+   "text": "el sobreajuste cuando también se mide la calibración del modelo. Demostramos"
+  },
+  {
+   "id": "c000u0069",
+   "text": "que el preentrenamiento aclara las dudas planteadas sobre él"
+  },
+  {
+   "id": "c000u0070",
+   "text": "al mostrar que puede mejorar la robustez del modelo frente a"
+  },
+  {
+   "id": "c000u0071",
+   "text": "la corrupción de etiquetas (Sukhbaatar et al., 2014), el desbalance de clases"
+  },
+  {
+   "id": "c000u0072",
+   "text": "(Japkowicz, 2000) y los ataques adversarios (Szegedy et al.,"
+  },
+  {
+   "id": "c000u0073",
+   "text": "2014); además, mejora las estimaciones de incertidumbre"
+  },
+  {
+   "id": "c000u0074",
+   "text": "para la detección fuera de distribución (Hendrycks & Gimpel,"
+  },
+  {
+   "id": "c000u0075",
+   "text": "2017b) y la calibración (Nguyen & O’Connor, 2015),"
+  },
+  {
+   "id": "c000u0076",
+   "text": "aunque no necesariamente en las métricas tradicionales de precisión."
+  },
+  {
+   "id": "c000u0077",
+   "text": "El preentrenamiento produce mejoras tan significativas que en"
+  },
+  {
+   "id": "c000u0078",
+   "text": "muchas tareas de robustez e incertidumbre superamos al estado del"
+  },
+  {
+   "id": "c000u0079",
+   "text": "arte. Incluso encontramos que el preentrenamiento"
+  },
+  {
+   "id": "c000u0080",
+   "text": "por sí solo mejora las técnicas diseñadas para una tarea específica."
+  },
+  {
+   "id": "c000u0081",
+   "text": "Cabe señalar que los experimentos en estas tareas suelen pasar por alto"
+  },
+  {
+   "id": "c000u0082",
+   "text": "el preentrenamiento, aunque este es omnipresente en otros"
+  },
+  {
+   "id": "c000u0083",
+   "text": "ámbitos. Esto es problemático, ya que encontramos que hay técnicas"
+  },
+  {
+   "id": "c000u0084",
+   "text": "que no se combinan bien con el preentrenamiento; por tanto,"
+  },
+  {
+   "id": "c000u0085",
+   "text": "algunas evaluaciones de la robustez son menos representativas de"
+  },
+  {
+   "id": "c000u0086",
+   "text": "el rendimiento en el mundo real de lo que se pensaba. Así, los investi-"
+  },
+  {
+   "id": "c000u0087",
+   "text": "El preentrenamiento puede mejorar la robustez y la incertidumbre de los modelos"
+  },
+  {
+   "id": "c000u0088",
+   "text": "Época405060708090100Error (%)CIFAR-100, corrupción uniforme de etiquetas"
+  },
+  {
+   "id": "c000u0089",
+   "text": "Error de entrenamiento"
+  },
+  {
+   "id": "c000u0090",
+   "text": "Error de prueba"
+  },
+  {
+   "id": "c000u0091",
+   "text": "Figura 1. Entrenar durante más tiempo no es una estrategia adecuada para la corrupción de etiquetas."
+  },
+  {
+   "id": "c000u0092",
+   "text": "Al entrenar durante más tiempo, la red acaba por empezar a modelar y memorizar"
+  },
+  {
+   "id": "c000u0093",
+   "text": "el ruido de las etiquetas, lo que perjudica su rendimiento general."
+  },
+  {
+   "id": "c000u0094",
+   "text": "Las etiquetas se corrompen de forma uniforme hacia clases incorrectas"
+  },
+  {
+   "id": "c000u0095",
+   "text": "con una probabilidad del 60 %, y el clasificador Wide Residual Network"
+  },
+  {
+   "id": "c000u0096",
+   "text": "tiene caídas de la tasa de aprendizaje en las épocas 80, 120 y 160."
+  },
+  {
+   "id": "c000u0097",
+   "text": "Los investigadores harían bien en adoptar el paradigma «preentrenar y ajustar»"
+  },
+  {
+   "id": "c000u0098",
+   "text": "para lograr un mayor rendimiento y un mayor realismo."
+  },
+  {
+   "id": "c000u0099",
+   "text": "2. Trabajos relacionados"
+  },
+  {
+   "id": "c000u0100",
+   "text": "Preentrenamiento. Es bien sabido que el preentrenamiento mejora"
+  },
+  {
+   "id": "c000u0101",
+   "text": "la generalización cuando el conjunto de datos de la tarea objetivo"
+  },
+  {
+   "id": "c000u0102",
+   "text": "es muy pequeño. Trabajos previos sobre aprendizaje por transferencia han"
+  },
+  {
+   "id": "c000u0103",
+   "text": "analizado las propiedades de este efecto, como cuándo debe detenerse"
+  },
+  {
+   "id": "c000u0104",
+   "text": "el ajuste fino (Agrawal et al., 2014) y qué capas"
+  },
+  {
+   "id": "c000u0105",
+   "text": "deben ajustarse (Yosinski et al., 2014). En una serie de"
+  },
+  {
+   "id": "c000u0106",
+   "text": "estudios de ablación, Huh et al. (2016) muestran que los beneficios del"
+  },
+  {
+   "id": "c000u0107",
+   "text": "preentrenamiento son robustos frente a variaciones significativas del conjunto de datos"
+  },
+  {
+   "id": "c000u0108",
+   "text": "usado para el preentrenamiento, incluida la eliminación de clases re-"
+  },
+  {
+   "id": "c000u0109",
+   "text": "lacionadas con la tarea objetivo. En nuestro trabajo observamos una robustez similar"
+  },
+  {
+   "id": "c000u0110",
+   "text": "ante cambios en el conjunto de datos usado para el preentrenamiento."
+  },
+  {
+   "id": "c000u0111",
+   "text": "El preentrenamiento también se ha usado cuando el conjunto de datos de la tarea"
+  },
+  {
+   "id": "c000u0112",
+   "text": "objetivo es grande, como Microsoft COCO (Lin et al., 2014)"
+  },
+  {
+   "id": "c000u0113",
+   "text": "para la detección y segmentación de objetos. Sin embargo, en un trabajo reciente"
+  },
+  {
+   "id": "c000u0114",
+   "text": "He et al. (2018) muestran que el preentrenamiento solo acelera"
+  },
+  {
+   "id": "c000u0115",
+   "text": "la convergencia en estas tareas, y las mejoras reales de rendimiento"
+  },
+  {
+   "id": "c000u0116",
+   "text": "desaparecen si se entrena desde cero durante el tiempo suficiente, incluso con"
+  },
+  {
+   "id": "c000u0117",
+   "text": "solo el 10 % de los datos de la tarea objetivo. Concluyen"
+  },
+  {
+   "id": "c000u0118",
+   "text": "que el preentrenamiento no es necesario para estas tareas. Además,"
+  },
+  {
+   "id": "c000u0119",
+   "text": "Sun et al. (2017) muestran que las ganancias de precisión al aumentar"
+  },
+  {
+   "id": "c000u0120",
+   "text": "los datos disminuyen exponencialmente, lo que limita severamente la"
+  },
+  {
+   "id": "c000u0121",
+   "text": "utilidad del preentrenamiento para mejorar las métricas de rendimiento"
+  },
+  {
+   "id": "c000u0122",
+   "text": "en tareas tradicionales. En cambio, mostramos que el preentrenamiento"
+  },
+  {
+   "id": "c000u0123",
+   "text": "sí mejora notablemente la robustez y la incertidumbre del modelo."
+  },
+  {
+   "id": "c000u0124",
+   "text": "Robustez. El aprendizaje en presencia de etiquetas corruptas"
+  },
+  {
+   "id": "c000u0125",
+   "text": "ha sido bien estudiado. En el contexto del aprendizaje profundo, Sukhbaatar et al. (2014) estudian el uso de una ma-"
+  },
+  {
+   "id": "c000u0126",
+   "text": "triz estocástica que codifica el ruido de las etiquetas, aunque señalan que esta ma-"
+  },
+  {
+   "id": "c000u0127",
+   "text": "triz es difícil de estimar. Patrini et al. (2017) proponen un"
+  },
+  {
+   "id": "c000u0128",
+   "text": "procedimiento de entrenamiento en dos pasos para estimar esta matriz estocástica"
+  },
+  {
+   "id": "c000u0129",
+   "text": "y entrenar un clasificador corregido. Estos enfoques son"
+  },
+  {
+   "id": "c000u0130",
+   "text": "ampliados por Hendrycks et al. (2018), quienes consideran disponer de"
+  },
+  {
+   "id": "c000u0131",
+   "text": "un pequeño conjunto de ejemplos limpiamente etiquetados,"
+  },
+  {
+   "id": "c000u0132",
+   "text": "y aprovechar esos datos confiables para mejorar el rendimiento."
+  },
+  {
+   "id": "c000u0133",
+   "text": "Zhang & Sabuncu (2018) muestran que las redes se sobreajustan a"
+  },
+  {
+   "id": "c000u0134",
+   "text": "las etiquetas incorrectas cuando se entrenan durante demasiado tiempo (Figura 1)."
+  },
+  {
+   "id": "c000u0135",
+   "text": "Esta observación sugiere el preentrenamiento como una posible solución,"
+  },
+  {
+   "id": "c000u0136",
+   "text": "ya que basta con ajustar durante un período corto para alcanzar"
+  },
+  {
+   "id": "c000u0137",
+   "text": "un buen rendimiento. Mostramos que el preentrenamiento no solo mejora el"
+  },
+  {
+   "id": "c000u0138",
+   "text": "rendimiento sin corrección de etiquetas, sino también"
+  },
+  {
+   "id": "c000u0139",
+   "text": "complementa los métodos propuestos en trabajos previos. Cabe señalar también"
+  },
+  {
+   "id": "c000u0140",
+   "text": "que la mayoría de los trabajos previos (Goldberger & Ben-Reuven, 2017;"
+  },
+  {
+   "id": "c000u0141",
+   "text": "Ma et al., 2018; Han et al., 2018) solo experimentan con"
+  },
+  {
+   "id": "c000u0142",
+   "text": "imágenes a pequeña escala, ya que las demostraciones de corrupción de etiquetas"
+  },
+  {
+   "id": "c000u0143",
+   "text": "pueden requerir entrenar cientos de modelos (Hendrycks et al.,"
+  },
+  {
+   "id": "c000u0144",
+   "text": "2018). Como el preentrenamiento suele reservarse para conjuntos de datos a gran"
+  },
+  {
+   "id": "c000u0145",
+   "text": "escala, estos trabajos no exploran el impacto del pre-"
+  },
+  {
+   "id": "c000u0146",
+   "text": "entrenamiento."
+  },
+  {
+   "id": "c000u0147",
+   "text": "Las redes tienden a no modelar bien las clases subrepresentadas,"
+  },
+  {
+   "id": "c000u0148",
+   "text": "lo que puede afectar la equidad del clasificador con las clases subre-"
+  }
+ ]
+}

@@ -1,0 +1,600 @@
+{
+ "book": "hendrycks19a",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Using Pre-Training Can Improve Model Robustness and Uncertainty"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Dan Hendrycks1Kimin Lee2Mantas Mazeika3"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0004",
+   "text": "He et al. (2018) have called into question the"
+  },
+  {
+   "id": "c000u0005",
+   "text": "utility of pre-training by showing that train-"
+  },
+  {
+   "id": "c000u0006",
+   "text": "ing from scratch can often yield similar per-"
+  },
+  {
+   "id": "c000u0007",
+   "text": "formance to pre-training. We show that al-"
+  },
+  {
+   "id": "c000u0008",
+   "text": "though pre-training may not improve perfor-"
+  },
+  {
+   "id": "c000u0009",
+   "text": "mance on traditional classiﬁcation metrics, it im-"
+  },
+  {
+   "id": "c000u0010",
+   "text": "proves model robustness and uncertainty esti-"
+  },
+  {
+   "id": "c000u0011",
+   "text": "mates. Through extensive experiments on la-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "bel corruption, class imbalance, adversarial ex-"
+  },
+  {
+   "id": "c000u0013",
+   "text": "amples, out-of-distribution detection, and con-"
+  },
+  {
+   "id": "c000u0014",
+   "text": "ﬁdence calibration, we demonstrate large gains"
+  },
+  {
+   "id": "c000u0015",
+   "text": "from pre-training and complementary effects"
+  },
+  {
+   "id": "c000u0016",
+   "text": "with task-speciﬁc methods. We show approx-"
+  },
+  {
+   "id": "c000u0017",
+   "text": "imately a 10% absolute improvement over the"
+  },
+  {
+   "id": "c000u0018",
+   "text": "previous state-of-the-art in adversarial robust-"
+  },
+  {
+   "id": "c000u0019",
+   "text": "ness. In some cases, using pre-training without"
+  },
+  {
+   "id": "c000u0020",
+   "text": "task-speciﬁc methods also surpasses the state-"
+  },
+  {
+   "id": "c000u0021",
+   "text": "of-the-art, highlighting the need for pre-training"
+  },
+  {
+   "id": "c000u0022",
+   "text": "when evaluating future methods on robustness"
+  },
+  {
+   "id": "c000u0023",
+   "text": "and uncertainty tasks."
+  },
+  {
+   "id": "c000u0024",
+   "text": "1. Introduction"
+  },
+  {
+   "id": "c000u0025",
+   "text": "Pre-training is a central technique in the research and appli-"
+  },
+  {
+   "id": "c000u0026",
+   "text": "cations of deep convolutional neural networks (Krizhevsky"
+  },
+  {
+   "id": "c000u0027",
+   "text": "et al., 2012). In research settings, pre-training is ubiqui-"
+  },
+  {
+   "id": "c000u0028",
+   "text": "tously applied in state-of-the-art object detection and seg-"
+  },
+  {
+   "id": "c000u0029",
+   "text": "mentation (He et al., 2017). Moreover, some researchers"
+  },
+  {
+   "id": "c000u0030",
+   "text": "aim to use pre-training to create “universal representations”"
+  },
+  {
+   "id": "c000u0031",
+   "text": "that transfer to multiple domains (Rebufﬁ et al., 2017). In"
+  },
+  {
+   "id": "c000u0032",
+   "text": "applications, the “pre-train then tune” paradigm is com-"
+  },
+  {
+   "id": "c000u0033",
+   "text": "monplace, especially when data for a target task is acutely"
+  },
+  {
+   "id": "c000u0034",
+   "text": "scarce (Zeiler & Fergus, 2014). This broadly applicable"
+  },
+  {
+   "id": "c000u0035",
+   "text": "technique enables state-of-the-art model convergence."
+  },
+  {
+   "id": "c000u0036",
+   "text": "However, He et al. (2018) argue that model convergence"
+  },
+  {
+   "id": "c000u0037",
+   "text": "is merely faster with pre-training, so that the beneﬁt on"
+  },
+  {
+   "id": "c000u0038",
+   "text": "modern research datasets is only improved wall-clock time."
+  },
+  {
+   "id": "c000u0039",
+   "text": "1UC Berkeley2KAIST3University of Chicago. Correspon-"
+  },
+  {
+   "id": "c000u0040",
+   "text": "dence to: Dan Hendrycks &lt;hendrycks@berkeley.edu &gt;."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Proceedings of the 36thInternational Conference on Machine"
+  },
+  {
+   "id": "c000u0042",
+   "text": "Learning , Long Beach, California, PMLR 97, 2019. Copyright"
+  },
+  {
+   "id": "c000u0043",
+   "text": "2019 by the author(s).Surprisingly, pre-training provides no performance bene-"
+  },
+  {
+   "id": "c000u0044",
+   "text": "ﬁt on various tasks and architectures over training from"
+  },
+  {
+   "id": "c000u0045",
+   "text": "scratch, provided the model trains for long enough. Even"
+  },
+  {
+   "id": "c000u0046",
+   "text": "models trained from scratch on only 10% of the COCO"
+  },
+  {
+   "id": "c000u0047",
+   "text": "dataset (Lin et al., 2014) attain the same performance as"
+  },
+  {
+   "id": "c000u0048",
+   "text": "pre-trained models. This casts doubt on our understanding"
+  },
+  {
+   "id": "c000u0049",
+   "text": "of pre-training and raises the important question of whether"
+  },
+  {
+   "id": "c000u0050",
+   "text": "there are any uses for pre-training beyond tuning for ex-"
+  },
+  {
+   "id": "c000u0051",
+   "text": "tremely small datasets. They conclude that, with modern"
+  },
+  {
+   "id": "c000u0052",
+   "text": "research datasets, ImageNet pre-training is not necessary."
+  },
+  {
+   "id": "c000u0053",
+   "text": "In this work, we demonstrate that pre-training is not"
+  },
+  {
+   "id": "c000u0054",
+   "text": "needless. While He et al. (2018) are correct that models"
+  },
+  {
+   "id": "c000u0055",
+   "text": "for traditional tasks such as classiﬁcation perform well"
+  },
+  {
+   "id": "c000u0056",
+   "text": "without pre-training, pre-training substantially improves"
+  },
+  {
+   "id": "c000u0057",
+   "text": "the quality of various complementary model components."
+  },
+  {
+   "id": "c000u0058",
+   "text": "For example, we show that while accuracy may not no-"
+  },
+  {
+   "id": "c000u0059",
+   "text": "ticeably change with pre-training, what does tremendously"
+  },
+  {
+   "id": "c000u0060",
+   "text": "improve with pre-training is the model’s adversarial"
+  },
+  {
+   "id": "c000u0061",
+   "text": "robustness. Furthermore, even though training for longer"
+  },
+  {
+   "id": "c000u0062",
+   "text": "onclean datasets allows models without pre-training to"
+  },
+  {
+   "id": "c000u0063",
+   "text": "catch up, training for longer on a corrupted dataset leads"
+  },
+  {
+   "id": "c000u0064",
+   "text": "to model deterioration. And the claim that “pre-training"
+  },
+  {
+   "id": "c000u0065",
+   "text": "does not necessarily help reduce overﬁtting” (He et al.,"
+  },
+  {
+   "id": "c000u0066",
+   "text": "2018) is valid when measuring only model accuracy,"
+  },
+  {
+   "id": "c000u0067",
+   "text": "but it becomes apparent that pre-training does reduce"
+  },
+  {
+   "id": "c000u0068",
+   "text": "overﬁtting when also measuring model calibration. We"
+  },
+  {
+   "id": "c000u0069",
+   "text": "bring clarity to the doubts raised about pre-training by"
+  },
+  {
+   "id": "c000u0070",
+   "text": "showing that pre-training can improve model robustness to"
+  },
+  {
+   "id": "c000u0071",
+   "text": "label corruption (Sukhbaatar et al., 2014), class imbalance"
+  },
+  {
+   "id": "c000u0072",
+   "text": "(Japkowicz, 2000), and adversarial attacks (Szegedy et al.,"
+  },
+  {
+   "id": "c000u0073",
+   "text": "2014); it additionally improves uncertainty estimates"
+  },
+  {
+   "id": "c000u0074",
+   "text": "for out-of-distribution detection (Hendrycks & Gimpel,"
+  },
+  {
+   "id": "c000u0075",
+   "text": "2017b) and calibration (Nguyen & O’Connor, 2015),"
+  },
+  {
+   "id": "c000u0076",
+   "text": "though not necessarily traditional accuracy metrics."
+  },
+  {
+   "id": "c000u0077",
+   "text": "Pre-training yields improvements so signiﬁcant that on"
+  },
+  {
+   "id": "c000u0078",
+   "text": "many robustness and uncertainty tasks we surpass state-"
+  },
+  {
+   "id": "c000u0079",
+   "text": "of-the-art performance. We even ﬁnd that pre-training"
+  },
+  {
+   "id": "c000u0080",
+   "text": "alone improves over techniques devised for a speciﬁc task."
+  },
+  {
+   "id": "c000u0081",
+   "text": "Note that experiments on these tasks typically overlook"
+  },
+  {
+   "id": "c000u0082",
+   "text": "pre-training, even though pre-training is ubiquitous else-"
+  },
+  {
+   "id": "c000u0083",
+   "text": "where. This is problematic since we ﬁnd there are tech-"
+  },
+  {
+   "id": "c000u0084",
+   "text": "niques which do not comport well with pre-training; thus"
+  },
+  {
+   "id": "c000u0085",
+   "text": "some evaluations of robustness are less representative of"
+  },
+  {
+   "id": "c000u0086",
+   "text": "real-world performance than previously thought. Thus re-"
+  },
+  {
+   "id": "c000u0087",
+   "text": "Using Pre-Training Can Improve Model Robustness and Uncertainty"
+  },
+  {
+   "id": "c000u0088",
+   "text": "Epoch405060708090100Error (%)CIFAR-100, Uniform Label Corruption"
+  },
+  {
+   "id": "c000u0089",
+   "text": "Train Error"
+  },
+  {
+   "id": "c000u0090",
+   "text": "Test Error"
+  },
+  {
+   "id": "c000u0091",
+   "text": "Figure 1. Training for longer is not a suitable strategy for label"
+  },
+  {
+   "id": "c000u0092",
+   "text": "corruption. By training for longer, the network eventually be-"
+  },
+  {
+   "id": "c000u0093",
+   "text": "gins to model and memorize label noise, which harms its overall"
+  },
+  {
+   "id": "c000u0094",
+   "text": "performance. Labels are corrupted uniformly to incorrect classes"
+  },
+  {
+   "id": "c000u0095",
+   "text": "with 60% probability, and the Wide Residual Network classiﬁer"
+  },
+  {
+   "id": "c000u0096",
+   "text": "has learning rate drops at epochs 80, 120, and 160."
+  },
+  {
+   "id": "c000u0097",
+   "text": "searchers would do well to adopt the “pre-train then tune”"
+  },
+  {
+   "id": "c000u0098",
+   "text": "paradigm for increased performance and greater realism."
+  },
+  {
+   "id": "c000u0099",
+   "text": "2. Related Work"
+  },
+  {
+   "id": "c000u0100",
+   "text": "Pre-Training. It is well-known that pre-training im-"
+  },
+  {
+   "id": "c000u0101",
+   "text": "proves generalization when the dataset for the target task"
+  },
+  {
+   "id": "c000u0102",
+   "text": "is extremely small. Prior work on transfer learning has"
+  },
+  {
+   "id": "c000u0103",
+   "text": "analyzed the properties of this effect, such as when ﬁne-"
+  },
+  {
+   "id": "c000u0104",
+   "text": "tuning should stop (Agrawal et al., 2014) and which layers"
+  },
+  {
+   "id": "c000u0105",
+   "text": "should be ﬁne-tuned (Yosinski et al., 2014). In a series of"
+  },
+  {
+   "id": "c000u0106",
+   "text": "ablation studies, Huh et al. (2016) show that the beneﬁts of"
+  },
+  {
+   "id": "c000u0107",
+   "text": "pre-training are robust to signiﬁcant variation in the dataset"
+  },
+  {
+   "id": "c000u0108",
+   "text": "used for pre-training, including the removal of classes re-"
+  },
+  {
+   "id": "c000u0109",
+   "text": "lated to the target task. In our work, we observe similar"
+  },
+  {
+   "id": "c000u0110",
+   "text": "robustness to change in the dataset used for pre-training."
+  },
+  {
+   "id": "c000u0111",
+   "text": "Pre-training has also been used when the dataset for the tar-"
+  },
+  {
+   "id": "c000u0112",
+   "text": "get task is large, such as Microsoft COCO (Lin et al., 2014)"
+  },
+  {
+   "id": "c000u0113",
+   "text": "for object detection and segmentation. However, in a recent"
+  },
+  {
+   "id": "c000u0114",
+   "text": "work He et al. (2018) show that pre-training merely speeds"
+  },
+  {
+   "id": "c000u0115",
+   "text": "convergence on these tasks, and real gains in performance"
+  },
+  {
+   "id": "c000u0116",
+   "text": "vanish if one trains from scratch for long enough, even with"
+  },
+  {
+   "id": "c000u0117",
+   "text": "only 10% of the data for the target task. They conclude"
+  },
+  {
+   "id": "c000u0118",
+   "text": "that pre-training is not necessary for these tasks. Moreover,"
+  },
+  {
+   "id": "c000u0119",
+   "text": "Sun et al. (2017) show that the accuracy gains from more"
+  },
+  {
+   "id": "c000u0120",
+   "text": "data are exponentially diminishing, severely limiting the"
+  },
+  {
+   "id": "c000u0121",
+   "text": "utility of pre-training for improving performance metrics"
+  },
+  {
+   "id": "c000u0122",
+   "text": "for traditional tasks. In contrast, we show that pre-training"
+  },
+  {
+   "id": "c000u0123",
+   "text": "does markedly improve model robustness and uncertainty."
+  },
+  {
+   "id": "c000u0124",
+   "text": "Robustness. Learning in the presence of corrupted labels"
+  },
+  {
+   "id": "c000u0125",
+   "text": "has been well-studied. In the context of deep learning,Sukhbaatar et al. (2014) investigate using a stochastic ma-"
+  },
+  {
+   "id": "c000u0126",
+   "text": "trix encoding the label noise, though they note that this ma-"
+  },
+  {
+   "id": "c000u0127",
+   "text": "trix is difﬁcult to estimate. Patrini et al. (2017) propose a"
+  },
+  {
+   "id": "c000u0128",
+   "text": "two-step training procedure to estimate this stochastic ma-"
+  },
+  {
+   "id": "c000u0129",
+   "text": "trix and train a corrected classiﬁer. These approaches are"
+  },
+  {
+   "id": "c000u0130",
+   "text": "extended by Hendrycks et al. (2018), who consider hav-"
+  },
+  {
+   "id": "c000u0131",
+   "text": "ing access to a small dataset of cleanly labeled examples,"
+  },
+  {
+   "id": "c000u0132",
+   "text": "leverage these trusted data to improve performance."
+  },
+  {
+   "id": "c000u0133",
+   "text": "Zhang & Sabuncu (2018) show that networks overﬁt to"
+  },
+  {
+   "id": "c000u0134",
+   "text": "the incorrect labels when trained for too long (Figure 1)."
+  },
+  {
+   "id": "c000u0135",
+   "text": "This observation suggests pre-training as a potential ﬁx,"
+  },
+  {
+   "id": "c000u0136",
+   "text": "since one need only ﬁne-tune for a short period to attain"
+  },
+  {
+   "id": "c000u0137",
+   "text": "good performance. We show that pre-training not only im-"
+  },
+  {
+   "id": "c000u0138",
+   "text": "proves performance with no label noise correction, but also"
+  },
+  {
+   "id": "c000u0139",
+   "text": "complements methods proposed in prior work. Also note"
+  },
+  {
+   "id": "c000u0140",
+   "text": "that most prior works (Goldberger & Ben-Reuven, 2017;"
+  },
+  {
+   "id": "c000u0141",
+   "text": "Ma et al., 2018; Han et al., 2018) only experiment with"
+  },
+  {
+   "id": "c000u0142",
+   "text": "small-scale images since label corruption demonstrations"
+  },
+  {
+   "id": "c000u0143",
+   "text": "can require training hundreds of models (Hendrycks et al.,"
+  },
+  {
+   "id": "c000u0144",
+   "text": "2018). Since pre-training is typically reserved for large-"
+  },
+  {
+   "id": "c000u0145",
+   "text": "scale datasets, such works do not explore the impact of pre-"
+  },
+  {
+   "id": "c000u0146",
+   "text": "training."
+  },
+  {
+   "id": "c000u0147",
+   "text": "Networks tend not to effectively model underrepresented"
+  },
+  {
+   "id": "c000u0148",
+   "text": "classes, which can affect a classiﬁer’s fairness of underrep-"
+  }
+ ]
+}

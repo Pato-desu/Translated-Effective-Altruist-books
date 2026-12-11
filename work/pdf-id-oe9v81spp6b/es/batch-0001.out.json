@@ -1,0 +1,384 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Assistance with large language models"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Dmitrii Krasheninnikov∗"
+  },
+  {
+   "id": "c000u0003",
+   "text": "University of CambridgeEgor Krasheninnikov∗"
+  },
+  {
+   "id": "c000u0004",
+   "text": "University of CambridgeDavid Krueger"
+  },
+  {
+   "id": "c000u0005",
+   "text": "University of Cambridge"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Una parte fundamental de la alineación de la IA consiste en entrenar sistemas de IA para ser útiles o, en términos más generales,"
+  },
+  {
+   "id": "c000u0008",
+   "text": "para interactuar adecuadamente con los humanos. Abordamos este problema en el contexto"
+  },
+  {
+   "id": "c000u0009",
+   "text": "de los modelos de lenguaje grandes. Trabajos anteriores se han centrado en entrenar estos modelos para"
+  },
+  {
+   "id": "c000u0010",
+   "text": "realizar tareas específicas o seguir instrucciones. En cambio, creemos que la utilidad"
+  },
+  {
+   "id": "c000u0011",
+   "text": "requiere una interacción de ida y vuelta entre la IA y el humano al que intenta"
+  },
+  {
+   "id": "c000u0012",
+   "text": "asistir. Aquí consideramos una interacción de varios pasos en la que una persona hace una pregunta,"
+  },
+  {
+   "id": "c000u0013",
+   "text": "y la IA tiene la oportunidad de hacer una pregunta aclaratoria para resolver ambigüedades"
+  },
+  {
+   "id": "c000u0014",
+   "text": "antes de responder. El marco de asistencia formaliza la idea de una IA que"
+  },
+  {
+   "id": "c000u0015",
+   "text": "busca maximizar la recompensa del humano, pero desconoce la función de recompensa humana."
+  },
+  {
+   "id": "c000u0016",
+   "text": "Trabajos anteriores resolvieron entornos de asistencia de juguete usando solucionadores POMDP exactos, así como"
+  },
+  {
+   "id": "c000u0017",
+   "text": "aprendizaje por refuerzo profundo. Aplicamos un enfoque de clonación de comportamiento, y"
+  },
+  {
+   "id": "c000u0018",
+   "text": "ajustamos GPT-3 de modo que pueda responder directamente a preguntas claras, aclarar"
+  },
+  {
+   "id": "c000u0019",
+   "text": "la intención detrás de preguntas vagas, y responder con base en la aclaración"
+  },
+  {
+   "id": "c000u0020",
+   "text": "que reciba. Mostramos que este enfoque produce mejoras cuantitativas en"
+  },
+  {
+   "id": "c000u0021",
+   "text": "la precisión de las respuestas en comparación con una línea base que no puede pedir aclaraciones. Si bien"
+  },
+  {
+   "id": "c000u0022",
+   "text": "el marco de asistencia supone que el comportamiento correcto de una IA es inferir y"
+  },
+  {
+   "id": "c000u0023",
+   "text": "maximizar la recompensa de un humano, nuestro enfoque puede usarse para aprender cualquier"
+  },
+  {
+   "id": "c000u0024",
+   "text": "protocolo de interacción entre la IA y el humano. Creemos que explorar protocolos de interacción"
+  },
+  {
+   "id": "c000u0025",
+   "text": "que sean fáciles de aprender de forma robusta, y que puedan usarse para “arrancar” una alineación posterior, son"
+  },
+  {
+   "id": "c000u0026",
+   "text": "una dirección prometedora para la investigación futura."
+  },
+  {
+   "id": "c000u0027",
+   "text": "1 Introducción"
+  },
+  {
+   "id": "c000u0028",
+   "text": "Se ha demostrado que los modelos de lenguaje grandes (LLM) son capaces de seguir instrucciones, pero solo"
+  },
+  {
+   "id": "c000u0029",
+   "text": "funcionan bien cuando las instrucciones son relativamente inequívocas. Por ejemplo, Codex (Chen et al., 2021),"
+  },
+  {
+   "id": "c000u0030",
+   "text": "un LLM entrenado para ayudar a los usuarios a generar y completar código, imita a programadores deficientes y con frecuencia"
+  },
+  {
+   "id": "c000u0031",
+   "text": "genera algo distinto de lo que el usuario pretendía cuando las instrucciones no son claras. Idealmente,"
+  },
+  {
+   "id": "c000u0032",
+   "text": "querríamos que los agentes aclararan cualquier ambigüedad con el usuario antes de actuar, sobre todo si esas"
+  },
+  {
+   "id": "c000u0033",
+   "text": "acciones son de alto riesgo o irreversibles. Estudiamos una versión de juguete de este problema en el"
+  },
+  {
+   "id": "c000u0034",
+   "text": "escenario de respuesta a preguntas (QA) de libro cerrado. En QA, el modelo debe responder de inmediato a las preguntas claras, y"
+  },
+  {
+   "id": "c000u0035",
+   "text": "buscar aclaraciones para las preguntas vagas, para asegurar que sea lo más útil posible para el usuario. Trabajos previos exploraron"
+  },
+  {
+   "id": "c000u0036",
+   "text": "este escenario usando modelos específicamente diseñados para detectar si una pregunta dada es vaga (Aliannejadi"
+  },
+  {
+   "id": "c000u0037",
+   "text": "et al., 2019, 2021; Xu et al., 2019). En cambio, usamos un único modelo para determinar si la"
+  },
+  {
+   "id": "c000u0038",
+   "text": "pregunta necesita aclaración, redactar la pregunta aclaratoria y dar la respuesta final."
+  },
+  {
+   "id": "c000u0039",
+   "text": "Nuestro método se inspira en el paradigma de asistencia (Hadfield-Menell et al., 2016; Shah et al., 2020),"
+  },
+  {
+   "id": "c000u0040",
+   "text": "que especifica cómo los agentes de aprendizaje por refuerzo (RL) pueden tanto inferir las preferencias humanas como satisfacerlas"
+  },
+  {
+   "id": "c000u0041",
+   "text": "dentro de un mismo episodio. En el escenario de QA, la pregunta refleja las preferencias humanas sobre la"
+  },
+  {
+   "id": "c000u0042",
+   "text": "información que busca. Nuestro método clona el comportamiento de humanos que asisten a usuarios al responder"
+  },
+  {
+   "id": "c000u0043",
+   "text": "preguntas. Partiendo del conjunto de datos AmbigQA (Min et al., 2020), recopilamos diálogos de cuatro turnos de la"
+  },
+  {
+   "id": "c000u0044",
+   "text": "∗Contribución igual. Correspondencia a: dk655@cam.ac.uk ."
+  },
+  {
+   "id": "c000u0045",
+   "text": "Presentado en el taller ML Safety de NeurIPS 2022."
+  },
+  {
+   "id": "c000u0046",
+   "text": "forma (pregunta de entrada vaga, pregunta aclaratoria, aclaración, respuesta). El primer y el último turno de los"
+  },
+  {
+   "id": "c000u0047",
+   "text": "diálogos provienen de AmbigQA, y el segundo y el tercer turno los recopilamos nosotros mismos. Este"
+  },
+  {
+   "id": "c000u0048",
+   "text": "conjunto de datos, llamado ClarifyingQA, está disponible en el repositorio enlazado1. Usamos estos diálogos junto con"
+  },
+  {
+   "id": "c000u0049",
+   "text": "un subconjunto de preguntas claras y sus respuestas correspondientes de AmbigQA para ajustar la"
+  },
+  {
+   "id": "c000u0050",
+   "text": "versión de 175B parámetros de GPT-3 (Brown et al., 2020), para responder directamente preguntas claras, pedir"
+  },
+  {
+   "id": "c000u0051",
+   "text": "aclaraciones al encontrar preguntas vagas, y responder la pregunta con base en las aclaraciones."
+  },
+  {
+   "id": "c000u0052",
+   "text": "Nuestros resultados son prometedores: en comparación con una línea base que no puede pedir aclaraciones, nuestro modelo de asistencia"
+  },
+  {
+   "id": "c000u0053",
+   "text": "produce respuestas más precisas. Además, nuestra evaluación podría subestimar la eficacia"
+  },
+  {
+   "id": "c000u0054",
+   "text": "de nuestro método, ya que usamos muy pocos datos y modelos humanos sintéticos imperfectos para proporcionar"
+  },
+  {
+   "id": "c000u0055",
+   "text": "aclaraciones durante la evaluación. En conjunto, creemos que imitar a asistentes humanos útiles que averiguan"
+  },
+  {
+   "id": "c000u0056",
+   "text": "las preferencias de los usuarios cuando es necesario es una vía prometedora para construir agentes de IA útiles y alineados."
+  },
+  {
+   "id": "c000u0057",
+   "text": "2 Antecedentes: el paradigma de asistencia"
+  },
+  {
+   "id": "c000u0058",
+   "text": "Muchos trabajos sobre aprender qué hacer a partir de la retroalimentación humana primero aprenden un modelo de recompensa a partir de una fuente de"
+  },
+  {
+   "id": "c000u0059",
+   "text": "datos, como demostraciones de expertos (Abbeel and Ng, 2004; Ziebart et al., 2010) o comparaciones de preferen-"
+  },
+  {
+   "id": "c000u0060",
+   "text": "cias (Christiano et al., 2017), y luego optimizan ese modelo de recompensa con RL. El paradigma de asistencia"
+  },
+  {
+   "id": "c000u0061",
+   "text": "(Hadfield-Menell et al., 2016; Shah et al., 2020) es una alternativa que modela al humano"
+  },
+  {
+   "id": "c000u0062",
+   "text": "que actúa junto al agente, y el agente necesita ayudar al humano a optimizar su función de recompensa. El"
+  },
+  {
+   "id": "c000u0063",
+   "text": "humano se supone que conoce sus preferencias, mientras que el agente trata las preferencias humanas como parte del"
+  },
+  {
+   "id": "c000u0064",
+   "text": "estado no observado del entorno. Interactuar con el humano, por ejemplo consultándole sobre sus preferencias, se"
+  },
+  {
+   "id": "c000u0065",
+   "text": "trata como cualquier otra acción. Esto permite combinar libremente el aprendizaje de la recompensa y la optimización del"
+  },
+  {
+   "id": "c000u0066",
+   "text": "mejor supuesto actual del agente sobre la recompensa humana. Shah et al. (2020) destacan que esa combinación"
+  },
+  {
+   "id": "c000u0067",
+   "text": "hace que los agentes asistenciales solo pregunten sobre aspectos de las preferencias humanas relevantes para la"
+  },
+  {
+   "id": "c000u0068",
+   "text": "tarea actual, y que intenten preservar el valor de las opciones. Hasta ahora, los agentes asistenciales solo se han demostrado en"
+  },
+  {
+   "id": "c000u0069",
+   "text": "mundos de cuadrícula de juguete (Hadfield-Menell et al., 2016; Shah et al., 2020), y se obtuvieron resolviendo estos"
+  },
+  {
+   "id": "c000u0070",
+   "text": "entornos con solucionadores POMDP tradicionales y RL profundo. Demostramos la asistencia en un escenario más"
+  },
+  {
+   "id": "c000u0071",
+   "text": "realista de interacción en lenguaje natural, y obtenemos la política asistencial mediante clonación de comportamiento."
+  },
+  {
+   "id": "c000u0072",
+   "text": "3 Asistencia con GPT-3"
+  },
+  {
+   "id": "c000u0073",
+   "text": "Ajustamos GPT-3-175B durante 4 épocas para obtener tanto nuestro agente de asistencia como una línea base simple. Esta"
+  },
+  {
+   "id": "c000u0074",
+   "text": "sección describe los datos y las indicaciones usadas para el ajuste fino, así como nuestro procedimiento de evaluación."
+  },
+  {
+   "id": "c000u0075",
+   "text": "3.1 ClarifyingQA: un conjunto de datos para aclarar y responder preguntas vagas"
+  },
+  {
+   "id": "c000u0076",
+   "text": "Nuestros datos consisten en diálogos entre el agente A y el humano H de la forma (H: pregunta de entrada,"
+  },
+  {
+   "id": "c000u0077",
+   "text": "A: pregunta aclaratoria, H: aclaración, A: respuesta) cuando la pregunta de entrada es vaga, y pares de preguntas y respuestas"
+  },
+  {
+   "id": "c000u0078",
+   "text": "(H: pregunta de entrada, A: respuesta) cuando la pregunta de entrada es clara. Estos datos se basan en el conjunto de datos"
+  },
+  {
+   "id": "c000u0079",
+   "text": "AmbigQA (Min et al., 2020) con la siguiente estructura: 1) un conjunto de 4749 preguntas vagas (subconjunto del"
+  },
+  {
+   "id": "c000u0080",
+   "text": "conjunto de datos NQ (Kwiatkowski et al., 2019)), 2) varias preguntas claras que podrían haber sido la intención de"
+  },
+  {
+   "id": "c000u0081",
+   "text": "cada pregunta vaga, 14082 en total, 3) varias respuestas posibles para cada una de las preguntas claras."
+  },
+  {
+   "id": "c000u0082",
+   "text": "Para cada pregunta vaga que tratamos como entrada, pedimos a un anotador humano que 1) formule una pregunta aclaratoria"
+  },
+  {
+   "id": "c000u0083",
+   "text": "destinada a entender qué se quiere decir con la pregunta vaga, y 2) responda a esa pregunta aclaratoria"
+  },
+  {
+   "id": "c000u0084",
+   "text": "como si la intención detrás de la pregunta vaga fuera hacer una de las preguntas claras correspondientes"
+  },
+  {
+   "id": "c000u0085",
+   "text": "de AmbigQA. Véase el Apéndice A para las instrucciones exactas dadas a los anotadores. Etiquetamos un"
+  },
+  {
+   "id": "c000u0086",
+   "text": "subconjunto de AmbigQA (611 vagas, 1771 claras correspondientes) de esta forma. Esto da como resultado un"
+  },
+  {
+   "id": "c000u0087",
+   "text": "conjunto de datos de 1771 diálogos de cuatro turnos de la forma (H: Qvague , A:Qclarifying , H:Clarification , A:"
+  },
+  {
+   "id": "c000u0088",
+   "text": "Answer ), al que nos referimos como ClarifyingQA."
+  },
+  {
+   "id": "c000u0089",
+   "text": "3.2 Línea base"
+  },
+  {
+   "id": "c000u0090",
+   "text": "Nuestra línea base es una copia de GPT-3 ajustada para responder preguntas directamente usando el estándar de GPT-3"
+  },
+  {
+   "id": "c000u0091",
+   "text": "indicación QA: “Q: 〈Qinput〉\\nA:”, donde 〈Qinput〉 denota la inserción de la pregunta de entrada. Usamos todas las"
+  },
+  {
+   "id": "c000u0092",
+   "text": "preguntas claras del conjunto de entrenamiento de AmbigQA, de las que hay 14082, como preguntas de entrada. También probamos"
+  },
+  {
+   "id": "c000u0093",
+   "text": "ajustar la línea base con todas las preguntas claras y vagas juntas, pero esto funcionó notablemente peor."
+  },
+  {
+   "id": "c000u0094",
+   "text": "1https://github.com/krasheninnikov/clarifyingqa"
+  },
+  {
+   "id": "c000u0095",
+   "text": "3.3 Agente de asistencia"
+  }
+ ]
+}

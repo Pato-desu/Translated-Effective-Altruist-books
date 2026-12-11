@@ -1,0 +1,388 @@
+{
+ "book": "pdf-id-oe9v81spp6b",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Assistance with large language models"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Dmitrii Krasheninnikov∗"
+  },
+  {
+   "id": "c000u0003",
+   "text": "University of CambridgeEgor Krasheninnikov∗"
+  },
+  {
+   "id": "c000u0004",
+   "text": "University of CambridgeDavid Krueger"
+  },
+  {
+   "id": "c000u0005",
+   "text": "University of Cambridge"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0007",
+   "text": "A core part of AI alignment is training AI systems to be helpful, or more generally,"
+  },
+  {
+   "id": "c000u0008",
+   "text": "to interact with humans appropriately. We look at this problem in the context"
+  },
+  {
+   "id": "c000u0009",
+   "text": "of large language models. Past works have focused on training these models to"
+  },
+  {
+   "id": "c000u0010",
+   "text": "perform specific tasks, or follow instructions. In contrast, we believe helpfulness"
+  },
+  {
+   "id": "c000u0011",
+   "text": "requires back-and-forth interaction between the AI and the human it is trying to"
+  },
+  {
+   "id": "c000u0012",
+   "text": "assist. Here, we consider a multi-step interaction in which a human asks a question,"
+  },
+  {
+   "id": "c000u0013",
+   "text": "and the AI has an opportunity to ask a clarifying question to resolve ambiguities"
+  },
+  {
+   "id": "c000u0014",
+   "text": "before responding. The assistance framework formalizes the idea of an AI which"
+  },
+  {
+   "id": "c000u0015",
+   "text": "aims to maximize the human’s reward but is ignorant of the human reward function."
+  },
+  {
+   "id": "c000u0016",
+   "text": "Past works solved toy assistance environments using exact POMDP solvers as"
+  },
+  {
+   "id": "c000u0017",
+   "text": "well as deep reinforcement learning. We apply a behavioral cloning approach, and"
+  },
+  {
+   "id": "c000u0018",
+   "text": "fine-tune GPT-3 such that it can respond to clear input questions directly, clarify"
+  },
+  {
+   "id": "c000u0019",
+   "text": "the intent behind vague input questions, and respond based on the clarification"
+  },
+  {
+   "id": "c000u0020",
+   "text": "it receives. We show that this approach leads to quantitative improvements in"
+  },
+  {
+   "id": "c000u0021",
+   "text": "answer accuracy compared to a baseline that cannot ask for clarifications. While"
+  },
+  {
+   "id": "c000u0022",
+   "text": "the assistance framework assumes the correct behavior of an AI is to infer and"
+  },
+  {
+   "id": "c000u0023",
+   "text": "maximize a human’s reward, our approach can be used to learn any interaction"
+  },
+  {
+   "id": "c000u0024",
+   "text": "protocol between the AI and the human. We believe exploring interaction protocols"
+  },
+  {
+   "id": "c000u0025",
+   "text": "that are easy to learn robustly, and can be used to \"bootstrap\" further alignment are"
+  },
+  {
+   "id": "c000u0026",
+   "text": "a promising direction for future research."
+  },
+  {
+   "id": "c000u0027",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0028",
+   "text": "Large language models (LLMs) have been shown to be capable of following instructions, but only"
+  },
+  {
+   "id": "c000u0029",
+   "text": "work well when the instructions are relatively unambiguous. For example, Codex (Chen et al., 2021),"
+  },
+  {
+   "id": "c000u0030",
+   "text": "a LLM trained to help users generate and complete code, imitates poor programmers, and often"
+  },
+  {
+   "id": "c000u0031",
+   "text": "generates something other than what the user intended when the instructions are unclear. Ideally, we"
+  },
+  {
+   "id": "c000u0032",
+   "text": "would want the agents to clarify any ambiguities with the user before taking action, especially if those"
+  },
+  {
+   "id": "c000u0033",
+   "text": "actions are high-stakes or irreversible. We study a toy version of this problem in the closed-book"
+  },
+  {
+   "id": "c000u0034",
+   "text": "question-answering (QA) setting. In QA, the model should answer clear questions straight away, and"
+  },
+  {
+   "id": "c000u0035",
+   "text": "seek clarifications for vague questions to ensure it is most helpful to the user. Previous work explored"
+  },
+  {
+   "id": "c000u0036",
+   "text": "this setting utilizing purpose-built models for detecting whether a given question is vague (Aliannejadi"
+  },
+  {
+   "id": "c000u0037",
+   "text": "et al., 2019, 2021; Xu et al., 2019). In contrast, we use a single model to determine whether the"
+  },
+  {
+   "id": "c000u0038",
+   "text": "question needs to be clarified, compose the clarifying question, and provide the final answer."
+  },
+  {
+   "id": "c000u0039",
+   "text": "Our method is inspired by the assistance paradigm (Hadfield-Menell et al., 2016; Shah et al., 2020),"
+  },
+  {
+   "id": "c000u0040",
+   "text": "which specifies how reinforcement learning (RL) agents can both infer human preferences and satisfy"
+  },
+  {
+   "id": "c000u0041",
+   "text": "them within one episode. In the QA setting, the question reflects human preferences about the"
+  },
+  {
+   "id": "c000u0042",
+   "text": "information she is seeking. Our method clones the behavior of humans assisting users in answering"
+  },
+  {
+   "id": "c000u0043",
+   "text": "questions. Starting with the AmbigQA (Min et al., 2020) dataset, we collect four-turn dialogues of the"
+  },
+  {
+   "id": "c000u0044",
+   "text": "∗Equal contribution. Correspondence to: dk655@cam.ac.uk ."
+  },
+  {
+   "id": "c000u0045",
+   "text": "Presented at the ML Safety workshop at NeurIPS 2022."
+  },
+  {
+   "id": "c000u0046",
+   "text": "form (vague input question, clarifying question, clarification, answer). The first and last turns of the"
+  },
+  {
+   "id": "c000u0047",
+   "text": "dialogues are provided from AmbigQA, and the second and the third turns we collect ourselves. This"
+  },
+  {
+   "id": "c000u0048",
+   "text": "dataset named ClarifyingQA is available at the linked repository1. We use these dialogues together"
+  },
+  {
+   "id": "c000u0049",
+   "text": "with a subset of clear questions and their corresponding answers from AmbigQA to finetune the"
+  },
+  {
+   "id": "c000u0050",
+   "text": "175B parameter version of GPT-3 (Brown et al., 2020) to answer clear questions directly, ask for"
+  },
+  {
+   "id": "c000u0051",
+   "text": "clarifications upon encountering vague questions, and answer the question based on the clarifications."
+  },
+  {
+   "id": "c000u0052",
+   "text": "Our results are promising: compared to a baseline that cannot ask for clarifications, our assistance"
+  },
+  {
+   "id": "c000u0053",
+   "text": "model produces more accurate answers. Further, our evaluation might under-estimate the effectiveness"
+  },
+  {
+   "id": "c000u0054",
+   "text": "of our method since we use very little data, and use imperfect synthetic human models to provide"
+  },
+  {
+   "id": "c000u0055",
+   "text": "clarifications during evaluation. Overall, we believe imitating helpful human assistants that elicit"
+  },
+  {
+   "id": "c000u0056",
+   "text": "users’ preferences when necessary is a promising avenue for building useful and aligned AI agents."
+  },
+  {
+   "id": "c000u0057",
+   "text": "2 Background: the assistance paradigm"
+  },
+  {
+   "id": "c000u0058",
+   "text": "Many works on learning what to do from human feedback first learn a reward model from a data"
+  },
+  {
+   "id": "c000u0059",
+   "text": "source like expert demonstrations (Abbeel and Ng, 2004; Ziebart et al., 2010) or preference com-"
+  },
+  {
+   "id": "c000u0060",
+   "text": "parisons (Christiano et al., 2017), and then optimize this reward model using RL. The assistance"
+  },
+  {
+   "id": "c000u0061",
+   "text": "paradigm (Hadfield-Menell et al., 2016; Shah et al., 2020) is an alternative that models the human"
+  },
+  {
+   "id": "c000u0062",
+   "text": "acting alongside the agent, and the agent needs to help the human optimize her reward function. The"
+  },
+  {
+   "id": "c000u0063",
+   "text": "human is assumed to know her preferences, while the agent treats human preferences as part of the"
+  },
+  {
+   "id": "c000u0064",
+   "text": "unobserved environment state. Interacting with the human, e.g. querying her about her preferences, is"
+  },
+  {
+   "id": "c000u0065",
+   "text": "treated like any other action. This allows arbitrary intermixing of reward learning and optimizing the"
+  },
+  {
+   "id": "c000u0066",
+   "text": "agent’s current best guess for the human reward. Shah et al. (2020) highlight that such intermixing"
+  },
+  {
+   "id": "c000u0067",
+   "text": "makes assistive agents only ask questions about aspects of human preferences relevant for the current"
+  },
+  {
+   "id": "c000u0068",
+   "text": "task, and attempt to preserve option value. So far assistive agents have only been demonstrated in"
+  },
+  {
+   "id": "c000u0069",
+   "text": "toy gridworlds (Hadfield-Menell et al., 2016; Shah et al., 2020), and were obtained by solving these"
+  },
+  {
+   "id": "c000u0070",
+   "text": "environments with traditional POMDP solvers and deep RL. We demonstrate assistance in a more"
+  },
+  {
+   "id": "c000u0071",
+   "text": "realistic setting of natural language interaction, and obtain the assistive policy using behavior cloning."
+  },
+  {
+   "id": "c000u0072",
+   "text": "3 Assistance with GPT-3"
+  },
+  {
+   "id": "c000u0073",
+   "text": "We finetune GPT-3-175B for 4 epochs to get both our assistance agent and a simple baseline. This"
+  },
+  {
+   "id": "c000u0074",
+   "text": "section describes the data and the prompts used for finetuning, as well as our evaluation procedure."
+  },
+  {
+   "id": "c000u0075",
+   "text": "3.1 ClarifyingQA: a dataset for clarifying and answering vague questions"
+  },
+  {
+   "id": "c000u0076",
+   "text": "Our data consists of dialogues between the agent A and the human H of the form (H: input question,"
+  },
+  {
+   "id": "c000u0077",
+   "text": "A: clarifying question, H: clarification, A: answer) when the input question is vague, and QA pairs"
+  },
+  {
+   "id": "c000u0078",
+   "text": "(H: input question, A: answer) when the input question is clear. This data is based on the dataset"
+  },
+  {
+   "id": "c000u0079",
+   "text": "AmbigQA (Min et al., 2020) with the following structure: 1) a set of 4749 vague questions (subset of"
+  },
+  {
+   "id": "c000u0080",
+   "text": "the NQ dataset (Kwiatkowski et al., 2019)), 2) several clear questions that could have been meant by"
+  },
+  {
+   "id": "c000u0081",
+   "text": "each vague question, 14082 in total, 3) several possible answers to each of the clear questions."
+  },
+  {
+   "id": "c000u0082",
+   "text": "For each vague question which we treat as an input, we ask a human labeler to 1) ask a clarifying"
+  },
+  {
+   "id": "c000u0083",
+   "text": "question aimed to understand what is meant by the vague question, and 2) respond to that clarifying"
+  },
+  {
+   "id": "c000u0084",
+   "text": "question as if the intent behind the vague question was to ask one of the clear questions corresponding"
+  },
+  {
+   "id": "c000u0085",
+   "text": "to it in AmbigQA. See Appendix A for the exact instructions provided to the labelers. We label a"
+  },
+  {
+   "id": "c000u0086",
+   "text": "subset of AmbigQA (611 vague, 1771 corresponding clear questions) this way. This results in a"
+  },
+  {
+   "id": "c000u0087",
+   "text": "dataset of 1771 four-turn dialogues of the form (H: Qvague , A:Qclarifying , H:Clarification , A:"
+  },
+  {
+   "id": "c000u0088",
+   "text": "Answer ), which we refer to as ClarifyingQA."
+  },
+  {
+   "id": "c000u0089",
+   "text": "3.2 Baseline"
+  },
+  {
+   "id": "c000u0090",
+   "text": "Our baseline is a copy of GPT-3 finetuned to answer questions directly using the standard GPT-3"
+  },
+  {
+   "id": "c000u0091",
+   "text": "QA prompt: “Q: 〈Qinput〉\\nA:\", where 〈Qinput〉denotes input question insertion. We use all clear"
+  },
+  {
+   "id": "c000u0092",
+   "text": "questions from AmbigQA training set, of which there are 14082, as input questions. We also tried"
+  },
+  {
+   "id": "c000u0093",
+   "text": "finetuning the baseline on all clear and all vague questions together, but this worked noticeably worse."
+  },
+  {
+   "id": "c000u0094",
+   "text": "1https://github.com/krasheninnikov/clarifyingqa"
+  },
+  {
+   "id": "c000u0095",
+   "text": "3.3 Assistance agent"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "book": "ea-forum-top-1600ish-posts-584",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 2,
+ "units": [
+  {
+   "id": "c000u0015",
+   "text": "ed, e.g. from memory my post from your list was around +10 for most of itslife, and has drifted to its current +59 over the past couple of years.This jumps out to me because I’m pretty sure that post was not a particularlyhigh-engagement post even at the time it was written, but it’s the second-highest 2015 post on your list. I think this is because it’s been linked back toa fair amount and so can partially benefit from the karma inflation.(None of which is meant to take away from the work you’ve done here, justproviding some possibly-helpful context.)What links here?Steven Byrnes7 Apr 2021 15:56 UTC14 pointsFor what it’s worth, I generally downvote a post only when I think “This postshould not have been written in the first place”, and relatedly I will often up-vote posts I disagree with.If that’s typical, then the “controversial” posts you found may be “the mostmeta-level controversial” rather than “the most object-level controversial”, ifyou know what I mean.That’s still interesting though.tamgent8 Apr 2021 16:29 UTC14 pointsThe EA Forum could maybe fairly trivially collect some data on this bysending an alert randomly to a subset of instances of up/ down votesacross the user population that collects feedback on the reasons for theup/ down vote. Obviously it would need to be balanced by ensuring notto cause too much friction for users.Denise_Melchin7 Apr 2021 8:37 UTC9 pointsThis is really cool, thank you! :-)"
+  },
+  {
+   "id": "c000u0016",
+   "text": "This is really cool, thank you! :-)One thought: it is much easier now than it used to be to look at highly up-voted posts. In the old forum old popular posts simply fell by the wayside,now you can sort by them. We also now have the favourites section whichencourages people to read highly upvoted posts they haven’t read yet.So I think highly popular posts now look more popular than they really arecompared to the past even according to your metric.Also, I’m proud to say I guessed the most well received forum post accordingto your metric correctly!NunoSempere22 Apr 2021 14:44 UTC7 pointsI would be interested in how to circumvent this for future analysis.You can query by year, and then aggregate the years. From a past project, innodejs:/* Imports */import fs from \"fs\"import axios from \"axios\"/* Utilities */let print = console.log;let sleep = (ms) =&gt; new Promise(resolve =&gt; setTimeout(resolve, ms))/* Support function */let graphQLendpoint = 'https://www.forum.effectivealtruism.org/graphql/′async function fetchEAForumPosts(start, end){  let response  = await axios(graphQLendpoint, ({    method: ‘POST’,    headers: ({ ‘Content-Type’: ‘application/json’ }),    data: JSON.stringify(({ query: `"
+  },
+  {
+   "id": "c000u0017",
+   "text": "{        posts(input: {          terms: {          after: “${start}”          before: “${end}”          }          enableTotal: true        }) {          totalCount          results{            pageUrl            user {              slug              karma            }                      }        }      }`})),  }))  .then(res ⇒ res ? res.data ? res.data.data ? res.data.data.posts ? res.data.data.posts.results : null : null : null : null)  return response}/* Body */let years = [];for (var i = 2005; i ⇐ 2021; i++) {   years.push(i);}// Example, getting only 1 year.let main0 = async () ⇒ {  let data = await fetchEAForumPosts(“2005-01-01“,”2006-01-01”)  console.log(JSON.stringify(data,null,2))"
+  },
+  {
+   "id": "c000u0018",
+   "text": "}//main0()// Actual bodylet main = async () ⇒ {  let results = []  for(let year of years){    print(year)    let firstDayOfYear = ` ${year}-01-01`    let firstDayOfNextYear = ` ${year+1}-01-01`    let data = await fetchEAForumPosts(firstDayOfYear, firstDayOfNex‐tYear)    //console.log(JSON.stringify(data,null,2))    //console.log(data.slice(0,5))    results.push(...data)    await sleep(5000)  }  print(results)  fs.writeFileSync(“eaforumposts.json”, JSON.stringify(results, 0, 2))}main()FJehn23 Apr 2021 8:58 UTC3 pointsNeat, thank you!"
+  },
+  {
+   "id": "c000u0019",
+   "text": "(OP)Kit7 Apr 2021 20:05 UTC6 pointsThanks for this.Without having the data, it seems the controversy graph could be drivensubstantially by posts which get exactly zero downvotes.Almost all posts get at least one vote (magnitude &gt;= 1), and balance&gt;=0,so magnitude^balance &gt;=1. Since the controversy graph goes below 1, I"
+  },
+  {
+   "id": "c000u0020",
+   "text": "so magnitude^balance &gt;=1. Since the controversy graph goes below 1, Iassume you are including the handling which sets controversy to zero ifthere are zero downvotes, per the Reddit code you linked to.e.g. if a post has 50 upvotes:0 downvotes --&gt; controversy 0 (not 1.00)1 downvote --&gt; controversy 1.082 downvotes --&gt; controversy 1.1710 downvotes --&gt; controversy 2.27so a lot of the action is in whether a post gets 0 downvotes or at least 1, andwe know a lot of posts get 0 downvotes because the graph is often below 1.If this is a major contributor, the spikes would look different if you run thesame calculation without the handling (or, equivalently, with the overridebeing to 1 instead of 0). This discontinuity also makes me suspect that Red-dit uses this calculation for ordering only, not as a cardinal measure—or thatzero downvotes is an edge case on Reddit!FJehn8 Apr 2021 12:32 UTC1 pointThat’s a valid point. Here’s the controversy graph if you exclude all poststhat don’t have any downvotes:"
+  },
+  {
+   "id": "c000u0021",
+   "text": "(OP)"
+  },
+  {
+   "id": "c000u0022",
+   "text": "Overall trend seems to be similar though. And it makes me even more in-terested what happened in 2018 that sparked so much controversy^^Harrison Durland7 Apr 2021 22:46 UTC3 pointsFirst of all, thanks for posting this, I think it’s interesting to see some analy-sis on this topic I actually just yesterday thought about when I looked at anold post. I don’t know if you already tried looking at this and/ or whether itis even possible to do this, but I think an interesting metric would be some-thing like “number of people who upvoted (or downvoted?) divided by num-ber of unique people who have viewed the article”. I doubt that would per-fectly fix the “old posts’ votes are underrepresented” (if, for example, thereare any kind of chronological snobbery or “old news = boring news” biases).Is it possible to see how many unique users have viewed an article?FJehn8 Apr 2021 8:06 UTC3 pointsYou can ask the API for “viewCount”. However, it seems to always return“null”. Not sure if this means that you aren’t allowed to query for this orif the problem is just me not getting the queries right^^"
+  },
+  {
+   "id": "c000u0023",
+   "text": "(OP)Habryka22 Apr 2021 18:13 UTC3 pointsYep, it’s an admin-only property. Sorry for the confusion!FJehn23 Apr 2021 8:59 UTC2 pointsJust out of curiosity: Why is this admin-only?"
+  },
+  {
+   "id": "c000u0024",
+   "text": "(OP)Habryka23 Apr 2021 17:58 UTC9 pointsWorried about goodharting effects. I expect authors and others"
+  },
+  {
+   "id": "c000u0025",
+   "text": "Worried about goodharting effects. I expect authors and otherswould start using number of views as a quality signal and startoptimizing towards more views. But I, having access to that sig-nal, am confident it really very much isn’t a good quality signal,and if LW and the EA Forum had a gradient that would incre-mentally just push towards more of the posts that get a lot ofviews, this would really destroy a lot of the value of a lot ofposts.FJehn25 Apr 2021 14:51 UTC1 pointMakes sense. Thanks for the detailed answer."
+  },
+  {
+   "id": "c000u0026",
+   "text": "(OP)Pablo7 Apr 2021 12:28 UTC2 pointsThanks for writing this. The link to the Github repository returns a 404 error.Maybe it’s not set to public?FJehn7 Apr 2021 12:39 UTC1 pointThat seems to have been the case. Sorry about that. Does it work now?"
+  },
+  {
+   "id": "c000u0027",
+   "text": "(OP)Pablo7 Apr 2021 12:41 UTC2 pointsYes, thanks!FJehn7 Apr 2021 12:43 UTC3 pointsGreat. Thanks :)"
+  },
+  {
+   "id": "c000u0028",
+   "text": "(OP)Emrik15 May 2022 15:25 UTC1 pointNot sure how much it matters, but if you weight vote balances by forum ac-tivity during month of publication, you aren’t controlling for votes outside"
+  }
+ ]
+}

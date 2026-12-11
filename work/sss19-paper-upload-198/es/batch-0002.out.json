@@ -1,0 +1,708 @@
+{
+ "units": [
+  {
+   "id": "c000u0145",
+   "text": "la misma cantidad de datos generados aleatoriamente no logra aprender"
+  },
+  {
+   "id": "c000u0146",
+   "text": "igual de bien. Creemos que esto sugiere con fuerza la necesidad de algoritmos de aprendizaje"
+  },
+  {
+   "id": "c000u0147",
+   "text": "que aprovechen la estructura conocida del dominio y"
+  },
+  {
+   "id": "c000u0148",
+   "text": "diseñen y realicen de forma adaptativa sus propios experimentos."
+  },
+  {
+   "id": "c000u0149",
+   "text": "Planteamiento del problema"
+  },
+  {
+   "id": "c000u0150",
+   "text": "Un modelo causal estructural (SCM) es una 4-tupla (V;D;G;P),"
+  },
+  {
+   "id": "c000u0151",
+   "text": "donde V es un conjunto de variables aleatorias sobre el dominio D, y G"
+  },
+  {
+   "id": "c000u0152",
+   "text": "es un grafo acíclico dirigido sobre V, y P es la distribución condicional de las variables Vi ∈ V dados los valores de sus"
+  },
+  {
+   "id": "c000u0153",
+   "text": "padres (antecedentes causales) Pa(Vi) en G. Una red causal de estructura de árbol"
+  },
+  {
+   "id": "c000u0154",
+   "text": "o árbol causal es un SCM en forma de"
+  },
+  {
+   "id": "c000u0155",
+   "text": "árbol enraizado, en el que la raíz representa la única variable objetivo"
+  },
+  {
+   "id": "c000u0156",
+   "text": "y la causalidad va desde los nodos hoja, que representan las"
+  },
+  {
+   "id": "c000u0157",
+   "text": "variables de entrada, hacia la raíz. Recordemos que invertimos"
+  },
+  {
+   "id": "c000u0158",
+   "text": "la convención habitual de relación padre-hijo en los árboles para"
+  },
+  {
+   "id": "c000u0159",
+   "text": "ser coherentes con la terminología de las redes causales. En"
+  },
+  {
+   "id": "c000u0160",
+   "text": "particular, suponemos que cada nodo tiene un único hijo y"
+  },
+  {
+   "id": "c000u0161",
+   "text": "varios padres, que son sus antecedentes causales."
+  },
+  {
+   "id": "c000u0162",
+   "text": "Suponemos que solo las variables de entrada y el objetivo"
+  },
+  {
+   "id": "c000u0163",
+   "text": "son observables. Las demás variables, llamadas nodos internos,"
+  },
+  {
+   "id": "c000u0164",
+   "text": "son latentes. Usamos a menudo la palabra «nodo» para referirnos a la"
+  },
+  {
+   "id": "c000u0165",
+   "text": "variable representada en ese nodo. En este trabajo suponemos"
+  },
+  {
+   "id": "c000u0166",
+   "text": "que la estructura de árbol de un SCM, es decir, V y G, está dada y"
+  },
+  {
+   "id": "c000u0167",
+   "text": "buscamos aprender el modelo de probabilidad P(·|Pa(·)). Nos restringimos"
+  },
+  {
+   "id": "c000u0168",
+   "text": "a un dominio booleano para todas nuestras variables, lo que"
+  },
+  {
+   "id": "c000u0169",
+   "text": "permite representar P mediante una tabla de probabilidad condicional"
+  },
+  {
+   "id": "c000u0170",
+   "text": "(CPT) dada por P(Vi = 1|Pa(Vi)) para cada variable Vi."
+  },
+  {
+   "id": "c000u0171",
+   "text": "La CPT tiene una entrada por cada combinación posible de valores de los"
+  },
+  {
+   "id": "c000u0172",
+   "text": "padres de Vi. El proceso generativo del SCM induce una"
+  },
+  {
+   "id": "c000u0173",
+   "text": "distribución condicional P(objetivo = 1|entrada = x), abreviada"
+  },
+  {
+   "id": "c000u0174",
+   "text": "como P(objetivo|x), que buscamos aprender a partir de ejemplos."
+  },
+  {
+   "id": "c000u0175",
+   "text": "Suponemos que las entradas x se generan a partir de una distribución natural"
+  },
+  {
+   "id": "c000u0176",
+   "text": "D(x). Siguiendo el marco PAC de (Kearns"
+  },
+  {
+   "id": "c000u0177",
+   "text": "y Schapire 1994), buscamos un modelo ε-aproximado"
+  },
+  {
+   "id": "c000u0178",
+   "text": "de P, es decir, un modelo P̃ que garantiza"
+  },
+  {
+   "id": "c000u0179",
+   "text": "que, con probabilidad alta, la diferencia entre P y P̃ es pequeña:"
+  },
+  {
+   "id": "c000u0180",
+   "text": "Pr x∼D[|P(objetivo|x) − P̃(objetivo|x)| > ε]"
+  },
+  {
+   "id": "c000u0181",
+   "text": "≤ δ. El aprendizaje de algoritmos encuentra dichos modelos"
+  },
+  {
+   "id": "c000u0182",
+   "text": "considerando un espacio de hipótesis H de modelos posibles"
+  },
+  {
+   "id": "c000u0183",
+   "text": "y devolviendo una hipótesis h ∈ H con la menor pérdida empírica"
+  },
+  {
+   "id": "c000u0184",
+   "text": "sobre un conjunto suficientemente grande"
+  },
+  {
+   "id": "c000u0185",
+   "text": "de muestras etiquetadas. La teoría del aprendizaje PAC de (Kearns y"
+  },
+  {
+   "id": "c000u0186",
+   "text": "Schapire 1994; Haussler 1992) y otros (Pollard 1984)"
+  },
+  {
+   "id": "c000u0187",
+   "text": "define una medida combinatoria llamada pseudo-dimensión d"
+  },
+  {
+   "id": "c000u0188",
+   "text": "para el espacio de hipótesis, donde un tamaño de muestra polinómico en"
+  },
+  {
+   "id": "c000u0189",
+   "text": "d; 1/ε; 1/δ"
+  },
+  {
+   "id": "c000u0190",
+   "text": ", y 1/δ es suficiente para garantizar que cualquier hipótesis"
+  },
+  {
+   "id": "c000u0191",
+   "text": "que minimice la pérdida empírica sobre la muestra"
+  },
+  {
+   "id": "c000u0192",
+   "text": "será una"
+  },
+  {
+   "id": "c000u0193",
+   "text": "aproximación ε del modelo verdadero con"
+  },
+  {
+   "id": "c000u0194",
+   "text": "probabilidad 1 − δ. La pseudo-dimensión del espacio de hipótesis"
+  },
+  {
+   "id": "c000u0195",
+   "text": "de las redes bayesianas de una estructura dada está dada por"
+  },
+  {
+   "id": "c000u0196",
+   "text": "la suma de los tamaños de todas sus CPT, es decir, n·2^k, donde n es"
+  },
+  {
+   "id": "c000u0197",
+   "text": "el número de nodos y el grado k es una cota superior del"
+  },
+  {
+   "id": "c000u0198",
+   "text": "número de padres de cualquier nodo (Dasgupta 1997). Por tanto,"
+  },
+  {
+   "id": "c000u0199",
+   "text": "los árboles causales de grado pequeño tienen baja complejidad muestral."
+  },
+  {
+   "id": "c000u0200",
+   "text": "Pasando ahora a la complejidad temporal del aprendizaje, en trabajos"
+  },
+  {
+   "id": "c000u0201",
+   "text": "previos se mostró que los parámetros de árboles causales deterministas"
+  },
+  {
+   "id": "c000u0202",
+   "text": "con estructura conocida pueden aprenderse en tiempo polinómico"
+  },
+  {
+   "id": "c000u0203",
+   "text": "cuando hay ejemplos aleatorios y consultas de pertenencia disponibles"
+  },
+  {
+   "id": "c000u0204",
+   "text": "(Tadepalli y Russell 1998)."
+  },
+  {
+   "id": "c000u0205",
+   "text": "Tanto los ejemplos aleatorios como las consultas de pertenencia son"
+  },
+  {
+   "id": "c000u0206",
+   "text": "necesarios para un aprendizaje exitoso. Sin consultas de pertenencia,"
+  },
+  {
+   "id": "c000u0207",
+   "text": "el problema equivale a aprender funciones booleanas arbitrarias"
+  },
+  {
+   "id": "c000u0208",
+   "text": "a partir de ejemplos aleatorios, lo que es criptográficamente difícil"
+  },
+  {
+   "id": "c000u0209",
+   "text": "(Pitt y Valiant 1988). Sin ejemplos aleatorios, los árboles"
+  },
+  {
+   "id": "c000u0210",
+   "text": "pueden codificar contraseñas arbitrarias, de modo que se necesitan"
+  },
+  {
+   "id": "c000u0211",
+   "text": "exponencialmente muchos intentos para obtener información útil en el"
+  },
+  {
+   "id": "c000u0212",
+   "text": "peor caso."
+  },
+  {
+   "id": "c000u0213",
+   "text": "El objetivo de este artículo es generalizar este resultado al"
+  },
+  {
+   "id": "c000u0214",
+   "text": "aprendizaje de"
+  },
+  {
+   "id": "c000u0215",
+   "text": "modelos aproximados de árboles causales a partir de"
+  },
+  {
+   "id": "c000u0216",
+   "text": "ejemplos observacionales aleatorios (x;P(objetivo|x)), donde x"
+  },
+  {
+   "id": "c000u0217",
+   "text": "se elige según la distribución natural D, y de"
+  },
+  {
+   "id": "c000u0218",
+   "text": "consultas experimentales EXP(x), que responden con la"
+  },
+  {
+   "id": "c000u0219",
+   "text": "probabilidad condicional P(objetivo|x) para cualquier x. El algoritmo"
+  },
+  {
+   "id": "c000u0220",
+   "text": "de aprendizaje funciona extrayendo una muestra suficientemente grande de"
+  },
+  {
+   "id": "c000u0221",
+   "text": "ejemplos aleatorios y usando luego las consultas experimentales"
+  },
+  {
+   "id": "c000u0222",
+   "text": "alrededor de estos ejemplos para hallar el árbol causal de menor pérdida"
+  },
+  {
+   "id": "c000u0223",
+   "text": "consistente con los datos. El punto crucial es hacerlo"
+  },
+  {
+   "id": "c000u0224",
+   "text": "de un modo que solo tome tiempo polinómico en el tamaño del árbol"
+  },
+  {
+   "id": "c000u0225",
+   "text": "objetivo y el de la muestra aleatoria."
+  },
+  {
+   "id": "c000u0226",
+   "text": "Forma normal de control de los árboles causales"
+  },
+  {
+   "id": "c000u0227",
+   "text": "En esta sección mostramos que las tablas de probabilidad condicional"
+  },
+  {
+   "id": "c000u0228",
+   "text": "de los árboles causales con nodos internos latentes pueden"
+  },
+  {
+   "id": "c000u0229",
+   "text": "transformarse en una forma normal especial que aprovechará"
+  },
+  {
+   "id": "c000u0230",
+   "text": "nuestro algoritmo de aprendizaje."
+  },
+  {
+   "id": "c000u0231",
+   "text": "Definición 1 Un árbol causal está en forma normal de control (CNF)"
+  },
+  {
+   "id": "c000u0232",
+   "text": "si para cada variable interna Vi ∈ V hay algunos valores d"
+  },
+  {
+   "id": "c000u0233",
+   "text": "para sus padres tales que P(Vi=1|Pa(Vi)=d)=1 y algunos"
+  },
+  {
+   "id": "c000u0234",
+   "text": "otros valores z para sus padres tales que P(Vi= 1|Pa(Vi) ="
+  },
+  {
+   "id": "c000u0235",
+   "text": "z)=0:"
+  },
+  {
+   "id": "c000u0236",
+   "text": "En un árbol causal en forma normal de control, hay entradas"
+  },
+  {
+   "id": "c000u0237",
+   "text": "que pueden fijar de forma determinista cualquier variable interna en 0 o 1."
+  },
+  {
+   "id": "c000u0238",
+   "text": "Podemos encontrar estas entradas eligiendo valores apropiados para cada"
+  },
+  {
+   "id": "c000u0239",
+   "text": "padre del nodo interno para fijarlo en 0 o 1, y recorriendo los padres para"
+  },
+  {
+   "id": "c000u0240",
+   "text": "hacer lo mismo. Para cualquier nodo interno n"
+  },
+  {
+   "id": "c000u0241",
+   "text": "de un árbol objetivo en CNF, sea d(n) la asignación de entrada para"
+  },
+  {
+   "id": "c000u0242",
+   "text": "sus nodos hoja que fija de forma determinista el nodo en el valor"
+  },
+  {
+   "id": "c000u0243",
+   "text": "1. De manera similar, sea z(n) el valor que lo fija en 0. Llamamos"
+  },
+  {
+   "id": "c000u0244",
+   "text": "entradas duales z(n) y d(n) las entradas de control de i. Ahora"
+  },
+  {
+   "id": "c000u0245",
+   "text": "consideramos el problema de transformar cualquier árbol causal dado"
+  },
+  {
+   "id": "c000u0246",
+   "text": "a CNF."
+  },
+  {
+   "id": "c000u0247",
+   "text": "Definición 2 El promedio ponderado de S y T con respecto a w, denotado"
+  },
+  {
+   "id": "c000u0248",
+   "text": "por A(w;S;T), es (1 − w)S + wT."
+  },
+  {
+   "id": "c000u0249",
+   "text": "El siguiente lema es útil para justificar el"
+  },
+  {
+   "id": "c000u0250",
+   "text": "algoritmo de normalización."
+  },
+  {
+   "id": "c000u0251",
+   "text": "Lema 1 Sea 0 ≤ lo ≤ w ≤ hi ≤ 1. Entonces,"
+  },
+  {
+   "id": "c000u0252",
+   "text": "A((w − lo)"
+  },
+  {
+   "id": "c000u0253",
+   "text": "/(hi − lo); A(lo;S;T); A(hi;S;T)) = A(w;S;T)."
+  },
+  {
+   "id": "c000u0254",
+   "text": "Demostración: A((w − lo)"
+  },
+  {
+   "id": "c000u0255",
+   "text": "/(hi − lo); A(lo;S;T); A(hi;S;T))"
+  },
+  {
+   "id": "c000u0256",
+   "text": "= (1 − (w − lo)"
+  },
+  {
+   "id": "c000u0257",
+   "text": "/(hi − lo)) A(lo;S;T) + ((w − lo)"
+  },
+  {
+   "id": "c000u0258",
+   "text": "/(hi − lo)) A(hi;S;T)"
+  },
+  {
+   "id": "c000u0259",
+   "text": "= ((hi − w)"
+  },
+  {
+   "id": "c000u0260",
+   "text": "/(hi − lo)) ((1 − lo)S + loT) + ((w − lo)"
+  },
+  {
+   "id": "c000u0261",
+   "text": "/(hi − lo)) ((1 − hi)S + hiT)"
+  },
+  {
+   "id": "c000u0262",
+   "text": "= ((hi − lo) − (w − lo))"
+  },
+  {
+   "id": "c000u0263",
+   "text": "/(hi − lo) S + ((w − lo)"
+  },
+  {
+   "id": "c000u0264",
+   "text": "/(hi − lo)) T"
+  },
+  {
+   "id": "c000u0265",
+   "text": "= (1 − w)S + wT = A(w;S;T). La Tabla 1 describe"
+  },
+  {
+   "id": "c000u0266",
+   "text": "el algoritmo “Normalize”, que convierte cualquier red causal enraizada"
+  },
+  {
+   "id": "c000u0267",
+   "text": "de estructura de árbol en su forma normal. El algoritmo"
+  },
+  {
+   "id": "c000u0268",
+   "text": "parte de las CPT de las hojas y avanza hacia la raíz. En"
+  },
+  {
+   "id": "c000u0269",
+   "text": "el algoritmo, denotamos con P y P′ las entradas antiguas y nuevas"
+  },
+  {
+   "id": "c000u0270",
+   "text": "de las CPT, respectivamente. En la Tabla 1 y en otros lugares,"
+  },
+  {
+   "id": "c000u0271",
+   "text": "suponemos que Pa(n) representa los padres (causas directas) de n, ni"
+  },
+  {
+   "id": "c000u0272",
+   "text": "es el i-ésimo padre de n, y ñi es el conjunto de todos los co-padres de ni."
+  },
+  {
+   "id": "c000u0273",
+   "text": "es decir, los padres de n distintos de ni. Sea z un vector de 0s y"
+  },
+  {
+   "id": "c000u0274",
+   "text": "1s de dimensiones apropiadas. El paso 2 del algoritmo reescala lin-"
+  },
+  {
+   "id": "c000u0275",
+   "text": "ealmente las tablas de probabilidad de ni para que la probabilidad más baja"
+  },
+  {
+   "id": "c000u0276",
+   "text": "lo se transforme en 0 y la más alta hi en 1. Elija un nodo interno ni, que sea padre de n, donde"
+  },
+  {
+   "id": "c000u0277",
+   "text": "todos sus padres sean hojas o ya hayan sido normalizados."
+  },
+  {
+   "id": "c000u0278",
+   "text": "2. Sea lo la probabilidad más pequeña en la CPT de ni, y"
+  },
+  {
+   "id": "c000u0279",
+   "text": "hi la más alta. Reemplace las entradas de la"
+  },
+  {
+   "id": "c000u0280",
+   "text": "CPT de ni como sigue."
+  },
+  {
+   "id": "c000u0281",
+   "text": "P′(ni=1|Pa(ni)=z) ← (P(ni=1|pa(ni)=z) − lo)"
+  },
+  {
+   "id": "c000u0282",
+   "text": "/ (hi − lo)."
+  },
+  {
+   "id": "c000u0283",
+   "text": "3. Cambie la CPT de n como sigue. Aquí y es una asignación de 0s y 1s"
+  },
+  {
+   "id": "c000u0284",
+   "text": "a los co-padres de ni, es decir, los nodos en ñi."
+  },
+  {
+   "id": "c000u0285",
+   "text": "P′(n=1|ni=0; ñi=y)"
+  },
+  {
+   "id": "c000u0286",
+   "text": "← A(lo; P(n=1|ni=0; ñi=y); P(n=1|ni=1; ñi=y))"
+  },
+  {
+   "id": "c000u0287",
+   "text": "P′(n=1|ni=1; ñi=y)"
+  },
+  {
+   "id": "c000u0288",
+   "text": "← A(hi; P(n=1|ni=0; ñi=y); P(n=1|ni=1; ñi=y))"
+  },
+  {
+   "id": "c000u0289",
+   "text": "Tabla 1: El procedimiento Normalize ejecuta repetidamente los pasos 1-3"
+  },
+  {
+   "id": "c000u0290",
+   "text": "eligiendo nodos de abajo hacia arriba."
+  },
+  {
+   "id": "c000u0291",
+   "text": "en 1. Cada otra probabilidad w se transforma en (w − lo)"
+  },
+  {
+   "id": "c000u0292",
+   "text": "/ (hi − lo). El paso 3 compen-"
+  },
+  {
+   "id": "c000u0293",
+   "text": "sa este cambio en el nodo n ajustando su CPT con"
+  },
+  {
+   "id": "c000u0294",
+   "text": "respecto al nodo ni. El Lema 2 muestra que la compensación"
+  },
+  {
+   "id": "c000u0295",
+   "text": "preserva la distribución de n para cualesquiera valores de sus hijos."
+  },
+  {
+   "id": "c000u0296",
+   "text": "Lema 2 Considere una red causal enraizada de estructura de árbol"
+  },
+  {
+   "id": "c000u0297",
+   "text": "en la que Normalize se ha aplicado en el nodo ni."
+  },
+  {
+   "id": "c000u0298",
+   "text": "Entonces, para cualesquiera vectores x e y de dimensiones apropiadas,"
+  },
+  {
+   "id": "c000u0299",
+   "text": "P(n= 1|Pa(ni) =x; ni=y) = P′(n= 1|Pa(ni) =x; ni="
+  },
+  {
+   "id": "c000u0300",
+   "text": "y)"
+  },
+  {
+   "id": "c000u0301",
+   "text": "Demostración:"
+  },
+  {
+   "id": "c000u0302",
+   "text": "P(n=1|Pa(ni)=x; ni=y)"
+  },
+  {
+   "id": "c000u0303",
+   "text": "= P(ni=1|Pa(ni)=x; ni=y)"
+  },
+  {
+   "id": "c000u0304",
+   "text": "P(n=1|ni=1; Pa(ni)=x; ni=y)"
+  },
+  {
+   "id": "c000u0305",
+   "text": "+ P(ni=0|Pa(ni)=x; ni=y)"
+  },
+  {
+   "id": "c000u0306",
+   "text": "P(n=1|ni=0; Pa(ni)=x; ni=y)"
+  },
+  {
+   "id": "c000u0307",
+   "text": "= P(ni=1|Pa(ni)=x) P(n=1|ni=1; ni=y)"
+  },
+  {
+   "id": "c000u0308",
+   "text": "+ (1 − P(ni=1|Pa(ni)=x)) P(n=1|ni=0; ni=y)"
+  },
+  {
+   "id": "c000u0309",
+   "text": "= A(P(ni=1|Pa(ni)=x); P(n=1|ni=0; ni=y);"
+  },
+  {
+   "id": "c000u0310",
+   "text": "P(n=1|ni=1; ni=y))"
+  },
+  {
+   "id": "c000u0311",
+   "text": "= A((P(ni=1|Pa(ni)=x) − lo)"
+  },
+  {
+   "id": "c000u0312",
+   "text": "/(hi − lo);"
+  },
+  {
+   "id": "c000u0313",
+   "text": "A(lo; P(n=1|ni=0; ni=y);"
+  },
+  {
+   "id": "c000u0314",
+   "text": "P(n=1|ni=1; ni=y));"
+  },
+  {
+   "id": "c000u0315",
+   "text": "A(hi; P(n=1|ni=0; ni=y);"
+  },
+  {
+   "id": "c000u0316",
+   "text": "P(n=1|ni=1; ni=y)))"
+  },
+  {
+   "id": "c000u0317",
+   "text": "= A(P′(ni=1|Pa(ni)=x); P′(n=1|ni=0; ni=y);"
+  },
+  {
+   "id": "c000u0318",
+   "text": "P′(n=1|ni=1; ni=y))"
+  },
+  {
+   "id": "c000u0319",
+   "text": "= P′(ni=1|Pa(ni)=x) P′(n=1|ni=1; ni=y)"
+  },
+  {
+   "id": "c000u0320",
+   "text": "+ (1 − P′(ni=1|Pa(ni)=x)) P′(n=1|ni=0; ni=y)"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "book": "pointing-to-a-flower",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Abstraction 2020"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Abstraction"
+  },
+  {
+   "id": "c000u0003",
+   "text": "World Modeling"
+  },
+  {
+   "id": "c000u0004",
+   "text": "AI"
+  },
+  {
+   "id": "c000u0005",
+   "text": "FrontpageImagine I have a highly detailed low-level simulation (e.g. molecular dynamics) of agarden. The initial conditions include a ﬂower, and I would like to write some code to“point” to that particular ﬂower. At any given time, I should be able to use this code to dothings like:compute a bounding box around the ﬂowerrender a picture which shows just the ﬂower, with the background removedlist all of the particles which are currently inside the ﬂowerMeanwhile, it should be robust to things like:most of the molecules in the ﬂower turning over on a regular basisthe ﬂower moving around in space and/or relative to other ﬂowersthe ﬂower growing, including blooming/wilting/other large morphological changeother ﬂowers looking similarThat said, there’s a limit to what we can expect; our code can just return an error if e.g.the ﬂower has died and rotted away and there is no distinguishable ﬂower left. In short:we want this code to capture roughly the same notion of “this ﬂower” that a humanwould.We’ll allow an external user to draw a boundary around the ﬂower in the initial conditions,just to deﬁne which object we’re talking about. But after that, our code should be able torobustly keep track of our particular ﬂower.How could we write that code, even in principle?“Why Not Just… ”There’s a lot of obvious hackish ways to answer the question - and obviousproblems/counterexamples for each of them. I’ll list a few here, since thecounterexamples make good test cases for our eventual answer, and illustrate just howPointing to a Flowerby johnswentworth18th May 2020"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Pointing to a Flower“Why Not Just… ”Drawing Abstract ObjectBoundariesTest CasesProblemsTestable Case?Summary8 comments20"
+  },
+  {
+   "id": "c000u0007",
+   "text": "involved the human concept of a ﬂower is.Flower = molecules inside the ﬂower-boundary at time zero. Problem: most of themolecules comprising a ﬂower turn over on a regular basis.Flower = whatever’s inside the boundary which deﬁned the ﬂower at time zero.Counterexample: the ﬂower might move.Flower = things which look (in a rendered image) like whatever was inside theboundary at time zero. Counterexample: the ﬂower might bloom/wilt/etc. Anothercounterexample: there may be other, similar-looking ﬂowers.Flower = instance of a recurring pattern in the data, deﬁned by clustering.Counterexample: there may not be any other ﬂowers. (More generally: we canrecognize “weird” objects in the world which don’t resemble anything else we’veever seen.)Flower = region of high density contiguous in space-time with our initial region.Counterexample: we can dunk the ﬂower in a bucket of water.Flower = contents of lipid bilayer membranes which also contain DNA sequenceroughly identical to the consensus sequence of all DNA within the initial boundary,plus anything within a few microns of those membranes. Counterexample: it’s stillthe same ﬂower if we blow it up via expansion microscopy and the individual cellslyse in the process. (Also this wouldn’t generalize to non-biological objects, or evenclonal organisms.)Drawing Abstract Object BoundariesThe general conceptual challenge here is how to deﬁne an abstract object - an objectwhich is not an ontologically fundamental component of the world, but an abstraction ontop of the low-level world.In previous° posts° I’ve outlined a fairly-general deﬁnition of abstraction: far-apartcomponents of a low-level model are independent given some high-level summary data.We imagine breaking our low-level system variables into three subsets:Variables X which we want to abstractVariables Y which are “far away” from XNoisy “in-between” variables Z which moderate the interaction between X and YThe noise in Z wipes out most of the information in X, so the only information from Xwhich is relevant to Y is some summary f(X)."
+  },
+  {
+   "id": "c000u0008",
+   "text": "(I’ve sketched this as a causal DAG for concreteness, which is how I usually visualize it.) Iwant to claim that this is basically the right way to think about abstraction quite generally- so it better apply to questions like “what’s an abstract object?”.So what happens if we apply this picture directly to the ﬂower problem?First, we need to divide up our low-level variables into the ﬂower (X), things far awayfrom the ﬂower (Y), and everything in-between (noisy Z). I’ll just sketch this as theﬂower itself and a box showing the boundary between “nearby” and “far away”:"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Notice the timesteps in the diagram - both the ﬂower and the box are deﬁned over time,so we imagine the boundaries living in four-dimensional spacetime, not just at one time.(Our user-drawn boundary in the initial condition constrains the full spacetime boundaryat time zero.)Now the big question is: how do we decide where to draw the boundaries? Why drawboundaries which follow around the actual ﬂower, rather than meandering randomlyaround?Let’s think about what the high-level summary f(X) looks like for boundaries which followthe ﬂower, compared to boundaries which start around the ﬂower (i.e. at the user-deﬁned initial boundary) but don’t follow it as it moves. In particular, we’ll consider whatinformation about the initial ﬂower (i.e. ﬂower at time zero) needs to be included inf(X)."
+  },
+  {
+   "id": "c000u0010",
+   "text": "The “true” ﬂower moves, but the boundaries supposedly deﬁning the “ﬂower” don’tfollow it. What makes such boundaries “worse” than boundaries which do follow theﬂower?There’s a lot of information about the initial ﬂower which could be included in oursummary f(X): the geometry of the ﬂower’s outer surface, its color and texture,temperature at each point, mechanical sti6ness at each point, internal organ structure(e.g. veins), relative position of each cell, relative position of each molecule, … Which ofthese need to be included in the summary data for boundaries moving with the ﬂower,and which need to be included in the summary data for boundaries not moving with the"
+  },
+  {
+   "id": "c000u0011",
+   "text": "ﬂower?For example: the ﬂower’s surface geometry will have an inﬂuence on things outside theouter boundary in both cases. It will a6ect things like drag on air currents, trajectories ofinsects or raindrops, and of course the ﬂower-image formed on the retina of anyonelooking at it. So the outer surface geometry will be included in the summary f(X) in bothcases. On the other hand, relative positions of cells inside the ﬂower itself are mostlyinvisible from far away if the boundary follows the ﬂower.But if the boundary doesn’t follow the ﬂower… then the true ﬂower is inside the boundaryat the initial time, but counts as “far away” at a later time. And the relative positions ofindividual cells in the true ﬂower will mostly stay stable over time, so those relative cellpositions at time zero contain lots of information about relative cell positions at timetwo… and since the cells at time two counts as “far away”, that means we need to includeall that information in our summary f(X)."
+  },
+  {
+   "id": "c000u0012",
+   "text": "Strong correlation between low-level details (e.g. relative positions of individual cells)inside the spacetime boundary and outside. That information must be included in thehigh-level summary f(X).The takeaway from this argument is: if the boundary doesn’t follow the true ﬂower,then our high-level summary f(X) must contain far more information.Speciﬁcally, it has to include tons of information about the low-level internal structure ofthe ﬂower. On the other hand, as long as the true ﬂower remains inside the innerboundary, information about that low-level structure will mostly not propagate outsidethe outer boundary - such ﬁne-grained detail will usually be wiped out by the noisy"
+  }
+ ]
+}

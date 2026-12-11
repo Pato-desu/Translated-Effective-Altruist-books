@@ -1,0 +1,412 @@
+{
+ "book": "0e915db6326b6fb6a3c56546980a8c93-paper",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Replay-Guided Adversarial Environment Design"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Minqi Jiang\u0003"
+  },
+  {
+   "id": "c000u0003",
+   "text": "UCL, FAIRMichael Dennis\u0003"
+  },
+  {
+   "id": "c000u0004",
+   "text": "UC BerkeleyJack Parker-Holder"
+  },
+  {
+   "id": "c000u0005",
+   "text": "University of Oxford"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Jakob Foerster"
+  },
+  {
+   "id": "c000u0007",
+   "text": "FAIREdward Grefenstette"
+  },
+  {
+   "id": "c000u0008",
+   "text": "UCL, FAIRTim Rocktäschel"
+  },
+  {
+   "id": "c000u0009",
+   "text": "UCL, FAIR"
+  },
+  {
+   "id": "c000u0010",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0011",
+   "text": "Deep reinforcement learning (RL) agents may successfully generalize to new"
+  },
+  {
+   "id": "c000u0012",
+   "text": "settings if trained on an appropriately diverse set of environment and task"
+  },
+  {
+   "id": "c000u0013",
+   "text": "conﬁgurations. Unsupervised Environment Design (UED) is a promising self-"
+  },
+  {
+   "id": "c000u0014",
+   "text": "supervised RL paradigm, wherein the free parameters of an underspeciﬁed"
+  },
+  {
+   "id": "c000u0015",
+   "text": "environment are automatically adapted during training to the agent’s capabilities,"
+  },
+  {
+   "id": "c000u0016",
+   "text": "leading to the emergence of diverse training environments. Here, we cast Prioritized"
+  },
+  {
+   "id": "c000u0017",
+   "text": "Level Replay (PLR), an empirically successful but theoretically unmotivated"
+  },
+  {
+   "id": "c000u0018",
+   "text": "method that selectively samples randomly-generated training levels, as UED. We"
+  },
+  {
+   "id": "c000u0019",
+   "text": "argue that by curating completely random levels, PLR, too, can generate novel and"
+  },
+  {
+   "id": "c000u0020",
+   "text": "complex levels for effective training. This insight reveals a natural class of UED"
+  },
+  {
+   "id": "c000u0021",
+   "text": "methods we call Dual Curriculum Design (DCD). Crucially, DCD includes both"
+  },
+  {
+   "id": "c000u0022",
+   "text": "PLR and a popular UED algorithm, PAIRED, as special cases and inherits similar"
+  },
+  {
+   "id": "c000u0023",
+   "text": "theoretical guarantees. This connection allows us to develop novel theory for PLR,"
+  },
+  {
+   "id": "c000u0024",
+   "text": "providing a version with a robustness guarantee at Nash equilibria. Furthermore,"
+  },
+  {
+   "id": "c000u0025",
+   "text": "our theory suggests a highly counterintuitive improvement to PLR: by stopping"
+  },
+  {
+   "id": "c000u0026",
+   "text": "the agent from updating its policy on uncurated levels (training on lessdata), we"
+  },
+  {
+   "id": "c000u0027",
+   "text": "can improve the convergence to Nash equilibria. Indeed, our experiments conﬁrm"
+  },
+  {
+   "id": "c000u0028",
+   "text": "that our new method, PLR?, obtains better results on a suite of out-of-distribution,"
+  },
+  {
+   "id": "c000u0029",
+   "text": "zero-shot transfer tasks, in addition to demonstrating that PLR?improves the"
+  },
+  {
+   "id": "c000u0030",
+   "text": "performance of PAIRED, from which it inherited its theoretical framework."
+  },
+  {
+   "id": "c000u0031",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0032",
+   "text": "While deep reinforcement learning (RL) approaches have led to many successful applications in"
+  },
+  {
+   "id": "c000u0033",
+   "text": "challenging domains like Atari [ 21], Go [ 35], Chess [ 36], Dota [ 4], and StarCraft [ 40] in recent years,"
+  },
+  {
+   "id": "c000u0034",
+   "text": "deep RL agents still prove to be brittle, often failing to transfer to environments only slightly different"
+  },
+  {
+   "id": "c000u0035",
+   "text": "from those encountered during training [ 44,9]. To ensure learning of robust and well-generalizing"
+  },
+  {
+   "id": "c000u0036",
+   "text": "policies, agents must train on sufﬁciently diverse and informative variations of environments (e.g. see"
+  },
+  {
+   "id": "c000u0037",
+   "text": "Section 3.1 of [ 8]). However, it is not always feasible to specify an appropriate training distribution or"
+  },
+  {
+   "id": "c000u0038",
+   "text": "a generator thereof. Agents may therefore beneﬁt greatly from methods that automatically adapt the"
+  },
+  {
+   "id": "c000u0039",
+   "text": "distribution over environment variations throughout training [ 10,17]. Throughout this paper we will"
+  },
+  {
+   "id": "c000u0040",
+   "text": "call a particular environment instance or conﬁguration (e.g. an arrangement of blocks, race tracks, or"
+  },
+  {
+   "id": "c000u0041",
+   "text": "generally any of the environment’s constituent entities) a level."
+  },
+  {
+   "id": "c000u0042",
+   "text": "Two recent works [ 10,17] have sought to empirically demonstrate this need for a more targeted agent-"
+  },
+  {
+   "id": "c000u0043",
+   "text": "adaptive mechanism for selecting levels on which to train RL agents, so to ensure efﬁcient learning"
+  },
+  {
+   "id": "c000u0044",
+   "text": "and generalization to unseen levels—as well as to provide methods implementing such mechanisms."
+  },
+  {
+   "id": "c000u0045",
+   "text": "The ﬁrst method, Protagonist Antagonist Induced Regret Environment Design (PAIRED) [ 10],"
+  },
+  {
+   "id": "c000u0046",
+   "text": "\u0003Equal contribution. Correspondence to msj@fb.com andmichael_dennis@berkeley.edu ."
+  },
+  {
+   "id": "c000u0047",
+   "text": "35th Conference on Neural Information Processing Systems (NeurIPS 2021)."
+  },
+  {
+   "id": "c000u0048",
+   "text": "(a) DR"
+  },
+  {
+   "id": "c000u0049",
+   "text": "(b) PAIRED"
+  },
+  {
+   "id": "c000u0050",
+   "text": "(c) REPAIRED"
+  },
+  {
+   "id": "c000u0051",
+   "text": "(d) PLR?"
+  },
+  {
+   "id": "c000u0052",
+   "text": "(e) Human"
+  },
+  {
+   "id": "c000u0053",
+   "text": "Figure 1: Randomly drawn samples of CarRacing tracks produced by different methods. (a) Domain"
+  },
+  {
+   "id": "c000u0054",
+   "text": "Randomization (DR) produces tracks of average complexity, with few sharp turns. (b) PAIRED often"
+  },
+  {
+   "id": "c000u0055",
+   "text": "overexploits the difference in the students, leading to simple tracks that incidentally favor the antagonist."
+  },
+  {
+   "id": "c000u0056",
+   "text": "(c) REPAIRED mitigates this degeneracy, recovering track complexity. (d) PLR?selects the most challenging"
+  },
+  {
+   "id": "c000u0057",
+   "text": "randomly generated tracks, resulting in tracks that more closely resemble human-designed tracks, such as"
+  },
+  {
+   "id": "c000u0058",
+   "text": "(e) the Nürburgring Grand Prix."
+  },
+  {
+   "id": "c000u0059",
+   "text": "introduces a self-supervised RL paradigm called Unsupervised Environment Design (UED). Here, an"
+  },
+  {
+   "id": "c000u0060",
+   "text": "environment generator (a teacher ) is co-evolved with a student policy that trains on levels actively"
+  },
+  {
+   "id": "c000u0061",
+   "text": "proposed by the teacher, leading to a form of adaptive curriculum learning. The aim of this coevolution"
+  },
+  {
+   "id": "c000u0062",
+   "text": "is for the teacher to gradually learn to generate environments that exemplify properties of those that"
+  },
+  {
+   "id": "c000u0063",
+   "text": "might be encountered at deployment time, and for the student to simultaneously learn a good policy"
+  },
+  {
+   "id": "c000u0064",
+   "text": "that enables zero-shot transfer to such environments. PAIRED’s speciﬁc adversarial approach to"
+  },
+  {
+   "id": "c000u0065",
+   "text": "environment design ensures a useful robustness characterization of the ﬁnal student policy in the form"
+  },
+  {
+   "id": "c000u0066",
+   "text": "of a minimax regret guarantee [ 31]—assuming that its underlying teacher-student multi-agent system"
+  },
+  {
+   "id": "c000u0067",
+   "text": "arrives at a Nash equilibrium [NE, 24]. In contrast, the second method, Prioritized Level Replay"
+  },
+  {
+   "id": "c000u0068",
+   "text": "(PLR) [ 17], embodies an alternative form of dynamic curriculum learning that does not assume"
+  },
+  {
+   "id": "c000u0069",
+   "text": "control of level generation, but instead, the ability to selectively replay existing levels. PLR tracks"
+  },
+  {
+   "id": "c000u0070",
+   "text": "levels previously proposed by a black-box environment generator, and for each, estimates the agent’s"
+  },
+  {
+   "id": "c000u0071",
+   "text": "learning potential in that level, in terms of how useful it would be to gather new experience from that"
+  },
+  {
+   "id": "c000u0072",
+   "text": "level again in the future. The PLR algorithm exploits these scores to adapt a schedule for revisiting or"
+  },
+  {
+   "id": "c000u0073",
+   "text": "replaying levels to maximize learning potential. PLR has been shown to produce scalable and robust"
+  },
+  {
+   "id": "c000u0074",
+   "text": "results, improving both sample complexity of agent training and the generalization of the learned"
+  },
+  {
+   "id": "c000u0075",
+   "text": "policy in diverse environments. However, unlike PAIRED, PLR is motivated with heuristic arguments"
+  },
+  {
+   "id": "c000u0076",
+   "text": "and lacks a useful theoretical characterization of its learning behavior."
+  },
+  {
+   "id": "c000u0077",
+   "text": "In this paper, we argue that PLR is, in and of itself, an effective form of UED: Through curating even"
+  },
+  {
+   "id": "c000u0078",
+   "text": "randomly generated levels, PLR can generate novel and complex levels for learning robust policies."
+  },
+  {
+   "id": "c000u0079",
+   "text": "This insight leads to a natural class of UED methods which we call Dual Curriculum Design (DCD)."
+  },
+  {
+   "id": "c000u0080",
+   "text": "In DCD, a student policy is challenged by a team of two co-evolving teachers. One teacher actively"
+  },
+  {
+   "id": "c000u0081",
+   "text": "generates new, challenging levels, while the other passively curates existing levels for replaying, by"
+  },
+  {
+   "id": "c000u0082",
+   "text": "prioritizing those estimated to be most suitably challenging for the student. We show that PAIRED"
+  },
+  {
+   "id": "c000u0083",
+   "text": "and PLR are distinct members of the DCD class of algorithms and prove in Section 3 that all DCD"
+  },
+  {
+   "id": "c000u0084",
+   "text": "algorithms enjoy similar minimax regret guarantees to that of PAIRED."
+  },
+  {
+   "id": "c000u0085",
+   "text": "We make use of this result to provide the ﬁrst theoretical characterization of PLR, which immediately"
+  },
+  {
+   "id": "c000u0086",
+   "text": "suggests a simple yet highly counterintuitive adjustment to PLR: By only training on trajectories in"
+  },
+  {
+   "id": "c000u0087",
+   "text": "replay levels, PLR becomes provably robust at NE. We call this resulting variant PLR?(Section 4)."
+  },
+  {
+   "id": "c000u0088",
+   "text": "From this perspective, PLR effectively performs level design in a diametrically opposite manner"
+  },
+  {
+   "id": "c000u0089",
+   "text": "to PAIRED—through prioritized selection rather than active generation. A second corollary to"
+  },
+  {
+   "id": "c000u0090",
+   "text": "the provable robustness of DCD algorithms shows that PLR?can be extended to make use of the"
+  },
+  {
+   "id": "c000u0091",
+   "text": "PAIRED teacher as a level generator while preserving the robustness guarantee of PAIRED, resulting"
+  },
+  {
+   "id": "c000u0092",
+   "text": "in a method we call Replay-Enhanced PAIRED (REPAIRED) (Section 5). We hypothesize that in this"
+  },
+  {
+   "id": "c000u0093",
+   "text": "arrangement, PLR?plays a complementary role to PAIRED in robustifying student policies."
+  },
+  {
+   "id": "c000u0094",
+   "text": "Our experiments in Section 6 investigate the learning dynamics of PLR?, REPAIRED, and their"
+  },
+  {
+   "id": "c000u0095",
+   "text": "replay-free counterparts on a challenging maze domain and a novel continuous control UED setting"
+  },
+  {
+   "id": "c000u0096",
+   "text": "based on the popular CarRacing environment [ 5]. In both of these highly distinct settings, our"
+  },
+  {
+   "id": "c000u0097",
+   "text": "methods provide signiﬁcant improvements over PLR and PAIRED, producing agents that can perform"
+  },
+  {
+   "id": "c000u0098",
+   "text": "out-of-distribution (OOD) generalization to a variety of human designed mazes and Formula 1 tracks."
+  },
+  {
+   "id": "c000u0099",
+   "text": "In summary, we present the following contributions: (i) We establish a common framework, Dual"
+  },
+  {
+   "id": "c000u0100",
+   "text": "Curriculum Design, that encompasses PLR and PAIRED. This allows us to develop new theory,"
+  },
+  {
+   "id": "c000u0101",
+   "text": "which provides the ﬁrst robustness guarantees for PLR at NE as well as for REPAIRED, which"
+  }
+ ]
+}

@@ -1,0 +1,584 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Memoria relacional bayesiana para la navegación visual semántica"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Yi Wu† ¶Yuxin Wu‡Aviv Tamar§Stuart Russell†Georgia Gkioxari‡Yuandong Tian‡"
+  },
+  {
+   "id": "c000u0003",
+   "text": "†UC Berkeley‡Facebook AI Research§Technion¶OpenAI"
+  },
+  {
+   "id": "c000u0004",
+   "text": "†fjxwuyi,russell g@cs.berkeley.edu‡fyuxinwu,gkioxari,yuandong g@fb.com§avivt@technion.ac.il"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Presentamos una nueva arquitectura de memoria bayesiana, la Memoria Re-"
+  },
+  {
+   "id": "c000u0007",
+   "text": "lacional Bayesiana (BRM), para mejorar la capacidad de generaliza-"
+  },
+  {
+   "id": "c000u0008",
+   "text": "ción de los agentes de navegación visual semántica en entor-"
+  },
+  {
+   "id": "c000u0009",
+   "text": "nos no vistos, donde se le da al agente una meta semántica hacia la cual na-"
+  },
+  {
+   "id": "c000u0010",
+   "text": "vegar. BRM adopta la forma de un grafo de rela-"
+  },
+  {
+   "id": "c000u0011",
+   "text": "ciones probabilístico sobre entidades semánticas (p. ej., tipos de habitación), lo cual"
+  },
+  {
+   "id": "c000u0012",
+   "text": "permite (1) capturar el prior de la disposición a partir de los entor-"
+  },
+  {
+   "id": "c000u0013",
+   "text": "nos de entrenamiento, es decir, el conocimiento previo , (2) estimar la disposición posterior"
+  },
+  {
+   "id": "c000u0014",
+   "text": "en tiempo de prueba, es decir, la actualización de la memoria , y (3) planificar de forma eficiente"
+  },
+  {
+   "id": "c000u0015",
+   "text": "la navegación, todo a la vez. Desarrollamos un agente BRM compuesto"
+  },
+  {
+   "id": "c000u0016",
+   "text": "por un módulo BRM para producir submetas y un módulo de locomoción"
+  },
+  {
+   "id": "c000u0017",
+   "text": "condicionado por la meta para el control. Al probarlo"
+  },
+  {
+   "id": "c000u0018",
+   "text": "en entornos no vistos, el agente BRM supera a las líneas"
+  },
+  {
+   "id": "c000u0019",
+   "text": "base que no utilizan de forma explícita la estructura de memoria relacional"
+  },
+  {
+   "id": "c000u0020",
+   "text": "probabilística."
+  },
+  {
+   "id": "c000u0021",
+   "text": "1. Introducción"
+  },
+  {
+   "id": "c000u0022",
+   "text": "La memoria es un componente crucial para que los agentes inteligentes"
+  },
+  {
+   "id": "c000u0023",
+   "text": "adquieran amplias capacidades de razonamiento en un horizonte largo."
+  },
+  {
+   "id": "c000u0024",
+   "text": "Uno de esos desafíos es la navegación visual, donde un agente es"
+  },
+  {
+   "id": "c000u0025",
+   "text": "colocado en un entorno con disposición y conectividad de habitaciones desconocidas,"
+  },
+  {
+   "id": "c000u0026",
+   "text": "actúa según la señal visual percibida de su entor-"
+  },
+  {
+   "id": "c000u0027",
+   "text": "no, explora y alcanza una posición meta de forma eficiente."
+  },
+  {
+   "id": "c000u0028",
+   "text": "Debido a la observabilidad parcial, el agente debe memorizar"
+  },
+  {
+   "id": "c000u0029",
+   "text": "sus experiencias pasadas y reaccionar en consecuencia. Por ello, los modelos de aprendizaje profun-"
+  },
+  {
+   "id": "c000u0030",
+   "text": "do (DL) para la navegación visual suelen codificar estructuras de memo-"
+  },
+  {
+   "id": "c000u0031",
+   "text": "ria en su diseño. Al principio se usó LSTM como"
+  },
+  {
+   "id": "c000u0032",
+   "text": "memoria implícita de propósito general [36, 35, 10]. Más recientemente, para"
+  },
+  {
+   "id": "c000u0033",
+   "text": "mejorar el rendimiento, se usan memorias explícitas y específicas para la navegación"
+  },
+  {
+   "id": "c000u0034",
+   "text": "de tipo estructural [42, 24, 46, 25]."
+  },
+  {
+   "id": "c000u0035",
+   "text": "Existen dos categorías de memoria específica para la navegación:"
+  },
+  {
+   "id": "c000u0036",
+   "text": "la memoria espacial [42, 24] y la memoria topológica [25,"
+  },
+  {
+   "id": "c000u0037",
+   "text": "46]. La idea central de la memoria espacial es extender la"
+  },
+  {
+   "id": "c000u0038",
+   "text": "memoria unidimensional de LSTM a una ma-"
+  },
+  {
+   "id": "c000u0039",
+   "text": "triz bidimensional que representa la estructura espacial del entorno,"
+  },
+  {
+   "id": "c000u0040",
+   "text": "donde una entrada particular de la matriz corresponde a una ubicación o región 2D"
+  },
+  {
+   "id": "c000u0041",
+   "text": "en el entorno. Debido a su estructura regu-"
+  },
+  {
+   "id": "c000u0042",
+   "text": "lar, la iteración de valores [50] puede aplicarse directamente para una planificación eficaz"
+  },
+  {
+   "id": "c000u0043",
+   "text": "sobre la matriz de memoria.Sin embargo, planificar sobre dicha memoria espacial puede ser com-"
+  },
+  {
+   "id": "c000u0044",
+   "text": "putacionalmente costoso para entornos con habitaciones grandes."
+  },
+  {
+   "id": "c000u0045",
+   "text": "Para navegar, la localización precisa de un agente a menudo no es"
+  },
+  {
+   "id": "c000u0046",
+   "text": "innecesaria. Abundantes evidencias psicológicas [46] también"
+  },
+  {
+   "id": "c000u0047",
+   "text": "muestran que los animales no dependen en gran medida de representacio-"
+  },
+  {
+   "id": "c000u0048",
+   "text": "nes métricas [54, 22]. En cambio, los humanos dependen principalmente de"
+  },
+  {
+   "id": "c000u0049",
+   "text": "una estrategia de navegación basada en puntos de referencia, que puede ser respal-"
+  },
+  {
+   "id": "c000u0050",
+   "text": "dada por conocimiento topológico cualitativo del entor-"
+  },
+  {
+   "id": "c000u0051",
+   "text": "no [22]. Por lo tanto, es razonable representar la memo-"
+  },
+  {
+   "id": "c000u0052",
+   "text": "ria como un grafo topológico donde los vértices son puntos de referencia"
+  },
+  {
+   "id": "c000u0053",
+   "text": "del entorno y las aristas denotan la alcanzabilidad a corto plazo"
+  },
+  {
+   "id": "c000u0054",
+   "text": "entre puntos de referencia. Durante la navegación, se entrena una red de localización"
+  },
+  {
+   "id": "c000u0055",
+   "text": "para identificar la posición del agente y"
+  },
+  {
+   "id": "c000u0056",
+   "text": "de la meta respecto a los puntos de referencia en la memoria, y una búsqueda eficiente"
+  },
+  {
+   "id": "c000u0057",
+   "text": "en el grafo puede usarse para la planificación a largo plazo."
+  },
+  {
+   "id": "c000u0058",
+   "text": "Sin embargo, la navegación humana aún muestra un rendimiento de gene-"
+  },
+  {
+   "id": "c000u0059",
+   "text": "ralización superior que no puede explicarse ni por la"
+  },
+  {
+   "id": "c000u0060",
+   "text": "memoria espacial ni por la topológica. Por ejemplo, los visitantes que llegan por primera vez"
+  },
+  {
+   "id": "c000u0061",
+   "text": "a una casa se mueven naturalmente hacia la cocina (en lugar"
+  },
+  {
+   "id": "c000u0062",
+   "text": "del exterior o el baño) para tomar un plato; de la cocina al dormi-"
+  },
+  {
+   "id": "c000u0063",
+   "text": "torio, saben que la sala de estar puede ser un punto de paso interme-"
+  },
+  {
+   "id": "c000u0064",
+   "text": "dio. Aunque visualmente diferentes, tal conocimiento semántico"
+  },
+  {
+   "id": "c000u0065",
+   "text": ", es decir, las relaciones de “cercanía” entre enti-"
+  },
+  {
+   "id": "c000u0066",
+   "text": "dades semánticas, se comparten naturalmente entre entornos y pueden ser"
+  },
+  {
+   "id": "c000u0067",
+   "text": "aprendidas de la experiencia previa para guiar la navega-"
+  },
+  {
+   "id": "c000u0068",
+   "text": "ción futura. En comparación, los enfoques existentes de memoria"
+  },
+  {
+   "id": "c000u0069",
+   "text": "topológica suponen experiencias de preexploración del entor-"
+  },
+  {
+   "id": "c000u0070",
+   "text": "no antes de que comience la navegación [25, 46], no ofrecen operaciones de actualización de la me-"
+  },
+  {
+   "id": "c000u0071",
+   "text": "moria y no pueden incorporar el conocimiento previo"
+  },
+  {
+   "id": "c000u0072",
+   "text": "de las disposiciones y configuraciones de las escenas a partir de entornos vis-"
+  },
+  {
+   "id": "c000u0073",
+   "text": "tos anteriormente."
+  },
+  {
+   "id": "c000u0074",
+   "text": "En este trabajo, proponemos un nuevo diseño de memoria para la navegación"
+  },
+  {
+   "id": "c000u0075",
+   "text": "visual, la Memoria Relacional Bayesiana (BRM), que (1)"
+  },
+  {
+   "id": "c000u0076",
+   "text": "captura el conocimiento previo de las disposiciones de las escenas a partir de los entornos"
+  },
+  {
+   "id": "c000u0077",
+   "text": "de entrenamiento y (2) permite tanto una planificación eficiente como la actuali-"
+  },
+  {
+   "id": "c000u0078",
+   "text": "zación durante la exploración en tiempo de prueba. BRM puede verse"
+  },
+  {
+   "id": "c000u0079",
+   "text": "como una versión probabilística de una memoria topológica con abstraccio-"
+  },
+  {
+   "id": "c000u0080",
+   "text": "nes semánticas: cada nodo de BRM denota un concepto semántico"
+  },
+  {
+   "id": "c000u0081",
+   "text": "(p. ej., categoría de objeto, tipo de habitación, etc.), que puede"
+  },
+  {
+   "id": "c000u0082",
+   "text": "detectarse mediante un detector neuronal, y cada arista denota la"
+  },
+  {
+   "id": "c000u0083",
+   "text": "relación entre dos conceptos. En cada entorno, una única"
+  },
+  {
+   "id": "c000u0084",
+   "text": "relación puede estar presente o no. Para cada relación (arista),"
+  },
+  {
+   "id": "c000u0085",
+   "text": "podemos promediar sus existencias en todos los entornos de entrenamiento"
+  },
+  {
+   "id": "c000u0086",
+   "text": "Submeta:"
+  },
+  {
+   "id": "c000u0087",
+   "text": "“sala de estar ”"
+  },
+  {
+   "id": "c000u0088",
+   "text": "Meta: “ cocina ”"
+  },
+  {
+   "id": "c000u0089",
+   "text": "submeta:"
+  },
+  {
+   "id": "c000u0090",
+   "text": "“sala de estar ”memoria relacional"
+  },
+  {
+   "id": "c000u0091",
+   "text": "(planificar) cocina"
+  },
+  {
+   "id": "c000u0092",
+   "text": "exteriorsala de estardesayunador"
+  },
+  {
+   "id": "c000u0093",
+   "text": "memoria actualizada"
+  },
+  {
+   "id": "c000u0094",
+   "text": "(escribir y replanificar)cocina"
+  },
+  {
+   "id": "c000u0095",
+   "text": "exteriorsala de estardesayunador"
+  },
+  {
+   "id": "c000u0096",
+   "text": "Éxitosubmeta:"
+  },
+  {
+   "id": "c000u0097",
+   "text": "“desayunador ”…Figura 1. Una demostración de nuestra tarea y método. El agente percibe señales visuales y necesita encontrar la cocina, que no puede verse"
+  },
+  {
+   "id": "c000u0098",
+   "text": "desde el exterior (extremo izquierdo). Por ello, el agente planifica en su memoria y concluye que primero puede encontrar un probable punto de paso intermedio, es decir, la sala de"
+  },
+  {
+   "id": "c000u0099",
+   "text": "estar. Luego el agente actualiza repetidamente su creencia sobre la disposición del entorno, replanifica en consecuencia y finalmente llega a la cocina."
+  },
+  {
+   "id": "c000u0100",
+   "text": "y aprender una probabilidad de existencia para denotar el conocimiento previo"
+  },
+  {
+   "id": "c000u0101",
+   "text": "entre dos conceptos semánticos. Durante la exploración"
+  },
+  {
+   "id": "c000u0102",
+   "text": "en tiempo de prueba, podemos observar de forma incremental las existencias"
+  },
+  {
+   "id": "c000u0103",
+   "text": "de relaciones dentro de ese entorno de prueba particular. Por lo"
+  },
+  {
+   "id": "c000u0104",
+   "text": "tanto, podemos usar estas observaciones específicas del entorno"
+  },
+  {
+   "id": "c000u0105",
+   "text": "para actualizar la probabilidad de esas relaciones en la memoria"
+  },
+  {
+   "id": "c000u0106",
+   "text": "mediante la regla de Bayes para obtener el conocimiento posterior . Ade-"
+  },
+  {
+   "id": "c000u0107",
+   "text": "más, entrenamos una política de locomo-"
+  },
+  {
+   "id": "c000u0108",
+   "text": "ción LSTM condicionada por la meta semántica para el control mediante aprendizaje por refuerzo profundo"
+  },
+  {
+   "id": "c000u0109",
+   "text": "(DRL) y, al planificar sobre el grafo de relaciones con probabilidades posteriores,"
+  },
+  {
+   "id": "c000u0110",
+   "text": "el agente elige la siguiente submeta semántica hacia la cual"
+  },
+  {
+   "id": "c000u0111",
+   "text": "navegar."
+  },
+  {
+   "id": "c000u0112",
+   "text": "Evaluamos nuestro método BRM en una tarea de navegación visual semántica"
+  },
+  {
+   "id": "c000u0113",
+   "text": "sobre el entorno House3D [58, 10],"
+  },
+  {
+   "id": "c000u0114",
+   "text": "que ofrece un conjunto diverso de objetos, texturas y escenas interiores diseñadas"
+  },
+  {
+   "id": "c000u0115",
+   "text": "por humanos. Las escenas y entidades semánticas"
+  },
+  {
+   "id": "c000u0116",
+   "text": "en House3D están completamente etiquetadas (con ruido), lo cual resulta natu-"
+  },
+  {
+   "id": "c000u0117",
+   "text": "ral para nuestro modelo BRM. En la tarea de navegación, el agente"
+  },
+  {
+   "id": "c000u0118",
+   "text": "observa señales visuales en primera persona y necesita navegar"
+  },
+  {
+   "id": "c000u0119",
+   "text": "hacia un tipo de habitación particular. Utilizamos los tipos de habitación"
+  },
+  {
+   "id": "c000u0120",
+   "text": "como los conceptos semánticos (nodos) en BRM y las relaciones de ”cerca-"
+  },
+  {
+   "id": "c000u0121",
+   "text": "nía” como las aristas. Evaluamos en entornos no vis-"
+  },
+  {
+   "id": "c000u0122",
+   "text": "tos con ubicaciones iniciales aleatorias y comparamos nuestro"
+  },
+  {
+   "id": "c000u0123",
+   "text": "modelo aprendido con otros enfoques basados en DRL sin"
+  },
+  {
+   "id": "c000u0124",
+   "text": "la representación BRM. Los resultados experimentales muestran que"
+  },
+  {
+   "id": "c000u0125",
+   "text": "el agente equipado con BRM puede alcanzar la meta semántica"
+  },
+  {
+   "id": "c000u0126",
+   "text": "con mayores tasas de éxito y menos pasos de navegación."
+  },
+  {
+   "id": "c000u0127",
+   "text": "Nuestras contribuciones son las siguientes: (1) propusimos una"
+  },
+  {
+   "id": "c000u0128",
+   "text": "nueva representación de memoria, la Memoria Relacional Bayesiana"
+  },
+  {
+   "id": "c000u0129",
+   "text": "(BRM), en forma de grafos de relaciones probabilísticos sobre"
+  },
+  {
+   "id": "c000u0130",
+   "text": "conceptos semánticos; (2) BRM es capaz de codificar el conocimiento"
+  },
+  {
+   "id": "c000u0131",
+   "text": "previo sobre los entornos de entrenamiento, así como la planificación eficiente"
+  },
+  {
+   "id": "c000u0132",
+   "text": "y la actualización en tiempo de prueba; (3) al integrar BRM"
+  },
+  {
+   "id": "c000u0133",
+   "text": "en una política de locomoción DRL, mostramos que el rendimiento de generali-"
+  },
+  {
+   "id": "c000u0134",
+   "text": "zación puede mejorar significativamente."
+  },
+  {
+   "id": "c000u0135",
+   "text": "2. Trabajos relacionados"
+  },
+  {
+   "id": "c000u0136",
+   "text": "La navegación es uno de los problemas más fundamentales de la"
+  },
+  {
+   "id": "c000u0137",
+   "text": "robótica móvil. Los enfoques tradicionales (como SLAM) construyenmapas métricos mediante señales sensoriales, que posteriormente se"
+  },
+  {
+   "id": "c000u0138",
+   "text": "usan para la planificación [17, 4, 51, 16]. Más recientemente, gracias a"
+  },
+  {
+   "id": "c000u0139",
+   "text": "los avances del aprendizaje profundo, se han aplicado enfoques de extremo a extremo"
+  },
+  {
+   "id": "c000u0140",
+   "text": "para abordar la navegación en diversos dominios, como"
+  },
+  {
+   "id": "c000u0141",
+   "text": "laberintos [36, 27], escenas interiores [63, 5, 48, 37, 30], conducción au-"
+  },
+  {
+   "id": "c000u0142",
+   "text": "tónoma [7, 59, 13] y Google street view [35]."
+  },
+  {
+   "id": "c000u0143",
+   "text": "También hay buenos resúmenes de los avances recientes [2, 37]."
+  },
+  {
+   "id": "c000u0144",
+   "text": "Nos centramos en el escenario de navegación en interiores con el entorno House3D"
+  },
+  {
+   "id": "c000u0145",
+   "text": "[58], que contiene relaciones consistentes con el mundo real"
+  }
+ ]
+}

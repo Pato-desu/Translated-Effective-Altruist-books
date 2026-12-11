@@ -1,0 +1,716 @@
+{
+ "book": "2004-06100",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Pretrained Transformers Improve Out-of-Distribution Robustness"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Dan Hendrycks1\u0003Xiaoyuan Liu1;2\u0003Eric Wallace1"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Adam Dziedzic3Rishabh Krishnan1Dawn Song1"
+  },
+  {
+   "id": "c000u0004",
+   "text": "1UC Berkeley2Shanghai Jiao Tong University3University of Chicago"
+  },
+  {
+   "id": "c000u0005",
+   "text": "fhendrycks ,ericwallace ,dawnsongg@berkeley.edu"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Although pretrained Transformers such"
+  },
+  {
+   "id": "c000u0008",
+   "text": "as BERT achieve high accuracy on in-"
+  },
+  {
+   "id": "c000u0009",
+   "text": "distribution examples, do they generalize to"
+  },
+  {
+   "id": "c000u0010",
+   "text": "new distributions? We systematically measure"
+  },
+  {
+   "id": "c000u0011",
+   "text": "out-of-distribution (OOD) generalization for"
+  },
+  {
+   "id": "c000u0012",
+   "text": "seven NLP datasets by constructing a new"
+  },
+  {
+   "id": "c000u0013",
+   "text": "robustness benchmark with realistic distribu-"
+  },
+  {
+   "id": "c000u0014",
+   "text": "tion shifts. We measure the generalization"
+  },
+  {
+   "id": "c000u0015",
+   "text": "of previous models including bag-of-words"
+  },
+  {
+   "id": "c000u0016",
+   "text": "models, ConvNets, and LSTMs, and we show"
+  },
+  {
+   "id": "c000u0017",
+   "text": "that pretrained Transformers’ performance"
+  },
+  {
+   "id": "c000u0018",
+   "text": "declines are substantially smaller. Pretrained"
+  },
+  {
+   "id": "c000u0019",
+   "text": "transformers are also more effective at de-"
+  },
+  {
+   "id": "c000u0020",
+   "text": "tecting anomalous or OOD examples, while"
+  },
+  {
+   "id": "c000u0021",
+   "text": "many previous models are frequently worse"
+  },
+  {
+   "id": "c000u0022",
+   "text": "than chance. We examine which factors affect"
+  },
+  {
+   "id": "c000u0023",
+   "text": "robustness, ﬁnding that larger models are not"
+  },
+  {
+   "id": "c000u0024",
+   "text": "necessarily more robust, distillation can be"
+  },
+  {
+   "id": "c000u0025",
+   "text": "harmful, and more diverse pretraining data can"
+  },
+  {
+   "id": "c000u0026",
+   "text": "enhance robustness. Finally, we show where"
+  },
+  {
+   "id": "c000u0027",
+   "text": "future work can improve OOD robustness."
+  },
+  {
+   "id": "c000u0028",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0029",
+   "text": "The train and test distributions are often not iden-"
+  },
+  {
+   "id": "c000u0030",
+   "text": "tically distributed. Such train-test mismatches"
+  },
+  {
+   "id": "c000u0031",
+   "text": "occur because evaluation datasets rarely charac-"
+  },
+  {
+   "id": "c000u0032",
+   "text": "terize the entire distribution (Torralba and Efros,"
+  },
+  {
+   "id": "c000u0033",
+   "text": "2011), and the test distribution typically drifts over"
+  },
+  {
+   "id": "c000u0034",
+   "text": "time (Quionero-Candela et al., 2009). Chasing an"
+  },
+  {
+   "id": "c000u0035",
+   "text": "evolving data distribution is costly, and even if the"
+  },
+  {
+   "id": "c000u0036",
+   "text": "training data does not become stale, models will"
+  },
+  {
+   "id": "c000u0037",
+   "text": "still encounter unexpected situations at test time."
+  },
+  {
+   "id": "c000u0038",
+   "text": "Accordingly, models must generalize to OOD ex-"
+  },
+  {
+   "id": "c000u0039",
+   "text": "amples whenever possible, and when OOD exam-"
+  },
+  {
+   "id": "c000u0040",
+   "text": "ples do not belong to any known class, models"
+  },
+  {
+   "id": "c000u0041",
+   "text": "must detect them in order to abstain or trigger a"
+  },
+  {
+   "id": "c000u0042",
+   "text": "conservative fallback policy (Emmott et al., 2015)."
+  },
+  {
+   "id": "c000u0043",
+   "text": "Most evaluation in natural language processing"
+  },
+  {
+   "id": "c000u0044",
+   "text": "(NLP) assumes the train and test examples are in-"
+  },
+  {
+   "id": "c000u0045",
+   "text": "\u0003Equal contribution."
+  },
+  {
+   "id": "c000u0046",
+   "text": "https://github.com/camelop/NLP-Robustnessdependent and identically distributed (IID). In the"
+  },
+  {
+   "id": "c000u0047",
+   "text": "IID setting, large pretrained Transformer models"
+  },
+  {
+   "id": "c000u0048",
+   "text": "can attain near human-level performance on nu-"
+  },
+  {
+   "id": "c000u0049",
+   "text": "merous tasks (Wang et al., 2019). However, high"
+  },
+  {
+   "id": "c000u0050",
+   "text": "IID accuracy does not necessarily translate to OOD"
+  },
+  {
+   "id": "c000u0051",
+   "text": "robustness for image classiﬁers (Hendrycks and Di-"
+  },
+  {
+   "id": "c000u0052",
+   "text": "etterich, 2019), and pretrained Transformers may"
+  },
+  {
+   "id": "c000u0053",
+   "text": "embody this same fragility. Moreover, pretrained"
+  },
+  {
+   "id": "c000u0054",
+   "text": "Transformers can rely heavily on spurious cues and"
+  },
+  {
+   "id": "c000u0055",
+   "text": "annotation artifacts (Cai et al., 2017; Gururangan"
+  },
+  {
+   "id": "c000u0056",
+   "text": "et al., 2018) which out-of-distribution examples"
+  },
+  {
+   "id": "c000u0057",
+   "text": "are less likely to include, so their OOD robustness"
+  },
+  {
+   "id": "c000u0058",
+   "text": "remains uncertain."
+  },
+  {
+   "id": "c000u0059",
+   "text": "In this work, we systematically study the OOD"
+  },
+  {
+   "id": "c000u0060",
+   "text": "robustness of various NLP models, such as word"
+  },
+  {
+   "id": "c000u0061",
+   "text": "embeddings averages, LSTMs, pretrained Trans-"
+  },
+  {
+   "id": "c000u0062",
+   "text": "formers, and more. We decompose OOD robust-"
+  },
+  {
+   "id": "c000u0063",
+   "text": "ness into a model’s ability to (1) generalize and to"
+  },
+  {
+   "id": "c000u0064",
+   "text": "(2) detect OOD examples (Card et al., 2018)."
+  },
+  {
+   "id": "c000u0065",
+   "text": "To measure OOD generalization, we create a"
+  },
+  {
+   "id": "c000u0066",
+   "text": "new evaluation benchmark that tests robustness to"
+  },
+  {
+   "id": "c000u0067",
+   "text": "shifts in writing style, topic, and vocabulary, and"
+  },
+  {
+   "id": "c000u0068",
+   "text": "spans the tasks of sentiment analysis, textual entail-"
+  },
+  {
+   "id": "c000u0069",
+   "text": "ment, question answering, and semantic similarity."
+  },
+  {
+   "id": "c000u0070",
+   "text": "We create OOD test sets by splitting datasets with"
+  },
+  {
+   "id": "c000u0071",
+   "text": "their metadata or by pairing similar datasets to-"
+  },
+  {
+   "id": "c000u0072",
+   "text": "gether (Section 2). Using our OOD generalization"
+  },
+  {
+   "id": "c000u0073",
+   "text": "benchmark, we show that pretrained Transformers"
+  },
+  {
+   "id": "c000u0074",
+   "text": "are considerably more robust to OOD examples"
+  },
+  {
+   "id": "c000u0075",
+   "text": "than traditional NLP models (Section 3). We show"
+  },
+  {
+   "id": "c000u0076",
+   "text": "that the performance of an LSTM semantic similar-"
+  },
+  {
+   "id": "c000u0077",
+   "text": "ity model declines by over 35% on OOD examples,"
+  },
+  {
+   "id": "c000u0078",
+   "text": "while a RoBERTa model’s performance slightly"
+  },
+  {
+   "id": "c000u0079",
+   "text": "increases . Moreover, we demonstrate that while"
+  },
+  {
+   "id": "c000u0080",
+   "text": "pretraining larger models does not seem to improve"
+  },
+  {
+   "id": "c000u0081",
+   "text": "OOD generalization, pretraining models on diverse"
+  },
+  {
+   "id": "c000u0082",
+   "text": "data does improve OOD generalization."
+  },
+  {
+   "id": "c000u0083",
+   "text": "To measure OOD detection performance, we"
+  },
+  {
+   "id": "c000u0084",
+   "text": "turn classiﬁers into anomaly detectors by using"
+  },
+  {
+   "id": "c000u0085",
+   "text": "their prediction conﬁdences as anomaly scoresarXiv:2004.06100v2  [cs.CL]  16 Apr 2020"
+  },
+  {
+   "id": "c000u0086",
+   "text": "(Hendrycks and Gimpel, 2017). We show that"
+  },
+  {
+   "id": "c000u0087",
+   "text": "many non-pretrained NLP models are often near"
+  },
+  {
+   "id": "c000u0088",
+   "text": "orworse than random chance at OOD detection."
+  },
+  {
+   "id": "c000u0089",
+   "text": "In contrast, pretrained Transformers are far more"
+  },
+  {
+   "id": "c000u0090",
+   "text": "capable at OOD detection. Overall, our results"
+  },
+  {
+   "id": "c000u0091",
+   "text": "highlight that while there is room for future"
+  },
+  {
+   "id": "c000u0092",
+   "text": "robustness improvements, pretrained Transformers"
+  },
+  {
+   "id": "c000u0093",
+   "text": "are already moderately robust."
+  },
+  {
+   "id": "c000u0094",
+   "text": "2 How We Test Robustness"
+  },
+  {
+   "id": "c000u0095",
+   "text": "2.1 Train and Test Datasets"
+  },
+  {
+   "id": "c000u0096",
+   "text": "We evaluate OOD generalization with seven care-"
+  },
+  {
+   "id": "c000u0097",
+   "text": "fully selected datasets. Each dataset either (1) con-"
+  },
+  {
+   "id": "c000u0098",
+   "text": "tains metadata which allows us to naturally split the"
+  },
+  {
+   "id": "c000u0099",
+   "text": "samples or (2) can be paired with a similar dataset"
+  },
+  {
+   "id": "c000u0100",
+   "text": "from a distinct data generating process. By splitting"
+  },
+  {
+   "id": "c000u0101",
+   "text": "or grouping our chosen datasets, we can induce a"
+  },
+  {
+   "id": "c000u0102",
+   "text": "distribution shift and measure OOD generalization."
+  },
+  {
+   "id": "c000u0103",
+   "text": "We utilize four sentiment analysis datasets:"
+  },
+  {
+   "id": "c000u0104",
+   "text": "•We use SST-2 , which contains pithy expert"
+  },
+  {
+   "id": "c000u0105",
+   "text": "movie reviews (Socher et al., 2013), and"
+  },
+  {
+   "id": "c000u0106",
+   "text": "IMDb (Maas et al., 2011), which contains full-"
+  },
+  {
+   "id": "c000u0107",
+   "text": "length lay movie reviews. We train on one"
+  },
+  {
+   "id": "c000u0108",
+   "text": "dataset and evaluate on the other dataset, and"
+  },
+  {
+   "id": "c000u0109",
+   "text": "vice versa. Models predict a movie review’s"
+  },
+  {
+   "id": "c000u0110",
+   "text": "binary sentiment, and we report accuracy."
+  },
+  {
+   "id": "c000u0111",
+   "text": "•The Yelp Review Dataset contains restaurant"
+  },
+  {
+   "id": "c000u0112",
+   "text": "reviews with detailed metadata (e.g., user ID,"
+  },
+  {
+   "id": "c000u0113",
+   "text": "restaurant name). We carve out four groups from"
+  },
+  {
+   "id": "c000u0114",
+   "text": "the dataset based on food type: American, Chi-"
+  },
+  {
+   "id": "c000u0115",
+   "text": "nese, Italian, andJapanese . Models predict a"
+  },
+  {
+   "id": "c000u0116",
+   "text": "restaurant review’s binary sentiment, and we re-"
+  },
+  {
+   "id": "c000u0117",
+   "text": "port accuracy."
+  },
+  {
+   "id": "c000u0118",
+   "text": "•TheAmazon Review Dataset contains product"
+  },
+  {
+   "id": "c000u0119",
+   "text": "reviews from Amazon (McAuley et al., 2015; He"
+  },
+  {
+   "id": "c000u0120",
+   "text": "and McAuley, 2016). We split the data into ﬁve"
+  },
+  {
+   "id": "c000u0121",
+   "text": "categories of clothing (Clothes, Women Cloth-"
+  },
+  {
+   "id": "c000u0122",
+   "text": "ing, Men Clothing, Baby Clothing, Shoes) and"
+  },
+  {
+   "id": "c000u0123",
+   "text": "two categories of entertainment products (Music,"
+  },
+  {
+   "id": "c000u0124",
+   "text": "Movies). We sample 50,000 reviews for each"
+  },
+  {
+   "id": "c000u0125",
+   "text": "category. Models predict a review’s 1 to 5 star"
+  },
+  {
+   "id": "c000u0126",
+   "text": "rating, and we report accuracy."
+  },
+  {
+   "id": "c000u0127",
+   "text": "We also utilize these datasets for semantic similar-"
+  },
+  {
+   "id": "c000u0128",
+   "text": "ity, reading comprehension, and textual entailment:"
+  },
+  {
+   "id": "c000u0129",
+   "text": "•STS-B requires predicting the semantic simi-"
+  },
+  {
+   "id": "c000u0130",
+   "text": "larity between pairs of sentences (Cer et al.,"
+  },
+  {
+   "id": "c000u0131",
+   "text": "2017). The dataset contains text of different"
+  },
+  {
+   "id": "c000u0132",
+   "text": "genres and sources; we use four sources from"
+  },
+  {
+   "id": "c000u0133",
+   "text": "two genres: MSRpar (news), Headlines (news);"
+  },
+  {
+   "id": "c000u0134",
+   "text": "MSRvid (captions), Images (captions). The eval-"
+  },
+  {
+   "id": "c000u0135",
+   "text": "uation metric is Pearson’s correlation coefﬁcient.•ReCoRD is a reading comprehension dataset"
+  },
+  {
+   "id": "c000u0136",
+   "text": "using paragraphs from CNN and Daily Mail"
+  },
+  {
+   "id": "c000u0137",
+   "text": "news articles and automatically generated ques-"
+  },
+  {
+   "id": "c000u0138",
+   "text": "tions (Zhang et al., 2018). We bifurcate the"
+  },
+  {
+   "id": "c000u0139",
+   "text": "dataset into CNN and Daily Mail splits and eval-"
+  },
+  {
+   "id": "c000u0140",
+   "text": "uate using exact match."
+  },
+  {
+   "id": "c000u0141",
+   "text": "•MNLI is a textual entailment dataset using"
+  },
+  {
+   "id": "c000u0142",
+   "text": "sentence pairs drawn from different genres of"
+  },
+  {
+   "id": "c000u0143",
+   "text": "text (Williams et al., 2018). We select examples"
+  },
+  {
+   "id": "c000u0144",
+   "text": "from two genres of transcribed text (Telephone"
+  },
+  {
+   "id": "c000u0145",
+   "text": "and Face-to-Face) and one genre of written text"
+  },
+  {
+   "id": "c000u0146",
+   "text": "(Letters), and we report classiﬁcation accuracy."
+  },
+  {
+   "id": "c000u0147",
+   "text": "2.2 Embedding and Model Types"
+  },
+  {
+   "id": "c000u0148",
+   "text": "We evaluate NLP models with different input rep-"
+  },
+  {
+   "id": "c000u0149",
+   "text": "resentations and encoders. We investigate three"
+  },
+  {
+   "id": "c000u0150",
+   "text": "model categories with a total of thirteen models."
+  },
+  {
+   "id": "c000u0151",
+   "text": "Bag-of-words (BoW) Model. We use a bag-of-"
+  },
+  {
+   "id": "c000u0152",
+   "text": "words model (Harris, 1954), which is high-bias but"
+  },
+  {
+   "id": "c000u0153",
+   "text": "low-variance, so it may exhibit performance sta-"
+  },
+  {
+   "id": "c000u0154",
+   "text": "bility. The BoW model is only used for sentiment"
+  },
+  {
+   "id": "c000u0155",
+   "text": "analysis and STS-B due to its low performance on"
+  },
+  {
+   "id": "c000u0156",
+   "text": "the other tasks. For STS-B, we use the cosine sim-"
+  },
+  {
+   "id": "c000u0157",
+   "text": "ilarity of the BoW representations from the two"
+  },
+  {
+   "id": "c000u0158",
+   "text": "input sentences."
+  },
+  {
+   "id": "c000u0159",
+   "text": "Word Embedding Models. We use"
+  },
+  {
+   "id": "c000u0160",
+   "text": "word2vec (Mikolov et al., 2013) and GloVe (Pen-"
+  },
+  {
+   "id": "c000u0161",
+   "text": "nington et al., 2014) word embeddings. These"
+  },
+  {
+   "id": "c000u0162",
+   "text": "embeddings are encoded with one of three"
+  },
+  {
+   "id": "c000u0163",
+   "text": "models: word averages (Wieting et al., 2016),"
+  },
+  {
+   "id": "c000u0164",
+   "text": "LSTMs (Hochreiter and Schmidhuber, 1997),"
+  },
+  {
+   "id": "c000u0165",
+   "text": "and Convolutional Neural Networks (ConvNets)."
+  },
+  {
+   "id": "c000u0166",
+   "text": "For classiﬁcation tasks, the representation from"
+  },
+  {
+   "id": "c000u0167",
+   "text": "the encoder is fed into an MLP. For STS-B"
+  },
+  {
+   "id": "c000u0168",
+   "text": "and MNLI, we use the cosine similarity of the"
+  },
+  {
+   "id": "c000u0169",
+   "text": "encoded representations from the two input"
+  },
+  {
+   "id": "c000u0170",
+   "text": "sentences. For reading comprehension, we use"
+  },
+  {
+   "id": "c000u0171",
+   "text": "the DocQA model (Clark and Gardner, 2018)"
+  },
+  {
+   "id": "c000u0172",
+   "text": "with GloVe embeddings. We implement our"
+  },
+  {
+   "id": "c000u0173",
+   "text": "models in AllenNLP (Gardner et al., 2018) and"
+  },
+  {
+   "id": "c000u0174",
+   "text": "tune the hyperparameters to maximize validation"
+  },
+  {
+   "id": "c000u0175",
+   "text": "performance on the IID task."
+  },
+  {
+   "id": "c000u0176",
+   "text": "Pretrained Transformers. We investigate"
+  },
+  {
+   "id": "c000u0177",
+   "text": "BERT-based models (Devlin et al., 2019) which"
+  }
+ ]
+}

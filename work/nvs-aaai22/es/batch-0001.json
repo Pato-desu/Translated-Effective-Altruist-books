@@ -1,0 +1,604 @@
+{
+ "book": "nvs-aaai22",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Differential Assessment of Black-Box AI Agents"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Rashmeet Kaur Nayyar*, Pulkit Verma*,andSiddharth Srivastava"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Autonomous Agents and Intelligent Robots Lab,"
+  },
+  {
+   "id": "c000u0004",
+   "text": "School of Computing and Augmented Intelligence, Arizona State University, AZ, USA"
+  },
+  {
+   "id": "c000u0005",
+   "text": "{rmnayyar, verma.pulkit, siddharths }@asu.edu"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Much of the research on learning symbolic models of AI"
+  },
+  {
+   "id": "c000u0008",
+   "text": "agents focuses on agents with stationary models. This as-"
+  },
+  {
+   "id": "c000u0009",
+   "text": "sumption fails to hold in settings where the agent’s capa-"
+  },
+  {
+   "id": "c000u0010",
+   "text": "bilities may change as a result of learning, adaptation, or"
+  },
+  {
+   "id": "c000u0011",
+   "text": "other post-deployment modifications. Efficient assessment of"
+  },
+  {
+   "id": "c000u0012",
+   "text": "agents in such settings is critical for learning the true capabil-"
+  },
+  {
+   "id": "c000u0013",
+   "text": "ities of an AI system and for ensuring its safe usage. In this"
+  },
+  {
+   "id": "c000u0014",
+   "text": "work, we propose a novel approach to differentially assess"
+  },
+  {
+   "id": "c000u0015",
+   "text": "black-box AI agents that have drifted from their previously"
+  },
+  {
+   "id": "c000u0016",
+   "text": "known models. As a starting point, we consider the fully ob-"
+  },
+  {
+   "id": "c000u0017",
+   "text": "servable and deterministic setting. We leverage sparse obser-"
+  },
+  {
+   "id": "c000u0018",
+   "text": "vations of the drifted agent’s current behavior and knowl-"
+  },
+  {
+   "id": "c000u0019",
+   "text": "edge of its initial model to generate an active querying pol-"
+  },
+  {
+   "id": "c000u0020",
+   "text": "icy that selectively queries the agent and computes an up-"
+  },
+  {
+   "id": "c000u0021",
+   "text": "dated model of its functionality. Empirical evaluation shows"
+  },
+  {
+   "id": "c000u0022",
+   "text": "that our approach is much more efficient than re-learning the"
+  },
+  {
+   "id": "c000u0023",
+   "text": "agent model from scratch. We also show that the cost of dif-"
+  },
+  {
+   "id": "c000u0024",
+   "text": "ferential assessment using our method is proportional to the"
+  },
+  {
+   "id": "c000u0025",
+   "text": "amount of drift in the agent’s functionality."
+  },
+  {
+   "id": "c000u0026",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0027",
+   "text": "With increasingly greater autonomy in AI systems in recent"
+  },
+  {
+   "id": "c000u0028",
+   "text": "years, a major problem still persists and has largely been"
+  },
+  {
+   "id": "c000u0029",
+   "text": "overlooked: how do we accurately predict the behavior of a"
+  },
+  {
+   "id": "c000u0030",
+   "text": "black-box AI agent that is evolving and adapting to changes"
+  },
+  {
+   "id": "c000u0031",
+   "text": "in the environment it is operating in? And how do we ensure"
+  },
+  {
+   "id": "c000u0032",
+   "text": "its reliable and safe usage? Numerous factors could cause"
+  },
+  {
+   "id": "c000u0033",
+   "text": "unpredictable changes in agent behaviors: sensors and actu-"
+  },
+  {
+   "id": "c000u0034",
+   "text": "ators may fail due to physical damage, the agent may adapt"
+  },
+  {
+   "id": "c000u0035",
+   "text": "to a dynamic environment, users may change deployment"
+  },
+  {
+   "id": "c000u0036",
+   "text": "and use-case scenarios, etc. Most prior work on the topic"
+  },
+  {
+   "id": "c000u0037",
+   "text": "presumes that the functionalities and the capabilities of AI"
+  },
+  {
+   "id": "c000u0038",
+   "text": "agents are static, while some works start with a tabula-rasa"
+  },
+  {
+   "id": "c000u0039",
+   "text": "and learn the entire model from scratch. However, in many"
+  },
+  {
+   "id": "c000u0040",
+   "text": "real-world scenarios, the agent model is transient and only"
+  },
+  {
+   "id": "c000u0041",
+   "text": "parts of its functionality change at a time."
+  },
+  {
+   "id": "c000u0042",
+   "text": "Bryce, Benton, and Boldt (2016) address a related prob-"
+  },
+  {
+   "id": "c000u0043",
+   "text": "lem where the system learns the updated mental model of a"
+  },
+  {
+   "id": "c000u0044",
+   "text": "user using particle filtering given prior knowledge about the"
+  },
+  {
+   "id": "c000u0045",
+   "text": "user’s mental model. However, they assume that the entity"
+  },
+  {
+   "id": "c000u0046",
+   "text": "*Equal contribution. Alphabetical order."
+  },
+  {
+   "id": "c000u0047",
+   "text": "Copyright © 2022, Association for the Advancement of Artificial"
+  },
+  {
+   "id": "c000u0048",
+   "text": "Intelligence (www.aaai.org). All rights reserved."
+  },
+  {
+   "id": "c000u0049",
+   "text": "Agent update"
+  },
+  {
+   "id": "c000u0050",
+   "text": "Model learning from scratch"
+  },
+  {
+   "id": "c000u0051",
+   "text": "(expensive)"
+  },
+  {
+   "id": "c000u0052",
+   "text": "Initially known model of"
+  },
+  {
+   "id": "c000u0053",
+   "text": "Sparse observations"
+  },
+  {
+   "id": "c000u0054",
+   "text": "(collected once) Query Response"
+  },
+  {
+   "id": "c000u0055",
+   "text": "Learned model of"
+  },
+  {
+   "id": "c000u0056",
+   "text": "Model learning from scratch"
+  },
+  {
+   "id": "c000u0057",
+   "text": "not needed"
+  },
+  {
+   "id": "c000u0058",
+   "text": "Differential Assessment of"
+  },
+  {
+   "id": "c000u0059",
+   "text": "AI System (DAAISy)events"
+  },
+  {
+   "id": "c000u0060",
+   "text": "XFigure 1: The Differential Assessment of AI System"
+  },
+  {
+   "id": "c000u0061",
+   "text": "(DAAISy) takes as input the initially known model of the"
+  },
+  {
+   "id": "c000u0062",
+   "text": "agent prior to model drift, available observations of the up-"
+  },
+  {
+   "id": "c000u0063",
+   "text": "dated agent’s behavior, and performs a selective dialog with"
+  },
+  {
+   "id": "c000u0064",
+   "text": "the black-box AI agent to output its updated model through"
+  },
+  {
+   "id": "c000u0065",
+   "text": "efficient model learning."
+  },
+  {
+   "id": "c000u0066",
+   "text": "being modeled can tell the learning system about flaws in"
+  },
+  {
+   "id": "c000u0067",
+   "text": "the learned model if needed. This assumption does not hold"
+  },
+  {
+   "id": "c000u0068",
+   "text": "in settings where the entity being modeled is a black-box"
+  },
+  {
+   "id": "c000u0069",
+   "text": "AI system: most such systems are either implemented using"
+  },
+  {
+   "id": "c000u0070",
+   "text": "inscrutable representations or otherwise lack the ability to"
+  },
+  {
+   "id": "c000u0071",
+   "text": "automatically generate a model of their functionality (what"
+  },
+  {
+   "id": "c000u0072",
+   "text": "they can do and when) in terms the user can understand."
+  },
+  {
+   "id": "c000u0073",
+   "text": "The problem of efficiently assessing, in human-interpretable"
+  },
+  {
+   "id": "c000u0074",
+   "text": "terms, the functionality of such a non-stationary AI system"
+  },
+  {
+   "id": "c000u0075",
+   "text": "has received little research attention."
+  },
+  {
+   "id": "c000u0076",
+   "text": "The primary contribution of this paper is an algorithm for"
+  },
+  {
+   "id": "c000u0077",
+   "text": "differential assessment of black-box AI systems (Fig. 1)."
+  },
+  {
+   "id": "c000u0078",
+   "text": "This algorithm utilizes an initially known interpretable"
+  },
+  {
+   "id": "c000u0079",
+   "text": "model of the agent as it was in the past, and a small set of"
+  },
+  {
+   "id": "c000u0080",
+   "text": "observations of agent execution. It uses these observations to"
+  },
+  {
+   "id": "c000u0081",
+   "text": "develop an incremental querying strategy that avoids the full"
+  },
+  {
+   "id": "c000u0082",
+   "text": "cost of assessment from scratch and outputs a revised model"
+  },
+  {
+   "id": "c000u0083",
+   "text": "of the agent’s new functionality. One of the challenges in"
+  },
+  {
+   "id": "c000u0084",
+   "text": "learning agent models from observational data is that reduc-"
+  },
+  {
+   "id": "c000u0085",
+   "text": "tions in agent functionality often do not correspond to spe-"
+  },
+  {
+   "id": "c000u0086",
+   "text": "cific “evidence” in behavioral observations, as the agent may"
+  },
+  {
+   "id": "c000u0087",
+   "text": "not visit states where certain useful actions are no longer ap-"
+  },
+  {
+   "id": "c000u0088",
+   "text": "plicable. Our analysis shows that if the agent can be placed"
+  },
+  {
+   "id": "c000u0089",
+   "text": "in an “optimal” planning mode, differential assessment can"
+  },
+  {
+   "id": "c000u0090",
+   "text": "indeed be used to query the agent and recover information"
+  },
+  {
+   "id": "c000u0091",
+   "text": "about reduction in functionality. This “optimal” planning"
+  },
+  {
+   "id": "c000u0092",
+   "text": "mode is not necessarily needed for learning about increase in"
+  },
+  {
+   "id": "c000u0093",
+   "text": "functionality. Empirical evaluations on a range of problems"
+  },
+  {
+   "id": "c000u0094",
+   "text": "clearly demonstrate that our method is much more efficient"
+  },
+  {
+   "id": "c000u0095",
+   "text": "than re-learning the agent’s model from scratch. They also"
+  },
+  {
+   "id": "c000u0096",
+   "text": "exhibit the desirable property that the computational cost of"
+  },
+  {
+   "id": "c000u0097",
+   "text": "differential assessment is proportional to the amount of drift"
+  },
+  {
+   "id": "c000u0098",
+   "text": "in the agent’s functionality."
+  },
+  {
+   "id": "c000u0099",
+   "text": "Running Example Consider a battery-powered rover with"
+  },
+  {
+   "id": "c000u0100",
+   "text": "limited storage capacity that collects soil samples and takes"
+  },
+  {
+   "id": "c000u0101",
+   "text": "pictures. Assume that its planning model is similar to IPC"
+  },
+  {
+   "id": "c000u0102",
+   "text": "domain Rovers (Long and Fox 2003). It has an action that"
+  },
+  {
+   "id": "c000u0103",
+   "text": "collects a rock sample at a waypoint and stores it in a stor-"
+  },
+  {
+   "id": "c000u0104",
+   "text": "age iff it has at least half of the battery capacity remaining."
+  },
+  {
+   "id": "c000u0105",
+   "text": "Suppose there was an update to the rover’s system and as"
+  },
+  {
+   "id": "c000u0106",
+   "text": "a result of this update, the rover can now collect the rock"
+  },
+  {
+   "id": "c000u0107",
+   "text": "sample only when its battery is full, as opposed to at least"
+  },
+  {
+   "id": "c000u0108",
+   "text": "half-charged battery that it needed before. Mission planners"
+  },
+  {
+   "id": "c000u0109",
+   "text": "familiar with the earlier system and unaware about the ex-"
+  },
+  {
+   "id": "c000u0110",
+   "text": "act updates in the functionality of the rover would struggle"
+  },
+  {
+   "id": "c000u0111",
+   "text": "to collect sufficient samples. This could jeopardise multiple"
+  },
+  {
+   "id": "c000u0112",
+   "text": "missions if it is not detected in time."
+  },
+  {
+   "id": "c000u0113",
+   "text": "This example illustrates how our system could be of value"
+  },
+  {
+   "id": "c000u0114",
+   "text": "by differentially detecting such a drift in the functionality of"
+  },
+  {
+   "id": "c000u0115",
+   "text": "a black-box AI system and deriving its true functionality."
+  },
+  {
+   "id": "c000u0116",
+   "text": "The rest of this paper is organized as follows: The next"
+  },
+  {
+   "id": "c000u0117",
+   "text": "section presents background terminology. This is followed"
+  },
+  {
+   "id": "c000u0118",
+   "text": "by a formalization of the differential model assessment prob-"
+  },
+  {
+   "id": "c000u0119",
+   "text": "lem in Section 3. Section 4 presents our approach for differ-"
+  },
+  {
+   "id": "c000u0120",
+   "text": "ential assessment by first identifying aspects of the agent’s"
+  },
+  {
+   "id": "c000u0121",
+   "text": "functionality that may be affected (Section 4.1) followed by"
+  },
+  {
+   "id": "c000u0122",
+   "text": "the process for selectively querying the agent using a primi-"
+  },
+  {
+   "id": "c000u0123",
+   "text": "tive set of queries. We present empirical evaluation of the ef-"
+  },
+  {
+   "id": "c000u0124",
+   "text": "ficiency of our approach on randomly generated benchmark"
+  },
+  {
+   "id": "c000u0125",
+   "text": "planning domains in Section 5. Finally, we discuss relevant"
+  },
+  {
+   "id": "c000u0126",
+   "text": "related work in Section 6 and conclude in Section 7."
+  },
+  {
+   "id": "c000u0127",
+   "text": "2 Preliminaries"
+  },
+  {
+   "id": "c000u0128",
+   "text": "We consider models that express an agent’s functionalities in"
+  },
+  {
+   "id": "c000u0129",
+   "text": "the form of STRIPS-like planning models (Fikes and Nils-"
+  },
+  {
+   "id": "c000u0130",
+   "text": "son 1971; McDermott et al. 1998; Fox and Long 2003) as"
+  },
+  {
+   "id": "c000u0131",
+   "text": "defined below."
+  },
+  {
+   "id": "c000u0132",
+   "text": "Definition 1. A planning domain model is a tuple M="
+  },
+  {
+   "id": "c000u0133",
+   "text": "⟨P, A⟩, where P={pr1"
+  },
+  {
+   "id": "c000u0134",
+   "text": "1, . . . , prnn}is a finite set of predi-"
+  },
+  {
+   "id": "c000u0135",
+   "text": "cates with arities ri,i∈[1, n]; andA={a1, . . . , a k}is a fi-"
+  },
+  {
+   "id": "c000u0136",
+   "text": "nite set of parameterized relational actions. Each action ai∈"
+  },
+  {
+   "id": "c000u0137",
+   "text": "Ais represented as a tuple ⟨header (ai),pre(ai),eff(ai)⟩,"
+  },
+  {
+   "id": "c000u0138",
+   "text": "where header (ai)represents the action header consisting"
+  },
+  {
+   "id": "c000u0139",
+   "text": "of the name and parameters for the action ai,pre(ai)rep-"
+  },
+  {
+   "id": "c000u0140",
+   "text": "resents the conjunction of positive or negative literals that"
+  },
+  {
+   "id": "c000u0141",
+   "text": "must be true in a state where the action aiis applicable, and"
+  },
+  {
+   "id": "c000u0142",
+   "text": "eff(ai)is the conjunction of positive or negative literals that"
+  },
+  {
+   "id": "c000u0143",
+   "text": "become true as a result of execution of the action ai."
+  },
+  {
+   "id": "c000u0144",
+   "text": "In the rest of the paper, we use the term “model” to refer"
+  },
+  {
+   "id": "c000u0145",
+   "text": "to planning domain models and use closed-world assump-tion as used in the Planning Domain Definition Language"
+  },
+  {
+   "id": "c000u0146",
+   "text": "(PDDL) (McDermott et al. 1998). Given a model Mand a"
+  },
+  {
+   "id": "c000u0147",
+   "text": "set of objects O, letSM,O be the space of all states defined"
+  },
+  {
+   "id": "c000u0148",
+   "text": "as maximally consistent sets of literals over the predicate"
+  },
+  {
+   "id": "c000u0149",
+   "text": "vocabulary of MwithOas the set of objects. We omit the"
+  }
+ ]
+}

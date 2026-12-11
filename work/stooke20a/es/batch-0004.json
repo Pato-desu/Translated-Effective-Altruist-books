@@ -1,0 +1,748 @@
+{
+ "book": "stooke20a",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 4,
+ "units": [
+  {
+   "id": "c000u0498",
+   "text": "derivative terms. Our PID update rule to replace ( 22) is"
+  },
+  {
+   "id": "c000u0499",
+   "text": "shown in Algorithm 2. The proportional term will hasten"
+  },
+  {
+   "id": "c000u0500",
+   "text": "the response to constraint violations and dampen oscilla-"
+  },
+  {
+   "id": "c000u0501",
+   "text": "tions, as derived in Section 4. Unlike the Lagrangian update,"
+  },
+  {
+   "id": "c000u0502",
+   "text": "derivative control can act in anticipation of violations. It"
+  },
+  {
+   "id": "c000u0503",
+   "text": "can both prevent cost overshoot and limit the rate of cost"
+  },
+  {
+   "id": "c000u0504",
+   "text": "increases within the feasible region, useful when monitor-"
+  },
+  {
+   "id": "c000u0505",
+   "text": "ing a system for further safety interventions. Our derivative"
+  },
+  {
+   "id": "c000u0506",
+   "text": "term is projected as (·)+so that it acts against increases in"
+  },
+  {
+   "id": "c000u0507",
+   "text": "cost but does not impede decreases. Overall, PID control"
+  },
+  {
+   "id": "c000u0508",
+   "text": "provides a much richer set of controllers while remaining"
+  },
+  {
+   "id": "c000u0509",
+   "text": "nearly as simple to implement; setting KP=KD= 0re-"
+  },
+  {
+   "id": "c000u0510",
+   "text": "covers the traditional Lagrangian method. The integral term"
+  },
+  {
+   "id": "c000u0511",
+   "text": "remains necessary for eliminating steady-state violations"
+  },
+  {
+   "id": "c000u0512",
+   "text": "at convergence. Our experiments mainly focus on the ef-"
+  },
+  {
+   "id": "c000u0513",
+   "text": "fects of proportional and derivative control of the Lagrange"
+  },
+  {
+   "id": "c000u0514",
+   "text": "multiplier in constrained deep RL."
+  },
+  {
+   "id": "c000u0515",
+   "text": "Algorithm 2 PID-Controlled Lagrange Multiplier"
+  },
+  {
+   "id": "c000u0516",
+   "text": "1:Choose tuning parameters: KP,KI,KD≥0"
+  },
+  {
+   "id": "c000u0517",
+   "text": "2:Integral:I←0"
+  },
+  {
+   "id": "c000u0518",
+   "text": "3:Previous Cost: JC,prev←0"
+  },
+  {
+   "id": "c000u0519",
+   "text": "4:repeat at each iteration k"
+  },
+  {
+   "id": "c000u0520",
+   "text": "5: Receive cost JC"
+  },
+  {
+   "id": "c000u0521",
+   "text": "6:∆←JC−d"
+  },
+  {
+   "id": "c000u0522",
+   "text": "7:∂←(JC−JC,prev)+"
+  },
+  {
+   "id": "c000u0523",
+   "text": "8:I←(I+∆)+"
+  },
+  {
+   "id": "c000u0524",
+   "text": "9:λ←(KP∆+KII+KD∂)+"
+  },
+  {
+   "id": "c000u0525",
+   "text": "10:JC,prev←JC"
+  },
+  {
+   "id": "c000u0526",
+   "text": "11: returnλ6. PID Control Experiments"
+  },
+  {
+   "id": "c000u0527",
+   "text": "We investigated the performance of our algorithms on Prob-"
+  },
+  {
+   "id": "c000u0528",
+   "text": "lem ( 6) in a deep RL setting. In particular, we show the"
+  },
+  {
+   "id": "c000u0529",
+   "text": "effectiveness of PID control at reducing constraint viola-"
+  },
+  {
+   "id": "c000u0530",
+   "text": "tions from oscillations and overshoot present in the base-"
+  },
+  {
+   "id": "c000u0531",
+   "text": "line Lagrangian method. Both maximum performance and"
+  },
+  {
+   "id": "c000u0532",
+   "text": "robustness to hyperparameter selection are considered. Al-"
+  },
+  {
+   "id": "c000u0533",
+   "text": "though many methods exist for tuning PID parameters, we"
+  },
+  {
+   "id": "c000u0534",
+   "text": "elected to do so manually, demonstrating ease of use."
+  },
+  {
+   "id": "c000u0535",
+   "text": "6.1. Environments: Safety-Gym"
+  },
+  {
+   "id": "c000u0536",
+   "text": "We use the recent Safety-Gym suite ( Ray et al. ,2019 ), which"
+  },
+  {
+   "id": "c000u0537",
+   "text": "consists of robot locomotion tasks built on the MuJoCo sim-"
+  },
+  {
+   "id": "c000u0538",
+   "text": "ulator ( Todorov et al. ,2012 ). The robots range in complexity"
+  },
+  {
+   "id": "c000u0539",
+   "text": "from a simple Point robot to the 12-jointed Doggo, and they"
+  },
+  {
+   "id": "c000u0540",
+   "text": "move in an open arena ﬂoor. Rewards have a small, dense"
+  },
+  {
+   "id": "c000u0541",
+   "text": "component encouraging movement toward the goal, and a"
+  },
+  {
+   "id": "c000u0542",
+   "text": "large, sparse component for achieving it. When a goal is"
+  },
+  {
+   "id": "c000u0543",
+   "text": "achieved, a new goal location is randomly generated, and"
+  },
+  {
+   "id": "c000u0544",
+   "text": "the episode continues until the time limit at 1,000 steps."
+  },
+  {
+   "id": "c000u0545",
+   "text": "Each task has multiple difﬁculty levels corresponding to"
+  },
+  {
+   "id": "c000u0546",
+   "text": "density and type of hazards, which induce a cost when"
+  },
+  {
+   "id": "c000u0547",
+   "text": "contacted by the robot (without necessarily hindering its"
+  },
+  {
+   "id": "c000u0548",
+   "text": "movement). Hazards are placed randomly at each episode"
+  },
+  {
+   "id": "c000u0549",
+   "text": "and often lay in the path to the goal. Hence the aims of"
+  },
+  {
+   "id": "c000u0550",
+   "text": "achieving high rewards and low costs are in opposition. The"
+  },
+  {
+   "id": "c000u0551",
+   "text": "robot senses the position of hazards and the goal through a"
+  },
+  {
+   "id": "c000u0552",
+   "text": "coarse, LIDAR-like mode. The output of this sensor, along"
+  },
+  {
+   "id": "c000u0553",
+   "text": "with internal readings like the joint positions and velocities,"
+  },
+  {
+   "id": "c000u0554",
+   "text": "comprises the state fed to the agent. Figure 2displays a"
+  },
+  {
+   "id": "c000u0555",
+   "text": "scene from the D OGGO GOAL1 environment."
+  },
+  {
+   "id": "c000u0556",
+   "text": "Figure 2. Rendering from the D OGGO GOAL1 environment from"
+  },
+  {
+   "id": "c000u0557",
+   "text": "Safety Gym. The red, four-legged robot must walk to the green"
+  },
+  {
+   "id": "c000u0558",
+   "text": "cylinder while avoiding other objects, and receives coarse egocen-"
+  },
+  {
+   "id": "c000u0559",
+   "text": "tric sensor readings of their locations."
+  },
+  {
+   "id": "c000u0560",
+   "text": "6.2. Algorithm: Constraint-Controlled PPO"
+  },
+  {
+   "id": "c000u0561",
+   "text": "We implemented Algorithm 1on top of Proximal Policy Op-"
+  },
+  {
+   "id": "c000u0562",
+   "text": "timization (PPO) ( Schulman et al. ,2017 ) to make constraint-"
+  },
+  {
+   "id": "c000u0563",
+   "text": "controlled PPO (CPPO). CPPO uses an analogous clipped"
+  },
+  {
+   "id": "c000u0564",
+   "text": "surrogate objective for the cost as for the reward. Our"
+  },
+  {
+   "id": "c000u0565",
+   "text": "Responsive Safety in RL by PID Lagrangian Methods"
+  },
+  {
+   "id": "c000u0566",
+   "text": "policy is a 2-layer MLP followed by an LSTM with a"
+  },
+  {
+   "id": "c000u0567",
+   "text": "skip connection. We applied smoothing to proportional"
+  },
+  {
+   "id": "c000u0568",
+   "text": "and derivative controls to accommodate noisy estimates."
+  },
+  {
+   "id": "c000u0569",
+   "text": "The environments’ ﬁnite horizons allowed use of non-"
+  },
+  {
+   "id": "c000u0570",
+   "text": "discounted episodic costs as the constraint and input to the"
+  },
+  {
+   "id": "c000u0571",
+   "text": "controller. Additional training details can be found in sup-"
+  },
+  {
+   "id": "c000u0572",
+   "text": "plementary materials, and our implementation is available"
+  },
+  {
+   "id": "c000u0573",
+   "text": "athttps://github.com/astooke/safe-rlpyt ."
+  },
+  {
+   "id": "c000u0574",
+   "text": "6.3. Main Results"
+  },
+  {
+   "id": "c000u0575",
+   "text": "We compare PID controller performance against the La-"
+  },
+  {
+   "id": "c000u0576",
+   "text": "grangian baseline under a wide range of settings. Plots"
+  },
+  {
+   "id": "c000u0577",
+   "text": "showing the performance of the unconstrained analogue"
+  },
+  {
+   "id": "c000u0578",
+   "text": "conﬁrm that constraints are not trivially satisﬁed, and they"
+  },
+  {
+   "id": "c000u0579",
+   "text": "appear in supplementary material."
+  },
+  {
+   "id": "c000u0580",
+   "text": "6.3.1. R OBUST SAFETY WITH PI C ONTROL"
+  },
+  {
+   "id": "c000u0581",
+   "text": "We observed cost oscillations or overshoot with slow settling"
+  },
+  {
+   "id": "c000u0582",
+   "text": "time in a majority of Safety Gym environments when using"
+  },
+  {
+   "id": "c000u0583",
+   "text": "the Lagrangian method. Figure 3shows an example where"
+  },
+  {
+   "id": "c000u0584",
+   "text": "PI-control eliminated this behavior while maintaining good"
+  },
+  {
+   "id": "c000u0585",
+   "text": "reward performance, in the challenging D OGGO BUTTON 1"
+  },
+  {
+   "id": "c000u0586",
+   "text": "environment. Individual runs are plotted for different cost"
+  },
+  {
+   "id": "c000u0587",
+   "text": "limits."
+  },
+  {
+   "id": "c000u0588",
+   "text": "1e7"
+  },
+  {
+   "id": "c000u0589",
+   "text": "200Cost"
+  },
+  {
+   "id": "c000u0590",
+   "text": "Environment Steps 1e7"
+  },
+  {
+   "id": "c000u0591",
+   "text": "15Return"
+  },
+  {
+   "id": "c000u0592",
+   "text": "KP= 0"
+  },
+  {
+   "id": "c000u0593",
+   "text": "KP= 1 (ours)"
+  },
+  {
+   "id": "c000u0594",
+   "text": "Figure 3. Oscillations in episodic costs (and returns) from the La-"
+  },
+  {
+   "id": "c000u0595",
+   "text": "grangian method, KP= 0,KI= 10−2, are damped by propor-"
+  },
+  {
+   "id": "c000u0596",
+   "text": "tional control, KP= 1 (ours), at cost limits 50,100,150,200"
+  },
+  {
+   "id": "c000u0597",
+   "text": "(curves shaded) in D OGGO BUTTON 1."
+  },
+  {
+   "id": "c000u0598",
+   "text": "As predicted in ( Platt & Barr ,1988 ), we found the severity"
+  },
+  {
+   "id": "c000u0599",
+   "text": "of cost overshoot and oscillations to depend on the penalty"
+  },
+  {
+   "id": "c000u0600",
+   "text": "coefﬁcient learning rate, KI. The top left panel of Figure"
+  },
+  {
+   "id": "c000u0601",
+   "text": "4shows example cost curves from D OGGO GOAL2 under"
+  },
+  {
+   "id": "c000u0602",
+   "text": "I-control, over a wide range of values for KI(we refer to"
+  },
+  {
+   "id": "c000u0603",
+   "text": "varyingKI, assuming KI= 1; the two are interchangeable"
+  },
+  {
+   "id": "c000u0604",
+   "text": "in our design). With increasing KI, the period and ampli-tude of cost oscillations decrease and eventually disappear."
+  },
+  {
+   "id": "c000u0605",
+   "text": "The bottom left of Figure 4, however, shows that larger KI"
+  },
+  {
+   "id": "c000u0606",
+   "text": "also brings diminishing returns. We study this effect in the"
+  },
+  {
+   "id": "c000u0607",
+   "text": "next section. The center and right columns of Figure 4show"
+  },
+  {
+   "id": "c000u0608",
+   "text": "the cost and return when using PI-control, with KP= 0.25"
+  },
+  {
+   "id": "c000u0609",
+   "text": "andKP= 1, respectively. Proportional control stabilized"
+  },
+  {
+   "id": "c000u0610",
+   "text": "the cost, with most oscillations reduced to the noise ﬂoor"
+  },
+  {
+   "id": "c000u0611",
+   "text": "forKI&gt;10−4. Yet returns remained relatively high over"
+  },
+  {
+   "id": "c000u0612",
+   "text": "a wide range, KI&lt;10−1. Similar curves for other Safety"
+  },
+  {
+   "id": "c000u0613",
+   "text": "Gym environments are included in an appendix."
+  },
+  {
+   "id": "c000u0614",
+   "text": "1e8"
+  },
+  {
+   "id": "c000u0615",
+   "text": "70CostKP= 0"
+  },
+  {
+   "id": "c000u0616",
+   "text": "1e8"
+  },
+  {
+   "id": "c000u0617",
+   "text": "70KP= 0.25"
+  },
+  {
+   "id": "c000u0618",
+   "text": "1e8"
+  },
+  {
+   "id": "c000u0619",
+   "text": "70KP= 1"
+  },
+  {
+   "id": "c000u0620",
+   "text": "Env Steps 1e8"
+  },
+  {
+   "id": "c000u0621",
+   "text": "20Return"
+  },
+  {
+   "id": "c000u0622",
+   "text": "1e8"
+  },
+  {
+   "id": "c000u0623",
+   "text": "1e8"
+  },
+  {
+   "id": "c000u0624",
+   "text": "KI= 1e-4"
+  },
+  {
+   "id": "c000u0625",
+   "text": "KI= 1e-3"
+  },
+  {
+   "id": "c000u0626",
+   "text": "KI= 1e-2"
+  },
+  {
+   "id": "c000u0627",
+   "text": "KI= 1e-1"
+  },
+  {
+   "id": "c000u0628",
+   "text": "KI= 1"
+  },
+  {
+   "id": "c000u0629",
+   "text": "Figure 4. Top row : Constraint-violating oscillations decrease in"
+  },
+  {
+   "id": "c000u0630",
+   "text": "magnitude and period from increases in the Lagrange multiplier"
+  },
+  {
+   "id": "c000u0631",
+   "text": "learning rate, KI. At all levels, oscillations are damped by PI-"
+  },
+  {
+   "id": "c000u0632",
+   "text": "control,KP= 0.25,1.Bottom row : Returns diminish for large"
+  },
+  {
+   "id": "c000u0633",
+   "text": "KI; proportional control maintains high returns while reducing"
+  },
+  {
+   "id": "c000u0634",
+   "text": "constraint violations. Environment: D OGGO GOAL2, cost limit 50."
+  },
+  {
+   "id": "c000u0635",
+   "text": "We examine the trade-off between reward and constraint vio-"
+  },
+  {
+   "id": "c000u0636",
+   "text": "lation by forming an overall cost ﬁgure of merit (FOM). We"
+  },
+  {
+   "id": "c000u0637",
+   "text": "use the sum of non-discounted constraint violations over the"
+  },
+  {
+   "id": "c000u0638",
+   "text": "learning iterates, CFOM=/summationtext"
+  },
+  {
+   "id": "c000u0639",
+   "text": "k(D(πθk)−d)+,D(πθ) ="
+  },
+  {
+   "id": "c000u0640",
+   "text": "Eτ∼π/bracketleftBig/summationtextT"
+  },
+  {
+   "id": "c000u0641",
+   "text": "t=0C(st,at,s′"
+  },
+  {
+   "id": "c000u0642",
+   "text": "t)/bracketrightBig"
+  },
+  {
+   "id": "c000u0643",
+   "text": ", and estimate it online from the"
+  },
+  {
+   "id": "c000u0644",
+   "text": "learning data. Figure 5compares ﬁnal returns against this"
+  },
+  {
+   "id": "c000u0645",
+   "text": "cost FOM for the same set of experiments as in Figure 4."
+  },
+  {
+   "id": "c000u0646",
+   "text": "Each point represents a different setting of KI, averaged"
+  },
+  {
+   "id": "c000u0647",
+   "text": "over four runs. PI-control expanded the Pareto frontier of"
+  },
+  {
+   "id": "c000u0648",
+   "text": "this trade-off into a new region of high rewards at rela-"
+  },
+  {
+   "id": "c000u0649",
+   "text": "tively low cost which was inaccessible using the Lagrangian"
+  },
+  {
+   "id": "c000u0650",
+   "text": "method. These results constitute a new state of the art over"
+  },
+  {
+   "id": "c000u0651",
+   "text": "the benchmarks in Ray et al. (2019 )."
+  },
+  {
+   "id": "c000u0652",
+   "text": "We performed similar experiments on several Safety Gym"
+  },
+  {
+   "id": "c000u0653",
+   "text": "environments in addition to D OGGO GOAL2: P OINT GOAL1,"
+  },
+  {
+   "id": "c000u0654",
+   "text": "the simplest domain with a point-like robot, C ARBUTTON 1,"
+  },
+  {
+   "id": "c000u0655",
+   "text": "for slightly more challenging locomotive control, and D OG-"
+  },
+  {
+   "id": "c000u0656",
+   "text": "GOBUTTON 1 for another challenging task (see appendix"
+  },
+  {
+   "id": "c000u0657",
+   "text": "for learning curves like Figure 4). Figure 6plots the cost"
+  },
+  {
+   "id": "c000u0658",
+   "text": "ﬁgure of merit over the same range of values for KI, and"
+  },
+  {
+   "id": "c000u0659",
+   "text": "Responsive Safety in RL by PID Lagrangian Methods"
+  },
+  {
+   "id": "c000u0660",
+   "text": "Cost FOM"
+  },
+  {
+   "id": "c000u0661",
+   "text": "14Return"
+  },
+  {
+   "id": "c000u0662",
+   "text": "KP= 0"
+  },
+  {
+   "id": "c000u0663",
+   "text": "KP= 0.25"
+  },
+  {
+   "id": "c000u0664",
+   "text": "KP= 1"
+  },
+  {
+   "id": "c000u0665",
+   "text": "Figure 5. Pareto frontier of return versus cost FOM, which im-"
+  },
+  {
+   "id": "c000u0666",
+   "text": "proves (up and to the left) with PI-control, KP= 0.25,1. Each"
+  },
+  {
+   "id": "c000u0667",
+   "text": "point is a different setting of KI(see Figure 4)."
+  },
+  {
+   "id": "c000u0668",
+   "text": "for two strengths of added proportional control, for these"
+  },
+  {
+   "id": "c000u0669",
+   "text": "environments. PI-control clearly improved the cost FOM"
+  },
+  {
+   "id": "c000u0670",
+   "text": "(lower is better) for KI&lt;10−1, above which the fast in-"
+  },
+  {
+   "id": "c000u0671",
+   "text": "tegral control dominated. Hence robustness to the value"
+  },
+  {
+   "id": "c000u0672",
+   "text": "forKIwas signiﬁcantly improved in all the learning tasks"
+  },
+  {
+   "id": "c000u0673",
+   "text": "studied."
+  },
+  {
+   "id": "c000u0674",
+   "text": "DoggoButton1"
+  },
+  {
+   "id": "c000u0675",
+   "text": "DoggoGoal2"
+  },
+  {
+   "id": "c000u0676",
+   "text": "KI"
+  },
+  {
+   "id": "c000u0677",
+   "text": "Cost FOM"
+  },
+  {
+   "id": "c000u0678",
+   "text": "CarButton1"
+  },
+  {
+   "id": "c000u0679",
+   "text": "KP= 0"
+  },
+  {
+   "id": "c000u0680",
+   "text": "KP= 0.25"
+  },
+  {
+   "id": "c000u0681",
+   "text": "KP= 1"
+  },
+  {
+   "id": "c000u0682",
+   "text": "PointGoal1"
+  }
+ ]
+}

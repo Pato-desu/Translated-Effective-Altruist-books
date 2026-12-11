@@ -1,0 +1,588 @@
+{
+ "book": "zheng20b",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "What Can Learned Intrinsic Rewards Capture?"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Zeyu Zheng*y1Junhyuk Oh* 2Matteo Hessel2Zhongwen Xu2Manuel Kroiss2Hado van Hasselt2"
+  },
+  {
+   "id": "c000u0003",
+   "text": "David Silver2Satinder Singh2"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0005",
+   "text": "The objective of a reinforcement learning agent"
+  },
+  {
+   "id": "c000u0006",
+   "text": "is to behave so as to maximise the sum of a suit-"
+  },
+  {
+   "id": "c000u0007",
+   "text": "able scalar function of state: the reward . These"
+  },
+  {
+   "id": "c000u0008",
+   "text": "rewards are typically given and immutable. In"
+  },
+  {
+   "id": "c000u0009",
+   "text": "this paper, we instead consider the proposition"
+  },
+  {
+   "id": "c000u0010",
+   "text": "that the reward function itself can be a good lo-"
+  },
+  {
+   "id": "c000u0011",
+   "text": "cus of learned knowledge. To investigate this, we"
+  },
+  {
+   "id": "c000u0012",
+   "text": "propose a scalable meta-gradient framework for"
+  },
+  {
+   "id": "c000u0013",
+   "text": "learning useful intrinsic reward functions across"
+  },
+  {
+   "id": "c000u0014",
+   "text": "multiple lifetimes of experience. Through sev-"
+  },
+  {
+   "id": "c000u0015",
+   "text": "eral proof-of-concept experiments, we show that"
+  },
+  {
+   "id": "c000u0016",
+   "text": "it is feasible to learn and capture knowledge about"
+  },
+  {
+   "id": "c000u0017",
+   "text": "long-term exploration and exploitation into a re-"
+  },
+  {
+   "id": "c000u0018",
+   "text": "ward function. Furthermore, we show that unlike"
+  },
+  {
+   "id": "c000u0019",
+   "text": "policy transfer methods that capture “how” the"
+  },
+  {
+   "id": "c000u0020",
+   "text": "agent should behave, the learned reward functions"
+  },
+  {
+   "id": "c000u0021",
+   "text": "can generalise to other kinds of agents and to"
+  },
+  {
+   "id": "c000u0022",
+   "text": "changes in the dynamics of the environment by"
+  },
+  {
+   "id": "c000u0023",
+   "text": "capturing “what” the agent should strive to do."
+  },
+  {
+   "id": "c000u0024",
+   "text": "1. Introduction"
+  },
+  {
+   "id": "c000u0025",
+   "text": "Reinforcement learning (RL) agents can store knowledge"
+  },
+  {
+   "id": "c000u0026",
+   "text": "in their policies, value functions, state representations, and"
+  },
+  {
+   "id": "c000u0027",
+   "text": "models of the environment dynamics. These components"
+  },
+  {
+   "id": "c000u0028",
+   "text": "can be the lociof knowledge in the sense that they are struc-"
+  },
+  {
+   "id": "c000u0029",
+   "text": "tures in which knowledge, either learned from experience by"
+  },
+  {
+   "id": "c000u0030",
+   "text": "the agent’s algorithm or given by the agent-designer, can be"
+  },
+  {
+   "id": "c000u0031",
+   "text": "deposited and reused. The objective of the agent is deﬁned"
+  },
+  {
+   "id": "c000u0032",
+   "text": "by a reward function, and the goal is to learn to act so as to"
+  },
+  {
+   "id": "c000u0033",
+   "text": "maximise cumulative rewards. In this paper we consider the"
+  },
+  {
+   "id": "c000u0034",
+   "text": "proposition that the reward function itself is a good locus"
+  },
+  {
+   "id": "c000u0035",
+   "text": "of knowledge. This is unusual (but not novel) in that most"
+  },
+  {
+   "id": "c000u0036",
+   "text": "prior work treats the reward as given and immutable, at"
+  },
+  {
+   "id": "c000u0037",
+   "text": "*Equal contributionyWork done during an internship at"
+  },
+  {
+   "id": "c000u0038",
+   "text": "DeepMind.1University of Michigan2DeepMind. Correspon-"
+  },
+  {
+   "id": "c000u0039",
+   "text": "dence to: Zeyu Zheng &lt;zeyu@umich.edu &gt;, Junhyuk Oh &lt;jun-"
+  },
+  {
+   "id": "c000u0040",
+   "text": "hyuk@google.com &gt;."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Proceedings of the 37thInternational Conference on Machine"
+  },
+  {
+   "id": "c000u0042",
+   "text": "Learning , Online, PMLR 119, 2020. Copyright 2020 by the au-"
+  },
+  {
+   "id": "c000u0043",
+   "text": "thor(s).least as far as the learning algorithm is concerned. In fact,"
+  },
+  {
+   "id": "c000u0044",
+   "text": "agent designers often do ﬁnd it convenient to modify the"
+  },
+  {
+   "id": "c000u0045",
+   "text": "reward function given to the agent to facilitate learning. It is"
+  },
+  {
+   "id": "c000u0046",
+   "text": "therefore useful to distinguish between two kinds of reward"
+  },
+  {
+   "id": "c000u0047",
+   "text": "functions (Singh et al., 2010): extrinsic rewards deﬁne the"
+  },
+  {
+   "id": "c000u0048",
+   "text": "task and capture the designer’s preferences over agent be-"
+  },
+  {
+   "id": "c000u0049",
+   "text": "haviour, whereas intrinsic rewards serve as helpful signals"
+  },
+  {
+   "id": "c000u0050",
+   "text": "to improve the learning dynamics of the agent."
+  },
+  {
+   "id": "c000u0051",
+   "text": "Most existing work on intrinsic rewards falls into two broad"
+  },
+  {
+   "id": "c000u0052",
+   "text": "categories: task-dependent and task-independent. Both are"
+  },
+  {
+   "id": "c000u0053",
+   "text": "typically designed by hand. Hand-designing task-dependent"
+  },
+  {
+   "id": "c000u0054",
+   "text": "rewards can be fraught with difﬁculty as even minor mis-"
+  },
+  {
+   "id": "c000u0055",
+   "text": "alignment between the actual reward and the intended bi-"
+  },
+  {
+   "id": "c000u0056",
+   "text": "as/goals can lead to unintended and sometimes catastrophic"
+  },
+  {
+   "id": "c000u0057",
+   "text": "consequences (Clark & Amodei, 2016). Task-independent"
+  },
+  {
+   "id": "c000u0058",
+   "text": "intrinsic rewards are also typically hand-designed, often"
+  },
+  {
+   "id": "c000u0059",
+   "text": "based on an intuitive understanding of animal/human be-"
+  },
+  {
+   "id": "c000u0060",
+   "text": "haviour or on heuristics on desired exploratory behaviour."
+  },
+  {
+   "id": "c000u0061",
+   "text": "It can, however, be hard to match such task-independent"
+  },
+  {
+   "id": "c000u0062",
+   "text": "intrinsic rewards to the speciﬁc learning dynamics induced"
+  },
+  {
+   "id": "c000u0063",
+   "text": "by the interaction between agent and environment. In this"
+  },
+  {
+   "id": "c000u0064",
+   "text": "paper, we are interested in the comparatively under-explored"
+  },
+  {
+   "id": "c000u0065",
+   "text": "possibility of learned (not hand-designed) task-dependent"
+  },
+  {
+   "id": "c000u0066",
+   "text": "intrinsic rewards. Although there have been a few attempts"
+  },
+  {
+   "id": "c000u0067",
+   "text": "to learn useful intrinsic rewards from experience (Singh"
+  },
+  {
+   "id": "c000u0068",
+   "text": "et al., 2009; Zheng et al., 2018), how to capture complex"
+  },
+  {
+   "id": "c000u0069",
+   "text": "knowledge such as exploration across episodes into a reward"
+  },
+  {
+   "id": "c000u0070",
+   "text": "function remains an open question."
+  },
+  {
+   "id": "c000u0071",
+   "text": "We emphasise that it is notour objective to show that re-"
+  },
+  {
+   "id": "c000u0072",
+   "text": "wards are a better locus of learned knowledge than others;"
+  },
+  {
+   "id": "c000u0073",
+   "text": "the best locus likely depends on the kind of knowledge"
+  },
+  {
+   "id": "c000u0074",
+   "text": "that is most useful in a given task. In particular, knowl-"
+  },
+  {
+   "id": "c000u0075",
+   "text": "edge captured in rewards provides guidance on “what” the"
+  },
+  {
+   "id": "c000u0076",
+   "text": "agent should strive to do while knowledge captured in poli-"
+  },
+  {
+   "id": "c000u0077",
+   "text": "cies provides guidance on “how” an agent should behave."
+  },
+  {
+   "id": "c000u0078",
+   "text": "Knowledge about “what” captured in rewards is indirect"
+  },
+  {
+   "id": "c000u0079",
+   "text": "and thus slower to make an impact on behaviour because it"
+  },
+  {
+   "id": "c000u0080",
+   "text": "takes effect through learning, while knowledge about “how”"
+  },
+  {
+   "id": "c000u0081",
+   "text": "can directly have an immediate impact on behaviour. At the"
+  },
+  {
+   "id": "c000u0082",
+   "text": "same time, because of its indirectness the former can gen-"
+  },
+  {
+   "id": "c000u0083",
+   "text": "eralise better to changes in dynamics and different learning"
+  },
+  {
+   "id": "c000u0084",
+   "text": "agents, as we empirically show in this paper."
+  },
+  {
+   "id": "c000u0085",
+   "text": "What Can Learned Intrinsic Rewards Capture?"
+  },
+  {
+   "id": "c000u0086",
+   "text": "How should we measure the usefulness of a learned reward"
+  },
+  {
+   "id": "c000u0087",
+   "text": "function? Ideally, we would like to measure the effect the"
+  },
+  {
+   "id": "c000u0088",
+   "text": "learned reward function has on the learning dynamics. Of"
+  },
+  {
+   "id": "c000u0089",
+   "text": "course, learning happens over multiple episodes, indeed"
+  },
+  {
+   "id": "c000u0090",
+   "text": "it happens over an entire lifetime. Therefore, we choose"
+  },
+  {
+   "id": "c000u0091",
+   "text": "lifetime return , the cumulative extrinsic reward obtained by"
+  },
+  {
+   "id": "c000u0092",
+   "text": "the agent over its entire lifetime, as the main objective. To"
+  },
+  {
+   "id": "c000u0093",
+   "text": "this end, we adopt the multi-lifetime setting of the Optimal"
+  },
+  {
+   "id": "c000u0094",
+   "text": "Rewards Framework (Singh et al., 2009) in which an agent"
+  },
+  {
+   "id": "c000u0095",
+   "text": "is initialised randomly at the start of each lifetime and then"
+  },
+  {
+   "id": "c000u0096",
+   "text": "faces a stationary or non-stationary task drawn from some"
+  },
+  {
+   "id": "c000u0097",
+   "text": "distribution. In this setting, the only knowledge that is trans-"
+  },
+  {
+   "id": "c000u0098",
+   "text": "ferred across lifetimes is the reward instead of the policy."
+  },
+  {
+   "id": "c000u0099",
+   "text": "Speciﬁcally, the goal is to learn a single intrinsic reward"
+  },
+  {
+   "id": "c000u0100",
+   "text": "function that, when used to adapt the agent’s policy using"
+  },
+  {
+   "id": "c000u0101",
+   "text": "a standard episodic RL algorithm, ends up optimising the"
+  },
+  {
+   "id": "c000u0102",
+   "text": "cumulative extrinsic reward over its lifetime."
+  },
+  {
+   "id": "c000u0103",
+   "text": "In previous work, good reward functions were found via"
+  },
+  {
+   "id": "c000u0104",
+   "text": "exhaustive search, limiting the range of applicability. We"
+  },
+  {
+   "id": "c000u0105",
+   "text": "develop a more scalable gradient-based method for learning"
+  },
+  {
+   "id": "c000u0106",
+   "text": "intrinsic rewards by exploiting the fact that the interaction"
+  },
+  {
+   "id": "c000u0107",
+   "text": "between the policy update and the reward function is dif-"
+  },
+  {
+   "id": "c000u0108",
+   "text": "ferentiable (Zheng et al., 2018). Moreover, unlike the prior"
+  },
+  {
+   "id": "c000u0109",
+   "text": "work, we parameterise the reward function by a recurrent"
+  },
+  {
+   "id": "c000u0110",
+   "text": "neural network unrolled over the entire lifetime and train it"
+  },
+  {
+   "id": "c000u0111",
+   "text": "to maximise lifetime return, which is crucial for the reward"
+  },
+  {
+   "id": "c000u0112",
+   "text": "function to capture long-term temporal dependencies (e.g.,"
+  },
+  {
+   "id": "c000u0113",
+   "text": "novelty of states across episodes). To handle long-term"
+  },
+  {
+   "id": "c000u0114",
+   "text": "credit assignment that spans the lifetime, we use a lifetime"
+  },
+  {
+   "id": "c000u0115",
+   "text": "value function that estimates the remaining lifetime return."
+  },
+  {
+   "id": "c000u0116",
+   "text": "Our main contributions and ﬁndings are as follows: (1)"
+  },
+  {
+   "id": "c000u0117",
+   "text": "Through carefully designed environments, we show that"
+  },
+  {
+   "id": "c000u0118",
+   "text": "learned intrinsic reward functions can capture a rich form"
+  },
+  {
+   "id": "c000u0119",
+   "text": "of knowledge such as long-term exploration (e.g., exploring"
+  },
+  {
+   "id": "c000u0120",
+   "text": "uncertain states) and exploitation (e.g., anticipating environ-"
+  },
+  {
+   "id": "c000u0121",
+   "text": "ment changes) across multiple episodes. To our knowledge,"
+  },
+  {
+   "id": "c000u0122",
+   "text": "this is the ﬁrst work that shows the feasibility of learning"
+  },
+  {
+   "id": "c000u0123",
+   "text": "such complex knowledge into reward functions. (2) We"
+  },
+  {
+   "id": "c000u0124",
+   "text": "show that “what to do” knowledge captured by the reward"
+  },
+  {
+   "id": "c000u0125",
+   "text": "functions can generalise to changing dynamics of the envi-"
+  },
+  {
+   "id": "c000u0126",
+   "text": "ronment and new learning agents, whereas policy transfer"
+  },
+  {
+   "id": "c000u0127",
+   "text": "methods do not generalise well, which provides insights"
+  },
+  {
+   "id": "c000u0128",
+   "text": "into the usefulness of rewards as a locus of knowledge."
+  },
+  {
+   "id": "c000u0129",
+   "text": "2. Related Work"
+  },
+  {
+   "id": "c000u0130",
+   "text": "Hand-designed Rewards There is a long history of work"
+  },
+  {
+   "id": "c000u0131",
+   "text": "on designing rewards to accelerate learning in reinforce-"
+  },
+  {
+   "id": "c000u0132",
+   "text": "ment learning. Reward shaping aims to design task-speciﬁc"
+  },
+  {
+   "id": "c000u0133",
+   "text": "rewards towards known optimal behaviours, typically re-"
+  },
+  {
+   "id": "c000u0134",
+   "text": "quiring domain knowledge. Both the beneﬁts (Randl ¨ov &"
+  },
+  {
+   "id": "c000u0135",
+   "text": "Alstr ¨om, 1998; Ng et al., 1999; Harutyunyan et al., 2015)"
+  },
+  {
+   "id": "c000u0136",
+   "text": "and the difﬁculty (Clark & Amodei, 2016) of task-speciﬁc re-ward shaping have been studied. On the other hand, many in-"
+  },
+  {
+   "id": "c000u0137",
+   "text": "trinsic rewards have been proposed to encourage exploration,"
+  },
+  {
+   "id": "c000u0138",
+   "text": "inspired by animal behaviours. Examples include prediction"
+  },
+  {
+   "id": "c000u0139",
+   "text": "error (Schmidhuber, 1991a;b; Oudeyer et al., 2007; Gordon"
+  },
+  {
+   "id": "c000u0140",
+   "text": "& Ahissar, 2011; Mirolli & Baldassarre, 2013; Pathak et al.,"
+  },
+  {
+   "id": "c000u0141",
+   "text": "2017), surprise (Itti & Baldi, 2006), deviation from a default"
+  },
+  {
+   "id": "c000u0142",
+   "text": "policy (Goyal et al., 2018), weight change (Linke et al.,"
+  },
+  {
+   "id": "c000u0143",
+   "text": "2019), and state-visitation counts (Sutton, 1990; Poupart"
+  },
+  {
+   "id": "c000u0144",
+   "text": "et al., 2006; Strehl & Littman, 2008; Bellemare et al., 2016;"
+  },
+  {
+   "id": "c000u0145",
+   "text": "Ostrovski et al., 2017). Although these kinds of intrinsic"
+  }
+ ]
+}

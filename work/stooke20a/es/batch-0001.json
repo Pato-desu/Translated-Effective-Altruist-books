@@ -1,0 +1,640 @@
+{
+ "book": "stooke20a",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Responsive Safety in Reinforcement Learning by PID Lagrangian Methods"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Adam Stooke1 2Joshua Achiam1 2Pieter Abbeel1"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Lagrangian methods are widely used algorithms"
+  },
+  {
+   "id": "c000u0005",
+   "text": "for constrained optimization problems, but their"
+  },
+  {
+   "id": "c000u0006",
+   "text": "learning dynamics exhibit oscillations and over-"
+  },
+  {
+   "id": "c000u0007",
+   "text": "shoot which, when applied to safe reinforcement"
+  },
+  {
+   "id": "c000u0008",
+   "text": "learning, leads to constraint-violating behavior"
+  },
+  {
+   "id": "c000u0009",
+   "text": "during agent training. We address this shortcom-"
+  },
+  {
+   "id": "c000u0010",
+   "text": "ing by proposing a novel Lagrange multiplier up-"
+  },
+  {
+   "id": "c000u0011",
+   "text": "date method that utilizes derivatives of the con-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "straint function. We take a controls perspective,"
+  },
+  {
+   "id": "c000u0013",
+   "text": "wherein the traditional Lagrange multiplier up-"
+  },
+  {
+   "id": "c000u0014",
+   "text": "date behaves as integral control; our terms intro-"
+  },
+  {
+   "id": "c000u0015",
+   "text": "duce proportional andderivative control, achiev-"
+  },
+  {
+   "id": "c000u0016",
+   "text": "ing favorable learning dynamics through damp-"
+  },
+  {
+   "id": "c000u0017",
+   "text": "ing and predictive measures. We apply our PID"
+  },
+  {
+   "id": "c000u0018",
+   "text": "Lagrangian methods in deep RL, setting a new"
+  },
+  {
+   "id": "c000u0019",
+   "text": "state of the art in Safety Gym, a safe RL bench-"
+  },
+  {
+   "id": "c000u0020",
+   "text": "mark. Lastly, we introduce a new method to ease"
+  },
+  {
+   "id": "c000u0021",
+   "text": "controller tuning by providing invariance to the"
+  },
+  {
+   "id": "c000u0022",
+   "text": "relative numerical scales of reward and cost. Our"
+  },
+  {
+   "id": "c000u0023",
+   "text": "extensive experiments demonstrate improved per-"
+  },
+  {
+   "id": "c000u0024",
+   "text": "formance and hyperparameter robustness, while"
+  },
+  {
+   "id": "c000u0025",
+   "text": "our algorithms remain nearly as simple to derive"
+  },
+  {
+   "id": "c000u0026",
+   "text": "and implement as the traditional Lagrangian ap-"
+  },
+  {
+   "id": "c000u0027",
+   "text": "proach."
+  },
+  {
+   "id": "c000u0028",
+   "text": "1. Introduction"
+  },
+  {
+   "id": "c000u0029",
+   "text": "Reinforcement learning has solved sequential decision tasks"
+  },
+  {
+   "id": "c000u0030",
+   "text": "of impressive difﬁculty by maximizing reward functions"
+  },
+  {
+   "id": "c000u0031",
+   "text": "through trial and error. Recent examples using deep learn-"
+  },
+  {
+   "id": "c000u0032",
+   "text": "ing range from robotic locomotion ( Schulman et al. ,2015 ;"
+  },
+  {
+   "id": "c000u0033",
+   "text": "Gu et al. ,2016 ;Schulman et al. ,2017 ;Levine et al. ,2016 )"
+  },
+  {
+   "id": "c000u0034",
+   "text": "to sophisticated video games ( Mnih et al. ,2013 ;Schulman"
+  },
+  {
+   "id": "c000u0035",
+   "text": "et al. ,2017 ;OpenAI ,2018 ;Jaderberg et al. ,2019 ). While"
+  },
+  {
+   "id": "c000u0036",
+   "text": "errors during training in these domains come without cost,"
+  },
+  {
+   "id": "c000u0037",
+   "text": "in some learning scenarios it is important to limit the rates of"
+  },
+  {
+   "id": "c000u0038",
+   "text": "hazardous outcomes. One example would be wear and tear"
+  },
+  {
+   "id": "c000u0039",
+   "text": "1University of California, Berkeley2OpenAI. Correspondence"
+  },
+  {
+   "id": "c000u0040",
+   "text": "to: Adam Stooke &lt;adam.stooke@berkeley.edu &gt;."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Proceedings of the 37thInternational Conference on Machine"
+  },
+  {
+   "id": "c000u0042",
+   "text": "Learning , Vienna, Austria, PMLR 119, 2020. Copyright 2020 by"
+  },
+  {
+   "id": "c000u0043",
+   "text": "the author(s).on a robot’s components or its surroundings. It may not be"
+  },
+  {
+   "id": "c000u0044",
+   "text": "possible to impose such limits by prescribing constraints in"
+  },
+  {
+   "id": "c000u0045",
+   "text": "the action or state space directly; instead, hazard-avoiding"
+  },
+  {
+   "id": "c000u0046",
+   "text": "behavior must be learned. For this purpose, we use the"
+  },
+  {
+   "id": "c000u0047",
+   "text": "well-known framework of the constrained Markov decision"
+  },
+  {
+   "id": "c000u0048",
+   "text": "process (CMDP) ( Altman ,1999 ), which limits the accumu-"
+  },
+  {
+   "id": "c000u0049",
+   "text": "lation of a “cost” signal which is analogous to the reward."
+  },
+  {
+   "id": "c000u0050",
+   "text": "The optimal policy is one which maximizes the usual re-"
+  },
+  {
+   "id": "c000u0051",
+   "text": "turn while satisfying the cost constraint. In safe RL the"
+  },
+  {
+   "id": "c000u0052",
+   "text": "agent must avoid hazards not only at convergence, but also"
+  },
+  {
+   "id": "c000u0053",
+   "text": "throughout exploration and learning."
+  },
+  {
+   "id": "c000u0054",
+   "text": "Lagrangian methods are a classic approach to solving con-"
+  },
+  {
+   "id": "c000u0055",
+   "text": "strained optimization problems. For example, the equality-"
+  },
+  {
+   "id": "c000u0056",
+   "text": "constrained problem over the real vector x:"
+  },
+  {
+   "id": "c000u0057",
+   "text": "min"
+  },
+  {
+   "id": "c000u0058",
+   "text": "xf(x)s.t.g(x) = 0 (1)"
+  },
+  {
+   "id": "c000u0059",
+   "text": "is transformed into an unconstrained one by introduction"
+  },
+  {
+   "id": "c000u0060",
+   "text": "of a dual variable–the Lagrange multiplier, λ–to form the"
+  },
+  {
+   "id": "c000u0061",
+   "text": "Lagrangian:L(x,λ) =f(x)+λg(x), which is used to ﬁnd"
+  },
+  {
+   "id": "c000u0062",
+   "text": "the solution as:"
+  },
+  {
+   "id": "c000u0063",
+   "text": "(x∗,λ∗) = argmax"
+  },
+  {
+   "id": "c000u0064",
+   "text": "λmin"
+  },
+  {
+   "id": "c000u0065",
+   "text": "xL(x,λ) (2)"
+  },
+  {
+   "id": "c000u0066",
+   "text": "Gradient-based algorithms iteratively update the primal and"
+  },
+  {
+   "id": "c000u0067",
+   "text": "dual variables:"
+  },
+  {
+   "id": "c000u0068",
+   "text": "−∇xL(x,λ) =−∇xf(x)−λ∇xg(x) (3)"
+  },
+  {
+   "id": "c000u0069",
+   "text": "∇λL(x,λ) =g(x) (4)"
+  },
+  {
+   "id": "c000u0070",
+   "text": "so thatλacts as a learned penalty coefﬁcient in the objective,"
+  },
+  {
+   "id": "c000u0071",
+   "text": "leading eventually to a constraint-satisfying solution (see"
+  },
+  {
+   "id": "c000u0072",
+   "text": "e.g.Bertsekas (2014 )). The Lagrangian multiplier method"
+  },
+  {
+   "id": "c000u0073",
+   "text": "is readily adapted to the constrained RL setting ( Altman ,"
+  },
+  {
+   "id": "c000u0074",
+   "text": "1998 ;Geibel & Wysotzki ,2011 ) and has become a popular"
+  },
+  {
+   "id": "c000u0075",
+   "text": "baseline in deep RL ( Achiam et al. ,2017 ;Chow et al. ,2019 )"
+  },
+  {
+   "id": "c000u0076",
+   "text": "for its simplicity and effectiveness."
+  },
+  {
+   "id": "c000u0077",
+   "text": "Although they have been shown to converge to optimal,"
+  },
+  {
+   "id": "c000u0078",
+   "text": "constraint-satisfying policies ( Tessler et al. ,2018 ;Paternain"
+  },
+  {
+   "id": "c000u0079",
+   "text": "et al. ,2019 ), a shortcoming of gradient Lagrangian methods"
+  },
+  {
+   "id": "c000u0080",
+   "text": "for safe RL is that intermediate iterates often violate con-"
+  },
+  {
+   "id": "c000u0081",
+   "text": "straints. Cost overshoot and oscillations are in fact inherent"
+  },
+  {
+   "id": "c000u0082",
+   "text": "to the learning dynamics ( Platt & Barr ,1988 ;Wah et al. ,"
+  },
+  {
+   "id": "c000u0083",
+   "text": "2000 ), and we witnessed numerous problematic cases in our"
+  },
+  {
+   "id": "c000u0084",
+   "text": "own experiments. Figure 1(left) shows an example from a"
+  },
+  {
+   "id": "c000u0085",
+   "text": "Responsive Safety in RL by PID Lagrangian Methods"
+  },
+  {
+   "id": "c000u0086",
+   "text": "deep RL setting, where the cost and multiplier values oscil-"
+  },
+  {
+   "id": "c000u0087",
+   "text": "lated throughout training. Our key insight in relation to this"
+  },
+  {
+   "id": "c000u0088",
+   "text": "deﬁciency is that the traditional Lagrange multiplier update"
+  },
+  {
+   "id": "c000u0089",
+   "text": "in (4) amounts to integral control on the constraint. The"
+  },
+  {
+   "id": "c000u0090",
+   "text": "90-degree phase shift between the curves is characteristic"
+  },
+  {
+   "id": "c000u0091",
+   "text": "of ill-tuned integral controllers."
+  },
+  {
+   "id": "c000u0092",
+   "text": "Our contribution is to expand the scope of possible Lagrange"
+  },
+  {
+   "id": "c000u0093",
+   "text": "multiplier update rules beyond ( 4), by interpreting the over-"
+  },
+  {
+   "id": "c000u0094",
+   "text": "all learning algorithm as a dynamical system. Speciﬁcally,"
+  },
+  {
+   "id": "c000u0095",
+   "text": "we employ the next simplest mechanisms, proportional and"
+  },
+  {
+   "id": "c000u0096",
+   "text": "derivative control, to λ, by adding terms corresponding to"
+  },
+  {
+   "id": "c000u0097",
+   "text": "derivatives of the constraint function into ( 4) (derivatives"
+  },
+  {
+   "id": "c000u0098",
+   "text": "with respect to learning iteration). To our knowledge, this"
+  },
+  {
+   "id": "c000u0099",
+   "text": "is the ﬁrst time that an expanded update rule has been con-"
+  },
+  {
+   "id": "c000u0100",
+   "text": "sidered for a learned Lagrange multiplier. PID control is"
+  },
+  {
+   "id": "c000u0101",
+   "text": "an appealing enhancement, evidenced by the fact that it is"
+  },
+  {
+   "id": "c000u0102",
+   "text": "one of the most widely used and studied control techniques"
+  },
+  {
+   "id": "c000u0103",
+   "text": "(˚Astr¨om & H ¨agglund ,2006 ). The result is a more respon-"
+  },
+  {
+   "id": "c000u0104",
+   "text": "sive safety mechanism, as demonstrated in Figure 1(right ),"
+  },
+  {
+   "id": "c000u0105",
+   "text": "where the cost oscillations have been damped, dramatically"
+  },
+  {
+   "id": "c000u0106",
+   "text": "reducing violations."
+  },
+  {
+   "id": "c000u0107",
+   "text": "Agent Steps 1e7"
+  },
+  {
+   "id": "c000u0108",
+   "text": "240g(x)Δ ≈ 90∘Traditional Lagrangian"
+  },
+  {
+   "id": "c000u0109",
+   "text": "Agent Steps 1e7"
+  },
+  {
+   "id": "c000u0110",
+   "text": "240g(x)PID Lagrangian"
+  },
+  {
+   "id": "c000u0111",
+   "text": "λ"
+  },
+  {
+   "id": "c000u0112",
+   "text": "λ"
+  },
+  {
+   "id": "c000u0113",
+   "text": "Figure 1. Left: The traditional Lagrangian method exhibits oscilla-"
+  },
+  {
+   "id": "c000u0114",
+   "text": "tions with 90◦phase shift between the constraint function and the"
+  },
+  {
+   "id": "c000u0115",
+   "text": "Lagrange multiplier, characteristic of integral control. Right : PID"
+  },
+  {
+   "id": "c000u0116",
+   "text": "control on the Lagrange multiplier damps oscillations and obeys"
+  },
+  {
+   "id": "c000u0117",
+   "text": "constraints. Environment: D OGGO BUTTON 1, cost limit 200."
+  },
+  {
+   "id": "c000u0118",
+   "text": "Our contributions in this paper are outlined as follows. First,"
+  },
+  {
+   "id": "c000u0119",
+   "text": "we provide further context through related works and pre-"
+  },
+  {
+   "id": "c000u0120",
+   "text": "liminary deﬁnitions. In Section 4, we propose modiﬁed"
+  },
+  {
+   "id": "c000u0121",
+   "text": "Lagrangian multiplier methods and analyze their beneﬁts"
+  },
+  {
+   "id": "c000u0122",
+   "text": "in the learning dynamics. Next, in Section 5, we cast con-"
+  },
+  {
+   "id": "c000u0123",
+   "text": "strained RL as a dynamical system with the Lagrange multi-"
+  },
+  {
+   "id": "c000u0124",
+   "text": "plier as a control input, to which we apply PID control as"
+  },
+  {
+   "id": "c000u0125",
+   "text": "a new algorithm. In Section 6, we adapt a leading deep RL"
+  },
+  {
+   "id": "c000u0126",
+   "text": "algorithm, Proximal Policy Optimization (PPO) ( Schulman"
+  },
+  {
+   "id": "c000u0127",
+   "text": "et al. ,2017 ) with our methods and achieve state of the art"
+  },
+  {
+   "id": "c000u0128",
+   "text": "performance in the OpenAI Safety-Gym suite of environ-"
+  },
+  {
+   "id": "c000u0129",
+   "text": "ments ( Ray et al. ,2019 ). Finally, in Section 7we introduce"
+  },
+  {
+   "id": "c000u0130",
+   "text": "another novel technique that makes tuning easier by provid-"
+  },
+  {
+   "id": "c000u0131",
+   "text": "ing invariance to the relative numerical scales of rewards and"
+  },
+  {
+   "id": "c000u0132",
+   "text": "costs, and we demonstrate it in a further set of experiments."
+  },
+  {
+   "id": "c000u0133",
+   "text": "Our extensive empirical results show that our algorithms,which are intuitive and simple to implement, improve cost"
+  },
+  {
+   "id": "c000u0134",
+   "text": "performance and promote hyperparameter robustness in a"
+  },
+  {
+   "id": "c000u0135",
+   "text": "deep RL setting."
+  },
+  {
+   "id": "c000u0136",
+   "text": "2. Related Work"
+  },
+  {
+   "id": "c000u0137",
+   "text": "Constrained Deep RL. Adaptations of the Lagrange multi-"
+  },
+  {
+   "id": "c000u0138",
+   "text": "plier method to the actor-critic RL setting have been shown"
+  },
+  {
+   "id": "c000u0139",
+   "text": "to converge to the optimal, constraint-satisfying solution"
+  },
+  {
+   "id": "c000u0140",
+   "text": "under certain assumptions ( Tessler et al. ,2018 ). Conver-"
+  },
+  {
+   "id": "c000u0141",
+   "text": "gence proofs have relied upon updating the multiplier more"
+  },
+  {
+   "id": "c000u0142",
+   "text": "slowly than the policy parameters ( Tessler et al. ,2018 ;Pa-"
+  },
+  {
+   "id": "c000u0143",
+   "text": "ternain et al. ,2019 ), implying many constraint-violating"
+  },
+  {
+   "id": "c000u0144",
+   "text": "policy iterations may occur before the penalty comes into"
+  },
+  {
+   "id": "c000u0145",
+   "text": "full effect."
+  },
+  {
+   "id": "c000u0146",
+   "text": "Several recent works have aimed at improving constraint"
+  },
+  {
+   "id": "c000u0147",
+   "text": "satisfaction in RL over the Lagrangian method, but they"
+  },
+  {
+   "id": "c000u0148",
+   "text": "tend to incur added complexity. Achiam et al. (2017 ) in-"
+  },
+  {
+   "id": "c000u0149",
+   "text": "troduced Constrained Policy Optimization (CPO), a policy"
+  },
+  {
+   "id": "c000u0150",
+   "text": "search algorithm with near-constraint satisfaction guaran-"
+  },
+  {
+   "id": "c000u0151",
+   "text": "tees at every iteration, based on a new bound on the expected"
+  },
+  {
+   "id": "c000u0152",
+   "text": "returns of two nearby policies. CPO includes a projection"
+  },
+  {
+   "id": "c000u0153",
+   "text": "step on the policy parameters, which in practice requires"
+  },
+  {
+   "id": "c000u0154",
+   "text": "a time-consuming backtracking line search. Yet, simple"
+  },
+  {
+   "id": "c000u0155",
+   "text": "Lagrangian-based algorithms performed as well or better in"
+  },
+  {
+   "id": "c000u0156",
+   "text": "a recent empirical comparison in Safety Gym ( Ray et al. ,"
+  },
+  {
+   "id": "c000u0157",
+   "text": "2019 ). Approaches to safe RL based on Lyapunov func-"
+  },
+  {
+   "id": "c000u0158",
+   "text": "tions have been developed in a series of studies ( Chow et al. ,"
+  }
+ ]
+}

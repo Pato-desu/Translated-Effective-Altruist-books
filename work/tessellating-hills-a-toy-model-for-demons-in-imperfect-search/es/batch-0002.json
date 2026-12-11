@@ -1,0 +1,136 @@
+{
+ "book": "tessellating-hills-a-toy-model-for-demons-in-imperfect-search",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 2,
+ "units": [
+  {
+   "id": "c000u0018",
+   "text": "Hmm, the inherent 1d nature of the visualization kindamakes it di8cult to check for selection e0ects. I'm notconvinced that's actually what's going on here. 1725 isspecial because the ridges of the splotch function areexactly orthogonal to x0. The odds of this happeningprobably go down exponentially with dimensionality.Furthermore, with more dakka°, one sees that theoptimization rate drops dramatically after ~15000 timesteps, and may or may not do so again later. So I don'tthink this proves selection e0ects are in play. Analternative hypothesis is simply that the process getssnagged by the ﬁrst non-orthogonal ridge it encounters,without any serous selection e0ects coming into play."
+  },
+  {
+   "id": "c000u0019",
+   "text": "This is awesome, thanks!So, to check my understanding: You have set up a sort ofartiﬁcial feedback loop, where there are N overlappingpatterns of hills, and each one gets stronger the farther youtravel in a particular dimension/direction. So if one or moreof these patterns tends systematically to push the ball in thesame direction that makes it stronger, you'll get a feedbackloop. And then there is selection between patterns, in thesense that the pattern which pushes the strongest will beatthe ones that push more weakly, even if both have feedback3y"
+  },
+  {
+   "id": "c000u0020",
+   "text": "3y"
+  },
+  {
+   "id": "c000u0021",
+   "text": "3y"
+  },
+  {
+   "id": "c000u0022",
+   "text": "johnswentworth4"
+  },
+  {
+   "id": "c000u0023",
+   "text": "lifelonglearner2the ones that push more weakly, even if both have feedbackloops going.And then the argument is, even though these feedbackloops were artiﬁcial / baked in by you, in \"natural\" searchproblems there might be a similar situation... what exactly isthe reason for this? I guess my confusion is in whether toexpect real life problems to have this property wheremoving in a particular direction strengthens a particularpattern. One way I could see this happening is if thepatterns are themselves pretty smart, and are able to sensewhich directions strengthen them at any given moment. Orit could happen if, by chance, there happens to be adirection and a pattern such that the pattern systematicallypushes in that direction and the direction systematicallystrengthens that pattern. But how likely are these? I don'tknow. I guess your case is a case of the second, but it'srigged a bit, because of how you built in the systematic-strengthening e0ect.Am I following, or am I misunderstanding?"
+  },
+  {
+   "id": "c000u0024",
+   "text": "DaemonicSigil4"
+  },
+  {
+   "id": "c000u0025",
+   "text": "Beth Barnes1"
+  },
+  {
+   "id": "c000u0026",
+   "text": "Thanks, and your summary is correct. You're also rightthat this is a pretty contrived model. I don't know exactlyhow common demons are in real life, and this doesn'treally shed much light on that question. I mainly thoughtthat it was interesting to see that demon formation waspossible in a simple situation where one can understandeverything that is going on."
+  },
+  {
+   "id": "c000u0027",
+   "text": "I have the same confusion"
+  },
+  {
+   "id": "c000u0028",
+   "text": "Very nice work. The graphs in particular are quite striking.I sat down and thought for a bit about whether thatobjective function is actually a good model for the behaviorwe're interested in. Twice I thought I saw an issue, thenlooked back at the deﬁnition and realized you'd set up thefunction to avoid that issue. Solid execution; I think youhave actually constructed a demonic environment."
+  },
+  {
+   "id": "c000u0029",
+   "text": "Hi, thanks for sharing and experimentally trying out thetheory in the previous post! Super cool.3y"
+  },
+  {
+   "id": "c000u0030",
+   "text": "3y 3y"
+  },
+  {
+   "id": "c000u0031",
+   "text": "3y"
+  },
+  {
+   "id": "c000u0032",
+   "text": "DaemonicSigil2theory in the previous post! Super cool.Do you have the code for this up anywhere?I'm also a little confused by the training procedure. Are youjust instantiating a random vector and then doing GD withregards to the loss function you deﬁned? Do the chartsshow the loss averaged over many random vectors (and splotch function variants)?"
+  },
+  {
+   "id": "c000u0033",
+   "text": "DaemonicSigil2"
+  },
+  {
+   "id": "c000u0034",
+   "text": "Thanks. I initially tried putting the code in a comment onthis post, but it ended up being deleted as spam. It's nowup on github:https://github.com/DaemonicSigil/tessellating-hills It isn'tparticularly readable, for which I apologize.The initial vector has all components set to 0, and thecharts show the evolution of these components over time.This is just for a particular run, there isn't any averaging.x0 gets its own chart, since it changes much more than theother components. If you want to know how the lossvaries with time, you can just ﬂip ﬁgure 1 upside down toget a pretty good proxy, since the splotch functions are ofsecondary importance compared to the -x0 term."
+  },
+  {
+   "id": "c000u0035",
+   "text": "Oliver Habryka1"
+  },
+  {
+   "id": "c000u0036",
+   "text": "Oops, sorry for that. I restored your original comment°."
+  },
+  {
+   "id": "c000u0037",
+   "text": "Here is the code for people who want to reproduce theseresults, or just mess around:import torchimport numpy as npimport matplotlib.pyplot as pltDIMS = 16   # number of dimensions that xn hasWSUM = 5    # number of waves added together to make a splotchEPSILON = 0.0025 # rate at which xn controlls splotch strengthTRAIN_TIME = 5000 # number of iterations to train forLEARN_RATE = 0.2   # learning ratetorch.random.manual_seed(1729)# knlist and k0list are integers, so the splotch 3y"
+  },
+  {
+   "id": "c000u0038",
+   "text": "3y 3y"
+  },
+  {
+   "id": "c000u0039",
+   "text": "# knlist and k0list are integers, so the splotch functions are periodicknlist = torch.randint(-2, 3, (DIMS, WSUM, DIMS)) # wavenumbers : list (controlling dim, wave id, k component)k0list = torch.randint(-2, 3, (DIMS, WSUM))       # the x0 component of wavenumber : list (controlling dim, wave id)slist = torch.randn((DIMS, WSUM))                # sin coefficients for a particular wave : list(controlling dim, wave id)clist = torch.randn((DIMS, WSUM))                # cos coefficients for a particular wave : list (controlling dim, wave id)# initialize x0, xnx0 = torch.zeros(1, requires_grad=True)xn = torch.zeros(DIMS, requires_grad=True)# numpy arrays for plotting:x0_hist = np.zeros((TRAIN_TIME,))xn_hist = np.zeros((TRAIN_TIME, DIMS))# train:for t in range(TRAIN_TIME):    ### model:     wavesum = torch.sum(knlist*xn, dim=2) + k0list*x0    splotch_n = torch.sum(            (slist*torch.sin(wavesum)) + (clist*torch.cos(wavesum)),            dim=1)    foreground_loss = EPSILON * torch.sum(xn * splotch_n)    loss = foreground_loss - x0    ###    print(t)    loss.backward()    with torch.no_grad():        # constant step size gradient descent, with some noise thrown in        vlen = torch.sqrt(x0.grad*x0.grad + torch.sum(xn.grad*xn.grad))        x0 -= LEARN_RATE*(x0.grad/vlen + torch.randn(1)/np.sqrt(1.+DIMS))        xn -= LEARN_RATE*(xn.grad/vlen + torch.randn(DIMS)/np.sqrt(1.+DIMS))    x0.grad.zero_()    xn.grad.zero_()    x0_hist[t] = x0.detach().numpy()    xn_hist[t] = xn.detach().numpy()plt.plot(x0_hist)"
+  },
+  {
+   "id": "c000u0040",
+   "text": "Matthew \"Vaniver\" Gray1plt.plot(x0_hist)plt.xlabel('number of steps')plt.ylabel('x0')plt.show()for d in range(DIMS):    plt.plot(xn_hist[:,d])plt.xlabel('number of training steps')plt.ylabel('xn')plt.show()"
+  },
+  {
+   "id": "c000u0041",
+   "text": "Finally, this demon becomes so strong that thesearch gets stuck in a local valley and furtherprogress stops.I don't see why the gradient with respect to x0 everchanges, and so am confused about why it would ever stopincreasing in the x0 direction. Does this have to do withusing a ﬁxed step size instead of learning rate? [Edit: my current thought is that it looks like there'speriodic oscillation in the 3rd phase, which is probably animportant part of the story; the gradient is mostly abouthow to point at the center of that well, which means itorbits that center, and x0 progress grinds to a crawl becauseit's a small fraction of the overall gradient, whereas it wouldcontinue at a regular pace if it were a constant learning rateinstead, I think.]Also, did you use any regularization? [Edit: if so, thedecrease in response to x0 might actually be present in aone-dimensional version of this, suggesting it's a verydi0erent story.]"
+  },
+  {
+   "id": "c000u0042",
+   "text": "johnswentworth3"
+  },
+  {
+   "id": "c000u0043",
+   "text": "I don't see why the gradient with respect to x0ever changes, and so am confused about why itwould ever stop increasing in the x0 direction.Looks like the splotch functions are each a randommixture of sinusoids in each direction - so each splotchjwill have some variation along x0. The argument of splotchj is all of x, not just xj."
+  },
+  {
+   "id": "c000u0044",
+   "text": "Matthew \"Vaniver\" Gray1"
+  },
+  {
+   "id": "c000u0045",
+   "text": "3y"
+  },
+  {
+   "id": "c000u0046",
+   "text": "3y"
+  },
+  {
+   "id": "c000u0047",
+   "text": "3y"
+  },
+  {
+   "id": "c000u0048",
+   "text": "DaemonicSigil1"
+  },
+  {
+   "id": "c000u0049",
+   "text": "Ah, that'd do it too."
+  }
+ ]
+}

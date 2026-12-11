@@ -1,0 +1,384 @@
+{
+ "book": "2210-03109",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Real-World Robot Learning with"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Masked Visual Pre-training"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Ilija Radosavovic\u0003Tete Xiao\u0003Stephen James Pieter Abbeel Jitendra MalikyTrevor Darrelly"
+  },
+  {
+   "id": "c000u0004",
+   "text": "University of California, Berkeley"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Abstract: In this work, we explore self-supervised visual pre-training on images"
+  },
+  {
+   "id": "c000u0006",
+   "text": "from diverse, in-the-wild videos for real-world robotic tasks. Like prior work, our"
+  },
+  {
+   "id": "c000u0007",
+   "text": "visual representations are pre-trained via a masked autoencoder (MAE), frozen,"
+  },
+  {
+   "id": "c000u0008",
+   "text": "and then passed into a learnable control module. Unlike prior work, we show that"
+  },
+  {
+   "id": "c000u0009",
+   "text": "the pre-trained representations are effective across a range of real-world robotic"
+  },
+  {
+   "id": "c000u0010",
+   "text": "tasks and embodiments. We ﬁnd that our encoder consistently outperforms CLIP"
+  },
+  {
+   "id": "c000u0011",
+   "text": "(up to 75%), supervised ImageNet pre-training (up to 81%), and training from"
+  },
+  {
+   "id": "c000u0012",
+   "text": "scratch (up to 81%). Finally, we train a 307M parameter vision transformer on a"
+  },
+  {
+   "id": "c000u0013",
+   "text": "massive collection of 4.5M images from the Internet and egocentric videos, and"
+  },
+  {
+   "id": "c000u0014",
+   "text": "demonstrate clearly the beneﬁts of scaling visual pre-training for robot learning."
+  },
+  {
+   "id": "c000u0015",
+   "text": "Keywords: Self-supervised Learning, Visual Representations, Robot Learning"
+  },
+  {
+   "id": "c000u0016",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0017",
+   "text": "Learning representations with large neural networks is the powerhorse of modern deep learning."
+  },
+  {
+   "id": "c000u0018",
+   "text": "This has enabled impressive results in computer vision [1, 2], natural language processing [3, 4, 5],"
+  },
+  {
+   "id": "c000u0019",
+   "text": "and audio generation [6, 7]. How can we transfer the success stories of representation learning to"
+  },
+  {
+   "id": "c000u0020",
+   "text": "robotics? We can approach this from two ends: shared representations on the perception side or"
+  },
+  {
+   "id": "c000u0021",
+   "text": "shared representations on the action side. Our focus in this paper is on shared visual representations."
+  },
+  {
+   "id": "c000u0022",
+   "text": "Of course, the devil is in the details. Recent developments in the ﬁeld of visual learning have made"
+  },
+  {
+   "id": "c000u0023",
+   "text": "this more feasible: (1) the use of diverse, real-world data from the Internet and egocentric videos,"
+  },
+  {
+   "id": "c000u0024",
+   "text": "(2) self-supervised objectives that do not overly rely on data augmentations or other forms of strong"
+  },
+  {
+   "id": "c000u0025",
+   "text": "human-designed priors, (3) scalable and high-capacity transformer models [8, 9], and (4) training of"
+  },
+  {
+   "id": "c000u0026",
+   "text": "control policies on top of frozen visual representations. In our recent work [10], we have shown that"
+  },
+  {
+   "id": "c000u0027",
+   "text": "this recipe for self-supervised visual pre-training is effective for motor control in simulation."
+  },
+  {
+   "id": "c000u0028",
+   "text": "In this paper, we show that this framework is effective for real-world robotic tasks as well (Figure 1)."
+  },
+  {
+   "id": "c000u0029",
+   "text": "We build on our prior work, but make signiﬁcant advances in terms of data scale and diversity (7 \u0002"
+  },
+  {
+   "id": "c000u0030",
+   "text": "larger), model size (15 \u0002bigger), and real-world experiments (extensive real robot evaluations)."
+  },
+  {
+   "id": "c000u0031",
+   "text": "In particular, we train self-supervised visual representations on real-world images and videos from"
+  },
+  {
+   "id": "c000u0032",
+   "text": "the Internet [11, 12, 13] and egocentric video datasets [14, 15]. We leverage the masked autoen-"
+  },
+  {
+   "id": "c000u0033",
+   "text": "coders [16] that learn visual representations by masked prediction. The hope is that, by learning to"
+  },
+  {
+   "id": "c000u0034",
+   "text": "predict the missing content in real-world images, the model will learn useful properties of the visual"
+  },
+  {
+   "id": "c000u0035",
+   "text": "world that will enable it to learn to perform real-world robotic tasks. Given the pre-trained vision"
+  },
+  {
+   "id": "c000u0036",
+   "text": "encoder, we freeze the encoder and learn control policies on top. The same visual representations are"
+  },
+  {
+   "id": "c000u0037",
+   "text": "used for all downstream robotic tasks and embodiments. We focus on efﬁcient real-world learning"
+  },
+  {
+   "id": "c000u0038",
+   "text": "through behavior cloning with a handful of human-provided demonstrations per task (20 - 80)."
+  },
+  {
+   "id": "c000u0039",
+   "text": "*,yEqual contribution. Code, pre-trained models, and videos available on our project page.arXiv:2210.03109v1  [cs.RO]  6 Oct 2022"
+  },
+  {
+   "id": "c000u0040",
+   "text": "Real-World Robotic TasksTwo robots (xArm, Allegro hand)Eight tasks (scenes, objects)In-the-Wild Data"
+  },
+  {
+   "id": "c000u0041",
+   "text": "Over 4.5 million imagesFivediverse data sources"
+  },
+  {
+   "id": "c000u0042",
+   "text": "Masked Autoencoder"
+  },
+  {
+   "id": "c000u0043",
+   "text": "EncoderDecoder(b) Autoencoder(a) Masking"
+  },
+  {
+   "id": "c000u0044",
+   "text": "Figure 1: Real-world robot learning with masked visual pre-training. We learn visual represen-"
+  },
+  {
+   "id": "c000u0045",
+   "text": "tations from a massive collection of Internet and egocentric data. We pre-train representations with"
+  },
+  {
+   "id": "c000u0046",
+   "text": "masked image modeling, freeze the encoder, and learn control policies for robotic tasks on top."
+  },
+  {
+   "id": "c000u0047",
+   "text": "We evaluate our approach in an extensive real-world study and report results from 981 real-world"
+  },
+  {
+   "id": "c000u0048",
+   "text": "experiments. We consider basic motor control tasks (reach, push, pick), as well as tasks with varia-"
+  },
+  {
+   "id": "c000u0049",
+   "text": "tions in scenes and objects (Figure 1, right). We ﬁnd that our approach achieves considerably higher"
+  },
+  {
+   "id": "c000u0050",
+   "text": "performance than CLIP (up to 75%), supervised pre-training (up to 81%), and training from scratch"
+  },
+  {
+   "id": "c000u0051",
+   "text": "(up to 81%). Furthermore, we observe that our representations lead to large improvements in sample"
+  },
+  {
+   "id": "c000u0052",
+   "text": "complexity, reaching the strongest baseline performance with half the number of demonstrations."
+  },
+  {
+   "id": "c000u0053",
+   "text": "In addition, we demonstrate the beneﬁts of scaling visual pre-training for robotics by training a"
+  },
+  {
+   "id": "c000u0054",
+   "text": "307M parameter vision encoder [9] on a massive collection of 4.5M images from ImageNet [11],"
+  },
+  {
+   "id": "c000u0055",
+   "text": "Epic Kitchens [17], Something Something [12], 100 Days of Hands [13], and Ego4D [15] datasets."
+  },
+  {
+   "id": "c000u0056",
+   "text": "Importantly, we observe that it is not sufﬁcient to scale the model alone and that larger models"
+  },
+  {
+   "id": "c000u0057",
+   "text": "require bigger datasets. To the best of our knowledge, ours is the largest vision model deployed for"
+  },
+  {
+   "id": "c000u0058",
+   "text": "robotics, and demonstrates clearly the beneﬁts of visual pre-training scale for robot learning."
+  },
+  {
+   "id": "c000u0059",
+   "text": "2 Related Work"
+  },
+  {
+   "id": "c000u0060",
+   "text": "End-to-end control is concerned with learning to predict robot actions ( e.g., joint velocities, end-"
+  },
+  {
+   "id": "c000u0061",
+   "text": "effector poses, etc) directly from observations [18, 19, 20], without the need to perform explicit 3D"
+  },
+  {
+   "id": "c000u0062",
+   "text": "pose estimation [21], grasp planning [22], and motion planning [23]. However, these end-to-end"
+  },
+  {
+   "id": "c000u0063",
+   "text": "approaches tend to be too sample inefﬁcient for real-world training. Some works have tried to ﬁnd"
+  },
+  {
+   "id": "c000u0064",
+   "text": "a balance between these explicitly pipelined approaches and end-to-end approaches [24, 25, 26]."
+  },
+  {
+   "id": "c000u0065",
+   "text": "Supervised pre-training for robotics learns one or more pretext tasks through strong supervision"
+  },
+  {
+   "id": "c000u0066",
+   "text": "and then transfers the representations to downstream robotic tasks. Lin et al. [27] shows that rep-"
+  },
+  {
+   "id": "c000u0067",
+   "text": "resentations learned from semantic tasks such as detection and segmentation correlate with affor-"
+  },
+  {
+   "id": "c000u0068",
+   "text": "dance maps for object manipulation. Shridhar et al. [28] use language-supervised CLIP model [29]"
+  },
+  {
+   "id": "c000u0069",
+   "text": "for learning language-conditioned imitation policy. In concurrent work, Nair et al. [30] explore"
+  },
+  {
+   "id": "c000u0070",
+   "text": "pre-training visual representations using time contrastive learning and language descriptions from"
+  },
+  {
+   "id": "c000u0071",
+   "text": "human annotators. These methods all require expert labels or cross-domain supervision."
+  },
+  {
+   "id": "c000u0072",
+   "text": "Self-supervised learning in robotics has been explored as a means of improving sample efﬁciency."
+  },
+  {
+   "id": "c000u0073",
+   "text": "Examples include: learning a dynamic model from interaction with environments [31]; learning"
+  },
+  {
+   "id": "c000u0074",
+   "text": "visual representation from interaction with environments [32]; learning vision-based policies on"
+  },
+  {
+   "id": "c000u0075",
+   "text": "self-collected trajectories [33, 34]; learning visual autoencoders on trajectories [35]; learning spa-"
+  },
+  {
+   "id": "c000u0076",
+   "text": "tiotemporal representations through videos [36, 37]; learning visual correspondence [38]; utilizing"
+  },
+  {
+   "id": "c000u0077",
+   "text": "non-parametric nearest-neighbor retrieval [39]; and conducting visual self-supervised learning on"
+  },
+  {
+   "id": "c000u0078",
+   "text": "pre-collected demonstrations [40]. These methods require in-domain data collection, and thus may"
+  },
+  {
+   "id": "c000u0079",
+   "text": "be difﬁcult to extend beyond the training environment and task. In contrast, our approach uses a"
+  },
+  {
+   "id": "c000u0080",
+   "text": "large-scale and diverse collection of real-world images and videos, making it more generalizable."
+  },
+  {
+   "id": "c000u0081",
+   "text": "𝜋!\"#$𝜋%&\"!𝜋%'\"()*"
+  },
+  {
+   "id": "c000u0082",
+   "text": "𝜋%'+\","
+  },
+  {
+   "id": "c000u0083",
+   "text": "𝜋'*-#.Pre-trained Vision Encoder"
+  },
+  {
+   "id": "c000u0084",
+   "text": "𝜋/\"0$"
+  },
+  {
+   "id": "c000u0085",
+   "text": "Figure 2: One encoder for all robots and tasks. We train control policies per task, on top of the"
+  },
+  {
+   "id": "c000u0086",
+   "text": "frozen encoder. The same vision encoder is used for all downstream robotic tasks and embodiments."
+  },
+  {
+   "id": "c000u0087",
+   "text": "3 Real-World Robot Learning with Masked Visual Pre-training"
+  },
+  {
+   "id": "c000u0088",
+   "text": "3.1 Masked Visual Pre-training"
+  },
+  {
+   "id": "c000u0089",
+   "text": "Data collection. We ﬁrst compile a large-scale dataset for learning visual representations. We"
+  },
+  {
+   "id": "c000u0090",
+   "text": "primarily use Ego4D [15], a massive scale, egocentric dataset from nine countries recorded via"
+  },
+  {
+   "id": "c000u0091",
+   "text": "portable devices, covering over 3,670 hours of daily-life activities. We combine the Ego4D data with"
+  },
+  {
+   "id": "c000u0092",
+   "text": "the ImageNet [11], as well as the Hand-object Interaction (HoI) data used in [10], which comprises"
+  },
+  {
+   "id": "c000u0093",
+   "text": "of the egocentric Epic Kitchens [17] dataset, the YouTube 100 Days of Hands dataset [13], and the"
+  },
+  {
+   "id": "c000u0094",
+   "text": "crowd-sourced Something-Something dataset [12]. Our training data totals 4.5 million images, 6.5x"
+  }
+ ]
+}

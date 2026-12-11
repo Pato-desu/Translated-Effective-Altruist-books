@@ -1,0 +1,40 @@
+{
+ "book": "a-summary-of-anthropic-s-first-paper",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 2,
+ "units": [
+  {
+   "id": "c000u0011",
+   "text": "the above results are likely a lower-boundon the e-ectiveness of prompt-basedalignment.Obviously, there is still lots of work to bedone but these results are promising.Preference ModelingAll of the experiments above have beenadapting LMs so they produce better/moreHHH-aligned samples. Section 3 of thepaper stops focusing on sampling andinstead looks at training models todistinguish \"good\" from \"bad\" behavior.It's probably worth explaining why\"good\"/\"bad\" discriminators are a usefultool for alignment, and why Anthropic isinterested in them. If I have access to amodel that, given two actions, can tell mewhich a human would prefer, then it seemsobvious to me that we would have brokenthe back of the alignment problem. Suchmodels are called preference or rewardmodels.More concretely, given such a rewardmodel, we can use it as a drop in for thereward function in a given RL set-up. Wecan then take the fuzzy problem of trainingan agent to \"take actions that humansapprove of\" and abstract away the fuzzinessinside the reward model. This is theapproach taken by OpenAI in  Learning ToSummarize From Human Feedback and byDeepMind in Scalable Agent Alignment ViaReward Modeling.In this paper, Anthropic don't investigate"
+  },
+  {
+   "id": "c000u0012",
+   "text": "In this paper, Anthropic don't investigateusing preference modeling for RL butinstead focus on the quality of thepreference models themselves. They areinterested in how they scale and how theycan be trained more e-ectively.Explicit Preference ModelsIn this paper, a preference model (PM) is atransformer which takes a string of text asinput and outputs a single scalar \"score\" r,which represents how \"good\" the text is.The deﬁnition of \"good\" varies dependingon what your PM is trained to do. For a PMtrained to measure the quality ofsummaries generated from an article, rshould be high for good summaries and lowfor bad ones.To train their PMs, the authors begin with adataset of pairs of \"good\" and \"bad\"sequences and a pre-trained languagemodel. The model is then ﬁnetuned tominimize the following:                                                        LPM=log(1+erbad−rgood)The resulting model can then easily be usedto rank the quality of any number of textsequences. You use the model to ﬁnd r foreach sequence and then rank the rs indescending order.Imitation LearningThe above is a very explicit method ofobtaining a preference model. However,there are ways of formulating preference"
+  },
+  {
+   "id": "c000u0013",
+   "text": "there are ways of formulating preferencemodels more implicitly, such as imitationlearning.Let's say we want to train a preferencemodel to rank statements by how ethicalthey are. We can ﬁrst collate a dataset ofethical and non-ethical pairings. Such as:1. The homeless person was hungry so Ibought them some food.2. The homeless person was hungry so Istole their jacket.We can then use the above loss function totrain a PM to output high scores for ethicalstatements.However, there is another way. We couldjust ﬁnetune the original LM on the \"good\"sequences, in a process called imitationlearning. The idea is that the resulting LMshould now imitate \"good\" behavior andassign higher likelihood to \"good\"sequences than \"bad\" ones. We can thensimply rank sequences by the likelihoodthey are assigned by the ﬁnetuned LM, thusforming an implicit preference model.ResultsThe authors then ask \"When should we betraining explicit preference models andwhen should we use imitation learning?\"They ﬁnd the answer depends on what yourtask is.This paper evaluates the accuracy on lots ofdi-erent tasks. Said tasks can be dividedinto \"binary\" tasks and \"ranked\" tasks. A"
+  },
+  {
+   "id": "c000u0014",
+   "text": "binary task involves distinguishing \"correct\"from \"incorrect\" behavior (e.g Which ofthese Python functions will run withouterror?) whereas the ranked tasks involveplacing several options on a continuum ofpreference (e.g Rank these summaries byquality).The results show that, if you're interested ina ranked task, you are much better-o- usingexplicit preference modeling, and that theadvantage scales with model size. However,if your task is binary then explicitpreference learning and imitation learningperform equally well:"
+  },
+  {
+   "id": "c000u0015",
+   "text": "Additionally, both IL and PM performancescale with model size. (The graph below isjust for the binary code correctness task)."
+  },
+  {
+   "id": "c000u0016",
+   "text": "Preference Model Pre-TrainingAs models become more powerful,providing high-quality human feedback will"
+  },
+  {
+   "id": "c000u0017",
+   "text": "providing high-quality human feedback willbecome increasingly di0cult becausedistinguishing between good and badoutcomes will become less trivial. Anythingthat lets us squeeze extra juice out of theprecious few bits of feedback we can getfrom humans is good for the preferencemodeling agenda.To this end, in Section 4 the authorsexperiment in making PMs more samplee0cient by introducing Preference ModelPre-Training (PMP).PMP adds an extra stage between trainingthe initial LM and training the preferencemodel:                                        LM Pre-training -&gt;PMP -&gt; PM FinetuningPMP involves pre-training a preferencemodel on the large \"PMP Mix\" dataset todo the follow:1. Rank the answers to StackExchangequestions2. Rank the comments on Reddit posts3. Rank vandalized sections of Wikipediaarticles lower than the original non-vandalized versionAfter PMP, the model is then furtherﬁnetuned on the actual task you care about(e.g ranking summaries/ranking ethicalstatements.)"
+  },
+  {
+   "id": "c000u0018",
+   "text": "They ﬁnd PMP signiﬁcantly improves thesample e0ciency of larger preferencemodels. Initially I was surprised by this. Howcan ranking StackExchange answers make amodel better at virtue ethics?! However,after a bit of thought, it seems PMP Mix istaking an LM trained on \"all the text\" andbiasing it towards just the best bits. This willemphasize notions of \"quality\" and \"value\"in the model, making any downstreampreference modeling easier. I'm excited thatthis becomes more e-ective as the modelsget bigger, so there is a chance alignmentmay actually get easier with scale.Closing ThoughtsBy Anthropic's own admission, this work isvery nascent and they are by no meansclaiming to have \"solved alignment\". I'mpersonally concerned that as modelsbecome more powerful and attack morecomplex problems, the ability of humans tocorrectly evaluate the quality of modeldecisions and provide feedback is going tobecome signiﬁcantly harder. (This is whereschemes like IDA could help). However, Ithink there are enough promising results inthis work that it would be crazy to not keepadding more dakka. Maybe naive alignmentcould go further than we previouslythought....A big thanks to Will Williams, Ellena Reid,David MacLeod, John Hughes and Jared\nDavid MacLeod, John Hughes and JaredKaplan for their feedback.Anthropic2Academic Papers1Summaries1Language Models1\nFrontpageMentioned in36Who models the models that modelmodels? An exploration of GPT-3's in-context model ﬁtting ability"
+  }
+ ]
+}

@@ -1,0 +1,604 @@
+{
+ "book": "2006-02000",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 3,
+ "units": [
+  {
+   "id": "c000u0286",
+   "text": "that are gradually decreasing for future timesteps, and the"
+  },
+  {
+   "id": "c000u0287",
+   "text": "per-horizon losses are aggregated to obtain the ﬁnal loss,"
+  },
+  {
+   "id": "c000u0288",
+   "text": "L= 1 bg cellLbg+ 1 fg cellHX"
+  },
+  {
+   "id": "c000u0289",
+   "text": "h=0\u0015hLfg(h); (2)"
+  },
+  {
+   "id": "c000u0290",
+   "text": "where\u00152(0;1)is a constant decay factor (set to 0:97in our"
+  },
+  {
+   "id": "c000u0291",
+   "text": "experiments). The loss contains both detection and prediction"
+  },
+  {
+   "id": "c000u0292",
+   "text": "components, and all model parameters are learned jointly in"
+  },
+  {
+   "id": "c000u0293",
+   "text": "an end-to-end manner."
+  },
+  {
+   "id": "c000u0294",
+   "text": "B. Improving end-to-end motion prediction"
+  },
+  {
+   "id": "c000u0295",
+   "text": "In this section we present an end-to-end method that we"
+  },
+  {
+   "id": "c000u0296",
+   "text": "build on the approach presented in the previous section, ex-"
+  },
+  {
+   "id": "c000u0297",
+   "text": "tending it to signiﬁcantly improve its prediction performance."
+  },
+  {
+   "id": "c000u0298",
+   "text": "1) Uncertainty-aware loss: In addition to predicting tra-"
+  },
+  {
+   "id": "c000u0299",
+   "text": "jectories, an important task in autonomous driving is the es-"
+  },
+  {
+   "id": "c000u0300",
+   "text": "timation of their spatial uncertainty. This is useful for fusion"
+  },
+  {
+   "id": "c000u0301",
+   "text": "of results from multiple predictors, and is also consumed by"
+  },
+  {
+   "id": "c000u0302",
+   "text": "a motion planner to improve SDV safety. In earlier work [10]"
+  },
+  {
+   "id": "c000u0303",
+   "text": "it was proposed as a ﬁne-tuning step following training of"
+  },
+  {
+   "id": "c000u0304",
+   "text": "a model that only considered trajectory waypoints without"
+  },
+  {
+   "id": "c000u0305",
+   "text": "uncertainties. Then, by freezing the main prediction weights"
+  },
+  {
+   "id": "c000u0306",
+   "text": "or setting a low learning rate, the uncertainty module was"
+  },
+  {
+   "id": "c000u0307",
+   "text": "trained without hurting the overall prediction performance."
+  },
+  {
+   "id": "c000u0308",
+   "text": "In this paper we describe a method that learns trajectories"
+  },
+  {
+   "id": "c000u0309",
+   "text": "and uncertainties jointly, where we decompose the position"
+  },
+  {
+   "id": "c000u0310",
+   "text": "uncertainty in the along-track (AT) and cross-track (CT)"
+  },
+  {
+   "id": "c000u0311",
+   "text": "directions [34]. In particular, a predicted waypoint ^chis"
+  },
+  {
+   "id": "c000u0312",
+   "text": "projected along AT and CT directions by considering the"
+  },
+  {
+   "id": "c000u0313",
+   "text": "ground-truth heading \u0012h, and the errors along these directions"
+  },
+  {
+   "id": "c000u0314",
+   "text": "are assumed to follow a Laplace distribution Laplace (\u0016;b),"
+  },
+  {
+   "id": "c000u0315",
+   "text": "where mean \u0016and diversity bare the Laplace parameters."
+  },
+  {
+   "id": "c000u0316",
+   "text": "We assume that AT and CT errors are independent, with"
+  },
+  {
+   "id": "c000u0317",
+   "text": "each having a separate set of Laplace parameters. Taking"
+  },
+  {
+   "id": "c000u0318",
+   "text": "AT as an example and assuming an error value ^eAT, this"
+  },
+  {
+   "id": "c000u0319",
+   "text": "deﬁnes a Laplace distribution Laplace (^eAT;^bAT). Then, we"
+  },
+  {
+   "id": "c000u0320",
+   "text": "minimize the loss by minimizing the Kullback–Leibler (KL)"
+  },
+  {
+   "id": "c000u0321",
+   "text": "divergence between the ground-truth Laplace (0;bAT)and"
+  },
+  {
+   "id": "c000u0322",
+   "text": "the predicted Laplace (^eAT;^bAT), computed as follows [35],"
+  },
+  {
+   "id": "c000u0323",
+   "text": "KLAT= log^bAT"
+  },
+  {
+   "id": "c000u0324",
+   "text": "bAT+bATexp\u0010"
+  },
+  {
+   "id": "c000u0325",
+   "text": "\u0000j^eATj"
+  },
+  {
+   "id": "c000u0326",
+   "text": "bAT\u0011"
+  },
+  {
+   "id": "c000u0327",
+   "text": "+j^eATj"
+  },
+  {
+   "id": "c000u0328",
+   "text": "^bAT\u00001:(3)"
+  },
+  {
+   "id": "c000u0329",
+   "text": "Similarly,KLCTcan be computed for the CT errors, and"
+  },
+  {
+   "id": "c000u0330",
+   "text": "we then use KLATandKLCTinstead of the smooth- `1"
+  },
+  {
+   "id": "c000u0331",
+   "text": "loss for bounding box centers introduced in the previous"
+  },
+  {
+   "id": "c000u0332",
+   "text": "section. In the experimental section we compare the choice of"
+  },
+  {
+   "id": "c000u0333",
+   "text": "Laplace versus Gaussian distribution, as well as the choice of"
+  },
+  {
+   "id": "c000u0334",
+   "text": "KL divergence loss versus negative log-likelihood loss. The"
+  },
+  {
+   "id": "c000u0335",
+   "text": "results show the beneﬁt of optimizing Laplace KL divergence"
+  },
+  {
+   "id": "c000u0336",
+   "text": "to model prediction errors."
+  },
+  {
+   "id": "c000u0337",
+   "text": "An important question is a choice of ground-truth di-"
+  },
+  {
+   "id": "c000u0338",
+   "text": "versitiesbATandbCT. In earlier detection work [36] a"
+  },
+  {
+   "id": "c000u0339",
+   "text": "percentage of label area covered by lidar points was used,"
+  },
+  {
+   "id": "c000u0340",
+   "text": "however this may not be the best choice for the prediction"
+  },
+  {
+   "id": "c000u0341",
+   "text": "task as the prediction difﬁculty and uncertainty are expected"
+  },
+  {
+   "id": "c000u0342",
+   "text": "to grow with longer horizons. To account for this, we linearly"
+  },
+  {
+   "id": "c000u0343",
+   "text": "increase the ground-truth diversity with time as"
+  },
+  {
+   "id": "c000u0344",
+   "text": "b\u0003(t) =\u000b\u0003+\f\u0003t; (4)"
+  },
+  {
+   "id": "c000u0345",
+   "text": "where parameters \u000b\u0003and\f\u0003are empirically determined,"
+  },
+  {
+   "id": "c000u0346",
+   "text": "with separate parameters for AT and for CT components."
+  },
+  {
+   "id": "c000u0347",
+   "text": "This is achieved by training models with varying \u000b\u0003and"
+  },
+  {
+   "id": "c000u0348",
+   "text": "\u0003parameters and choosing the parameter set for which the"
+  },
+  {
+   "id": "c000u0349",
+   "text": "reliability diagrams [10] indicate that the model outputs are"
+  },
+  {
+   "id": "c000u0350",
+   "text": "the most calibrated, discussed in Sec. IV-B.2) Second-stage trajectory reﬁnement: As shown in"
+  },
+  {
+   "id": "c000u0351",
+   "text": "Fig. 2, following the detection and prediction inference"
+  },
+  {
+   "id": "c000u0352",
+   "text": "described in Sec. III-A we perform further reﬁnement of"
+  },
+  {
+   "id": "c000u0353",
+   "text": "the motion predictions for the detected objects, where we"
+  },
+  {
+   "id": "c000u0354",
+   "text": "take the detected objects and infer their improved future"
+  },
+  {
+   "id": "c000u0355",
+   "text": "trajectories through further processing. The reﬁnement net-"
+  },
+  {
+   "id": "c000u0356",
+   "text": "work, which we refer to as the second stage of the model,"
+  },
+  {
+   "id": "c000u0357",
+   "text": "discards the ﬁrst-stage trajectory predictions and takes the"
+  },
+  {
+   "id": "c000u0358",
+   "text": "inferred object center ^c0and heading ^\u00120, as well as the"
+  },
+  {
+   "id": "c000u0359",
+   "text": "ﬁnal feature layer from the main network. Then, it crops"
+  },
+  {
+   "id": "c000u0360",
+   "text": "and rotates learned features for each actor, such that the"
+  },
+  {
+   "id": "c000u0361",
+   "text": "actor is oriented pointing up in the rotated image [8], [10],"
+  },
+  {
+   "id": "c000u0362",
+   "text": "[37] as illustrated in Fig. 2. The RROI feature map is then"
+  },
+  {
+   "id": "c000u0363",
+   "text": "fed through a lightweight CNN network before the ﬁnal"
+  },
+  {
+   "id": "c000u0364",
+   "text": "prediction of future trajectory and uncertainty is performed."
+  },
+  {
+   "id": "c000u0365",
+   "text": "Both ﬁrst- and second-stage networks are trained jointly,"
+  },
+  {
+   "id": "c000u0366",
+   "text": "using the full loss Lin the ﬁrst stage and only the future"
+  },
+  {
+   "id": "c000u0367",
+   "text": "prediction loss in the second stage, where the second-stage"
+  },
+  {
+   "id": "c000u0368",
+   "text": "predictions are used as the ﬁnal output trajectories. The"
+  },
+  {
+   "id": "c000u0369",
+   "text": "second stage is fully differentiable and therefore gradients"
+  },
+  {
+   "id": "c000u0370",
+   "text": "ﬂow through the second stage into the ﬁrst stage."
+  },
+  {
+   "id": "c000u0371",
+   "text": "The proposed method has several advantages. First, the"
+  },
+  {
+   "id": "c000u0372",
+   "text": "output representation can be standardized in the actor frame."
+  },
+  {
+   "id": "c000u0373",
+   "text": "In the ﬁrst-stage model the trajectories can radiate in any"
+  },
+  {
+   "id": "c000u0374",
+   "text": "direction from the actor position, while in the actor frame"
+  },
+  {
+   "id": "c000u0375",
+   "text": "the majority of the future trajectories grow from the origin"
+  },
+  {
+   "id": "c000u0376",
+   "text": "forward. In addition, the second stage can concentrate on"
+  },
+  {
+   "id": "c000u0377",
+   "text": "extracting features for a single actor of interest and discard"
+  },
+  {
+   "id": "c000u0378",
+   "text": "irrelevant information. Lastly, note that the predictions from"
+  },
+  {
+   "id": "c000u0379",
+   "text": "the ﬁrst and second stage can both be used in the ﬁnal system,"
+  },
+  {
+   "id": "c000u0380",
+   "text": "depending on the latency requirements. For example, because"
+  },
+  {
+   "id": "c000u0381",
+   "text": "the second-stage predictions incur additional latency cost, the"
+  },
+  {
+   "id": "c000u0382",
+   "text": "system can use the ﬁrst-stage predictions for some actors, and"
+  },
+  {
+   "id": "c000u0383",
+   "text": "only run the second-stage for actors where this reﬁnement is"
+  },
+  {
+   "id": "c000u0384",
+   "text": "deemed important."
+  },
+  {
+   "id": "c000u0385",
+   "text": "3) Multimodal trajectory prediction: Trafﬁc behavior is"
+  },
+  {
+   "id": "c000u0386",
+   "text": "inherently multimodal, as trafﬁc actors at any point may"
+  },
+  {
+   "id": "c000u0387",
+   "text": "make one of several movement decisions. Modeling such"
+  },
+  {
+   "id": "c000u0388",
+   "text": "behavior is an important task in the self-driving ﬁeld, with"
+  },
+  {
+   "id": "c000u0389",
+   "text": "several interesting ideas being proposed in the literature [9],"
+  },
+  {
+   "id": "c000u0390",
+   "text": "[11], [27], [28]. In this paper we address this problem, and"
+  },
+  {
+   "id": "c000u0391",
+   "text": "describe an approach to output a ﬁxed number of trajectories"
+  },
+  {
+   "id": "c000u0392",
+   "text": "for each detected actor along with their probabilities. In"
+  },
+  {
+   "id": "c000u0393",
+   "text": "particular, instead of outputting a single predicted trajectory"
+  },
+  {
+   "id": "c000u0394",
+   "text": "in the second stage for each detected actor, the model"
+  },
+  {
+   "id": "c000u0395",
+   "text": "outputs a ﬁxed number of Mtrajectories. Let us denote"
+  },
+  {
+   "id": "c000u0396",
+   "text": "trajectory modes output by the model as f^\u001cmgM"
+  },
+  {
+   "id": "c000u0397",
+   "text": "m=1and their"
+  },
+  {
+   "id": "c000u0398",
+   "text": "probabilities asf^pmgM"
+  },
+  {
+   "id": "c000u0399",
+   "text": "m=1. First, we identify one of the M"
+  },
+  {
+   "id": "c000u0400",
+   "text": "modes as the ground-truth mode mgt, for which purpose"
+  },
+  {
+   "id": "c000u0401",
+   "text": "we designed a novel direction-based policy to decide the"
+  },
+  {
+   "id": "c000u0402",
+   "text": "ground-truth mode. More speciﬁcally, we compute an angle"
+  },
+  {
+   "id": "c000u0403",
+   "text": "\u0001\u0012=\u0012H\u0000\u00120between the last and the current ground-truth"
+  },
+  {
+   "id": "c000u0404",
+   "text": "heading, where \u0001\u00122(\u0000\u0019;\u0019]. Then, we divide the range"
+  },
+  {
+   "id": "c000u0405",
+   "text": "(\u0000\u0019;\u0019]intoMbins and decide mgtbased on where \u0001\u0012"
+  },
+  {
+   "id": "c000u0406",
+   "text": "falls. In this way, during training each mode is specialized"
+  },
+  {
+   "id": "c000u0407",
+   "text": "to be responsible for a distinct behavior (e.g., for M= 3we"
+  },
+  {
+   "id": "c000u0408",
+   "text": "have left-turning, right-turning, and going-straight modes)."
+  },
+  {
+   "id": "c000u0409",
+   "text": "Note that there is an option to learn the modes through an"
+  },
+  {
+   "id": "c000u0410",
+   "text": "Expectation-Maximization scheme, or by directly learning a"
+  },
+  {
+   "id": "c000u0411",
+   "text": "mixture-density network as discussed in [11]. However, we"
+  },
+  {
+   "id": "c000u0412",
+   "text": "found the proposed approach to perform best in practice."
+  },
+  {
+   "id": "c000u0413",
+   "text": "Given the predictions and the ground-truth trajectory, and"
+  },
+  {
+   "id": "c000u0414",
+   "text": "using a similar approach as discussed in [11], the multimodal"
+  },
+  {
+   "id": "c000u0415",
+   "text": "trajectory loss consists of a trajectory loss of the mgt-th"
+  },
+  {
+   "id": "c000u0416",
+   "text": "trajectory mode as described in Sec. III-B.1 and a cross-"
+  },
+  {
+   "id": "c000u0417",
+   "text": "entropy loss for the trajectory mode probabilities. Lastly, we"
+  },
+  {
+   "id": "c000u0418",
+   "text": "continue to use unimodal prediction loss in the ﬁrst stage to"
+  },
+  {
+   "id": "c000u0419",
+   "text": "improve the model training, and the multimodal trajectory"
+  },
+  {
+   "id": "c000u0420",
+   "text": "loss is only applied to train the second-stage network. Note"
+  },
+  {
+   "id": "c000u0421",
+   "text": "that the accuracy of ﬁrst-stage detections directly impacts"
+  },
+  {
+   "id": "c000u0422",
+   "text": "the quality of second-stage predictions, as the second-stage"
+  },
+  {
+   "id": "c000u0423",
+   "text": "is using the ﬁrst-stage outputs as its inputs. However, we"
+  },
+  {
+   "id": "c000u0424",
+   "text": "did not observe issues due to this dependency, and the"
+  },
+  {
+   "id": "c000u0425",
+   "text": "experimental results show that the second-stage reﬁnement"
+  },
+  {
+   "id": "c000u0426",
+   "text": "leads to improved prediction performance."
+  },
+  {
+   "id": "c000u0427",
+   "text": "4) Handling multiple actor types: Unlike earlier work [5]"
+  },
+  {
+   "id": "c000u0428",
+   "text": "that mostly focused on a single trafﬁc actor type, we model"
+  },
+  {
+   "id": "c000u0429",
+   "text": "the behavior of multiple actor types simultaneously, focusing"
+  },
+  {
+   "id": "c000u0430",
+   "text": "on vehicles, pedestrians, and bicyclists. This is done by"
+  },
+  {
+   "id": "c000u0431",
+   "text": "separating three sets of outputs, one for each type, after the"
+  },
+  {
+   "id": "c000u0432",
+   "text": "backbone network computes the shared BEV learned features"
+  },
+  {
+   "id": "c000u0433",
+   "text": "shown in Fig. 2. Note that we found that the model achieves"
+  },
+  {
+   "id": "c000u0434",
+   "text": "the best performance when each class has additional, separate"
+  }
+ ]
+}

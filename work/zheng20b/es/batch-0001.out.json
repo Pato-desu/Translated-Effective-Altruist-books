@@ -1,0 +1,584 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "¿Qué pueden capturar las recompensas intrínsecas aprendidas?"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Zeyu Zheng*y1Junhyuk Oh* 2Matteo Hessel2Zhongwen Xu2Manuel Kroiss2Hado van Hasselt2"
+  },
+  {
+   "id": "c000u0003",
+   "text": "David Silver2Satinder Singh2"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0005",
+   "text": "El objetivo de un agente de aprendizaje por refuerzo"
+  },
+  {
+   "id": "c000u0006",
+   "text": "es comportarse de manera que maximice la suma de una función escalar"
+  },
+  {
+   "id": "c000u0007",
+   "text": "adecuada del estado: la recompensa. Estas"
+  },
+  {
+   "id": "c000u0008",
+   "text": "recompensas suelen ser dadas e inmutables. En"
+  },
+  {
+   "id": "c000u0009",
+   "text": "este artículo consideramos, en cambio, la proposición"
+  },
+  {
+   "id": "c000u0010",
+   "text": "de que la propia función de recompensa puede ser un buen foco"
+  },
+  {
+   "id": "c000u0011",
+   "text": "de conocimiento aprendido. Para investigarlo,"
+  },
+  {
+   "id": "c000u0012",
+   "text": "proponemos un marco de metagradiente escalable para"
+  },
+  {
+   "id": "c000u0013",
+   "text": "aprender funciones de recompensa intrínsecas útiles a lo largo de"
+  },
+  {
+   "id": "c000u0014",
+   "text": "múltiples vidas de experiencia. Mediante varios"
+  },
+  {
+   "id": "c000u0015",
+   "text": "experimentos de prueba de concepto, mostramos que"
+  },
+  {
+   "id": "c000u0016",
+   "text": "es factible aprender y capturar conocimiento sobre"
+  },
+  {
+   "id": "c000u0017",
+   "text": "la exploración y la explotación a largo plazo en una re-"
+  },
+  {
+   "id": "c000u0018",
+   "text": "compensa. Además, mostramos que, a diferencia de"
+  },
+  {
+   "id": "c000u0019",
+   "text": "los métodos de transferencia de políticas, que capturan el “cómo”"
+  },
+  {
+   "id": "c000u0020",
+   "text": "debe comportarse el agente, las funciones de recompensa aprendidas"
+  },
+  {
+   "id": "c000u0021",
+   "text": "pueden generalizarse a otros tipos de agentes y a"
+  },
+  {
+   "id": "c000u0022",
+   "text": "cambios en la dinámica del entorno al"
+  },
+  {
+   "id": "c000u0023",
+   "text": "capturar el “qué” que el agente debe procurar hacer."
+  },
+  {
+   "id": "c000u0024",
+   "text": "1. Introducción"
+  },
+  {
+   "id": "c000u0025",
+   "text": "Los agentes de aprendizaje por refuerzo (RL) pueden almacenar conocimiento"
+  },
+  {
+   "id": "c000u0026",
+   "text": "en sus políticas, funciones de valor, representaciones del estado y"
+  },
+  {
+   "id": "c000u0027",
+   "text": "modelos de la dinámica del entorno. Estos componentes"
+  },
+  {
+   "id": "c000u0028",
+   "text": "pueden ser los loci del conocimiento, en el sentido de que son estruc-"
+  },
+  {
+   "id": "c000u0029",
+   "text": "turas en las que el conocimiento, aprendido de la experiencia por"
+  },
+  {
+   "id": "c000u0030",
+   "text": "el algoritmo del agente o dado por el diseñador del agente, puede"
+  },
+  {
+   "id": "c000u0031",
+   "text": "depositarse y reutilizarse. El objetivo del agente se define"
+  },
+  {
+   "id": "c000u0032",
+   "text": "mediante una función de recompensa, y la meta es aprender a actuar de modo que"
+  },
+  {
+   "id": "c000u0033",
+   "text": "maximice las recompensas acumuladas. En este artículo consideramos la"
+  },
+  {
+   "id": "c000u0034",
+   "text": "proposición de que la propia función de recompensa es un buen locus"
+  },
+  {
+   "id": "c000u0035",
+   "text": "de conocimiento. Esto es inusual (aunque no novedoso), ya que la mayoría de"
+  },
+  {
+   "id": "c000u0036",
+   "text": "los trabajos previos tratan la recompensa como dada e inmutable, al"
+  },
+  {
+   "id": "c000u0037",
+   "text": "*Contribución igualitaria. yTrabajo realizado durante una pasantía en"
+  },
+  {
+   "id": "c000u0038",
+   "text": "DeepMind.1University of Michigan2DeepMind. Correspondencia a:"
+  },
+  {
+   "id": "c000u0039",
+   "text": "Zeyu Zheng &lt;zeyu@umich.edu &gt;, Junhyuk Oh &lt;jun-"
+  },
+  {
+   "id": "c000u0040",
+   "text": "hyuk@google.com &gt;."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Actas de la 37.ª Conferencia Internacional sobre Aprendizaje Automático,"
+  },
+  {
+   "id": "c000u0042",
+   "text": "en línea, PMLR 119, 2020. Copyright 2020 por el/los autor(es)."
+  },
+  {
+   "id": "c000u0043",
+   "text": "tor(es). Al menos en lo que respecta al algoritmo de aprendizaje. De hecho,"
+  },
+  {
+   "id": "c000u0044",
+   "text": "los diseñadores de agentes suelen considerar conveniente modificar la"
+  },
+  {
+   "id": "c000u0045",
+   "text": "función de recompensa que se da al agente para facilitar el aprendizaje. Es"
+  },
+  {
+   "id": "c000u0046",
+   "text": "por ello útil distinguir entre dos tipos de funciones de recompensa"
+  },
+  {
+   "id": "c000u0047",
+   "text": "(Singh et al., 2010): las recompensas extrínsecas definen la"
+  },
+  {
+   "id": "c000u0048",
+   "text": "tarea y capturan las preferencias del diseñador sobre el comportamiento"
+  },
+  {
+   "id": "c000u0049",
+   "text": "del agente, mientras que las recompensas intrínsecas sirven como señales útiles"
+  },
+  {
+   "id": "c000u0050",
+   "text": "para mejorar la dinámica de aprendizaje del agente."
+  },
+  {
+   "id": "c000u0051",
+   "text": "La mayor parte del trabajo existente sobre recompensas intrínsecas se divide en dos"
+  },
+  {
+   "id": "c000u0052",
+   "text": "grandes categorías: dependientes de la tarea e independientes de la tarea. Ambas son"
+  },
+  {
+   "id": "c000u0053",
+   "text": "típicamente diseñadas a mano. Diseñar a mano recompensas dependientes de la tarea"
+  },
+  {
+   "id": "c000u0054",
+   "text": "puede ser muy difícil, ya que incluso pequeños desajustes"
+  },
+  {
+   "id": "c000u0055",
+   "text": "entre la recompensa real y los objetivos previstos"
+  },
+  {
+   "id": "c000u0056",
+   "text": "pueden provocar consecuencias no deseadas y, a veces, catastróficas"
+  },
+  {
+   "id": "c000u0057",
+   "text": "(Clark & Amodei, 2016). Las recompensas intrínsecas independientes de la tarea"
+  },
+  {
+   "id": "c000u0058",
+   "text": "también suelen diseñarse a mano, a menudo"
+  },
+  {
+   "id": "c000u0059",
+   "text": "basadas en una comprensión intuitiva del comportamiento animal o humano o en"
+  },
+  {
+   "id": "c000u0060",
+   "text": "heurísticas sobre el comportamiento exploratorio deseado."
+  },
+  {
+   "id": "c000u0061",
+   "text": "Sin embargo, puede ser difícil ajustar estas recompensas intrínsecas independientes de la tarea"
+  },
+  {
+   "id": "c000u0062",
+   "text": "a la dinámica de aprendizaje específica que induce"
+  },
+  {
+   "id": "c000u0063",
+   "text": "la interacción entre agente y entorno. En este"
+  },
+  {
+   "id": "c000u0064",
+   "text": "artículo nos interesa la posibilidad, relativamente poco explorada,"
+  },
+  {
+   "id": "c000u0065",
+   "text": "de recompensas intrínsecas dependientes de la tarea aprendidas (no diseñadas"
+  },
+  {
+   "id": "c000u0066",
+   "text": "a mano). Aunque ha habido algunos intentos"
+  },
+  {
+   "id": "c000u0067",
+   "text": "de aprender recompensas intrínsecas útiles a partir de la experiencia (Singh"
+  },
+  {
+   "id": "c000u0068",
+   "text": "et al., 2009; Zheng et al., 2018), pero cómo capturar conocimiento complejo"
+  },
+  {
+   "id": "c000u0069",
+   "text": "como la exploración a lo largo de episodios en una función de recompensa"
+  },
+  {
+   "id": "c000u0070",
+   "text": "sigue siendo una pregunta abierta."
+  },
+  {
+   "id": "c000u0071",
+   "text": "Subrayamos que no es nuestro objetivo mostrar que las re-"
+  },
+  {
+   "id": "c000u0072",
+   "text": "compensas son un mejor foco de conocimiento aprendido que otras;"
+  },
+  {
+   "id": "c000u0073",
+   "text": "el mejor foco probablemente depende del tipo de conocimiento"
+  },
+  {
+   "id": "c000u0074",
+   "text": "que sea más útil en una tarea dada. En particular, el conocimiento"
+  },
+  {
+   "id": "c000u0075",
+   "text": "capturado en las recompensas orienta sobre el “qué” que"
+  },
+  {
+   "id": "c000u0076",
+   "text": "el agente debe procurar hacer, mientras que el conocimiento capturado en las políti-"
+  },
+  {
+   "id": "c000u0077",
+   "text": "cas orienta sobre el “cómo” debe comportarse un agente."
+  },
+  {
+   "id": "c000u0078",
+   "text": "El conocimiento sobre el “qué” capturado en las recompensas es indirecto"
+  },
+  {
+   "id": "c000u0079",
+   "text": "y, por tanto, tarda más en influir en el comportamiento, porque"
+  },
+  {
+   "id": "c000u0080",
+   "text": "actúa a través del aprendizaje, mientras que el conocimiento sobre el “cómo”"
+  },
+  {
+   "id": "c000u0081",
+   "text": "puede tener un efecto inmediato sobre el comportamiento. Al mismo"
+  },
+  {
+   "id": "c000u0082",
+   "text": "tiempo, por su carácter indirecto, el primero puede generali-"
+  },
+  {
+   "id": "c000u0083",
+   "text": "zarse mejor a cambios en la dinámica y a agentes de aprendizaje distintos,"
+  },
+  {
+   "id": "c000u0084",
+   "text": "como mostramos empíricamente en este artículo."
+  },
+  {
+   "id": "c000u0085",
+   "text": "¿Qué pueden capturar las recompensas intrínsecas aprendidas?"
+  },
+  {
+   "id": "c000u0086",
+   "text": "¿Cómo debemos medir la utilidad de una función de recompensa"
+  },
+  {
+   "id": "c000u0087",
+   "text": "aprendida? Idealmente, querríamos medir el efecto que"
+  },
+  {
+   "id": "c000u0088",
+   "text": "la función de recompensa aprendida tiene sobre la dinámica de aprendizaje. Por"
+  },
+  {
+   "id": "c000u0089",
+   "text": "supuesto, el aprendizaje ocurre a lo largo de múltiples episodios, de hecho"
+  },
+  {
+   "id": "c000u0090",
+   "text": "ocurre a lo largo de toda una vida. Por ello, elegimos"
+  },
+  {
+   "id": "c000u0091",
+   "text": "el retorno de vida, es decir, la recompensa extrínseca acumulada obtenida por"
+  },
+  {
+   "id": "c000u0092",
+   "text": "el agente durante toda su vida, como objetivo principal. Para ello"
+  },
+  {
+   "id": "c000u0093",
+   "text": "adoptamos el escenario de múltiples vidas del Optimal"
+  },
+  {
+   "id": "c000u0094",
+   "text": "Rewards Framework (Singh et al., 2009), en el que un agente"
+  },
+  {
+   "id": "c000u0095",
+   "text": "se inicializa aleatoriamente al comienzo de cada vida y luego"
+  },
+  {
+   "id": "c000u0096",
+   "text": "enfrenta una tarea estacionaria o no estacionaria extraída de alguna"
+  },
+  {
+   "id": "c000u0097",
+   "text": "distribución. En este escenario, el único conocimiento que se trans-"
+  },
+  {
+   "id": "c000u0098",
+   "text": "fiere entre vidas es la recompensa, en lugar de la política."
+  },
+  {
+   "id": "c000u0099",
+   "text": "Concretamente, el objetivo es aprender una única función de recompensa intrínseca"
+  },
+  {
+   "id": "c000u0100",
+   "text": "que, al usarse para adaptar la política del agente mediante"
+  },
+  {
+   "id": "c000u0101",
+   "text": "un algoritmo episódico estándar de RL, termine optimizando la"
+  },
+  {
+   "id": "c000u0102",
+   "text": "recompensa extrínseca acumulada a lo largo de su vida."
+  },
+  {
+   "id": "c000u0103",
+   "text": "En trabajos previos, las buenas funciones de recompensa se encontraban mediante"
+  },
+  {
+   "id": "c000u0104",
+   "text": "búsqueda exhaustiva, lo que limitaba su rango de aplicación. Desarrollamos"
+  },
+  {
+   "id": "c000u0105",
+   "text": "un método basado en gradientes, más escalable, para aprender"
+  },
+  {
+   "id": "c000u0106",
+   "text": "recompensas intrínsecas aprovechando el hecho de que la interacción"
+  },
+  {
+   "id": "c000u0107",
+   "text": "entre la actualización de la política y la función de recompensa es dife-"
+  },
+  {
+   "id": "c000u0108",
+   "text": "renciable (Zheng et al., 2018). Además, a diferencia del trabajo previo,"
+  },
+  {
+   "id": "c000u0109",
+   "text": "parametrizamos la función de recompensa mediante una red recurrente"
+  },
+  {
+   "id": "c000u0110",
+   "text": "neuronal desplegada a lo largo de toda la vida, y la entrenamos"
+  },
+  {
+   "id": "c000u0111",
+   "text": "para maximizar el retorno de vida, lo cual es crucial para que la recompensa"
+  },
+  {
+   "id": "c000u0112",
+   "text": "función capture dependencias temporales a largo plazo (por ejemplo,"
+  },
+  {
+   "id": "c000u0113",
+   "text": "la novedad de los estados a lo largo de episodios). Para manejar la asignación"
+  },
+  {
+   "id": "c000u0114",
+   "text": "de crédito a largo plazo que abarca toda la vida, usamos una función de valor de vida"
+  },
+  {
+   "id": "c000u0115",
+   "text": "que estima el retorno de vida restante."
+  },
+  {
+   "id": "c000u0116",
+   "text": "Nuestras principales contribuciones y hallazgos son los siguientes: (1)"
+  },
+  {
+   "id": "c000u0117",
+   "text": "Mediante entornos cuidadosamente diseñados, mostramos que"
+  },
+  {
+   "id": "c000u0118",
+   "text": "las funciones de recompensa intrínseca aprendidas pueden capturar una rica forma"
+  },
+  {
+   "id": "c000u0119",
+   "text": "de conocimiento, como la exploración a largo plazo (por ejemplo, explorar"
+  },
+  {
+   "id": "c000u0120",
+   "text": "estados inciertos) y la explotación (por ejemplo, anticipar cambios del entorno)"
+  },
+  {
+   "id": "c000u0121",
+   "text": "a lo largo de múltiples episodios. Hasta donde sabemos,"
+  },
+  {
+   "id": "c000u0122",
+   "text": "este es el primer trabajo que muestra la viabilidad de aprender"
+  },
+  {
+   "id": "c000u0123",
+   "text": "ese tipo de conocimiento complejo en funciones de recompensa. (2) Mostramos que"
+  },
+  {
+   "id": "c000u0124",
+   "text": "el conocimiento sobre “qué hacer” capturado por las funciones de recompensa"
+  },
+  {
+   "id": "c000u0125",
+   "text": "puede generalizarse a dinámicas cambiantes del entorno"
+  },
+  {
+   "id": "c000u0126",
+   "text": "y a nuevos agentes de aprendizaje, mientras que la transferencia de políticas"
+  },
+  {
+   "id": "c000u0127",
+   "text": "no generaliza bien, lo que aporta información"
+  },
+  {
+   "id": "c000u0128",
+   "text": "sobre la utilidad de las recompensas como foco de conocimiento."
+  },
+  {
+   "id": "c000u0129",
+   "text": "2. Trabajo relacionado"
+  },
+  {
+   "id": "c000u0130",
+   "text": "Recompensas diseñadas a mano. Existe una larga historia de trabajos"
+  },
+  {
+   "id": "c000u0131",
+   "text": "sobre el diseño de recompensas para acelerar el aprendizaje por re-"
+  },
+  {
+   "id": "c000u0132",
+   "text": "fuerzo. La modelación de recompensas busca diseñar recompensas específicas de la tarea"
+  },
+  {
+   "id": "c000u0133",
+   "text": "orientadas a comportamientos óptimos conocidos, normalmente requiriendo"
+  },
+  {
+   "id": "c000u0134",
+   "text": "conocimiento del dominio. Se han estudiado tanto los beneficios (Randløv &"
+  },
+  {
+   "id": "c000u0135",
+   "text": "Alström, 1998; Ng et al., 1999; Harutyunyan et al., 2015)"
+  },
+  {
+   "id": "c000u0136",
+   "text": "como la dificultad (Clark & Amodei, 2016) de la modelación de recompensas específicas de la tarea. Por otro lado, se han propuesto muchas recompensas intrínsecas"
+  },
+  {
+   "id": "c000u0137",
+   "text": "para fomentar la exploración,"
+  },
+  {
+   "id": "c000u0138",
+   "text": "inspiradas en el comportamiento animal. Entre los ejemplos está el error de predicción"
+  },
+  {
+   "id": "c000u0139",
+   "text": "(Schmidhuber, 1991a;b; Oudeyer et al., 2007; Gordon"
+  },
+  {
+   "id": "c000u0140",
+   "text": "& Ahissar, 2011; Mirolli & Baldassarre, 2013; Pathak et al.,"
+  },
+  {
+   "id": "c000u0141",
+   "text": "2017), la sorpresa (Itti & Baldi, 2006), la desviación de una política por defecto"
+  },
+  {
+   "id": "c000u0142",
+   "text": "(Goyal et al., 2018), el cambio de pesos (Linke et al.,"
+  },
+  {
+   "id": "c000u0143",
+   "text": "2019), y los conteos de visitas a estados (Sutton, 1990; Poupart"
+  },
+  {
+   "id": "c000u0144",
+   "text": "et al., 2006; Strehl & Littman, 2008; Bellemare et al., 2016;"
+  },
+  {
+   "id": "c000u0145",
+   "text": "Ostrovski et al., 2017). Aunque estos tipos de recompensas intrínsecas"
+  }
+ ]
+}

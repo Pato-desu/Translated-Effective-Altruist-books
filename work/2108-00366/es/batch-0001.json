@@ -1,0 +1,604 @@
+{
+ "book": "2108-00366",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Agent-Aware State Estimation in Autonomous Vehicles"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Shane Parr1\u0003, Ishan Khatri1\u0003, Justin Svegliato2, and Shlomo Zilberstein2"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Abstract — Autonomous systems often operate in environ-"
+  },
+  {
+   "id": "c000u0004",
+   "text": "ments where the behavior of multiple agents is coordinated by"
+  },
+  {
+   "id": "c000u0005",
+   "text": "a shared global state. Reliable estimation of the global state is"
+  },
+  {
+   "id": "c000u0006",
+   "text": "thus critical for successfully operating in a multi-agent setting."
+  },
+  {
+   "id": "c000u0007",
+   "text": "We introduce agent-aware state estimation —a framework for"
+  },
+  {
+   "id": "c000u0008",
+   "text": "calculating indirect estimations of state given observations of the"
+  },
+  {
+   "id": "c000u0009",
+   "text": "behavior of other agents in the environment. We also introduce"
+  },
+  {
+   "id": "c000u0010",
+   "text": "transition-independent agent-aware state estimation —a tractable"
+  },
+  {
+   "id": "c000u0011",
+   "text": "class of agent-aware state estimation—and show that it allows"
+  },
+  {
+   "id": "c000u0012",
+   "text": "the speed of inference to scale linearly with the number of"
+  },
+  {
+   "id": "c000u0013",
+   "text": "agents in the environment. As an example, we model trafﬁc light"
+  },
+  {
+   "id": "c000u0014",
+   "text": "classiﬁcation in instances of complete loss of direct observation."
+  },
+  {
+   "id": "c000u0015",
+   "text": "By taking into account observations of vehicular behavior from"
+  },
+  {
+   "id": "c000u0016",
+   "text": "multiple directions of trafﬁc, our approach exhibits accuracy"
+  },
+  {
+   "id": "c000u0017",
+   "text": "higher than that of existing trafﬁc light-only HMM methods"
+  },
+  {
+   "id": "c000u0018",
+   "text": "on a real-world autonomous vehicle data set under a variety of"
+  },
+  {
+   "id": "c000u0019",
+   "text": "simulated occlusion scenarios."
+  },
+  {
+   "id": "c000u0020",
+   "text": "I. I NTRODUCTION"
+  },
+  {
+   "id": "c000u0021",
+   "text": "Autonomous systems often operate in environments where"
+  },
+  {
+   "id": "c000u0022",
+   "text": "the behavior of agents is governed by both their local state"
+  },
+  {
+   "id": "c000u0023",
+   "text": "and a shared global state which encapsulates important"
+  },
+  {
+   "id": "c000u0024",
+   "text": "aspects of the environment. Reliable estimation of the global"
+  },
+  {
+   "id": "c000u0025",
+   "text": "state is critical to robust multi-agent systems. Centrally"
+  },
+  {
+   "id": "c000u0026",
+   "text": "managed coordination signals, such as trafﬁc lights for"
+  },
+  {
+   "id": "c000u0027",
+   "text": "autonomous vehicles [1], [2], [3], radio beacons for au-"
+  },
+  {
+   "id": "c000u0028",
+   "text": "tonomous aerial robots [4], [5], and distress signals for search"
+  },
+  {
+   "id": "c000u0029",
+   "text": "and rescue operations [6], [7], are particularly important"
+  },
+  {
+   "id": "c000u0030",
+   "text": "examples of shared global state. Improperly receiving or"
+  },
+  {
+   "id": "c000u0031",
+   "text": "interpreting these signals can cause catastrophic failures."
+  },
+  {
+   "id": "c000u0032",
+   "text": "There are several methods used to mitigate such catas-"
+  },
+  {
+   "id": "c000u0033",
+   "text": "trophic failures. 1) Systems may choose to transfer partial"
+  },
+  {
+   "id": "c000u0034",
+   "text": "control to a human assistant [8], [9]. 2) Systems may choose"
+  },
+  {
+   "id": "c000u0035",
+   "text": "to gather additional information to reduce uncertainty [10]. 3)"
+  },
+  {
+   "id": "c000u0036",
+   "text": "Systems may choose to use limited communication to share"
+  },
+  {
+   "id": "c000u0037",
+   "text": "critical information between agents to mitigate risk [11]. In"
+  },
+  {
+   "id": "c000u0038",
+   "text": "high-stakes, partially observable environments where human"
+  },
+  {
+   "id": "c000u0039",
+   "text": "intervention, information gathering, and collaboration are"
+  },
+  {
+   "id": "c000u0040",
+   "text": "limited, these methods alone are insufﬁcient. State estimation"
+  },
+  {
+   "id": "c000u0041",
+   "text": "must be robust enough to recover a global state when direct"
+  },
+  {
+   "id": "c000u0042",
+   "text": "perception fails, thus motivating the goal of our work."
+  },
+  {
+   "id": "c000u0043",
+   "text": "Figure 1 depicts an example scenario. A blue autonomous"
+  },
+  {
+   "id": "c000u0044",
+   "text": "vehicle, modeled as an external observer , is approaching a"
+  },
+  {
+   "id": "c000u0045",
+   "text": "This work was supported in part by the NSF grants IIS-1724101, IIS-"
+  },
+  {
+   "id": "c000u0046",
+   "text": "1813490, and DGE-1451512."
+  },
+  {
+   "id": "c000u0047",
+   "text": "*Both authors contributed equally."
+  },
+  {
+   "id": "c000u0048",
+   "text": "1Work done while students at University of Massachusetts Amherst."
+  },
+  {
+   "id": "c000u0049",
+   "text": "Emails: shane@sparr.io, ishan@khatri.io"
+  },
+  {
+   "id": "c000u0050",
+   "text": "2College of Information and Computer Sciences, University of"
+  },
+  {
+   "id": "c000u0051",
+   "text": "Massachusetts Amherst, MA, USA. Emails: fjsvegliato,"
+  },
+  {
+   "id": "c000u0052",
+   "text": "shlomo g@cs.umass.edu"
+  },
+  {
+   "id": "c000u0053",
+   "text": "Fig. 1. By observing intelligent agents in the environment, an autonomous"
+  },
+  {
+   "id": "c000u0054",
+   "text": "system can recover coordination signals despite prolonged total obstruction."
+  },
+  {
+   "id": "c000u0055",
+   "text": "three-way intersection with two other agents: the red and"
+  },
+  {
+   "id": "c000u0056",
+   "text": "white human-operated vehicles. Due to glare on its sensors,"
+  },
+  {
+   "id": "c000u0057",
+   "text": "the blue vehicle cannot observe the trafﬁc light, a crucial"
+  },
+  {
+   "id": "c000u0058",
+   "text": "element of the global state. However, by observing the red"
+  },
+  {
+   "id": "c000u0059",
+   "text": "vehicle turning and the white vehicle stopping, the blue"
+  },
+  {
+   "id": "c000u0060",
+   "text": "vehicle can properly recover the trafﬁc light’s state without"
+  },
+  {
+   "id": "c000u0061",
+   "text": "direct observation or vehicle-vehicle communication."
+  },
+  {
+   "id": "c000u0062",
+   "text": "A simple approach to state estimation is to use a Hid-"
+  },
+  {
+   "id": "c000u0063",
+   "text": "den Markov Model (HMM) or other graphical model to"
+  },
+  {
+   "id": "c000u0064",
+   "text": "smooth missing or erroneous observations. While HMMs"
+  },
+  {
+   "id": "c000u0065",
+   "text": "can smooth a signal in the presence of noise, they struggle"
+  },
+  {
+   "id": "c000u0066",
+   "text": "with total obstruction over long periods of time [12]. They"
+  },
+  {
+   "id": "c000u0067",
+   "text": "also struggle to incorporate complex information because,"
+  },
+  {
+   "id": "c000u0068",
+   "text": "in general, the number of states scales exponentially in the"
+  },
+  {
+   "id": "c000u0069",
+   "text": "number of variables [13], [14], and thus most modeling"
+  },
+  {
+   "id": "c000u0070",
+   "text": "attempts avoid using additional information to represent the"
+  },
+  {
+   "id": "c000u0071",
+   "text": "behavior of other agents. However, because HMMs work"
+  },
+  {
+   "id": "c000u0072",
+   "text": "well for temporal smoothing, they have been widely used in"
+  },
+  {
+   "id": "c000u0073",
+   "text": "multi-agent scenarios such as trafﬁc light classiﬁcation [15],"
+  },
+  {
+   "id": "c000u0074",
+   "text": "[16]. Dynamic Bayesian Networks (DBN) are a common"
+  },
+  {
+   "id": "c000u0075",
+   "text": "generalization of HMMs and Bayesian Networks that add"
+  },
+  {
+   "id": "c000u0076",
+   "text": "an internal Bayesian Network structure to the HMM. The"
+  },
+  {
+   "id": "c000u0077",
+   "text": "structure of DBNs must be given or learned and exact"
+  },
+  {
+   "id": "c000u0078",
+   "text": "inference may not be feasible in real-time [17]."
+  },
+  {
+   "id": "c000u0079",
+   "text": "Alternatively, state estimation and decision making can"
+  },
+  {
+   "id": "c000u0080",
+   "text": "be handled concurrently. A Partially Observable Markov"
+  },
+  {
+   "id": "c000u0081",
+   "text": "Decision Process (POMDP) [10] operates by maintaining and"
+  },
+  {
+   "id": "c000u0082",
+   "text": "updating a belief over states and can be extended to multi-"
+  },
+  {
+   "id": "c000u0083",
+   "text": "ple decentralized agents as a Decentralized POMDP (Dec-"
+  },
+  {
+   "id": "c000u0084",
+   "text": "POMDP) [18]. POMDPs and Dec-POMDPs, respectively"
+  },
+  {
+   "id": "c000u0085",
+   "text": "being NP and NEXP hard to solve optimally [19], [20], arearXiv:2108.00366v1  [cs.RO]  1 Aug 2021"
+  },
+  {
+   "id": "c000u0086",
+   "text": "often intractable to use without simplifying assumptions and"
+  },
+  {
+   "id": "c000u0087",
+   "text": "an accurate joint model of all plausible agent interactions."
+  },
+  {
+   "id": "c000u0088",
+   "text": "In this work we propose a novel framework for agent-"
+  },
+  {
+   "id": "c000u0089",
+   "text": "aware state estimation where noisy observations of state can"
+  },
+  {
+   "id": "c000u0090",
+   "text": "be combined with direct observations of other agents as they"
+  },
+  {
+   "id": "c000u0091",
+   "text": "execute a policy. The agent-aware state estimation frame-"
+  },
+  {
+   "id": "c000u0092",
+   "text": "work allows us to combine the beneﬁts of an HMM with"
+  },
+  {
+   "id": "c000u0093",
+   "text": "additional information (policies that solve a Dec-MDP) via"
+  },
+  {
+   "id": "c000u0094",
+   "text": "a DBN representation to reconstruct the global coordination"
+  },
+  {
+   "id": "c000u0095",
+   "text": "signal in a robust, decision-theoretic manner."
+  },
+  {
+   "id": "c000u0096",
+   "text": "Our key contributions include formalizing a general frame-"
+  },
+  {
+   "id": "c000u0097",
+   "text": "work for agent-aware state estimation and highlighting the"
+  },
+  {
+   "id": "c000u0098",
+   "text": "beneﬁts of the transition-independence property. We provide"
+  },
+  {
+   "id": "c000u0099",
+   "text": "a DBN construction (Figure 2) for which inference is equiv-"
+  },
+  {
+   "id": "c000u0100",
+   "text": "alent to solving the transition-independent agent aware state"
+  },
+  {
+   "id": "c000u0101",
+   "text": "estimation problem . We apply this approach to the problem"
+  },
+  {
+   "id": "c000u0102",
+   "text": "of trafﬁc light classiﬁcation by an autonomous vehicle when"
+  },
+  {
+   "id": "c000u0103",
+   "text": "the trafﬁc light may be obscured. We offer results on a real-"
+  },
+  {
+   "id": "c000u0104",
+   "text": "world data set of trafﬁc light scenarios, where the behavior"
+  },
+  {
+   "id": "c000u0105",
+   "text": "of other vehicles from multiple directions of trafﬁc is used"
+  },
+  {
+   "id": "c000u0106",
+   "text": "to gain information about the state of the intersection. Our"
+  },
+  {
+   "id": "c000u0107",
+   "text": "results show that our approach both exhibits higher accuracy"
+  },
+  {
+   "id": "c000u0108",
+   "text": "and is more robust than competing approaches that only use"
+  },
+  {
+   "id": "c000u0109",
+   "text": "direct image data of the trafﬁc light."
+  },
+  {
+   "id": "c000u0110",
+   "text": "II. B ACKGROUND"
+  },
+  {
+   "id": "c000u0111",
+   "text": "We base our representation of an agent-aware state esti-"
+  },
+  {
+   "id": "c000u0112",
+   "text": "mation problem on a factoredn-agent decentralized Markov"
+  },
+  {
+   "id": "c000u0113",
+   "text": "decision process (Dec-MDP), a formal decision making"
+  },
+  {
+   "id": "c000u0114",
+   "text": "framework closely related to Dec-POMDPs. Factored n-"
+  },
+  {
+   "id": "c000u0115",
+   "text": "agent Dec-MDPs model multi-agent cooperative problem-"
+  },
+  {
+   "id": "c000u0116",
+   "text": "solving in partially observable, stochastic environments using"
+  },
+  {
+   "id": "c000u0117",
+   "text": "a factored state representation, with the special property that"
+  },
+  {
+   "id": "c000u0118",
+   "text": "no part of the environment is hidden from every agent [20],"
+  },
+  {
+   "id": "c000u0119",
+   "text": "[21]. When combined with a known policy, such frameworks"
+  },
+  {
+   "id": "c000u0120",
+   "text": "allows for accurate and efﬁcient state estimation."
+  },
+  {
+   "id": "c000u0121",
+   "text": "A factored n-agent Dec-POMDP is deﬁned by a tuple"
+  },
+  {
+   "id": "c000u0122",
+   "text": "hI;S;A;T;R;"
+  },
+  {
+   "id": "c000u0123",
+   "text": ";Oi.Iis a set of nagents.S=S0\u0002"
+  },
+  {
+   "id": "c000u0124",
+   "text": "S1\u0002\u0001\u0001\u0001\u0002S nis a ﬁnite set of factored states: a global"
+  },
+  {
+   "id": "c000u0125",
+   "text": "state spaceS0and a local state space Si&gt;0for each agent"
+  },
+  {
+   "id": "c000u0126",
+   "text": "i2I.A=A1\u0002\u0001\u0001\u0001\u0002A nis a ﬁnite set of joint actions:"
+  },
+  {
+   "id": "c000u0127",
+   "text": "an action setAifor each agent i2I.T:S\u0002A\u0002S!"
+  },
+  {
+   "id": "c000u0128",
+   "text": "[0;1]is a transition function that represents the probability"
+  },
+  {
+   "id": "c000u0129",
+   "text": "T(s0js;~ a) =Pr(s0js;~ a)of reaching factored state s02S"
+  },
+  {
+   "id": "c000u0130",
+   "text": "after performing joint action ~ a2A in factored state s2S."
+  },
+  {
+   "id": "c000u0131",
+   "text": "R:S\u0002A\u0002S! Ris a reward function that represents the"
+  },
+  {
+   "id": "c000u0132",
+   "text": "expected immediate reward R(s;~ a;s0)of reaching factored"
+  },
+  {
+   "id": "c000u0133",
+   "text": "states02S after performing joint action ~ a2A in factored"
+  },
+  {
+   "id": "c000u0134",
+   "text": "states2 S."
+  },
+  {
+   "id": "c000u0135",
+   "text": "nis a ﬁnite set of joint"
+  },
+  {
+   "id": "c000u0136",
+   "text": "observations: an observation set"
+  },
+  {
+   "id": "c000u0137",
+   "text": "ifor each agent i2I."
+  },
+  {
+   "id": "c000u0138",
+   "text": "O:A\u0002S\u0002"
+  },
+  {
+   "id": "c000u0139",
+   "text": "![0;1]is an observation function that"
+  },
+  {
+   "id": "c000u0140",
+   "text": "represents the probability O(~ !j~ a;s) =Pr(~ !j~ a;s)of joint"
+  },
+  {
+   "id": "c000u0141",
+   "text": "observation ~ !2"
+  },
+  {
+   "id": "c000u0142",
+   "text": "after taking joint action ~ a2A and ending"
+  },
+  {
+   "id": "c000u0143",
+   "text": "up in factored state s2S. A Dec-MDP is a speciﬁc class ofDec-POMDP where for each joint observation ~ !2"
+  },
+  {
+   "id": "c000u0144",
+   "text": ", there"
+  },
+  {
+   "id": "c000u0145",
+   "text": "exists some s2S such thatPr(sj~ !) = 1 ."
+  },
+  {
+   "id": "c000u0146",
+   "text": "A factoredn-agent Dec-MDP is locally fully observable"
+  },
+  {
+   "id": "c000u0147",
+   "text": "if, for each local observation !i2"
+  },
+  {
+   "id": "c000u0148",
+   "text": "iand global state s0,"
+  },
+  {
+   "id": "c000u0149",
+   "text": "there exists some local state sisuch thatPr(si;s0j!i) ="
+  }
+ ]
+}

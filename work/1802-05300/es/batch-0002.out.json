@@ -1,0 +1,520 @@
+{
+ "units": [
+  {
+   "id": "c000u0122",
+   "text": "Así estimamos nuestra matriz de corrupción para el GLC. La aproximación se basa en que p̂(y|x)"
+  },
+  {
+   "id": "c000u0123",
+   "text": "sea una buena estimación de p(y|x), en el número de ejemplos confiables de cada clase, y en el"
+  },
+  {
+   "id": "c000u0124",
+   "text": "grado en que se cumple el supuesto de independencia condicional. Este supuesto"
+  },
+  {
+   "id": "c000u0125",
+   "text": "es razonable, ya que suele ocurrir que los procesos de etiquetado ruidosos no tienen acceso a"
+  },
+  {
+   "id": "c000u0126",
+   "text": "la etiqueta verdadera. Además, cuando los datos son separables (es decir, y es determinista dado x), el supuesto"
+  },
+  {
+   "id": "c000u0127",
+   "text": "se cumple. Una demostración se incluye en el Material Suplementario. Investigamos estos factores en"
+  },
+  {
+   "id": "c000u0128",
+   "text": "los experimentos."
+  },
+  {
+   "id": "c000u0129",
+   "text": "Algoritmo GOLD LOSSCORRECTION (GLC)"
+  },
+  {
+   "id": "c000u0130",
+   "text": "1: Entrada: datos confiables D, datos no confiables D̃, pérdida ℓ"
+  },
+  {
+   "id": "c000u0131",
+   "text": "2: Entrenar la red f(x) = p̂(y|x;θ) ∈ R^K sobre D"
+  },
+  {
+   "id": "c000u0132",
+   "text": "3: Llenar Ĉ ∈ R^(K×K) con ceros"
+  },
+  {
+   "id": "c000u0133",
+   "text": "4: para k = 1, ..., K hacer"
+  },
+  {
+   "id": "c000u0134",
+   "text": "5: num_ejemplos = 0"
+  },
+  {
+   "id": "c000u0135",
+   "text": "6: para (xi, yi) ∈ D tal que yi = k hacer"
+  },
+  {
+   "id": "c000u0136",
+   "text": "7: num_ejemplos += 1"
+  },
+  {
+   "id": "c000u0137",
+   "text": "8: Ĉk += f(xi) {sumar f(xi) a la fila k}"
+  },
+  {
+   "id": "c000u0138",
+   "text": "9: fin para"
+  },
+  {
+   "id": "c000u0139",
+   "text": "10: Ĉk /= num_ejemplos"
+  },
+  {
+   "id": "c000u0140",
+   "text": "11: fin para"
+  },
+  {
+   "id": "c000u0141",
+   "text": "12: Inicializar nuevo modelo g(x) = p̂(y|x;θ)"
+  },
+  {
+   "id": "c000u0142",
+   "text": "13: Entrenar con ℓ(g(x); y) sobre D y ℓ(Ĉᵀg(x); ỹ) sobre D̃"
+  },
+  {
+   "id": "c000u0143",
+   "text": "14: Salida: modelo p̂(y|x;θ). Entrenamiento de un clasificador corregido."
+  },
+  {
+   "id": "c000u0144",
+   "text": "Ahora, con Ĉ, seguimos el método de [24,"
+  },
+  {
+   "id": "c000u0145",
+   "text": "17] para entrenar un clasificador corregido, que"
+  },
+  {
+   "id": "c000u0146",
+   "text": "describimos brevemente a continuación. Dada la salida softmax s ∈ R^(K×1)"
+  },
+  {
+   "id": "c000u0147",
+   "text": "de un clasificador sin entrenar,"
+  },
+  {
+   "id": "c000u0148",
+   "text": "definimos la nueva salida como ẽs := ĈTs. Luego"
+  },
+  {
+   "id": "c000u0149",
+   "text": "entrenamos p̂(ẽs|x) con las etiquetas ruidosas usando"
+  },
+  {
+   "id": "c000u0150",
+   "text": "la pérdida de entropía cruzada. Podemos mejorar aún más"
+  },
+  {
+   "id": "c000u0151",
+   "text": "este método usando datos confiables para entrenar"
+  },
+  {
+   "id": "c000u0152",
+   "text": "el clasificador corregido. Así, no aplicamos"
+  },
+  {
+   "id": "c000u0153",
+   "text": "corrección a los ejemplos del conjunto"
+  },
+  {
+   "id": "c000u0154",
+   "text": "confiable encontrados durante el entrenamiento. Esto tiene"
+  },
+  {
+   "id": "c000u0155",
+   "text": "el efecto de permitir que el GLC maneje un"
+  },
+  {
+   "id": "c000u0156",
+   "text": "grado de dependencia de la instancia en el ruido"
+  },
+  {
+   "id": "c000u0157",
+   "text": "de etiquetas [13], aunque nuestros experimentos sugieren"
+  },
+  {
+   "id": "c000u0158",
+   "text": "que la mayor parte de las ganancias de rendimiento del GLC"
+  },
+  {
+   "id": "c000u0159",
+   "text": "provienen de nuestra estimación de Ĉ. Un algoritmo concreto"
+  },
+  {
+   "id": "c000u0160",
+   "text": "de nuestro método se proporciona aquí."
+  },
+  {
+   "id": "c000u0161",
+   "text": "4 Experimentos"
+  },
+  {
+   "id": "c000u0162",
+   "text": "Generación de etiquetas corruptas. Supongamos que nuestro conjunto de datos tiene t+u ejemplos. Muestreamos un conjunto de t"
+  },
+  {
+   "id": "c000u0163",
+   "text": "puntos de datos confiables D, y los u ejemplos no confiables restantes forman D̃, que corrompemos de forma probabilística"
+  },
+  {
+   "id": "c000u0164",
+   "text": "según una matriz de corrupción verdadera C. Note que no conocemos cuáles de nuestros"
+  },
+  {
+   "id": "c000u0165",
+   "text": "u ejemplos no confiables están corruptos. Solo sabemos que potencialmente lo están."
+  },
+  {
+   "id": "c000u0166",
+   "text": "Para generar las etiquetas no confiables a partir de las etiquetas verdaderas en D̃, primero obtenemos una matriz de corrupción C. Luego,"
+  },
+  {
+   "id": "c000u0167",
+   "text": "para un ejemplo con etiqueta verdadera i, muestreamos la etiqueta corrupta de la distribución categórica"
+  },
+  {
+   "id": "c000u0168",
+   "text": "parametrizada por la fila i-ésima de C. Note que esto no satisface el supuesto"
+  },
+  {
+   "id": "c000u0169",
+   "text": "de independencia condicional requerido para nuestra estimación de C. Sin embargo, encontramos que el GLC aún funciona bien en la práctica,"
+  },
+  {
+   "id": "c000u0170",
+   "text": "quizá porque este supuesto también se cumple cuando los datos son separables, en el sentido de que cada x"
+  },
+  {
+   "id": "c000u0171",
+   "text": "tiene una única y verdadera, lo cual es aproximadamente cierto en muchos de nuestros experimentos."
+  },
+  {
+   "id": "c000u0172",
+   "text": "Comparación de métodos de corrección de pérdida. El GLC difiere de correcciones de pérdida previas para el ruido"
+  },
+  {
+   "id": "c000u0173",
+   "text": "en las etiquetas en que asume razonablemente acceso a una fuente de anotación de alta calidad. Por ello, para comparar"
+  },
+  {
+   "id": "c000u0174",
+   "text": "con otros métodos de corrección de pérdida, preguntamos cómo se desempeña cada método partiendo del mismo"
+  },
+  {
+   "id": "c000u0175",
+   "text": "conjunto de datos con el mismo ruido de etiquetas. En otras palabras, la única información adicional que usa nuestro método es"
+  },
+  {
+   "id": "c000u0176",
+   "text": "conocer qué ejemplos son confiables y cuáles potencialmente están corruptos."
+  },
+  {
+   "id": "c000u0177",
+   "text": "Intensidad de corrupción0.00.20.40.60.81.0Error de prueba CIFAR-10, Flip, 10% confiable"
+  },
+  {
+   "id": "c000u0178",
+   "text": "GLC (nuestro)"
+  },
+  {
+   "id": "c000u0179",
+   "text": "Destilación"
+  },
+  {
+   "id": "c000u0180",
+   "text": "Forward Gold"
+  },
+  {
+   "id": "c000u0181",
+   "text": "Forward"
+  },
+  {
+   "id": "c000u0182",
+   "text": "Sin corrección"
+  },
+  {
+   "id": "c000u0183",
+   "text": "Intensidad de corrupción0.00.20.40.60.81.0Error de prueba MNIST, Flip, 1% confiable"
+  },
+  {
+   "id": "c000u0184",
+   "text": "Intensidad de corrupción0.00.20.40.60.81.0Error de prueba SST, Flip, 1% confiable"
+  },
+  {
+   "id": "c000u0185",
+   "text": "Intensidad de corrupción0.00.20.40.60.81.0Error de prueba CIFAR-100, Flip, 10% confiable"
+  },
+  {
+   "id": "c000u0186",
+   "text": "Intensidad de corrupción0.00.20.40.60.81.0Error de prueba CIFAR-10, Uniforme, 10% confiable"
+  },
+  {
+   "id": "c000u0187",
+   "text": "Intensidad de corrupción0.00.20.40.60.81.0Error de prueba IMDB, Flip, 5% confiable"
+  },
+  {
+   "id": "c000u0188",
+   "text": "Intensidad de corrupción0.00.20.40.60.81.0Error de prueba CIFAR-100, Jerárq., 10% confiable"
+  },
+  {
+   "id": "c000u0189",
+   "text": "Intensidad de corrupción0.00.20.40.60.81.0Error de prueba CIFAR-100, Uniforme, 10% confiableFigura 2: Curvas de error de numerosos métodos de corrección de etiquetas con un rango completo de intensidades de corrupción"
+  },
+  {
+   "id": "c000u0190",
+   "text": "de etiquetas en varios conjuntos de datos de visión y procesamiento de lenguaje natural."
+  },
+  {
+   "id": "c000u0191",
+   "text": "4.1 Conjuntos de datos y arquitecturas"
+  },
+  {
+   "id": "c000u0192",
+   "text": "MNIST. El conjunto de datos MNIST contiene imágenes en escala de grises de 28×28 de los dígitos 0-9. El conjunto de entrenamiento"
+  },
+  {
+   "id": "c000u0193",
+   "text": "tiene 60,000 imágenes y el de prueba 10,000 imágenes. Para el preprocesamiento, reescalamos los píxeles al"
+  },
+  {
+   "id": "c000u0194",
+   "text": "intervalo [0;1]. Entrenamos una red totalmente conectada de 2 capas con 256 dimensiones ocultas. Entrenamos con"
+  },
+  {
+   "id": "c000u0195",
+   "text": "Adam durante 10 épocas usando lotes de tamaño 32 y una tasa de aprendizaje de 0.001. Para la regularización, usamos"
+  },
+  {
+   "id": "c000u0196",
+   "text": "decaimiento de peso ℓ2 en todas las capas con λ = 1×10⁻⁶."
+  },
+  {
+   "id": "c000u0197",
+   "text": "CIFAR. Los dos conjuntos de datos CIFAR contienen imágenes a color de 32×32. CIFAR-10 tiene diez clases, y"
+  },
+  {
+   "id": "c000u0198",
+   "text": "CIFAR-100 tiene 100 clases. CIFAR-100 tiene 20 “superclases” que dividen sus 100 clases en 20"
+  },
+  {
+   "id": "c000u0199",
+   "text": "conjuntos semánticamente similares. Usamos estas superclases para el ruido jerárquico. Ambos conjuntos tienen 50,000"
+  },
+  {
+   "id": "c000u0200",
+   "text": "imágenes de entrenamiento y 10,000 de prueba. Para ambos, entrenamos una Wide Residual Network [28]"
+  },
+  {
+   "id": "c000u0201",
+   "text": "de profundidad 40 y factor de ensanchamiento 2. Entrenamos durante 75 épocas usando SGD con momento de Nesterov"
+  },
+  {
+   "id": "c000u0202",
+   "text": "y un programa de tasa de aprendizaje coseno [11]."
+  },
+  {
+   "id": "c000u0203",
+   "text": "IMDB. El conjunto de datos IMDB Large Movie Reviews [12] contiene 50,000 reseñas de películas"
+  },
+  {
+   "id": "c000u0204",
+   "text": "altamente polarizadas de Internet Movie Database, divididas por igual en conjuntos de entrenamiento y prueba. Rellenamos y recortamos las reseñas"
+  },
+  {
+   "id": "c000u0205",
+   "text": "a una longitud de 200 tokens, y aprendemos vectores de palabras de 50 dimensiones desde cero para un tamaño de vocabulario de"
+  },
+  {
+   "id": "c000u0206",
+   "text": "5,000. Entrenamos una LSTM con 64 dimensiones ocultas sobre estos datos. Entrenamos usando el optimizador Adam"
+  },
+  {
+   "id": "c000u0207",
+   "text": "[7] durante 3 épocas con tamaño de lote 64 y la tasa de aprendizaje sugerida de 0.001. Para la regularización,"
+  },
+  {
+   "id": "c000u0208",
+   "text": "usamos dropout [22] en la capa de salida lineal con una probabilidad de descarte de 0.2."
+  },
+  {
+   "id": "c000u0209",
+   "text": "Twitter. El conjunto Twitter Part of Speech [4] contiene 1,827 tuits anotados con 25 etiquetas POS."
+  },
+  {
+   "id": "c000u0210",
+   "text": "Se divide en un conjunto de entrenamiento de 1,000 tuits, un conjunto de desarrollo de 327 tuits y un conjunto de prueba de 500"
+  },
+  {
+   "id": "c000u0211",
+   "text": "tuits. Usamos el conjunto de desarrollo para ampliar el conjunto de entrenamiento. Usamos vectores de palabras preentrenados de 50 dimensiones,"
+  },
+  {
+   "id": "c000u0212",
+   "text": "y para cada token concatenamos los vectores de palabras en una ventana fija centrada en el"
+  },
+  {
+   "id": "c000u0213",
+   "text": "token. Estos forman nuestro conjunto de entrenamiento y prueba. Usamos un tamaño de ventana de 3 y entrenamos una red totalmente"
+  },
+  {
+   "id": "c000u0214",
+   "text": "conectada de 2 capas con tamaño oculto 256, y usamos la no linealidad GELU [6]. Entrenamos con Adam durante"
+  },
+  {
+   "id": "c000u0215",
+   "text": "15 épocas con tamaño de lote 64 y tasa de aprendizaje de 0.001. Para la regularización, usamos decaimiento de peso ℓ2"
+  },
+  {
+   "id": "c000u0216",
+   "text": "con λ = 5×10⁻⁵ en todas menos en la capa de salida lineal."
+  },
+  {
+   "id": "c000u0217",
+   "text": "SST. El conjunto Stanford Sentiment Treebank consiste en reseñas de películas de una sola oración [21]. Usamos"
+  },
+  {
+   "id": "c000u0218",
+   "text": "la versión de 2 clases (es decir, SST2), que tiene 6,911 reseñas en el conjunto de entrenamiento, 872 en el de desarrollo"
+  },
+  {
+   "id": "c000u0219",
+   "text": "y 1,821 en el de prueba. Usamos el conjunto de desarrollo para ampliar el de entrenamiento. Rellenamos y recortamos"
+  },
+  {
+   "id": "c000u0220",
+   "text": "las reseñas a una longitud de 30 tokens y aprendemos vectores de palabras de 100 dimensiones desde cero para un tamaño de vocabulario"
+  },
+  {
+   "id": "c000u0221",
+   "text": "de 10,000. Nuestro clasificador es un modelo de promedio de palabras con una capa de salida afín. Usamos el"
+  },
+  {
+   "id": "c000u0222",
+   "text": "optimizador Adam durante 5 épocas con tamaño de lote 50 y tasa de aprendizaje 0.001. Para la regularización, usamos"
+  },
+  {
+   "id": "c000u0223",
+   "text": "decaimiento de peso ℓ2 con λ = 1×10⁻⁴ en la capa de salida."
+  },
+  {
+   "id": "c000u0224",
+   "text": "Corrupción"
+  },
+  {
+   "id": "c000u0225",
+   "text": "Tipo Porcentaje Confiable"
+  },
+  {
+   "id": "c000u0226",
+   "text": "Confiable Solo"
+  },
+  {
+   "id": "c000u0227",
+   "text": "Sin corr. Forward Forward"
+  },
+  {
+   "id": "c000u0228",
+   "text": "Gold Destil. Matriz de confusión"
+  },
+  {
+   "id": "c000u0229",
+   "text": "GLC"
+  },
+  {
+   "id": "c000u0230",
+   "text": "(nuestro) MNIST Uniforme 5 37.6 12.9 14.5 13.5 42.1 21.8 10.3"
+  },
+  {
+   "id": "c000u0231",
+   "text": "Uniforme 10 12.9 12.3 13.9 12.3 9.2 15.1 6.3"
+  },
+  {
+   "id": "c000u0232",
+   "text": "Uniforme 25 6.6 9.3 11.8 9.2 5.8 11.0 4.7"
+  },
+  {
+   "id": "c000u0233",
+   "text": "Flip 5 37.6 50.1 51.7 41.4 46.5 11.7 3.4"
+  },
+  {
+   "id": "c000u0234",
+   "text": "Flip 10 12.9 51.1 48.8 36.4 32.4 5.6 2.9"
+  },
+  {
+   "id": "c000u0235",
+   "text": "Flip 25 6.6 47.7 50.2 37.1 28.2 3.8 2.6"
+  },
+  {
+   "id": "c000u0236",
+   "text": "Media 19.0 30.6 31.8 25.0 27.4 11.5 5.0 CIFAR-10 Uniforme 5 39.6 31.9 9.1 27.8 29.7 22.4 9.0"
+  },
+  {
+   "id": "c000u0237",
+   "text": "Uniforme 10 31.3 31.9 8.6 20.6 18.3 22.7 6.9"
+  },
+  {
+   "id": "c000u0238",
+   "text": "Uniforme 25 17.4 32.7 7.7 27.1 11.6 16.7 6.4"
+  },
+  {
+   "id": "c000u0239",
+   "text": "Flip 5 39.6 53.3 38.6 47.8 29.7 8.1 6.6"
+  },
+  {
+   "id": "c000u0240",
+   "text": "Flip 10 31.3 53.2 36.5 51.0 18.1 8.2 6.2"
+  },
+  {
+   "id": "c000u0241",
+   "text": "Flip 25 17.4 52.7 37.6 49.5 11.8 7.1 6.1"
+  },
+  {
+   "id": "c000u0242",
+   "text": "Media 29.4 42.6 23.0 37.3 19.9 14.2 6.9 CIFAR-100 Uniforme 5 82.4 48.8 47.7 49.6 87.5 53.6 42.4"
+  },
+  {
+   "id": "c000u0243",
+   "text": "Uniforme 10 67.3 48.4 47.2 48.9 61.2 49.7 33.9"
+  },
+  {
+   "id": "c000u0244",
+   "text": "Uniforme 25 52.2 45.4 43.6 46.0 39.8 39.6 27.3"
+  },
+  {
+   "id": "c000u0245",
+   "text": "Flip 5 82.4 62.1 61.6 62.6 87.1 28.6 27.1"
+  },
+  {
+   "id": "c000u0246",
+   "text": "Flip 10 67.3 61.9 61.0 62.2 61.8 26.9 25.8"
+  },
+  {
+   "id": "c000u0247",
+   "text": "Flip 25 52.2 59.6 57.5 61.4 40.0 25.1 24.7"
+  },
+  {
+   "id": "c000u0248",
+   "text": "Jerárquico 5 82.4 50.9 51.0 52.4 87.1 45.8 34.8"
+  },
+  {
+   "id": "c000u0249",
+   "text": "Jerárquico 10 67.3 51.9 50.5 52.1 61.7 38.8 30.2"
+  },
+  {
+   "id": "c000u0250",
+   "text": "Jerárquico 25 52.2 54.3 47.0 51.1 39.7 29.7 25.4"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "book": "parse",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "import os\nimport csv\nfrom bs4 import BeautifulSoup\nfrom dateutil import parser as date_parser\nimport re\nimport logging"
+  },
+  {
+   "id": "c000u0002",
+   "text": "logging.basicConfig(filename='parsing_errors.log', level=logging.ERROR)"
+  },
+  {
+   "id": "c000u0003",
+   "text": "def parse_html_file(file_path):\n    try:\n        with open(file_path, 'r', encoding='utf-8') as file:\n            soup = BeautifulSoup(file.read(), 'html.parser')"
+  },
+  {
+   "id": "c000u0004",
+   "text": "# Basic information\n        title = soup.select_one('.PostsPageTitle-root')\n        title = title.text.strip() if title else ''"
+  },
+  {
+   "id": "c000u0005",
+   "text": "author = soup.select_one('.CommentUserName-author')\n        author = author.text.strip() if author else ''"
+  },
+  {
+   "id": "c000u0006",
+   "text": "date_str = soup.select_one('.PostsPageDate-date')\n        date_str = date_str.text.strip() if date_str else ''"
+  },
+  {
+   "id": "c000u0007",
+   "text": "try:\n            date = date_parser.parse(date_str) if date_str else None\n        except ValueError:\n            date = None"
+  },
+  {
+   "id": "c000u0008",
+   "text": "content = soup.select_one('.PostsPage-postContent')\n        content = content.text.strip() if content else ''"
+  },
+  {
+   "id": "c000u0009",
+   "text": "vote_score = soup.select_one('.PostsVoteDefault-voteScore')\n        vote_score = vote_score.text.strip() if vote_score else ''"
+  },
+  {
+   "id": "c000u0010",
+   "text": "comment_count = soup.select_one('.PostsPagePostHeader-secondaryInfoLink')\n        comment_count = comment_count.text.strip() if comment_count else ''"
+  },
+  {
+   "id": "c000u0011",
+   "text": "tags = soup.select('.FooterTag-name')\n        tags = [tag.text.strip() for tag in tags] if tags else []"
+  },
+  {
+   "id": "c000u0012",
+   "text": "# Additional information\n        read_time = soup.select_one('.ReadTime-root')\n        read_time = read_time.text.strip() if read_time else ''"
+  },
+  {
+   "id": "c000u0013",
+   "text": "karma = soup.select_one('.OverallVoteAxis-voteScore')\n        karma = karma.text.strip() if karma else ''"
+  },
+  {
+   "id": "c000u0014",
+   "text": "frontpage_status = soup.select_one('.FooterTagList-frontpageOrPersonal')\n        frontpage_status = frontpage_status.text.strip() if frontpage_status else ''"
+  },
+  {
+   "id": "c000u0015",
+   "text": "user_profile_link = soup.select_one('.CommentUserName-mainWrapper')\n        user_profile_link = user_profile_link['href'] if user_profile_link and 'href' in user_profile_link.attrs else ''"
+  },
+  {
+   "id": "c000u0016",
+   "text": "post_link = soup.select_one('.PostsPageTitle-link')\n        post_link = post_link['href'] if post_link and 'href' in post_link.attrs else ''"
+  },
+  {
+   "id": "c000u0017",
+   "text": "# Extract post ID from the post link\n        post_id = re.search(r'/([^/]+)$', post_link)\n        post_id = post_id.group(1) if post_id else ''"
+  },
+  {
+   "id": "c000u0018",
+   "text": "# Check for specific user badges\n        is_sprout = bool(soup.select_one('.UserCommentMarkers-sproutIcon'))\n        is_post_author = bool(soup.select_one('.UserCommentMarkers-postAuthorIcon'))"
+  },
+  {
+   "id": "c000u0019",
+   "text": "# Count reactions\n        reaction_counts = {}\n        reaction_buttons = soup.select('.EAReactsSection-button')\n        for button in reaction_buttons:\n            emoji = button.select_one('.EAReactsSection-emojiPreview')\n            count = button.select_one('div')\n            if emoji and count:\n                emoji_name = emoji.get('alt', '') or f\"emoji_{len(reaction_counts) + 1}\"\n                reaction_counts[emoji_name] = count.text.strip()"
+  },
+  {
+   "id": "c000u0020",
+   "text": "return {\n            'title': title,\n            'author': author,\n            'date': date.strftime('%Y-%m-%d') if date else '',\n            'content': content,\n            'vote_score': vote_score,\n            'comment_count': comment_count,\n            'tags': ', '.join(tags),\n            'read_time': read_time,\n            'karma': karma,\n            'frontpage_status': frontpage_status,\n            'user_profile_link': user_profile_link,\n            'post_link': post_link,\n            'post_id': post_id,\n            'is_sprout': is_sprout,\n            'is_post_author': is_post_author,\n            'reaction_counts': str(reaction_counts)\n        }\n    except Exception as e:\n        logging.error(f\"Error parsing file {file_path}: {str(e)}\")\n        return None"
+  },
+  {
+   "id": "c000u0021",
+   "text": "def main():\n    directory = 'posts'\n    output_file = 'ea_forum_posts-10-4-24.csv'"
+  },
+  {
+   "id": "c000u0022",
+   "text": "data = []\n    for filename in os.listdir(directory):\n        if filename.endswith('.html'):\n            file_path = os.path.join(directory, filename)\n            post_data = parse_html_file(file_path)\n            if post_data:\n                data.append(post_data)\n            else:\n                print(f\"Failed to parse {filename}\")"
+  },
+  {
+   "id": "c000u0023",
+   "text": "# Write to CSV\n    with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:\n        fieldnames = ['title', 'author', 'date', 'content', 'vote_score', 'comment_count', 'tags',\n                      'read_time', 'karma', 'frontpage_status', 'user_profile_link', 'post_link',\n                      'post_id', 'is_sprout', 'is_post_author', 'reaction_counts']\n        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)"
+  },
+  {
+   "id": "c000u0024",
+   "text": "writer.writeheader()\n        for row in data:\n            writer.writerow(row)"
+  },
+  {
+   "id": "c000u0025",
+   "text": "print(f\"CSV file '{output_file}' has been created with {len(data)} rows.\")"
+  },
+  {
+   "id": "c000u0026",
+   "text": "if __name__ == \"__main__\":\n    main()"
+  }
+ ]
+}
