@@ -1,5 +1,5 @@
 # EA books translation: autodev status
-Demo: none ([D5]; output is EPUBs and reports in this folder) · Branch: claude/autoautodev · Runs: see ../../PORTFOLIO.md
+Demo: none ([D5]; output is EPUBs and reports in this folder) · Repo: Pato-desu/ea-books-translation · Branch: main · Runs: see ../AutoAutoDev/PORTFOLIO.md
 Status (2026-10-21, build 2 of the studio run): M1 reviewed, M2 tooling and Spanish repair done; the two Chinese translations wait for the PDFs. Earlier: M0 Foundation done 2026-10-21 (M0.1 to M0.5, 64 tests green): the pipeline can split the existing books into 8,000-character batches, rebuild them unchanged, and QA translated batches for Spanish and Chinese. Nothing is translated yet. First translation job stays The Precipice and What We Owe the Future into Chinese (M1 proves the routes first, then M2).
 ## Look at this (2 min)
 - `Español/Hacer el bien mejor...epub`: the missing end of Notes and the Index are now in Spanish (65 passages; 8 bare reference titles stay in English by design). `reports/audit-doing-good-better-es.md` shows 0.2% English.

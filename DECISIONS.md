@@ -1,6 +1,6 @@
 # EA books translation: Decisions
 Score = Impact × Uncertainty × Lock-in (each 1–3). 12+ ask the owner (here: keep the default and review at the next gate) · 6–11 owner review (default applied) · 1–5 decided.
-To change a decision, write "ea-books-translation: D1 B" (or anything) in the root FEEDBACK.md.
+To change a decision, write "ea-books-translation: D1 B" (or anything) in the hub's FEEDBACK.md (Pato-desu/AutoAutoDev).
 ## Waiting for you
 ### D1 · Spanish variant · 12 (I3 U2 L2) · owner chose A (2026-10-22), locked
 The existing READMEs use rioplatense voseo ("abrí"); the books themselves read as neutral Spanish.
