@@ -73,5 +73,4 @@ python scripts/consistency.py <book> es --mine 30       # term-consistency repor
 python scripts/pdfread.py <file.pdf>                    # text PDF -> Markdown chapters in work/
 python scripts/mdepub.py <book.md> --out <file.epub> --lang zh-Hans   # Markdown chapters -> one EPUB
 python scripts/archive.py prepare|finish <file> <lang>  # PDF, text or HTML file -> Español/posts/
-python scripts/publish.py [--dry-run]                   # copy the public files to the public repo and refresh releases
 ```
