@@ -1806,7 +1806,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism.txt · 1432vCiyRSkICDEb_yjsVnYP4kuUd7_wB · 73 KB · txt · es done 2026-12-16 (11/11 batches, `Español/posts/Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism.txt`)
 - [x] es · gpi / MacAskill_Mogensen_Paralysis_Argument.txt · 1nyboCCDALinM0ZsbaOXYqnu1j7hjxEvR · 74 KB · txt · es done 2026-12-16 (11/11 batches, `Español/posts/MacAskill_Mogensen_Paralysis_Argument.txt`)
 - [x] es · gpi / William-MacAskill-and-Andreas-Mogensen_paralysis_argument.txt · 1jijJgmyzmNFFXdWicFqwwpDjt6WH0HR3 · 74 KB · txt · es done 2026-12-16 (11/11 batches, `Español/posts/William-MacAskill-and-Andreas-Mogensen_paralysis_argument.txt`)
-- [ ] es · gpi / Working-Paper-1-2020-Andreas-Mogensen.txt · 1KG1L3R9pwSR9yaxQJlZ7JAylm81XOgCY · 76 KB · txt
+- [x] es · gpi / Working-Paper-1-2020-Andreas-Mogensen.txt · 1KG1L3R9pwSR9yaxQJlZ7JAylm81XOgCY · 76 KB · txt · es done 2026-12-16 (11/11 batches, `Español/posts/Working-Paper-1-2020-Andreas-Mogensen.txt`)
 - [x] es · gpi / Florian-Brandl-et-al_Funding-public-projects-A-case-for-the-Nash-product-rule.txt · 1t3AvTRWjm8R3QejF7yV9J7FaDqxEFqxK · 76 KB · txt · es done 2026-12-16 (10/10 batches, `Español/posts/Florian-Brandl-et-al_Funding-public-projects-A-case-for-the-Nash-product-rule.txt`)
 - [ ] es · gpi / Pettigrew-Effective-altruism-risk-and-human-extinction-2.txt · 1Fag5yve_AXTjKuZfWYLlCmn7o8zbqqOW · 78 KB · txt
 - [x] es · gpi / Andreas_Mogensen_positive_delta.txt · 1K4BNZZc1vMg0MNMjunFTs5SBcBXC5rpw · 78 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Andreas_Mogensen_positive_delta.txt`)
