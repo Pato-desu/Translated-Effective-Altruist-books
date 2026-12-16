@@ -1797,11 +1797,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · gpi / Mogensen_Meaning_Medicine_Merit.txt · 1puj5jccSepfib2iZS79Zhy3xyWfDAW1d · 68 KB · txt
 - [ ] es · gpi / Andreas-Mogensen_meaning-medicine-and-merit.txt · 1mNt6ENyKug06VOzzStPzFwST5OkfT9jF · 68 KB · txt
 - [ ] es · gpi / Tough-Enough_Andreas-Mogensen-and-David-Thorstad.txt · 15BkLBxi8OYnWkM4a43cNgHVcLcL46Yll · 70 KB · txt
-- [ ] es · gpi / Greaves_Cotton-Barratt_bargaining_theoretic_approach.txt · 1X7WNln2dOvAeJ0LTIGN9b3pIoU4Xolqs · 70 KB · txt
+- [x] es · gpi / Greaves_Cotton-Barratt_bargaining_theoretic_approach.txt · 1X7WNln2dOvAeJ0LTIGN9b3pIoU4Xolqs · 70 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Greaves_Cotton-Barratt_bargaining_theoretic_approach.txt`)
 - [x] es · gpi / Working-paper-Christian-J.-Tarsney-Hayden-Wilkinson-Longtermism-in-an-Infinite-World.txt · 1pJMXQUxPk730nZboRAtqi7aI1KGzI1ZQ · 71 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Working-paper-Christian-J.-Tarsney-Hayden-Wilkinson-Longtermism-in-an-Infinite-World.txt`)
 - [ ] es · gpi / David-Thorstad-Against-the-singularity-hypothesis.txt · 1jgm1e3Jxx9i2XUnxf-KqJHzOjznqgV1J · 71 KB · txt
 - [ ] es · gpi / Andreas_Mogensen_staking_our_future.txt · 1yTsLpFHaXww5Opxf3mbVZAYMwdShVVgP · 71 KB · txt
-- [ ] es · gpi / Cotton-Barratt__20Greaves_bargaining_theoretic.txt · 1TuQiZwrcMVbyzbfURgGxe9jHV_WlKm4D · 72 KB · txt
+- [x] es · gpi / Cotton-Barratt__20Greaves_bargaining_theoretic.txt · 1TuQiZwrcMVbyzbfURgGxe9jHV_WlKm4D · 72 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Cotton-Barratt__20Greaves_bargaining_theoretic.txt`)
 - [x] es · gpi / Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism-1.txt · 1TerZmZa_tCJcjqJFChiudVUub9GaY1S1 · 73 KB · txt · es done 2026-12-16 (11/11 batches, `Español/posts/Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism-1.txt`)
 - [x] es · gpi / Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism.txt · 1432vCiyRSkICDEb_yjsVnYP4kuUd7_wB · 73 KB · txt · es done 2026-12-16 (11/11 batches, `Español/posts/Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism.txt`)
 - [x] es · gpi / MacAskill_Mogensen_Paralysis_Argument.txt · 1nyboCCDALinM0ZsbaOXYqnu1j7hjxEvR · 74 KB · txt · es done 2026-12-16 (11/11 batches, `Español/posts/MacAskill_Mogensen_Paralysis_Argument.txt`)
