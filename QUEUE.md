@@ -1815,7 +1815,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · gpi / 1.0-Richard-Pettigrew-Effective-altruism-risk-and-human-extinction.txt · 1VXHH6ASFQ3tp_tq6HWBV0I9bOI-JlCj4 · 78 KB · txt
 - [ ] es · gpi / Fikri-Pitsuwan-GPI-working-paper.txt · 1Kjzdr83wVA6onaS2Kg0GtONFFGdu2DCl · 79 KB · txt
 - [ ] es · gpi / M_C3_A9jean-et-al_Intergenerational-equity-under-catastrophic-climate-change.txt · 1SJ11sEy5vjSM6yX7yixkOIRaBFg_nEZr · 79 KB · txt
-- [ ] es · gpi / Charles-I-Jones_The-end-of-economic-growth-Unintended-consequences-of-a-declining-population.txt · 1nA6X8GYUL0F5Q-wAKdnqUpyMZqzEqzMq · 80 KB · txt
+- [x] es · gpi / Charles-I-Jones_The-end-of-economic-growth-Unintended-consequences-of-a-declining-population.txt · 1nA6X8GYUL0F5Q-wAKdnqUpyMZqzEqzMq · 80 KB · txt · es done 2026-12-16 (10/10 batches, `Español/posts/Charles-I-Jones_The-end-of-economic-growth-Unintended-consequences-of-a-declining-population.txt`)
 - [ ] es · gpi / Toby-Newberry_How-many-lives-does-the-future-hold.txt · 1Xqb5lcs8xLf2XP0wKpWtvqNDI80oeI6k · 82 KB · txt
 - [ ] es · gpi / Jacob-Barrett-and-Andreas-T-Schmidt_Moral-uncertainty-and-public-justification.txt · 1T0oQiIjZBvm-d9kwEEtgy7ntGnTAfqME · 84 KB · txt
 - [ ] es · gpi / Beckstead-Thomas-A-Paradox-for-Tiny-Probabilities-and-Enormous-Values-Version-2.1.txt · 1JCzi5GfAiqGk_xOLV5xpu4j677m51m14 · 85 KB · txt
