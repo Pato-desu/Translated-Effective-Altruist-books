@@ -1792,8 +1792,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Emma-J-Curran-Longtermism-aggregation-and-catastrophic-risk.txt · 1wp4tfbRZ9gesmuW_jY5xOxn2KP092-m2 · 63 KB · txt · es done 2026-12-16 (8/8 batches, `Español/posts/Emma-J-Curran-Longtermism-aggregation-and-catastrophic-risk.txt`)
 - [x] es · gpi / Hayden-Wilkinson-Can-an-evidentialist-be-risk-averse.txt · 1L5zlvx0781A29SQTzdNGY9gLCI-P7lw0 · 63 KB · txt · es done 2026-11-20 (8/8 batches, `Español/posts/Hayden-Wilkinson-Can-an-evidentialist-be-risk-averse.txt`)
 - [x] es · gpi / Mogensen_Maximal_Cluelessness.txt · 1oFQ-YA27fexbSRpOx8GjfsYpnXjy47LJ · 66 KB · txt · es done 2026-11-20 (9/9 batches, `Español/posts/Mogensen_Maximal_Cluelessness.txt`)
-- [ ] es · gpi / Andreas_Mogensen_maximal_cluelessness.txt · 1s31e8t7_UKzMLH53Lu6CRSVFZN1K6_mK · 67 KB · txt
-- [ ] es · gpi / Andreas-Mogensen_Maximal-cluelessness.txt · 1fkZaSHLsJBLmFwYII0M9X2FQAB2Wn0St · 67 KB · txt
+- [x] es · gpi / Andreas_Mogensen_maximal_cluelessness.txt · 1s31e8t7_UKzMLH53Lu6CRSVFZN1K6_mK · 67 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Andreas_Mogensen_maximal_cluelessness.txt`)
+- [x] es · gpi / Andreas-Mogensen_Maximal-cluelessness.txt · 1fkZaSHLsJBLmFwYII0M9X2FQAB2Wn0St · 67 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/gpi Andreas-Mogensen_Maximal-cluelessness.txt`)
 - [ ] es · gpi / Mogensen_Meaning_Medicine_Merit.txt · 1puj5jccSepfib2iZS79Zhy3xyWfDAW1d · 68 KB · txt
 - [ ] es · gpi / Andreas-Mogensen_meaning-medicine-and-merit.txt · 1mNt6ENyKug06VOzzStPzFwST5OkfT9jF · 68 KB · txt
 - [ ] es · gpi / Tough-Enough_Andreas-Mogensen-and-David-Thorstad.txt · 15BkLBxi8OYnWkM4a43cNgHVcLcL46Yll · 70 KB · txt
