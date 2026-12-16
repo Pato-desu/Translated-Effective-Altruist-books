@@ -1267,14 +1267,14 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · kelsey piper / billionaire-philanthropy-reproductive-health-care-politics.txt · 1S0IGIZL24irnA0WQwwIoDwiTGovxQp8F · 199 KB · txt · es done 2026-11-17 (4/4 batches, `Español/posts/billionaire-philanthropy-reproductive-health-care-politics.txt`)
 - [x] es · kelsey piper / climate-change-human-civilization-existential-risk.txt · 1BsqHIFSZC5I3VQTnf2wX6DgciF_JN1Ik · 200 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/climate-change-human-civilization-existential-risk.txt`)
 - [x] es · kelsey piper / coronavirus-wuhan-panic-pandemic-outbreak.txt · 1pvRPTMHW-3SyFIpBLJV_ntl7L_G31mTV · 200 KB · txt · es done 2026-11-20 (4/4 batches, `Español/posts/coronavirus-wuhan-panic-pandemic-outbreak.txt`)
-- [ ] es · kelsey piper / who-should-get-covid-19-vaccine-first-debate-explained.txt · 11i5FJspuskwLrnJvssTpxZ8ngtm_cB1n · 201 KB · txt
-- [ ] es · kelsey piper / covid-vaccines-transmission-protect-spread-virus-moderna-pfizer.txt · 1gxeGzsicDbb408BUdZEEg_vnyIcWUf-q · 201 KB · txt
-- [ ] es · kelsey piper / bill-gates-coronavirus-vaccines-treatments-billionaires.txt · 1RdhpWWIlQ0YdB8GvPzzNi2You9WsetKI · 203 KB · txt
-- [ ] es · kelsey piper / coronavirus-prepare-outbreak-covid19-health.txt · 1k6qQnnQfIcbXhm6aMJW1hzfQtHEruluY · 203 KB · txt
+- [x] es · kelsey piper / who-should-get-covid-19-vaccine-first-debate-explained.txt · 11i5FJspuskwLrnJvssTpxZ8ngtm_cB1n · 201 KB · txt · es done 2026-12-16 (4/4 batches, `Español/posts/who-should-get-covid-19-vaccine-first-debate-explained.txt`)
+- [x] es · kelsey piper / covid-vaccines-transmission-protect-spread-virus-moderna-pfizer.txt · 1gxeGzsicDbb408BUdZEEg_vnyIcWUf-q · 201 KB · txt · es done 2026-12-16 (4/4 batches, `Español/posts/covid-vaccines-transmission-protect-spread-virus-moderna-pfizer.txt`)
+- [x] es · kelsey piper / bill-gates-coronavirus-vaccines-treatments-billionaires.txt · 1RdhpWWIlQ0YdB8GvPzzNi2You9WsetKI · 203 KB · txt · es done 2026-12-16 (4/4 batches, `Español/posts/bill-gates-coronavirus-vaccines-treatments-billionaires.txt`)
+- [x] es · kelsey piper / coronavirus-prepare-outbreak-covid19-health.txt · 1k6qQnnQfIcbXhm6aMJW1hzfQtHEruluY · 203 KB · txt · es done 2026-12-16 (4/4 batches, `Español/posts/coronavirus-prepare-outbreak-covid19-health.txt`)
 - [ ] es · kelsey piper / predictions-trump-brexit-recession-2019-2020.txt · 1ER3Jj1wvoEtgqisE1EXO26tli7aBJ-9B · 204 KB · txt
 - [ ] es · kelsey piper / predicting-biden-coronavirus-transition-vaccines-2021.txt · 1YB2yNdFamDF6mjPCu7mKcFErFwBhKgK4 · 204 KB · txt
 - [ ] es · kelsey piper / coronavirus-science-peer-review-preprints-grants-medrxiv.txt · 17P8Fyy6MPO8jnqxyyD6_1pAoI7wpebv0 · 207 KB · txt
-- [ ] es · kelsey piper / predict-2020-biden-trump-coronavirus-pandemic.txt · 1QYUaU_xBqSIg7g9BDPwzgKPyjtkWNNLv · 208 KB · txt
+- [x] es · kelsey piper / predict-2020-biden-trump-coronavirus-pandemic.txt · 1QYUaU_xBqSIg7g9BDPwzgKPyjtkWNNLv · 208 KB · txt · es done 2026-12-16 (4/4 batches, `Español/posts/predict-2020-biden-trump-coronavirus-pandemic.txt`)
 - [ ] es · kelsey piper / us-confirmed-coronavirus-cases-world.txt · 1Yw0bxDoatM4Xn3zshs6hZUb0pbe3pWbQ · 214 KB · txt
 - [ ] es · kelsey piper / overpopulation-demographic-transition-population-explained.txt · 1ph8gsDKfMbB3CFyceKWW-bWqcjQB-JJB · 225 KB · txt
 - [ ] es · kelsey piper / ai-artificial-intelligence-machine-learning-safety-alignment.txt · 1epdhdQlCX8iyC3b9Xt1xfIpAbGYw7sJQ · 266 KB · txt
@@ -1321,9 +1321,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · happier lives / 1688148032_.txt · 1DbCUme1ianE6whuoTtyCNijggAlyqGgw · 90 KB · txt · es done 2026-11-14 (12/12 batches, `Español/posts/happier lives 1688148032_.txt`)
 - [x] es · happier lives / 1688148076_.txt · 1P__RBcvsKjxdcP0dVHPUiUhek1xyFSrr · 101 KB · txt · es done 2026-11-15 (13/13 batches, `Español/posts/happier lives 1688148076_.txt`)
 - [x] es · happier lives / 1688148064_.txt · 1OfDOFWgAdnQcwH6GwpeKjN1xrkHmG0Mk · 111 KB · txt · es done 2026-11-15 (15/15 batches, `Español/posts/happier lives 1688148064_.txt`)
-- [ ] es · happier lives / 1688148090_.txt · 13ahuJ894keVhU-sKbn5HZFNlYqw2Tcn2 · 126 KB · txt
+- [x] es · happier lives / 1688148090_.txt · 13ahuJ894keVhU-sKbn5HZFNlYqw2Tcn2 · 126 KB · txt · es done 2026-12-16 (16/16 batches, `Español/posts/happier lives 1688148090_.txt`)
 - [x] es · happier lives / 1688148047_.txt · 1g-zyq_0khR6GcVwwhlex39okGriwWJE1 · 127 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/happier lives 1688148047_.txt`)
-- [ ] es · happier lives / 1688148085_.txt · 1zhDNH_-mp9isi_Gg6SqLIwcoW3HZbUMk · 158 KB · txt
+- [x] es · happier lives / 1688148085_.txt · 1zhDNH_-mp9isi_Gg6SqLIwcoW3HZbUMk · 158 KB · txt · es done 2026-12-16 (20/20 batches, `Español/posts/happier lives 1688148085_.txt`)
 - [ ] es · happier lives / .html.txt · 1-IjWvCwYzg0nZkyvHq028HHRYLFCnQwa · 698 KB · txt
 - [-] es · Reducing-Suffering / The ﹪22Phenomenal Overflow﹪22 Debate is Disputing Definitions.pdf.txt · 1QBxhzCo7gROMuuk_5jXZ6BedWvgVbGXA · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · Reducing-Suffering / Why Free Will is Not an ﹪22Illusion﹪22.pdf.txt · 1t8UbLza8ZNmmtSxTlUDN003OKI4j3OFU · 1 KB · txt · under 2 KB: empty page or stub
@@ -1730,9 +1730,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Rethink Priorities / 1.txt · 1t9OuY7R-bpMTx0rSQJ9M7LnwGv790k4- · 111 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 1.txt`)
 - [x] es · Rethink Priorities / 104.txt · 1nvMlRm2FxSDEyZ5X2JSwS1aqwEEXIaJv · 112 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 104.txt`)
 - [x] es · Rethink Priorities / 74.txt · 1ZVdp53aQPiK-xtGroXJ_95XfmhGyTkXs · 114 KB · txt · es done 2026-11-20 (16/16 batches, `Español/posts/Rethink Priorities 74.txt`)
-- [ ] es · Rethink Priorities / Intervention report﹕ charter cities — Rethink Priorities.txt · 1V7dd22W7IO0eqbAetSr8zlIX0uELceDE · 114 KB · txt
-- [ ] es · Rethink Priorities / 15.txt · 1t7astlyEumHi57HwnEb7wI4nkGS_9FlF · 116 KB · txt
-- [ ] es · Rethink Priorities / 94.txt · 1tglthZBSiR7jPDdhWzRAxgWSPdoAv8ff · 122 KB · txt
+- [x] es · Rethink Priorities / Intervention report﹕ charter cities — Rethink Priorities.txt · 1V7dd22W7IO0eqbAetSr8zlIX0uELceDE · 114 KB · txt · es done 2026-12-16 (17/17 batches, `Español/posts/Intervention report﹕ charter cities — Rethink Priorities.txt`)
+- [x] es · Rethink Priorities / 15.txt · 1t7astlyEumHi57HwnEb7wI4nkGS_9FlF · 116 KB · txt · es done 2026-12-16 (16/16 batches, `Español/posts/Rethink Priorities 15.txt`)
+- [x] es · Rethink Priorities / 94.txt · 1tglthZBSiR7jPDdhWzRAxgWSPdoAv8ff · 122 KB · txt · es done 2026-12-16 (18/18 batches, `Español/posts/Rethink Priorities 94.txt`)
 - [x] es · Rethink Priorities / 105.txt · 11u9ZRO7hEYPSDACreLvPtFuMvxf0oAdh · 126 KB · txt · es done 2026-11-20 (18/18 batches, `Español/posts/Rethink Priorities 105.txt`)
 - [x] es · Rethink Priorities / 118.txt · 1brl7c6HQDA7jYBSyED4tHLULqhFjGzHR · 130 KB · txt · es done 2026-11-20 (18/18 batches, `Español/posts/Rethink Priorities 118.txt`)
 - [x] es · Rethink Priorities / 37.txt · 1gwaivh3x0FQEUqro93Eoaoh3OtKAvioA · 143 KB · txt · es done 2026-11-20 (20/20 batches, `Español/posts/Rethink Priorities 37.txt`)
@@ -1810,7 +1810,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · gpi / Florian-Brandl-et-al_Funding-public-projects-A-case-for-the-Nash-product-rule.txt · 1t3AvTRWjm8R3QejF7yV9J7FaDqxEFqxK · 76 KB · txt
 - [ ] es · gpi / Pettigrew-Effective-altruism-risk-and-human-extinction-2.txt · 1Fag5yve_AXTjKuZfWYLlCmn7o8zbqqOW · 78 KB · txt
 - [ ] es · gpi / Andreas_Mogensen_positive_delta.txt · 1K4BNZZc1vMg0MNMjunFTs5SBcBXC5rpw · 78 KB · txt
-- [ ] es · gpi / Andreas-Mogensen_the-only-ethical-argument-for-positive-delta.txt · 16qCm1YiLGxU1Cc9GHDoDVPrbhlNUfrTE · 78 KB · txt
+- [x] es · gpi / Andreas-Mogensen_the-only-ethical-argument-for-positive-delta.txt · 16qCm1YiLGxU1Cc9GHDoDVPrbhlNUfrTE · 78 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Andreas-Mogensen_the-only-ethical-argument-for-positive-delta.txt`)
 - [ ] es · gpi / William-MacAskill_Are-we-living-at-the-hinge-of-history.txt · 1rtzTTmAAl9TN18hBolcQED3dHl4Gg6QX · 78 KB · txt
 - [ ] es · gpi / 1.0-Richard-Pettigrew-Effective-altruism-risk-and-human-extinction.txt · 1VXHH6ASFQ3tp_tq6HWBV0I9bOI-JlCj4 · 78 KB · txt
 - [ ] es · gpi / Fikri-Pitsuwan-GPI-working-paper.txt · 1Kjzdr83wVA6onaS2Kg0GtONFFGdu2DCl · 79 KB · txt
