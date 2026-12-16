@@ -1798,18 +1798,18 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · gpi / Andreas-Mogensen_meaning-medicine-and-merit.txt · 1mNt6ENyKug06VOzzStPzFwST5OkfT9jF · 68 KB · txt
 - [ ] es · gpi / Tough-Enough_Andreas-Mogensen-and-David-Thorstad.txt · 15BkLBxi8OYnWkM4a43cNgHVcLcL46Yll · 70 KB · txt
 - [ ] es · gpi / Greaves_Cotton-Barratt_bargaining_theoretic_approach.txt · 1X7WNln2dOvAeJ0LTIGN9b3pIoU4Xolqs · 70 KB · txt
-- [ ] es · gpi / Working-paper-Christian-J.-Tarsney-Hayden-Wilkinson-Longtermism-in-an-Infinite-World.txt · 1pJMXQUxPk730nZboRAtqi7aI1KGzI1ZQ · 71 KB · txt
+- [x] es · gpi / Working-paper-Christian-J.-Tarsney-Hayden-Wilkinson-Longtermism-in-an-Infinite-World.txt · 1pJMXQUxPk730nZboRAtqi7aI1KGzI1ZQ · 71 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Working-paper-Christian-J.-Tarsney-Hayden-Wilkinson-Longtermism-in-an-Infinite-World.txt`)
 - [ ] es · gpi / David-Thorstad-Against-the-singularity-hypothesis.txt · 1jgm1e3Jxx9i2XUnxf-KqJHzOjznqgV1J · 71 KB · txt
 - [ ] es · gpi / Andreas_Mogensen_staking_our_future.txt · 1yTsLpFHaXww5Opxf3mbVZAYMwdShVVgP · 71 KB · txt
 - [ ] es · gpi / Cotton-Barratt__20Greaves_bargaining_theoretic.txt · 1TuQiZwrcMVbyzbfURgGxe9jHV_WlKm4D · 72 KB · txt
-- [ ] es · gpi / Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism-1.txt · 1TerZmZa_tCJcjqJFChiudVUub9GaY1S1 · 73 KB · txt
+- [x] es · gpi / Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism-1.txt · 1TerZmZa_tCJcjqJFChiudVUub9GaY1S1 · 73 KB · txt · es done 2026-12-16 (11/11 batches, `Español/posts/Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism-1.txt`)
 - [x] es · gpi / Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism.txt · 1432vCiyRSkICDEb_yjsVnYP4kuUd7_wB · 73 KB · txt · es done 2026-12-16 (11/11 batches, `Español/posts/Hilary-Greaves-and-Christian-Tarsney-Minimal-and-Expansive-Longtermism.txt`)
 - [ ] es · gpi / MacAskill_Mogensen_Paralysis_Argument.txt · 1nyboCCDALinM0ZsbaOXYqnu1j7hjxEvR · 74 KB · txt
 - [ ] es · gpi / William-MacAskill-and-Andreas-Mogensen_paralysis_argument.txt · 1jijJgmyzmNFFXdWicFqwwpDjt6WH0HR3 · 74 KB · txt
 - [ ] es · gpi / Working-Paper-1-2020-Andreas-Mogensen.txt · 1KG1L3R9pwSR9yaxQJlZ7JAylm81XOgCY · 76 KB · txt
 - [ ] es · gpi / Florian-Brandl-et-al_Funding-public-projects-A-case-for-the-Nash-product-rule.txt · 1t3AvTRWjm8R3QejF7yV9J7FaDqxEFqxK · 76 KB · txt
 - [ ] es · gpi / Pettigrew-Effective-altruism-risk-and-human-extinction-2.txt · 1Fag5yve_AXTjKuZfWYLlCmn7o8zbqqOW · 78 KB · txt
-- [ ] es · gpi / Andreas_Mogensen_positive_delta.txt · 1K4BNZZc1vMg0MNMjunFTs5SBcBXC5rpw · 78 KB · txt
+- [x] es · gpi / Andreas_Mogensen_positive_delta.txt · 1K4BNZZc1vMg0MNMjunFTs5SBcBXC5rpw · 78 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Andreas_Mogensen_positive_delta.txt`)
 - [x] es · gpi / Andreas-Mogensen_the-only-ethical-argument-for-positive-delta.txt · 16qCm1YiLGxU1Cc9GHDoDVPrbhlNUfrTE · 78 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Andreas-Mogensen_the-only-ethical-argument-for-positive-delta.txt`)
 - [x] es · gpi / William-MacAskill_Are-we-living-at-the-hinge-of-history.txt · 1rtzTTmAAl9TN18hBolcQED3dHl4Gg6QX · 78 KB · txt · es done 2026-12-16 (12/12 batches, `Español/posts/William-MacAskill_Are-we-living-at-the-hinge-of-history.txt`)
 - [ ] es · gpi / 1.0-Richard-Pettigrew-Effective-altruism-risk-and-human-extinction.txt · 1VXHH6ASFQ3tp_tq6HWBV0I9bOI-JlCj4 · 78 KB · txt
