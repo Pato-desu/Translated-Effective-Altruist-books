@@ -1788,7 +1788,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Karri-Heikkiken-GPI-working-paper-1.txt · 1Rr4-zcs9mKouy3SZuBjFklFOIJrp7yt5 · 60 KB · txt · es done 2026-10-30 (8/8 batches, `Español/posts/Karri-Heikkiken-GPI-working-paper-1.txt`)
 - [x] es · gpi / Maya-Eden_The-cross-sectional-implications-of-the-social-discount-rate.txt · 1tRwzJa3OFTPnyCrW2aDQte7XBWZ-60Gk · 61 KB · txt · es done 2026-11-20 (8/8 batches, `Español/posts/Maya-Eden_The-cross-sectional-implications-of-the-social-discount-rate.txt`)
 - [x] es · gpi / Mogensen_doomsday_rings_twice.txt · 18DlxmggYlKGCw66G5dlFU0sMAXPScKIO · 61 KB · txt · es done 2026-11-20 (6/6 batches, `Español/posts/Mogensen_doomsday_rings_twice.txt`)
-- [ ] es · gpi / Thomas-Doomsday-and-Objective-Chance-Version-2.txt · 1ctjzxxVvZ5ylHDEEXEt8mkLsBJLgpigs · 61 KB · txt
+- [x] es · gpi / Thomas-Doomsday-and-Objective-Chance-Version-2.txt · 1ctjzxxVvZ5ylHDEEXEt8mkLsBJLgpigs · 61 KB · txt · es done 2026-12-16 (8/8 batches, `Español/posts/Thomas-Doomsday-and-Objective-Chance-Version-2.txt`)
 - [x] es · gpi / Emma-J-Curran-Longtermism-aggregation-and-catastrophic-risk.txt · 1wp4tfbRZ9gesmuW_jY5xOxn2KP092-m2 · 63 KB · txt · es done 2026-12-16 (8/8 batches, `Español/posts/Emma-J-Curran-Longtermism-aggregation-and-catastrophic-risk.txt`)
 - [x] es · gpi / Hayden-Wilkinson-Can-an-evidentialist-be-risk-averse.txt · 1L5zlvx0781A29SQTzdNGY9gLCI-P7lw0 · 63 KB · txt · es done 2026-11-20 (8/8 batches, `Español/posts/Hayden-Wilkinson-Can-an-evidentialist-be-risk-averse.txt`)
 - [x] es · gpi / Mogensen_Maximal_Cluelessness.txt · 1oFQ-YA27fexbSRpOx8GjfsYpnXjy47LJ · 66 KB · txt · es done 2026-11-20 (9/9 batches, `Español/posts/Mogensen_Maximal_Cluelessness.txt`)

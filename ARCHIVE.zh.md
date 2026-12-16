@@ -2501,3 +2501,4 @@
 | **Andreas_Mogensen_positive_delta** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Andreas_Mogensen_positive_delta.txt) · [英语 TXT](English%2C%20Original/posts/Andreas_Mogensen_positive_delta.txt) |
 | **Andreas_Mogensen_maximal_cluelessness** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Andreas_Mogensen_maximal_cluelessness.txt) · [英语 TXT](English%2C%20Original/posts/Andreas_Mogensen_maximal_cluelessness.txt) |
 | **gpi Andreas-Mogensen_Maximal-cluelessness** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/gpi%20Andreas-Mogensen_Maximal-cluelessness.txt) · [英语 TXT](English%2C%20Original/posts/gpi%20Andreas-Mogensen_Maximal-cluelessness.txt) |
+| **Thomas-Doomsday-and-Objective-Chance-Version-2** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Thomas-Doomsday-and-Objective-Chance-Version-2.txt) · [英语 TXT](English%2C%20Original/posts/Thomas-Doomsday-and-Objective-Chance-Version-2.txt) |

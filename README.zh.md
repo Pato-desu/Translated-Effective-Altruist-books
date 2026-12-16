@@ -36,7 +36,7 @@
 | **What We Owe the Future** | William MacAskill | 中文, 英语 | [中文 EPUB](Chinese/%E6%9C%AA%E6%9D%A5%E7%9A%84%E4%BA%8F%E6%AC%A0%20What%20We%20Owe%20the%20Future.epub) · [英语 PDF](English%2C%20Original/What%20We%20Owe%20Future%20Macaskill.pdf) |
 | **A Rationalist's Tale**（LessWrong 文章） | Luke Muehlhauser (lukeprog) | 西班牙语 | [西班牙语 EPUB](Espa%C3%B1ol/posts/A%20Rationalist%27s%20Tale%20-%20LessWrong.epub) |
 
-除书籍外，另有 2495 篇短篇文本（文章、论坛与博客帖子、论文）已翻译：见 [ARCHIVE.zh.md](ARCHIVE.zh.md)。 <!-- archive-link -->
+除书籍外，另有 2496 篇短篇文本（文章、论坛与博客帖子、论文）已翻译：见 [ARCHIVE.zh.md](ARCHIVE.zh.md)。 <!-- archive-link -->
 
 ## 制作方式与质量
 
