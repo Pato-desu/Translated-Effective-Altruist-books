@@ -140,18 +140,21 @@ class State:
             self._glossary = qamod.load_glossary(self.glossary_path)
         return self._glossary
 
-    def judge(self, n: int, route: str = "unknown", model: str = "unknown", step: str | None = None) -> dict | None:
-        """QA the output of batch n if it has not been judged yet; record the attempt. Returns it."""
+    def judge(self, n: int, route: str = "unknown", model: str = "unknown", step: str | None = None,
+              force: bool = False) -> dict | None:
+        """QA the output of batch n if it has not been judged yet; record the attempt. Returns it.
+        force: the caller just wrote this output for a claimed step, so judge it even if the bytes and
+        mtime match the last attempt (a retry can give the same answer within one mtime tick)."""
         outp = self.out_path(n)
         if not outp.is_file():
             return None
         sha, sig = sha_of(outp), sig_of(outp)
         e = self.entry(n)
         last = e["attempts"][-1] if e["attempts"] else None
-        if last and last.get("out_sig") == sig:
+        if last and last.get("out_sig") == sig and not force:
             return None
         # a fresh checkout changes mtimes: identical bytes with no claim in flight are not a new attempt
-        if last and last.get("out_sha") == sha and not e.get("inflight"):
+        if last and last.get("out_sha") == sha and not e.get("inflight") and not force:
             return None
         batch = json.loads(self.batch_path(n).read_text(encoding="utf-8"))
         try:
@@ -350,7 +353,7 @@ def run_batches(st: State, translators: dict[str, Translator], cap: int | None =
             log["disabled"].append(t["route"])
             continue
         write_out(st.out_path(n), out)
-        att = st.judge(n)
+        att = st.judge(n, force=True)
         st.save()
         log["translated"] += 1
         if att and not att["ok"]:

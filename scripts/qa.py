@@ -115,6 +115,9 @@ _CJK_WARN_RULES = [
 _LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z'’.-]*(?:[  ]+[A-Za-z][A-Za-z'’.-]*){3,}")
 
 
+_CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
 def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Result:
     cfg = config.lang_cfg(lang)
     lo, hi = cfg["length_ratio"]
@@ -163,6 +166,9 @@ def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Re
                 res.errors.append(f"{uid}: {nest}")
         if "<" in TOKEN.sub("", t):
             res.errors.append(f"{uid}: stray '<' in the text (write &lt; for a literal one)")
+        # control characters the source lacks (a translator that mangled accents into \x10)
+        if len(_CTRL.findall(t)) > len(_CTRL.findall(s)):
+            res.errors.append(f"{uid}: control characters not in the source (mangled letters?)")
         ls, lt = _vlen(s, lang), _vlen(t, lang)
         if uid not in accept:  # accepted units (references, garbled source) do not count toward the batch ratio
             tot_src += ls

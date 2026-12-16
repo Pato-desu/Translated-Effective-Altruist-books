@@ -147,6 +147,12 @@ def test_stray_angle_bracket_and_empty_and_wrong_type():
     assert has(errors("es", {"nope": 1}), "a1: missing from the output")
 
 
+def test_control_characters_not_in_source_rejected():
+    mangled = GOOD["es"]["a2"].replace("a", "\x10", 1)
+    assert has(errors("es", out_of("es", a2=mangled)), "control characters")
+    assert not has(errors("es", out_of("es")), "control characters")
+
+
 def test_accept_ids_skips_english_check():
     ref = {"units": [{"id": "r1", "text": "MacAskill, W. (2015). Doing Good Better: How Effective Altruism Can Help You Make a Difference."}]}
     out = {"units": [{"id": "r1", "text": "MacAskill, W. (2015). Doing Good Better: How Effective Altruism Can Help You Make a Difference."}]}
