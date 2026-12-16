@@ -1812,7 +1812,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Andreas_Mogensen_positive_delta.txt · 1K4BNZZc1vMg0MNMjunFTs5SBcBXC5rpw · 78 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Andreas_Mogensen_positive_delta.txt`)
 - [x] es · gpi / Andreas-Mogensen_the-only-ethical-argument-for-positive-delta.txt · 16qCm1YiLGxU1Cc9GHDoDVPrbhlNUfrTE · 78 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Andreas-Mogensen_the-only-ethical-argument-for-positive-delta.txt`)
 - [x] es · gpi / William-MacAskill_Are-we-living-at-the-hinge-of-history.txt · 1rtzTTmAAl9TN18hBolcQED3dHl4Gg6QX · 78 KB · txt · es done 2026-12-16 (12/12 batches, `Español/posts/William-MacAskill_Are-we-living-at-the-hinge-of-history.txt`)
-- [ ] es · gpi / 1.0-Richard-Pettigrew-Effective-altruism-risk-and-human-extinction.txt · 1VXHH6ASFQ3tp_tq6HWBV0I9bOI-JlCj4 · 78 KB · txt
+- [x] es · gpi / 1.0-Richard-Pettigrew-Effective-altruism-risk-and-human-extinction.txt · 1VXHH6ASFQ3tp_tq6HWBV0I9bOI-JlCj4 · 78 KB · txt · es done 2026-12-16 (10/10 batches, `Español/posts/1.0-Richard-Pettigrew-Effective-altruism-risk-and-human-extinction.txt`)
 - [ ] es · gpi / Fikri-Pitsuwan-GPI-working-paper.txt · 1Kjzdr83wVA6onaS2Kg0GtONFFGdu2DCl · 79 KB · txt
 - [ ] es · gpi / M_C3_A9jean-et-al_Intergenerational-equity-under-catastrophic-climate-change.txt · 1SJ11sEy5vjSM6yX7yixkOIRaBFg_nEZr · 79 KB · txt
 - [x] es · gpi / Charles-I-Jones_The-end-of-economic-growth-Unintended-consequences-of-a-declining-population.txt · 1nA6X8GYUL0F5Q-wAKdnqUpyMZqzEqzMq · 80 KB · txt · es done 2026-12-16 (10/10 batches, `Español/posts/Charles-I-Jones_The-end-of-economic-growth-Unintended-consequences-of-a-declining-population.txt`)
