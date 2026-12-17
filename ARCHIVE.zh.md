@@ -2526,3 +2526,4 @@
 | **819565v1.full** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/819565v1.full.txt) · [英语 TXT](English%2C%20Original/posts/819565v1.full.txt) |
 | **13197_2016_Article_2197** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/13197_2016_Article_2197.txt) · [英语 TXT](English%2C%20Original/posts/13197_2016_Article_2197.txt) |
 | **Nuclear_20Winter_20Seaweed.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Nuclear_20Winter_20Seaweed.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Nuclear_20Winter_20Seaweed.pdf.txt) |
+| **Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt) |
