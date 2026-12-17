@@ -2534,3 +2534,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **1688259788_simon** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259788_simon.txt) · [Inglés TXT](English%2C%20Original/posts/1688259788_simon.txt) |
 | **1688259789_jaime** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259789_jaime.txt) · [Inglés TXT](English%2C%20Original/posts/1688259789_jaime.txt) |
 | **rs155transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs155transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs155transcript.txt) |
+| **sh-2019-0001** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/sh-2019-0001.txt) · [Inglés TXT](English%2C%20Original/posts/sh-2019-0001.txt) |

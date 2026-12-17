@@ -2991,7 +2991,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / sample_chapter_competing_in_the_age_of_ai_0412.txt · 1lMjj9MNm-x23kPmYnBi0pt5IxS8b6kaj · 57 KB · txt · es done 2026-11-10 (7/7 batches, `Español/posts/sample_chapter_competing_in_the_age_of_ai_0412.txt`)
 - [x] es · arxiv papers (rough) / ChallengesOBframeworkDeanonymized.txt · 1iH1z4qNjh_JhPwjm_dw1mh6euwoUz8IA · 59 KB · txt · es done 2026-11-11 (8/8 batches, `Español/posts/ChallengesOBframeworkDeanonymized.txt`)
 - [x] es · arxiv papers (rough) / qt0xj3356j.txt · 1VcgTuf_TAF3tcix5RZEm2C_DFGU8Ljd9 · 60 KB · txt · es done 2026-11-11 (8/8 batches, `Español/posts/qt0xj3356j.txt`)
-- [ ] es · arxiv papers (rough) / sh-2019-0001.txt · 1GwC17iFeZ8NEOqk0gzyQbIJX0i2Tu9R- · 61 KB · txt
+- [x] es · arxiv papers (rough) / sh-2019-0001.txt · 1GwC17iFeZ8NEOqk0gzyQbIJX0i2Tu9R- · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/sh-2019-0001.txt`)
 - [ ] es · arxiv papers (rough) / TnC2017Final.txt · 1u1PtCQUjdDiuT4bPzIqjDJIgknUTiZxO · 61 KB · txt
 - [ ] es · arxiv papers (rough) / 2021-PMAA-14-Brodecki.txt · 1C4imy0zBn-YeaTDIUjiEc1gEXR7m9lZq · 62 KB · txt
 - [ ] es · arxiv papers (rough) / ArtificialIntelligenceAndCommu.txt · 18fPH5rC7Rdea4P-qz4Y7LGUGdXVrk5vc · 62 KB · txt
