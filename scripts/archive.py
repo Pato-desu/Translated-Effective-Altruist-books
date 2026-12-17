@@ -46,12 +46,40 @@ def out_path(src: Path, lang: str, root: Path = config.ROOT) -> Path:
 
 
 def prepared_path(src: Path, root: Path = config.ROOT) -> Path:
-    """Where the file to split lives: the source itself, or for a PDF its Markdown chapters in work/."""
+    """Where the file to split lives: the source itself, for a PDF its Markdown chapters in work/, and for a
+    word-per-line text its reflowed copy in work/ when `prepare` made one."""
     src = Path(src)
+    slug = config.slugify(src.name)
     if src.suffix.lower() == ".pdf":
-        slug = config.slugify(src.name)
         return root / "work" / slug / f"{slug}.md"
-    return src
+    reflowed = root / "work" / slug / src.name
+    return reflowed if reflowed.is_file() else src
+
+
+def is_word_per_line(text: str) -> bool:
+    """A PDF-to-text scrape that wrote one word per line (most lines a single token), so a line is not a sentence."""
+    lines = [l for l in text.splitlines() if l.strip()]
+    return len(lines) >= 200 and sum(1 for l in lines if len(l.split()) <= 1) >= 0.6 * len(lines)
+
+
+def reflow_words(text: str) -> str:
+    """Join a word-per-line scrape back into its printed lines. In these scrapes a line that ends with a space closes
+    a printed line, a bare line is one word of it, and a blank line stays a paragraph break."""
+    out, cur = [], []
+    for line in text.split("\n"):
+        if not line.strip():
+            if cur:
+                out.append(" ".join(cur))
+                cur = []
+            out.append("")
+            continue
+        cur.append(line.strip())
+        if line.endswith((" ", "\t")):
+            out.append(" ".join(cur))
+            cur = []
+    if cur:
+        out.append(" ".join(cur))
+    return re.sub(r" ([,.;:)])", r"\1", "\n".join(out))
 
 
 def prepare(src: Path, root: Path = config.ROOT) -> Path:
@@ -63,6 +91,12 @@ def prepare(src: Path, root: Path = config.ROOT) -> Path:
         text, _ = pdfread.convert(src, src.stem)
         md.parent.mkdir(parents=True, exist_ok=True)
         md.write_text(text, encoding="utf-8")
+    elif src.suffix.lower() in (".txt", ".text"):
+        text = src.read_text(encoding="utf-8", errors="replace")
+        if is_word_per_line(text):  # translate printed lines, not single words; the original is kept as it is
+            md = root / "work" / config.slugify(src.name) / src.name
+            md.parent.mkdir(parents=True, exist_ok=True)
+            md.write_text(reflow_words(text), encoding="utf-8")
     return md
 
 

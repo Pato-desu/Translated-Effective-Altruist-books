@@ -164,10 +164,12 @@ def cmd_next(files: int, max_kb: float) -> list[dict]:
                 continue
             src = hits[0]
         rel = src.relative_to(ROOT).as_posix()
-        sh("scripts/archive.py", "prepare", rel, "es")
-        sh("scripts/epub.py", "split", rel, "es")
-        sh("scripts/epub.py", "begin", rel, "es")
+        prep = (ROOT / sh("scripts/archive.py", "prepare", rel, "es").strip()).resolve().relative_to(ROOT).as_posix()
+        sh("scripts/epub.py", "split", prep, "es")
+        sh("scripts/epub.py", "begin", prep, "es")
         f = {"id": q["id"], "src": rel, "path": q["path"], "slug": slug}
+        if prep != rel:  # a word-per-line scrape is translated from its reflowed copy in work/
+            f["prep"] = prep
         state["files"].append(f)
         taken.add(slug)
         jobs += _claim(f)
@@ -178,11 +180,11 @@ def cmd_next(files: int, max_kb: float) -> list[dict]:
 def _claim(f: dict, reclaim: bool = False) -> list[dict]:
     if f.get("done"):
         return []
-    args = ["scripts/epub.py", "next-batches", f["src"], "es", "--claim", "--json"]
+    args = ["scripts/epub.py", "next-batches", f.get("prep", f["src"]), "es", "--claim", "--json"]
     if reclaim:
         args.append("--reclaim")
     wdir = ROOT / "work" / f["slug"] / "es"
-    return [{"src": f["src"], "batch": (wdir / b["file"]).relative_to(ROOT).as_posix(),
+    return [{"src": f.get("prep", f["src"]), "batch": (wdir / b["file"]).relative_to(ROOT).as_posix(),
              "out": (wdir / b["out"]).relative_to(ROOT).as_posix(), "model": b["model"]}
             for b in json.loads(sh(*args) or "[]")]
 
@@ -215,7 +217,7 @@ def cmd_finish() -> list[str]:
             continue
         idx = json.loads((ROOT / "work" / f["slug"] / "es" / "index.json").read_text())
         n = len(idx.get("batches", idx)) if isinstance(idx, (dict, list)) else 0
-        sh("scripts/epub.py", "collect", f["src"], "es")
+        sh("scripts/epub.py", "collect", f.get("prep", f["src"]), "es")
         passed = sum(1 for q in (ROOT / "work" / f["slug"] / "es").glob("batch-*.qa.json")
                      if json.loads(q.read_text()).get("ok"))
         if not n or passed < n:

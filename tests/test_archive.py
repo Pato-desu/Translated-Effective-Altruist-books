@@ -80,3 +80,24 @@ def test_resolve_book_looks_in_subfolders(tmp_path):
     (tmp_path / "inbox").mkdir()
     (tmp_path / "inbox" / "Some Book.pdf.part").write_bytes(b"half")
     assert config.resolve_book("some book", tmp_path)[1] == f.resolve()
+
+
+def test_word_per_line_scrape_is_reflowed_in_work_and_original_kept(tmp_path):
+    words = ("This research \ncompares\ncustomary\nand\nalternative\nspace\nfoods \n" * 40).replace("foods \n", "foods\n,\nmore \n")
+    src = tmp_path / "inbox" / "scrape.pdf.txt"
+    src.parent.mkdir()
+    src.write_text(words + "\nEnd of text.\n", encoding="utf-8")
+    assert archive.is_word_per_line(words) and not archive.is_word_per_line(TXT * 300)
+    prepared = archive.prepare(src, tmp_path)
+    assert prepared == tmp_path / "work" / "scrape-pdf" / "scrape.pdf.txt" == archive.prepared_path(src, tmp_path)
+    lines = prepared.read_text(encoding="utf-8").splitlines()
+    assert lines[:3] == ["This research", "compares customary and alternative space foods, more", "This research"]
+    out = run(src, tmp_path)
+    assert out.read_text(encoding="utf-8").startswith("This research\ncompares customary")
+    assert (tmp_path / "English, Original" / "posts" / "scrape.pdf.txt").read_text(encoding="utf-8") == words + "\nEnd of text.\n"
+
+
+def test_plain_text_is_not_reflowed(tmp_path):
+    src = tmp_path / "memo.txt"
+    src.write_text(TXT, encoding="utf-8")
+    assert archive.prepare(src, tmp_path) == src
