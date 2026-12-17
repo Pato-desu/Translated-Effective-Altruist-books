@@ -1832,7 +1832,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Nebel-Stefansson-Calibration-dilemmas-in-the-ethics-of-distribution.txt · 1j2utLT_KMtv75YURhSPEeBAsPtSWLTa6 · 98 KB · txt · es done 2026-12-17 (12/12 batches, `Español/posts/Nebel-Stefansson-Calibration-dilemmas-in-the-ethics-of-distribution.txt`)
 - [x] es · gpi / Time-discounting-consistency-and-special-obligations_Harry-R-Lloyd.txt · 1JIAu7MjfIfM0CWbF0rAyZalrextY0q9E · 103 KB · txt · es done 2026-12-17 (13/13 batches, `Español/posts/Time-discounting-consistency-and-special-obligations_Harry-R-Lloyd.txt`)
 - [-] es · gpi / Greaves_MacAskill_strong_longtermism.txt · 1TVHgOjLbgGHFVvwdETZcBD-lgYSFubQ2 · 103 KB · txt · text layer is font-shifted (letters substituted, spaces lost), unreadable; the same paper is queued as The-Case-for-Strong-Longtermism-GPI-Working-Paper-June-2021
-- [ ] es · gpi / Teruji_Thomas_asymmetry_uncertainty.txt · 1wIkfCBgFRIC2vZBJAhiIsr13SjrtCqNn · 103 KB · txt
+- [-] es · gpi / Teruji_Thomas_asymmetry_uncertainty.txt · 1wIkfCBgFRIC2vZBJAhiIsr13SjrtCqNn · 103 KB · txt · text layer is font-shifted (each letter +1, e.g. UIF = THE), unreadable as is; decodable later; the same paper is queued as Thomas-Asymmetry-paper.txt
 - [ ] es · gpi / Thomas-Asymmetry-paper.txt · 1nK_S-aoojWQHxTTMYpFGP0jx3ZaKSpF0 · 104 KB · txt
 - [ ] es · gpi / The-Case-for-Strong-Longtermism-GPI-Working-Paper-June-2021-2-2.txt · 1s6HMSomAShdwY2_goWEJ6DaI9lr_vHhd · 106 KB · txt
 - [ ] es · gpi / Jacob-Barrett-and-Andreas-T-Schmidt-Longtermist-political-philosophy.txt · 1onfOIqUySNoAKCWPY8p7tQMJ8AIvWwI7 · 106 KB · txt
