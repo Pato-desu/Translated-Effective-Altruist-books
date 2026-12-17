@@ -2517,3 +2517,4 @@
 | **Hayden-Wilkinson_In-defence-of-fanaticism** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Hayden-Wilkinson_In-defence-of-fanaticism.txt) · [英语 TXT](English%2C%20Original/posts/Hayden-Wilkinson_In-defence-of-fanaticism.txt) |
 | **Mogensen_Meaning_Medicine_Merit** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Mogensen_Meaning_Medicine_Merit.txt) · [英语 TXT](English%2C%20Original/posts/Mogensen_Meaning_Medicine_Merit.txt) |
 | **Andreas-Mogensen_meaning-medicine-and-merit** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Andreas-Mogensen_meaning-medicine-and-merit.txt) · [英语 TXT](English%2C%20Original/posts/Andreas-Mogensen_meaning-medicine-and-merit.txt) |
+| **Pettigrew-Effective-altruism-risk-and-human-extinction-2** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Pettigrew-Effective-altruism-risk-and-human-extinction-2.txt) · [英语 TXT](English%2C%20Original/posts/Pettigrew-Effective-altruism-risk-and-human-extinction-2.txt) |
