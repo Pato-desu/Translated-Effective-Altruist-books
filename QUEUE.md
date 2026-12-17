@@ -1821,7 +1821,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · gpi / Beckstead-Thomas-A-Paradox-for-Tiny-Probabilities-and-Enormous-Values-Version-2.1.txt · 1JCzi5GfAiqGk_xOLV5xpu4j677m51m14 · 85 KB · txt · skipped 2026-12-17: the text export is glyph-garbled (font without a Unicode map, letters shifted), no readable English; the readable copy is `gpi / Nick-Beckstead-and-Teruji-Thomas_A-paradox-for-tiny-probabilities-and-enormous-values.txt`
 - [-] es · gpi / Beckstead-Thomas-A-Paradox-for-Tiny-Probabilities-and-Enormous-Values-Version-2.txt · 1QEX1-E5k0HPXHw804N5i8MuyurtBXnjY · 85 KB · txt · skipped 2026-12-17: the text export is glyph-garbled (font without a Unicode map, letters shifted), no readable English; the readable copy is `gpi / Nick-Beckstead-and-Teruji-Thomas_A-paradox-for-tiny-probabilities-and-enormous-values.txt`
 - [x] es · gpi / Hayden-Wilkinson_In-defence-of-fanaticism.txt · 1-8Wq4alHZcRJQcm83AzDRi2v-3Px6BGN · 85 KB · txt · es done 2026-12-17 (11/11 batches, `Español/posts/Hayden-Wilkinson_In-defence-of-fanaticism.txt`)
-- [ ] es · gpi / Mogensen_Staking_Our_Future.txt · 16yKz3DvvvZX4GuYLPSaGf9kSQNUXjrj3 · 87 KB · txt
+- [x] es · gpi / Mogensen_Staking_Our_Future.txt · 16yKz3DvvvZX4GuYLPSaGf9kSQNUXjrj3 · 87 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/Mogensen_Staking_Our_Future.txt`)
 - [ ] es · gpi / Working-paper-The-Conservation-Multiplier-Bard-Harstad-1.txt · 1mB9i_B8a-RCXM3FYh7BUy20pzXC6i6g7 · 87 KB · txt
 - [ ] es · gpi / Jeffrey-Sanford-Russell_On-two-arguments-for-Fanaticism.txt · 1sFst5GaeBe5loYGsWOdsXJpBbiS7z46U · 91 KB · txt
 - [ ] es · gpi / Mogensen_The_only_ethical_argument_for_positive_delta.txt · 1zy4w2eEAZfp033LhNqNqtBRq0LtflqA9 · 92 KB · txt
