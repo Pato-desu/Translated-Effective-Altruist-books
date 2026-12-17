@@ -1828,7 +1828,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / The-unexpected-value-of-the-future-Hayden-Wilkinson.txt · 16YgQQ8EjrMkW55PvK0uJKdspOoXzOl90 · 93 KB · txt · es done 2026-12-17 (12/12 batches, `Español/posts/The-unexpected-value-of-the-future-Hayden-Wilkinson.txt`)
 - [x] es · gpi / GPI-Research-Agenda-December-2017.txt · 1Jvp7UZpiIGlm-4isIZ7BflcfpCz-6h1A · 93 KB · txt · es done 2026-12-17 (12/12 batches, `Español/posts/GPI-Research-Agenda-December-2017.txt`)
 - [x] es · gpi / Hayden-Wilkinson-In-defence-of-fanaticism-Jul-2022-1.txt · 10xlT12ZK8HsvYP6Km8M8heD9S-J5oNtN · 96 KB · txt · es done 2026-12-17 (12/12 batches, `Español/posts/Hayden-Wilkinson-In-defence-of-fanaticism-Jul-2022-1.txt`)
-- [ ] es · gpi / Nick-Beckstead-and-Teruji-Thomas_A-paradox-for-tiny-probabilities-and-enormous-values.txt · 1TLuI-pI2GLv9pnk09rx-0KeWx_U2030z · 97 KB · txt
+- [x] es · gpi / Nick-Beckstead-and-Teruji-Thomas_A-paradox-for-tiny-probabilities-and-enormous-values.txt · 1TLuI-pI2GLv9pnk09rx-0KeWx_U2030z · 97 KB · txt · es done 2026-12-17 (12/12 batches, `Español/posts/Nick-Beckstead-and-Teruji-Thomas_A-paradox-for-tiny-probabilities-and-enormous-values.txt`)
 - [ ] es · gpi / Nebel-Stefansson-Calibration-dilemmas-in-the-ethics-of-distribution.txt · 1j2utLT_KMtv75YURhSPEeBAsPtSWLTa6 · 98 KB · txt
 - [ ] es · gpi / Time-discounting-consistency-and-special-obligations_Harry-R-Lloyd.txt · 1JIAu7MjfIfM0CWbF0rAyZalrextY0q9E · 103 KB · txt
 - [ ] es · gpi / Greaves_MacAskill_strong_longtermism.txt · 1TVHgOjLbgGHFVvwdETZcBD-lgYSFubQ2 · 103 KB · txt
