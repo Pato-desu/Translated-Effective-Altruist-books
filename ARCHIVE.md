@@ -2534,3 +2534,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **rs136transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs136transcript.txt) · [English TXT](English%2C%20Original/posts/rs136transcript.txt) |
 | **1688259788_simon** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259788_simon.txt) · [English TXT](English%2C%20Original/posts/1688259788_simon.txt) |
 | **1688259789_jaime** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259789_jaime.txt) · [English TXT](English%2C%20Original/posts/1688259789_jaime.txt) |
+| **rs155transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs155transcript.txt) · [English TXT](English%2C%20Original/posts/rs155transcript.txt) |

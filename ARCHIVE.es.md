@@ -2533,3 +2533,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **rs136transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs136transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs136transcript.txt) |
 | **1688259788_simon** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259788_simon.txt) · [Inglés TXT](English%2C%20Original/posts/1688259788_simon.txt) |
 | **1688259789_jaime** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259789_jaime.txt) · [Inglés TXT](English%2C%20Original/posts/1688259789_jaime.txt) |
+| **rs155transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs155transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs155transcript.txt) |

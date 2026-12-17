@@ -2872,7 +2872,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / rationally speaking transcripts / rs136transcript.txt · 1Jj0tTc1MJWUUoF7QX3G5jhf6F8wnHheZ · 61 KB · txt · es done 2026-12-17 (5/5 batches, `Español/posts/rs136transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259788_simon.txt · 1NsFHXSfpLFvZtnrZ7_XkTbUDelzVxj2z · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/1688259788_simon.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259789_jaime.txt · 1n5FSLZgPg6fbM-mOvO5ho37ojKylinFU · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/1688259789_jaime.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs155transcript.txt · 1oTFiRtKPBxodd79csiCmiNKlpPI6DmIM · 62 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs155transcript.txt · 1oTFiRtKPBxodd79csiCmiNKlpPI6DmIM · 62 KB · txt · es done 2026-12-17 (7/7 batches, `Español/posts/rs155transcript.txt`)
 - [ ] es · transcripts / Lunar Society selected transcripts / 21_ David Deutsch - AI, America, Fun, & Bayes.txt · 12PH0Li_UWL6727frGQPpb7s_3U6wOBZS · 63 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs187transcript.txt · 11D4FokLj12zIXttkwGk3UtSzoCotZk63 · 64 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs143transcript.txt · 1fxJyZTo-G6XZJin6WV8MGt-W_aX3gyr0 · 66 KB · txt

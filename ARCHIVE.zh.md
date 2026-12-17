@@ -2533,3 +2533,4 @@
 | **rs136transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs136transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs136transcript.txt) |
 | **1688259788_simon** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259788_simon.txt) · [英语 TXT](English%2C%20Original/posts/1688259788_simon.txt) |
 | **1688259789_jaime** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259789_jaime.txt) · [英语 TXT](English%2C%20Original/posts/1688259789_jaime.txt) |
+| **rs155transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs155transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs155transcript.txt) |
