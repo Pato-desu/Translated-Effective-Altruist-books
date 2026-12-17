@@ -2529,3 +2529,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf** | allfed | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt) · [Inglés TXT](English%2C%20Original/posts/Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt) |
 | **chemical_synthesis.pdf** | allfed | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/chemical_synthesis.pdf.txt) · [Inglés TXT](English%2C%20Original/posts/chemical_synthesis.pdf.txt) |
 | **rs163transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs163transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs163transcript.txt) |
+| **1688259764_sandberg-live** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259764_sandberg-live.txt) · [Inglés TXT](English%2C%20Original/posts/1688259764_sandberg-live.txt) |

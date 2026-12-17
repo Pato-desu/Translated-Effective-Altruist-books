@@ -2867,7 +2867,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / rationally speaking transcripts / rs182transcript.txt · 1U1DKJREudyLarI51MO8PqQqdxdP8yt3e · 59 KB · txt · es done 2026-11-09 (8/8 batches, `Español/posts/rs182transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs154transcript.txt · 1EGIpNtnSgXz877M-tQ9Uo6cMdaM5Wx-P · 60 KB · txt · es done 2026-11-09 (7/7 batches, `Español/posts/rs154transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs207transcript.txt · 12FZsoFfvuybufJhEgpxGXGC6YngqLK_E · 60 KB · txt · es done 2026-11-10 (8/8 batches, `Español/posts/rs207transcript.txt`)
-- [ ] es · transcripts / hear this idea transcripts / 1688259764_sandberg-live.txt · 1ZLczVamKiLggKK1WSkkZMk-5zARSp4Jy · 61 KB · txt
+- [x] es · transcripts / hear this idea transcripts / 1688259764_sandberg-live.txt · 1ZLczVamKiLggKK1WSkkZMk-5zARSp4Jy · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/1688259764_sandberg-live.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs163transcript.txt · 1qNxHx6cepkiVF79zE8xNUutwjr-qv_ZW · 61 KB · txt · es done 2026-12-17 (7/7 batches, `Español/posts/rs163transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs136transcript.txt · 1Jj0tTc1MJWUUoF7QX3G5jhf6F8wnHheZ · 61 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259788_simon.txt · 1NsFHXSfpLFvZtnrZ7_XkTbUDelzVxj2z · 61 KB · txt
