@@ -2531,3 +2531,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **rs163transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs163transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs163transcript.txt) |
 | **1688259764_sandberg-live** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259764_sandberg-live.txt) · [Inglés TXT](English%2C%20Original/posts/1688259764_sandberg-live.txt) |
 | **rs136transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs136transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs136transcript.txt) |
+| **1688259788_simon** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259788_simon.txt) · [Inglés TXT](English%2C%20Original/posts/1688259788_simon.txt) |
