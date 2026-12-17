@@ -2538,3 +2538,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **sh-2019-0001** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/sh-2019-0001.txt) · [English TXT](English%2C%20Original/posts/sh-2019-0001.txt) |
 | **TnC2017Final** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/TnC2017Final.txt) · [English TXT](English%2C%20Original/posts/TnC2017Final.txt) |
 | **2021-PMAA-14-Brodecki** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2021-PMAA-14-Brodecki.txt) · [English TXT](English%2C%20Original/posts/2021-PMAA-14-Brodecki.txt) |
+| **an-epistemic-defense-of-rounding-down-09855811** | 2024 additions (may be redundant or disorganized) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/an-epistemic-defense-of-rounding-down-09855811.txt) · [English TXT](English%2C%20Original/posts/an-epistemic-defense-of-rounding-down-09855811.txt) |
