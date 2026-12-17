@@ -2543,3 +2543,4 @@
 | **marinedrugs-13-03422** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/marinedrugs-13-03422.txt) · [英语 TXT](English%2C%20Original/posts/marinedrugs-13-03422.txt) |
 | **molecules-26-01559** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/molecules-26-01559.txt) · [英语 TXT](English%2C%20Original/posts/molecules-26-01559.txt) |
 | **Mogensen_Staking_Our_Future** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Mogensen_Staking_Our_Future.txt) · [英语 TXT](English%2C%20Original/posts/Mogensen_Staking_Our_Future.txt) |
+| **fpls-07-00302** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-07-00302.txt) · [英语 TXT](English%2C%20Original/posts/fpls-07-00302.txt) |

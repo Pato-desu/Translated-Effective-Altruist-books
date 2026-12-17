@@ -2544,3 +2544,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **marinedrugs-13-03422** | good food institute research library | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/marinedrugs-13-03422.txt) · [English TXT](English%2C%20Original/posts/marinedrugs-13-03422.txt) |
 | **molecules-26-01559** | good food institute research library | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/molecules-26-01559.txt) · [English TXT](English%2C%20Original/posts/molecules-26-01559.txt) |
 | **Mogensen_Staking_Our_Future** | gpi | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/Mogensen_Staking_Our_Future.txt) · [English TXT](English%2C%20Original/posts/Mogensen_Staking_Our_Future.txt) |
+| **fpls-07-00302** | good food institute research library | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/fpls-07-00302.txt) · [English TXT](English%2C%20Original/posts/fpls-07-00302.txt) |
