@@ -2994,7 +2994,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / sh-2019-0001.txt · 1GwC17iFeZ8NEOqk0gzyQbIJX0i2Tu9R- · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/sh-2019-0001.txt`)
 - [x] es · arxiv papers (rough) / TnC2017Final.txt · 1u1PtCQUjdDiuT4bPzIqjDJIgknUTiZxO · 61 KB · txt · es done 2026-12-17 (10/10 batches, `Español/posts/TnC2017Final.txt`)
 - [x] es · arxiv papers (rough) / 2021-PMAA-14-Brodecki.txt · 1C4imy0zBn-YeaTDIUjiEc1gEXR7m9lZq · 62 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/2021-PMAA-14-Brodecki.txt`)
-- [ ] es · arxiv papers (rough) / ArtificialIntelligenceAndCommu.txt · 18fPH5rC7Rdea4P-qz4Y7LGUGdXVrk5vc · 62 KB · txt
+- [x] es · arxiv papers (rough) / ArtificialIntelligenceAndCommu.txt · 18fPH5rC7Rdea4P-qz4Y7LGUGdXVrk5vc · 62 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/ArtificialIntelligenceAndCommu.txt`)
 - [ ] es · arxiv papers (rough) / viewcontent.cgi_article=1689&context=jleg.txt · 1y-EetbmcRYeZ_Lr7clmu0-ZZ0ib00Xp3 · 65 KB · txt
 - [ ] es · arxiv papers (rough) / 333651752.txt · 1yIq-p1gIwZGA0O9tXI9RTeJ82VfQv9ez · 65 KB · txt
 - [ ] es · arxiv papers (rough) / eda-insight_ai_en.txt · 125D-62BBwPkBzd9V8OMfbkwaiY88LQoQ · 65 KB · txt
