@@ -118,6 +118,16 @@ _LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z'’.-]*(?:[  ]+[A-Za-z][A-Za-z'’.-]
 _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
 
+def unspace(s: str) -> str:
+    """Collapse letter-spaced PDF text ("T h e  f u t u r e" -> "The future"); other text is returned as is.
+    Some PDF exports space every letter and use a double space between words, which doubles the source
+    length and would make every faithful translation fail the length ratio."""
+    toks = [x for x in s.split(" ") if x]
+    if len(toks) < 6 or sum(len(x) == 1 for x in toks) < 0.8 * len(toks):
+        return s
+    return re.sub(r" ", "", re.sub(r" {2,}", "\x00", s)).replace("\x00", " ")
+
+
 def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Result:
     cfg = config.lang_cfg(lang)
     lo, hi = cfg["length_ratio"]
@@ -169,7 +179,7 @@ def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Re
         # control characters the source lacks (a translator that mangled accents into \x10)
         if len(_CTRL.findall(t)) > len(_CTRL.findall(s)):
             res.errors.append(f"{uid}: control characters not in the source (mangled letters?)")
-        ls, lt = _vlen(s, lang), _vlen(t, lang)
+        ls, lt = _vlen(unspace(s), lang), _vlen(t, lang)
         if uid not in accept:  # accepted units (references, garbled source) do not count toward the batch ratio
             tot_src += ls
             tot_out += lt

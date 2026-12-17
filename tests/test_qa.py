@@ -219,3 +219,13 @@ def test_pdf_broken_url_does_not_count_toward_length():
     out = "Smith, J. (2020). Informe. https://doi.org/10.1234/abcd.efgh.2020.123456"
     r = qa._vlen(out, "es") / qa._vlen(src, "es")
     assert 0.9 <= r <= 1.5
+
+
+def test_letter_spaced_source_length():
+    # PDF exports that space every letter must not make a faithful translation fail the length ratio
+    src = "T h e  t o t a l  n u m b e r  o f  p e o p l e  w h o  h a v e  e v e r  l i v e d ,  a c r o s s  t h e  e n t i r e  h u m a n  p a s t ."
+    assert qa.unspace(src) == "The total number of people who have ever lived, across the entire human past."
+    assert qa.unspace("The total number of people") == "The total number of people"
+    batch = {"units": [{"id": "s1", "text": src}]}
+    out = {"s1": "El número total de personas que han vivido alguna vez, a lo largo de todo el pasado humano."}
+    assert qa.check_batch(batch, out, "es").ok
