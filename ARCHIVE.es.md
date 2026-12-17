@@ -2524,3 +2524,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **Fikri-Pitsuwan-GPI-working-paper** | gpi | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Fikri-Pitsuwan-GPI-working-paper.txt) · [Inglés TXT](English%2C%20Original/posts/Fikri-Pitsuwan-GPI-working-paper.txt) |
 | **Toby-Newberry_How-many-lives-does-the-future-hold** | gpi | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Toby-Newberry_How-many-lives-does-the-future-hold.txt) · [Inglés TXT](English%2C%20Original/posts/Toby-Newberry_How-many-lives-does-the-future-hold.txt) |
 | **819565v1.full** | wild animal initiative | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/819565v1.full.txt) · [Inglés TXT](English%2C%20Original/posts/819565v1.full.txt) |
+| **13197_2016_Article_2197** | good food institute research library | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/13197_2016_Article_2197.txt) · [Inglés TXT](English%2C%20Original/posts/13197_2016_Article_2197.txt) |
