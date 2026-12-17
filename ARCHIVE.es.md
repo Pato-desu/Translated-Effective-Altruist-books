@@ -2525,3 +2525,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **Toby-Newberry_How-many-lives-does-the-future-hold** | gpi | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Toby-Newberry_How-many-lives-does-the-future-hold.txt) · [Inglés TXT](English%2C%20Original/posts/Toby-Newberry_How-many-lives-does-the-future-hold.txt) |
 | **819565v1.full** | wild animal initiative | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/819565v1.full.txt) · [Inglés TXT](English%2C%20Original/posts/819565v1.full.txt) |
 | **13197_2016_Article_2197** | good food institute research library | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/13197_2016_Article_2197.txt) · [Inglés TXT](English%2C%20Original/posts/13197_2016_Article_2197.txt) |
+| **Nuclear_20Winter_20Seaweed.pdf** | allfed | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Nuclear_20Winter_20Seaweed.pdf.txt) · [Inglés TXT](English%2C%20Original/posts/Nuclear_20Winter_20Seaweed.pdf.txt) |

@@ -2301,7 +2301,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · allfed / Cost-Effectiveness_20global.pdf.txt · 1MkS0xXZW3Gcjm1JvOmLHyqU3_HTx18D7 · 51 KB · txt · es done 2026-10-31 (7/7 batches, `Español/posts/Cost-Effectiveness_20global.pdf.txt`)
 - [x] es · allfed / Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf.txt · 1Jj-SFGwTdfXKRweB1ziCRAHpLAa5nTVd · 54 KB · txt · es done 2026-10-31 (7/7 batches, `Español/posts/Feeding-everyone-if-the-sun-is-obscured-and-industry-is-disabled.pdf.txt`)
 - [x] es · allfed / plants-08-00110.pdf.txt · 1AzzJrOeP7uISPSlkgNu9UjBV379m9uFp · 60 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/plants-08-00110.pdf.txt`)
-- [ ] es · allfed / Nuclear_20Winter_20Seaweed.pdf.txt · 1S0f3C_o1WHBa225Gzm5CUVfG9Szv95xs · 61 KB · txt
+- [x] es · allfed / Nuclear_20Winter_20Seaweed.pdf.txt · 1S0f3C_o1WHBa225Gzm5CUVfG9Szv95xs · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/Nuclear_20Winter_20Seaweed.pdf.txt`)
 - [ ] es · allfed / Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt · 1wD7z5yPzVENUXUbApR2opQLdRQgktPRZ · 62 KB · txt
 - [ ] es · allfed / chemical_synthesis.pdf.txt · 1ji3k7NWEFHUA2ERc2EmBVArCJVYYl7af · 62 KB · txt
 - [ ] es · allfed / Feeding_20everyone_20article.pdf.txt · 1KF49waAo1X1h7mgg-hA-QcYW8p_oZVvn · 66 KB · txt
