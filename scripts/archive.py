@@ -67,7 +67,20 @@ def is_word_per_line(text: str) -> bool:
 
 def reflow_words(text: str) -> str:
     """Join a word-per-line scrape back into its printed lines. In these scrapes a line that ends with a space closes
-    a printed line, a bare line is one word of it, and a blank line stays a paragraph break."""
+    a printed line, a bare line is one word of it, and a blank line stays a paragraph break. A scrape whose words are
+    separated by bare carriage returns (`word\\t\\r\\xa0word`) keeps one paragraph per newline."""
+    if re.search(r"\r(?!\n)", text):  # an empty word between two separators is a paragraph break
+        paras = []
+        for line in text.split("\n"):
+            cur = []
+            for w in re.split(r"[ \t\xa0]*\r(?!\n)[ \t\xa0]*", line):
+                if w.strip():
+                    cur.append(" ".join(w.replace("\xa0", " ").split()))
+                elif cur:
+                    paras.append(" ".join(cur))
+                    cur = []
+            paras.append(" ".join(cur))
+        return "\n".join(paras)
     out, cur = [], []
     for line in text.split("\n"):
         if not line.strip():
@@ -95,7 +108,8 @@ def prepare(src: Path, root: Path = config.ROOT) -> Path:
         md.parent.mkdir(parents=True, exist_ok=True)
         md.write_text(text, encoding="utf-8")
     elif src.suffix.lower() in (".txt", ".text"):
-        text = src.read_text(encoding="utf-8", errors="replace")
+        with src.open(encoding="utf-8", errors="replace", newline="") as fh:  # keep bare \r: some scrapes split words with it
+            text = fh.read()
         if is_word_per_line(text):  # translate printed lines, not single words; the original is kept as it is
             md = root / "work" / config.slugify(src.name) / src.name
             md.parent.mkdir(parents=True, exist_ok=True)

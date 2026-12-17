@@ -107,3 +107,25 @@ def test_web_page_with_short_menu_lines_is_not_word_per_line():
     menu = "Home\nAbout\n/\nEpisodes\nDirect\nApple\n" * 40
     paragraphs = ("This is a long transcript paragraph with many words that carries most of the page's text. " * 5 + "\n") * 40
     assert not archive.is_word_per_line(menu + paragraphs)
+
+
+def test_words_split_by_bare_carriage_returns_become_paragraph_lines(tmp_path):
+    para = "\t\r \xa0".join(["Julia:", "Welcome", "to", "Rationally", "Speaking."] * 60)
+    text = para + "\n" + para + "\n"
+    assert archive.is_word_per_line(text)
+    lines = archive.reflow_words(text).splitlines()
+    assert len(lines) == 2 and lines[0].startswith("Julia: Welcome to Rationally Speaking. Julia:")
+
+
+def test_prepare_keeps_bare_carriage_returns(tmp_path):
+    para = "\t\r \xa0".join(["Julia:", "Welcome", "to", "Rationally", "Speaking."] * 60)
+    src = tmp_path / "rs1.txt"
+    src.write_bytes((para + "\n" + para + "\n").encode("utf-8"))
+    lines = archive.prepare(src, tmp_path).read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 2 and lines[1].endswith("Rationally Speaking.")
+
+
+def test_empty_word_between_carriage_returns_is_a_paragraph_break():
+    sep = "\t\r \xa0"
+    text = sep.join(["Hello", "there.", "", "Second", "paragraph."] + ["x"] * 300) + "\n"
+    assert archive.reflow_words(text).splitlines()[:2] == ["Hello there.", "Second paragraph. " + " ".join(["x"] * 300)]
