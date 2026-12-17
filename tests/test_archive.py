@@ -101,3 +101,9 @@ def test_plain_text_is_not_reflowed(tmp_path):
     src = tmp_path / "memo.txt"
     src.write_text(TXT, encoding="utf-8")
     assert archive.prepare(src, tmp_path) == src
+
+
+def test_web_page_with_short_menu_lines_is_not_word_per_line():
+    menu = "Home\nAbout\n/\nEpisodes\nDirect\nApple\n" * 40
+    paragraphs = ("This is a long transcript paragraph with many words that carries most of the page's text. " * 5 + "\n") * 40
+    assert not archive.is_word_per_line(menu + paragraphs)

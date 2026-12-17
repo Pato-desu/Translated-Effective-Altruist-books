@@ -57,9 +57,12 @@ def prepared_path(src: Path, root: Path = config.ROOT) -> Path:
 
 
 def is_word_per_line(text: str) -> bool:
-    """A PDF-to-text scrape that wrote one word per line (most lines a single token), so a line is not a sentence."""
+    """A PDF-to-text scrape that wrote one word per line, so a line is not a sentence: most lines and most of the
+    text are single tokens (a web page with short menu lines and long paragraphs is not one)."""
     lines = [l for l in text.splitlines() if l.strip()]
-    return len(lines) >= 200 and sum(1 for l in lines if len(l.split()) <= 1) >= 0.6 * len(lines)
+    single = [l for l in lines if len(l.split()) <= 1]
+    chars = sum(len(l) for l in lines) or 1
+    return len(lines) >= 200 and len(single) >= 0.6 * len(lines) and sum(len(l) for l in single) >= 0.5 * chars
 
 
 def reflow_words(text: str) -> str:
