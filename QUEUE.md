@@ -2303,7 +2303,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · allfed / plants-08-00110.pdf.txt · 1AzzJrOeP7uISPSlkgNu9UjBV379m9uFp · 60 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/plants-08-00110.pdf.txt`)
 - [x] es · allfed / Nuclear_20Winter_20Seaweed.pdf.txt · 1S0f3C_o1WHBa225Gzm5CUVfG9Szv95xs · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/Nuclear_20Winter_20Seaweed.pdf.txt`)
 - [x] es · allfed / Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt · 1wD7z5yPzVENUXUbApR2opQLdRQgktPRZ · 62 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt`)
-- [ ] es · allfed / chemical_synthesis.pdf.txt · 1ji3k7NWEFHUA2ERc2EmBVArCJVYYl7af · 62 KB · txt
+- [x] es · allfed / chemical_synthesis.pdf.txt · 1ji3k7NWEFHUA2ERc2EmBVArCJVYYl7af · 62 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/chemical_synthesis.pdf.txt`)
 - [ ] es · allfed / Feeding_20everyone_20article.pdf.txt · 1KF49waAo1X1h7mgg-hA-QcYW8p_oZVvn · 66 KB · txt
 - [ ] es · allfed / Resilience_20to_20global_20food_20supply_20catastrophes.pdf.txt · 17aqtGE2CcpOu7edopi4ZkqRdwHbFTogc · 67 KB · txt
 - [ ] es · allfed / Toxin_20screening_20tool_20leaf_20protein.pdf.txt · 1I0ZuEIBMWMaHo5fQKF3SNxKtNlhWhKOQ · 67 KB · txt
