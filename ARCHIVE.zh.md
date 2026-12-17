@@ -2536,3 +2536,4 @@
 | **rs155transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs155transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs155transcript.txt) |
 | **sh-2019-0001** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/sh-2019-0001.txt) · [英语 TXT](English%2C%20Original/posts/sh-2019-0001.txt) |
 | **TnC2017Final** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/TnC2017Final.txt) · [英语 TXT](English%2C%20Original/posts/TnC2017Final.txt) |
+| **2021-PMAA-14-Brodecki** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2021-PMAA-14-Brodecki.txt) · [英语 TXT](English%2C%20Original/posts/2021-PMAA-14-Brodecki.txt) |

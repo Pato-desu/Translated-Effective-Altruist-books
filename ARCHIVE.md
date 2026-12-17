@@ -2537,3 +2537,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **rs155transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs155transcript.txt) · [English TXT](English%2C%20Original/posts/rs155transcript.txt) |
 | **sh-2019-0001** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/sh-2019-0001.txt) · [English TXT](English%2C%20Original/posts/sh-2019-0001.txt) |
 | **TnC2017Final** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/TnC2017Final.txt) · [English TXT](English%2C%20Original/posts/TnC2017Final.txt) |
+| **2021-PMAA-14-Brodecki** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2021-PMAA-14-Brodecki.txt) · [English TXT](English%2C%20Original/posts/2021-PMAA-14-Brodecki.txt) |
