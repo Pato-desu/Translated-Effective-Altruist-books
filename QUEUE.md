@@ -2073,7 +2073,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · wild animal initiative / welfare-expectancy.txt · 1GYX2Qtmr2cfqAEpZCzoqDceSq3FP835P · 1 KB · txt · under 2 KB: empty page or stub
 - [x] es · wild animal initiative / RE_Opinion_Published+article.txt · 1_7Nq_5-WJaw9zuCdwOhUEH6vz8uSWtV0 · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/posts/RE_Opinion_Published+article.txt`)
 - [x] es · wild animal initiative / Accounting for demography in the assessment of wild animal welfare _ bioRxiv.txt · 13XS5SaXufL9-BOJVDyfKQ6njuOAShRP6 · 53 KB · txt · es done 2026-10-30 (7/7 batches, `Español/posts/Accounting for demography in the assessment of wild animal welfare _ bioRxiv.txt`)
-- [ ] es · wild animal initiative / 819565v1.full.txt · 1oMHtIMCPb0CCDBJjn8pRVO3MuK13fRdA · 61 KB · txt
+- [x] es · wild animal initiative / 819565v1.full.txt · 1oMHtIMCPb0CCDBJjn8pRVO3MuK13fRdA · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/819565v1.full.txt`)
 - [ ] es · wild animal initiative / Improving+Pest+Management+for+Wild+Insect+Welfare.txt · 1chyXsQVLzTexQmnngnXiOWqyUsyxh_5a · 82 KB · txt
 - [ ] es · wild animal initiative / WAI_PersistenceAndReversibility_Dec2019.txt · 1D8B_VkSdD0SCetRm_ZDm6aXDKeu5bdre · 83 KB · txt
 - [ ] es · wild animal initiative / hiring.txt · 1FDI5WD-Zf58Lb0TkIb7I7u_N5d2c6N_Q · 277 KB · txt

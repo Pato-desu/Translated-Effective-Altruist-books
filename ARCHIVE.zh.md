@@ -2523,3 +2523,4 @@
 | **David-Thorstad-Against-the-singularity-hypothesis** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/David-Thorstad-Against-the-singularity-hypothesis.txt) · [英语 TXT](English%2C%20Original/posts/David-Thorstad-Against-the-singularity-hypothesis.txt) |
 | **Fikri-Pitsuwan-GPI-working-paper** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Fikri-Pitsuwan-GPI-working-paper.txt) · [英语 TXT](English%2C%20Original/posts/Fikri-Pitsuwan-GPI-working-paper.txt) |
 | **Toby-Newberry_How-many-lives-does-the-future-hold** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Toby-Newberry_How-many-lives-does-the-future-hold.txt) · [英语 TXT](English%2C%20Original/posts/Toby-Newberry_How-many-lives-does-the-future-hold.txt) |
+| **819565v1.full** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/819565v1.full.txt) · [英语 TXT](English%2C%20Original/posts/819565v1.full.txt) |
