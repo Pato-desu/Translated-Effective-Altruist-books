@@ -2544,3 +2544,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **molecules-26-01559** | good food institute research library | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/molecules-26-01559.txt) · [Inglés TXT](English%2C%20Original/posts/molecules-26-01559.txt) |
 | **Mogensen_Staking_Our_Future** | gpi | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Mogensen_Staking_Our_Future.txt) · [Inglés TXT](English%2C%20Original/posts/Mogensen_Staking_Our_Future.txt) |
 | **fpls-07-00302** | good food institute research library | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/fpls-07-00302.txt) · [Inglés TXT](English%2C%20Original/posts/fpls-07-00302.txt) |
+| **Mogensen_The_only_ethical_argument_for_positive_delta** | gpi | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Mogensen_The_only_ethical_argument_for_positive_delta.txt) · [Inglés TXT](English%2C%20Original/posts/Mogensen_The_only_ethical_argument_for_positive_delta.txt) |
