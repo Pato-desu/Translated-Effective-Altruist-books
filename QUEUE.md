@@ -1820,7 +1820,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Jacob-Barrett-and-Andreas-T-Schmidt_Moral-uncertainty-and-public-justification.txt · 1T0oQiIjZBvm-d9kwEEtgy7ntGnTAfqME · 84 KB · txt · es done 2026-12-16 (11/11 batches, `Español/posts/Jacob-Barrett-and-Andreas-T-Schmidt_Moral-uncertainty-and-public-justification.txt`)
 - [ ] es · gpi / Beckstead-Thomas-A-Paradox-for-Tiny-Probabilities-and-Enormous-Values-Version-2.1.txt · 1JCzi5GfAiqGk_xOLV5xpu4j677m51m14 · 85 KB · txt
 - [ ] es · gpi / Beckstead-Thomas-A-Paradox-for-Tiny-Probabilities-and-Enormous-Values-Version-2.txt · 1QEX1-E5k0HPXHw804N5i8MuyurtBXnjY · 85 KB · txt
-- [ ] es · gpi / Hayden-Wilkinson_In-defence-of-fanaticism.txt · 1-8Wq4alHZcRJQcm83AzDRi2v-3Px6BGN · 85 KB · txt
+- [x] es · gpi / Hayden-Wilkinson_In-defence-of-fanaticism.txt · 1-8Wq4alHZcRJQcm83AzDRi2v-3Px6BGN · 85 KB · txt · es done 2026-12-17 (11/11 batches, `Español/posts/Hayden-Wilkinson_In-defence-of-fanaticism.txt`)
 - [ ] es · gpi / Mogensen_Staking_Our_Future.txt · 16yKz3DvvvZX4GuYLPSaGf9kSQNUXjrj3 · 87 KB · txt
 - [ ] es · gpi / Working-paper-The-Conservation-Multiplier-Bard-Harstad-1.txt · 1mB9i_B8a-RCXM3FYh7BUy20pzXC6i6g7 · 87 KB · txt
 - [ ] es · gpi / Jeffrey-Sanford-Russell_On-two-arguments-for-Fanaticism.txt · 1sFst5GaeBe5loYGsWOdsXJpBbiS7z46U · 91 KB · txt
