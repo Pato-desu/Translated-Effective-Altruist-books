@@ -1795,7 +1795,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Andreas_Mogensen_maximal_cluelessness.txt · 1s31e8t7_UKzMLH53Lu6CRSVFZN1K6_mK · 67 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Andreas_Mogensen_maximal_cluelessness.txt`)
 - [x] es · gpi / Andreas-Mogensen_Maximal-cluelessness.txt · 1fkZaSHLsJBLmFwYII0M9X2FQAB2Wn0St · 67 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/gpi Andreas-Mogensen_Maximal-cluelessness.txt`)
 - [x] es · gpi / Mogensen_Meaning_Medicine_Merit.txt · 1puj5jccSepfib2iZS79Zhy3xyWfDAW1d · 68 KB · txt · es done 2026-12-17 (9/9 batches, `Español/posts/Mogensen_Meaning_Medicine_Merit.txt`)
-- [ ] es · gpi / Andreas-Mogensen_meaning-medicine-and-merit.txt · 1mNt6ENyKug06VOzzStPzFwST5OkfT9jF · 68 KB · txt
+- [x] es · gpi / Andreas-Mogensen_meaning-medicine-and-merit.txt · 1mNt6ENyKug06VOzzStPzFwST5OkfT9jF · 68 KB · txt · es done 2026-12-17 (9/9 batches, `Español/posts/Andreas-Mogensen_meaning-medicine-and-merit.txt`)
 - [ ] es · gpi / Tough-Enough_Andreas-Mogensen-and-David-Thorstad.txt · 15BkLBxi8OYnWkM4a43cNgHVcLcL46Yll · 70 KB · txt
 - [x] es · gpi / Greaves_Cotton-Barratt_bargaining_theoretic_approach.txt · 1X7WNln2dOvAeJ0LTIGN9b3pIoU4Xolqs · 70 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Greaves_Cotton-Barratt_bargaining_theoretic_approach.txt`)
 - [x] es · gpi / Working-paper-Christian-J.-Tarsney-Hayden-Wilkinson-Longtermism-in-an-Infinite-World.txt · 1pJMXQUxPk730nZboRAtqi7aI1KGzI1ZQ · 71 KB · txt · es done 2026-12-16 (9/9 batches, `Español/posts/Working-paper-Christian-J.-Tarsney-Hayden-Wilkinson-Longtermism-in-an-Infinite-World.txt`)
