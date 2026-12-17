@@ -2530,3 +2530,4 @@
 | **chemical_synthesis.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/chemical_synthesis.pdf.txt) · [英语 TXT](English%2C%20Original/posts/chemical_synthesis.pdf.txt) |
 | **rs163transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs163transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs163transcript.txt) |
 | **1688259764_sandberg-live** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259764_sandberg-live.txt) · [英语 TXT](English%2C%20Original/posts/1688259764_sandberg-live.txt) |
+| **rs136transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs136transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs136transcript.txt) |

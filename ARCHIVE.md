@@ -2531,3 +2531,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **chemical_synthesis.pdf** | allfed | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/chemical_synthesis.pdf.txt) · [English TXT](English%2C%20Original/posts/chemical_synthesis.pdf.txt) |
 | **rs163transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs163transcript.txt) · [English TXT](English%2C%20Original/posts/rs163transcript.txt) |
 | **1688259764_sandberg-live** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259764_sandberg-live.txt) · [English TXT](English%2C%20Original/posts/1688259764_sandberg-live.txt) |
+| **rs136transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs136transcript.txt) · [English TXT](English%2C%20Original/posts/rs136transcript.txt) |
