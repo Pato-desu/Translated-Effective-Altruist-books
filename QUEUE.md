@@ -2170,7 +2170,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · good food institute research library / molecules-23-02127.txt · 1NDTvZgmKAu9mu3VTzdW_jSDaljWO_hjj · 63 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/molecules-23-02127.txt`)
 - [x] es · good food institute research library / marinedrugs-13-03422.txt · 1jZ8DPQPjkqXqEYc2iEwSQ_RqGXmLpgfL · 64 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/marinedrugs-13-03422.txt`)
 - [ ] es · good food institute research library / fpls-07-00302.txt · 1UfK_2d59tlb4FpJD5Y2gmdL7lV3gK_sE · 64 KB · txt
-- [ ] es · good food institute research library / molecules-26-01559.txt · 1bdpxwMe-nAlJdjX2LqpsMF7Nl1yS_nfW · 65 KB · txt
+- [x] es · good food institute research library / molecules-26-01559.txt · 1bdpxwMe-nAlJdjX2LqpsMF7Nl1yS_nfW · 65 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/molecules-26-01559.txt`)
 - [ ] es · good food institute research library / molecules-25-00875.txt · 1OmsmEI3CMA4iq_odNm5AagwE1bEv1av3 · 66 KB · txt
 - [ ] es · good food institute research library / fpls-08-00298.txt · 1ipVyq_TrbmFiujIAS3IkuJceBsnKEmgC · 68 KB · txt
 - [ ] es · good food institute research library / FSN3-8-5379.txt · 1ZUgqmAETiS6U1M9f5F_PwEHQCZY8P8j7 · 69 KB · txt
