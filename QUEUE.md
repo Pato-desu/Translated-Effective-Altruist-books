@@ -1825,7 +1825,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · gpi / Working-paper-The-Conservation-Multiplier-Bard-Harstad-1.txt · 1mB9i_B8a-RCXM3FYh7BUy20pzXC6i6g7 · 87 KB · txt
 - [x] es · gpi / Jeffrey-Sanford-Russell_On-two-arguments-for-Fanaticism.txt · 1sFst5GaeBe5loYGsWOdsXJpBbiS7z46U · 91 KB · txt · es done 2026-12-17 (11/11 batches, `Español/posts/Jeffrey-Sanford-Russell_On-two-arguments-for-Fanaticism.txt`)
 - [x] es · gpi / Mogensen_The_only_ethical_argument_for_positive_delta.txt · 1zy4w2eEAZfp033LhNqNqtBRq0LtflqA9 · 92 KB · txt · es done 2026-12-17 (9/9 batches, `Español/posts/Mogensen_The_only_ethical_argument_for_positive_delta.txt`)
-- [ ] es · gpi / The-unexpected-value-of-the-future-Hayden-Wilkinson.txt · 16YgQQ8EjrMkW55PvK0uJKdspOoXzOl90 · 93 KB · txt
+- [x] es · gpi / The-unexpected-value-of-the-future-Hayden-Wilkinson.txt · 16YgQQ8EjrMkW55PvK0uJKdspOoXzOl90 · 93 KB · txt · es done 2026-12-17 (12/12 batches, `Español/posts/The-unexpected-value-of-the-future-Hayden-Wilkinson.txt`)
 - [ ] es · gpi / GPI-Research-Agenda-December-2017.txt · 1Jvp7UZpiIGlm-4isIZ7BflcfpCz-6h1A · 93 KB · txt
 - [ ] es · gpi / Hayden-Wilkinson-In-defence-of-fanaticism-Jul-2022-1.txt · 10xlT12ZK8HsvYP6Km8M8heD9S-J5oNtN · 96 KB · txt
 - [ ] es · gpi / Nick-Beckstead-and-Teruji-Thomas_A-paradox-for-tiny-probabilities-and-enormous-values.txt · 1TLuI-pI2GLv9pnk09rx-0KeWx_U2030z · 97 KB · txt
