@@ -1834,7 +1834,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · gpi / Greaves_MacAskill_strong_longtermism.txt · 1TVHgOjLbgGHFVvwdETZcBD-lgYSFubQ2 · 103 KB · txt · text layer is font-shifted (letters substituted, spaces lost), unreadable; the same paper is queued as The-Case-for-Strong-Longtermism-GPI-Working-Paper-June-2021
 - [-] es · gpi / Teruji_Thomas_asymmetry_uncertainty.txt · 1wIkfCBgFRIC2vZBJAhiIsr13SjrtCqNn · 103 KB · txt · text layer is font-shifted (each letter +1, e.g. UIF = THE), unreadable as is; decodable later; the same paper is queued as Thomas-Asymmetry-paper.txt
 - [x] es · gpi / Thomas-Asymmetry-paper.txt · 1nK_S-aoojWQHxTTMYpFGP0jx3ZaKSpF0 · 104 KB · txt · es done 2026-12-17 (13/13 batches, `Español/posts/Thomas-Asymmetry-paper.txt`)
-- [ ] es · gpi / The-Case-for-Strong-Longtermism-GPI-Working-Paper-June-2021-2-2.txt · 1s6HMSomAShdwY2_goWEJ6DaI9lr_vHhd · 106 KB · txt
+- [x] es · gpi / The-Case-for-Strong-Longtermism-GPI-Working-Paper-June-2021-2-2.txt · 1s6HMSomAShdwY2_goWEJ6DaI9lr_vHhd · 106 KB · txt · es done 2026-12-18 (16/16 batches, `Español/posts/The-Case-for-Strong-Longtermism-GPI-Working-Paper-June-2021-2-2.txt`)
 - [ ] es · gpi / Jacob-Barrett-and-Andreas-T-Schmidt-Longtermist-political-philosophy.txt · 1onfOIqUySNoAKCWPY8p7tQMJ8AIvWwI7 · 106 KB · txt
 - [ ] es · gpi / Tarsney_Epistemic_Challenge_to_Longtermism.txt · 1XcfQLYZ2fyr3KEcFl9ZhZAhs03KgL7ho · 107 KB · txt
 - [ ] es · gpi / Williams_External-Validity-and-Policy-Adaptation_GPI-Extrapolation-Workshop-1.txt · 1Wr2AVPh26BHhlRVaLU9ILpmTQKjIck_O · 115 KB · txt
@@ -2175,9 +2175,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · good food institute research library / fpls-08-00298.txt · 1ipVyq_TrbmFiujIAS3IkuJceBsnKEmgC · 68 KB · txt
 - [ ] es · good food institute research library / FSN3-8-5379.txt · 1ZUgqmAETiS6U1M9f5F_PwEHQCZY8P8j7 · 69 KB · txt
 - [ ] es · good food institute research library / 2963.txt · 1TT3FJgDaGc1Zs3U6SUUNFIWAzZtQwSG7 · 70 KB · txt
-- [ ] es · good food institute research library / NBU-44-202.txt · 1xn-SB1XjEGn6s6_MM3Bt_hQmVa81EJcb · 72 KB · txt
-- [ ] es · good food institute research library / foods-09-01059.txt · 1Vy4BqFYaNu1tssFiGP1x_1QAcI1cr-po · 74 KB · txt
-- [ ] es · good food institute research library / fpls-06-00031.txt · 1ExnY9frrSQNAh8vZATC2K5FhiMzKvdvr · 74 KB · txt
+- [x] es · good food institute research library / NBU-44-202.txt · 1xn-SB1XjEGn6s6_MM3Bt_hQmVa81EJcb · 72 KB · txt · es done 2026-12-18 (9/9 batches, `Español/posts/NBU-44-202.txt`)
+- [x] es · good food institute research library / foods-09-01059.txt · 1Vy4BqFYaNu1tssFiGP1x_1QAcI1cr-po · 74 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/foods-09-01059.txt`)
+- [x] es · good food institute research library / fpls-06-00031.txt · 1ExnY9frrSQNAh8vZATC2K5FhiMzKvdvr · 74 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/fpls-06-00031.txt`)
 - [ ] es · good food institute research library / foods-09-01745.txt · 1NTFcu9ajUR5e7tzqPZdysaZc0dxirrYa · 76 KB · txt
 - [ ] es · good food institute research library / fpls-12-613300 (1).txt · 1sXIKYmfFknYBhsMsQvPz6dpw2Jcwb97x · 79 KB · txt
 - [ ] es · good food institute research library / fpls-12-613300.txt · 11vgKf9ZfXpTOEctjlIeLnjE7Npzre5NA · 79 KB · txt
