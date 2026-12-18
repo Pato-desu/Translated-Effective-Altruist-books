@@ -155,7 +155,7 @@ def cmd_next(files: int, max_kb: float) -> list[dict]:
         try:
             sh("scripts/drive.py", "fetch", q["id"])
         except RuntimeError as e:  # e.g. Drive 403 for a file flagged as malware/spam: skip it, keep the wave going
-            if "403" in str(e) or "404" in str(e):
+            if "public download" in str(e) or "404" in str(e):
                 skip(q["id"], f"skipped {dt.date.today().isoformat()}: Drive refuses the download ({'403' if '403' in str(e) else '404'})")
                 print(f"mini: {name}: Drive refused the download, marked [-]", file=sys.stderr)
                 continue

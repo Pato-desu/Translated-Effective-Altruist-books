@@ -142,11 +142,35 @@ def fetch(file_id: str, key: str, dest: Path | None = None, root: Path = config.
         return out
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.name + ".part")
-    with _open(url, key, opener) as r, open(tmp, "wb") as f:
-        while chunk := r.read(CHUNK):
-            f.write(chunk)
+    try:
+        with _open(url, key, opener) as r, open(tmp, "wb") as f:
+            while chunk := r.read(CHUNK):
+                f.write(chunk)
+    except DriveError as e:
+        # Google sometimes answers alt=media with a 403 "Sorry..." bot page for this host while metadata calls
+        # still work; the archive is shared publicly, so the keyless public download link is the fallback.
+        if "403" not in str(e) or m["mimeType"] in EXPORTS:
+            raise
+        _public_download(file_id, tmp, m.get("size"), opener)
     tmp.replace(out)
     return out
+
+
+PUBLIC = "https://drive.usercontent.google.com/download"
+
+
+def _public_download(file_id: str, tmp: Path, size: str | None, opener=urllib.request.urlopen) -> None:
+    url = f"{PUBLIC}?{urllib.parse.urlencode({'id': file_id, 'export': 'download', 'confirm': 't'})}"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (ea-books-translation)"})
+    try:
+        with opener(req, timeout=120) as r, open(tmp, "wb") as f:
+            while chunk := r.read(CHUNK):
+                f.write(chunk)
+    except urllib.error.HTTPError as e:
+        raise DriveError(f"Drive API 403 and public download {e.code}") from None
+    if size and tmp.stat().st_size != int(size):
+        tmp.unlink(missing_ok=True)
+        raise DriveError(f"Drive API 403 and public download gave {tmp.name} of the wrong size (expected {size})")
 
 
 def main(argv=None) -> int:

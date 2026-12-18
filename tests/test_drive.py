@@ -80,3 +80,35 @@ def test_errors_never_show_the_key(tmp_path):
     with pytest.raises(drive.DriveError) as e:
         drive.meta("missing", KEY, opener=fake([]))
     assert "404" in str(e.value) and "File not found" in str(e.value) and KEY not in str(e.value)
+
+
+def test_fetch_falls_back_to_the_public_link_on_a_403_bot_page(tmp_path):
+    seen = []
+    base = fake(seen)
+
+    def opener(req, timeout=None):
+        if "alt=media" in req.full_url:
+            seen.append(req)
+            raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(b"<html>Sorry...</html>"))
+        if req.full_url.startswith(drive.PUBLIC):
+            seen.append(req)
+            assert "id=f1" in req.full_url and KEY not in str(req.headers)
+            return Resp(b"hello")
+        return base(req, timeout)
+
+    out = drive.fetch("f1", KEY, root=tmp_path, opener=opener)
+    assert out.read_bytes() == b"hello"
+    assert any(r.full_url.startswith(drive.PUBLIC) for r in seen)
+
+
+def test_fetch_public_fallback_rejects_a_wrong_size(tmp_path):
+    def opener(req, timeout=None):
+        if "alt=media" in req.full_url:
+            raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(b"x"))
+        if req.full_url.startswith(drive.PUBLIC):
+            return Resp(b"<html>virus scan warning</html>")
+        return fake([])(req, timeout)
+
+    with pytest.raises(drive.DriveError) as e:
+        drive.fetch("f1", KEY, root=tmp_path, opener=opener)
+    assert "public download" in str(e.value)
