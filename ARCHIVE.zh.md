@@ -2558,3 +2558,15 @@
 | **NBU-44-202** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/NBU-44-202.txt) · [英语 TXT](English%2C%20Original/posts/NBU-44-202.txt) |
 | **foods-09-01059** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/foods-09-01059.txt) · [英语 TXT](English%2C%20Original/posts/foods-09-01059.txt) |
 | **fpls-06-00031** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-06-00031.txt) · [英语 TXT](English%2C%20Original/posts/fpls-06-00031.txt) |
+| **Improving+Pest+Management+for+Wild+Insect+Welfare** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Improving%2BPest%2BManagement%2Bfor%2BWild%2BInsect%2BWelfare.txt) · [英语 TXT](English%2C%20Original/posts/Improving%2BPest%2BManagement%2Bfor%2BWild%2BInsect%2BWelfare.txt) |
+| **WAI_PersistenceAndReversibility_Dec2019** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/WAI_PersistenceAndReversibility_Dec2019.txt) · [英语 TXT](English%2C%20Original/posts/WAI_PersistenceAndReversibility_Dec2019.txt) |
+| **molecules-25-00875** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/molecules-25-00875.txt) · [英语 TXT](English%2C%20Original/posts/molecules-25-00875.txt) |
+| **fpls-08-00298** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-08-00298.txt) · [英语 TXT](English%2C%20Original/posts/fpls-08-00298.txt) |
+| **FSN3-8-5379** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/FSN3-8-5379.txt) · [英语 TXT](English%2C%20Original/posts/FSN3-8-5379.txt) |
+| **good food institute research library 2963** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/good%20food%20institute%20research%20library%202963.txt) · [英语 TXT](English%2C%20Original/posts/good%20food%20institute%20research%20library%202963.txt) |
+| **foods-09-01745** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/foods-09-01745.txt) · [英语 TXT](English%2C%20Original/posts/foods-09-01745.txt) |
+| **fpls-12-613300 (1)** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-12-613300%20%281%29.txt) · [英语 TXT](English%2C%20Original/posts/fpls-12-613300%20%281%29.txt) |
+| **fpls-12-613300** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-12-613300.txt) · [英语 TXT](English%2C%20Original/posts/fpls-12-613300.txt) |
+| **fpls-10-01538** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-10-01538.txt) · [英语 TXT](English%2C%20Original/posts/fpls-10-01538.txt) |
+| **fpls-10-01385 (1)** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-10-01385%20%281%29.txt) · [英语 TXT](English%2C%20Original/posts/fpls-10-01385%20%281%29.txt) |
+| **fpls-10-01385** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-10-01385.txt) · [英语 TXT](English%2C%20Original/posts/fpls-10-01385.txt) |

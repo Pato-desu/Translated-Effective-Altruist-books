@@ -2074,8 +2074,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · wild animal initiative / RE_Opinion_Published+article.txt · 1_7Nq_5-WJaw9zuCdwOhUEH6vz8uSWtV0 · 20 KB · txt · es done 2026-10-30 (3/3 batches, `Español/posts/RE_Opinion_Published+article.txt`)
 - [x] es · wild animal initiative / Accounting for demography in the assessment of wild animal welfare _ bioRxiv.txt · 13XS5SaXufL9-BOJVDyfKQ6njuOAShRP6 · 53 KB · txt · es done 2026-10-30 (7/7 batches, `Español/posts/Accounting for demography in the assessment of wild animal welfare _ bioRxiv.txt`)
 - [x] es · wild animal initiative / 819565v1.full.txt · 1oMHtIMCPb0CCDBJjn8pRVO3MuK13fRdA · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/819565v1.full.txt`)
-- [ ] es · wild animal initiative / Improving+Pest+Management+for+Wild+Insect+Welfare.txt · 1chyXsQVLzTexQmnngnXiOWqyUsyxh_5a · 82 KB · txt
-- [ ] es · wild animal initiative / WAI_PersistenceAndReversibility_Dec2019.txt · 1D8B_VkSdD0SCetRm_ZDm6aXDKeu5bdre · 83 KB · txt
+- [x] es · wild animal initiative / Improving+Pest+Management+for+Wild+Insect+Welfare.txt · 1chyXsQVLzTexQmnngnXiOWqyUsyxh_5a · 82 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/Improving+Pest+Management+for+Wild+Insect+Welfare.txt`)
+- [x] es · wild animal initiative / WAI_PersistenceAndReversibility_Dec2019.txt · 1D8B_VkSdD0SCetRm_ZDm6aXDKeu5bdre · 83 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/WAI_PersistenceAndReversibility_Dec2019.txt`)
 - [ ] es · wild animal initiative / hiring.txt · 1FDI5WD-Zf58Lb0TkIb7I7u_N5d2c6N_Q · 277 KB · txt
 - [ ] es · wild animal initiative / hiring-executive-director.txt · 1IUXhkKjiJO2P0BFsW3ScRw52kU53aIzP · 280 KB · txt
 - [ ] es · wild animal initiative / invasive-species.txt · 18ZVG08RnOnZ80BijjZiwJpRATZsTqlbI · 280 KB · txt
@@ -2171,19 +2171,19 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · good food institute research library / marinedrugs-13-03422.txt · 1jZ8DPQPjkqXqEYc2iEwSQ_RqGXmLpgfL · 64 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/marinedrugs-13-03422.txt`)
 - [x] es · good food institute research library / fpls-07-00302.txt · 1UfK_2d59tlb4FpJD5Y2gmdL7lV3gK_sE · 64 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/fpls-07-00302.txt`)
 - [x] es · good food institute research library / molecules-26-01559.txt · 1bdpxwMe-nAlJdjX2LqpsMF7Nl1yS_nfW · 65 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/molecules-26-01559.txt`)
-- [ ] es · good food institute research library / molecules-25-00875.txt · 1OmsmEI3CMA4iq_odNm5AagwE1bEv1av3 · 66 KB · txt
-- [ ] es · good food institute research library / fpls-08-00298.txt · 1ipVyq_TrbmFiujIAS3IkuJceBsnKEmgC · 68 KB · txt
-- [ ] es · good food institute research library / FSN3-8-5379.txt · 1ZUgqmAETiS6U1M9f5F_PwEHQCZY8P8j7 · 69 KB · txt
-- [ ] es · good food institute research library / 2963.txt · 1TT3FJgDaGc1Zs3U6SUUNFIWAzZtQwSG7 · 70 KB · txt
+- [x] es · good food institute research library / molecules-25-00875.txt · 1OmsmEI3CMA4iq_odNm5AagwE1bEv1av3 · 66 KB · txt · es done 2026-12-18 (9/9 batches, `Español/posts/molecules-25-00875.txt`)
+- [x] es · good food institute research library / fpls-08-00298.txt · 1ipVyq_TrbmFiujIAS3IkuJceBsnKEmgC · 68 KB · txt · es done 2026-12-18 (9/9 batches, `Español/posts/fpls-08-00298.txt`)
+- [x] es · good food institute research library / FSN3-8-5379.txt · 1ZUgqmAETiS6U1M9f5F_PwEHQCZY8P8j7 · 69 KB · txt · es done 2026-12-18 (9/9 batches, `Español/posts/FSN3-8-5379.txt`)
+- [x] es · good food institute research library / 2963.txt · 1TT3FJgDaGc1Zs3U6SUUNFIWAzZtQwSG7 · 70 KB · txt · es done 2026-12-18 (9/9 batches, `Español/posts/good food institute research library 2963.txt`)
 - [x] es · good food institute research library / NBU-44-202.txt · 1xn-SB1XjEGn6s6_MM3Bt_hQmVa81EJcb · 72 KB · txt · es done 2026-12-18 (9/9 batches, `Español/posts/NBU-44-202.txt`)
 - [x] es · good food institute research library / foods-09-01059.txt · 1Vy4BqFYaNu1tssFiGP1x_1QAcI1cr-po · 74 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/foods-09-01059.txt`)
 - [x] es · good food institute research library / fpls-06-00031.txt · 1ExnY9frrSQNAh8vZATC2K5FhiMzKvdvr · 74 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/fpls-06-00031.txt`)
-- [ ] es · good food institute research library / foods-09-01745.txt · 1NTFcu9ajUR5e7tzqPZdysaZc0dxirrYa · 76 KB · txt
-- [ ] es · good food institute research library / fpls-12-613300 (1).txt · 1sXIKYmfFknYBhsMsQvPz6dpw2Jcwb97x · 79 KB · txt
-- [ ] es · good food institute research library / fpls-12-613300.txt · 11vgKf9ZfXpTOEctjlIeLnjE7Npzre5NA · 79 KB · txt
-- [ ] es · good food institute research library / fpls-10-01538.txt · 11GxcUGMH-BXjz3yGRHnMYEJ1GOnSAeHH · 81 KB · txt
-- [ ] es · good food institute research library / fpls-10-01385 (1).txt · 1TQc02a27H9HCireQdVAxkYe6DLXyHySd · 83 KB · txt
-- [ ] es · good food institute research library / fpls-10-01385.txt · 1Mj2tznn8uuGshaBPlYSIG3B3NN8RKJ8Z · 83 KB · txt
+- [x] es · good food institute research library / foods-09-01745.txt · 1NTFcu9ajUR5e7tzqPZdysaZc0dxirrYa · 76 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/foods-09-01745.txt`)
+- [x] es · good food institute research library / fpls-12-613300 (1).txt · 1sXIKYmfFknYBhsMsQvPz6dpw2Jcwb97x · 79 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/fpls-12-613300 (1).txt`)
+- [x] es · good food institute research library / fpls-12-613300.txt · 11vgKf9ZfXpTOEctjlIeLnjE7Npzre5NA · 79 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/fpls-12-613300.txt`)
+- [x] es · good food institute research library / fpls-10-01538.txt · 11GxcUGMH-BXjz3yGRHnMYEJ1GOnSAeHH · 81 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/fpls-10-01538.txt`)
+- [x] es · good food institute research library / fpls-10-01385 (1).txt · 1TQc02a27H9HCireQdVAxkYe6DLXyHySd · 83 KB · txt · es done 2026-12-18 (11/11 batches, `Español/posts/fpls-10-01385 (1).txt`)
+- [x] es · good food institute research library / fpls-10-01385.txt · 1Mj2tznn8uuGshaBPlYSIG3B3NN8RKJ8Z · 83 KB · txt · es done 2026-12-18 (11/11 batches, `Español/posts/fpls-10-01385.txt`)
 - [ ] es · good food institute research library / 122_2020_Article_3584.txt · 1cTYOrvlgpJQTEPsEXsV6WooSkHz4SDBD · 92 KB · txt
 - [ ] es · good food institute research library / foods-09-00322.txt · 1V6bWlxF71TbYHsbx7v9s1poEXIDf85Xc · 92 KB · txt
 - [ ] es · good food institute research library / jfds0076-0R16.txt · 1phTOlca7hUSBIBG9BgZ_o88GAkrXPOfX · 93 KB · txt
