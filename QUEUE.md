@@ -2178,17 +2178,17 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · good food institute research library / NBU-44-202.txt · 1xn-SB1XjEGn6s6_MM3Bt_hQmVa81EJcb · 72 KB · txt · es done 2026-12-18 (9/9 batches, `Español/posts/NBU-44-202.txt`)
 - [x] es · good food institute research library / foods-09-01059.txt · 1Vy4BqFYaNu1tssFiGP1x_1QAcI1cr-po · 74 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/foods-09-01059.txt`)
 - [x] es · good food institute research library / fpls-06-00031.txt · 1ExnY9frrSQNAh8vZATC2K5FhiMzKvdvr · 74 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/fpls-06-00031.txt`)
-- [ ] es · good food institute research library / foods-09-01745.txt · 1NTFcu9ajUR5e7tzqPZdysaZc0dxirrYa · 76 KB · txt
-- [ ] es · good food institute research library / fpls-12-613300 (1).txt · 1sXIKYmfFknYBhsMsQvPz6dpw2Jcwb97x · 79 KB · txt
-- [ ] es · good food institute research library / fpls-12-613300.txt · 11vgKf9ZfXpTOEctjlIeLnjE7Npzre5NA · 79 KB · txt
-- [ ] es · good food institute research library / fpls-10-01538.txt · 11GxcUGMH-BXjz3yGRHnMYEJ1GOnSAeHH · 81 KB · txt
-- [ ] es · good food institute research library / fpls-10-01385 (1).txt · 1TQc02a27H9HCireQdVAxkYe6DLXyHySd · 83 KB · txt
-- [ ] es · good food institute research library / fpls-10-01385.txt · 1Mj2tznn8uuGshaBPlYSIG3B3NN8RKJ8Z · 83 KB · txt
-- [ ] es · good food institute research library / 122_2020_Article_3584.txt · 1cTYOrvlgpJQTEPsEXsV6WooSkHz4SDBD · 92 KB · txt
-- [ ] es · good food institute research library / foods-09-00322.txt · 1V6bWlxF71TbYHsbx7v9s1poEXIDf85Xc · 92 KB · txt
-- [ ] es · good food institute research library / jfds0076-0R16.txt · 1phTOlca7hUSBIBG9BgZ_o88GAkrXPOfX · 93 KB · txt
-- [ ] es · good food institute research library / 12870_2018_Article_1368.txt · 17ZVbCyQqjiIMSeQC8e-3wWvcAQa3IxQp · 93 KB · txt
-- [ ] es · good food institute research library / ijms-21-02590.txt · 1UBoiz6QczLVJSWQC-b7RJh1TaqIS4zhl · 97 KB · txt
+- [-] es · good food institute research library / foods-09-01745.txt · 1NTFcu9ajUR5e7tzqPZdysaZc0dxirrYa · 76 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · good food institute research library / fpls-12-613300 (1).txt · 1sXIKYmfFknYBhsMsQvPz6dpw2Jcwb97x · 79 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · good food institute research library / fpls-12-613300.txt · 11vgKf9ZfXpTOEctjlIeLnjE7Npzre5NA · 79 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · good food institute research library / fpls-10-01538.txt · 11GxcUGMH-BXjz3yGRHnMYEJ1GOnSAeHH · 81 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · good food institute research library / fpls-10-01385 (1).txt · 1TQc02a27H9HCireQdVAxkYe6DLXyHySd · 83 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · good food institute research library / fpls-10-01385.txt · 1Mj2tznn8uuGshaBPlYSIG3B3NN8RKJ8Z · 83 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · good food institute research library / 122_2020_Article_3584.txt · 1cTYOrvlgpJQTEPsEXsV6WooSkHz4SDBD · 92 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · good food institute research library / foods-09-00322.txt · 1V6bWlxF71TbYHsbx7v9s1poEXIDf85Xc · 92 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · good food institute research library / jfds0076-0R16.txt · 1phTOlca7hUSBIBG9BgZ_o88GAkrXPOfX · 93 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · good food institute research library / 12870_2018_Article_1368.txt · 17ZVbCyQqjiIMSeQC8e-3wWvcAQa3IxQp · 93 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · good food institute research library / ijms-21-02590.txt · 1UBoiz6QczLVJSWQC-b7RJh1TaqIS4zhl · 97 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
 - [ ] es · good food institute research library / foods-10-02040.txt · 1rrXDPOul98LpscOSNKTyav9ITNJKRyew · 104 KB · txt
 - [ ] es · good food institute research library / fpls-12-630396.txt · 1pk9prxNdfSl4Gr9ycuPlvNaqEZDdEAEP · 112 KB · txt
 - [ ] es · good food institute research library / nihms-1570273.txt · 16XbppIIJMs0Fp2kAY4zhKGYDfyl5VcIr · 119 KB · txt
@@ -2278,7 +2278,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · malaria consortium / 1688272466_drugabusenigeria.txt · 1G7xug3sqs1yCxwct_IzYAQ3Tj3yUVQsB · 51 KB · txt · es done 2026-10-31 (7/7 batches, `Español/posts/1688272466_drugabusenigeria.txt`)
 - [x] es · malaria consortium / 1688272488_pulseoximeterarticle.txt · 1TSowf9NXQfWB4-i12DhrVf0k482KEGkX · 51 KB · txt · es done 2026-10-31 (7/7 batches, `Español/posts/1688272488_pulseoximeterarticle.txt`)
 - [x] es · malaria consortium / 1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt · 1PG6SzRIcr7RaZPwJk6t5rKtEF_w3Puxp · 52 KB · txt · es done 2026-10-31 (7/7 batches, `Español/posts/1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt`)
-- [ ] es · malaria consortium / 1688272484_inscalelearningdigitalportuguese.txt · 1Bs0qCRLYl4x_d52_H0pfFT3yNhGpRf5D · 82 KB · txt
+- [-] es · malaria consortium / 1688272484_inscalelearningdigitalportuguese.txt · 1Bs0qCRLYl4x_d52_H0pfFT3yNhGpRf5D · 82 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
 - [ ] es · malaria consortium / 1688272516_smcphilanthropyreport2020.txt · 1WpecO5nn5_QRO3_SJSib3O_7FeYZoeTx · 135 KB · txt
 - [ ] es · malaria consortium / 1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt · 1NtVIwtBUZLuuEjL14OlNAJ5Zs_iIWGVX · 135 KB · txt
 - [ ] es · malaria consortium / 1688272468_asianets.txt · 1K8MDivRWY0NFv_cLpay92gPCqFHWh0xL · 175 KB · txt
@@ -2304,18 +2304,18 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · allfed / Nuclear_20Winter_20Seaweed.pdf.txt · 1S0f3C_o1WHBa225Gzm5CUVfG9Szv95xs · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/Nuclear_20Winter_20Seaweed.pdf.txt`)
 - [x] es · allfed / Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt · 1wD7z5yPzVENUXUbApR2opQLdRQgktPRZ · 62 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/Isolated_20refuges_20for_20surviving_20global_20catastrophes.pdf.txt`)
 - [x] es · allfed / chemical_synthesis.pdf.txt · 1ji3k7NWEFHUA2ERc2EmBVArCJVYYl7af · 62 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/chemical_synthesis.pdf.txt`)
-- [ ] es · allfed / Feeding_20everyone_20article.pdf.txt · 1KF49waAo1X1h7mgg-hA-QcYW8p_oZVvn · 66 KB · txt
-- [ ] es · allfed / Resilience_20to_20global_20food_20supply_20catastrophes.pdf.txt · 17aqtGE2CcpOu7edopi4ZkqRdwHbFTogc · 67 KB · txt
-- [ ] es · allfed / Toxin_20screening_20tool_20leaf_20protein.pdf.txt · 1I0ZuEIBMWMaHo5fQKF3SNxKtNlhWhKOQ · 67 KB · txt
-- [ ] es · allfed / Microbial_20electrosynthesis_20ASRS.pdf.txt · 1hBpcQW8I6dlfmW5g5y9g0-Aw1_NuUmy7 · 67 KB · txt
-- [ ] es · allfed / Cost-effectiveness_20national_20US.pdf.txt · 12D6NKoph_3igMhodGWZsWYHq-mtnzDmO · 68 KB · txt
-- [ ] es · allfed / A_National_Pragmatic_Safety_Limit_for_Nuclear_Weapns-Safety-2018.pdf.txt · 1gY3AQZ1hyaMJWpYC1ZO_oWaUwY9KnDo7 · 72 KB · txt
-- [ ] es · allfed / Preprint_20V2.0_20Integrated_20assessment_20ALLFED.docx.pdf.txt · 1oyHAaQ0GzYs2I1LsSowNynmFep-PKvn9 · 75 KB · txt
-- [ ] es · allfed / Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt · 1AsWHefwd9bvf4Rq7xM6YWK4J3K5RVs3F · 79 KB · txt
-- [ ] es · allfed / alvarado2019_20Greenhouses_20ramp_20up.pdf.txt · 1Rub9VVJqe6cvNTpi5s8nwVQAfhRjivtx · 79 KB · txt
-- [ ] es · allfed / Classification_20of_20GCRs_20AI.pdf.txt · 1mDI1EtIOglBkL7UpBjPsnAi_sh_7IY1P · 88 KB · txt
-- [ ] es · allfed / Backyard_20food_20production_20in_20pandemics.pdf.txt · 1KAq-B8X5mO6q9Hfk0mN1ZLQELZf9BgHn · 91 KB · txt
-- [ ] es · allfed / H2_20SCP_20ASRS.pdf.txt · 1C3WVNIgH1lOwESoNLg-qQuTLwjT8IrCg · 94 KB · txt
+- [-] es · allfed / Feeding_20everyone_20article.pdf.txt · 1KF49waAo1X1h7mgg-hA-QcYW8p_oZVvn · 66 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / Resilience_20to_20global_20food_20supply_20catastrophes.pdf.txt · 17aqtGE2CcpOu7edopi4ZkqRdwHbFTogc · 67 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / Toxin_20screening_20tool_20leaf_20protein.pdf.txt · 1I0ZuEIBMWMaHo5fQKF3SNxKtNlhWhKOQ · 67 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / Microbial_20electrosynthesis_20ASRS.pdf.txt · 1hBpcQW8I6dlfmW5g5y9g0-Aw1_NuUmy7 · 67 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / Cost-effectiveness_20national_20US.pdf.txt · 12D6NKoph_3igMhodGWZsWYHq-mtnzDmO · 68 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / A_National_Pragmatic_Safety_Limit_for_Nuclear_Weapns-Safety-2018.pdf.txt · 1gY3AQZ1hyaMJWpYC1ZO_oWaUwY9KnDo7 · 72 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / Preprint_20V2.0_20Integrated_20assessment_20ALLFED.docx.pdf.txt · 1oyHAaQ0GzYs2I1LsSowNynmFep-PKvn9 · 75 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt · 1AsWHefwd9bvf4Rq7xM6YWK4J3K5RVs3F · 79 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / alvarado2019_20Greenhouses_20ramp_20up.pdf.txt · 1Rub9VVJqe6cvNTpi5s8nwVQAfhRjivtx · 79 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / Classification_20of_20GCRs_20AI.pdf.txt · 1mDI1EtIOglBkL7UpBjPsnAi_sh_7IY1P · 88 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / Backyard_20food_20production_20in_20pandemics.pdf.txt · 1KAq-B8X5mO6q9Hfk0mN1ZLQELZf9BgHn · 91 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · allfed / H2_20SCP_20ASRS.pdf.txt · 1C3WVNIgH1lOwESoNLg-qQuTLwjT8IrCg · 94 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
 - [x] synthetic.pdf.txt · 1dGAKyRQa9uJ-zo_YCCUlwx0U9EQFOvQh · 99 KB · txt · allfed · es done 2026-10-28 (13/13 batches, `Español/posts/synthetic.pdf.txt`; the file was a PDF dump with one word per line, reflowed into paragraphs before splitting; the connector cut the last ~0.9 KB of the references)
 - [ ] es · allfed / rapid_repurposing.pdf.txt · 1fScUeNzq9zVptqKIZmX_1iABW4tSTkWA · 102 KB · txt
 - [ ] es · allfed / Methane_20SCP.pdf.txt · 1Np9xEFyeZeiHV8b5kPerlE-JuFPNBJpO · 103 KB · txt
@@ -2490,25 +2490,25 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · chai / 2012.10800.txt · 1AtrOHZJFfVzcS-RGYd8ys4Ondize2Rfm · 58 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/2012.10800.txt`)
 - [x] es · chai / 94130ea17023c4837f0dcdda95034b65-Paper.txt · 1bpyYaJL3AsePA_8URn5WYXEkkAfD8vHP · 60 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/94130ea17023c4837f0dcdda95034b65-Paper.txt`)
 - [x] es · chai / 2003.06417.txt · 1j9s3itDN22nF-jiubrwRA9BcBWWKrPhO · 60 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/2003.06417.txt`)
-- [ ] es · chai / 1812.04606.txt · 1rNVfjiQbVluSaLtmygfeYUTtNFZ7An4r · 64 KB · txt
-- [ ] es · chai / 2006.16241.txt · 1HnLj0IxQuJDO_QNUcs0Ex1BU4982Le7A · 64 KB · txt
-- [ ] es · chai / 2103.03386.txt · 1o1DhgJiMIFcj3WUscoYJx9jtesMLg3WA · 65 KB · txt
-- [ ] es · chai / 2107.07394.txt · 17kyK-B11vqozH4x7e3DzMbmUEvXPKZPB · 65 KB · txt
-- [ ] es · chai / 2103.04551.txt · 1_ZI7r0DTWFAmYg2Ef5kdsoakeUbc7ALm · 67 KB · txt
-- [ ] es · chai / 2205.10816.txt · 1BAqv3BQM0VlPIwW4sBP_L3VEQrLtwjjo · 70 KB · txt
-- [ ] es · chai / s41598-022-05729-3.txt · 10tYUEy4zqXnfdlF0TvrMq36C6E4GpIg9 · 70 KB · txt
-- [ ] es · chai / morgan2022experimental.txt · 1OhdyaDlEAFS3eywzmgrRs-N84s90DrcR · 71 KB · txt
-- [ ] es · chai / 2110.08058.txt · 14hOrQCS1-rg9K--0gxxdsUeJIxX6Nq_t · 72 KB · txt
-- [ ] es · chai / callawayleveraging.txt · 1-Vqd4ZTV5nKtrE8FIbJsBgbQiD6kd6sE · 73 KB · txt
-- [ ] es · chai / 2012.02096.txt · 19BxDHBAaN35pD6DirGjOQpt-EkMqMLyi · 80 KB · txt
-- [ ] es · chai / 2004.07450.txt · 18mg1J3SkCeCjcuNjh5h4t5mqmJfXjCIa · 80 KB · txt
-- [ ] es · chai / 2009.03300.txt · 1oYPmtp8kHHO20ovl8RVSrBuPtDl7hyxl · 84 KB · txt
-- [ ] es · chai / 2008.02275.txt · 1DT7zDKggFM0LIAWfUunitNaDUQd-cKmR · 84 KB · txt
-- [ ] es · chai / ho2022cognitive.txt · 1BJ92nDwfjtw7Gyd5L-NWoFNo4fUnjaEu · 85 KB · txt
-- [ ] es · chai / murthyshades.txt · 1nSVjEPRs7aMM2dBzLOGRTvfsm0Lnd2sx · 89 KB · txt
-- [ ] es · chai / 2107.07013.txt · 1Pwfnpn0WLz8Vw4nOlIfWIwEmx4uzGEAB · 97 KB · txt
-- [ ] es · chai / 1908.08016.txt · 1bT6_XH90sd94uS45Fbu0vD-EuYFemAgq · 97 KB · txt
-- [ ] es · chai / 2010.05899.txt · 1cdTTt1XXthE4HL-wBOXTYP4YIYU_LdqC · 98 KB · txt
+- [-] es · chai / 1812.04606.txt · 1rNVfjiQbVluSaLtmygfeYUTtNFZ7An4r · 64 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2006.16241.txt · 1HnLj0IxQuJDO_QNUcs0Ex1BU4982Le7A · 64 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2103.03386.txt · 1o1DhgJiMIFcj3WUscoYJx9jtesMLg3WA · 65 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2107.07394.txt · 17kyK-B11vqozH4x7e3DzMbmUEvXPKZPB · 65 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2103.04551.txt · 1_ZI7r0DTWFAmYg2Ef5kdsoakeUbc7ALm · 67 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2205.10816.txt · 1BAqv3BQM0VlPIwW4sBP_L3VEQrLtwjjo · 70 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / s41598-022-05729-3.txt · 10tYUEy4zqXnfdlF0TvrMq36C6E4GpIg9 · 70 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / morgan2022experimental.txt · 1OhdyaDlEAFS3eywzmgrRs-N84s90DrcR · 71 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2110.08058.txt · 14hOrQCS1-rg9K--0gxxdsUeJIxX6Nq_t · 72 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / callawayleveraging.txt · 1-Vqd4ZTV5nKtrE8FIbJsBgbQiD6kd6sE · 73 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2012.02096.txt · 19BxDHBAaN35pD6DirGjOQpt-EkMqMLyi · 80 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2004.07450.txt · 18mg1J3SkCeCjcuNjh5h4t5mqmJfXjCIa · 80 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2009.03300.txt · 1oYPmtp8kHHO20ovl8RVSrBuPtDl7hyxl · 84 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2008.02275.txt · 1DT7zDKggFM0LIAWfUunitNaDUQd-cKmR · 84 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / ho2022cognitive.txt · 1BJ92nDwfjtw7Gyd5L-NWoFNo4fUnjaEu · 85 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / murthyshades.txt · 1nSVjEPRs7aMM2dBzLOGRTvfsm0Lnd2sx · 89 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2107.07013.txt · 1Pwfnpn0WLz8Vw4nOlIfWIwEmx4uzGEAB · 97 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 1908.08016.txt · 1bT6_XH90sd94uS45Fbu0vD-EuYFemAgq · 97 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · chai / 2010.05899.txt · 1cdTTt1XXthE4HL-wBOXTYP4YIYU_LdqC · 98 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
 - [ ] es · chai / .html.txt · 1ftVxsvlshdHjQTVZbPPWtlpvbBOo9Q-z · 127 KB · txt
 - [ ] es · chai / meylanevaluating.txt · 1bcWE_rIDzwyAla5OgCCFTRdYVjf2pWMf · 161 KB · txt
 - [ ] es · chai / 62889.txt · 1fsG25wsIUgWdlkv33--bhCzOufdZKCz6 · 193 KB · txt
@@ -2681,11 +2681,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Alignment Forum / Misalignment-by-default in multi-agent systems - AI Alignment Forum.txt · 1ODzZ_pnk_4AB57Ba45-mYFFu5kXqsEV5 · 51 KB · txt · es done 2026-11-07 (7/7 batches, `Español/posts/Misalignment-by-default in multi-agent systems - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A positive case for how we might succeed at prosaic AI alignment - AI Alignment Forum.txt · 1CSgTBFqmTKiAGfXFro0jb5SAFyC_H_qd · 53 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/A positive case for how we might succeed at prosaic AI alignment - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / A central AI alignment problem﹕ capabilities generalization, and the sharp left turn - AI Alignment Forum.txt · 16KvYlhATFvUo39iZWLFgayOMCjLV_o6C · 54 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/A central AI alignment problem﹕ capabilities generalization, and the sharp left turn - AI Alignment Forum.txt`)
-- [ ] es · Alignment Forum / Simulators, constraints, and goal agnosticism﹕ porbynotes vol. 1 - AI Alignment Forum.txt · 1UUC2IlhQqMHHa_qSrvY2wudD4qTDo_xB · 67 KB · txt
-- [ ] es · Alignment Forum / How to pursue a career in technical AI alignment - AI Alignment Forum.txt · 1J8ZaMRWZ0_0YPgOFkKz23FbvoYOwKS6C · 71 KB · txt
-- [ ] es · Alignment Forum / Another (outer) alignment failure story - AI Alignment Forum.txt · 1BSQl4qKDVOLAx5pH5Wz25GLeits78hzB · 83 KB · txt
-- [ ] es · Alignment Forum / Towards a New Impact Measure - AI Alignment Forum.txt · 1go3UeU9hHN-Zjc1mNxt_rc3OSZcti2U6 · 90 KB · txt
-- [ ] es · Alignment Forum / Infra-Bayesian physicalism﹕ a formal theory of naturalized induction - AI Alignment Forum.txt · 1QA28PPaGgxh5SiDqmi20AUWwsjhrxPG9 · 94 KB · txt
+- [-] es · Alignment Forum / Simulators, constraints, and goal agnosticism﹕ porbynotes vol. 1 - AI Alignment Forum.txt · 1UUC2IlhQqMHHa_qSrvY2wudD4qTDo_xB · 67 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · Alignment Forum / How to pursue a career in technical AI alignment - AI Alignment Forum.txt · 1J8ZaMRWZ0_0YPgOFkKz23FbvoYOwKS6C · 71 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · Alignment Forum / Another (outer) alignment failure story - AI Alignment Forum.txt · 1BSQl4qKDVOLAx5pH5Wz25GLeits78hzB · 83 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · Alignment Forum / Towards a New Impact Measure - AI Alignment Forum.txt · 1go3UeU9hHN-Zjc1mNxt_rc3OSZcti2U6 · 90 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · Alignment Forum / Infra-Bayesian physicalism﹕ a formal theory of naturalized induction - AI Alignment Forum.txt · 1QA28PPaGgxh5SiDqmi20AUWwsjhrxPG9 · 94 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
 - [-] es · book pdfs / .DS_Store.txt · 1b3FW-JfV058ArZc6NsEhRPTefK5kxexm · 1 KB · txt · macOS metadata, not a text
 - [-] es · book pdfs / History / .DS_Store.txt · 1njh3h3edNWOGi54wcR-KBxmyREt0qeDL · 1 KB · txt · macOS metadata, not a text
 - [-] es · book pdfs / Math, engineering, hard science / .DS_Store.txt · 1G3SpRm4hJyL-hiZAhapQ9y27zgbnuLLn · 1 KB · txt · macOS metadata, not a text
@@ -2873,29 +2873,29 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688259788_simon.txt · 1NsFHXSfpLFvZtnrZ7_XkTbUDelzVxj2z · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/1688259788_simon.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259789_jaime.txt · 1n5FSLZgPg6fbM-mOvO5ho37ojKylinFU · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/1688259789_jaime.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs155transcript.txt · 1oTFiRtKPBxodd79csiCmiNKlpPI6DmIM · 62 KB · txt · es done 2026-12-17 (7/7 batches, `Español/posts/rs155transcript.txt`)
-- [ ] es · transcripts / Lunar Society selected transcripts / 21_ David Deutsch - AI, America, Fun, & Bayes.txt · 12PH0Li_UWL6727frGQPpb7s_3U6wOBZS · 63 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs187transcript.txt · 11D4FokLj12zIXttkwGk3UtSzoCotZk63 · 64 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs143transcript.txt · 1fxJyZTo-G6XZJin6WV8MGt-W_aX3gyr0 · 66 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs139transcript.txt · 1_oPyd3EIaNqNLeMWP34sYwOuehJE8sq5 · 67 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs193transcript.txt · 1yR3cO9ymo5ENML7fjXgufWxl84yDmj2m · 67 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259770_karpur.txt · 1K_d9HvUpYvzFA9B8k06JSlJ7GqHzvkXv · 74 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688148044_.txt · 1T1SEDrWrpjSWOQgIAbPUbxJynl_95Lhj · 74 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs141transcript.txt · 1_EGUeeeHMJMPnQ9Mb2KHem95KcKkNyxi · 77 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs160transcript.txt · 181ziYDTRX-8v-wNrOy69sLzItDNW4xJ3 · 78 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs186transcript.txt · 1XWGrENvzcGwUxfFkC_qyuXAQwbCPCbn_ · 80 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259770_farmer.txt · 12K-4P-8rJqsLH3Auao4QgHVQDhAeRpol · 80 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs142transcript.txt · 1TkXvf7ljEAw0o6vpV9jzbrlkgNd-M6ww · 81 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688148027_.txt · 15Y6AoB3TjiMbO3DX-bdwtSedrC8nG3Y0 · 83 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs145transcript.txt · 1zxds_GxGUTB3CTyBg0tQKuSybDjGID_E · 86 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs140transcript.txt · 175AylXdoBVEcYhEhqJ8nxubc9tYIH0uk · 87 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259765_sevilla.txt · 1cAOlhDmKK25x9pKFyTkPDZ1hA7JTvfKI · 87 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs138transcript.txt · 1MYm2e1tA_U28uOh2PE_Q_fpq9vNdxN3l · 89 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259772_bicchieri.txt · 1zDWq_HHbrdxmTovwf60PXO66X8KcgMkd · 90 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259787_peter.txt · 1X1dxvTUcsFhVi7RbWZhEqGRTXRckFA1R · 93 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259762_grace.txt · 1U5iTLxmpfKteC1GD7-BsYl3fyCLilHXm · 93 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259774_glen.txt · 1-mAwjg-lpt_QaT--CoEFyvjL-9wIDLkN · 94 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259773_hilton.txt · 1NhK6EZjZ3nVnt0uYBK4OWUGqKOCRApxi · 96 KB · txt
-- [ ] es · transcripts / Lunar Society selected transcripts / Byrne Hobart - FTX, Drugs, Twitter, Taiwan, & Monasticism.txt · 1TWNVAWMIRYexo9TAwrFSJNLcEm1xI7WQ · 98 KB · txt
+- [-] es · transcripts / Lunar Society selected transcripts / 21_ David Deutsch - AI, America, Fun, & Bayes.txt · 12PH0Li_UWL6727frGQPpb7s_3U6wOBZS · 63 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs187transcript.txt · 11D4FokLj12zIXttkwGk3UtSzoCotZk63 · 64 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs143transcript.txt · 1fxJyZTo-G6XZJin6WV8MGt-W_aX3gyr0 · 66 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs139transcript.txt · 1_oPyd3EIaNqNLeMWP34sYwOuehJE8sq5 · 67 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs193transcript.txt · 1yR3cO9ymo5ENML7fjXgufWxl84yDmj2m · 67 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / hear this idea transcripts / 1688259770_karpur.txt · 1K_d9HvUpYvzFA9B8k06JSlJ7GqHzvkXv · 74 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / hear this idea transcripts / 1688148044_.txt · 1T1SEDrWrpjSWOQgIAbPUbxJynl_95Lhj · 74 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs141transcript.txt · 1_EGUeeeHMJMPnQ9Mb2KHem95KcKkNyxi · 77 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs160transcript.txt · 181ziYDTRX-8v-wNrOy69sLzItDNW4xJ3 · 78 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs186transcript.txt · 1XWGrENvzcGwUxfFkC_qyuXAQwbCPCbn_ · 80 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / hear this idea transcripts / 1688259770_farmer.txt · 12K-4P-8rJqsLH3Auao4QgHVQDhAeRpol · 80 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs142transcript.txt · 1TkXvf7ljEAw0o6vpV9jzbrlkgNd-M6ww · 81 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / hear this idea transcripts / 1688148027_.txt · 15Y6AoB3TjiMbO3DX-bdwtSedrC8nG3Y0 · 83 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs145transcript.txt · 1zxds_GxGUTB3CTyBg0tQKuSybDjGID_E · 86 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs140transcript.txt · 175AylXdoBVEcYhEhqJ8nxubc9tYIH0uk · 87 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / hear this idea transcripts / 1688259765_sevilla.txt · 1cAOlhDmKK25x9pKFyTkPDZ1hA7JTvfKI · 87 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / rationally speaking transcripts / rs138transcript.txt · 1MYm2e1tA_U28uOh2PE_Q_fpq9vNdxN3l · 89 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / hear this idea transcripts / 1688259772_bicchieri.txt · 1zDWq_HHbrdxmTovwf60PXO66X8KcgMkd · 90 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / hear this idea transcripts / 1688259787_peter.txt · 1X1dxvTUcsFhVi7RbWZhEqGRTXRckFA1R · 93 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / hear this idea transcripts / 1688259762_grace.txt · 1U5iTLxmpfKteC1GD7-BsYl3fyCLilHXm · 93 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / hear this idea transcripts / 1688259774_glen.txt · 1-mAwjg-lpt_QaT--CoEFyvjL-9wIDLkN · 94 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / hear this idea transcripts / 1688259773_hilton.txt · 1NhK6EZjZ3nVnt0uYBK4OWUGqKOCRApxi · 96 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
+- [-] es · transcripts / Lunar Society selected transcripts / Byrne Hobart - FTX, Drugs, Twitter, Taiwan, & Monasticism.txt · 1TWNVAWMIRYexo9TAwrFSJNLcEm1xI7WQ · 98 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
 - [ ] es · transcripts / hear this idea transcripts / 1688259775_michael.txt · 17hFvExsUCc55Ar0sdf7JTKmZHQHriEWp · 102 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259775_habiba.txt · 1pkZxCmN_RqEAv5NhCU4WBzGGu73z7PPW · 102 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688148064_.txt · 1mQDpWv5wpWr3CZg-svV0BJ2ZFu6_FqIi · 111 KB · txt
@@ -2995,7 +2995,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / TnC2017Final.txt · 1u1PtCQUjdDiuT4bPzIqjDJIgknUTiZxO · 61 KB · txt · es done 2026-12-17 (10/10 batches, `Español/posts/TnC2017Final.txt`)
 - [x] es · arxiv papers (rough) / 2021-PMAA-14-Brodecki.txt · 1C4imy0zBn-YeaTDIUjiEc1gEXR7m9lZq · 62 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/2021-PMAA-14-Brodecki.txt`)
 - [x] es · arxiv papers (rough) / ArtificialIntelligenceAndCommu.txt · 18fPH5rC7Rdea4P-qz4Y7LGUGdXVrk5vc · 62 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/ArtificialIntelligenceAndCommu.txt`)
-- [ ] es · arxiv papers (rough) / viewcontent.cgi_article=1689&context=jleg.txt · 1y-EetbmcRYeZ_Lr7clmu0-ZZ0ib00Xp3 · 65 KB · txt
+- [-] es · arxiv papers (rough) / viewcontent.cgi_article=1689&context=jleg.txt · 1y-EetbmcRYeZ_Lr7clmu0-ZZ0ib00Xp3 · 65 KB · txt · skipped 2026-12-18: Drive refuses the download (403)
 - [ ] es · arxiv papers (rough) / 333651752.txt · 1yIq-p1gIwZGA0O9tXI9RTeJ82VfQv9ez · 65 KB · txt
 - [ ] es · arxiv papers (rough) / eda-insight_ai_en.txt · 125D-62BBwPkBzd9V8OMfbkwaiY88LQoQ · 65 KB · txt
 - [ ] es · arxiv papers (rough) / mi19book-hcai.txt · 1Lbk3khifEJgFoYbdIkLmvFySvMrRK-VD · 66 KB · txt

@@ -152,7 +152,14 @@ def cmd_next(files: int, max_kb: float) -> list[dict]:
             if _used(slug, name, taken):
                 print(f"mini: skip {name}: slug {slug} or output already used", file=sys.stderr)
                 continue
-        sh("scripts/drive.py", "fetch", q["id"])
+        try:
+            sh("scripts/drive.py", "fetch", q["id"])
+        except RuntimeError as e:  # e.g. Drive 403 for a file flagged as malware/spam: skip it, keep the wave going
+            if "403" in str(e) or "404" in str(e):
+                skip(q["id"], f"skipped {dt.date.today().isoformat()}: Drive refuses the download ({'403' if '403' in str(e) else '404'})")
+                print(f"mini: {name}: Drive refused the download, marked [-]", file=sys.stderr)
+                continue
+            raise
         src = ROOT / "inbox" / name
         fetched = ROOT / "inbox" / q["path"].split(" / ")[-1]
         if not src.is_file() and fetched.is_file() and fetched != src:
@@ -205,6 +212,15 @@ def tick(file_id: str, note: str) -> None:
     for i, l in enumerate(lines):
         if f"· {file_id} ·" in l and l.startswith("- [ ]"):
             lines[i] = "- [x]" + l[5:] + " · " + note
+    QUEUE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def skip(file_id: str, note: str) -> None:
+    """Mark an open queue line as skipped (`[-]`) with the reason."""
+    lines = QUEUE.read_text(encoding="utf-8").splitlines()
+    for i, l in enumerate(lines):
+        if f"· {file_id} ·" in l and l.startswith("- [ ]"):
+            lines[i] = "- [-]" + l[5:] + " · " + note
     QUEUE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
