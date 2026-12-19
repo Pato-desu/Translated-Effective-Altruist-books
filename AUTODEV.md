@@ -1,6 +1,6 @@
 # EA books translation: autodev status
 Demo: none ([D5]; output is EPUBs and reports in this folder) · Repo: Pato-desu/Translated-Effective-Altruist-books (public) · Branch: main · Runs: see ../AutoAutoDev/PORTFOLIO.md
-Status (2026-12-16): M4.3/M4.4 archive texts to Spanish: QUEUE.md 2,517 of 3,121 file lines done, 603 open; 23 files in flight in `work/mini-run.json` (their passing batches are kept). This slice finished 16 files (self route, translation memory from duplicate archive copies, a few Gemini batches); Gemini mostly answered HTTP 429/503 and once mangled accents into control characters, which QA now rejects. 152 tests pass. Older status (2026-10-21): M1 reviewed, M2 tooling and Spanish repair done.
+Status (2026-12-19): M4.3/M4.4 archive texts to Spanish: QUEUE.md 2,598 done, 518 open, 355 skipped (3,471 lines); 7 files in flight in `work/mini-run.json` (their passing batches are kept; the Gemini route keeps working through them). This run finished 17 files (pea and pulse papers, ALLFED food-catastrophe and nuclear papers, two GPI longtermism papers, a Portuguese health-worker course) with Claude subagents plus Gemini; reference-list and code units kept in English are listed in each `qa-accept.txt`. 161 tests pass.
 ## Look at this (2 min)
 - `Español/Hacer el bien mejor...epub`: the missing end of Notes and the Index are now in Spanish (65 passages; 8 bare reference titles stay in English by design). `reports/audit-doing-good-better-es.md` shows 0.2% English.
 - `Español/Racionalidad...epub`: 790 lost external links were put back; 97.8% of the original links are present (`reports/audit-rationality-es.md`). About two thirds of them sit on position-matched words, not the exact anchor words.
@@ -8,7 +8,7 @@ Status (2026-12-16): M4.3/M4.4 archive texts to Spanish: QUEUE.md 2,517 of 3,121
 ## Waiting for you
 D1 (Spanish variant), D2 (how Claude translates), D6 (licences), D13 (Simplified Chinese, who checks Chinese quality), D15 (one EPUB per book, PDF as a bonus): defaults applied, review at the next gate.
 ## Owner to-do
-- None for the archive: the Drive API key is in the cloud environment (2026-10-28, [D18]); runs fetch every file themselves.
+- None for the archive: the Drive API key is in the cloud environment (2026-10-28, [D18]; checked working 2026-12-19); runs fetch every file themselves.
 - Optional: a text copy or OCR of `Singer - Life You Can Save.pdf` (scanned, no text layer) into `inbox/` (~5 min).
 ## Owner checks (optional)
 ## Decisions taken (for review)
