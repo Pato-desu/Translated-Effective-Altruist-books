@@ -2184,11 +2184,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · good food institute research library / fpls-10-01538.txt · 11GxcUGMH-BXjz3yGRHnMYEJ1GOnSAeHH · 81 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/fpls-10-01538.txt`)
 - [x] es · good food institute research library / fpls-10-01385 (1).txt · 1TQc02a27H9HCireQdVAxkYe6DLXyHySd · 83 KB · txt · es done 2026-12-18 (11/11 batches, `Español/posts/fpls-10-01385 (1).txt`)
 - [x] es · good food institute research library / fpls-10-01385.txt · 1Mj2tznn8uuGshaBPlYSIG3B3NN8RKJ8Z · 83 KB · txt · es done 2026-12-18 (11/11 batches, `Español/posts/fpls-10-01385.txt`)
-- [ ] es · good food institute research library / 122_2020_Article_3584.txt · 1cTYOrvlgpJQTEPsEXsV6WooSkHz4SDBD · 92 KB · txt
-- [ ] es · good food institute research library / foods-09-00322.txt · 1V6bWlxF71TbYHsbx7v9s1poEXIDf85Xc · 92 KB · txt
-- [ ] es · good food institute research library / jfds0076-0R16.txt · 1phTOlca7hUSBIBG9BgZ_o88GAkrXPOfX · 93 KB · txt
-- [ ] es · good food institute research library / 12870_2018_Article_1368.txt · 17ZVbCyQqjiIMSeQC8e-3wWvcAQa3IxQp · 93 KB · txt
-- [ ] es · good food institute research library / ijms-21-02590.txt · 1UBoiz6QczLVJSWQC-b7RJh1TaqIS4zhl · 97 KB · txt
+- [x] es · good food institute research library / 122_2020_Article_3584.txt · 1cTYOrvlgpJQTEPsEXsV6WooSkHz4SDBD · 92 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/122_2020_Article_3584.txt`)
+- [x] es · good food institute research library / foods-09-00322.txt · 1V6bWlxF71TbYHsbx7v9s1poEXIDf85Xc · 92 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/foods-09-00322.txt`)
+- [x] es · good food institute research library / jfds0076-0R16.txt · 1phTOlca7hUSBIBG9BgZ_o88GAkrXPOfX · 93 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/jfds0076-0R16.txt`)
+- [x] es · good food institute research library / 12870_2018_Article_1368.txt · 17ZVbCyQqjiIMSeQC8e-3wWvcAQa3IxQp · 93 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/12870_2018_Article_1368.txt`)
+- [x] es · good food institute research library / ijms-21-02590.txt · 1UBoiz6QczLVJSWQC-b7RJh1TaqIS4zhl · 97 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/ijms-21-02590.txt`)
 - [ ] es · good food institute research library / foods-10-02040.txt · 1rrXDPOul98LpscOSNKTyav9ITNJKRyew · 104 KB · txt
 - [ ] es · good food institute research library / fpls-12-630396.txt · 1pk9prxNdfSl4Gr9ycuPlvNaqEZDdEAEP · 112 KB · txt
 - [ ] es · good food institute research library / nihms-1570273.txt · 16XbppIIJMs0Fp2kAY4zhKGYDfyl5VcIr · 119 KB · txt
@@ -2278,7 +2278,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · malaria consortium / 1688272466_drugabusenigeria.txt · 1G7xug3sqs1yCxwct_IzYAQ3Tj3yUVQsB · 51 KB · txt · es done 2026-10-31 (7/7 batches, `Español/posts/1688272466_drugabusenigeria.txt`)
 - [x] es · malaria consortium / 1688272488_pulseoximeterarticle.txt · 1TSowf9NXQfWB4-i12DhrVf0k482KEGkX · 51 KB · txt · es done 2026-10-31 (7/7 batches, `Español/posts/1688272488_pulseoximeterarticle.txt`)
 - [x] es · malaria consortium / 1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt · 1PG6SzRIcr7RaZPwJk6t5rKtEF_w3Puxp · 52 KB · txt · es done 2026-10-31 (7/7 batches, `Español/posts/1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt`)
-- [ ] es · malaria consortium / 1688272484_inscalelearningdigitalportuguese.txt · 1Bs0qCRLYl4x_d52_H0pfFT3yNhGpRf5D · 82 KB · txt
+- [x] es · malaria consortium / 1688272484_inscalelearningdigitalportuguese.txt · 1Bs0qCRLYl4x_d52_H0pfFT3yNhGpRf5D · 82 KB · txt · es done 2026-12-19 (10/10 batches, `Español/posts/1688272484_inscalelearningdigitalportuguese.txt`)
 - [ ] es · malaria consortium / 1688272516_smcphilanthropyreport2020.txt · 1WpecO5nn5_QRO3_SJSib3O_7FeYZoeTx · 135 KB · txt
 - [ ] es · malaria consortium / 1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt · 1NtVIwtBUZLuuEjL14OlNAJ5Zs_iIWGVX · 135 KB · txt
 - [ ] es · malaria consortium / 1688272468_asianets.txt · 1K8MDivRWY0NFv_cLpay92gPCqFHWh0xL · 175 KB · txt

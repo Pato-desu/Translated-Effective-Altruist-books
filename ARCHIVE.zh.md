@@ -2570,3 +2570,9 @@
 | **fpls-10-01538** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-10-01538.txt) · [英语 TXT](English%2C%20Original/posts/fpls-10-01538.txt) |
 | **fpls-10-01385 (1)** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-10-01385%20%281%29.txt) · [英语 TXT](English%2C%20Original/posts/fpls-10-01385%20%281%29.txt) |
 | **fpls-10-01385** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-10-01385.txt) · [英语 TXT](English%2C%20Original/posts/fpls-10-01385.txt) |
+| **122_2020_Article_3584** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/122_2020_Article_3584.txt) · [英语 TXT](English%2C%20Original/posts/122_2020_Article_3584.txt) |
+| **foods-09-00322** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/foods-09-00322.txt) · [英语 TXT](English%2C%20Original/posts/foods-09-00322.txt) |
+| **jfds0076-0R16** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/jfds0076-0R16.txt) · [英语 TXT](English%2C%20Original/posts/jfds0076-0R16.txt) |
+| **12870_2018_Article_1368** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/12870_2018_Article_1368.txt) · [英语 TXT](English%2C%20Original/posts/12870_2018_Article_1368.txt) |
+| **ijms-21-02590** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/ijms-21-02590.txt) · [英语 TXT](English%2C%20Original/posts/ijms-21-02590.txt) |
+| **1688272484_inscalelearningdigitalportuguese** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688272484_inscalelearningdigitalportuguese.txt) · [英语 TXT](English%2C%20Original/posts/1688272484_inscalelearningdigitalportuguese.txt) |
