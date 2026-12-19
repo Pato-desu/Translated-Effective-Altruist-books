@@ -1835,8 +1835,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · gpi / Teruji_Thomas_asymmetry_uncertainty.txt · 1wIkfCBgFRIC2vZBJAhiIsr13SjrtCqNn · 103 KB · txt · text layer is font-shifted (each letter +1, e.g. UIF = THE), unreadable as is; decodable later; the same paper is queued as Thomas-Asymmetry-paper.txt
 - [x] es · gpi / Thomas-Asymmetry-paper.txt · 1nK_S-aoojWQHxTTMYpFGP0jx3ZaKSpF0 · 104 KB · txt · es done 2026-12-17 (13/13 batches, `Español/posts/Thomas-Asymmetry-paper.txt`)
 - [x] es · gpi / The-Case-for-Strong-Longtermism-GPI-Working-Paper-June-2021-2-2.txt · 1s6HMSomAShdwY2_goWEJ6DaI9lr_vHhd · 106 KB · txt · es done 2026-12-18 (16/16 batches, `Español/posts/The-Case-for-Strong-Longtermism-GPI-Working-Paper-June-2021-2-2.txt`)
-- [ ] es · gpi / Jacob-Barrett-and-Andreas-T-Schmidt-Longtermist-political-philosophy.txt · 1onfOIqUySNoAKCWPY8p7tQMJ8AIvWwI7 · 106 KB · txt
-- [ ] es · gpi / Tarsney_Epistemic_Challenge_to_Longtermism.txt · 1XcfQLYZ2fyr3KEcFl9ZhZAhs03KgL7ho · 107 KB · txt
+- [x] es · gpi / Jacob-Barrett-and-Andreas-T-Schmidt-Longtermist-political-philosophy.txt · 1onfOIqUySNoAKCWPY8p7tQMJ8AIvWwI7 · 106 KB · txt · es done 2026-12-19 (13/13 batches, `Español/posts/Jacob-Barrett-and-Andreas-T-Schmidt-Longtermist-political-philosophy.txt`)
+- [x] es · gpi / Tarsney_Epistemic_Challenge_to_Longtermism.txt · 1XcfQLYZ2fyr3KEcFl9ZhZAhs03KgL7ho · 107 KB · txt · es done 2026-12-19 (14/14 batches, `Español/posts/Tarsney_Epistemic_Challenge_to_Longtermism.txt`)
 - [ ] es · gpi / Williams_External-Validity-and-Policy-Adaptation_GPI-Extrapolation-Workshop-1.txt · 1Wr2AVPh26BHhlRVaLU9ILpmTQKjIck_O · 115 KB · txt
 - [ ] es · gpi / Christian_Tarsney_epistemic_challenge.txt · 1Z7hPUzo_uZf95sxpeqFFsrN9AF3svnUn · 117 KB · txt
 - [ ] es · gpi / Working-paper-10-Christian-Tarsney.txt · 1kIkmA1bLe-6vQEsaPPgz2zJsqFRrwi54 · 121 KB · txt
