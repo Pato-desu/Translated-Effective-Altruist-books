@@ -1,0 +1,827 @@
+MethodsX 8 (2021) 101551 
+Listas de contenidos disponibles en ScienceDirect  
+MethodsX  
+p á g i n a p r i n c i p a l d e l a r e v i s t a: w w w . e l s e v i e r . c o m / l o c a t e / m e x 
+Artículo de método  
+Cadena de herramientas de software de código abierto para el cribado  
+automatizado no dirigido de toxinas en alimentos  
+alternativos  
+S.W. Breuer a , L. Toppen b , S.K. Schum c , J.M. Pearce a , d , ∗
+a Departamento de Ingeniería Eléctrica e Informática, Michigan Technological University, Estados Unidos 
+b Departamento de Ingeniería Ambiental, Michigan Technological University, Estados Unidos 
+c Laboratorio ChARM, Michigan Technological University, Estados Unidos 
+d Departamento de Ingeniería Eléctrica e Informática, Western University, Canadá 
+r e s u m e n 
+Los métodos publicados anteriormente para el cribado no dirigido de toxinas en alimentos alternativos, como el concentrado de hojas,  
+los residuos agrícolas o el plástico suministrado a consorcios biológicos, consumen mucho tiempo y son costosos, por lo que presentan 
+problemas de accesibilidad y limitaciones de tiempo para que científicos de entornos de bajos recursos identifiquen 
+alimentos alternativos seguros. La novedosa metodología aquí presentada utiliza una cadena de herramientas de software completamente gratuita y de código abierto  
+para analizar automáticamente la toxicidad de alimentos alternativos desconocidos utilizando datos experimentales de 
+cromatografía líquida de ultra alta presión y espectrometría de masas. El proceso utiliza tres herramientas distintas (análisis de 
+espectrometría de masas con MZmine 2, asignación de fórmulas con MFAssignR y filtrado de datos con ToxAssign),  
+lo que le permite ser modular y fácilmente actualizable en el futuro. MZmine 2 y MFAssignR han sido descritos  
+previamente, mientras que ToxAssign se desarrolló aquí para emparejar las fórmulas generadas por la asignación de fórmulas con 
+compuestos potencialmente tóxicos en una tabla local, y luego buscar datos de toxicidad en la base de datos Open Food Tox para 
+los compuestos coincidentes. Este proceso está diseñado para cerrar la brecha entre las técnicas de análisis de seguridad alimentaria  
+y el desarrollo de técnicas de producción de alimentos alternativos, a fin de permitir que los nuevos métodos de producción de alimentos sean 
+probados preliminarmente antes de realizar ensayos en animales. La metodología se validó frente a un método previo que utilizaba 
+software comercial propietario. El nuevo proceso identifica todos los elementos tóxicos que el proceso anterior 
+identificó, con información más detallada de la que el proceso anterior podía proporcionar de forma automática.  
+• Análisis eficiente para encontrar compuestos potencialmente tóxicos en alimentos alternativos y alimentos resilientes. 
+• Identificación de productos potencialmente inseguros sin el uso de ensayos en animales vivos. 
+• Diseño modular, libre y de código abierto para permitir su actualización o adaptación a las necesidades del usuario. 
+© 2021 Los autores. Publicado por Elsevier B.V. 
+Este es un artículo de acceso abierto bajo la licencia CC BY ( http://creativecommons.org/licenses/by/4.0/ ) 
+∗ Autor de correspondencia en: Departamento de Ingeniería Eléctrica e Informática, Western University, Canadá. 
+Correo electrónico: joshua.pearce@uwo.ca (J.M. Pearce). 
+https://doi.org/10.1016/j.mex.2021.101551  
+2215-0161/© 2021 Los autores. Publicado por Elsevier B.V. Este es un artículo de acceso abierto bajo la licencia CC BY 
+( http://creativecommons.org/licenses/by/4.0/ ) 
+2 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+i n f o r m a c i ó n d e l a r t í c u l o 
+Nombre del método: Cribado no dirigido y automatizado de código abierto para toxinas en alimentos alternativos 
+Palabras clave: Alimento alternativo, Hojas comestibles, Plantas comestibles, Riesgo existencial, Riesgo catastrófico global, Concentrado de hojas, Proteína de hojas, 
+Cribado no dirigido, Sistemas alimentarios sostenibles, Toxinas 
+Historia del artículo: Recibido el 13 de agosto de 2021; Aceptado el 11 de octubre de 2021; Disponible en línea el 14 de octubre de 2021 
+Tabla de especificaciones 
+Área temática: Farmacología, toxicología y ciencia farmacéutica Farmacología, toxicología y 
+ciencia farmacéutica 
+Área temática más específica: Cribado de toxicidad  
+Nombre del método: Cribado no dirigido y automatizado de código abierto para toxinas en alimentos alternativos 
+Nombre y referencia del 
+método original: Pearce, J.M., Khaksari, M. y Denkenberger, D., 2019. Preliminary automated  
+determination of edibility of alternative foods: Non-targeted screening for toxins in red 
+maple leaf concentrate. Plants, 8 (5), 110; https://doi.org/10.3390/plants8050110 . 
+Disponibilidad de recursos: https://osf.io/nh76z/  
+Detalles del método  
+Introducción  
+Los riesgos catastróficos globales (RCG) basados en la pérdida agrícola tienen algunas de las mayores probabilidades  
+e impactos [1]. Trabajos anteriores han demostrado que los suministros de alimentos alternativos obtenidos a partir de la conversión de combustibles 
+fósiles, madera y hojas en alimentos aptos para el consumo humano podrían alimentar a la humanidad incluso en caso de un RCG 
+que eliminara toda la agricultura convencional [2–4]. El uso de una variedad de alimentos alternativos puede proporcionar  
+una dieta equilibrada de macronutrientes [5] y micronutrientes [6] para mantener la vida humana. También resulta 
+rentable prepararse para la producción de alimentos alternativos tanto a nivel global [6] como en los EE. UU. [7]. Para que los alimentos  
+alternativos sean eficaces ante los RCG, deben permitir mantener la ingesta calórica de manera constante. Esto puede ser un 
+desafío en caso de un RCG de bloqueo solar, ya que existe una brecha entre el momento en que se agotan los alimentos 
+almacenados a nivel mundial (~6 meses) y el tiempo necesario para aumentar la producción de alimentos alternativos que no 
+dependan de la luz solar (~12 meses) [2]. Hasta la fecha, la mejor solución teórica para este problema de transición es 
+utilizar las hojas muertas por el RCG [8]. Es posible triturar y prensar las hojas, y luego coagular  
+el líquido resultante en forma de concentrado de hojas, que contiene aproximadamente el 8% de la materia seca de las hojas originales, 
+mientras que el líquido restante contiene gran parte de las toxinas y se desecha [9, 10]. Aunque, desde el punto de vista técnico,  
+es viable, existe una enorme brecha de conocimiento sobre la toxicidad para los seres humanos del concentrado de hojas de los 
+árboles más comunes. Tradicionalmente, el enfoque para detectar compuestos tóxicos en una solución  
+consiste en realizar un cribado dirigido mediante la compra de los estándares de referencia correspondientes para la identificación  
+[11]. Este método no resulta realista para los posibles compuestos tóxicos en materiales vegetales, ya que existen más de 
+1500 fitotoxinas ya identificadas en la base de datos Toxic Plants–Phytotoxin (TPPT) [12]. Afortunadamente,  
+la espectrometría de masas de alta resolución (HRMS) ha permitido realizar análisis de cribado no dirigido en los que no se dispone de información 
+previa para la identificación de incógnitas en una muestra [14]. Además, un estudio reciente 
+proporcionó los pasos preliminares para obtener un proceso rápido de cribado de sustancias tóxicas en concentrados de hojas comunes 
+para su uso en alimentos alternativos [13]. En el cribado no dirigido, se necesita evidencia experimental  
+para confirmar la identificación mediante un algoritmo adecuado. Dicha evidencia incluye la masa  
+exacta, el patrón isotópico, la presencia de aductos adicionales, el tiempo de retención, la información de fragmentación  
+y otras evidencias experimentales. La cantidad y calidad de la evidencia disponible para la identificación  
+da lugar a diversos niveles de confianza para la identificación de compuestos [11, 2, 15]. El enfoque no 
+dirigido de Pearce et al. utilizó un espectrómetro de masas (MS) de trampa de iones híbrida Orbitrap de ultra alta resolución 
+acoplado a un sistema de cromatografía líquida (LC) bidimensional de ultra alta presión en la hoja más 
+común de América del Norte, el arce rojo (acer rubrum) [16], para ofrecer el mayor potencial de 
+alimento alternativo [13]. Los datos se analizaron utilizando el método de cribado de ThermoFisher Scientific  
+para compuestos no deseados en alimentos [17] y se basaron en un paquete de software propietario: el software  
+Thermo Scientific Compound Discoverer [18] para la identificación de compuestos desconocidos. Este software  
+cuesta $20,000 por licencia [18]. Luego, las sustancias químicas identificadas se cotejaron de forma seudomanual  
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 3 
+entre varias bases de datos para identificar sustancias químicas tóxicas y nocivas. Aunque este proceso fue eficaz,  
+consumía mucho tiempo y era costoso, por lo que presentaba problemas de accesibilidad para los científicos de 
+los países con escasez de recursos para elaborar sus propias listas de concentrados de hojas seguros como alimentos alternativos, así 
+como las barreras de tiempo para analizar todas las fuentes potenciales de hojas y otros alimentos alternativos (por ejemplo, residuos  
+agrícolas o plástico alimentado a consorcios biológicos). Para superar estas limitaciones, esta metodología utiliza  
+una cadena de herramientas de software de código abierto y completamente gratuita para analizar automáticamente los datos experimentales  
+de alimentos alternativos desconocidos en busca de toxicidad.  
+Experimental  
+El concentrado de hojas se prepara siguiendo los procedimientos estándar [9, 10]. Para el análisis por LC/MS, el concentrado 
+de hojas se diluyó 12 veces en una solución de agua y acetonitrilo 80:20 (v:v) y se filtró con un filtro de cuarzo de 0.2 μm. 
+A continuación, se utilizó un sistema estándar Thermo Scientific Dionex Ultimate 3000 como sistema de cromatografía líquida de alta presión  
+(HPLC) en el material. El instrumento se calibró externamente con la solución de calibración Thermo Pierce antes de las corridas de LC/MS. 
+Siguiendo [13], la columna analítica fue una Phenomenex reversed-phase Kinetex XB-C18, 150 × 2.1 mm, 100 Å, con un tamaño de partícula de 1.7 μm. 
+cuyo tamaño de partícula es de 1.7 μm. La fase móvil  
+A fue 0.1% de ácido fórmico en agua 100% grado LC/MS y la fase móvil B fue 0.1% de ácido fórmico 
+en una solución de acetonitrilo y agua 95:5 (v:v) grado LC/MS. Utilizando un caudal constante de 0.2 mL/min  
+(se utilizó 0.2 mL/min debido al pequeño tamaño de partícula de la columna (1.7 um), que aumenta la contrapresión), 
+el gradiente de la fase móvil fue: 0 min; 5% B, 5 min; 5% B, 65 min; 90% B, 70 min; 90% B. La 
+columna se equilibró con la fase A durante 15 min antes de la siguiente inyección. El horno de la columna se 
+fijó a 35 °C y el volumen de inyección de bucle completo se fijó en 5 μL. El instrumento de espectrometría de masas fue 
+un Thermo Scientific Orbitrap Elite equipado con ionización por electropulverización (ESI). El poder de resolución para 
+la medición precisa de la masa durante la corrida de LC/MS fue de 120 K definido en m/z 400. La muestra se 
+ejecutó con modos ESI tanto positivo como negativo en dos corridas de LC/MS separadas. Todas las masas en el 
+rango de 100–600 m/z se registraron con el modo de escaneo completo. Además del escaneo completo, también se registró  
+la fragmentación MS/MS dependiente de datos para los 5 picos más altos en cada escaneo espectral con una energía de colisión  
+de 25 (unidad arbitraria) para ayudar a identificar los compuestos que eluyen conjuntamente.  
+Análisis de datos  
+Este método de análisis, que difiere sustancialmente del análisis original de Pearce et al. 
+como se describe en la Fig. 1, consta de cuatro partes, a saber: análisis primario mediante MZmine 2 [19, 20], asignación de fórmulas  
+mediante MFAssignR [21], filtrado utilizando PubChem [24] y una nueva interfaz de programación de aplicaciones (API) en python de código abierto 
+conocida como ToxAssign [26], y un análisis final manual. La confirmación adicional de los compuestos tóxicos  
+identificados se puede realizar utilizando el tiempo de retención y muestras puras conocidas siguiendo protocolos  
+estándar [14]. 
+Análisis con MZmine  
+La primera sección de este análisis se basa en el software MZmine, descrito en el artículo de Pluskal et al. [20], 
+para convertir los archivos de salida RAW del espectrómetro de masas. Este software utiliza múltiples  
+pasos para filtrar e identificar los picos de masa, así como los datos del tiempo de retención, incluida la detección de masas y 
+el análisis basado en cromatogramas. La Fig. 1 muestra que este análisis primero utiliza el software para importar los datos sin procesar, 
+luego detecta los picos de masa en los datos, utiliza dichos picos de masa para construir un cromatograma y después realiza  
+la deconvolución del cromatograma antes de exportar los datos a un archivo CSV. El generador de cromatogramas y 
+el paso de deconvolución son de particular interés debido a su método ADAP (tubería automatizada de análisis de datos),  
+descrito en el artículo de Myers et al. [27]. 
+Importación de datos sin procesar:  
+Para importar un archivo de datos sin procesar, haga clic en Raw Data Methods → Raw Data Import como se muestra en la Fig. 2. 
+Esto abrirá una ventana donde se pueden seleccionar los archivos desde la computadora o el almacenamiento del disco duro. Los 
+archivos importados aparecerán en la ventana izquierda con la etiqueta Raw data files. 
+4 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+Fig. 1. Mapa del proceso completo de código abierto para evaluar la toxicidad de alimentos alternativos desconocidos. 
+Fig. 2. Captura de pantalla para importar archivos de datos sin procesar. 
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 5 
+Fig. 3. Captura de pantalla para mostrar el cromatograma inicial de los datos sin procesar. 
+Fig. 4. Ventana de parámetros para ver el cromatograma inicial de la carga de datos sin procesar. 
+Una vez importados los datos sin procesar, puede ser útil obtener una vista inicial del cromatograma para 
+determinar el tiempo de retención en el que se detectan los picos. Para ello, pase el ratón por encima del  
+archivo de datos sin procesar deseado en la ventana izquierda y seleccione show TIC en el menú desplegable, como se muestra en la Fig. 3. 
+Esto abrirá un menú de parámetros como se muestra en la Fig. 3. Seleccione Total ion current en el menú desplegable 
+de tipo de gráfico y seleccione Auto range para m/z; luego haga clic en ok para mostrar el cromatograma (Fig. 4). 
+Se muestra un ejemplo de un cromatograma inicial en la Fig. 5; este es un ejemplo de un conjunto de datos al que 
+se le puede reducir el tiempo de retención debido a la claridad de que no se detectan picos después de 30 min 
+de tiempo de retención. Tomar este paso adicional para recortar la cantidad de datos a analizar puede ahorrar mucho 
+tiempo y concentrar mejor los datos deseados. 
+Detección de masas:  
+El siguiente paso es ejecutar los espectros de masas a través de la función de detección de picos para detectar las masas  
+a partir de los datos. Seleccione los archivos importados haciendo clic en ellos en la ventana izquierda y luego haga clic en Raw data 
+methods → Peak detection → Mass detection como se muestra en la Fig. 6. 
+Esto abrirá una ventana con varios parámetros que deben introducirse. La siguiente sección describirá cada 
+sección de parámetros que se muestra en el lado derecho de la Fig. 7. 
+6 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+Fig. 5. Cromatograma de ejemplo de datos sin procesar para reducir el tiempo de retención en los pasos futuros del análisis. 
+Fig. 6. Captura de pantalla para ejecutar la detección de masas.  
+Detector de masas:  
+El primer paso es configurar el detector de masas, un algoritmo que se utilizará para la detección de masas y sus parámetros.  
+Haga clic en el cuadro desplegable titulado mass detector y seleccione Exact Mass. 
+Luego, establezca el nivel de ruido para que coincida con los datos; haga clic en el cuadro de puntos suspensivos a la derecha del 
+cuadro desplegable del detector de masas. Esto abrirá una ventana de parámetros donde se puede establecer y 
+previsualizar el ruido. Las líneas azules en la Fig. 8 representan las que no se han seleccionado y las rojas 
+las que sí. Previsualizar diferentes niveles de ruido puede ayudar a determinar en qué nivel es mejor configurarlo. 
+El ruido debe ser aproximadamente del mismo nivel en todas partes. 
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 7 
+Fig. 7. Ventana de parámetros de detección de masas.  
+Fig. 8. Configuración y previsualización del nivel de ruido. 
+Nombre de la lista de masas: 
+El nombre de la lista de masas es el nombre con el que se exportará el archivo de masas detectadas después de 
+ejecutar la función; se generará una lista de puntos para cada escaneo en la muestra. El programa introduce automáticamente 
+masses como título. 
+Una vez que todos los parámetros estén configurados adecuadamente para el conjunto de datos, haga clic en el botón OK para ejecutar el programa.  
+El estado de progreso del programa se muestra en la parte inferior derecha de la ventana. Cuando la detección de masas  
+se complete, aparecerá una marca de verificación verde sobre el icono del archivo junto a los datos sin procesar en el lado izquierdo de 
+la ventana. Una vez finalizado el proceso, haga clic en el cuadro con el signo más a la izquierda de cada archivo de datos; esto 
+mostrará una lista de los espectros de perfil. A continuación, haga clic en el cuadro con el signo más a la izquierda de cada espectro de perfil  
+y esto mostrará el espectro de centroides etiquetado con el nombre de la lista de masas masses. Haga doble clic en 
+8 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+Fig. 9. Comprobación de la función de detección de masas con los datos sin procesar. 
+Fig. 10. Captura de pantalla para ejecutar el generador de cromatogramas ADAP. 
+masses para abrir una ventana que muestra un espectro de perfil en azul y las masas centroides en verde. 
+La precisión del paso de detección de masas se puede evaluar comparando dónde se alinean el espectro de centroides  
+y el espectro de perfil. El objetivo es que la línea verde del centroide interseque el pico del 
+los espectros de perfil en azul o, si no hay ningún pico, que la línea verde corra muy paralela a la línea azul. 
+Se muestra un ejemplo en la Fig. 9 . 
+Generador de cromatogramas ADAP (ADAP chromatogram builder):  
+El siguiente paso es utilizar la función del generador de cromatogramas ADAP, que construye cromatogramas de iones extraídos 
+tomando las listas de masas y genera cromatogramas para cada masa que se pueda detectar  
+de forma continua a lo largo de los escaneos de espectrometría. 
+Para ejecutar esta función, haga clic en Raw data methods → peak detection → ADAP chromatogram builder como 
+se muestra en la Fig. 10 . 
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 9 
+Fig. 11. Ejemplo de parámetro de construcción de cromatogramas ADAP.  
+Esto mostrará una ventana de parámetros para la construcción de cromatogramas ADAP. La ventana de 
+parámetros se muestra en la Fig. 11, seguida de descripciones de cada sección de parámetros.  
+Escaneos (Scans): 
+Ingrese el nivel MS 1 y los filtros de escaneo serán los mismos que se configuraron en el paso de detección de masas  
+del proceso; los parámetros de escaneo no son necesarios a menos que se requieran para manipular el conjunto de datos brutos. 
+Lista de masas (Mass list): 
+Ingrese “masses” o cualquier otro título que se haya establecido para los resultados de detección de masas que utilizará este 
+programa.  
+Tamaño mínimo de grupo en número de escaneos (Min group size in # of scans): 
+El intervalo de escaneo mínimo durante el cual algún pico del cromatograma debe tener puntos (continuos) 
+por encima del nivel de ruido para ser reconocido como un cromatograma. El sistema de cromatografía determinará  
+el valor óptimo. Mediante la evaluación de los datos brutos, es posible observar el intervalo de tiempo típico de 
+los picos cromatográficos y seleccionar los valores adecuados. Por lo general, un valor de 3 a 5 proporcionará resultados  
+precisos; 5 funcionará en la mayoría de las situaciones. El número de tamaño mínimo de grupo de escaneos detecta picos, por lo que una configuración  
+de 3 detectará más picos pero con menor confianza que una selección de 5. Seleccionar 3 puede ser útil  
+para picos pequeños que eluyen muy rápidamente y no se observan en muchos escaneos. 
+Umbral de intensidad de grupo (Group intensity threshold):  
+Este parámetro es el valor de intensidad para el cual las intensidades mayores que este valor pueden contribuir  
+al recuento de minScanSpan. Este valor debe configurarse para que coincida exactamente con el nivel de ruido (determinado 
+al analizar el cromatograma en el paso de detección de masas) con el fin de mantener el conjunto de datos consistente a medida que 
+se construye el cromatograma.  
+Intensidad máxima mínima (Min highest intensity):  
+Los puntos por debajo de esta intensidad no se considerarán para iniciar un nuevo cromatograma. La intensidad  
+máxima mínima debe ser superior al nivel de ruido. Si se ingresa 200 para el ruido y el umbral de intensidad,  
+300–400 sería una buena intensidad máxima mínima; esta puede aumentarse hasta 20 000 
+según la intensidad mínima utilizada en Michigan Tech en proyectos de toxicología anteriores. Nuevamente, esto 
+se puede ajustar en función de los resultados. Este parámetro debe mantenerse consistente entre los conjuntos de datos de ESI negativa y ESI 
+positiva. Debe señalarse que los niveles de ruido a veces pueden ser diferentes entre los dos modos de ionización,  
+por lo que esta puede no ser siempre la mejor opción.  
+Tolerancia m/z (m/z tolerance):  
+Diferencia máxima permitida entre dos valores de m/z para ser considerados el mismo cromatograma.  
+El valor se especifica tanto como tolerancia absoluta (en m/z) como tolerancia relativa (en ppm). El 
+intervalo de tolerancia se calcula utilizando el máximo de las tolerancias absoluta y relativa. Si se tiene mayor  
+confianza en el uso de m/z o ppm, cualquier valor establecido en 0.0 no se utilizará. Los valores típicos de 
+tolerancia m/z son 0.015 m/z y 3 ppm. 
+10 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+Fig. 12. Captura de pantalla de la salida de muestra del generador de cromatogramas ADAP. 
+Fig. 13. Captura de pantalla para ejecutar la deconvolución de picos ADAP.  
+La Fig. 12 muestra los resultados de una salida de muestra después de ejecutar el generador de cromatogramas ADAP. Es 
+importante señalar que cada fila representa una posible identificación de compuesto; sin embargo, es imposible analizar  
+cuando hay múltiples picos presentes en la columna “peak shape”. El proceso de deconvolución en el 
+siguiente paso es fundamental para asignar a cada fila de identificación un único pico. 
+Deconvolución de picos ADAP (ADAP peak deconvolution):  
+A continuación, se detectarán los picos de todos los cromatogramas. Se necesita la deconvolución para separar los 
+cromatogramas construidos previamente que abarcan toda la duración. Para ejecutar la deconvolución de picos ADAP,  
+seleccione los archivos de cromatogramas en el lado izquierdo de la pantalla y haga clic en Peak list methods → peak 
+detection → chromatogram deconvolution como se muestra en la Fig. 13 . 
+Esto abrirá una ventana con los parámetros para el paso de deconvolución, tal como se muestra en la Fig. 14 . Asegúrese 
+de que estén seleccionadas las listas de datos deseadas y agregue deconvoluted como sufijo. En el menú desplegable, 
+seleccione Wavelets (ADAP). La metodología utilizada para este proyecto sigue el proceso Wavelet ADAP,  
+que es el método más reciente y exhaustivo desarrollado [27] . 
+Después de seleccionar Wavelets en el menú desplegable, haga clic en los puntos suspensivos a la derecha. Esto abrirá 
+la ventana de parámetros del algoritmo que se muestra en la Fig. 15 . 
+A continuación se presentan las descripciones de cada parámetro del algoritmo mostrado en la Fig. 16 . 
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 11 
+Fig. 14. Lista de parámetros para la deconvolución de picos ADAP.  
+Fig. 15. Ventana de parámetros del algoritmo.  
+Fig. 16. Ejemplo de picos deconvolucionados del cromatograma.  
+Umbral S/N (S/N threshold):  
+Un valor de umbral de la relación señal-ruido mayor o igual a 7 detectará un número pequeño de falsos 
+picos; este valor compara los picos como 10 veces el del ruido. 10 es un valor típico para usar como umbral 
+de señal a ruido, pero se puede ajustar según los resultados deseados.  
+Estimador S/N (S/N estimator):  
+El usuario puede elegir uno de los dos estimadores de la relación señal-ruido: 
+1. El SN de ventana de intensidad (Intensity window SN), evaluado en conjuntos de datos de LC-MS, utiliza la altura del pico como nivel de señal 
+y la desviación estándar de las intensidades alrededor del pico como el nivel de ruido; 
+este es el estimador de señal a ruido utilizado para este proyecto porque estamos trabajando con datos de LC-MS 
+y no de GC-MS.  
+12 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+2. El SN de coeficientes de ondículas (Wavelet Coeff. SN), probado en conjuntos de datos de GC-MS, utiliza coeficientes de la transformada continua  
+de ondículas para estimar la relación señal-ruido. Existe un enfoque análogo  
+implementado en el paquete de R wmtsa [28 , 27] . 
+Altura mínima de característica (Min feature height): 
+Altura mínima de una característica. Debe ser igual o similar al valor -min start intensity- establecido 
+en la construcción del cromatograma. Este valor debe configurarse para que coincida con el nivel de ruido y el umbral de intensidad de grupo  
+utilizados durante la ejecución del programa. Nuevamente, este valor cambiará según el ruido 
+determinado para un conjunto de datos determinado. 
+Umbral de coeficiente/área (Coefficient/Area threshold):  
+Este es un umbral para el coeficiente máximo (producto interno) dividido por el área bajo 
+la curva de la característica. Filtra los picos malos. Este número debe elegirse observando ejemplos mediante 
+el botón show preview en la parte inferior de la ventana. Este es el mejor coeficiente encontrado al tomar 
+el producto interno de la ondícula en la mejor escala y el pico, y luego dividir por el área bajo 
+el pico. Este valor también debe ser similar al intervalo de RT Wavelet establecido a continuación. Alrededor de 1 
+o 2 debería funcionar para la mayoría de los conjuntos de datos, pero puede llegar hasta 100. 
+Intervalo de duración de picos (Peak duration range): 
+El intervalo de duración de picos es el rango de longitudes de pico aceptables. Analice el cromatograma para determinar  
+cuánto duran los picos. Se ingresa automáticamente en 0–10 y se ajusta a 0.0–1.0 después de analizar el cromatograma;  
+esto variará de un conjunto de datos a otro. Cuanto menor sea el intervalo, mayor será la confianza en los picos  
+identificados. 
+Intervalo de ondículas de RT (RT wavelet range): 
+Límites superior e inferior de los tiempos de retención que se utilizarán para configurar las escalas de las ondículas. Elija un 
+intervalo que sea similar al rango de anchos de pico que se espera encontrar en los datos. Se ingresa automáticamente en 
+0-0.1; el intervalo ingresado automáticamente suele funcionar bien, pero se puede aumentar a 1 o 2 cuando los datos 
+lo requieran. 
+Una vez que se hayan configurado todos los parámetros del algoritmo, haga clic en OK para regresar a la página de parámetros de deconvolución. 
+Luego, termine de ingresar los parámetros que se muestran a continuación. 
+Cálculo del centro m/z (m/z center calculation):  
+Seleccione “AUTO”
+Intervalo m/z para el emparejamiento de escaneos MS2 (Da) (m/z range for MS2 scan pairing (Da)): 
+No ingresado/necesario  
+Rango de RT para el emparejamiento de exploraciones MS2 (min): 
+No introducido/necesario  
+Una vez que el programa de deconvolución de picos haya finalizado, aparecerá una lista de los picos cromatográficos  
+debajo de la lista de cromatogramas en la ventana de listas de picos (Peak lists) en el lado derecho de la pantalla. La fig. 16 muestra 
+un ejemplo de los picos deconvolucionados; esto se actualiza a partir del paso de detección porque los picos ahora están 
+aislados y hay un pico claro para cada ID de fila. 
+Exportar datos como archivo csv 
+Los datos están ahora en el punto en el que se pueden exportar a un archivo .csv para poder utilizarlos 
+en MFAssignR de R para la asignación de fórmulas, identificación e interpretación. Para exportar un csv, seleccione los 
+datos deseados y haga clic en Feature List Methods → Export/Import → Export .csv 
+Esto mostrará una pantalla de configuración de parámetros que se muestra en la fig. 17 . 
+Listas de características (Feature lists): esto es igual en todas las ventanas de parámetros; asegúrese de que el conjunto deseado de picos/datos esté 
+seleccionado.  
+Nombre de archivo (Filename): Aquí es donde se almacenará el archivo .csv; se recomienda adjuntarlo a una hoja de Excel en blanco 
+para poder visualizarlo y manipularlo. Seguirá almacenándose como un archivo .csv. Asegúrese de guardarlo 
+en una carpeta del disco duro si va a utilizarlo en MFAssignR  
+Separador de campos (Field separator): introducirá automáticamente una coma en este campo; cámbiela si es necesario.  
+Exportar elementos comunes (Export common elements): El código de MFAssignR requiere la relación m/z de la fila y, opcionalmente, los datos del tiempo de retención 
+de la fila (útiles para el análisis por LC-MS); seleccione estos elementos en la sección de elementos comunes.  
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 13 
+Fig. 17. Página de parámetros de muestra de exportación. 
+Exportar elementos del archivo de datos (Export data file elements): El código de MFAssignR también requiere los datos del área de picos; seleccione este elemento 
+en la sección de elementos del archivo de datos.  
+Exportar resultados de cuantificación y otra información (Export quantitation results and other information): Innecesario, deje esta casilla desmarcada.  
+Filtrar filas (Filter rows): Seleccione “ALL”
+Preparación de datos para MFAssignR:  
+Una vez que los datos de MZMine se hayan exportado con éxito a un archivo .csv, visualice los datos en una hoja de cálculo de Libre 
+Office Calc [29]. Asegúrese de que el orden de las columnas de izquierda a derecha sea el siguiente: relación m/z de la fila, área de picos, 
+tiempo de retención de la fila. Este es el orden necesario para que MFAssignR procese los datos correctamente. Ahora 
+asegúrese de que los datos se guarden en un archivo .csv y no en .ods o .xlsx, y guárdelos en un disco duro en una 
+carpeta que tenga una ruta definida; esto será necesario para el código de MFAssignR. 
+Asignación en MFAssignR  
+La siguiente sección utiliza MFAssignR [21] . Para ejecutar este software correctamente, el usuario deberá instalar 
+tanto el intérprete de programación para el lenguaje R [22] como el SDK “R Studio”[23] , para los cuales se pueden encontrar guías 
+de instalación en línea. Este software utiliza varios pasos para asignar fórmulas  
+a los datos filtrados de espectrometría de masas creados en el último paso por MZMine. Estos pasos, descritos en 
+la fig. 1 , consisten en la evaluación de ruido, identificación de isótopos, asignación y recalibración. El texto en azul en 
+este artículo indica una línea de código directa del paquete MFAssignR [21] . 
+Instalar paquetes:  
+La instalación de paquetes es necesaria para ejecutar el programa. Esto solo debe hacerse una vez, y se puede 
+comentar (convertir en comentario) después de haberlos instalado una vez. Las líneas se pueden “comentar” insertando “#”
+al principio de la línea de código deseada. A continuación se muestra una lista de los paquetes necesarios para este programa. 
+install.packages(“dplyr”)  
+install.packages(“tidyr”)  
+14 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+install.packages(“colorRamps”)  
+install.packages(“devtools”)  
+install.packages(“ggplot2”)  
+install.packages(“rmarkdown”)  
+El siguiente paso es establecer el directorio de trabajo; esta será la carpeta donde se guardó el paquete MFAssignR  
+en la computadora del usuario. Será diferente de lo que se muestra a continuación. 
+setwd (“C:/Users/name/Drive/MFAssignR-master”)  
+El siguiente paso es escribir la instrucción para instalar el programa MFAssignR.  
+devtools::install(“MFAssignR”)  
+Carga de datos:  
+Ahora se cargan los diferentes paquetes necesarios para realizar la asignación de fórmulas.  
+library(MFAssignR)  
+library(ggplot2)  
+library(dplyr)  
+library(tidyr)  
+Ahora configure el directorio de trabajo en la ubicación donde se guardó el archivo .csv producido por MZMine y cargue 
+el archivo de datos. Debe asociar el archivo .csv producido por MZMine a la palabra “data” para que se le llame 
+durante el resto del código. 
+setwd("C:/Users/lucyt/OneDrive/MFA Data") 
+Data < - read.csv("-ESI Final Compounds, Red Maple Leaf.csv")  
+El siguiente paso es establecer la relación señal/ruido (signal-to-noise ratio); este valor le permite al usuario cambiar la relación  
+señal-ruido que se multiplicará por el ruido estimado para determinar el umbral de eliminación de ruido.  
+El SNRatio se puede configurar de 0 a 10, pero probablemente estará alrededor de 3. Para el proyecto de análisis de toxicidad, 
+el SNRatio se estableció en cero para garantizar que ningún pico legítimo se confunda con ruido, ya que la mayoría del 
+ruido se eliminó en los pasos de MZMine. 
+SNRatio < - 0 
+print("SNRatio")  
+0 
+Evaluación de señal a ruido:  
+Esta es la sección de evaluación de señal a ruido del R markdown, que demuestra cómo utilizar la 
+función KMDNoise()  
+Noise < -KMDNoise(Data, upper.y = 0.3, lower.y = 0.1) 
+Este código muestra cómo extraer los resultados de la función KMDNoise() para poder utilizarlos 
+Noise [ ["KMD"]]  #Gráfico que muestra la estimación de señal a ruido 
+KMDN < -Noise [ ["Noise"]]  #Guardar el ruido estimado como una variable global en el entorno  
+KMDN #Imprimir el ruido para que pueda verse en el informe final. 
+SNRatio = 0 
+SNplot(Data, cut = SNRatio ∗KMDN, mass = 319.1, window.x = 20, window.y = 10) 
+Esto producirá 3 pantallas de resultados que se adjuntan a continuación. La fig. 18 muestra el gráfico de determinación 
+de señal a ruido KMD. Este gráfico se utiliza simplemente para observar el umbral de ruido en relación con los picos de masa y 
+sus intensidades. El objetivo aquí es que la mayoría de los puntos de color azul claro a oscuro se encuentren entre las líneas 
+rojas cuya ubicación se especifica mediante el código con (upper.y = 0.3, lower.y = 0.1). 
+Después de analizar la fig. 18, queda claro que la configuración del ruido (líneas rojas) no contiene los puntos azules  
+claramente separados; esto se soluciona ajustando los límites superior e inferior de y. Tras el ajuste, se produce 
+un gráfico de determinación de ruido como el de la fig. 19 .  
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 15 
+Fig. 18. Gráfico de determinación de ruido inadecuado. 
+Fig. 19. Gráfico de determinación de ruido adecuado. 
+La siguiente ventana de figura que se producirá a partir del paso de evaluación de señal a ruido es el 
+valor KMDN. Esta es una representación numérica del ruido estimado. Este valor se guardará en 
+el entorno global y se utilizará para los pasos futuros del código. 
+La última ventana de figura que se producirá a partir de este paso es el índice de ruido. Esta figura 
+cambiará dependiendo de cómo se configure el SNRatio. Si el SNRatio se establece en 0, el gráfico se verá como 
+el que se muestra en la fig. 20 . No hay nada que analizar en el índice si el SNRatio se establece en cero, ya que 
+ningún pico se definirá como “malo”. La mayor parte del ruido ya se ha eliminado en MZMine2 en este 
+caso, por lo que no es necesario tener un SNRatio distinto de cero; sin embargo, en otras situaciones (predominantemente infusión 
+directa), generalmente es apropiada una relación de 3–10.  
+Sin embargo, si el SNRatio se establece entre 1 y 10, el índice de ruido se parecerá más al gráfico de la fig. 21 . 
+Esta figura mostrará los picos azules como “buenos” y los rojos como “malos”; el código eliminará 
+los picos considerados “malos” de los pasos futuros de asignación de fórmulas moleculares, por lo que es importante  
+16 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+Fig. 20. Índice de ruido con SNRatio establecido en cero. 
+Fig. 21. Índice de ruido con SNRatio establecido en tres. 
+asegurarse de que estos picos representen realmente ruido. Verifique esto observando el nivel de los picos “ruidosos”;  
+todos deben estar cerca del mismo nivel y recuerde que eliminar más picos puede significar menor 
+confianza en los resultados finales de las toxinas.  
+Identificación de isótopos:  
+Esta sección muestra el uso de la función IsoFiltR(), que separa la lista de masas brutas individuales 
+en una lista de masas monoisotópicas probables ("Mono") y masas poliisotópicas probables ("Iso"). La primera línea 
+de código establece "Isotopes" como los resultados de la función IsoFiltR. Los parámetros para esto incluyen "Sulferr" y  
+"Carberr". Este es el nivel de error permitido al filtrar azufre y carbono. Por lo general, 3 es un buen valor 
+para esto, pero se puede cambiar según la precisión de masa del instrumento que se esté utilizando. Las siguientes  
+dos líneas simplemente extraen las dos listas de masas resultantes de IsoFiltR y las etiquetan como "Mono" e "Iso"
+para que puedan usarse en pasos posteriores. No hay salidas visuales para esta sección, pero las listas de masas extraídas 
+se pueden ver en la ventana superior derecha / el entorno global como se muestra en la Fig. 22 . 
+Isotopes < - IsoFiltR(Data, SN = SNRatio ∗KMDN, Sulferr = 3, Carberr = 3) 
+Mono < - Isotopes [ ["Mono"]]  
+Iso < - Isotopes [ ["Iso"]]  
+Asignación preliminar:  
+El siguiente es el paso de asignación preliminar; este asignará fórmulas moleculares a los picos iniciales 
+antes de realizar cualquier recalibración. Asegúrese de que esta sección de código se actualice según cuáles sean las 
+asignaciones objetivo. La siguiente línea muestra cómo usar la versión de solo CHO de la asignación de fórmulas.  
+Por lo general, se hace para encontrar series de fórmulas moleculares que se utilizarán en la recalibración. Los parámetros dados 
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 17 
+Fig. 22. Captura de pantalla del entorno global en RStudio. 
+Tabla 1 
+Parámetros del paso de asignación preliminar para el modo negativo y positivo. 
+Parámetros estándar para modo neg. Parámetros estándar para modo pos. 
+ionMode “neg” “pos”
+lowMW 50 50 
+highMW 10 0 0 10 0 0 
+ppm_err 3 3 
+H_Cmin 0.3 0.3 
+Omin 1 0 
+Mx No incluido 1 
+"Mx" representa el aducto de sodio que se detectará solo en los datos positivos de ESI y, 
+por lo tanto, no es necesario incluirlo en el procesamiento de datos negativos. Las siguientes líneas 
+de código extraen las salidas de la función MFAssignCHO_RMD() en el paso anterior. Esto 
+incluye asignaciones de fórmulas moleculares inequívocas y ambiguas, así como la indexación  
+de la masa no asignada. Las salidas incluirán 4 gráficos y 3 marcos de datos. 
+en el código son estándar para el modo negativo de ESI. La Tabla 1 muestra los parámetros estándar para los modos  
+negativo y positivo.  
+Assign < - MFAssignCHO_RMD(Mono, Iso, ionMode = "neg", lowMW = 50, highMW = 10 0 0, 
+ppm_err = 3, H_Cmin = 0.3, Omin = 1, 
+HetCut = "off", NMScut = "on", SN = SNRatio ∗KMDN)  
+Unambig1 < - Assign [ ["Unambig"]] #Asignaciones de fórmulas moleculares inequívocas  
+Ambig1 < - Assign [ ["Ambig"]] #Asignaciones de fórmulas moleculares ambiguas  
+Unassigned < - Assign [ ["None"]] #Masas no asignadas  
+Plot1 < - Assign [ ["MSAssign"]] #Espectro de masas que muestra qué picos están asignados y 
+no asignados en el espectro  
+Plot2 < - Assign [ ["Error"]] #Gráfico que muestra la tendencia del error en relación con la masa para 
+las asignaciones  
+Plot3 < - Assign [ ["MSgroups"]] #Espectro de masas que muestra las fórmulas moleculares asignadas  
+Plot4 < - Assign [ ["VK"]] #Gráfico O/C vs H/C que muestra las fórmulas moleculares asignadas  
+Plot1 
+Plot2 
+Plot3 
+Plot4 
+Las siguientes líneas de código se incluyen para liberar algo de memoria y mantener el markdown  
+funcionando lo más rápido posible.  
+18 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+Fig. 23. Ejemplo de un espectro de masas de asignación.  
+rm(Plot1)  
+rm(Plot2)  
+rm(Plot3)  
+rm(Plot4)  
+rm(Unassigned)  
+rm(Ambig1)  
+gc() 
+El primer elemento visual producido por el código de asignación preliminar es el espectro de masas de asignación;  
+se muestra un ejemplo en la Fig. 23 . En este espectro de masas, el rojo indica una asignación ambigua o indefinida,  
+el verde indica una asignación de fórmula molecular inequívoca o definida, y el azul 
+indica un poliisótopo. El objetivo de este elemento visual sería ver tantos picos verdes como sea posible;  
+sin embargo, este es el paso preliminar, por lo que se espera tener más picos rojos de los que habrá en el paso 
+de asignación final. 
+El siguiente elemento visual producido a partir de este paso de asignación preliminar es el gráfico de errores; se muestra un ejemplo  
+en la Fig. 24 . El error debe demostrar algún tipo de tendencia que puede variar según  
+el instrumento que se esté utilizando; para el gráfico de errores preliminar, las tendencias son buenas. Este ejemplo tiene una 
+tendencia razonable, aunque hay un par de puntos donde la tendencia puede estar superando los límites de error 
+establecidos para la asignación. El error se eleva al alterar los parámetros dentro del paso KMDN descrito  
+anteriormente. 
+Los dos elementos visuales siguientes que se muestran en las Figs. 25 y 26 son vistas alternativas del espectro 
+de masas de asignación y son útiles para distinguir diferentes grupos de especies como CH, CHO, CHNO, etc. Cuando 
+se agregan más productos químicos al código de asignación, estas figuras pueden determinar si los productos químicos agregados  
+están haciendo que más picos se definan como ambiguos.  
+Recalibración  
+El paso de recalibración requiere la mayor intervención del usuario. Si están disponibles, las muestras representativas 
+deben ejecutarse primero para determinar la función establecida “recalibrants” con confianza. Las primeras dos líneas 
+de código antes del paso de “comprobación” son opcionales, pero son útiles para configurar la recalibración en ejecuciones de LC-MS 
+porque eliminan combinaciones duplicadas de masa/fórmula (de isómeros) que causan problemas en 
+los cálculos de recalibración. Por lo general, estas líneas se configuran para conservar el ejemplo más abundante de 
+cada combinación de masa/fórmula. El objetivo de esto es eliminar todas las series que puedan tener una puntuación de serie 
+menor que 1, porque una puntuación de serie menor que uno causa problemas para la recalibración. Este paso de filtrado 
+solo afecta la selección de series recalibrantes y el cálculo de los términos de corrección de la recalibración; 
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 19 
+Fig. 24. Ejemplo de gráfico de errores de la asignación preliminar.  
+Fig. 25. Ejemplo de la segunda vista del espectro de masas de asignación de la asignación preliminar.  
+todas las masas se recalibrarán en la función. Esto facilita la selección de fórmulas que cubran 
+todo el espectro de rango de masas.  
+“‘{r, echo = FALSE, message = FALSE, warning = FALSE} 
+Unambig1 < - Unambig1 [order(-Unambig1$abundance),]  
+Unambig1 < - Unambig1% > %distinct(formula, .keep_all = TRUE) 
+check < - RecalList(Unambig1)  
+Después de ejecutar la sección de código anterior, el usuario debe realizar una comprobación cualitativa de la serie
+“recalibrante” y la recalibración de masas. Esto se hace examinando la página de “comprobación” que se puede encontrar en el 
+espacio de trabajo global superior derecho, que también se encuentra en la Fig. 22 . Después de seleccionar la comprobación, la tabla aparece 
+en la ventana superior derecha como se muestra en la Fig. 27 . 
+20 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+Fig. 26. Ejemplo de un gráfico de van Krevelen del paso de asignación preliminar. 
+Fig. 27. Vista de la tabla de “comprobación” dentro del paso de código de recalibración. 
+Estos son los datos que se analizarán para determinar la serie utilizada para crear el espectro de masas 
+recalibrado. El objetivo general es obtener el espectro continuo más largo de masas de iones cubierto por 
+la serie seleccionada. Esto se puede comprobar visualmente en la Fig. 28 ; el espectro seleccionado se indica mediante el color 
+azul. 
+La selección de la serie se determina en función de un conjunto de parámetros que se encuentran en la sección de columnas de la tabla
+de “comprobación”. 
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 21 
+Fig. 28. Espectro de masas de asignación de ejemplo que muestra el rango de asignación de masa de iones para el paso de recalibración. 
+Tabla 2 
+Parámetros para seleccionar series en la recalibración.  
+Nombre del parámetro Valor ideal Notas 
+Número observado Mayor ∗ordenar filas de mayor a menor 
+Rango de masas Más grande ∗si es posible, seleccione rangos de masas más grandes en lugar de más pequeños 
+Puntuación de abundancia Positiva ∗de manera óptima positiva 
+Puntuación de picos Cerca de 0 ∗cierto margen (puede estar por encima o por debajo) 
+Distancia entre picos Cerca de 1 ∗Menos importante, puede estar más cerca de 2 
+Puntuación de serie Cerca de 1 ∗Crítico, no bajar de 1 
+Fig. 29. Vista de la tabla de “comprobación” dentro del paso de código de recalibración. 
+Examine la tabla de “comprobación” en el entorno para seleccionar 5 o 6 productos químicos diferentes para usar por completo 
+del paso de asignación. Al seleccionar fórmulas, se buscan intervalos de masa que cubran un amplio rango del espectro 
+de masas total (es necesario conocer el intervalo de masa más alto y más bajo), al tiempo que se examinan los siguientes  
+parámetros descritos en la Tabla 2. 
+Cuando se seleccionen las fórmulas, insértelas en el siguiente código de la función Recal. Según  
+la confiabilidad de las fórmulas seleccionadas y las puntuaciones de picos y series, el mzRange suele rondar 15, 
+pero puede incrementarse si las series seleccionadas no logran la cobertura de intervalo necesaria. Una vez que se ejecuten 
+las siguientes líneas de código, se generará y analizará el gráfico de la Fig. 29; en algunos casos, 
+las series seleccionadas no proporcionarán un intervalo suficiente y el código arrojará un error. En tal caso, deben seleccionarse 
+nuevas series.  
+Test < - Recal(Unambig1,  peaks = Mono, isopeaks  = Iso, mzRange  = 15, mode = "neg", 
+SN = SNRatio  ∗KMDN,  series1  = "O7_H_6",  series2  = "O9_H_5",  series3  = "O6_H_7",  
+series4  = "O9_H_10",  series5  = "O9_H_12",  series6  = "O12_H_11",  series7  = "O5_H_5")  
+Plot < - Test [ ["Plot"]]  
+Plot #This plot can take time to generate  
+22 S.W. Breuer, L. Toppen and S.K. Schum et al. / MethodsX 8 (2021) 101551 
+Mono2  < - Test [ ["Mono"]]  #Recalibrated  monoisotopic  mass list 
+Iso2 < - Test [ ["Iso"]]  #Recalibrated  isotopic  mass lists 
+List < - Test [ ["RecalList"]]  #The list of formulas/masses  used as recalibrants  
+print("mzRange")  
+15 
+Asignación completa  
+Es fundamental actualizar esta sección de código con todos los elementos requeridos según 
+los objetivos de la asignación. 
+Uso de MFAssign_RMD() para la asignación de fórmulas moleculares. Las diferencias notables entre el paso de asignación 
+completa y el preliminar son la opción de agregar elementos químicos (Sx, Nx, Px, Clx, etc.) al proceso 
+de asignación, el error isotópico (fijado en 3) y la configuración de Sulfur check y MSMS en “on”. 
+Siguiendo el código a continuación, y aparte de lo indicado en la Tabla 1, todo lo demás permanece igual tanto en el modo 
+negativo como en el positivo.  
+Assign < - MFAssign_RMD(Mono2,  Iso2, ionMode  = "neg", lowMW  = 50, highMW  = 10 0 0, Sx = 1, 
+Nx = 3, ppm_err  = 1, iso_err  = 1, H_Cmin  = 0.3, Omin = 1, SulfCheck  = "on", 
+HetCut  = "off", NMScut  = "on", SN = SNRatio  ∗KMDN,  MSMS = "on") 
+Es importante señalar que incorporar más elementos a la asignación de fórmulas más allá de C, 
+H y O puede aumentar la ambigüedad en las asignaciones de fórmulas debido a que existen más combinaciones de elementos  
+químicamente viables, sobre todo a masas elevadas [34]. MFAssign se ha 
+programado para incluir vías dependientes de datos con el fin de disminuir la ambigüedad en las asignaciones de fórmulas mediante 
+“redes de araña” de extensión de fórmulas, lo que reduce la probabilidad de asignaciones ambiguas; no obstante, se debe tener 
+precaución al incluir múltiples heteroátomos distintos del oxígeno para tener certeza en las asignaciones  
+de fórmulas. Para mitigar este efecto, el usuario puede procesar el mismo conjunto de datos con el código más 
+de una vez, agregando diferentes elementos químicos (con margen de error creciente) al paso de asignación completa en cada ocasión. Se 
+recomienda procesar los datos una primera vez solo con CHO y sin elementos añadidos por el usuario; esto debería 
+dar como resultado cero asignaciones ambiguas y ofrece una base sólida de fórmulas confirmadas con las cuales se pueden 
+comparar las fórmulas obtenidas al incorporar más elementos químicos. Un buen flujo de trabajo para este 
+método consiste en ejecutar primero CHO, luego agregar nitrógeno para la asignación de CHNO y, a continuación, añadir azufre y 
+cloro. Al verificar las asignaciones de cloro, compruebe el isótopo 37Cl y confirme que haya un pico adecuado 
+en el tiempo de retención correcto. 
+Una vez asignadas y verificadas tantas fórmulas como sea posible, los datos pueden procesarse  
+una vez más incorporando fósforo. El fósforo resulta difícil de asignar porque carece de 
+isótopos, por lo que puede alterar los resultados de asignación de fórmulas. Al analizar las asignaciones de fósforo,  
+aparecerán algunos grupos poco razonables como PNO2; estos pueden excluirse de la asignación  
+de fórmulas confirmadas. Esto se debe a la falta de oxígeno suficiente para sostener lo que probablemente debería ser 
+un grupo fosfato dada la presencia de fósforo. Este método “por etapas” puede no ser necesario  
+para todos los conjuntos de datos; algunos producirán resultados satisfactorios con todos los elementos incluidos en la primera corrida. 
+En general, al revisar las asignaciones de fórmulas resultantes, si alguna parece poco razonable, puede 
+confirmarse comparando la masa en los datos con la “masa exacta” teórica de dicho compuesto  
+con un margen de error cercano a 3 ppm. La clave está en mantener siempre una mirada crítica sobre las asignaciones de fórmulas desde 
+la perspectiva de la viabilidad química a partir del conocimiento de la muestra y del método analítico, en especial cuando 
+los usuarios recién comienzan.  
+Extracción de datos a partir de la función MFAssign_RMD(). Tiene el mismo formato que la función MFAssign  
+CHO_RMD(). El código para generar las visualizaciones finales y las asignaciones de fórmulas moleculares se muestra 
+a continuación:  
+Unambig2  < - Assign [ ["Unambig"]]  
+Ambig2  < - Assign [ ["Ambig"]]  
+Unassigned2  < - Assign [ ["None"]]  
+Plot1 < - Assign [ ["MSAssign"]]  
+Plot2 < - Assign [ ["Error"]]  
+Plot3 < - Assign [ ["MSgroups"]]  
+S.W. Breuer, L. Toppen and S.K. Schum et al. / MethodsX 8 (2021) 101551 23 
+Plot4 < - Assign [ ["VK"]]  
+Plot1 
+Plot2 
+Plot3 
+Plot4 
+Los gráficos 1 a 4 coinciden con los generados en el paso de asignación preliminar mostrados en las Figs. 24–
+27. El avance logrado en el paso de recalibración puede apreciarse al comparar los dos gráficos idénticos de los pasos 
+preliminar y de asignación completa. Los cambios esperados son una menor cantidad de picos en los gráficos ambiguos y 
+más en los no ambiguos. El gráfico de errores no debería mostrar ninguna tendencia y el gráfico de van Krevelen debería estar 
+bien definido.  
+El paso final es escribir el código de salida en formato csv. Esto puede realizarse con la siguiente línea de código para 
+los datos deseados. Por lo general, los resultados finales se almacenarán bajo el nombre “Unambig2” si los resultados lo 
+requieren, o si el usuario desea analizar también las asignaciones ambiguas, se puede exportar “Ambig2” siempre 
+que se especifique “Ambig = On” en la sección de código de MFAssign_RMD. El usuario puede cambiar los nombres de estos objetos 
+según lo desee.  
+write.csv(Unambig2,  "MFARedMapleLeafprelim.csv")  
+Proceso de filtrado de ToxAssign  
+ToxAssign [26] es una herramienta desarrollada que utiliza herramientas de minería de datos en Python, la herramienta de la API  
+PubChem de los NIH [30] y la Base de Datos Open Food Tox (OpenFoodTox) publicada por la Autoridad Europea de Seguridad 
+Alimentaria [31, 32]. Los científicos de la Autoridad Europea de Seguridad Alimentaria han elaborado evaluaciones de riesgo para 
+más de 4950 sustancias. Cada sustancia evaluada cuenta con un resumen de sus efectos 
+en la salud humana. Además, con base en la legislación pertinente y los usos previstos, también pueden proporcionarse 
+evaluaciones de peligros para la salud animal y ecológicos. Toda esta información se recopila  
+y estructura en la base de datos de peligros químicos de la Autoridad Europea de Seguridad Alimentaria: OpenFoodTox.  
+OpenFoodTox consiste en datos de acceso totalmente abierto destinados a la caracterización de sustancias. Para los investigadores, 
+también proporciona enlaces a otros contenidos, incluidos los antecedentes de la legislación europea. Por último, OpenFoodTox  
+ofrece un resumen de los parámetros toxicológicos críticos disponibles y de cualquier valor de referencia. 
+ToxAssign se divide en cinco módulos: uno que automatiza la ejecución y otros cuatro 
+que llevan a cabo operaciones específicas. La herramienta de automatización crea un directorio para cada muestra, llama al 
+módulo de PubChem, al módulo de filtro toxicológico, al módulo de coincidencia, tres veces al módulo de combinación y luego nuevamente al módulo 
+de filtro toxicológico. El módulo de PubChem coteja primero las posibles fórmulas tóxicas de la lista de datos 
+de MFAssignR con la tabla toxicológica local; luego recupera los registros completos desde PubChem, los clasifica 
+según los registros seleccionados y los escribe en archivos. El módulo de filtro toxicológico toma los registros de toxicidad,  
+los filtra por toxicidad aguda y los escribe en un archivo. El módulo de coincidencia identifica cualquier 
+los registros no encontrados en PubChem con una tabla local de registros y escribe los registros encontrados y aún 
+los registros no encontrados en un archivo. Por último, el módulo de fusión toma los archivos de cada muestra y los fusiona 
+para luego escribirlos en un archivo. 
+Para instalar esta herramienta, el usuario deberá ir a la página de GitHub de este proyecto [26] , donde 
+se detallan las instrucciones de instalación, funcionamiento y resultados. Asimismo, es posible que el usuario necesite 
+descargar e instalar el lenguaje Python [25] , cuyas guías se pueden encontrar en la referencia a continuación. 
+Para saber si es necesario o no, abra una terminal y escriba “python3”; si no hay ningún error, entonces 
+Python ya está instalado. De lo contrario, vaya a la referencia a continuación, navegue hasta la página de descargas 
+y descargue el instalador adecuado para el sistema operativo de la computadora que esté utilizando el operador. 
+PubChem:  
+Como se demuestra en la Fig. 1 , el primer módulo en ser llamado es el módulo PubChem. Este módulo  
+primero compara las fórmulas emitidas por MFAssignR con una tabla local de 
+compuestos potencialmente tóxicos, tal como se muestra en la Fig. 29 . 
+Luego, de la misma manera que en la Fig. 31 , el módulo consulta a PubChem con el nombre del compuesto para obtener 
+el CID o la lista de CIDs que coinciden con ese compuesto. A continuación, como se demuestra en la Fig. 30 , el módulo utiliza 
+estos CIDs recuperados para obtener los registros completos de cada compuesto de la base de datos de PubChem, esperando  
+una quinta parte de segundo entre cada uno para no sobrecargar los servidores de PubChem.  
+24 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+Fig. 30. Vista de la tabla “check” dentro del paso de recalibración del código. 
+Fig. 31. Vista de la tabla “check” dentro del paso de recalibración del código. 
+Fig. 32. Vista de la tabla “check” dentro del paso de recalibración del código. 
+A continuación, el módulo ordena los registros por diferentes campos que pueden aparecer o no. Para ello, el 
+módulo recorre los campos del registro buscando aquellos relacionados con la toxicidad o con la seguridad 
+alimentaria, realizando la comprobación de la manera que se muestra en la Fig. 31 . Cuando encuentra uno de estos campos, lo escribe 
+en un objeto de datos que posteriormente se escribe en un archivo. 
+Filtro de tóxicos: 
+El siguiente módulo que debe ejecutar la automatización, como se muestra en la Fig. 1 , es el filtro de tóxicos. Este módulo  
+toma el registro tóxico emitido por el módulo PubChem y lo filtra en cinco categorías para luego escribirlas 
+en un archivo con el fin de facilitar mucho la comprensión de los datos. Esto se logra recorriendo cada 
+clasificación del registro y comparándola con diferentes niveles de toxicidad aguda, como en la Fig. 32 . La mayor  
+toxicidad coincidente se almacena en un objeto de datos y, finalmente, se escribe en un archivo. 
+Coincidencia: 
+A continuación, el módulo de coincidencia compara todos los registros que no se encontraron en la base de datos de PubChem con  
+una tabla local de registros previamente no encontrados. Todos los que coincidan se exportan a un archivo junto con 
+su clase de seguridad, y los que no, se devuelven al archivo de no encontrados para añadirlos a la tabla local 
+( Fig. 33 ). 
+Fusión: 
+El módulo final es el módulo de fusión, el cual toma los archivos de las muestras individuales y los combina  
+para ayudar en las decisiones sobre análisis posteriores del conjunto, así como para facilitar 
+el análisis repetido de la misma muestra. Esto se realiza primero, como se muestra en la Fig. 34 , recorriendo todos los 
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 25 
+Fig. 33. Vista de la tabla “check” dentro del paso de recalibración del código. 
+Fig. 34. Vista de la tabla “check” dentro del paso de recalibración del código. 
+Fig. 35. Vista de la tabla “check” dentro del paso de recalibración del código. 
+directorios y entrando primero en ellos, para luego fusionar el conjunto de datos positivos en un objeto de datos dentro 
+del código. 
+A continuación, el módulo combina los datos negativos en el mismo objeto y finalmente sale del 
+directorio para comenzar de nuevo. Como se demuestra en la Fig. 35 , esto utiliza la función de fusión de la utilidad pandas,  
+la cual combina dos conjuntos de datos que coinciden a lo largo de una clave dada. Debido a que solo hay una columna 
+en ambos conjuntos de datos, no es necesario especificar la clave.  
+Al final, el objeto de datos se escribe en un archivo de salida que lleva como nombre el nombre compartido del archivo de entrada. 
+Esta operación se realiza tres veces: una para los datos tóxicos, otra para los datos no encontrados 
+y otra para los datos no verificados. Todos estos se fusionan para ayudar a tomar decisiones sobre qué estándares usar para 
+muestrear todo el conjunto de datos, para ayudar a añadir al archivo de datos eliminados y para ayudar a verificar  
+registros que no tenían ningún campo en la base de datos de PubChem.  
+Filtro de tóxicos: 
+Como se muestra en la Fig. 1 , el módulo de formato de tóxicos se ejecuta una vez más para formatear el 
+archivo tóxico fusionado y hacerlo más fácil de entender, nuevamente con el fin de seleccionar estándares para análisis  
+posteriores mediante la comparación de la muestra con los estándares elegidos.  
+Validación frente al método de Compound Discoverer  
+Uno de los objetivos de este documento fue replicar un procedimiento realizado anteriormente utilizando un programa informático costoso y 
+difícil de conseguir, Compound Discoverer, en un formato de código abierto, fácil de acceder y 
+de usar. Esto con el fin de hacer que el proceso no solo sea menos costoso, sino también más automatizado y fácil 
+de usar y, por lo tanto, más accesible para los laboratorios con pocos recursos y más atractivo para que los investigadores amplíen 
+este método en el futuro. Con ese fin, una parte de este documento se dedicará a comparar este 
+análisis con el análisis previo realizado utilizando Compound Discoverer.  
+Los hallazgos de este documento con respecto al volumen de compuestos tóxicos, aunque mayores, también carecen 
+todavía de un paso de validación en su análisis. Asimismo, cabe señalar a este respecto que este proceso  
+encuentra únicamente compuestos tóxicos en la muestra, mientras que Compound Discoverer trabaja para encontrar todos los compuestos  
+26 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 
+Fig. 36. Cromatograma de corriente iónica del proceso actual (a, b) y del proceso anterior (c, d) [Pearce].  
+Tabla 3 
+Elementos tóxicos identificados por el nuevo proceso. 
+Análisis previo [Pearce] Nuevo análisis Nueva clasificación  
+3-metoxibenzaldehído 3-metoxibenzaldehído Irritante cutáneo y ocular 2 
+4-metoxibenzaldehído 4-metoxibenzaldehído Tóxico agudo 4 
+cumarina cumarina Tóxico agudo 4 
+Ácido L-glutámico ácido glutámico Potencialmente tóxico 
+L-fenilalanina fenilalanina Irritante ocular 2 
+ácido cítrico ácido cítrico Irritante cutáneo y ocular 2 
+Ácido L-aspártico ácido aspártico Potencialmente tóxico 
+naringina naringina Irritante cutáneo y ocular 2 
+dentro de la muestra, sean tóxicos o no. Este proceso también utiliza datos diferentes a los de Compound Discoverer y 
+métodos de validación diferentes, por lo que la comparación se vuelve difícil. Dicho esto, al observar la comparación  
+entre la intensidad iónica total de los datos nuevos y la abundancia relativa de los datos antiguos se muestra 
+un conjunto de datos similar ( Fig. 36 ). 
+Al observar la Tabla 3 , el nuevo proceso identifica todos los elementos tóxicos que el proceso anterior  
+identificó, con información más detallada de la que el proceso anterior podía proporcionar automáticamente.  
+Casualmente, ninguno de estos está clasificado con una toxicidad oral aguda superior al nivel 4, mientras que 
+algunos de ellos son irritantes para la piel y los ojos. Si bien se identificaron todos los elementos potencialmente tóxicos,  
+ninguno de los elementos no potencialmente tóxicos fue identificado, ya que este nuevo proceso solo compara fórmulas  
+con la base de datos OpenFoodTox. Esto puede representar una limitación, ya que el compuesto debe estar listado en la 
+base de datos de compuestos tóxicos proporcionada para ser registrado, mientras que en el método anterior los compuestos que 
+no se sabe previamente que son tóxicos pueden ser identificados. Sin embargo, este método es más útil para identificar con exactitud  
+de qué manera y en qué cantidad un compuesto es tóxico de forma mucho más rápida, debido a la información 
+adicional proporcionada sobre cada compuesto en el resultado. Cabe señalar que estas son coincidencias provisionales  
+S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX 8 (2021) 101551 27 
+ya que no se incluye información estructural para estas asignaciones de fórmulas en la comparación  
+actual.  
+Trabajo futuro 
+Este método aún requiere más validación y automatización para superar las lagunas en la base de datos  
+de PubChem, así como las diferencias en las convenciones de nomenclatura entre la base de datos de la Autoridad Europea de Seguridad Alimentaria  
+y la base de datos de los NIH. Por ahora, esto se resuelve con una búsqueda manual de los registros que 
+no coinciden y el almacenamiento local de dichos registros en un archivo CSV. Futuras extensiones de este software libre  
+podrían funcionar para utilizar otros servicios y bases de datos en línea a fin de hacer coincidir el nombre registrado en la Autoridad Europea de Seguridad Alimentaria  
+con el nombre registrado en los NIH y almacenar el registro en un almacenamiento local JSON. Esto también 
+podría utilizarse para guardar información sobre los compuestos que ya se han buscado, lo que permitiría  
+un procesamiento más rápido y una menor sobrecarga para PubChem. Otra posible mejora incluye incorporar 
+la funcionalidad de analizar las corridas de fragmentación y el tiempo de retención de los compuestos frente a patrones utilizando 
+la base de datos MZCloud [33] para automatizar la verificación y certificación de compuestos con el fin de hacer que el 
+proceso sea totalmente automatizado. Por último, aunque el propósito de esta cadena de herramientas de software libre y de código abierto  
+era identificar posibles sustancias tóxicas en potenciales alimentos alternativos o resilientes [35 , 36] , sin embargo,  
+el método tiene un conjunto potencial de aplicaciones mucho más amplio, que incluye la identificación de toxicidad en sustancias botánicas  
+que podrían utilizarse para alimentos o aditivos, alimento para animales o ingredientes cosméticos.  
+Declaración de conflicto de intereses  
+Los autores declaran que no tienen intereses financieros en competencia ni relaciones personales  
+conocidas que pudieran haber parecido influir en el trabajo reportado en este artículo. 
+Agradecimientos  
+La financiación para este trabajo fue proporcionada por la Defense Advanced Research Projects Agency a través del  
+acuerdo de cooperación HR0 0112020 033 del programa ReSource, la subvención NSF SBIR Fase II número: 1746480 y 
+el Thompson Endowment. El contenido de la información no refleja necesariamente la postura  
+ni la política del Gobierno, y no debe inferirse ningún respaldo oficial.  
+Referencias  
+[1] A. Turchin , D. Denkenberger  , Global catastrophic  and existential  risks communication  scale, Futures 102 (2018) 27–38 . 
+[2] D. Denkenberger  , J.M. Pearce , Feeding Everyone  No Matter What: Managing  Food Security After Global Catastrophe,  
+Academic  Press, Cambridge,  MA, USA, 2014 ISBN 978-0-12-802358-7  . 
+[3] D. Denkenberger  , J.M. Pearce , Feeding everyone:  Solving the food crisis in event of global catastrophes  that kill crops or 
+obscure the sun, Futures 72 (2015) 57–68 . 
+[4] S. Baum , D. Denkenberger  , J.M. Pearce , Alternative  foods as a solution to global food supply catastrophes,  Solutions  7 
+(2016) 31–35 . 
+[5] D. Denkenberger  , J. Pearce , Micronutrient  availability  in alternative  foods during agricultural  catastrophes,  Agriculture  8 
+(2018) 169 . 
+[6] D.C. Denkenberger  , J.M. Pearce , Cost-effectiveness  of interventions  for alternate  food to address agricultural  catastrophes  
+globally, Int. J. Disaster Risk Sci. 7 (2016) 205–215  . 
+[7] D.C. Denkenberger  , J.M. Pearce , Cost-effectiveness  of interventions  for alternate  food in the United States to address 
+agricultural  catastrophes,  Int. J. Disaster Risk Reduct. 27 (2018) 278–289  . 
+[8] D. Denkenberger  , J. Pearce , A.R. Taylor , R. Black , Food without sun: Price and life-saving  potential,  Foresight  21 (2018) 
+118–129 . 
+[9] Leaf for life. Industrial  leaf concentrate  process (France).  Disponible en línea: https://www.leafforlife.org/PAGES/INDUSTRI.HTM  
+(consultado el 28 de noviembre de 2018). 
+[10] D. Kennedy  , Leaf Concentrate:  A Field Guide for Small Scale Programs;  Leaf for Life, Interlachen,  FL, USA, 1993 . 
+[11] E.L. Schymanski  , H.P. Singer , J. Slobodnik  , I.M. Ipolyi , P. Oswald , M. Krauss , T. Schulze , P. Haglund , T. Letzel , S. Grosse , et al. , 
+Non-target  screening  with high-resolution  mass spectrometry:  Critical review using a collaborative  trial on water analysis, 
+Anal. Bioanal. Chem. 407 (2015) 6237–6255  . 
+[12] Agroscope  Toxic Plants-Phytotoxin  (TPPT) Database.  Disponible en línea: https://www.agroscope.admin.ch/agroscope/en/home/  
+publikationen/apps/tppt.html  . 
+[13] J.M. Pearce , M. Khaksari  , D. Denkenberger  , Preliminary  automated  determination  of edibility of alternative  foods: 
+non-targeted  screening  for toxins in red maple leaf concentrate,  Plants 8 (5) (2019) 110 . 
+28 S.W. Breuer, L. Toppen y S.K. Schum et al. / MethodsX  8 (2021) 101551 
+[14] E.L. Schymanski  , J. Jeon , R. Gulde , K. Fenner , M. Ruff, H.P. Singer , J. Hollender  , Identifying  small molecules  via high 
+resolution  mass spectrometry:  communicating  conﬁdence,  Environ. Sci. Technol. 48 (2014) 2097–2098  . 
+[15] L.W. Sumner , A. Amberg , D. Barrett , M.H. Beale , R. Beger , C.A. Daykin , T.W.M. Fan , O. Fiehn , R. Goodacre  , J.L. Griﬃn , et al. , 
+Proposed  minimum  reporting  standards  for chemical  analysis, Metabol 3 (2007) 211–221 . 
+[16] FIA; Forest Inventory  and Analysis National Program-National  Assessment-RPA;  https://www.ﬁa.fs.fed.us/program-features/  
+rpa/index.php  . 
+[17] M. Johansson,  S. Ekroth, O. Scheibner,  M. Bromirski,  How to screen and identify unexpected  and unwanted  compounds  
+in food, Thermo Scientiﬁc:  APPLICATION  NOTE 65144. Disponible en línea: https://assets.thermoﬁsher.com/TFS-Assets/CMD/  
+Application-Notes/an-65144-lc-ms-unexpected-unwanted-compounds-food-an65144-en.pdf  . 
+[18] Thermo ﬁsher scientiﬁc;  US. Compound  discoverer  software;  https://www.thermoﬁsher.com/us/en/home/industrial/  
+mass- spectrometry/liquid-  chromatography-  mass- spectrometry-  lc- ms/lc- ms- software/multi-  omics- data- analysis/  
+compound-discoverer-software.html  . 
+[19] MZMine team; MZmine 2; https://mzmine.github.io/  . 
+[20] T. Pluskal , S. Castillo , A. Villar-Briones  , M. Oreši ˇc , MZmine 2: Modular framework  for processing,  visualizing,  and analyzing  
+mass spectrometry-based  molecular  proﬁle data, BMC Bioinform.  11 (2010) 395 . 
+[21] S.K. Schum , L.E. Brown , L.R. Mazzoleni  , MFAssignR:  molecular  formula assignment  software  for ultrahigh  resolution  
+mass spectrometry  analysis of environmental  complex mixtures,  Environ. Res. 191 (2020) . https://github.com/skschum/  
+MFAssignR  . 
+[22] R Core TeamR: A Language  and Environment  for Statistical  Computing,  R Foundation  for Statistical  Computing,  Vienna, 
+Austria, 2017 https://www.R-project.org/  . 
+[23] RStudio TeamRStudio:  Integrated  Development  Environment  for R, RStudio, PBC, Boston, MA, 2021 . http://www.rstudio.  
+com/ . 
+[24] NIH; PubChem;  https://pubchem.ncbi.nlm.nih.gov/  . 
+[25] Rossum, G.V.; Python tutorial, Technical  Report CS-R9526,  Centrum  voor Wiskunde  en Informatica  (CWI), Amsterdam,  mayo de 
+1995."; https://www.python.org/  . 
+[26] Breuer, S.; ToxAssign;  https://github.com/swbreuer/ToxAssign  . 
+[27] O.D. Myers , S.J. Sumner , S. Li , S. Barnes , X. Du , One step forward for reducing  false positive and false negative compound  
+identiﬁcations  from mass spectrometry  metabolomics  data: new algorithms  for constructing  extracted  ion chromatograms  
+and detecting  chromatographic  peaks, Anal. Chem. 89 (17) (2017) 8696–8703  . 
+[28] Constantine,  W.; Percival, D.; wmtsa: wavelet methods  for time series analysis;  R project https://cran.r-project.org/src/  
+contrib/Archive/wmtsa/  . 
+[29] Libre Oﬃce Team; Libre oﬃce; https://www.libreoﬃce.org/  . 
+[30] S. Kim , J. Chen , T. Cheng , A. Gindulyte  , J. He , S. He , Q. Li , B.A. Shoemaker  , P.A. Thiessen  , B. Yu , L. Zaslavsky  , J. Zhang , 
+E. Bolton , PubChem  in 2021: new data content and improved  web interfaces,  Nucleic Acids Res. 49 (D1) (2019) 
+D1388–D1395  . 
+[31] Kovarich;  S.; Ciacci; A.; Baldin; R.; Carnesecchi;  E.; Roncaglioni;  A.; Mostrag;  A.; Dorne; J.L.C.M.; OpenFoodTox:  EFSA’s 
+chemical  hazards database  (2021). (Versión 4) [Conjunto de datos] 
+[32] Chemical  Hazards Database  (OpenFoodTox)  | European  Food Safety Authority  (europa.eu)  https://www.efsa.europa.eu/en/  
+data- report/chemical-  hazards-  database-  openfoodtox  . 
+[33] Mzcloud  team; mzcloud;  https://www.mzcloud.org/  . 
+[34] B.P. Koch, T. Dittmar, M. Witt, G. Kattner, Fundamentals  of molecular  formula assignment  to ultrahigh  resolution  mass data 
+of natural organic matter, Anal. Chem. 79 (2007) 6, doi: 10.1021/ac061949s  . 
+[35] D Denkenberger  , A Sandberg  , RJ Tieman , JM. Pearce , Long-term  cost-effectiveness  of interventions  for loss of 
+electricity/industry  compared  to artificial general intelligence  safety, Eur. J. Futures Res. 9 (1) (2021) 1–24 . 
+[36] A Tzachor , CE Richards  , L. Holt , Future foods for risk-resilient  diets, Nat. Food 2 (5) (2021) 326–329  . 
