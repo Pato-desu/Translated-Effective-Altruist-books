@@ -2191,7 +2191,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · good food institute research library / ijms-21-02590.txt · 1UBoiz6QczLVJSWQC-b7RJh1TaqIS4zhl · 97 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/ijms-21-02590.txt`)
 - [x] es · good food institute research library / foods-10-02040.txt · 1rrXDPOul98LpscOSNKTyav9ITNJKRyew · 104 KB · txt · es done 2026-12-20 (13/13 batches, `Español/posts/foods-10-02040.txt`)
 - [ ] es · good food institute research library / fpls-12-630396.txt · 1pk9prxNdfSl4Gr9ycuPlvNaqEZDdEAEP · 112 KB · txt
-- [ ] es · good food institute research library / nihms-1570273.txt · 16XbppIIJMs0Fp2kAY4zhKGYDfyl5VcIr · 119 KB · txt
+- [x] es · good food institute research library / nihms-1570273.txt · 16XbppIIJMs0Fp2kAY4zhKGYDfyl5VcIr · 119 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/nihms-1570273.txt`)
 - [ ] es · good food institute research library / foods-10-00260.txt · 1-Nq_nueBhHNMjEcwzPQsM4B3Nezybf1r · 138 KB · txt
 - [ ] es · good food institute research library / foods-10-00600.txt · 156cZ789RBPOxMxxF2sl1oL6zn7Lds6ph · 144 KB · txt
 - [x] es · malaria consortium / 1688272541_sumrespeformanceinfographics.txt · 17B0ySrqKuN6WZVsjfjW_eA7xMQ5lmxqL · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/1688272541_sumrespeformanceinfographics.txt`)

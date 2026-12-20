@@ -2587,3 +2587,4 @@
 | **Williams_External-Validity-and-Policy-Adaptation_GPI-Extrapolation-Workshop-1** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Williams_External-Validity-and-Policy-Adaptation_GPI-Extrapolation-Workshop-1.txt) · [英语 TXT](English%2C%20Original/posts/Williams_External-Validity-and-Policy-Adaptation_GPI-Extrapolation-Workshop-1.txt) |
 | **Microbial_20electrosynthesis_20ASRS.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Microbial_20electrosynthesis_20ASRS.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Microbial_20electrosynthesis_20ASRS.pdf.txt) |
 | **foods-10-02040** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/foods-10-02040.txt) · [英语 TXT](English%2C%20Original/posts/foods-10-02040.txt) |
+| **nihms-1570273** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/nihms-1570273.txt) · [英语 TXT](English%2C%20Original/posts/nihms-1570273.txt) |
