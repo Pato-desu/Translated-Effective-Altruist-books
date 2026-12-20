@@ -2310,7 +2310,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · allfed / Microbial_20electrosynthesis_20ASRS.pdf.txt · 1hBpcQW8I6dlfmW5g5y9g0-Aw1_NuUmy7 · 67 KB · txt
 - [x] es · allfed / Cost-effectiveness_20national_20US.pdf.txt · 12D6NKoph_3igMhodGWZsWYHq-mtnzDmO · 68 KB · txt · es done 2026-12-19 (9/9 batches, `Español/posts/Cost-effectiveness_20national_20US.pdf.txt`)
 - [x] es · allfed / A_National_Pragmatic_Safety_Limit_for_Nuclear_Weapns-Safety-2018.pdf.txt · 1gY3AQZ1hyaMJWpYC1ZO_oWaUwY9KnDo7 · 72 KB · txt · es done 2026-12-19 (9/9 batches, `Español/posts/A_National_Pragmatic_Safety_Limit_for_Nuclear_Weapns-Safety-2018.pdf.txt`)
-- [ ] es · allfed / Preprint_20V2.0_20Integrated_20assessment_20ALLFED.docx.pdf.txt · 1oyHAaQ0GzYs2I1LsSowNynmFep-PKvn9 · 75 KB · txt
+- [x] es · allfed / Preprint_20V2.0_20Integrated_20assessment_20ALLFED.docx.pdf.txt · 1oyHAaQ0GzYs2I1LsSowNynmFep-PKvn9 · 75 KB · txt · es done 2026-12-20 (10/10 batches, `Español/posts/Preprint_20V2.0_20Integrated_20assessment_20ALLFED.docx.pdf.txt`)
 - [ ] es · allfed / Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt · 1AsWHefwd9bvf4Rq7xM6YWK4J3K5RVs3F · 79 KB · txt
 - [ ] es · allfed / alvarado2019_20Greenhouses_20ramp_20up.pdf.txt · 1Rub9VVJqe6cvNTpi5s8nwVQAfhRjivtx · 79 KB · txt
 - [ ] es · allfed / Classification_20of_20GCRs_20AI.pdf.txt · 1mDI1EtIOglBkL7UpBjPsnAi_sh_7IY1P · 88 KB · txt
