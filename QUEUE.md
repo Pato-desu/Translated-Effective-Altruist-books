@@ -2189,7 +2189,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · good food institute research library / jfds0076-0R16.txt · 1phTOlca7hUSBIBG9BgZ_o88GAkrXPOfX · 93 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/jfds0076-0R16.txt`)
 - [x] es · good food institute research library / 12870_2018_Article_1368.txt · 17ZVbCyQqjiIMSeQC8e-3wWvcAQa3IxQp · 93 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/12870_2018_Article_1368.txt`)
 - [x] es · good food institute research library / ijms-21-02590.txt · 1UBoiz6QczLVJSWQC-b7RJh1TaqIS4zhl · 97 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/ijms-21-02590.txt`)
-- [ ] es · good food institute research library / foods-10-02040.txt · 1rrXDPOul98LpscOSNKTyav9ITNJKRyew · 104 KB · txt
+- [x] es · good food institute research library / foods-10-02040.txt · 1rrXDPOul98LpscOSNKTyav9ITNJKRyew · 104 KB · txt · es done 2026-12-20 (13/13 batches, `Español/posts/foods-10-02040.txt`)
 - [ ] es · good food institute research library / fpls-12-630396.txt · 1pk9prxNdfSl4Gr9ycuPlvNaqEZDdEAEP · 112 KB · txt
 - [ ] es · good food institute research library / nihms-1570273.txt · 16XbppIIJMs0Fp2kAY4zhKGYDfyl5VcIr · 119 KB · txt
 - [ ] es · good food institute research library / foods-10-00260.txt · 1-Nq_nueBhHNMjEcwzPQsM4B3Nezybf1r · 138 KB · txt
