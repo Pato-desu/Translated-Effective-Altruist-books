@@ -1839,10 +1839,10 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Tarsney_Epistemic_Challenge_to_Longtermism.txt · 1XcfQLYZ2fyr3KEcFl9ZhZAhs03KgL7ho · 107 KB · txt · es done 2026-12-19 (14/14 batches, `Español/posts/Tarsney_Epistemic_Challenge_to_Longtermism.txt`)
 - [x] es · gpi / Williams_External-Validity-and-Policy-Adaptation_GPI-Extrapolation-Workshop-1.txt · 1Wr2AVPh26BHhlRVaLU9ILpmTQKjIck_O · 115 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/Williams_External-Validity-and-Policy-Adaptation_GPI-Extrapolation-Workshop-1.txt`)
 - [x] es · gpi / Christian_Tarsney_epistemic_challenge.txt · 1Z7hPUzo_uZf95sxpeqFFsrN9AF3svnUn · 117 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/Christian_Tarsney_epistemic_challenge.txt`)
-- [ ] es · gpi / Working-paper-10-Christian-Tarsney.txt · 1kIkmA1bLe-6vQEsaPPgz2zJsqFRrwi54 · 121 KB · txt
+- [x] es · gpi / Working-paper-10-Christian-Tarsney.txt · 1kIkmA1bLe-6vQEsaPPgz2zJsqFRrwi54 · 121 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/Working-paper-10-Christian-Tarsney.txt`)
 - [x] es · gpi / Non-Additive-Axiologies-in-Large-Worlds-2022-1.txt · 1BU6R6Ld1_u6q9jKC4NdoQiK01KHced01 · 123 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/Non-Additive-Axiologies-in-Large-Worlds-2022-1.txt`)
-- [ ] es · gpi / Christian-Tarsney-and-Teruji-Thomas_Non-Additive-Axiologies-in-Large-Worlds.txt · 1P8dFOOkaLR3UsgiRcCchO-bMLzal0FL4 · 126 KB · txt
-- [ ] es · gpi / Evidentialist_wager.txt · 1YfjaGDqzAhfDBw7QOnZg-0anXIFl_jiT · 135 KB · txt
+- [x] es · gpi / Christian-Tarsney-and-Teruji-Thomas_Non-Additive-Axiologies-in-Large-Worlds.txt · 1P8dFOOkaLR3UsgiRcCchO-bMLzal0FL4 · 126 KB · txt · es done 2026-12-20 (16/16 batches, `Español/posts/Christian-Tarsney-and-Teruji-Thomas_Non-Additive-Axiologies-in-Large-Worlds.txt`)
+- [x] es · gpi / Evidentialist_wager.txt · 1YfjaGDqzAhfDBw7QOnZg-0anXIFl_jiT · 135 KB · txt · es done 2026-12-20 (10/10 batches, `Español/posts/Evidentialist_wager.txt`)
 - [ ] es · gpi / MacAskill-Vallinder-Shulman-Osterheld-Treutlein_evidentialists-wager.txt · 1lnQw5DJn0_RAB-ZKQlvk4F9VOXP9d5aA · 135 KB · txt
 - [ ] es · gpi / Philip-Trammell-and-Anton-Korinek_economic-growth-under-transformative-ai.txt · 1fKWzg_noloIDzDqE-5EqLaL71fdKzQiQ · 142 KB · txt
 - [ ] es · gpi / Tarsney-Epistemic-Challenge-to-Longtermism.txt · 1r9sXKCgkUAHY9HO_XAdKn4VnIjSd7cPa · 143 KB · txt
@@ -2190,7 +2190,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · good food institute research library / 12870_2018_Article_1368.txt · 17ZVbCyQqjiIMSeQC8e-3wWvcAQa3IxQp · 93 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/12870_2018_Article_1368.txt`)
 - [x] es · good food institute research library / ijms-21-02590.txt · 1UBoiz6QczLVJSWQC-b7RJh1TaqIS4zhl · 97 KB · txt · es done 2026-12-19 (12/12 batches, `Español/posts/ijms-21-02590.txt`)
 - [x] es · good food institute research library / foods-10-02040.txt · 1rrXDPOul98LpscOSNKTyav9ITNJKRyew · 104 KB · txt · es done 2026-12-20 (13/13 batches, `Español/posts/foods-10-02040.txt`)
-- [ ] es · good food institute research library / fpls-12-630396.txt · 1pk9prxNdfSl4Gr9ycuPlvNaqEZDdEAEP · 112 KB · txt
+- [x] es · good food institute research library / fpls-12-630396.txt · 1pk9prxNdfSl4Gr9ycuPlvNaqEZDdEAEP · 112 KB · txt · es done 2026-12-20 (14/14 batches, `Español/posts/fpls-12-630396.txt`)
 - [x] es · good food institute research library / nihms-1570273.txt · 16XbppIIJMs0Fp2kAY4zhKGYDfyl5VcIr · 119 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/nihms-1570273.txt`)
 - [ ] es · good food institute research library / foods-10-00260.txt · 1-Nq_nueBhHNMjEcwzPQsM4B3Nezybf1r · 138 KB · txt
 - [ ] es · good food institute research library / foods-10-00600.txt · 156cZ789RBPOxMxxF2sl1oL6zn7Lds6ph · 144 KB · txt

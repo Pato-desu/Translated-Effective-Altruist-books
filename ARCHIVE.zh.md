@@ -2590,3 +2590,7 @@
 | **nihms-1570273** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/nihms-1570273.txt) · [英语 TXT](English%2C%20Original/posts/nihms-1570273.txt) |
 | **Christian_Tarsney_epistemic_challenge** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Christian_Tarsney_epistemic_challenge.txt) · [英语 TXT](English%2C%20Original/posts/Christian_Tarsney_epistemic_challenge.txt) |
 | **Non-Additive-Axiologies-in-Large-Worlds-2022-1** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Non-Additive-Axiologies-in-Large-Worlds-2022-1.txt) · [英语 TXT](English%2C%20Original/posts/Non-Additive-Axiologies-in-Large-Worlds-2022-1.txt) |
+| **fpls-12-630396** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fpls-12-630396.txt) · [英语 TXT](English%2C%20Original/posts/fpls-12-630396.txt) |
+| **Working-paper-10-Christian-Tarsney** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Working-paper-10-Christian-Tarsney.txt) · [英语 TXT](English%2C%20Original/posts/Working-paper-10-Christian-Tarsney.txt) |
+| **Christian-Tarsney-and-Teruji-Thomas_Non-Additive-Axiologies-in-Large-Worlds** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Christian-Tarsney-and-Teruji-Thomas_Non-Additive-Axiologies-in-Large-Worlds.txt) · [英语 TXT](English%2C%20Original/posts/Christian-Tarsney-and-Teruji-Thomas_Non-Additive-Axiologies-in-Large-Worlds.txt) |
+| **Evidentialist_wager** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Evidentialist_wager.txt) · [英语 TXT](English%2C%20Original/posts/Evidentialist_wager.txt) |
