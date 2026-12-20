@@ -1838,9 +1838,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Jacob-Barrett-and-Andreas-T-Schmidt-Longtermist-political-philosophy.txt · 1onfOIqUySNoAKCWPY8p7tQMJ8AIvWwI7 · 106 KB · txt · es done 2026-12-19 (13/13 batches, `Español/posts/Jacob-Barrett-and-Andreas-T-Schmidt-Longtermist-political-philosophy.txt`)
 - [x] es · gpi / Tarsney_Epistemic_Challenge_to_Longtermism.txt · 1XcfQLYZ2fyr3KEcFl9ZhZAhs03KgL7ho · 107 KB · txt · es done 2026-12-19 (14/14 batches, `Español/posts/Tarsney_Epistemic_Challenge_to_Longtermism.txt`)
 - [x] es · gpi / Williams_External-Validity-and-Policy-Adaptation_GPI-Extrapolation-Workshop-1.txt · 1Wr2AVPh26BHhlRVaLU9ILpmTQKjIck_O · 115 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/Williams_External-Validity-and-Policy-Adaptation_GPI-Extrapolation-Workshop-1.txt`)
-- [ ] es · gpi / Christian_Tarsney_epistemic_challenge.txt · 1Z7hPUzo_uZf95sxpeqFFsrN9AF3svnUn · 117 KB · txt
+- [x] es · gpi / Christian_Tarsney_epistemic_challenge.txt · 1Z7hPUzo_uZf95sxpeqFFsrN9AF3svnUn · 117 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/Christian_Tarsney_epistemic_challenge.txt`)
 - [ ] es · gpi / Working-paper-10-Christian-Tarsney.txt · 1kIkmA1bLe-6vQEsaPPgz2zJsqFRrwi54 · 121 KB · txt
-- [ ] es · gpi / Non-Additive-Axiologies-in-Large-Worlds-2022-1.txt · 1BU6R6Ld1_u6q9jKC4NdoQiK01KHced01 · 123 KB · txt
+- [x] es · gpi / Non-Additive-Axiologies-in-Large-Worlds-2022-1.txt · 1BU6R6Ld1_u6q9jKC4NdoQiK01KHced01 · 123 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/Non-Additive-Axiologies-in-Large-Worlds-2022-1.txt`)
 - [ ] es · gpi / Christian-Tarsney-and-Teruji-Thomas_Non-Additive-Axiologies-in-Large-Worlds.txt · 1P8dFOOkaLR3UsgiRcCchO-bMLzal0FL4 · 126 KB · txt
 - [ ] es · gpi / Evidentialist_wager.txt · 1YfjaGDqzAhfDBw7QOnZg-0anXIFl_jiT · 135 KB · txt
 - [ ] es · gpi / MacAskill-Vallinder-Shulman-Osterheld-Treutlein_evidentialists-wager.txt · 1lnQw5DJn0_RAB-ZKQlvk4F9VOXP9d5aA · 135 KB · txt
