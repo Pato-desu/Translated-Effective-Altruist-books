@@ -1850,8 +1850,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Mehmood-Naseer-Chen-Training-effective-altruism.txt · 1aEg0no5nd9gT_SZkL-o6WQrTIFSvegzg · 145 KB · txt · es done 2026-12-21 (23/23 batches, `Español/posts/Mehmood-Naseer-Chen-Training-effective-altruism.txt`)
 - [-] es · gpi / MacAskill_et_al_Evidentialist_Wager.txt · 1n5MpKkh2i23bqp98erTOU30lOvaa4JcD · 147 KB · txt · skipped 2026-12-21: letter-spaced text export (every letter separated by spaces) of the same paper, already translated as `Español/posts/Evidentialist_wager.txt`
 - [x] es · gpi / Leopold-Aschenbrenner_Existential-risk-and-growth_.txt · 1PGaTXbAmV-PZ0AVobkTruj0nUeWT4a_8 · 147 KB · txt · es done 2026-12-21 (17/17 batches, `Español/posts/Leopold-Aschenbrenner_Existential-risk-and-growth_.txt`)
-- [ ] es · gpi / Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt · 1TiqEKUz-3oVaPy4Tux7-hvLxL83cdUvA · 150 KB · txt
-- [ ] es · gpi / gpi-research-agenda-201902.txt · 13E6NYPnxuh-2IwaPaEmA8n_n2zoYsNVl · 151 KB · txt
+- [x] es · gpi / Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt · 1TiqEKUz-3oVaPy4Tux7-hvLxL83cdUvA · 150 KB · txt · es done 2026-12-21 (19/19 batches, `Español/posts/Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt`)
+- [-] es · gpi / gpi-research-agenda-201902.txt · 13E6NYPnxuh-2IwaPaEmA8n_n2zoYsNVl · 151 KB · txt · skipped 2026-12-21: February 2019 version of the GPI research agenda (97.5% the same words as the July 2019 revision already translated as `Español/posts/gpi-research-agenda.txt`)
 - [ ] es · gpi / Trammell-Dynamic-Public-Good-Provision-under-Time-Preference-Heterogeneity.txt · 1-F7YH8YeBbkgFcXZVcLlMz41csvGWihw · 159 KB · txt
 - [ ] es · gpi / GPI-research-agenda-version-2.1.txt · 1sJELjPhWvO_wSWS1rGsjhrj3RZ-rwYyr · 236 KB · txt
 - [x] es · animal charity evaluators / 2014-year-in-review.txt · 1ygN8PLecGvIG4TG2bo1NUEf3A_mtpDjZ · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/2014-year-in-review.txt`)
