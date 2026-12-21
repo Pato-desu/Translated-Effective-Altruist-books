@@ -1,6 +1,6 @@
 # Leaked HTML entities / foreign script in Spanish batch outputs
 
-Generated 2026-12-21 by the slice that added the QA rule (scripts/qa.py). Units below passed QA before the rule existed; re-merging their file now fails until the unit is fixed (html.unescape for entities; retranslate foreign words).
+Generated 2026-12-21 by the slice that added the QA rule (scripts/qa.py). Units below passed QA before the rule existed; Fixed the same day: entities unescaped in the batch outputs and the published files, the three foreign words replaced. Left as they are: 296-37e16 c000u0281 (a Cyrillic е inside a formula that moved between line units) and the Hindi word that is in the Bihar article's own source unit; a re-merge of those two files would need them in qa-accept or a source-aware fix.
 
 | work folder | batch | unit | named entities added | foreign chars |
 |---|---|---|---|---|
