@@ -1843,12 +1843,12 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Non-Additive-Axiologies-in-Large-Worlds-2022-1.txt · 1BU6R6Ld1_u6q9jKC4NdoQiK01KHced01 · 123 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/Non-Additive-Axiologies-in-Large-Worlds-2022-1.txt`)
 - [x] es · gpi / Christian-Tarsney-and-Teruji-Thomas_Non-Additive-Axiologies-in-Large-Worlds.txt · 1P8dFOOkaLR3UsgiRcCchO-bMLzal0FL4 · 126 KB · txt · es done 2026-12-20 (16/16 batches, `Español/posts/Christian-Tarsney-and-Teruji-Thomas_Non-Additive-Axiologies-in-Large-Worlds.txt`)
 - [x] es · gpi / Evidentialist_wager.txt · 1YfjaGDqzAhfDBw7QOnZg-0anXIFl_jiT · 135 KB · txt · es done 2026-12-20 (10/10 batches, `Español/posts/Evidentialist_wager.txt`)
-- [ ] es · gpi / MacAskill-Vallinder-Shulman-Osterheld-Treutlein_evidentialists-wager.txt · 1lnQw5DJn0_RAB-ZKQlvk4F9VOXP9d5aA · 135 KB · txt
-- [ ] es · gpi / Philip-Trammell-and-Anton-Korinek_economic-growth-under-transformative-ai.txt · 1fKWzg_noloIDzDqE-5EqLaL71fdKzQiQ · 142 KB · txt
+- [x] es · gpi / MacAskill-Vallinder-Shulman-Osterheld-Treutlein_evidentialists-wager.txt · 1lnQw5DJn0_RAB-ZKQlvk4F9VOXP9d5aA · 135 KB · txt · duplicate of `gpi / Evidentialist_wager.txt` (same text, only blank title lines differ), not translated again
+- [x] es · gpi / Philip-Trammell-and-Anton-Korinek_economic-growth-under-transformative-ai.txt · 1fKWzg_noloIDzDqE-5EqLaL71fdKzQiQ · 142 KB · txt · es done 2026-12-21 (18/18 batches, `Español/posts/Philip-Trammell-and-Anton-Korinek_economic-growth-under-transformative-ai.txt`)
 - [ ] es · gpi / Tarsney-Epistemic-Challenge-to-Longtermism.txt · 1r9sXKCgkUAHY9HO_XAdKn4VnIjSd7cPa · 143 KB · txt
-- [ ] es · gpi / gpi-research-agenda.txt · 1EE8YrkZeMUPszUTBOoYx3Z7biRvkvvrB · 144 KB · txt
+- [x] es · gpi / gpi-research-agenda.txt · 1EE8YrkZeMUPszUTBOoYx3Z7biRvkvvrB · 144 KB · txt · es done 2026-12-21 (21/21 batches, `Español/posts/gpi-research-agenda.txt`)
 - [ ] es · gpi / Mehmood-Naseer-Chen-Training-effective-altruism.txt · 1aEg0no5nd9gT_SZkL-o6WQrTIFSvegzg · 145 KB · txt
-- [ ] es · gpi / MacAskill_et_al_Evidentialist_Wager.txt · 1n5MpKkh2i23bqp98erTOU30lOvaa4JcD · 147 KB · txt
+- [-] es · gpi / MacAskill_et_al_Evidentialist_Wager.txt · 1n5MpKkh2i23bqp98erTOU30lOvaa4JcD · 147 KB · txt · skipped 2026-12-21: letter-spaced text export (every letter separated by spaces) of the same paper, already translated as `Español/posts/Evidentialist_wager.txt`
 - [ ] es · gpi / Leopold-Aschenbrenner_Existential-risk-and-growth_.txt · 1PGaTXbAmV-PZ0AVobkTruj0nUeWT4a_8 · 147 KB · txt
 - [ ] es · gpi / Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt · 1TiqEKUz-3oVaPy4Tux7-hvLxL83cdUvA · 150 KB · txt
 - [ ] es · gpi / gpi-research-agenda-201902.txt · 13E6NYPnxuh-2IwaPaEmA8n_n2zoYsNVl · 151 KB · txt
