@@ -1847,9 +1847,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Philip-Trammell-and-Anton-Korinek_economic-growth-under-transformative-ai.txt · 1fKWzg_noloIDzDqE-5EqLaL71fdKzQiQ · 142 KB · txt · es done 2026-12-21 (18/18 batches, `Español/posts/Philip-Trammell-and-Anton-Korinek_economic-growth-under-transformative-ai.txt`)
 - [x] es · gpi / Tarsney-Epistemic-Challenge-to-Longtermism.txt · 1r9sXKCgkUAHY9HO_XAdKn4VnIjSd7cPa · 143 KB · txt · es done 2026-12-21 (18/18 batches, `Español/posts/gpi Tarsney-Epistemic-Challenge-to-Longtermism.txt`)
 - [x] es · gpi / gpi-research-agenda.txt · 1EE8YrkZeMUPszUTBOoYx3Z7biRvkvvrB · 144 KB · txt · es done 2026-12-21 (21/21 batches, `Español/posts/gpi-research-agenda.txt`)
-- [ ] es · gpi / Mehmood-Naseer-Chen-Training-effective-altruism.txt · 1aEg0no5nd9gT_SZkL-o6WQrTIFSvegzg · 145 KB · txt
+- [x] es · gpi / Mehmood-Naseer-Chen-Training-effective-altruism.txt · 1aEg0no5nd9gT_SZkL-o6WQrTIFSvegzg · 145 KB · txt · es done 2026-12-21 (23/23 batches, `Español/posts/Mehmood-Naseer-Chen-Training-effective-altruism.txt`)
 - [-] es · gpi / MacAskill_et_al_Evidentialist_Wager.txt · 1n5MpKkh2i23bqp98erTOU30lOvaa4JcD · 147 KB · txt · skipped 2026-12-21: letter-spaced text export (every letter separated by spaces) of the same paper, already translated as `Español/posts/Evidentialist_wager.txt`
-- [ ] es · gpi / Leopold-Aschenbrenner_Existential-risk-and-growth_.txt · 1PGaTXbAmV-PZ0AVobkTruj0nUeWT4a_8 · 147 KB · txt
+- [x] es · gpi / Leopold-Aschenbrenner_Existential-risk-and-growth_.txt · 1PGaTXbAmV-PZ0AVobkTruj0nUeWT4a_8 · 147 KB · txt · es done 2026-12-21 (17/17 batches, `Español/posts/Leopold-Aschenbrenner_Existential-risk-and-growth_.txt`)
 - [ ] es · gpi / Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt · 1TiqEKUz-3oVaPy4Tux7-hvLxL83cdUvA · 150 KB · txt
 - [ ] es · gpi / gpi-research-agenda-201902.txt · 13E6NYPnxuh-2IwaPaEmA8n_n2zoYsNVl · 151 KB · txt
 - [ ] es · gpi / Trammell-Dynamic-Public-Good-Provision-under-Time-Preference-Heterogeneity.txt · 1-F7YH8YeBbkgFcXZVcLlMz41csvGWihw · 159 KB · txt
