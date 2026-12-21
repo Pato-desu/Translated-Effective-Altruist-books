@@ -116,6 +116,10 @@ _LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z'’.-]*(?:[  ]+[A-Za-z][A-Za-z'’.-]
 
 
 _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+# named/numeric entities beyond the five XML ones (&eacute; left in a .txt output reaches the reader as is)
+_ENTITY = re.compile(r"&(?!(?:lt|gt|amp|quot|apos);)(?:[A-Za-z]+|#\d+|#x[0-9A-Fa-f]+);")
+# scripts that never belong in Spanish output (a Gemini slip once put Arabic words into a sentence)
+_FOREIGN_ES = re.compile(r"[\u0400-\u04ff\u0590-\u06ff\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
 
 
 def unspace(s: str) -> str:
@@ -179,6 +183,10 @@ def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Re
         # control characters the source lacks (a translator that mangled accents into \x10)
         if len(_CTRL.findall(t)) > len(_CTRL.findall(s)):
             res.errors.append(f"{uid}: control characters not in the source (mangled letters?)")
+        if len(_ENTITY.findall(t)) > len(_ENTITY.findall(s)):
+            res.errors.append(f"{uid}: HTML entities not in the source (write the characters themselves)")
+        if lang == "es" and len(_FOREIGN_ES.findall(t)) > len(_FOREIGN_ES.findall(s)):
+            res.errors.append(f"{uid}: characters of another script not in the source")
         ls, lt = _vlen(unspace(s), lang), _vlen(t, lang)
         if uid not in accept:  # accepted units (references, garbled source) do not count toward the batch ratio
             tot_src += ls

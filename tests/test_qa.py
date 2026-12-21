@@ -153,6 +153,13 @@ def test_control_characters_not_in_source_rejected():
     assert not has(errors("es", out_of("es")), "control characters")
 
 
+def test_entities_and_foreign_script_not_in_source_rejected():
+    assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " Qu&eacute; bien.")), "HTML entities")
+    assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " Aun كده.")), "another script")
+    assert not has(errors("es", out_of("es")), "HTML entities")
+    assert not has(errors("es", out_of("es")), "another script")
+
+
 def test_accept_ids_skips_english_check():
     ref = {"units": [{"id": "r1", "text": "MacAskill, W. (2015). Doing Good Better: How Effective Altruism Can Help You Make a Difference."}]}
     out = {"units": [{"id": "r1", "text": "MacAskill, W. (2015). Doing Good Better: How Effective Altruism Can Help You Make a Difference."}]}
