@@ -236,3 +236,9 @@ def test_letter_spaced_source_length():
     batch = {"units": [{"id": "s1", "text": src}]}
     out = {"s1": "El número total de personas que han vivido alguna vez, a lo largo de todo el pasado humano."}
     assert qa.check_batch(batch, out, "es").ok
+
+
+def test_mangled_accent_escapes_rejected():
+    assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " Un mill%%%n.")), "mangled letters")
+    assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " Un mill%00f3n.")), "mangled letters")
+    assert not has(errors("es", out_of("es")), "mangled letters")

@@ -2596,3 +2596,4 @@
 | **Evidentialist_wager** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Evidentialist_wager.txt) · [英语 TXT](English%2C%20Original/posts/Evidentialist_wager.txt) |
 | **Philip-Trammell-and-Anton-Korinek_economic-growth-under-transformative-ai** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Philip-Trammell-and-Anton-Korinek_economic-growth-under-transformative-ai.txt) · [英语 TXT](English%2C%20Original/posts/Philip-Trammell-and-Anton-Korinek_economic-growth-under-transformative-ai.txt) |
 | **gpi-research-agenda** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/gpi-research-agenda.txt) · [英语 TXT](English%2C%20Original/posts/gpi-research-agenda.txt) |
+| **gpi Tarsney-Epistemic-Challenge-to-Longtermism** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/gpi%20Tarsney-Epistemic-Challenge-to-Longtermism.txt) · [英语 TXT](English%2C%20Original/posts/gpi%20Tarsney-Epistemic-Challenge-to-Longtermism.txt) |
