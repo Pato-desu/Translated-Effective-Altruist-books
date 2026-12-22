@@ -1,0 +1,584 @@
+{
+ "units": [
+  {
+   "id": "c000u0121",
+   "text": "hS;S0;A;T;Gifor un largo periodo seguido de un corto periodo de prueba con recompensas del entorno R"
+  },
+  {
+   "id": "c000u0122",
+   "text": "proporcionadas. El objetivo es aprender un agente preentrenado que pueda adaptarse rápidamente a las tareas de prueba deﬁnidas"
+  },
+  {
+   "id": "c000u0123",
+   "text": "por recompensas para maximizar la suma de las recompensas futuras esperadas de manera zero-shot o few-shot."
+  },
+  {
+   "id": "c000u0124",
+   "text": "Esto también se conoce como el aprendizaje en dos fases en el preentrenamiento no supervisado de RL [20]. Los métodos"
+  },
+  {
+   "id": "c000u0125",
+   "text": "actuales de vanguardia maximizan la información mutua (I) entre la variable de condicionamiento de la política"
+  },
+  {
+   "id": "c000u0126",
+   "text": "(w) y el comportamiento inducido por la política en términos de visitación de estados (s)."
+  },
+  {
+   "id": "c000u0127",
+   "text": "maxI(s;w) = maxH(w)\u0000H(wjs);"
+  },
+  {
+   "id": "c000u0128",
+   "text": "donde w se muestrea de una distribución ﬁja en la práctica, como en DIAYN [17] y VISR [20]. El"
+  },
+  {
+   "id": "c000u0129",
+   "text": "objetivo puede simpliﬁcarse entonces como max\u0000H(wjs). Debido a que es intratable maximizar directamente"
+  },
+  {
+   "id": "c000u0130",
+   "text": "esta entropía condicional negativa, trabajos previos proponen maximizar el límite inferior variacional de la"
+  },
+  {
+   "id": "c000u0131",
+   "text": "entropía condicional negativa en su lugar [7]. El entrenamiento equivale entonces a aprender una posterior de la variable"
+  },
+  {
+   "id": "c000u0132",
+   "text": "de tarea condicionada a los estados q(wjs)."
+  },
+  {
+   "id": "c000u0133",
+   "text": "\u0000H(wjs)\u0015Es;w[logq(wjs)]:"
+  },
+  {
+   "id": "c000u0134",
+   "text": "A pesar de los resultados exitosos en el aprendizaje de comportamientos significativos a partir de interacciones sin recompensa [p. ej."
+  },
+  {
+   "id": "c000u0135",
+   "text": "41,18,26,17,20], estos métodos sufren de una exploración insuﬁciente porque no contienen ninguna"
+  },
+  {
+   "id": "c000u0136",
+   "text": "exploración explícita."
+  },
+  {
+   "id": "c000u0137",
+   "text": "Otra categoría considera la dirección alternativa de maximizar la información mutua [12]."
+  },
+  {
+   "id": "c000u0138",
+   "text": "maxI(s;w) = maxH(s)\u0000H(sjw):"
+  },
+  {
+   "id": "c000u0139",
+   "text": "Esta cantidad intratable puede ser acotada inferiormente de manera similar mediante una aproximación variacional [7]."
+  },
+  {
+   "id": "c000u0140",
+   "text": "I(s;w)\u0015Es;w[q\u0012(sjw)]\u0000Es[logp(s)];"
+  },
+  {
+   "id": "c000u0141",
+   "text": "donde Es[logp(s)] puede aproximarse entonces mediante una posterior del estado dada la variable de tarea"
+  },
+  {
+   "id": "c000u0142",
+   "text": "Es[logp(s)]\u0019Es;w[logq(sjw)]. A pesar de sus éxitos, esta categoría de métodos no explora"
+  },
+  {
+   "id": "c000u0143",
+   "text": "lo suﬁciente, ya que el agente recibe mayores recompensas por visitar estados conocidos que por descubrir"
+  },
+  {
+   "id": "c000u0144",
+   "text": "otros nuevos, como lo demuestran teórica y empíricamente Campos et al. [12]. Además, solo se ha demostrado"
+  },
+  {
+   "id": "c000u0145",
+   "text": "que funcionan a partir de representaciones de estado explícitas y sigue sin estar claro cómo modificarlos para"
+  },
+  {
+   "id": "c000u0146",
+   "text": "aprendizaje a partir de píxeles."
+  },
+  {
+   "id": "c000u0147",
+   "text": "En la siguiente sección, presentamos un nuevo método de preentrenamiento no paramétrico no supervisado para RL"
+  },
+  {
+   "id": "c000u0148",
+   "text": "que aborda estos problemas y supera al estado del arte previo en desafiantes dominios visuales de"
+  },
+  {
+   "id": "c000u0149",
+   "text": "puntos de referencia de RL."
+  },
+  {
+   "id": "c000u0150",
+   "text": "3 Preentrenamiento activo no supervisado para RL"
+  },
+  {
+   "id": "c000u0151",
+   "text": "Queremos incentivar al agente con una recompensa rt para maximizar la entropía en un espacio de representación"
+  },
+  {
+   "id": "c000u0152",
+   "text": "abstracto. El trabajo previo sobre la maximización de la entropía se basa en la estimación de la densidad de estados, lo cual es desafiante"
+  },
+  {
+   "id": "c000u0153",
+   "text": "y no trivial; en su lugar, adoptamos un enfoque de dos pasos. Primero, aprendemos un mapeo f\u0012:RnS!RnZ"
+  },
+  {
+   "id": "c000u0154",
+   "text": "que mapea el espacio de estados a un espacio de representación abstracto primero. Luego, proponemos un enfoque"
+  },
+  {
+   "id": "c000u0155",
+   "text": "no paramétrico basado en partículas para maximizar la entropía mediante el despliegue de algoritmos de RL de última generación."
+  },
+  {
+   "id": "c000u0156",
+   "text": "Presentamos cómo maximizar la entropía mediante una aproximación basada en partículas en la Sección 3.1, y describimos"
+  },
+  {
+   "id": "c000u0157",
+   "text": "cómo aprender la representación a partir de estados en la Sección 3.2"
+  },
+  {
+   "id": "c000u0158",
+   "text": "3.1 Maximización de la entropía basada en partículas"
+  },
+  {
+   "id": "c000u0159",
+   "text": "Nuestro objetivo de maximización de la entropía se basa en el estimador de entropía no paramétrico basado en partículas"
+  },
+  {
+   "id": "c000u0160",
+   "text": "propuesto por Singh et al. [55] y Beirlant [8] y ha sido ampliamente estudiado en estadística [28]."
+  },
+  {
+   "id": "c000u0161",
+   "text": "Su idea clave es medir la dispersión de la distribución considerando la distancia entre cada"
+  },
+  {
+   "id": "c000u0162",
+   "text": "punto de datos muestreado y sus k vecinos más cercanos. Concretamente, asumiendo que tenemos un número de n puntos de datos"
+  },
+  {
+   "id": "c000u0163",
+   "text": "fzign"
+  },
+  {
+   "id": "c000u0164",
+   "text": "i=1 de alguna distribución desconocida, la aproximación basada en partículas puede escribirse como"
+  },
+  {
+   "id": "c000u0165",
+   "text": "Hparticle (z) =\u00001"
+  },
+  {
+   "id": "c000u0166",
+   "text": "nnX"
+  },
+  {
+   "id": "c000u0167",
+   "text": "i=1logk"
+  },
+  {
+   "id": "c000u0168",
+   "text": "nvk"
+  },
+  {
+   "id": "c000u0169",
+   "text": "i+b(k)/nX"
+  },
+  {
+   "id": "c000u0170",
+   "text": "i=1log vk"
+  },
+  {
+   "id": "c000u0171",
+   "text": "i; (1)"
+  },
+  {
+   "id": "c000u0172",
+   "text": "donde b(k) es un término de corrección de sesgo que solo depende del hiperparámetro k, y vk"
+  },
+  {
+   "id": "c000u0173",
+   "text": "i es el volumen"
+  },
+  {
+   "id": "c000u0174",
+   "text": "de la hiperesfera de radio kzi\u0000z(k)"
+  },
+  {
+   "id": "c000u0175",
+   "text": "ik entre zi y su k-ésimo vecino más cercano z(k)"
+  },
+  {
+   "id": "c000u0176",
+   "text": "i.k\u0001k es la"
+  },
+  {
+   "id": "c000u0177",
+   "text": "distancia euclidiana."
+  },
+  {
+   "id": "c000u0178",
+   "text": "vk"
+  },
+  {
+   "id": "c000u0179",
+   "text": "i=kzi\u0000z(k)"
+  },
+  {
+   "id": "c000u0180",
+   "text": "iknZ\u0001\u0019nZ=2"
+  },
+  {
+   "id": "c000u0181",
+   "text": "\u0000 (nZ=2 + 1); (2)"
+  },
+  {
+   "id": "c000u0182",
+   "text": "CodificadorMaximización de entropía basada en partículasobservacionesProyeccionesrepresentaciónRecompensa esperadaNormalizaciónPérdida contrastiva"
+  },
+  {
+   "id": "c000u0183",
+   "text": "representaciónrepresentaciónRepresentaciones de minilotes"
+  },
+  {
+   "id": "c000u0184",
+   "text": "K-vecinos más cercanosdistanciaRecompensaFigura 2: Diagrama del método propuesto APT. A la izquierda se muestra el objetivo de APT, que es maximizar"
+  },
+  {
+   "id": "c000u0185",
+   "text": "la recompensa esperada y minimizar la pérdida contrastiva. La pérdida contrastiva aprende una representación abstracta"
+  },
+  {
+   "id": "c000u0186",
+   "text": "a partir de las observaciones inducidas por la política. Proponemos una recompensa basada en la maximización de entropía por partículas"
+  },
+  {
+   "id": "c000u0187",
+   "text": "tal que podemos desplegar métodos de RL de vanguardia para maximizar la entropía en un espacio de abstracción del"
+  },
+  {
+   "id": "c000u0188",
+   "text": "inducido por la política. A la derecha se muestra la idea de nuestra entropía basada en partículas, que mide la distancia"
+  },
+  {
+   "id": "c000u0189",
+   "text": "entre cada punto de datos y sus k vecinos más cercanos basados en los k vecinos más cercanos."
+  },
+  {
+   "id": "c000u0190",
+   "text": "donde \u0000 es la función gamma. Intuitivamente, vk"
+  },
+  {
+   "id": "c000u0191",
+   "text": "i refleja la dispersión alrededor de cada partícula y la ecua-"
+  },
+  {
+   "id": "c000u0192",
+   "text": "ción (1) es proporcional al promedio de los volúmenes alrededor de cada partícula."
+  },
+  {
+   "id": "c000u0193",
+   "text": "Al sustituir la ecuación (2) en la ecuación (1), podemos simplificar la estimación de entropía basada en partículas"
+  },
+  {
+   "id": "c000u0194",
+   "text": "como una suma del logaritmo de la distancia entre cada partícula y su k-ésimo vecino más cercano."
+  },
+  {
+   "id": "c000u0195",
+   "text": "Hpartícula (z)/nX"
+  },
+  {
+   "id": "c000u0196",
+   "text": "i=1logkzi\u0000z(k)"
+  },
+  {
+   "id": "c000u0197",
+   "text": "iknZ: (3)"
+  },
+  {
+   "id": "c000u0198",
+   "text": "En lugar de utilizar la ecuación (3) como estimación de la entropía, encontramos que promediar la distancia sobre todos los k"
+  },
+  {
+   "id": "c000u0199",
+   "text": "vecinos más cercanos conduce a un resultado más robusto y estable, lo que nos permite obtener nuestra estimación de la entropía."
+  },
+  {
+   "id": "c000u0200",
+   "text": "Hparticle (z):=nX"
+  },
+  {
+   "id": "c000u0201",
+   "text": "i=1log0"
+  },
+  {
+   "id": "c000u0202",
+   "text": "B@c+1"
+  },
+  {
+   "id": "c000u0203",
+   "text": "kX"
+  },
+  {
+   "id": "c000u0204",
+   "text": "z(j)"
+  },
+  {
+   "id": "c000u0205",
+   "text": "i2Nk(zi)kzi\u0000z(j)"
+  },
+  {
+   "id": "c000u0206",
+   "text": "iknZ1"
+  },
+  {
+   "id": "c000u0207",
+   "text": "CA; (4)"
+  },
+  {
+   "id": "c000u0208",
+   "text": "donde Nk(\u0001)denota los k vecinos más cercanos alrededor de una partícula, c es una constante para la estabilidad numérica"
+  },
+  {
+   "id": "c000u0209",
+   "text": "(fijada en 1 en todos nuestros experimentos)."
+  },
+  {
+   "id": "c000u0210",
+   "text": "Podemos ver la entropía basada en partículas en la ecuación (4) como una recompensa esperada con la función de recompensa"
+  },
+  {
+   "id": "c000u0211",
+   "text": "siendo r(zi) = log\u0010"
+  },
+  {
+   "id": "c000u0212",
+   "text": "c+1"
+  },
+  {
+   "id": "c000u0213",
+   "text": "kP"
+  },
+  {
+   "id": "c000u0214",
+   "text": "z(j)"
+  },
+  {
+   "id": "c000u0215",
+   "text": "i2Nk(zi)kzi\u0000z(j)"
+  },
+  {
+   "id": "c000u0216",
+   "text": "iknZ\u0011"
+  },
+  {
+   "id": "c000u0217",
+   "text": "para cada partícula zi. Esto hace posible"
+  },
+  {
+   "id": "c000u0218",
+   "text": "implementar algoritmos de RL para maximizar la entropía, concretamente, para un lote de transiciones f(s;a;s0)g muestreadas"
+  },
+  {
+   "id": "c000u0219",
+   "text": "del búfer de repetición. Consideramos la representación de cada s0 como una partícula en el espacio"
+  },
+  {
+   "id": "c000u0220",
+   "text": "de representación y la función de recompensa para cada transición viene dada por"
+  },
+  {
+   "id": "c000u0221",
+   "text": "r(s;a;s0) = log0"
+  },
+  {
+   "id": "c000u0222",
+   "text": "@c+1"
+  },
+  {
+   "id": "c000u0223",
+   "text": "kX"
+  },
+  {
+   "id": "c000u0224",
+   "text": "z(j)2Nk(z=f\u0012(s))kf\u0012(s)\u0000z(j)knZ1"
+  },
+  {
+   "id": "c000u0225",
+   "text": "A (5)"
+  },
+  {
+   "id": "c000u0226",
+   "text": "Para mantener las recompensas en una escala consistente, normalizamos la recompensa intrínseca dividiéndola por"
+  },
+  {
+   "id": "c000u0227",
+   "text": "una estimación continua de la media de la recompensa intrínseca. Véase la Figura 2 para una ilustración de la formulación."
+  },
+  {
+   "id": "c000u0228",
+   "text": "3.2 Aprendizaje de representaciones contrastivas"
+  },
+  {
+   "id": "c000u0229",
+   "text": "Nuestra maximización de la entropía antes mencionada es modular respecto al método de aprendizaje de representaciones que"
+  },
+  {
+   "id": "c000u0230",
+   "text": "decidamos utilizar; la parte de aprendizaje de representaciones puede intercambiarse por otros métodos si fuera necesario."
+  },
+  {
+   "id": "c000u0231",
+   "text": "Sin embargo, para que la maximización de la entropía funcione, la representación debe contener una representación comprimida"
+  },
+  {
+   "id": "c000u0232",
+   "text": "del estado. Trabajos recientes, CURL [ 35], ATC [ 56] y SPR [ 52], demuestran que el aprendizaje contrastivo"
+  },
+  {
+   "id": "c000u0233",
+   "text": "(con aumento de datos) ayuda a aprender representaciones significativas en RL. Elegimos el aprendizaje de representaciones"
+  },
+  {
+   "id": "c000u0234",
+   "text": "contrastivas ya que distingue al máximo una observación st1 de otras observaciones alternativas"
+  },
+  {
+   "id": "c000u0235",
+   "text": "st2 segón cierta métrica de distancia en el espacio de representación, lo cual hipotetizamos que es óptimo para aprender"
+  },
+  {
+   "id": "c000u0236",
+   "text": "representaciones significativas para nuestra maximización de la entropía basada en los vecinos más cercanos. Nuestro aprendizaje"
+  },
+  {
+   "id": "c000u0237",
+   "text": "contrastivo se basa en la pérdida contrastiva de SimCLR [ 14], elegida por su simplicidad. También utilizamos"
+  },
+  {
+   "id": "c000u0238",
+   "text": "el mismo conjunto de aumentos de imagen que en DrQ [ 33], que consiste en pequeños desplazamientos aleatorios y variaciones"
+  },
+  {
+   "id": "c000u0239",
+   "text": "de color. Concretamente, muestreamos aleatoriamente un lote de estados (imágenes) del búfer de reproducción fsign"
+  },
+  {
+   "id": "c000u0240",
+   "text": "i=1. Para"
+  },
+  {
+   "id": "c000u0241",
+   "text": "cada estado si, aplicamos un aumento de datos aleatorio y obtenemos dos vistas aumentadas aleatoriamente del"
+  },
+  {
+   "id": "c000u0242",
+   "text": "mismo estado, denotadas como clave sk"
+  },
+  {
+   "id": "c000u0243",
+   "text": "i=aug(si) y consulta sv"
+  },
+  {
+   "id": "c000u0244",
+   "text": "i=aug(si). Las observaciones aumentadas son"
+  },
+  {
+   "id": "c000u0245",
+   "text": "codificadas en un espacio latente pequeño utilizando el codificador z=f\u0012(\u0001) seguido de una proyección determinista"
+  },
+  {
+   "id": "c000u0246",
+   "text": "h\u0012(\u0001)donde se aplica una perdida contrastiva. El objetivo del aprendizaje contrastivo es asegurar que, despues del"
+  },
+  {
+   "id": "c000u0247",
+   "text": "codificador y la proyeccicn, sk"
+  },
+  {
+   "id": "c000u0248",
+   "text": "i este relativamente mas cerca de sv"
+  },
+  {
+   "id": "c000u0249",
+   "text": "i que cualquiera de los puntos de datos fsk"
+  },
+  {
+   "id": "c000u0250",
+   "text": "j;sv"
+  },
+  {
+   "id": "c000u0251",
+   "text": "jgn"
+  },
+  {
+   "id": "c000u0252",
+   "text": "j=1;j6=i."
+  },
+  {
+   "id": "c000u0253",
+   "text": "min"
+  },
+  {
+   "id": "c000u0254",
+   "text": "2nnX"
+  },
+  {
+   "id": "c000u0255",
+   "text": "i=1\""
+  },
+  {
+   "id": "c000u0256",
+   "text": "logexp(h\u0012(f\u0012(sk"
+  },
+  {
+   "id": "c000u0257",
+   "text": "i))Th\u0012(f\u0012(sv"
+  },
+  {
+   "id": "c000u0258",
+   "text": "i)))Pn"
+  },
+  {
+   "id": "c000u0259",
+   "text": "i=1I[j6=i](exp(h\u0012(f\u0012(sk"
+  },
+  {
+   "id": "c000u0260",
+   "text": "i))Th\u0012(f\u0012(sk"
+  },
+  {
+   "id": "c000u0261",
+   "text": "j))) + exp(h\u0012(f\u0012(sk"
+  },
+  {
+   "id": "c000u0262",
+   "text": "i))Th\u0012(f\u0012(sv"
+  },
+  {
+   "id": "c000u0263",
+   "text": "j))))#"
+  },
+  {
+   "id": "c000u0264",
+   "text": "Siguiendo a DrQ, el codificador de representacicn f\u0012(\u0001) se implementa mediante la red residual"
+  },
+  {
+   "id": "c000u0265",
+   "text": "convolucional seguida de una capa totalmente conectada, una LayerNorm y una no linealidad Tanh. Disminuimos"
+  }
+ ]
+}

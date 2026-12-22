@@ -1,0 +1,408 @@
+{
+ "book": "2205-10816",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 3,
+ "units": [
+  {
+   "id": "c000u0191",
+   "text": "the environment [ 36,75], which is often the case when the states are based on images. Image-based"
+  },
+  {
+   "id": "c000u0192",
+   "text": "inputs also pose the challenge of learning the right invariances for the agent to generalize from"
+  },
+  {
+   "id": "c000u0193",
+   "text": "training to testing environments with different conﬁgurations (e.g., maze layouts and environment"
+  },
+  {
+   "id": "c000u0194",
+   "text": "stochasticity)."
+  },
+  {
+   "id": "c000u0195",
+   "text": "4 Procedure cloning"
+  },
+  {
+   "id": "c000u0196",
+   "text": "In this section, we ﬁrst observe that in many imitation learning situations, expert demonstrations"
+  },
+  {
+   "id": "c000u0197",
+   "text": "can provide much richer insight into the desirable behavior than just the ﬁnal optimal action. We"
+  },
+  {
+   "id": "c000u0198",
+   "text": "formulate learning under these situations as chain of thought imitation , where an agent can learn from"
+  },
+  {
+   "id": "c000u0199",
+   "text": "not just the optimal action but the “thought process” an expert goes through before arriving at the"
+  },
+  {
+   "id": "c000u0200",
+   "text": "ﬁnal decision. We then formalize such thought process as procedures , and propose procedure cloning"
+  },
+  {
+   "id": "c000u0201",
+   "text": "for learning such thought process through supervised sequence prediction."
+  },
+  {
+   "id": "c000u0202",
+   "text": "4.1 Chain of thought imitation"
+  },
+  {
+   "id": "c000u0203",
+   "text": "Depending on the form of the expert policy \u0019\u0003used to generate the training data D\u0003, an agent"
+  },
+  {
+   "id": "c000u0204",
+   "text": "potentially has access to a rich set of information about a task which can facilitate learning. For"
+  },
+  {
+   "id": "c000u0205",
+   "text": "instance, when \u0019\u0003is some scripting policy following a ﬁxed set of rules [ 76], the rules (e.g., “if"
+  },
+  {
+   "id": "c000u0206",
+   "text": "close to enemy then ﬁre”) reveal causal information between ﬁring and the enemy disappearing. In"
+  },
+  {
+   "id": "c000u0207",
+   "text": "2\u0001(X)denotes the simplex over a set X."
+  },
+  {
+   "id": "c000u0208",
+   "text": "ax0sasaxsaAuxiliary BCProcedure cloningVanilla BCxLsAutoregressiveConditional independencex0xL……Figure 2: Graphical models of vanilla BC, auxiliary BC, and procedure cloning with autoregressive"
+  },
+  {
+   "id": "c000u0209",
+   "text": "and conditionally independent factorization. Node srepresents an input MDP state, arepresents an"
+  },
+  {
+   "id": "c000u0210",
+   "text": "expert action, and xrepresents the sequence of procedure observations (x0;:::;xL)."
+  },
+  {
+   "id": "c000u0211",
+   "text": "other settings when \u0019\u0003is a search algorithm, the induced search tree exposes the path for ﬁnding the"
+  },
+  {
+   "id": "c000u0212",
+   "text": "optimal action. When \u0019\u0003is a multi-step hand-coded algorithm, the breakdown of the steps (e.g., “ﬁrst"
+  },
+  {
+   "id": "c000u0213",
+   "text": "move to objects then sweep”) reveals important ordering information about the task. Even in the case"
+  },
+  {
+   "id": "c000u0214",
+   "text": "where\u0019\u0003is a human demonstrator, we can ask the human to explain the thought process that led to"
+  },
+  {
+   "id": "c000u0215",
+   "text": "their decision. We refer to learning from the procedures (e.g., planning, search, multi-step algorithm)"
+  },
+  {
+   "id": "c000u0216",
+   "text": "that generated the ﬁnal action as chain of thought imitation ."
+  },
+  {
+   "id": "c000u0217",
+   "text": "4.2 Procedures and procedure observations"
+  },
+  {
+   "id": "c000u0218",
+   "text": "To formulate chain of thought imitation as a learning problem, we deﬁne a procedure \u0005:S!\u0001(A)"
+  },
+  {
+   "id": "c000u0219",
+   "text": "as a sequence of computations (\u00050;\u00051;:::;\u0005L;\u0005L+1)that ﬁrst transform an input state s2Sinto"
+  },
+  {
+   "id": "c000u0220",
+   "text": "some computation state (e.g., a variable value) using \u00050:S!Rd, followed by repeatedly applying"
+  },
+  {
+   "id": "c000u0221",
+   "text": "each subprocedure, \u0005`:Rd!Rd;8`2[1;L], to the computation state before mapping the last"
+  },
+  {
+   "id": "c000u0222",
+   "text": "computation state back to the MDP action space using \u0005L+1:Rd!\u0001(A), in a sequential order. A"
+  },
+  {
+   "id": "c000u0223",
+   "text": "procedure can be broken down to subprocedures at any user-deﬁned granularity (e.g., a function or"
+  },
+  {
+   "id": "c000u0224",
+   "text": "a for loop), depending on how frequently the computation state is retrieved for procedure learning."
+  },
+  {
+   "id": "c000u0225",
+   "text": "Each pair of training data, (s;a)\u0018D\u0003, is acquired through executing such a procedure, i.e., \u0019\u0003=\u0005."
+  },
+  {
+   "id": "c000u0226",
+   "text": "We deﬁne procedure observations as the sequence of computation states captured from a procedure:"
+  },
+  {
+   "id": "c000u0227",
+   "text": "x= (x0;:::xL)2R(L+1)\u0002dwherex0= \u0005 0(s)andx`= \u0005`\u000e\u0005l\u00001\u000e:::\u000e\u00051\u000e\u00050(s);8`2[1;L]."
+  },
+  {
+   "id": "c000u0228",
+   "text": "The training data with procedure observations is denoted as D\u0005=f(s(i);x(i);a(i))gn"
+  },
+  {
+   "id": "c000u0229",
+   "text": "i=1. Note that"
+  },
+  {
+   "id": "c000u0230",
+   "text": "we do not assume any procedure or procedure observation is available at test time, hence we still"
+  },
+  {
+   "id": "c000u0231",
+   "text": "need to learn a policy \u0019that only takes sas input."
+  },
+  {
+   "id": "c000u0232",
+   "text": "4.3 Procedure cloning"
+  },
+  {
+   "id": "c000u0233",
+   "text": "With the procedure observations deﬁned above, we are now ready for learning procedures through"
+  },
+  {
+   "id": "c000u0234",
+   "text": "procedure cloning (PC). We model a PC policy by estimating the joint distribution of the procedure"
+  },
+  {
+   "id": "c000u0235",
+   "text": "observations and the ﬁnal action conditioned on the input state p(a;xjs), which we can factorize"
+  },
+  {
+   "id": "c000u0236",
+   "text": "autoregressively as:"
+  },
+  {
+   "id": "c000u0237",
+   "text": "p(a;xjs) =p(ajx;s)\u0001\u0005L"
+  },
+  {
+   "id": "c000u0238",
+   "text": "l=1p(x`jx&lt;`;s)\u0001p(x0js): (2)"
+  },
+  {
+   "id": "c000u0239",
+   "text": "Under this factorization, estimating p(a;xjs)reduces to estimating each conditional factor, which can"
+  },
+  {
+   "id": "c000u0240",
+   "text": "be parametrized using a transformer model [ 11]. The autoregressive factorization is highly ﬂexible,"
+  },
+  {
+   "id": "c000u0241",
+   "text": "but if the amount of expert demonstrations is small, and each procedure observation x`only depends"
+  },
+  {
+   "id": "c000u0242",
+   "text": "on the previous procedure observation x`\u00001(i.e., the computation states are fully observed), and the"
+  },
+  {
+   "id": "c000u0243",
+   "text": "ﬁnal action only depends on the last computation state, a conditionally independent factorization can"
+  },
+  {
+   "id": "c000u0244",
+   "text": "be more desirable:"
+  },
+  {
+   "id": "c000u0245",
+   "text": "p(a;xjs) =p(ajxL)\u0001\u0005L"
+  },
+  {
+   "id": "c000u0246",
+   "text": "l=1p(x`jx`\u00001)\u0001p(x0js): (3)"
+  },
+  {
+   "id": "c000u0247",
+   "text": "The graphical models of the two factorizations of PC policies are shown in Figure 2. To learn a PC"
+  },
+  {
+   "id": "c000u0248",
+   "text": "policy, we maximize the empirical likelihood of the joint distribution in Equation 2 on given samples"
+  },
+  {
+   "id": "c000u0249",
+   "text": "D\u0005=f(s(i);x(i);a(i))gn"
+  },
+  {
+   "id": "c000u0250",
+   "text": "i=1:"
+  },
+  {
+   "id": "c000u0251",
+   "text": "min"
+  },
+  {
+   "id": "c000u0252",
+   "text": ";\u0012; JPC(\u001e;\u0012; ) =^E(s;x;a)\u0018D\u0005[\u0000logp(a;xjs)] (4)"
+  },
+  {
+   "id": "c000u0253",
+   "text": "=^E(s;x;a)\u0018D\u0005\""
+  },
+  {
+   "id": "c000u0254",
+   "text": "\u0000logq (ajx;s)\u0000LX"
+  },
+  {
+   "id": "c000u0255",
+   "text": "`=1logp\u0012(x`jx&lt;`;s)\u0000logp\u001e(x0js)#"
+  },
+  {
+   "id": "c000u0256",
+   "text": "Action = RState URURRRURRRRURRRRURRRRRRRURx0=Π0(s)Π1Π2Π3Π4Π5Π6Π7x1x2x3x4x5x6BFS procedure executionRun BFS expand (keep track of actions to each cell).Run BFS backtrack."
+  },
+  {
+   "id": "c000u0257",
+   "text": "DatasetsState XAction = R"
+  },
+  {
+   "id": "c000u0258",
+   "text": "Procedure cloningpθ(x1|x0)pθ(x2|x1)qψ(a|x6)pϕ(x0|s)pθ(x3|x2)pθ(x4|x3)pθ(x5|x4)pθ(x6|x5)⋅⋅⋅⋅⋅⋅⋅πPC=Figure 3: In a discrete maze, the expert employs BFS by ﬁrst expanding a search perimeter until"
+  },
+  {
+   "id": "c000u0259",
+   "text": "it encounters the goal cell, at which point it backtracks to ﬁnd the optimal action at the starting"
+  },
+  {
+   "id": "c000u0260",
+   "text": "state (cells in light blue are visited and dark blue are backtracked). We encode this algorithm as a"
+  },
+  {
+   "id": "c000u0261",
+   "text": "sequence of procedure observations (x0;:::;x 6)of the intermediate computation states, with each"
+  },
+  {
+   "id": "c000u0262",
+   "text": "xirepresented by a 2D array and each cell of the array containing BFS-relevant information (i.e.,"
+  },
+  {
+   "id": "c000u0263",
+   "text": "whether this cell is being expanded or backtracked and the action recorded when expanding to this"
+  },
+  {
+   "id": "c000u0264",
+   "text": "cell). Procedure cloning is trained to predict the entire sequence of computations from input state to"
+  },
+  {
+   "id": "c000u0265",
+   "text": "output action using a sequential model p(ajxL)\u0001\u0005L"
+  },
+  {
+   "id": "c000u0266",
+   "text": "l=1p(x`jx`\u00001)\u0001p(x0js)."
+  },
+  {
+   "id": "c000u0267",
+   "text": "Connection to BC with auxiliary tasks. The PC objective in Equation 5 can be reduced to the"
+  },
+  {
+   "id": "c000u0268",
+   "text": "vanilla BC objective in Equation 1 by discarding the second and third term inside the expectation"
+  },
+  {
+   "id": "c000u0269",
+   "text": "of Equation 5 and setting q (ajx;s) =\u0019(ajs). We note that several previous works [ 51,50,2,"
+  },
+  {
+   "id": "c000u0270",
+   "text": "52,55,56] have used procedure information as auxiliary tasks to BC, which may be interpreted as"
+  },
+  {
+   "id": "c000u0271",
+   "text": "learningp(a;xjs)under the assumption that aandxare independent conditioned on s:p(a;xjs) ="
+  },
+  {
+   "id": "c000u0272",
+   "text": "\u0019(ajs)\u0001p(xjs). Procedure cloning instead focuses on situations where such a conditional independence"
+  },
+  {
+   "id": "c000u0273",
+   "text": "assumption does not hold (i.e., ais directly computed by the procedure represented by x), and in"
+  },
+  {
+   "id": "c000u0274",
+   "text": "these situations, as we will show in our experiments, treating the procedure information as a precursor"
+  },
+  {
+   "id": "c000u0275",
+   "text": "toacan perform better than using it as an auxiliary task. The graphical models of vanilla BC and BC"
+  },
+  {
+   "id": "c000u0276",
+   "text": "with auxiliary task objective are shown in Figure 2."
+  },
+  {
+   "id": "c000u0277",
+   "text": "5 Proof of concept: Synthetic maze navigation"
+  },
+  {
+   "id": "c000u0278",
+   "text": "In this section, we study a tabular maze navigation task with synthetically generated maze layouts (see"
+  },
+  {
+   "id": "c000u0279",
+   "text": "Figure 3). We describe the task setup, followed by how to extract procedure data from a breadth-ﬁrst"
+  },
+  {
+   "id": "c000u0280",
+   "text": "search (BFS) path planning algorithm to train a procedure cloning agent, and empirically show that"
+  },
+  {
+   "id": "c000u0281",
+   "text": "procedure cloning indeed generalizes much better to unseen maze layouts than other BC baselines."
+  },
+  {
+   "id": "c000u0282",
+   "text": "While this proof of concept illustration might seem domain-speciﬁc to BFS in mazes, we will see in"
+  },
+  {
+   "id": "c000u0283",
+   "text": "Section 6.3 that procedure cloning can be applied to many types of search or multi-step algorithms."
+  },
+  {
+   "id": "c000u0284",
+   "text": "Task description and evaluation protocol. We use a gridworld maze environment in which an"
+  },
+  {
+   "id": "c000u0285",
+   "text": "agent seeks to navigate to a goal location in a maze from a random starting location using 4 discrete"
+  },
+  {
+   "id": "c000u0286",
+   "text": "actions including up ( U), down ( D), left ( L), and right ( R). The input to the agent is a multi-channel"
+  },
+  {
+   "id": "c000u0287",
+   "text": "“image” with the maze wall, goal location, and agent location encoded in separate channels. The"
+  },
+  {
+   "id": "c000u0288",
+   "text": "maze layout is algorithmically generated with random internal walls that form a tunnel-shaped map"
+  },
+  {
+   "id": "c000u0289",
+   "text": "(see example maze in Figure 4 and details in Appendix A.1). We generate a set of mazes S0\u001aS"
+  },
+  {
+   "id": "c000u0290",
+   "text": "and splitS0into disjoint training Strain"
+  }
+ ]
+}

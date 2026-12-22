@@ -1,0 +1,388 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Imitación de cadena de pensamiento con clonación de procedimientos"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Mengjiao Yang"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Google Brain, UC Berkeley"
+  },
+  {
+   "id": "c000u0004",
+   "text": "sherryy@google.comDale Schuurmans"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Google Brain, Universidad de Alberta"
+  },
+  {
+   "id": "c000u0006",
+   "text": "schuurmans@google.com"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Pieter Abbeel"
+  },
+  {
+   "id": "c000u0008",
+   "text": "UC Berkeley"
+  },
+  {
+   "id": "c000u0009",
+   "text": "pabbeel@cs.berkeley.eduOﬁr Nachum"
+  },
+  {
+   "id": "c000u0010",
+   "text": "Google Brain"
+  },
+  {
+   "id": "c000u0011",
+   "text": "ofirnachum@google.com"
+  },
+  {
+   "id": "c000u0012",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0013",
+   "text": "El aprendizaje por imitación tiene como objetivo extraer políticas de alto rendimiento de las demon-"
+  },
+  {
+   "id": "c000u0014",
+   "text": "straciones registradas del comportamiento de un experto. Es común plantear el aprendizaje por imitación como un problema de"
+  },
+  {
+   "id": "c000u0015",
+   "text": "aprendizaje supervisado en el que se ajusta un aproximador de funciones al mapeo de entrada-salida"
+  },
+  {
+   "id": "c000u0016",
+   "text": "exhibido por las demostraciones registradas (observaciones de entrada a acciones de salida)."
+  },
+  {
+   "id": "c000u0017",
+   "text": "Si bien el planteamiento del aprendizaje por imitación como un problema de aprendizaje supervisado de entrada-salida"
+  },
+  {
+   "id": "c000u0018",
+   "text": "permite su aplicabilidad en una amplia variedad de entornos, también es una"
+  },
+  {
+   "id": "c000u0019",
+   "text": "visión excesivamente simplista del problema en situaciones donde las demostraciones de los expertos"
+  },
+  {
+   "id": "c000u0020",
+   "text": "proporcionan una visión mucho más rica del comportamiento del experto. Por ejemplo, aplicaciones como"
+  },
+  {
+   "id": "c000u0021",
+   "text": "la navegación de rutas, la manipulación robótica y los juegos de estrategia adquieren demostraciones de expertos"
+  },
+  {
+   "id": "c000u0022",
+   "text": "mediante planificación, búsqueda o algún otro algoritmo de varios pasos, revelando no solo la"
+  },
+  {
+   "id": "c000u0023",
+   "text": "acción de salida que se debe imitar, sino también el procedimiento sobre cómo determinar esta acción."
+  },
+  {
+   "id": "c000u0024",
+   "text": "Si bien estos cálculos intermedios pueden utilizar herramientas no disponibles para el agente"
+  },
+  {
+   "id": "c000u0025",
+   "text": "durante la inferencia (por ejemplo, simuladores de entorno), son, no obstante, informativos"
+  },
+  {
+   "id": "c000u0026",
+   "text": "como una forma de explicar el mapeo de estados a acciones de un experto. Para aprovechar adecuadamente"
+  },
+  {
+   "id": "c000u0027",
+   "text": "la información del procedimiento del experto sin depender de las herramientas privilegiadas que el experto"
+  },
+  {
+   "id": "c000u0028",
+   "text": "pueda haber utilizado para realizar el procedimiento, proponemos la clonación de procedimientos, que"
+  },
+  {
+   "id": "c000u0029",
+   "text": "aplica la predicción de secuencias supervisada para imitar la serie de cálculos del experto."
+  },
+  {
+   "id": "c000u0030",
+   "text": "De esta manera, la clonación de procedimientos aprende no solo qué hacer (es decir, la acción de salida),"
+  },
+  {
+   "id": "c000u0031",
+   "text": "sino cómo y por qué hacerlo (es decir, el procedimiento). A través de un análisis empírico en"
+  },
+  {
+   "id": "c000u0032",
+   "text": "entornos de navegación, manipulación robótica simulada y juegos,"
+  },
+  {
+   "id": "c000u0033",
+   "text": "mostramos que imitar los cálculos intermedios del comportamiento de un experto permite"
+  },
+  {
+   "id": "c000u0034",
+   "text": "a la clonación de procedimientos aprender políticas que exhiben una generalización significativa a"
+  },
+  {
+   "id": "c000u0035",
+   "text": "configuraciones de entorno no vistas, incluidas aquellas configuraciones para las cuales ejecutar el"
+  },
+  {
+   "id": "c000u0036",
+   "text": "procedimiento del experto directamente es inviable.1"
+  },
+  {
+   "id": "c000u0037",
+   "text": "1 Introducción"
+  },
+  {
+   "id": "c000u0038",
+   "text": "La idea de aprender por imitación en agentes autónomos se parece mucho a cómo los humanos (especialmente"
+  },
+  {
+   "id": "c000u0039",
+   "text": "los niños) aprenden en la vida real: observando y imitando cómo alguien más realiza una determinada tarea [1]."
+  },
+  {
+   "id": "c000u0040",
+   "text": "Si bien los humanos son capaces de generalizar extremadamente bien a partir de un pequeño número de demostraciones, los agentes autónomos"
+  },
+  {
+   "id": "c000u0041",
+   "text": "aprendidos por imitación de hoy en día a menudo tienen dificultades en situaciones que difieren solo ligeramente de las"
+  },
+  {
+   "id": "c000u0042",
+   "text": "demostraciones, por ejemplo, abrir una puerta de una forma o color diferente [2]. Una explicación para tal"
+  },
+  {
+   "id": "c000u0043",
+   "text": "diferencia es que, si bien los humanos imitan, entendemos la tarea a un nivel alto en lugar de solo"
+  },
+  {
+   "id": "c000u0044",
+   "text": "recordar un mapeo de imágenes a acciones [3], y de hecho, las fallas de generalización también pueden ocurrir"
+  },
+  {
+   "id": "c000u0045",
+   "text": "en los humanos cuando hay una falta de comprensión de las razones subyacentes del comportamiento, como"
+  },
+  {
+   "id": "c000u0046",
+   "text": "resolver un problema matemático complejo. Como resultado, a los estudiantes se les dice que \"aprendan principios, no fórmulas\" y"
+  },
+  {
+   "id": "c000u0047",
+   "text": "1https://github.com/google-research/google-research/tree/master/procedure_cloning ."
+  },
+  {
+   "id": "c000u0048",
+   "text": "Preimpresión. Bajo revisión.arXiv:2205.10816v1 [cs.LG] 22 de mayo de 2022"
+  },
+  {
+   "id": "c000u0049",
+   "text": "Conjuntos de datos de entrenamientoEstadoAcción = D (derecha)"
+  },
+  {
+   "id": "c000u0050",
+   "text": "Procedimiento p. ej., búsqueda, planificaciónEstadoπBCAcciónClonación conductual:EstadoAcciónπPC=ΠLl=1p(xl|xl−1)Clonación de procedimientos:InferenciaEstado πBC?πPC?…Cadena de pensamiento:………Figura 1: Visualización de la recopilación de datos, el entrenamiento y la inferencia de BC y PC en una tarea de"
+  },
+  {
+   "id": "c000u0051",
+   "text": "navegación de laberinto. Durante la recopilación de datos, el experto utiliza un procedimiento de búsqueda para determinar la"
+  },
+  {
+   "id": "c000u0052",
+   "text": "acción óptima para generar una ruta hacia la ubicación objetivo (estrella roja). Durante el entrenamiento, BC descarta estos"
+  },
+  {
+   "id": "c000u0053",
+   "text": "resultados de búsqueda intermedios y aprende a mapear estados a acciones directamente. Por el contrario, PC aprende la"
+  },
+  {
+   "id": "c000u0054",
+   "text": "secuencia completa de cálculos intermedios (es decir, ramas y retrocesos) asociados con"
+  },
+  {
+   "id": "c000u0055",
+   "text": "el procedimiento de búsqueda. Durante la inferencia, PC genera una secuencia de resultados de búsqueda intermedios"
+  },
+  {
+   "id": "c000u0056",
+   "text": "emulando el procedimiento de búsqueda en un nuevo mapa de prueba antes de emitir la acción final."
+  },
+  {
+   "id": "c000u0057",
+   "text": "\"entiendan, no memoricen\" para fomentar una mejor generalización: ser capaces de resolver problemas"
+  },
+  {
+   "id": "c000u0058",
+   "text": "que son similares pero diferentes a los enseñados en las clases [4,5,6]. Así como a los estudiantes se les enseña"
+  },
+  {
+   "id": "c000u0059",
+   "text": "las derivaciones paso a paso de un problema matemático durante una clase, ¿es posible tener una"
+  },
+  {
+   "id": "c000u0060",
+   "text": "supervisión de \"cadena de pensamiento\" equivalente para entrenar agentes autónomos?"
+  },
+  {
+   "id": "c000u0061",
+   "text": "Si bien resolver derivaciones matemáticas complejas puede no ser la aplicación predominante de los agentes autónomos"
+  },
+  {
+   "id": "c000u0062",
+   "text": "aprendidos por imitación de hoy en día, las tareas a las que se aplican comúnmente, por ejemplo, navegación de rutas, manipulación"
+  },
+  {
+   "id": "c000u0063",
+   "text": "robótica y juegos de estrategia, a menudo emplean procedimientos de razonamiento de cadena de pensamiento en la"
+  },
+  {
+   "id": "c000u0064",
+   "text": "forma de planificación, búsqueda u otros algoritmos de varios pasos al recopilar datos de expertos [7, 8, 9]. Dado que"
+  },
+  {
+   "id": "c000u0065",
+   "text": "dichos algoritmos de varios pasos son específicos de la aplicación y, por lo tanto, carecen de una representación común que"
+  },
+  {
+   "id": "c000u0066",
+   "text": "pueda caracterizarse sistemáticamente, es típico que el aprendizaje por imitación asuma el acceso solo a demostraciones registradas"
+  },
+  {
+   "id": "c000u0067",
+   "text": "de pares estado-acción, dejando fuera la visión mucho más rica del comportamiento del experto proporcionada"
+  },
+  {
+   "id": "c000u0068",
+   "text": "por los cálculos intermedios del algoritmo. Además, los procedimientos de planificación o búsqueda utilizados por"
+  },
+  {
+   "id": "c000u0069",
+   "text": "el experto pueden depender de herramientas no disponibles para el agente durante la inferencia (por ejemplo, simuladores de entorno),"
+  },
+  {
+   "id": "c000u0070",
+   "text": "por lo que no está claro cómo deben utilizarse estos cálculos intermedios para facilitar el aprendizaje por imitación."
+  },
+  {
+   "id": "c000u0071",
+   "text": "En este trabajo, formulamos la imitación de cadena de pensamiento como una extensión del aprendizaje por imitación tradicional."
+  },
+  {
+   "id": "c000u0072",
+   "text": "A diferencia de la configuración tradicional de aprendizaje por imitación donde un agente solo tiene acceso a pares"
+  },
+  {
+   "id": "c000u0073",
+   "text": "estado-acción de expertos como demostraciones, la imitación de cadena de pensamiento también tiene acceso a los cálculos intermedios"
+  },
+  {
+   "id": "c000u0074",
+   "text": "que generaron los pares estado-acción de expertos en los datos de entrenamiento (Figura 1). Luego"
+  },
+  {
+   "id": "c000u0075",
+   "text": "proponemos la clonación de procedimientos (PC), una alternativa a la clonación conductual (BC) [10], que aplica"
+  },
+  {
+   "id": "c000u0076",
+   "text": "la predicción de secuencias supervisada para imitar la serie completa de cálculos del experto antes de"
+  },
+  {
+   "id": "c000u0077",
+   "text": "emitir una acción de experto (Figura 1). La clonación de procedimientos aprende una política maximizando la verosimilitud"
+  },
+  {
+   "id": "c000u0078",
+   "text": "de la distribución conjunta de las observaciones del procedimiento y las acciones del experto, que puede modelarse"
+  },
+  {
+   "id": "c000u0079",
+   "text": "autorregresivamente utilizando una arquitectura tipo transformer [11]. Durante la inferencia, una política de clonación de procedimientos"
+  },
+  {
+   "id": "c000u0080",
+   "text": "genera autorregresivamente observaciones de procedimiento a partir de un estado de entrada dado, imitando los"
+  },
+  {
+   "id": "c000u0081",
+   "text": "cálculos de un algoritmo de búsqueda o planificación antes de emitir la acción final, evitando así"
+  },
+  {
+   "id": "c000u0082",
+   "text": "cualquier dependencia de herramientas o información privilegiadas utilizadas por el procedimiento del experto. Desde una perspectiva de modelado,"
+  },
+  {
+   "id": "c000u0083",
+   "text": "la clonación de procedimientos puede emplear un modelo más expresivo (por ejemplo, transformer) entrenado en"
+  },
+  {
+   "id": "c000u0084",
+   "text": "más datos (es decir, observaciones de procedimiento), lo que conduce a una mejor generalización de acuerdo con la nueva"
+  },
+  {
+   "id": "c000u0085",
+   "text": "\"ley de escala\" de los modelos de lenguaje grandes [12]. Intuitivamente, la clonación de procedimientos aprende no solo qué hacer"
+  },
+  {
+   "id": "c000u0086",
+   "text": "(es decir, la acción de salida), sino cómo y por qué hacerlo (es decir, el procedimiento), lo que se parece aún más a cómo"
+  },
+  {
+   "id": "c000u0087",
+   "text": "los humanos aprenden tareas complejas."
+  },
+  {
+   "id": "c000u0088",
+   "text": "Demostramos cómo llevar a cabo la clonación de procedimientos y aprovechar la capacidad de generalización de los agentes de clonación de procedimientos"
+  },
+  {
+   "id": "c000u0089",
+   "text": "en una variedad de tareas de navegación de rutas, manipulación robótica y juegos de estrategia. Por"
+  },
+  {
+   "id": "c000u0090",
+   "text": "ejemplo, en la navegación de rutas, una trayectoria de experto puede determinarse utilizando un algoritmo de búsqueda BFS"
+  },
+  {
+   "id": "c000u0091",
+   "text": "en un mapa anotado (por ejemplo, coordenadas x;y de obstáculos), que son costosas de obtener [13]."
+  },
+  {
+   "id": "c000u0092",
+   "text": "Mostramos que un agente de clonación de procedimientos puede aprender con éxito a imitar BFS en un mapa de prueba"
+  },
+  {
+   "id": "c000u0093",
+   "text": "previamente no visto sin requerir anotaciones adicionales, logrando una precisión de prueba del 100% mientras que un agente BC"
+  },
+  {
+   "id": "c000u0094",
+   "text": "falla completamente al navegar (0% de precisión) cuando cambia el diseño del laberinto. De manera similar, en una tarea de manipulación robótica"
+  },
+  {
+   "id": "c000u0095",
+   "text": "basada en imágenes, observamos que BC se sobreajusta rápidamente al conjunto de imágenes de entrenamiento,"
+  },
+  {
+   "id": "c000u0096",
+   "text": "mientras que la clonación de procedimientos aprende a predecir los resultados de los cálculos intermedios de un script"
+  }
+ ]
+}

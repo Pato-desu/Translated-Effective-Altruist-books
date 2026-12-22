@@ -1,0 +1,384 @@
+{
+ "book": "2205-10816",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 2,
+ "units": [
+  {
+   "id": "c000u0097",
+   "text": "policy, thus generalizing much better and achieving a success metric of 83.9% compared to 78.2%"
+  },
+  {
+   "id": "c000u0098",
+   "text": "from the previous state-of-the-art [ 14]. Finally, in strategy games expert trajectories are collected"
+  },
+  {
+   "id": "c000u0099",
+   "text": "by running MCTS [ 15], which requires access to a simulator and can be extremely slow [ 16]. We"
+  },
+  {
+   "id": "c000u0100",
+   "text": "show that procedure cloning can effectively learn from the path traversed by MCTS collected in"
+  },
+  {
+   "id": "c000u0101",
+   "text": "a deterministic environment to then successfully generalize in a zero-shot manner to stochastic"
+  },
+  {
+   "id": "c000u0102",
+   "text": "environments and more difﬁcult game settings, where running MCTS, even if given access to a"
+  },
+  {
+   "id": "c000u0103",
+   "text": "simulator, performs poorly."
+  },
+  {
+   "id": "c000u0104",
+   "text": "2 Related Work"
+  },
+  {
+   "id": "c000u0105",
+   "text": "Generalization in sequential decision making. Learning decision making policies with good"
+  },
+  {
+   "id": "c000u0106",
+   "text": "generalization properties has a long-standing history in bandit [ 17,18,19], imitation learning [ 20], and"
+  },
+  {
+   "id": "c000u0107",
+   "text": "reinforcement learning (RL) [ 21,22,23,24] settings in the form of regret or Probably Approximately"
+  },
+  {
+   "id": "c000u0108",
+   "text": "Correct (PAC) bound analysis. These studies are concerned with generalization in a continual"
+  },
+  {
+   "id": "c000u0109",
+   "text": "learning setup without explicit separation of training and testing stages. We are more interested in"
+  },
+  {
+   "id": "c000u0110",
+   "text": "an agent’s ability to generalize to a separate “test” environment whose conﬁguration is different"
+  },
+  {
+   "id": "c000u0111",
+   "text": "from the training environment, which is often what happens when an agent is deployed to the real"
+  },
+  {
+   "id": "c000u0112",
+   "text": "world after being trained in a simulator. With high-capacity neural network parametrized policies"
+  },
+  {
+   "id": "c000u0113",
+   "text": "being the norm in training image-based agents, the risk of overﬁtting to the training environment"
+  },
+  {
+   "id": "c000u0114",
+   "text": "is nontrivial [ 25,26]. Various works have injected stochasticity into the training process including"
+  },
+  {
+   "id": "c000u0115",
+   "text": "using stochastic policies [ 27], random starts [ 28,29], sticky actions [ 30], and frame skipping [ 31]"
+  },
+  {
+   "id": "c000u0116",
+   "text": "as a means to prevent overﬁtting to the speciﬁc environment dynamics experienced by the agent"
+  },
+  {
+   "id": "c000u0117",
+   "text": "during training. A variety of image-based regularization techniques have also been applied to deep"
+  },
+  {
+   "id": "c000u0118",
+   "text": "RL including dropout and l-2 regularization [ 32], data augmentation and batch normalization [ 33],"
+  },
+  {
+   "id": "c000u0119",
+   "text": "domain randomization [ 34], and network randomization [ 35]. Instead of improving generalization"
+  },
+  {
+   "id": "c000u0120",
+   "text": "through regularization or data augmentation like in existing work, we instead ask the question of"
+  },
+  {
+   "id": "c000u0121",
+   "text": "whether learning the sequence of computations as opposed to only the ﬁnal expert action during"
+  },
+  {
+   "id": "c000u0122",
+   "text": "training can help an agent generalize better."
+  },
+  {
+   "id": "c000u0123",
+   "text": "Access to additional task information Many previous works in imitation learning and RL have"
+  },
+  {
+   "id": "c000u0124",
+   "text": "observed that access to additional task information can help an agent learn better policies. For"
+  },
+  {
+   "id": "c000u0125",
+   "text": "instance, [ 36] relies on access to the simulator for collecting more expert trajectories to reduce"
+  },
+  {
+   "id": "c000u0126",
+   "text": "the quadratic error in task horizon to linear. [ 37] assumes that expert demonstrations contain both"
+  },
+  {
+   "id": "c000u0127",
+   "text": "high-level and low-level trajectories, and learns a hierarchical policy explicitly. While our procedure"
+  },
+  {
+   "id": "c000u0128",
+   "text": "observations can appear to be high-level labels or sub-goals similar to [ 37,38], we do not make"
+  },
+  {
+   "id": "c000u0129",
+   "text": "assumptions about the structure of procedure observations, which can simply be scalar variable"
+  },
+  {
+   "id": "c000u0130",
+   "text": "values computed during program execution. There is also a large body of literature that assumes"
+  },
+  {
+   "id": "c000u0131",
+   "text": "access to a suboptimal ofﬂine dataset in addition to the expert demonstration data collected from"
+  },
+  {
+   "id": "c000u0132",
+   "text": "the same environment, and conduct representation learning [ 39,40,41,42,43], hierarchical skill"
+  },
+  {
+   "id": "c000u0133",
+   "text": "extraction [ 44,45,46], or dynamics model learning [ 47,48,49] on the suboptimal ofﬂine data"
+  },
+  {
+   "id": "c000u0134",
+   "text": "followed by imitation learning from an expert. These works commonly assume good coverage in"
+  },
+  {
+   "id": "c000u0135",
+   "text": "the ofﬂine data, which requires large amounts of state-action pairs being collected from running"
+  },
+  {
+   "id": "c000u0136",
+   "text": "additional policies in the environment. We instead propose observing additional information from"
+  },
+  {
+   "id": "c000u0137",
+   "text": "only running the expert policy, which requires many fewer state-action pairs being collected for"
+  },
+  {
+   "id": "c000u0138",
+   "text": "training. Another line of existing work in the direction of multi-task learning suggests that learning an"
+  },
+  {
+   "id": "c000u0139",
+   "text": "auxiliary task enhances imitation learning or RL [ 50,51,2,52,2,53,54]. For instance, [ 55] showed"
+  },
+  {
+   "id": "c000u0140",
+   "text": "that predicting internal features of the emulator (e.g., enemy on the screen) is beneﬁcial, [56] found"
+  },
+  {
+   "id": "c000u0141",
+   "text": "predicting scene depth helps navigation, and [ 57] found predicting explanations helps relational tasks"
+  },
+  {
+   "id": "c000u0142",
+   "text": "with causal structure. Chain of thought imitation differs from multi-task learning in that procedures"
+  },
+  {
+   "id": "c000u0143",
+   "text": "directly inﬂuence the action outcomes through computations, in which case learning the procedure"
+  },
+  {
+   "id": "c000u0144",
+   "text": "directly (as opposed to treating it as an auxiliary objective similar to existing work) is more beneﬁcial."
+  },
+  {
+   "id": "c000u0145",
+   "text": "The graphical model in Figure 2 visualizes this distinction."
+  },
+  {
+   "id": "c000u0146",
+   "text": "Chain of thought sequence modeling. The idea of decomposing multi-step problems into interme-"
+  },
+  {
+   "id": "c000u0147",
+   "text": "diate steps (the so-called chain of thought [ 58]) and learning the intermediate steps using a sequence"
+  },
+  {
+   "id": "c000u0148",
+   "text": "model has been applied to domain speciﬁc problems such as program induction [ 59], learning to"
+  },
+  {
+   "id": "c000u0149",
+   "text": "solve math problems [ 60], learning to execute [ 61], learning to reason [ 62,63,64,65,66,67], and"
+  },
+  {
+   "id": "c000u0150",
+   "text": "language model prompting [ 58]. The chain of thought imitation learning problem we formulate"
+  },
+  {
+   "id": "c000u0151",
+   "text": "isdomain agnostic and applicable to many sequential decision making task traditionally solved"
+  },
+  {
+   "id": "c000u0152",
+   "text": "by imitation learning in a Markovian setting such as robot locomotion, navigation, manipulation,"
+  },
+  {
+   "id": "c000u0153",
+   "text": "and strategy games. Unlike language-based tasks, problems in decision making have only recently"
+  },
+  {
+   "id": "c000u0154",
+   "text": "started being explored by language models [ 68,69,70,71,72,73], as the Markovian nature of these"
+  },
+  {
+   "id": "c000u0155",
+   "text": "problems brings the value of sequence modeling into question. Our work contributes to bridging the"
+  },
+  {
+   "id": "c000u0156",
+   "text": "gap between learning memoryless policies in Markovian environments and the intuition that large"
+  },
+  {
+   "id": "c000u0157",
+   "text": "sequence models should help in reasoning-based decision making."
+  },
+  {
+   "id": "c000u0158",
+   "text": "3 Preliminaries"
+  },
+  {
+   "id": "c000u0159",
+   "text": "In this section, we deﬁne relevant notations and introduce the problem of imitation learning. We also"
+  },
+  {
+   "id": "c000u0160",
+   "text": "review behavioral cloning (BC), which our work aims to improve."
+  },
+  {
+   "id": "c000u0161",
+   "text": "MDP notations. Consider a Markov decision process (MDP) [ 74]M:=hS;A;R;T;\u0016;"
+  },
+  {
+   "id": "c000u0162",
+   "text": "i, con-"
+  },
+  {
+   "id": "c000u0163",
+   "text": "sisting of a state space S, an action space A, a reward function R:S\u0002A!R, a transition"
+  },
+  {
+   "id": "c000u0164",
+   "text": "functionT:S\u0002A!\u0001(S)2, an initial state distribution \u00162\u0001(S), and a discount factor"
+  },
+  {
+   "id": "c000u0165",
+   "text": "2[0;1). A policy\u0019:S!\u0001(A)interacts with the environment starting at an initial state"
+  },
+  {
+   "id": "c000u0166",
+   "text": "s0\u0018\u0016. At each timestep t\u00150, an actionat\u0018\u0019(st)is sampled and applied to the environ-"
+  },
+  {
+   "id": "c000u0167",
+   "text": "ment, and the environment transitions into the next state st+1\u0018 T (st;at)while producing a"
+  },
+  {
+   "id": "c000u0168",
+   "text": "scalar rewardR(st;at). The state visitation distribution d\u0019(s)induced by a policy \u0019is deﬁned as"
+  },
+  {
+   "id": "c000u0169",
+   "text": "d\u0019(s) := (1\u0000"
+  },
+  {
+   "id": "c000u0170",
+   "text": ")P1"
+  },
+  {
+   "id": "c000u0171",
+   "text": "t=0"
+  },
+  {
+   "id": "c000u0172",
+   "text": "t\u0001Pr [st=sj\u0019;M]. We use (s;a)\u0018d\u0019to denotes\u0018d\u0019;a\u0018\u0019(s)."
+  },
+  {
+   "id": "c000u0173",
+   "text": "Imitation learning. In the standard imitation learning setting, R,T, and\u0016are unknown to the"
+  },
+  {
+   "id": "c000u0174",
+   "text": "agent. Learning solely takes place on a ﬁxed dataset of expert state-action pairs D\u0003=f(s(i);a(i))gn"
+  },
+  {
+   "id": "c000u0175",
+   "text": "i=1"
+  },
+  {
+   "id": "c000u0176",
+   "text": "collected by an expert policy \u0019\u0003by sampling s(i)\u0018d\u0019\u0003anda(i)\u0018\u0019\u0003(s(i)). The goal of imitation"
+  },
+  {
+   "id": "c000u0177",
+   "text": "learning is to train a policy \u0019:S!\u0001(A)onD\u0003, such that\u0019closely approximates \u0019\u0003according"
+  },
+  {
+   "id": "c000u0178",
+   "text": "to some metric such as the Kullback–Leibler (KL) divergence of their state visitation distributions"
+  },
+  {
+   "id": "c000u0179",
+   "text": "DKL(d\u0019\u0003(s)kd\u0019(s)). Regardless of the choice of this metric, it is computed over states including"
+  },
+  {
+   "id": "c000u0180",
+   "text": "those outside of the training data D\u0003, and requires an agent to generalize over unseen states to achieve"
+  },
+  {
+   "id": "c000u0181",
+   "text": "good test performance."
+  },
+  {
+   "id": "c000u0182",
+   "text": "Behavioral cloning (BC). The nature of learning from an expert dataset D\u0003leads to the common"
+  },
+  {
+   "id": "c000u0183",
+   "text": "framing of imitation learning as a supervised problem of learning state to action mappings. Under this"
+  },
+  {
+   "id": "c000u0184",
+   "text": "framing, behavioral cloning (BC) [ 10] proposes to solve the imitation learning problem by learning \u0019"
+  },
+  {
+   "id": "c000u0185",
+   "text": "that minimizes"
+  },
+  {
+   "id": "c000u0186",
+   "text": "JBC(\u0019) :=E(s;a)\u0018(d\u0019\u0003;\u0019\u0003)[\u0000log\u0019(ajs)] (1)"
+  },
+  {
+   "id": "c000u0187",
+   "text": "using samples from the training data (s;a)\u0018D\u0003. Equation 1 can also be viewed as the cross"
+  },
+  {
+   "id": "c000u0188",
+   "text": "entropy loss for multi-class classiﬁcation of state to action mappings. Agents trained with this"
+  },
+  {
+   "id": "c000u0189",
+   "text": "vanilla BC objective (i.e., direct max-likelihood on the training dataset D\u0003) can quickly fail to"
+  },
+  {
+   "id": "c000u0190",
+   "text": "generalize to unseen states when the expert data size is small compared to the state-action space of"
+  }
+ ]
+}

@@ -2666,3 +2666,6 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **2006.16241** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2006.16241.txt) · [English TXT](English%2C%20Original/posts/2006.16241.txt) |
 | **2103.03386** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2103.03386.txt) · [English TXT](English%2C%20Original/posts/2103.03386.txt) |
 | **2107.07394** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2107.07394.txt) · [English TXT](English%2C%20Original/posts/2107.07394.txt) |
+| **2103.04551** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2103.04551.txt) · [English TXT](English%2C%20Original/posts/2103.04551.txt) |
+| **2205.10816** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2205.10816.txt) · [English TXT](English%2C%20Original/posts/2205.10816.txt) |
+| **s41598-022-05729-3** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/s41598-022-05729-3.txt) · [English TXT](English%2C%20Original/posts/s41598-022-05729-3.txt) |

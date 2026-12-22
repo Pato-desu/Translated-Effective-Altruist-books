@@ -1,0 +1,404 @@
+{
+ "units": [
+  {
+   "id": "c000u0191",
+   "text": "el entorno [ 36,75], lo cual suele ocurrir cuando los estados se basan en imágenes. Basado en imágenes"
+  },
+  {
+   "id": "c000u0192",
+   "text": "las entradas también plantean el desafío de aprender las invariancias correctas para que el agente generalice desde"
+  },
+  {
+   "id": "c000u0193",
+   "text": "entornos de entrenamiento a entornos de prueba con diferentes configuraciones (por ejemplo, diseños de laberintos y estocasticidad"
+  },
+  {
+   "id": "c000u0194",
+   "text": "del entorno)."
+  },
+  {
+   "id": "c000u0195",
+   "text": "4 Clonación de procedimientos"
+  },
+  {
+   "id": "c000u0196",
+   "text": "En esta sección, observamos primero que, en muchas situaciones de aprendizaje por imitación, las demostraciones de expertos"
+  },
+  {
+   "id": "c000u0197",
+   "text": "pueden proporcionar una visión mucho más rica del comportamiento deseable que solo la acción óptima final. Formulamos"
+  },
+  {
+   "id": "c000u0198",
+   "text": "el aprendizaje en estas situaciones como imitación de cadena de pensamiento, donde un agente puede aprender no solo"
+  },
+  {
+   "id": "c000u0199",
+   "text": "de la acción óptima, sino del \"proceso de pensamiento\" que sigue un experto antes de llegar a la"
+  },
+  {
+   "id": "c000u0200",
+   "text": "decisión final. Luego formalizamos dicho proceso de pensamiento como procedimientos y proponemos la clonación de procedimientos"
+  },
+  {
+   "id": "c000u0201",
+   "text": "para aprender dicho proceso de pensamiento mediante la predicción de secuencias supervisada."
+  },
+  {
+   "id": "c000u0202",
+   "text": "4.1 Imitación de cadena de pensamiento"
+  },
+  {
+   "id": "c000u0203",
+   "text": "Dependiendo de la forma de la política experta \u0019\u0003utilizada para generar los datos de entrenamiento D\u0003, un agente"
+  },
+  {
+   "id": "c000u0204",
+   "text": "potencialmente tiene acceso a un rico conjunto de información sobre una tarea que puede facilitar el aprendizaje. Por"
+  },
+  {
+   "id": "c000u0205",
+   "text": "ejemplo, cuando \u0019\u0003es alguna política de script que sigue un conjunto fijo de reglas [ 76], las reglas (por ejemplo, \"si"
+  },
+  {
+   "id": "c000u0206",
+   "text": "estás cerca del enemigo, dispara\") revelan información causal entre disparar y la desaparición del enemigo. En"
+  },
+  {
+   "id": "c000u0207",
+   "text": "2\u0001(X)denota el símplex sobre un conjunto X."
+  },
+  {
+   "id": "c000u0208",
+   "text": "ax0sasaxsaBC auxiliarClonación de procedimientosBC vainillaxLsAutorregresivoIndependencia condicionalx0xL……Figura 2: Modelos gráficos de BC vainilla, BC auxiliar y clonación de procedimientos con factorización autorregresiva"
+  },
+  {
+   "id": "c000u0209",
+   "text": "y condicionalmente independiente. El nodo srepresenta un estado MDP de entrada, arepresenta una"
+  },
+  {
+   "id": "c000u0210",
+   "text": "acción experta, y xrepresenta la secuencia de observaciones del procedimiento (x0;:::;xL)."
+  },
+  {
+   "id": "c000u0211",
+   "text": "otros entornos, cuando \u0019\u0003es un algoritmo de búsqueda, el árbol de búsqueda inducido expone la ruta para encontrar la"
+  },
+  {
+   "id": "c000u0212",
+   "text": "acción óptima. Cuando \u0019\u0003es un algoritmo codificado manualmente de varios pasos, el desglose de los pasos (por ejemplo, \"primero"
+  },
+  {
+   "id": "c000u0213",
+   "text": "muévete a los objetos y luego barre\") revela información de orden importante sobre la tarea. Incluso en el caso"
+  },
+  {
+   "id": "c000u0214",
+   "text": "donde\u0019\u0003es un demostrador humano, podemos pedirle al humano que explique el proceso de pensamiento que condujo a"
+  },
+  {
+   "id": "c000u0215",
+   "text": "su decisión. Nos referimos al aprendizaje a partir de los procedimientos (por ejemplo, planificación, búsqueda, algoritmo de varios pasos)"
+  },
+  {
+   "id": "c000u0216",
+   "text": "que generó la acción final como imitación de cadena de pensamiento."
+  },
+  {
+   "id": "c000u0217",
+   "text": "4.2 Procedimientos y observaciones de procedimiento"
+  },
+  {
+   "id": "c000u0218",
+   "text": "Para formular la imitación de cadena de pensamiento como un problema de aprendizaje, definimos un procedimiento \u0005:S!\u0001(A)"
+  },
+  {
+   "id": "c000u0219",
+   "text": "como una secuencia de cálculos (\u00050;\u00051;:::;\u0005L;\u0005L+1)que primero transforman un estado de entrada s2S en"
+  },
+  {
+   "id": "c000u0220",
+   "text": "algún estado de cálculo (por ejemplo, un valor de variable) usando \u00050:S!Rd, seguido de la aplicación repetida de"
+  },
+  {
+   "id": "c000u0221",
+   "text": "cada subprocedimiento, \u0005`:Rd!Rd;8`2[1;L], al estado de cálculo antes de mapear el último"
+  },
+  {
+   "id": "c000u0222",
+   "text": "estado de cálculo de vuelta al espacio de acción MDP usando \u0005L+1:Rd!\u0001(A), en orden secuencial. Un"
+  },
+  {
+   "id": "c000u0223",
+   "text": "procedimiento puede desglosarse en subprocedimientos con cualquier granularidad definida por el usuario (por ejemplo, una función o"
+  },
+  {
+   "id": "c000u0224",
+   "text": "un bucle for), dependiendo de la frecuencia con la que se recupere el estado de cálculo para el aprendizaje del procedimiento."
+  },
+  {
+   "id": "c000u0225",
+   "text": "Cada par de datos de entrenamiento, (s;a)\u0018D\u0003, se adquiere mediante la ejecución de dicho procedimiento, es decir, \u0019\u0003=\u0005."
+  },
+  {
+   "id": "c000u0226",
+   "text": "Definimos las observaciones del procedimiento como la secuencia de estados de cálculo capturados de un procedimiento:"
+  },
+  {
+   "id": "c000u0227",
+   "text": "x= (x0;:::xL)2R(L+1)\u0002d donde x0= \u0005 0(s) y x`= \u0005`\u0005l\u00001\u0005:::\u0005\u00051\u0005\u00050(s);8`2[1;L]."
+  },
+  {
+   "id": "c000u0228",
+   "text": "Los datos de entrenamiento con observaciones de procedimiento se denotan como D\u0005=f(s(i);x(i);a(i))gn"
+  },
+  {
+   "id": "c000u0229",
+   "text": "i=1. Tenga en cuenta que"
+  },
+  {
+   "id": "c000u0230",
+   "text": "no asumimos que ningún procedimiento u observación de procedimiento esté disponible en el momento de la prueba, por lo que todavía"
+  },
+  {
+   "id": "c000u0231",
+   "text": "necesitamos aprender una política \u0019que solo tome s como entrada."
+  },
+  {
+   "id": "c000u0232",
+   "text": "4.3 Clonación de procedimientos"
+  },
+  {
+   "id": "c000u0233",
+   "text": "Con las observaciones de procedimiento definidas anteriormente, estamos listos para aprender procedimientos mediante"
+  },
+  {
+   "id": "c000u0234",
+   "text": "la clonación de procedimientos (PC). Modelamos una política de PC estimando la distribución conjunta del procedimiento"
+  },
+  {
+   "id": "c000u0235",
+   "text": "observaciones y la acción final condicionada al estado de entrada p(a;xjs), que podemos factorizar"
+  },
+  {
+   "id": "c000u0236",
+   "text": "autorregresivamente como:"
+  },
+  {
+   "id": "c000u0237",
+   "text": "p(a;xjs) =p(ajx;s)\u0001\u0005L"
+  },
+  {
+   "id": "c000u0238",
+   "text": "l=1p(x`jx&lt;`;s)\u0001p(x0js): (2)"
+  },
+  {
+   "id": "c000u0239",
+   "text": "Bajo esta factorización, estimar p(a;xjs) se reduce a estimar cada factor condicional, que puede"
+  },
+  {
+   "id": "c000u0240",
+   "text": "parametrizarse utilizando un modelo transformer [ 11]. La factorización autorregresiva es altamente flexible,"
+  },
+  {
+   "id": "c000u0241",
+   "text": "pero si la cantidad de demostraciones de expertos es pequeña, y cada observación de procedimiento x` solo depende"
+  },
+  {
+   "id": "c000u0242",
+   "text": "de la observación de procedimiento anterior x`\u00001 (es decir, los estados de cálculo están completamente observados), y la"
+  },
+  {
+   "id": "c000u0243",
+   "text": "acción final solo depende del último estado de cálculo, una factorización condicionalmente independiente puede"
+  },
+  {
+   "id": "c000u0244",
+   "text": "ser más deseable:"
+  },
+  {
+   "id": "c000u0245",
+   "text": "p(a;xjs) =p(ajxL)\u0001\u0005L"
+  },
+  {
+   "id": "c000u0246",
+   "text": "l=1p(x`jx`\u00001)\u0001p(x0js): (3)"
+  },
+  {
+   "id": "c000u0247",
+   "text": "Los modelos gráficos de las dos factorizaciones de las políticas de PC se muestran en la Figura 2. Para aprender una política"
+  },
+  {
+   "id": "c000u0248",
+   "text": "de PC, maximizamos la verosimilitud empírica de la distribución conjunta en la Ecuación 2 sobre las muestras dadas"
+  },
+  {
+   "id": "c000u0249",
+   "text": "D\u0005=f(s(i);x(i);a(i))gn"
+  },
+  {
+   "id": "c000u0250",
+   "text": "i=1:"
+  },
+  {
+   "id": "c000u0251",
+   "text": "min"
+  },
+  {
+   "id": "c000u0252",
+   "text": ";\u0012; JPC(\u001e;\u0012; ) =^E(s;x;a)\u0018D\u0005[\u0000logp(a;xjs)] (4)"
+  },
+  {
+   "id": "c000u0253",
+   "text": "=^E(s;x;a)\u0018D\u0005\""
+  },
+  {
+   "id": "c000u0254",
+   "text": "\u0000logq (ajx;s)\u0000LX"
+  },
+  {
+   "id": "c000u0255",
+   "text": "`=1logp\u0012(x`jx&lt;`;s)\u0000logp\u001e(x0js)#"
+  },
+  {
+   "id": "c000u0256",
+   "text": "Acción = REstado URURRRURRRRURRRRURRRRRRRURx0=Π0(s)Π1Π2Π3Π4Π5Π6Π7x1x2x3x4x5x6Ejecución del procedimiento BFS Ejecutar BFS expandir (hacer seguimiento de las acciones a cada celda). Ejecutar retroceso BFS."
+  },
+  {
+   "id": "c000u0257",
+   "text": "Conjuntos de datosEstado XAcción = R"
+  },
+  {
+   "id": "c000u0258",
+   "text": "Clonación de procedimientospθ(x1|x0)pθ(x2|x1)qψ(a|x6)pϕ(x0|s)pθ(x3|x2)pθ(x4|x3)pθ(x5|x4)pθ(x6|x5)⋅⋅⋅⋅⋅⋅⋅πPC=Figura 3: En un laberinto discreto, el experto emplea BFS expandiendo primero un perímetro de búsqueda hasta"
+  },
+  {
+   "id": "c000u0259",
+   "text": "que encuentra la celda objetivo, momento en el cual retrocede para encontrar la acción óptima en el estado"
+  },
+  {
+   "id": "c000u0260",
+   "text": "inicial (las celdas en azul claro son visitadas y las azul oscuro son retrocedidas). Codificamos este algoritmo como una"
+  },
+  {
+   "id": "c000u0261",
+   "text": "secuencia de observaciones de procedimiento (x0;:::;x 6) de los estados de cálculo intermedios, con cada"
+  },
+  {
+   "id": "c000u0262",
+   "text": "xi representado por una matriz 2D y cada celda de la matriz conteniendo información relevante para BFS (es decir,"
+  },
+  {
+   "id": "c000u0263",
+   "text": "si esta celda se está expandiendo o retrocediendo y la acción registrada al expandirse a esta"
+  },
+  {
+   "id": "c000u0264",
+   "text": "celda). La clonación de procedimientos se entrena para predecir toda la secuencia de cálculos desde el estado de entrada hasta"
+  },
+  {
+   "id": "c000u0265",
+   "text": "la acción de salida usando un modelo secuencial p(ajxL)\u0001\u0005L"
+  },
+  {
+   "id": "c000u0266",
+   "text": "l=1p(x`jx`\u00001)\u0001p(x0js)."
+  },
+  {
+   "id": "c000u0267",
+   "text": "Conexión con BC con tareas auxiliares. El objetivo de PC en la Ecuación 5 puede reducirse al"
+  },
+  {
+   "id": "c000u0268",
+   "text": "objetivo de BC vainilla en la Ecuación 1 descartando el segundo y tercer término dentro de la esperanza"
+  },
+  {
+   "id": "c000u0269",
+   "text": "de la Ecuación 5 y estableciendo q (ajx;s) =\u0019(ajs). Observamos que varios trabajos anteriores [ 51,50,2,"
+  },
+  {
+   "id": "c000u0270",
+   "text": "52,55,56] han utilizado información de procedimientos como tareas auxiliares para BC, lo que puede interpretarse como"
+  },
+  {
+   "id": "c000u0271",
+   "text": "aprender p(a;xjs) bajo la suposición de que a y x son independientes condicionados a s: p(a;xjs) ="
+  },
+  {
+   "id": "c000u0272",
+   "text": "\u0019(ajs)\u0001p(xjs). La clonación de procedimientos, en cambio, se centra en situaciones donde dicha suposición de independencia condicional"
+  },
+  {
+   "id": "c000u0273",
+   "text": "no se cumple (es decir, a es calculado directamente por el procedimiento representado por x), y en"
+  },
+  {
+   "id": "c000u0274",
+   "text": "estas situaciones, como mostraremos en nuestros experimentos, tratar la información del procedimiento como un precursor"
+  },
+  {
+   "id": "c000u0275",
+   "text": "de a puede funcionar mejor que usarla como una tarea auxiliar. Los modelos gráficos de BC vainilla y BC"
+  },
+  {
+   "id": "c000u0276",
+   "text": "con objetivo de tarea auxiliar se muestran en la Figura 2."
+  },
+  {
+   "id": "c000u0277",
+   "text": "5 Prueba de concepto: Navegación sintética en laberinto"
+  },
+  {
+   "id": "c000u0278",
+   "text": "En esta sección, estudiamos una tarea de navegación en laberinto tabular con diseños de laberinto generados sintéticamente (ver"
+  },
+  {
+   "id": "c000u0279",
+   "text": "Figura 3). Describimos la configuración de la tarea, seguida de cómo extraer datos de procedimiento de un algoritmo de planificación de rutas"
+  },
+  {
+   "id": "c000u0280",
+   "text": "de búsqueda en anchura (BFS) para entrenar un agente de clonación de procedimientos, y mostramos empíricamente que"
+  },
+  {
+   "id": "c000u0281",
+   "text": "la clonación de procedimientos de hecho generaliza mucho mejor a diseños de laberinto no vistos que otras líneas base de BC."
+  },
+  {
+   "id": "c000u0282",
+   "text": "Si bien esta ilustración de prueba de concepto podría parecer específica del dominio de BFS en laberintos, veremos en"
+  },
+  {
+   "id": "c000u0283",
+   "text": "la Sección 6.3 que la clonación de procedimientos puede aplicarse a muchos tipos de algoritmos de búsqueda o de varios pasos."
+  },
+  {
+   "id": "c000u0284",
+   "text": "Descripción de la tarea y protocolo de evaluación. Utilizamos un entorno de laberinto de cuadrícula en el que un"
+  },
+  {
+   "id": "c000u0285",
+   "text": "agente busca navegar hacia una ubicación objetivo en un laberinto desde una ubicación inicial aleatoria usando 4 acciones discretas"
+  },
+  {
+   "id": "c000u0286",
+   "text": "incluyendo arriba ( U), abajo ( D), izquierda ( L) y derecha ( R). La entrada para el agente es una \"imagen\" multicanal"
+  },
+  {
+   "id": "c000u0287",
+   "text": "con la pared del laberinto, la ubicación objetivo y la ubicación del agente codificadas en canales separados. El"
+  },
+  {
+   "id": "c000u0288",
+   "text": "diseño del laberinto se genera algorítmicamente con paredes internas aleatorias que forman un mapa en forma de túnel"
+  },
+  {
+   "id": "c000u0289",
+   "text": "(ver ejemplo de laberinto en la Figura 4 y detalles en el Apéndice A.1). Generamos un conjunto de laberintos S0\u0018S"
+  },
+  {
+   "id": "c000u0290",
+   "text": "y dividimos S0 en Strain de entrenamiento disjunto"
+  }
+ ]
+}

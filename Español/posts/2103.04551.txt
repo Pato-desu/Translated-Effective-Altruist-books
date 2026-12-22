@@ -1,0 +1,1047 @@
+Comportamiento desde el vacío: preentrenamiento
+activo no supervisado
+Hao Liu
+UC Berkeley
+hao.liu@cs.berkeley.eduPieter Abbeel
+UC Berkeley
+pabbeel@cs.berkeley.edu
+Resumen
+Presentamos un nuevo método de preentrenamiento no supervisado para el aprendizaje por refuerzo
+llamado APT, que significa Preentrenamiento Activo (Active Pre-Training). APT aprende comportamientos y
+representaciones buscando activamente estados novedosos en entornos sin recompensa.
+La idea novedosa clave es explorar el entorno maximizando una entropía no paramétrica
+calculada en un espacio de representación abstracto, lo que evita el desafiante
+modelado de densidad y, en consecuencia, permite que nuestro enfoque escale mucho mejor en
+entornos que tienen observaciones de alta dimensionalidad (por ejemplo, observaciones de imágenes).
+Evaluamos empíricamente APT exponiéndolo a recompensas específicas de la tarea después de una larga fase
+de preentrenamiento no supervisado. En los juegos de Atari, APT logra un rendimiento de nivel humano
+en 12 juegos y obtiene un rendimiento altamente competitivo en comparación con los algoritmos
+canónicos de aprendizaje por refuerzo totalmente supervisado. En la suite DMControl, APT supera a todas las líneas base
+en términos de rendimiento asintótico y eficiencia de datos, y mejora drásticamente el
+rendimiento en tareas que son extremadamente difíciles de entrenar desde cero.
+1 Introducción
+El aprendizaje por refuerzo (RL, por sus siglas en inglés) proporciona un marco general para resolver desafiantes problemas
+de toma de decisiones secuenciales. Cuando se combina con la aproximación de funciones, ha logrado un notable
+éxito en el avance de la frontera de las tecnologías de IA. Estos hitos incluyen superar a los humanos
+en juegos de computadora [ 40,51,64,5] y resolver tareas complejas de control robótico [ 3,1]. A pesar de estos
+éxitos, deben entrenarse desde cero para maximizar la recompensa extrínseca para cada tarea encontrada.
+Esto contrasta marcadamente con cómo las criaturas inteligentes se adaptan rápidamente a nuevas tareas aprovechando
+comportamientos adquiridos previamente. El preentrenamiento no supervisado, un marco que entrena modelos sin
+supervisión experta, ha obtenido resultados prometedores en visión artificial [ 43,23,14] y modelado de lenguaje
+natural [ 63,16,11]. La representación aprendida, cuando se ajusta en las tareas posteriores,
+puede resolverlas eficientemente de manera de pocos disparos (few-shot). Con el crecimiento de los modelos y conjuntos de datos,
+el rendimiento sigue mejorando de forma predecible segón las leyes de escala.
+Impulsados por la importancia de los datos masivos sin etiquetar, consideramos un escenario análogo de preentrenamiento
+no supervisado en visión artificial donde las etiquetas se eliminan durante el entrenamiento. El objetivo del preentrenamiento
+es lograr una adaptación eficiente a los datos para alguna tarea posterior definida en forma de recompensas. En
+RL con preentrenamiento no supervisado, se permite que el agente entrene durante un largo período sin acceso
+a la recompensa del entorno, y luego solo se expone a la recompensa durante la prueba. Primero probamos una
+serie de métodos existentes para el preentrenamiento no supervisado para identificar qué brechas y desafíos existen,
+evaluamos la bonificación basada en conteo [ 10], que anima al agente a visitar estados novedosos. Aplicamos
+la bonificación basada en conteo a DrQ [ 33], que es el estado del arte actual en RL para entrenar a partir de píxeles. También
+evaluamos representaciones preentrenadas en ImageNet. Los resultados se muestran en la Figura 1. Podemos
+ver que la bonificación basada en conteo no logra superar el entrenamiento de DrQ desde cero. Hipotetizamos que la
+ineficacia proviene de que el modelado de densidad a nivel de píxel es difícil. El preentrenamiento en ImageNet
+tampoco supera el entrenamiento desde cero, lo cual también se ha demostrado en investigaciones previas
+35ª Conferencia sobre Sistemas de Procesamiento de Información Neuronal (NeurIPS 2021).arXiv:2103.04551v4 [cs.LG] 28 oct 2021
+en robótica del mundo real [ 29]. Creemos que la razón es que ninguno de los métodos existentes puede proporcionar
+suficientes datos diversos. La exploración basada en conteo enfrenta la dificultad de estimar la densidad de datos
+de alta dimensionalidad, mientras que el conjunto de datos ImageNet está fuera de distribución para DMControl.
+0.0 0.5 1.0 1.5 2.0
+Pasos del entorno supervisado (×106)0100200300400Retorno del episodioHopper Hop
+Algoritmo
+DrQ desde cero
+Preentrenamiento ImageNet
+Bonificación basada en conteo
+APT (nuestro)
+Figura 1: Comparación del estado del arte en RL
+basado en píxeles con preentrenamiento no supervisado. APT
+(nuestro) y la bonificación basada en conteo (ambos basados en
+DrQ [ 33]) se entrenan durante un largo período no supervisado
+(5M de pasos en el entorno) sin acceso a la recompensa del
+entorno, y luego se exponen a la recompensa del entorno
+durante la prueba. APT supera significativamente al
+entrenamiento de DrQ desde cero, a la bonificación basada en
+conteo y al modelo preentrenado en ImageNet. Para abordar el problema de obtener datos diversos para
+RL con preentrenamiento no supervisado, proponemos
+recopilar activamente datos novedosos explorando áreas desconocidas
+en el entorno agnóstico a la tarea. La intuición subyacente
+es que una estrategia de exploración general tiene
+que visitar, con alta probabilidad, cualquier estado donde
+el agente pueda ser recompensado en una tarea de RL posterior.
+Concretamente, nuestro enfoque se basa en el principio de maximización
+de la entropía [ 27,53]. Nuestra esperanza es que, al hacerlo,
+el comportamiento y la representación aprendidos puedan ser
+entrenados en todo el entorno siendo lo más agnósticos posible
+a la tarea. Dado que la maximización de la entropía
+en un espacio de estados de alta dimensionalidad es intratable, ya que
+no se dispone de un modelo de densidad oráculo, recurrimos
+al estimador de entropía basado en partículas [ 55,8]. Este
+estimador es no paramétrico y asintóticamente no
+sesgado. La idea clave es calcular el promedio de
+la distancia euclidiana de cada partícula a sus vecinos más
+cercanos para un conjunto de muestras. Consideramos un
+espacio de representación abstracto para hacer que la
+distancia sea significativa. Para aprender dicho espacio de
+representación, adaptamos la idea del aprendizaje de representación contrastiva [ 14] para codificar observaciones de imágenes en un
+espacio de menor dimensionalidad. Basándonos en esta idea, proponemos el Preentrenamiento Activo No Supervisado
+(APT), ya que se anima al agente a explorar activamente y aprovechar la experiencia para aprender el comportamiento.
+Nuestro enfoque puede aplicarse a una amplia gama de algoritmos de RL existentes. En este artículo consideramos
+aplicar nuestro enfoque a DrQ [ 33], que es un algoritmo de RL visual de vanguardia. En el subconjunto de 26 juegos de Atari,
+APT mejora significativamente la eficiencia de datos de DrQ, logrando una mejora relativa del 54%.
+En la suite completa de 57 juegos de Atari [ 40], APT supera significativamente al estado del arte anterior, logrando
+una puntuación mediana normalizada por humanos 3más alta que la puntuación más alta lograda por métodos previos de
+RL no supervisado y DQN. En la suite de control de DeepMind, APT supera a DrQ y al RL no supervisado en términos
+de rendimiento asintótico y eficiencia de datos, y resuelve tareas que son extremadamente difíciles de
+entrenar desde cero. Las contribuciones de nuestro artículo se pueden resumir como: (i) Proponemos un nuevo
+enfoque para el preentrenamiento no supervisado para RL visual basado en una maximización de la entropía
+basada en partículas no paramétrica. (ii) Demostramos que nuestro método de preentrenamiento mejora significativamente la eficiencia de datos
+para resolver tareas posteriores en DMControl y la suite de Atari.
+2 Marco del problema
+Aprendizaje por refuerzo (RL) Un agente interactúa con su entorno incierto a lo largo de pasos de tiempo
+discretos y recopila recompensas por acción, modelado como un Proceso de Decisión de Markov (MDP) [ 48], definido
+por hS;A;T; 0;r;
+i donde SRnS es un conjunto de estados de nS dimensiones, ARnA es un conjunto de acciones de nA-
+dimensiones, T:SAS! [0;1] es la distribución de probabilidad de transición de estado. 0:S!
+[0;1] es la distribución sobre los estados iniciales, r:SA! R es la función de recompensa, y 
+2[0;1) es
+el factor de descuento. En el estado del entorno s2S, el agente toma acciones a2A, en la dinámica (desconocida)
+del entorno definida por la probabilidad de transición T(s0js;a), y la función de recompensa produce
+una recompensa inmediatamente después de la acción at realizada en el estado st. Definimos el retorno descontado
+G(st;at) =P1
+l=0
+lr(st+l;at+l) como la suma descontada de recompensas futuras recopiladas por el agente. En
+el aprendizaje por refuerzo basado en valores, el agente aprende una estimación del retorno descontado esperado,
+también conocido como función de valor estado-acción Q(st;at) =Est+1;at+1;:::P1
+l=0
+lr(st+l;at+l)
+. Una forma comón
+de derivar una nueva política a partir de una función de valor estado-acción es actuar de forma -voraz con respecto a los
+valores de acción (discretos) o utilizar el gradiente de política para maximizar la función de valor (continuo).
+RL de preentrenamiento no supervisado En el RL preentrenado, el agente se entrena en un MDP sin recompensa
+hS;S0;A;T;Gifor un largo periodo seguido de un corto periodo de prueba con recompensas del entorno R
+proporcionadas. El objetivo es aprender un agente preentrenado que pueda adaptarse rápidamente a las tareas de prueba deﬁnidas
+2
+por recompensas para maximizar la suma de las recompensas futuras esperadas de manera zero-shot o few-shot.
+Esto también se conoce como el aprendizaje en dos fases en el preentrenamiento no supervisado de RL [20]. Los métodos
+actuales de vanguardia maximizan la información mutua (I) entre la variable de condicionamiento de la política
+(w) y el comportamiento inducido por la política en términos de visitación de estados (s).
+maxI(s;w) = maxH(w) H(wjs);
+donde w se muestrea de una distribución ﬁja en la práctica, como en DIAYN [17] y VISR [20]. El
+objetivo puede simpliﬁcarse entonces como max H(wjs). Debido a que es intratable maximizar directamente
+esta entropía condicional negativa, trabajos previos proponen maximizar el límite inferior variacional de la
+entropía condicional negativa en su lugar [7]. El entrenamiento equivale entonces a aprender una posterior de la variable
+de tarea condicionada a los estados q(wjs).
+ H(wjs)Es;w[logq(wjs)]:
+A pesar de los resultados exitosos en el aprendizaje de comportamientos significativos a partir de interacciones sin recompensa [p. ej.
+41,18,26,17,20], estos métodos sufren de una exploración insuﬁciente porque no contienen ninguna
+exploración explícita.
+Otra categoría considera la dirección alternativa de maximizar la información mutua [12].
+maxI(s;w) = maxH(s) H(sjw):
+Esta cantidad intratable puede ser acotada inferiormente de manera similar mediante una aproximación variacional [7].
+I(s;w)Es;w[q(sjw)] Es[logp(s)];
+donde Es[logp(s)] puede aproximarse entonces mediante una posterior del estado dada la variable de tarea
+Es[logp(s)]Es;w[logq(sjw)]. A pesar de sus éxitos, esta categoría de métodos no explora
+lo suﬁciente, ya que el agente recibe mayores recompensas por visitar estados conocidos que por descubrir
+otros nuevos, como lo demuestran teórica y empíricamente Campos et al. [12]. Además, solo se ha demostrado
+que funcionan a partir de representaciones de estado explícitas y sigue sin estar claro cómo modificarlos para
+aprendizaje a partir de píxeles.
+En la siguiente sección, presentamos un nuevo método de preentrenamiento no paramétrico no supervisado para RL
+que aborda estos problemas y supera al estado del arte previo en desafiantes dominios visuales de
+puntos de referencia de RL.
+3 Preentrenamiento activo no supervisado para RL
+Queremos incentivar al agente con una recompensa rt para maximizar la entropía en un espacio de representación
+abstracto. El trabajo previo sobre la maximización de la entropía se basa en la estimación de la densidad de estados, lo cual es desafiante
+y no trivial; en su lugar, adoptamos un enfoque de dos pasos. Primero, aprendemos un mapeo f:RnS!RnZ
+que mapea el espacio de estados a un espacio de representación abstracto primero. Luego, proponemos un enfoque
+no paramétrico basado en partículas para maximizar la entropía mediante el despliegue de algoritmos de RL de última generación.
+Presentamos cómo maximizar la entropía mediante una aproximación basada en partículas en la Sección 3.1, y describimos
+cómo aprender la representación a partir de estados en la Sección 3.2
+3.1 Maximización de la entropía basada en partículas
+Nuestro objetivo de maximización de la entropía se basa en el estimador de entropía no paramétrico basado en partículas
+propuesto por Singh et al. [55] y Beirlant [8] y ha sido ampliamente estudiado en estadística [28].
+Su idea clave es medir la dispersión de la distribución considerando la distancia entre cada
+punto de datos muestreado y sus k vecinos más cercanos. Concretamente, asumiendo que tenemos un número de n puntos de datos
+fzign
+i=1 de alguna distribución desconocida, la aproximación basada en partículas puede escribirse como
+Hparticle (z) = 1
+nnX
+i=1logk
+nvk
+i+b(k)/nX
+i=1log vk
+i; (1)
+donde b(k) es un término de corrección de sesgo que solo depende del hiperparámetro k, y vk
+i es el volumen
+de la hiperesfera de radio kzi z(k)
+ik entre zi y su k-ésimo vecino más cercano z(k)
+i.kk es la
+distancia euclidiana.
+vk
+i=kzi z(k)
+iknZnZ=2
+  (nZ=2 + 1); (2)
+3
+CodificadorMaximización de entropía basada en partículasobservacionesProyeccionesrepresentaciónRecompensa esperadaNormalizaciónPérdida contrastiva
+representaciónrepresentaciónRepresentaciones de minilotes
+K-vecinos más cercanosdistanciaRecompensaFigura 2: Diagrama del método propuesto APT. A la izquierda se muestra el objetivo de APT, que es maximizar
+la recompensa esperada y minimizar la pérdida contrastiva. La pérdida contrastiva aprende una representación abstracta
+a partir de las observaciones inducidas por la política. Proponemos una recompensa basada en la maximización de entropía por partículas
+tal que podemos desplegar métodos de RL de vanguardia para maximizar la entropía en un espacio de abstracción del
+inducido por la política. A la derecha se muestra la idea de nuestra entropía basada en partículas, que mide la distancia
+entre cada punto de datos y sus k vecinos más cercanos basados en los k vecinos más cercanos.
+donde   es la función gamma. Intuitivamente, vk
+i refleja la dispersión alrededor de cada partícula y la ecua-
+ción (1) es proporcional al promedio de los volúmenes alrededor de cada partícula.
+Al sustituir la ecuación (2) en la ecuación (1), podemos simplificar la estimación de entropía basada en partículas
+como una suma del logaritmo de la distancia entre cada partícula y su k-ésimo vecino más cercano.
+Hpartícula (z)/nX
+i=1logkzi z(k)
+iknZ: (3)
+En lugar de utilizar la ecuación (3) como estimación de la entropía, encontramos que promediar la distancia sobre todos los k
+vecinos más cercanos conduce a un resultado más robusto y estable, lo que nos permite obtener nuestra estimación de la entropía.
+Hparticle (z):=nX
+i=1log0
+B@c+1
+kX
+z(j)
+i2Nk(zi)kzi z(j)
+iknZ1
+CA; (4)
+donde Nk()denota los k vecinos más cercanos alrededor de una partícula, c es una constante para la estabilidad numérica
+(fijada en 1 en todos nuestros experimentos).
+Podemos ver la entropía basada en partículas en la ecuación (4) como una recompensa esperada con la función de recompensa
+siendo r(zi) = log
+c+1
+kP
+z(j)
+i2Nk(zi)kzi z(j)
+iknZ
+para cada partícula zi. Esto hace posible
+implementar algoritmos de RL para maximizar la entropía, concretamente, para un lote de transiciones f(s;a;s0)g muestreadas
+del búfer de repetición. Consideramos la representación de cada s0 como una partícula en el espacio
+de representación y la función de recompensa para cada transición viene dada por
+r(s;a;s0) = log0
+@c+1
+kX
+z(j)2Nk(z=f(s))kf(s) z(j)knZ1
+A (5)
+Para mantener las recompensas en una escala consistente, normalizamos la recompensa intrínseca dividiéndola por
+una estimación continua de la media de la recompensa intrínseca. Véase la Figura 2 para una ilustración de la formulación.
+3.2 Aprendizaje de representaciones contrastivas
+Nuestra maximización de la entropía antes mencionada es modular respecto al método de aprendizaje de representaciones que
+decidamos utilizar; la parte de aprendizaje de representaciones puede intercambiarse por otros métodos si fuera necesario.
+Sin embargo, para que la maximización de la entropía funcione, la representación debe contener una representación comprimida
+del estado. Trabajos recientes, CURL [ 35], ATC [ 56] y SPR [ 52], demuestran que el aprendizaje contrastivo
+(con aumento de datos) ayuda a aprender representaciones significativas en RL. Elegimos el aprendizaje de representaciones
+contrastivas ya que distingue al máximo una observación st1 de otras observaciones alternativas
+st2 segón cierta métrica de distancia en el espacio de representación, lo cual hipotetizamos que es óptimo para aprender
+representaciones significativas para nuestra maximización de la entropía basada en los vecinos más cercanos. Nuestro aprendizaje
+4
+contrastivo se basa en la pérdida contrastiva de SimCLR [ 14], elegida por su simplicidad. También utilizamos
+el mismo conjunto de aumentos de imagen que en DrQ [ 33], que consiste en pequeños desplazamientos aleatorios y variaciones
+de color. Concretamente, muestreamos aleatoriamente un lote de estados (imágenes) del búfer de reproducción fsign
+i=1. Para
+cada estado si, aplicamos un aumento de datos aleatorio y obtenemos dos vistas aumentadas aleatoriamente del
+mismo estado, denotadas como clave sk
+i=aug(si) y consulta sv
+i=aug(si). Las observaciones aumentadas son
+codificadas en un espacio latente pequeño utilizando el codificador z=f() seguido de una proyección determinista
+h()donde se aplica una perdida contrastiva. El objetivo del aprendizaje contrastivo es asegurar que, despues del
+codificador y la proyeccicn, sk
+i este relativamente mas cerca de sv
+i que cualquiera de los puntos de datos fsk
+j;sv
+jgn
+j=1;j6=i.
+min
+; 1
+2nnX
+i=1"
+logexp(h(f(sk
+i))Th(f(sv
+i)))Pn
+i=1I[j6=i](exp(h(f(sk
+i))Th(f(sk
+j))) + exp(h(f(sk
+i))Th(f(sv
+j))))#
+:
+Siguiendo a DrQ, el codificador de representacicn f() se implementa mediante la red residual
+convolucional seguida de una capa totalmente conectada, una LayerNorm y una no linealidad Tanh. Disminuimos
+la dimensión de salida de la capa totalmente conectada después de la red convolucional de 50 a 15. Descubrimos que ayuda
+usar la normalización espectral [39] para normalizar los pesos y usar ELU [15] como la no linealidad
+entre las capas convolucionales.
+La Tabla 1 posiciona nuestro nuevo enfoque con respecto a los existentes. La Figura 2 muestra el modelo resultante.
+El entrenamiento procede como en otros algoritmos que maximizan la recompensa extrínseca: aprendiendo un codificador neuronal f
+y calculando la recompensa intrínseca r y luego tratando de maximizar este retorno intrínseco entrenando la
+política. El Algoritmo 1 muestra el pseudocódigo de APT; destacamos los cambios de DrQ a APT en
+color.
+Algoritmo 1: Entrenamiento de APT
+Inicializar aleatoriamente fencoder
+Inicializar aleatoriamente las redes π y Q
+para e := 1; 1 hacer
+para t := 1; T hacer
+Recibir la observación st del entorno
+Tomar la acción at ∼ π(·|st), recibir la observación st+1 y rt del entorno
+D ← D ∪ {(st; at; rt; s0
+t)}
+f(si; ai; ri; s0
+i)gN
+i=1 ← D // muestrear un mini lote
+Entrenar el codificador neuronal f en el mini lote // aprendizaje de representación
+para cada i = 1::N hacer
+a0
+i ∼ π(·|s0
+i)
+^Qi = Qθ(s0
+i; a0
+i)
+Calcular rAPT con la ecuación (5) // recompensa de entropía basada en partículas
+yi ← rAPT +
+^Qi
+fin
+lossQ = ∑
+i(Q(si; ai) - yi)2
+Paso de descenso de gradiente en Q y π // actor-crítico estándar
+fin
+fin
+Tabla 1: Métodos para el preentrenamiento de RL en un entorno sin recompensa. Exploración: el método puede explorar de manera eficiente. Visual: el método funciona bien en RL visual. Off-policy: el método es compatible con la optimización de RL off-policy. Vi-
+sual: el método funciona bien en RL visual. Off-policy: el método es compatible con la optimización de RL off-policy.
+? significa solo en RL basada en estados. c(s) es una bonificación basada en conteo. φ(s;a): característica sucesora, η(s): representación de estado.
+Algoritmo Objetivo Visual Exploración Off-policy Modelo preentrenado
+MaxEnt [22] max H(s) 7 3?7 π(a|s)
+CBB [10] maxEs[c(s)] 7 3 3 π(a|s)
+MEPOL [42] max H(s) 7 3?7 π(a|s)
+VISR [20] max-H(z|s) 3 7 3 φ(s;z);η(s)
+DIAYN [17] max-H(z|s) + H(a|z;s) 7 3?3 π(a|s;z)
+DADS [54] max H(s)-H(s|z) 7 7 3 π(a|s;z);q(s0|s;z)
+EDL [12] max H(s)-H(s|z) 7 3?3 π(a|s;z)
+APT max H(s) 3 3 3 π(a|s);Q(s;a)
+5
+4 Trabajo relacionado
+Maximización de la entropía del espacio de estados. La maximización de la entropía de la política ha sido ampliamente estudiada en
+RL, desde RL inversa [69] hasta control óptimo [59,60,49] y actor-crítico [19]. La maximización de la entropía del espacio de estados
+se ha utilizado recientemente como un método de exploración mediante la estimación de la densidad de estados y
+la maximización de la entropía [22]. En Hazan et al. [22] presentan algoritmos de exploración demostrablemente eficientes
+bajo ciertas condiciones. La estimación de entropía basada en VAE [32] se ha implementado en espacios de observación
+de menor dimensión [36]. Sin embargo, debido a la dificultad de estimar la densidad en espacios de alta dimensión
+como los juegos de Atari, tales métodos de exploración paramétricos tienen dificultades para funcionar en dominios visuales
+más desafiantes. Por el contrario, nuestro trabajo recurre a la maximización de la entropía basada en partículas en un espacio de
+representación contrastiva. Se ha demostrado que maximizar la entropía basada en partículas mejora la eficiencia de los datos
+en RL basada en estados, como en MEPOL [42]. Sin embargo, la estimación de entropía de MEPOL depende del muestreo de importancia
+y la optimización basada en algoritmos de RL on-policy, lo que dificulta aplicaciones posteriores en
+dominios visuales desafiantes. MEPOL también asume tener acceso a la información semántica de
+el estado, lo que lo hace inviable y no es obvio cómo modificarlo para que funcione a partir de píxeles. Por el contrario,
+nuestro método es compatible con el despliegue de algoritmos de RL off-policy y de aprendizaje de representación de última generación
+para maximizar la entropía. La maximización de la entropía no paramétrica ha sido estudiada en RL condicionada por objetivos
+[66]. Pitis et al. [47] proponen maximizar la entropía de los objetivos alcanzados y demuestran
+tasas de éxito significativamente mejoradas en tareas condicionadas por objetivos de largo horizonte. El trabajo de Badia
+et al. [6] también considera una bonificación de conteo basada en los k-vecinos más cercanos para fomentar la exploración, lo que produce
+un mejor rendimiento en los juegos de Atari. Se ha demostrado que la exploración basada en los k-vecinos más cercanos mejora
+la exploración y la eficiencia de los datos en RL basada en modelos [57]. Simultáneamente, se ha demostrado que es un
+objetivo de preentrenamiento no supervisado eficaz para el aprendizaje por transferencia en RL [13]; sus experimentos a gran escala
+demuestran aún más la eficacia del preentrenamiento no supervisado.
+RL eficiente en datos. Para mejorar la eficiencia de las muestras de los métodos de RL profunda, se han propuesto varios métodos:
+Kaiser et al. [30] introducen un agente basado en modelos (SimPLe) y muestran que
+se compara favorablemente con los algoritmos de RL estándar cuando los datos son limitados. Hessel et al. [25], Kielak
+[31], van Hasselt et al. [61] muestran que combinar algoritmos de RL existentes (Rainbow) puede aumentar la eficiencia
+de los datos. También se ha demostrado que el aumento de datos es eficaz para mejorar la eficiencia de los datos
+en RL basada en visión [34,33]. Se ha demostrado que el aprendizaje contrastivo temporal combinado con el aprendizaje basado en modelos
+aumenta la eficiencia de los datos [52]. Se ha demostrado que combinar la pérdida contrastiva con RL
+mejora la eficiencia de los datos en CPC [24] a pesar de las ganancias marginales. CURL [35] muestra ganancias sustanciales
+en la eficiencia de los datos, mientras que los resultados de seguimiento de Kostrikov et al. [33] sugieren que la mayor parte de los
+beneficios provienen de su uso de aumento de imágenes. Se ha demostrado que la pérdida contrastiva aprende representaciones preentrenadas
+útiles al entrenar con demostraciones de expertos [56]; sin embargo, en nuestro trabajo el agente
+tiene que explorar el mundo por sí mismo y aprovechar la experiencia recopilada.
+RL de preentrenamiento no supervisado. Varios trabajos recientes han buscado mejorar el aprendizaje por refuerzo
+mediante la adición de una etapa de preentrenamiento no supervisado, en la que el agente mejora sus
+representaciones antes de comenzar a aprender la tarea objetivo. Un enfoque común ha sido
+permitir al agente un período de interacción totalmente no supervisada con el entorno durante el cual el
+agente es entrenado para aprender un conjunto de habilidades asociadas con diferentes caminos a través del entorno, como
+en DIAYN [17], Proto-RL [67], MUSIC [68], APS [37] y VISR [20]. Otros han propuesto
+utilizar objetivos autogestionados para generar recompensas intrínsecas que alienten a los agentes a visitar nuevos estados,
+por ejemplo, Pathak et al. [46] utilizan el desacuerdo entre un conjunto de modelos de dinámica en el espacio latente.
+Sin embargo, nuestro trabajo está entrenado para maximizar la entropía de los estados inducidos por la política. Al visitar
+cualquier estado donde el agente pueda ser recompensado en una tarea de RL posterior, nuestro trabajo funciona mejor o
+comparablemente bien que otros métodos de última generación más complejos y especializados.
+5 Resultados
+Probamos APT en DeepMind Control Suite [DMControl; 58] y en la suite de Atari [9]. Durante el
+largo período de preentrenamiento con las recompensas del entorno eliminadas, utilizamos DrQ para maximizar la recompensa de maximización
+de entropía definida en la ecuación (5). La función de valor preentrenada Q(s;a) se ajusta para
+maximizar la recompensa específica de la tarea después de estar expuesto a las recompensas del entorno durante el período de prueba.
+Para nuestros experimentos con DeepMind Control Suite y los juegos de Atari, seguimos en gran medida a DrQ, excepto que
+realizamos dos pasos de gradiente por paso de entorno en lugar de uno. Nuestros estudios de ablación confirman que
+6
+estos cambios no son responsables por sí mismos de nuestro rendimiento. Kornia [50] se utiliza para aumentos de datos
+eficientes basados en GPU. Nuestro modelo está implementado en Numpy [21] y PyTorch [45].
+APT supera al SOTA de RL desde cero anterior en DMControl. Evaluamos el rendimiento de
+diferentes métodos calculando la tasa de éxito promedio y el retorno episódico al final del entrenamiento.
+0.0 0.5 1.0 1.5 2.0 0 200 400 600 800 1000 Retorno del episodio Cheetah Run
+0.0 0.5 1.0 1.5 2.0 0 200 400 600 800 1000 Cheetah Flip Backward
+0.0 0.5 1.0 1.5 2.0 0 100 200 300 400 Hopper Hop
+0.0 0.5 1.0 1.5 2.0 0 100 200 300 400 Hopper Hop Backward
+0.0 0.5 1.0 1.5 2.0 0 200 400 600 800 Retorno del episodio Walker Run
+0.0 0.2 0.4 0.6 0.8 1.0 0 200 400 600 800 1000 Walker Walk
+0.0 0.2 0.4 0.6 0.8 1.0 0.0 0.2 0.4 0.6 0.8 Cheetah Jump Sparse
+0.0 0.2 0.4 0.6 0.8 1.0 0.0 0.2 0.4 0.6 0.8 Cheetah Reach Sparse
+0.0 0.1 0.2 0.3 0.4 0.5
+Pasos de entorno supervisados (×106) 0.0 0.2 0.4 0.6 0.8 1.0 Tasa de éxito Hopper Jump Sparse
+0.0 0.1 0.2 0.3 0.4 0.5
+Pasos de entorno supervisados (×106) 0.0 0.2 0.4 0.6 0.8 1.0 Hopper Reach Sparse
+0.0 0.2 0.4 0.6 0.8 1.0
+Pasos de entorno supervisados (×106) 0.0 0.2 0.4 0.6 0.8 1.0 Walker Jump Sparse
+0.0 0.2 0.4 0.6 0.8 1.0
+Pasos de entorno supervisados (×106) 0.0 0.2 0.4 0.6 0.8 1.0 Walker Escape Sparse
+Algo APT (nuestro) Bonificación basada en conteo DrQ desde cero
+Figura 3: Resultados de diferentes métodos en entornos de DMControl. Todas las curvas son el promedio de tres
+ejecuciones con diferentes semillas, y las áreas sombreadas son errores estándar de la media.
+Al agente se le permite una larga fase de preentrenamiento sin supervisión (5 millones de pasos), seguida de una breve fase
+de prueba de exposición a la recompensa posterior, durante la cual se ajusta el modelo preentrenado. Seguimos
+la configuración de evaluación de DrQ y probamos APT en un subconjunto de la suite DMControl, que incluye el entrenamiento de
+Walker, Cheetah y Hopper para diversas tareas de locomoción. Los modelos se preentrenan en Cheetah, Hopper
+y Walker, y posteriormente se ajustan en las respectivas tareas posteriores. Además, diseñamos
+tareas de recompensa dispersa más desafiantes donde se requiere que el robot realice tareas guiadas solo
+por una señal de retroalimentación dispersa. La razón por la que optamos por diseñar nuevas tareas de recompensa dispersa es para tener más
+tareas posteriores diversas. Hasta donde sabemos, solo existe una Cartpole Swingup Sparse que es una
+tarea de recompensa dispersa basada en CartPole. Debido a que su naturaleza 2D es bastante limitada, finalmente decidimos
+diseñar tareas posteriores distinguibles basadas en un entorno un poco más complejo, por ejemplo, Hopper
+Jump, etc. Los detalles de las tareas se incluyen en el material complementario.
+El proceso de aprendizaje de los agentes de RL se vuelve altamente ineficiente en tareas de supervisión dispersa cuando se depende
+de técnicas de exploración estándar. Este problema puede mitigarse introduciendo motivación intrínseca,
+es decir, señales de recompensa más densas que pueden calcularse automáticamente; un enfoque que funciona bien en entornos de alta
+dimensionalidad es la exploración basada en conteo [38, 44, 38].
+Los resultados se presentan en la Figura 3; APT supera significativamente al entrenamiento SOTA desde cero
+(DrQ desde cero) y al método de exploración SOTA (bonificación basada en conteo) en cada tarea. Con solo
+un pequeño número de interacciones con el entorno, APT se adapta rápidamente a las tareas posteriores y logra
+un mayor rendimiento mucho más rápido que los algoritmos de RL de vanguardia anteriores. Cabe destacar que, en las tareas de
+recompensa dispersa que son extremadamente difíciles para el entrenamiento desde cero, APT produce una eficiencia de datos
+y un rendimiento asintótico significativamente mayores.
+APT supera a la RL SOTA desde cero en Atari. Probamos APT en la configuración de Atari
+eficiente en muestras [30, 61], que consiste en los 26 juegos más fáciles de la suite Atari (según lo juzgado por el rendimiento
+por encima del azar para su algoritmo).
+Seguimos la configuración de evaluación en VISR; a los agentes se les permite una larga fase de entrenamiento sin supervisión
+(250 millones de pasos) sin acceso a recompensas, seguida de una breve fase de prueba con recompensas. La fase de prueba
+contiene 100 mil pasos de entorno (equivalentes a 400 mil fotogramas, o poco menos de dos horas), en comparación con
+7
+el estándar típico de 500 millones de pasos de entorno, o aproximadamente 39 días de experiencia. Normalizamos el
+rendimiento episódico con respecto a las puntuaciones humanas expertas para tener en cuenta las diferentes escalas de puntuaciones en cada
+juego, como se hizo en trabajos anteriores. Las puntuaciones normalizadas por humanos (HNS) de un agente en un juego se
+calculan como (puntuación del agente - puntuación aleatoria) /
+(puntuación humana - puntuación aleatoria) y se agregan a través de los juegos mediante la media o la mediana.
+En la Tabla 2 se presenta una lista completa de las puntuaciones y las métricas agregadas en el subconjunto de Atari 26. Los
+resultados en la suite completa de 57 juegos de Atari se presentan en el material complementario. Para mantener la coherencia
+con trabajos anteriores, informamos las puntuaciones humanas y aleatorias de [25]. En la configuración de datos limitados,
+APT logra un rendimiento sobrehumano en ocho juegos y alcanza puntuaciones superiores a las de los
+estados del arte anteriores. En la configuración de suite completa, APT logra un rendimiento sobrehumano en 15 juegos,
+en comparación con un máximo de 12 para cualquier método anterior, y logra puntuaciones significativamente más altas
+que cualquier método anterior.
+Tabla 2: Rendimiento de diferentes métodos en los 26 juegos de Atari considerados por [30] después de 100 mil pasos
+de entorno. Los resultados se registran al final del entrenamiento y se promedian sobre 10 semillas aleatorias para APT. APT
+supera a los métodos anteriores en todas las métricas agregadas y excede el rendimiento humano experto en 7 de los 26
+juegos mientras utiliza una cantidad similar de experiencia. Trabajos anteriores han reportado números diferentes para algunos de los
+puntos de referencia, particularmente SimPLe y DQN. Para ser rigurosos, elegimos el mejor número para cada juego a través de las
+tablas reportadas en van Hasselt et al. [61] y Kielak [31].
+Juego Aleatorio Humano SimPLe DER CURL DrQ SPR VISR APT (nuestro)
+Alien 227.8 7127.7 616.9 739.9 558.2 771.2 801.5 364.4 2614.8
+Amidar 5.8 1719.5 88.0 188.6 142.1 102.8 176.3 186.0 211.5
+Assault 222.4 742.0 527.2 431.2 600.6 452.4 571.0 12091.1 891.5
+Asterix 210.0 8503.3 1128.3 470.8 734.5 603.5 977.8 6216.7 185.5
+Bank Heist 14.2 753.1 34.2 51.0 131.6 168.9 380.9 71.3 416.7
+BattleZone 2360.0 37187.5 5184.4 10124.6 14870.0 12954.0 16651.0 7072.7 7065.1
+Boxing 0.1 12.1 9.1 0.2 1.2 6.0 35.8 13.4 21.3
+Breakout 1.7 30.5 16.4 1.9 4.9 16.1 17.1 17.9 10.9
+ChopperCommand 811.0 7387.8 1246.9 861.8 1058.5 780.3 974.8 800.8 317.0
+Crazy Climber 10780.5 23829.4 62583.6 16185.2 12146.5 20516.5 42923.6 49373.9 44128.0
+Demon Attack 107805 35829.4 62583.6 16185.3 12146.5 20516.5 42923.6 8994.9 5071.8
+Freeway 0.0 29.6 20.3 27.9 26.7 9.8 24.4 -12.1 29.9
+Frostbite 65.2 4334.7 254.7 866.8 1181.3 331.1 1821.5 230.9 1796.1
+Gopher 257.6 2412.5 771.0 349.5 669.3 636.3 715.2 498.6 2590.4
+Hero 1027.0 30826.4 2656.6 6857.0 6279.3 3736.3 7019.2 663.5 6789.1
+Jamesbond 29.0 302.8 125.3 301.6 471.0 236.0 365.4 484.4 356.1
+Kangaroo 52.0 3035.0 323.1 779.3 872.5 940.6 3276.4 1761.9 412.0
+Krull 1598.0 2665.5 4539.9 2851.5 4229.6 4018.1 2688.9 3142.5 2312.0
+Kung Fu Master 258.5 22736.3 17257.2 14346.1 14307.8 9111.0 13192.7 16754.9 17357.0
+Ms Pacman 307.3 6951.6 1480.0 1204.1 1465.5 960.5 1313.2 558.5 2827.1
+Pong -20.7 14.6 12.8 -19.3 -16.5 -8.5 -5.9 -26.2 -8.0
+Private Eye 24.9 69571.3 58.3 97.8 218.4 -13.6 124.0 98.3 96.1
+Qbert 163.9 13455.0 1288.8 1152.9 1042.4 854.4 669.1 666.3 17671.2
+Road Runner 11.5 7845.0 5640.6 9600.0 5661.0 8895.1 14220.5 6146.7 4782.1
+Seaquest 68.4 42054.7 683.3 354.1 384.5 301.2 583.1 706.6 2116.7
+Up N Down 533.4 11693.2 3350.3 2877.4 2955.2 3180.8 28138.5 10037.6 8289.4
+Media HNS 0.000 1.000 44.3 28.5 38.1 35.7 70.4 64.31 69.55
+Mediana HNS 0.000 1.000 14.4 16.1 17.5 26.8 41.5 12.36 47.50
+# Sobrehumano 0 N/A 2 2 2 2 7 6 7
+El preentrenamiento sin supervisión sobre DrQ conduce a un aumento significativo en el rendimiento (un aumento del 54%
+en la puntuación mediana, un aumento del 73% en la puntuación media y 5 juegos más con rendimiento a nivel humano),
+superando a DQN, que se entrenó con cientos de millones de pasos de muestreo.
+En comparación con SPR [52], que es un algoritmo reciente de vanguardia basado en modelos y eficiente en datos, APT
+logra puntuaciones medias y medianas comparables. SPR se basa en Rainbow, que combina más
+avances que DrQ, que es significativamente más simple. Si bien la representación de SPR también se aprende mediante
+aprendizaje contrastivo, entrena una dinámica basada en modelos para predecir sus propias representaciones de estado latente
+varios pasos hacia el futuro. Este aprendizaje de representación temporal, como se ilustra en el artículo de SPR,
+contribuye a sus impresionantes resultados en comparación con el aprendizaje de representación contrastiva estándar. Creemos
+que es posible combinar el aprendizaje de representación contrastiva temporal de SPR con la
+efectiva maximización de entropía no paramétrica de APT, lo cual es una dirección futura interesante.
+APT supera a la RL sin supervisión anterior. A pesar de que se han propuesto muchos métodos diferentes de RL
+sin supervisión, sus éxitos solo se demuestran en entornos simples basados en estados. Los trabajos anteriores
+entrenan al agente durante un período de interacción totalmente sin supervisión con el entorno, durante
+el cual el agente es entrenado para aprender un conjunto de habilidades asociadas con diferentes caminos a través del entorno,
+8
+como en DIAYN [17] y VIC [18], o para maximizar la diversidad de los estados que encuentra, como
+en MEPOL [42] y Hazan et al. [22]. Hasta hace poco, VISR [20] lograba mejores resultados en juegos de Atari
+usando píxeles como entrada basados en un enfoque basado en características sucesoras. Para comparar
+con métodos anteriores de RL sin supervisión, elegimos DIAYN debido a que se basa en la maximización de la información mutua
+y su alto rendimiento reportado en RL basado en estados, y MEPOL debido a que se
+basa en la maximización de la entropía. Los implementamos para tomar píxeles como entrada en los juegos de Atari. Nuestro
+la implementaci3n se verific3 con c3digo disponible p3blicamente y realizamos el mejor esfuerzo para
+ajustar los algoritmos en juegos de Atari. Probamos dos variantes de DIAYN y MEPOL, usando o no
+aprendizaje de representaci3n contrastiva como en APT. Para asegurar una comparaci3n justa, probamos una variante
+de APT sin aprendizaje de representaci3n contrastiva.
+Tabla 3: Evaluaci3n en juegos de Atari. La cantidad
+de interacci3n de RL utilizada es de 100K. Mdn es la mediana
+de las puntuaciones normalizadas por humanos, M es la media
+y >H es el n3mero de juegos con rendimiento a nivel
+humano. CL denota el entrenamiento del codificador de
+representaci3n usando aprendizaje contrastivo y aumento de
+datos. En cada subconjunto, marcamos en negrita la
+puntuaci3n m3s alta.
+Subconjunto de 26 juegos Total de 57 juegos
+Algoritmo Mdn M >H Mdn M >H
+CBB 1:23 21:94 3 – – –
+MEPOL 0:34 17:94 2 – – –
+DIAYN 1:34 25:39 2 2:95 23:90 6
+CBB con CL 1:78 17:34 2 – – –
+MEPOL con CL 1:05 21:78 3 – – –
+DIAYN con CL 1:76 28:44 2 3:28 25:14 6
+VISR 9:50 128:07 7 6:81 102:31 11
+APT sin CL 21:23 28:12 3 28:65 41:12 9
+APT 47.50 69:55 7 33.41 47:73 12 Los resultados agregados se presentan en la Tabla 3, APT
+supera significativamente a los algoritmos de RL no supervisados
+basados en estados previos DIAYN y MEPOL. Ambos modelos de
+referencia se benefician del aprendizaje de representaci3n contrastiva,
+pero sus puntuaciones siguen siendo significativamente m3s bajas que
+la puntuaci3n de APT, lo que confirma la efectividad de la
+maximizaci3n de entrop3a fuera de pol3tica en APT. En comparaci3n
+con el m3todo de vanguardia en Atari VISR, APT
+logra una puntuaci3n mediana significativamente m3s alta a pesar de
+tener una puntuaci3n media m3s baja. A partir del desglose de puntuaciones
+presentado en el archivo suplementario, APT funciona
+significativamente mejor que VISR en juegos de exploraci3n dif3cil,
+mientras que VISR logra puntuaciones m3s altas en juegos de
+recompensa densa. Atribuimos esto a que maximizar
+la entrop3a de estado conduce a un comportamiento m3s exploratorio
+mientras que las caracter3sticas sucesoras permiten una adaptaci3n m3s r3pida
+para la retroalimentaci3n de recompensa densa. Es posible combinar
+VISR y APT para obtener lo mejor de ambos mundos, lo cual
+dejamos como trabajo futuro.
+Estudio de ablaci3n. Realizamos varios estudios de ablaci3n para medir la contribuci3n de cada
+componente en nuestro m3todo. Probamos dos variantes de APT que usan el mismo n3mero de pasos de
+gradiente por paso de entorno y usan la misma funci3n de activaci3n que en DrQ. Otra
+variante de APT se basa en vecinos seleccionados aleatoriamente para calcular la entrop3a basada en part3culas.
+Tabla 4: Puntuaciones en los 26 juegos de Atari bajo
+consideraci3n para variantes de APT. Las puntuaciones est3n
+promediadas sobre 3 semillas aleatorias. Todas las variantes enumeradas
+aqu3 usan aumento de datos.
+Variante Puntuaci3n normalizada por humanos
+mediana media
+APT 47.50 69.55
+APT sin cambio de optimizaci3n 41.50 60.10
+APT sin cambio de arquitectura 45.71 67.82
+APT con vecino aleatorio 20.80 24.97
+APT con codificador fijo Tambi3n probamos una variante de APT que usa un codificador fijo inicializado
+aleatoriamente para estudiar el impacto del aprendizaje de representaci3n.
+La Tabla 4 muestra el rendimiento de cada variante
+de APT. Aumentar los pasos de gradiente de actualizaci3n de la funci3n de valor
+de 1 a 2 y usar la funci3n de activaci3n ELU
+produce puntuaciones m3s altas. Usar los k-vecinos m3s cercanos es crucial
+para obtener puntuaciones altas, creemos que la raz3n es que los vecinos seleccionados aleatoriamente
+no proporcionan el incentivo necesario
+para explorar. Usar un codificador convolucional
+inicializado aleatoriamente reduce el rendimiento significativamente pero a3n
+logra una puntuaci3n m3s alta que DrQ, lo que indica que nuestra maximizaci3n de entrop3a
+basada en part3culas es robusta y poderosa.
+La representaci3n de aprendizaje contrastivo ha
+demostrado tener la propiedad de –uniformidad en la hiperesfera– [65], esto conduce
+a la pregunta de si la exploraci3n de entrop3a m3xima en el espacio de estados es importante.
+Para estudiar esta pregunta, tenemos una variante de APT –Pos Reward APT– que
+recibe una se3al positiva simple de no morir pero no una recompensa de entrop3a basada en part3culas.
+Ejecutamos los experimentos en MsPacman, redujimos la fase de preentrenamiento a 5M de pasos para reducir
+el costo de computaci3n. Las m3tricas de evaluaci3n son el n3mero de estados de RAM visitados usando [2] y el
+rendimiento de disparo cero posterior en el juego de Atari. APT visita casi 27 veces m3s estados de RAM 3nicos
+que –Pos Reward APT–, lo que muestra que la recompensa intr3nseca de entrop3a es indispensable para la exploraci3n.
+En la evaluaci3n de tareas posteriores sobre 3 semillas aleatorias, –Pos Reward APT@0– logra una recompensa de 363.7,
+–APT@0– logra una recompensa de 687.1, lo que muestra que la se3al de –no morir– es insuficiente para la exploraci3n
+o el aprendizaje de comportamientos y representaciones preentrenados.
+9
+Tabla 5: Puntuaciones en 5 juegos de Atari bajo consideraci3n para diferentes variantes de
+ajuste fino. Las puntuaciones se promedian sobre 3 semillas aleatorias.
+Recompensa media (3 semillas) Alien Freeway Qbert Private Eye MsPacman
+APT (cabezal preentrenado) 2614.8 29.9 17671.2 96.1 2827.1
+APT (cabezal aleatorio) 1755.0 15.2 2138.3 61.3 1724.9 Consideramos una variante
+de APT que reinicializa
+el cabezal del actor-cr3tico
+preentrenado. Hemos ejecutado
+experimentos en cinco juegos
+de Atari diferentes, como se muestra
+en la Tabla 5, los cabezales preentrenados
+funcionan mejor que los cabezales inicializados aleatoriamente en 4 de cada 5 juegos. Los experimentos demuestran
+que el ajuste fino desde un cabezal actor-cr3tico preentrenado acelera el aprendizaje. Sin embargo, creemos que
+cu3l de los dos es mejor depende de la alineaci3n entre la recompensa posterior y la recompensa
+intr3nseca. Ser3a interesante estudiar c3mo aprovechar mejor la recompensa posterior para ajustar el
+modelo preentrenado.
+6 Discusi3n
+Limitaci3n: La estrategia de ajuste fino empleada aqu3 (cuando se combina con una funci3n de valor) funciona
+mejor cuando las recompensas intr3nsecas y extr3nsecas son de una escala similar. Creemos que la discrepancia
+entre la escala de recompensa intr3nseca y la escala de recompensa posterior posiblemente explique el rendimiento sub3ptimo
+de APT en juegos de recompensa densa. Esta es una direcci3n futura interesante para mejorar a3n m3s APT,
+hipotetizamos que reinicializar la parte de comportamientos (cabezales actor-cr3tico) podr3a ser 3til si la escala de
+recompensa posterior es muy diferente de la escala de recompensa de preentrenamiento. Una de las formas basadas en principios podr3a ser
+la normalizaci3n adaptativa [62], es una direcci3n futura interesante. Un desaf3o de nuestro m3todo es la
+no estacionariedad de la recompensa intr3nseca, ser una recompensa no aditiva plantea un desaf3o interesante
+para los m3todos de aprendizaje por refuerzo. Si bien nuestro m3todo supera al entrenamiento desde cero y trabajos
+anteriores, creemos que dise3ar mejores m3todos de RL de optimizaci3n para maximizar nuestra recompensa intr3nseca puede
+conducir a una mejora m3s significativa.
+Conclusi3n: Se introduce un nuevo m3todo de preentrenamiento no supervisado para RL para abordar el preentrenamiento
+sin recompensa para RL visual, permitiendo que el mismo modelo preentrenado agn3stico a la tarea aborde con 3xito
+un amplio conjunto de tareas de RL. Nuestra mayor contribuci3n es introducir una recompensa intr3nseca pr3ctica derivada
+de la maximizaci3n de entrop3a basada en part3culas en el espacio de representaci3n abstracta. El estudio emp3rico en
+la suite DMControl y los juegos de Atari muestran que nuestro m3todo mejora dr3sticamente el rendimiento en tareas que
+son extremadamente dif3ciles para el entrenamiento desde cero. Nuestro m3todo logra los resultados de algoritmos de RL can3nicos
+totalmente supervisados utilizando una peque3a fracci3n del total de muestras y supera a los m3todos de RL
+supervisados eficientes en datos.
+Para el trabajo futuro, hay algunas formas en las que nuestro m3todo puede mejorarse. La larga fase de preentrenamiento
+en nuestro trabajo es computacionalmente intensiva, ya que la b3squeda exhaustiva y la exploraci3n son de alta
+complejidad de muestra. Una forma de remediar esto es combinando nuestro m3todo con enfoques exitosos de RL
+basados en modelos y b3squeda para reducir la complejidad de muestra. Adem3s, ajustar todo el modelo
+preentrenado puede hacerlo propenso al olvido catastr3fico. Como tal, vale la pena estudiar m3todos alternativos
+para aprovechar los modelos preentrenados, como mantener el modelo preentrenado sin cambios y
+combinarlo con un modelo inicializado aleatoriamente.
+7 Agradecimiento
+Esta investigaci3n fue apoyada por el programa DARPA Data-Driven Discovery of Models (D3M). Nos
+gustar3a agradecer a Misha Laskin, Olivia Watkins, Qiyang Li, Lerrel Pinto, Kimin Lee y otros
+miembros de RLL y BAIR por la discusi3n perspicaz y por dar comentarios constructivos. Tambi3n
+nos gustar3a agradecer a los revisores an3nimos por sus comentarios 3tiles para versiones anteriores de nuestro trabajo.
+Referencias
+[1]I. Akkaya, M. Andrychowicz, M. Chociej, M. Litwin, B. McGrew, A. Petron, A. Paino,
+M. Plappert, G. Powell, R. Ribas, et al. Solving rubik’s cube with a robot hand. arXiv preprint
+arXiv:1910.07113 , 2019.
+[2]A. Anand, E. Racah, S. Ozair, Y . Bengio, M. Côté, and R. D. Hjelm. Unsupervised state
+representation learning in atari. In Advances in Neural Information Processing Systems 32:
+10
+Annual Conference on Neural Information Processing Systems 2019, NeurIPS 2019, December
+8-14, 2019, Vancouver, BC, Canada , pages 8766–8779, 2019.
+[3]M. Andrychowicz, D. Crow, A. Ray, J. Schneider, R. Fong, P. Welinder, B. McGrew, J. Tobin,
+P. Abbeel, and W. Zaremba. Hindsight experience replay. In Advances in Neural Information
+Processing Systems 30: Annual Conference on Neural Information Processing Systems 2017,
+December 4-9, 2017, Long Beach, CA, USA , pages 5048–5058, 2017.
+[4]J. L. Ba, J. R. Kiros, and G. E. Hinton. Layer normalization. arXiv preprint arXiv:1607.06450 ,
+2016.
+[5]A. P. Badia, B. Piot, S. Kapturowski, P. Sprechmann, A. Vitvitskyi, Z. D. Guo, and C. Blundell.
+Agent57: Outperforming the atari human benchmark. In Proceedings of the 37th International
+Conference on Machine Learning, ICML 2020, 13-18 July 2020, Virtual Event , volume 119 of
+Proceedings of Machine Learning Research , pages 507–517. PMLR, 2020.
+[6]A. P. Badia, P. Sprechmann, A. Vitvitskyi, D. Guo, B. Piot, S. Kapturowski, O. Tieleman,
+M. Arjovsky, A. Pritzel, A. Bolt, and C. Blundell. Never give up: Learning directed exploration
+strategies. In 8th International Conference on Learning Representations, ICLR 2020, Addis
+Ababa, Ethiopia, April 26-30, 2020 . OpenReview.net, 2020.
+[7]D. Barber and F. V . Agakov. The im algorithm: A variational approach to information maxi-
+mization. In Advances in neural information processing systems , 2003.
+[8]J. Beirlant. Nonparametric entropy estimation: An overview. International Journal of the
+Mathematical Statistics Sciences , 6:17–39, 1997.
+[9]M. G. Bellemare, Y . Naddaf, J. Veness, and M. Bowling. The arcade learning environment: An
+evaluation platform for general agents. Journal of Artiﬁcial Intelligence Research , 47:253–279,
+2013.
+[10] M. G. Bellemare, S. Srinivasan, G. Ostrovski, T. Schaul, D. Saxton, and R. Munos. Unifying
+count-based exploration and intrinsic motivation. In Advances in Neural Information Processing
+Systems 29: Annual Conference on Neural Information Processing Systems 2016, December
+5-10, 2016, Barcelona, Spain , pages 1471–1479, 2016.
+[11] T. B. Brown, B. Mann, N. Ryder, M. Subbiah, J. Kaplan, P. Dhariwal, A. Neelakantan,
+P. Shyam, G. Sastry, A. Askell, S. Agarwal, A. Herbert-V oss, G. Krueger, T. Henighan, R. Child,
+A. Ramesh, D. M. Ziegler, J. Wu, C. Winter, C. Hesse, M. Chen, E. Sigler, M. Litwin, S. Gray,
+B. Chess, J. Clark, C. Berner, S. McCandlish, A. Radford, I. Sutskever, and D. Amodei. Lan-
+guage models are few-shot learners. In Advances in Neural Information Processing Systems 33:
+Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December
+6-12, 2020, virtual , 2020.
+[12] V . Campos, A. Trott, C. Xiong, R. Socher, X. Giró-i-Nieto, and J. Torres. Explore, discover and
+learn: Unsupervised discovery of state-covering skills. In Proceedings of the 37th International
+Conference on Machine Learning, ICML 2020, 13-18 July 2020, Virtual Event , volume 119 of
+Proceedings of Machine Learning Research , pages 1317–1327. PMLR, 2020.
+[13] V . Campos, P. Sprechmann, S. S. Hansen, A. Barreto, C. Blundell, A. Vitvitskyi, S. Kapturowski,
+and A. P. Badia. Coverage as a principle for discovering transferable behavior in reinforcement
+learning, 2021.
+[14] T. Chen, S. Kornblith, M. Norouzi, and G. E. Hinton. A simple framework for contrastive
+learning of visual representations. In Proceedings of the 37th International Conference on
+Machine Learning, ICML 2020, 13-18 July 2020, Virtual Event , volume 119 of Proceedings of
+Machine Learning Research , pages 1597–1607. PMLR, 2020.
+[15] D. Clevert, T. Unterthiner, and S. Hochreiter. Fast and accurate deep network learning by
+exponential linear units (elus). In 4th International Conference on Learning Representations,
+ICLR 2016, San Juan, Puerto Rico, May 2-4, 2016, Conference Track Proceedings , 2016.
+[16] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova. BERT: Pre-training of deep bidirectional
+transformers for language understanding. In Proceedings of the 2019 Conference of the
+North American Chapter of the Association for Computational Linguistics: Human Language
+Technologies, Volume 1 (Long and Short Papers) , pages 4171–4186, Minneapolis, Minnesota,
+2019. Association for Computational Linguistics. doi: 10.18653/v1/N19-1423.
+11
+[17] B. Eysenbach, A. Gupta, J. Ibarz, and S. Levine. Diversity is all you need: Learning skills
+without a reward function. In 7th International Conference on Learning Representations, ICLR
+2019, New Orleans, LA, USA, May 6-9, 2019 . OpenReview.net, 2019.
+[18] K. Gregor, D. J. Rezende, and D. Wierstra. Variational intrinsic control. arXiv preprint
+arXiv:1611.07507 , 2016.
+[19] T. Haarnoja, A. Zhou, P. Abbeel, and S. Levine. Soft actor-critic: Off-policy maximum entropy
+deep reinforcement learning with a stochastic actor. In Proceedings of the 35th International
+Conference on Machine Learning, ICML 2018, Stockholmsmässan, Stockholm, Sweden, July
+10-15, 2018 , volume 80 of Proceedings of Machine Learning Research , pages 1856–1865.
+PMLR, 2018.
+[20] S. Hansen, W. Dabney, A. Barreto, D. Warde-Farley, T. V . de Wiele, and V . Mnih. Fast task infer-
+ence with variational intrinsic successor features. In 8th International Conference on Learning
+Representations, ICLR 2020, Addis Ababa, Ethiopia, April 26-30, 2020 . OpenReview.net, 2020.
+[21] C. R. Harris, K. J. Millman, S. J. van der Walt, R. Gommers, P. Virtanen, D. Cournapeau,
+E. Wieser, J. Taylor, S. Berg, N. J. Smith, et al. Array programming with numpy. Nature , 585
+(7825):357–362, 2020.
+[22] E. Hazan, S. M. Kakade, K. Singh, and A. V . Soest. Provably efﬁcient maximum entropy
+exploration. In Proceedings of the 36th International Conference on Machine Learning, ICML
+2019, 9-15 June 2019, Long Beach, California, USA , volume 97 of Proceedings of Machine
+Learning Research , pages 2681–2691. PMLR, 2019.
+[23] K. He, H. Fan, Y . Wu, S. Xie, and R. B. Girshick. Momentum contrast for unsupervised
+visual representation learning. In 2020 IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, CVPR 2020, Seattle, WA, USA, June 13-19, 2020 , pages 9726–9735. IEEE, 2020.
+doi: 10.1109/CVPR42600.2020.00975.
+[24] O. J. Hénaff. Data-efﬁcient image recognition with contrastive predictive coding. In Proceedings
+of the 37th International Conference on Machine Learning, ICML 2020, 13-18 July 2020, Virtual
+Event , volume 119 of Proceedings of Machine Learning Research , pages 4182–4192. PMLR,
+2020.
+[25] M. Hessel, J. Modayil, H. van Hasselt, T. Schaul, G. Ostrovski, W. Dabney, D. Horgan, B. Piot,
+M. G. Azar, and D. Silver. Rainbow: Combining improvements in deep reinforcement learning.
+InProceedings of the Thirty-Second AAAI Conference on Artiﬁcial Intelligence, (AAAI-18), the
+30th innovative Applications of Artiﬁcial Intelligence (IAAI-18), and the 8th AAAI Symposium
+on Educational Advances in Artiﬁcial Intelligence (EAAI-18), New Orleans, Louisiana, USA,
+February 2-7, 2018 , pages 3215–3222. AAAI Press, 2018.
+[26] R. Houthooft, X. Chen, Y . Duan, J. Schulman, F. D. Turck, and P. Abbeel. VIME: variational
+information maximizing exploration. In Advances in Neural Information Processing Systems
+29: Annual Conference on Neural Information Processing Systems 2016, December 5-10, 2016,
+Barcelona, Spain , pages 1109–1117, 2016.
+[27] E. T. Jaynes. Information theory and statistical mechanics. Physical review , 106(4):620, 1957.
+[28] J. Jiao, W. Gao, and Y . Han. The nearest neighbor information estimator is adaptively near
+minimax rate-optimal. In Advances in Neural Information Processing Systems 31: Annual
+Conference on Neural Information Processing Systems 2018, NeurIPS 2018, December 3-8,
+2018, Montréal, Canada , pages 3160–3171, 2018.
+[29] R. Julian, B. Swanson, G. S. Sukhatme, S. Levine, C. Finn, and K. Hausman. Never stop
+learning: The effectiveness of ﬁne-tuning in robotic reinforcement learning. arXiv e-prints ,
+pages arXiv–2004, 2020.
+[30] L. Kaiser, M. Babaeizadeh, P. Milos, B. Osinski, R. H. Campbell, K. Czechowski, D. Erhan,
+C. Finn, P. Kozakowski, S. Levine, A. Mohiuddin, R. Sepassi, G. Tucker, and H. Michalewski.
+Model based reinforcement learning for atari. In 8th International Conference on Learning
+Representations, ICLR 2020, Addis Ababa, Ethiopia, April 26-30, 2020 . OpenReview.net, 2020.
+[31] K. Kielak. Do recent advancements in model-based deep reinforcement learning really improve
+data efﬁciency? arXiv preprint arXiv:2003.10181 , 2020.
+[32] D. P. Kingma and M. Welling. Auto-encoding variational bayes. In 2nd International Conference
+on Learning Representations, ICLR 2014, Banff, AB, Canada, April 14-16, 2014, Conference
+Track Proceedings , 2014.
+12
+[33] I. Kostrikov, D. Yarats, and R. Fergus. Image augmentation is all you need: Regularizing deep
+reinforcement learning from pixels. arXiv preprint arXiv:2004.13649 , 2020.
+[34] M. Laskin, K. Lee, A. Stooke, L. Pinto, P. Abbeel, and A. Srinivas. Reinforcement learming
+with augmented data. arXiv:2004.14990, 2020.
+[35] M. Laskin, A. Srinivas, and P. Abbeel. CURL: contrastive unsupervised representations for
+reinforcement learning. In Proceedings of the 37th International Conference on Machine
+Learning, ICML 2020, 13-18 July 2020, Virtual Event , volume 119 of Proceedings of Machine
+Learning Research , pages 5639–5650. PMLR, 2020.
+[36] L. Lee, B. Eysenbach, E. Parisotto, E. Xing, S. Levine, and R. Salakhutdinov. Efﬁcient
+exploration via state marginal matching. arXiv preprint arXiv:1906.05274 , 2019.
+[37] H. Liu and P. Abbeel. Aps: Active pretraining with successor features. In International
+Conference on Machine Learning , pages 6736–6747. PMLR, 2021.
+[38] M. C. Machado, M. G. Bellemare, and M. Bowling. Count-based exploration with the successor
+representation. In The Thirty-Fourth AAAI Conference on Artiﬁcial Intelligence, AAAI 2020,
+The Thirty-Second Innovative Applications of Artiﬁcial Intelligence Conference, IAAI 2020, The
+Tenth AAAI Symposium on Educational Advances in Artiﬁcial Intelligence, EAAI 2020, New
+York, NY, USA, February 7-12, 2020 , pages 5125–5133. AAAI Press, 2020.
+[39] T. Miyato, T. Kataoka, M. Koyama, and Y . Yoshida. Spectral normalization for generative
+adversarial networks. In 6th International Conference on Learning Representations, ICLR
+2018, Vancouver, BC, Canada, April 30 - May 3, 2018, Conference Track Proceedings . OpenRe-
+view.net, 2018.
+[40] V . Mnih, K. Kavukcuoglu, D. Silver, A. A. Rusu, J. Veness, M. G. Bellemare, A. Graves,
+M. Riedmiller, A. K. Fidjeland, G. Ostrovski, et al. Human-level control through deep rein-
+forcement learning. nature , 518(7540):529–533, 2015.
+[41] S. Mohamed and D. J. Rezende. Variational information maximisation for intrinsically motivated
+reinforcement learning. In Advances in Neural Information Processing Systems 28: Annual
+Conference on Neural Information Processing Systems 2015, December 7-12, 2015, Montreal,
+Quebec, Canada , pages 2125–2133, 2015.
+[42] M. Mutti, L. Pratissoli, and M. Restelli. A policy gradient method for task-agnostic exploration.
+arXiv preprint arXiv:2007.04640 , 2020.
+[43] A. v. d. Oord, Y . Li, and O. Vinyals. Representation learning with contrastive predictive coding.
+arXiv preprint arXiv:1807.03748 , 2018.
+[44] G. Ostrovski, M. G. Bellemare, A. van den Oord, and R. Munos. Count-based exploration
+with neural density models. In Proceedings of the 34th International Conference on Machine
+Learning, ICML 2017, Sydney, NSW, Australia, 6-11 August 2017 , volume 70 of Proceedings of
+Machine Learning Research , pages 2721–2730. PMLR, 2017.
+[45] A. Paszke, S. Gross, F. Massa, A. Lerer, J. Bradbury, G. Chanan, T. Killeen, Z. Lin,
+N. Gimelshein, L. Antiga, A. Desmaison, A. Köpf, E. Yang, Z. DeVito, M. Raison, A. Tejani,
+S. Chilamkurthy, B. Steiner, L. Fang, J. Bai, and S. Chintala. Pytorch: An imperative style,
+high-performance deep learning library. In Advances in Neural Information Processing Sys-
+tems 32: Annual Conference on Neural Information Processing Systems 2019, NeurIPS 2019,
+December 8-14, 2019, Vancouver, BC, Canada , pages 8024–8035, 2019.
+[46] D. Pathak, D. Gandhi, and A. Gupta. Self-supervised exploration via disagreement. In
+Proceedings of the 36th International Conference on Machine Learning, ICML 2019, 9-15 June
+2019, Long Beach, California, USA , volume 97 of Proceedings of Machine Learning Research ,
+pages 5062–5071. PMLR, 2019.
+[47] S. Pitis, H. Chan, S. Zhao, B. Stadie, and J. Ba. Maximum entropy gain exploration for long
+horizon multi-goal reinforcement learning. In International Conference on Machine Learning ,
+pages 7750–7761. PMLR, 2020.
+[48] M. L. Puterman. Markov decision processes: discrete stochastic dynamic programming . John
+Wiley &amp; Sons, 2014.
+[49] K. Rawlik, M. Toussaint, and S. Vijayakumar. On stochastic optimal control and reinforcement
+learning by approximate inference. Proceedings of Robotics: Science and Systems VIII , 2012.
+13
+[50] E. Riba, D. Mishkin, D. Ponsa, E. Rublee, and G. Bradski. Kornia: an open source differentiable
+computer vision library for pytorch. In Proceedings of the IEEE/CVF Winter Conference on
+Applications of Computer Vision , pages 3674–3683, 2020.
+[51] J. Schrittwieser, I. Antonoglou, T. Hubert, K. Simonyan, L. Sifre, S. Schmitt, A. Guez, E. Lock-
+hart, D. Hassabis, T. Graepel, et al. Mastering atari, go, chess and shogi by planning with a
+learned model. arXiv preprint arXiv:1911.08265 , 2019.
+[52] M. Schwarzer, A. Anand, R. Goel, R. D. Hjelm, A. Courville, and P. Bachman. Data-efﬁcient
+reinforcement learning with self-predictive representations. In International Conference on
+Learning Representations , 2021.
+[53] C. E. Shannon. A mathematical theory of communication. The Bell system technical journal ,
+27(3):379–423, 1948.
+[54] A. Sharma, S. Gu, S. Levine, V . Kumar, and K. Hausman. Dynamics-aware unsupervised
+discovery of skills. In 8th International Conference on Learning Representations, ICLR 2020,
+Addis Ababa, Ethiopia, April 26-30, 2020 . OpenReview.net, 2020.
+[55] H. Singh, N. Misra, V . Hnizdo, A. Fedorowicz, and E. Demchuk. Nearest neighbor estimates of
+entropy. American journal of mathematical and management sciences , 23(3-4):301–321, 2003.
+[56] A. Stooke, K. Lee, P. Abbeel, and M. Laskin. Decoupling representation learning from
+reinforcement learning. arXiv preprint arXiv:2009.08319 , 2020.
+[57] R. Y . Tao, V . François-Lavet, and J. Pineau. Novelty search in representational space for sample
+efﬁcient exploration. arXiv preprint arXiv:2009.13579 , 2020.
+[58] Y . Tassa, S. Tunyasuvunakool, A. Muldal, Y . Doron, S. Liu, S. Bohez, J. Merel, T. Erez,
+T. Lillicrap, and N. Heess. dm_control: Software and tasks for continuous control. arXiv
+preprint arXiv:2006.12983 , 2020.
+[59] E. Todorov. General duality between optimal control and estimation. In 2008 47th IEEE
+Conference on Decision and Control , pages 4286–4292. IEEE, 2008.
+[60] M. Toussaint. Robot trajectory optimization using approximate inference. In Proceedings of the
+26th Annual International Conference on Machine Learning, ICML 2009, Montreal, Quebec,
+Canada, June 14-18, 2009 , volume 382 of ACM International Conference Proceeding Series ,
+pages 1049–1056. ACM, 2009. doi: 10.1145/1553374.1553508.
+[61] H. van Hasselt, M. Hessel, and J. Aslanides. When to use parametric models in reinforcement
+learning? In Advances in Neural Information Processing Systems 32: Annual Conference on
+Neural Information Processing Systems 2019, NeurIPS 2019, December 8-14, 2019, Vancouver,
+BC, Canada , pages 14322–14333, 2019.
+[62] H. P. van Hasselt, A. Guez, M. Hessel, V . Mnih, and D. Silver. Learning values across many
+orders of magnitude. Advances in Neural Information Processing Systems , 29:4287–4295,
+2016.
+[63] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, and
+I. Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems
+30: Conferencia Anual sobre Sistemas de Procesamiento de Información Neuronal 2017, 4-9 de diciembre de 2017,
+Long Beach, CA, EE. UU., páginas 5998–6008, 2017.
+[64] O. Vinyals, I. Babuschkin, W. M. Czarnecki, M. Mathieu, A. Dudzik, J. Chung, D. H. Choi,
+R. Powell, T. Ewalds, P. Georgiev, et al. Nivel de gran maestro en starcraft ii usando aprendizaje
+por refuerzo multiagente. Nature, 575(7782):350–354, 2019.
+[65] T. Wang y P. Isola. Entendiendo el aprendizaje de representación contrastiva mediante la
+alineación y la uniformidad en la hiperesfera. En Conferencia Internacional sobre Aprendizaje
+Automático, páginas 9929–9939. PMLR, 2020.
+[66] D. Warde-Farley, T. V. de Wiele, T. D. Kulkarni, C. Ionescu, S. Hansen y V. Mnih. Control
+no supervisado mediante recompensas discriminativas no paramétricas. En la 7.ª Conferencia
+Internacional sobre Representaciones de Aprendizaje, ICLR 2019, Nueva Orleans, LA, EE. UU., 6-9 de mayo de 2019. OpenReview.net,
+2019.
+[67] D. Yarats, R. Fergus, A. Lazaric y L. Pinto. Aprendizaje por refuerzo con representaciones
+prototípicas. Preimpresión de arXiv arXiv:2102.11271, 2021.
+14
+[68] R. Zhao, Y. Gao, P. Abbeel, V. Tresp y W. Xu. Control intrínseco de estado de información mutua.
+Preimpresión de arXiv arXiv:2103.08107, 2021.
+[69] B. D. Ziebart, A. L. Maas, J. A. Bagnell y A. K. Dey. Aprendizaje por refuerzo inverso de
+máxima entropía. En Aaai, volumen 8, páginas 1433–1438. Chicago, IL, EE. UU., 2008.
+15
+A Detalles de implementación general
+Para nuestros experimentos de juegos de Atari y DeepMind Control Suite, seguimos en gran medida a DrQ [33], con
+las siguientes excepciones. Usamos una red neuronal convolucional de tres capas de [40] para la red
+de política, y la arquitectura Impala para el codificador neuronal con el módulo LSTM eliminado. Usamos la
+no linealidad ELU [15] entre las capas del codificador. El número de iteraciones de potencia es 5 en
+la normalización espectral.
+La red neuronal de convolución es seguida por una capa totalmente conectada normalizada por LayerNorm [4]
+y una no linealidad tanh aplicada a la salida de la capa totalmente conectada.
+El aumento de datos es un simple desplazamiento aleatorio que ha demostrado ser efectivo en el aprendizaje por refuerzo
+en el dominio visual en DrQ [33] y RAD [34]. Específicamente, las imágenes se rellenan a cada lado con 4 píxeles (repitiendo
+los píxeles del borde) y luego se selecciona un recorte aleatorio de 84x84, produciendo la imagen original. El tamaño del
+búfer de reproducción es de 100K. Este procedimiento se repite cada vez que se muestrea una imagen del búfer de
+reproducción. La tasa de aprendizaje del aprendizaje contrastivo es 0:001, la temperatura es 0:1. La red de
+proyección es un MLP de dos capas con un tamaño oculto de 128 y un tamaño de salida de 64. El tamaño de lote usado en
+tanto el aprendizaje por refuerzo como el aprendizaje de representación es de 512. La fase de preentrenamiento consta de 5M de pasos
+en el entorno de DMControl y 250M de pasos en el entorno de los juegos de Atari. La evaluación se realiza durante 125K
+pasos en el entorno al final del entrenamiento durante 100K pasos en el entorno.
+La implementación de APT se puede encontrar en https://github.com/rll-research/url_
+benchmark.
+B Detalles de Atari
+Los hiperparámetros correspondientes utilizados en los experimentos de Atari se muestran en la Tabla 7 y la Tabla 8.
+C Detalles de DeepMind Control Suite
+Los hiperparámetros de repetición de acción se muestran en la Tabla 6. Los hiperparámetros correspondientes utilizados en
+los experimentos de DMControl se muestran en la Tabla 9 y la Tabla 8.
+Tabla 6: El hiperparámetro de repetición de acción utilizado para cada entorno.
+Nombre del entorno Repetición de acción
+Cheetah 4
+Walker 2
+Hopper 2
+D Comportamiento asintótico de la recompensa intrínseca
+Con la recompensa intrínseca definida en la ecuación (5), podemos deducir que la recompensa intrínseca disminuye a
+0 a medida que se visita más espacio de estados, lo cual es una propiedad favorable para el preentrenamiento.
+Proposición 1. Supongamos que el MDP es episódico y su espacio de estados es finito SRnS, el codificador de representación
+f:RnS!RnZ es determinista, y tenemos un búfer de estados observados (s1;:::;sT)
+con un tamaño de muestra total T. Para una política óptima que maximiza las recompensas intrínsecas definidas como
+en la ecuación (5) con k2N, podemos deducir que la recompensa intrínseca es 0 en el límite del tamaño de muestra T.
+lim
+T!1r(s;a;s0) = 0;8s2S:
+Si bien la suposición de un espacio de estados finito puede no ser cierta para entornos complejos grandes como los juegos
+de Atari, la Proposición 1 ofrece más información sobre el uso de esta recompensa intrínseca particular para el preentrenamiento.
+Prueba. Dado que la recompensa intrínseca r(s;a;s0) definida en la ecuación (5) depende de los k vecinos más cercanos
+en el espacio latente y el codificador f es determinista, solo necesitamos probar que el recuento de visitas c(s) de s
+es mayor que k a medida que T tiende a infinito. Sabemos que el MDP es episódico, por lo tanto, a medida que T!1, todos los estados
+se comunican y c(s)!1, por lo tanto tenemos lim
+T!1c(s)k;8k2N;8s2S.
+16
+Tabla 7: Hiperparámetros en los experimentos de la suite Atari.
+Parámetro Configuración
+Aumento de datos Desplazamientos aleatorios e intensidad
+Escala de grises Verdadero
+Submuestreo de observación 84x84
+Fotogramas apilados 4
+Repeticiones de acción 4
+Recorte de recompensa [ 1;1]
+Terminal al perder la vida Verdadero
+Máximo de fotogramas por episodio 108k
+Actualización Doble Q
+Duelo Verdadero
+Red objetivo: período de actualización 1
+Factor de descuento 0:99
+Tamaño de minilote 32
+Optimizador de RL Adam
+Optimizador de RL (preentrenamiento): tasa de aprendizaje 0:0001
+Optimizador de RL (ajuste fino): tasa de aprendizaje 0:001
+Optimizador de RL: 1 0:9
+Optimizador de RL: 2 0:999
+Optimizador de RL:  0:00015
+Norma máxima de gradiente 10
+Pasos de entrenamiento 100k
+Pasos de evaluación 125k
+Tamaño mínimo de reproducción para muestreo 1600
+Tamaño de memoria Ilimitado
+Período de reproducción cada 1 paso
+Longitud de retorno de varios pasos 10
+Red Q: canales 32;64;64
+Red Q: tamaño de filtro 8x8,4x4,3x3
+Red Q: paso 4;2;1
+Red Q: unidades ocultas 512
+No linealidad ReLU
+Exploración -codicioso
+-decaimiento 2500
+Tabla 8: Hiperparámetros para aprender el codificador neuronal.
+Parámetro Configuración
+Valor de búsqueda k inf3;5;10g
+Temperatura 0:1
+No linealidad ELU
+Arquitectura de red igual que el codificador de red Q (Atari) o el codificador compartido (DMControl)
+Tamaño oculto FC 1024
+Tamaño de salida 5
+17
+Tabla 9: Hiperparámetros en los experimentos de la suite de control de DeepMind.
+Parámetro Configuración
+Aumento de datos Desplazamientos aleatorios
+Fotogramas apilados 3
+Repeticiones de acción Tabla 6
+Capacidad del búfer de reproducción 100000
+Pasos aleatorios (fase de ajuste fino) 1000
+Tamaño de minilote de RL 512
+Descuento
+ 0:99
+Optimizador de RL Adam
+Tasa de aprendizaje de RL 10 3
+Temperatura de aprendizaje contrastivo 0:1
+Codificador compartido: canales 32;32;32
+Codificador compartido: tamaño de filtro 3x3,3x3,3x3
+Codificador compartido: paso 2;2;2;1
+Frecuencia de actualización del actor 2
+Límites de desviación estándar logarítmica del actor [ 10;2]
+Actor: unidades ocultas 1024
+Actor: capas 3
+Función Q del crítico: unidades ocultas 1024
+Frecuencia de actualización del objetivo del crítico 2
+Tasa de actualización suave de la función Q del crítico  0:01
+No linealidad ReLU
+E Entornos dispersos de DeepMind Control Suite
+Además de las tareas existentes en DMControl, probamos diferentes métodos en tres conjuntos personalizados de
+tareas de recompensa dispersa: (1) {HalfCheetah, Hopper, Walker} Jump Sparse: el agente recibe una recompensa positiva
+1 por saltar por encima de una altura determinada, de lo contrario la recompensa es 0. (2) {HalfCheetah, Hopper, Walker}
+Reach Sparse: el agente recibe una recompensa positiva 1 por alcanzar una ubicación objetivo determinada, de lo contrario
+la recompensa es 0. (3) Walker Turnover Sparse: la posición inicial de Walker está boca abajo, y
+recibe una recompensa 1 por darse la vuelta con éxito, de lo contrario 0. En todas las tareas consideradas, el
+episodio termina cuando se alcanza el objetivo.
+F Puntuaciones en los 57 juegos completos de Atari
+Se muestra una comparación entre APT y las líneas base en cada juego individual de Atari en la Tabla 10. Trabajos anteriores
+han reportado diferentes números para algunas de las líneas base, particularmente SimPLe y DQN. Para ser
+rigurosos, elegimos el mejor número para cada juego a través de las tablas reportadas en van Hasselt et al. [61]
+y Kielak [31]. APT logra un rendimiento sobrehumano en 12 juegos, en comparación con un máximo de
+11 para cualquier método anterior y logra puntuaciones significativamente más altas que cualquier método anterior.
+18
+Tabla 10: Comparación de las puntuaciones brutas de cada método en los juegos de Atari. En cada subconjunto, marcamos en negrita la
+puntuación más alta. Para VISR, debido a la falta de código fuente disponible, hicimos el mejor esfuerzo posible para reproducir el
+algoritmo.
+Juego Aleatorio Humano VISR APT
+Alien 227.8 7127.7 364.4 2614.8
+Amidar 5.8 1719.5 186.0 211.5
+Assault 222.4 742.0 1209.1 891.5
+Asterix 210.0 8503.3 6216.7 185.5
+Asteroids 7191 47388.7 4443.3 678.7
+Atlantis 12850.0 29028.1 140542.8 40231.0
+Bank Heist 14.2 753.1 71.3 416.7
+Battle Zone 2360.0 37187.5 7072.7 7065.1
+Beam Rider 363.9 16826.5 1741.9 3487.2
+Berzerk 123.7 2630.4 490.0 493.4
+Bowling 23.1 160.7 21.2 -56.5
+Boxing 0.1 12.1 13.4 21.3
+Breakout 1.7 30.5 17.9 10.9
+Centipede 2090.9 12017.1 7184.9 6233.9
+Chopper Command 811.0 7387.8 800.8 317.0
+Crazy Climber 10780.5 23829.4 49373.9 44128.0
+Defender 2874.5 18688.9 15876.1 5927.9
+Demon Attack 107805 35829.4 8994.9 6871.8
+Double Dunk -18.6 -16.4 -22.6 -17.2
+Enduro 0.0 860.5 -3.1 -0.3
+Fishing Derby -91.7 -38.7 -93.9 -5.6
+Freeway 0.0 29.6 -12.1 29.9
+Frostbite 65.2 4334.7 230.9 1796.1
+Gopher 257.6 2412.5 498.6 2190.4
+Gravitar 173.0 3351.4 328.1 542.0
+Hero 1027.0 30826.4 663.5 6789.1
+Ice Hockey -11.2 0.9 -18.1 -30.1
+Jamesbond 29.0 302.8 484.4 356.1
+Kangaroo 52.0 3035.0 1761.9 412.0
+Krull 1598.0 2665.5 3142.5 2312.0
+Kung Fu Master 258.5 22736.3 16754.9 17357.0
+Montezuma Revenge 0.0 4753.3 0.0 0.2
+Ms Pacman 307.3 6951.6 558.5 2527.1
+Name This Game 2292.3 8049.0 2605.8 1387.2
+Phoenix 761.4 7242.6 7162.2 3874.2
+Pitfall -229.4 6463.7 -370.8 -12.8
+Pong -20.7 14.6 -26.2 -8.0
+Private Eye 24.9 69571.3 98.3 96.1
+Qbert 163.9 13455.0 666.3 17671.2
+Riverraid 1338.5 17118.0 5422.2 4671.0
+Road Runner 11.5 7845.0 6146.7 4782.1
+Robotank 2.2 11.9 10.0 13.7
+Seaquest 68.4 42054.7 706.6 2116.7
+Skiing -17098.1 -4336.9 -19692.5 -38434.1
+Solaris 1236.3 12326.7 1921.5 841.8
+Space Invaders 148.0 1668.7 9741.0 3687.2
+Star Gunner 664.0 10250.0 25827.5 8717.0
+Surround -10.0 6.5 -15.5 -2.5
+Tennis -23.8 -8.3 0.7 1.2
+Time Pilot 3568.0 5229.2 4503.6 2567.0
+Tutankham 11.4 167.6 50.7 124.6
+Up N Down 533.4 11693.2 10037.6 8289.4
+Venture 0.0 1187.5 -1.7 231.0
+Video Pinball 0.0 17667.9 35120.3 2817.1
+Wizard Of Wor 563.5 4756.5 853.3 1265.0
+Yars Revenge 3092.9 54576.9 5543.5 1871.5
+Zaxxon 32.5 9173.3 897.5 3231.0
+Media humana normalizada 0.000 1.000 68.42 47.73
+Mediana humana normalizada 0.000 1.000 9.41 33.41
+#Sobrehumano 0 N/A 11 12
+19

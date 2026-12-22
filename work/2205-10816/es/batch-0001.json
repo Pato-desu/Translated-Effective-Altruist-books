@@ -1,0 +1,392 @@
+{
+ "book": "2205-10816",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Chain of Thought Imitation with Procedure Cloning"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Mengjiao Yang"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Google Brain, UC Berkeley"
+  },
+  {
+   "id": "c000u0004",
+   "text": "sherryy@google.comDale Schuurmans"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Google Brain, Unversity of Alberta"
+  },
+  {
+   "id": "c000u0006",
+   "text": "schuurmans@google.com"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Pieter Abbeel"
+  },
+  {
+   "id": "c000u0008",
+   "text": "UC Berkeley"
+  },
+  {
+   "id": "c000u0009",
+   "text": "pabbeel@cs.berkeley.eduOﬁr Nachum"
+  },
+  {
+   "id": "c000u0010",
+   "text": "Google Brain"
+  },
+  {
+   "id": "c000u0011",
+   "text": "ofirnachum@google.com"
+  },
+  {
+   "id": "c000u0012",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0013",
+   "text": "Imitation learning aims to extract high-performance policies from logged demon-"
+  },
+  {
+   "id": "c000u0014",
+   "text": "strations of expert behavior. It is common to frame imitation learning as a super-"
+  },
+  {
+   "id": "c000u0015",
+   "text": "vised learning problem in which one ﬁts a function approximator to the input-output"
+  },
+  {
+   "id": "c000u0016",
+   "text": "mapping exhibited by the logged demonstrations (input observations to output"
+  },
+  {
+   "id": "c000u0017",
+   "text": "actions ). While the framing of imitation learning as a supervised input-output"
+  },
+  {
+   "id": "c000u0018",
+   "text": "learning problem allows for applicability in a wide variety of settings, it is also an"
+  },
+  {
+   "id": "c000u0019",
+   "text": "overly simplistic view of the problem in situations where the expert demonstrations"
+  },
+  {
+   "id": "c000u0020",
+   "text": "provide much richer insight into expert behavior. For example, applications such as"
+  },
+  {
+   "id": "c000u0021",
+   "text": "path navigation, robot manipulation, and strategy games acquire expert demonstra-"
+  },
+  {
+   "id": "c000u0022",
+   "text": "tions via planning, search, or some other multi-step algorithm, revealing not just the"
+  },
+  {
+   "id": "c000u0023",
+   "text": "output action to be imitated but also the procedure for how to determine this action."
+  },
+  {
+   "id": "c000u0024",
+   "text": "While these intermediate computations may use tools not available to the agent"
+  },
+  {
+   "id": "c000u0025",
+   "text": "during inference (e.g., environment simulators), they are nevertheless informative"
+  },
+  {
+   "id": "c000u0026",
+   "text": "as a way to explain an expert’s mapping of state to actions. To properly leverage"
+  },
+  {
+   "id": "c000u0027",
+   "text": "expert procedure information without relying on the privileged tools the expert"
+  },
+  {
+   "id": "c000u0028",
+   "text": "may have used to perform the procedure, we propose procedure cloning , which"
+  },
+  {
+   "id": "c000u0029",
+   "text": "applies supervised sequence prediction to imitate the series of expert computations."
+  },
+  {
+   "id": "c000u0030",
+   "text": "This way, procedure cloning learns not only what to do (i.e., the output action),"
+  },
+  {
+   "id": "c000u0031",
+   "text": "buthow andwhy to do it (i.e., the procedure). Through empirical analysis on"
+  },
+  {
+   "id": "c000u0032",
+   "text": "navigation, simulated robotic manipulation, and game-playing environments, we"
+  },
+  {
+   "id": "c000u0033",
+   "text": "show that imitating the intermediate computations of an expert’s behavior enables"
+  },
+  {
+   "id": "c000u0034",
+   "text": "procedure cloning to learn policies exhibiting signiﬁcant generalization to unseen"
+  },
+  {
+   "id": "c000u0035",
+   "text": "environment conﬁgurations, including those conﬁgurations for which running the"
+  },
+  {
+   "id": "c000u0036",
+   "text": "expert’s procedure directly is infeasible.1"
+  },
+  {
+   "id": "c000u0037",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0038",
+   "text": "The idea of learning by imitation in autonomous agents closely resembles how humans (especially"
+  },
+  {
+   "id": "c000u0039",
+   "text": "children) learn in real life — by watching and mimicking how someone else performs a certain task [ 1]."
+  },
+  {
+   "id": "c000u0040",
+   "text": "While humans are able to generalize exceedingly well from a small number of demonstrations, today’s"
+  },
+  {
+   "id": "c000u0041",
+   "text": "imitation-learned autonomous agents often struggle in situations that only slightly differ from the"
+  },
+  {
+   "id": "c000u0042",
+   "text": "demonstrations, e.g., opening a door in a different shape or color [ 2]. One explanation for such a"
+  },
+  {
+   "id": "c000u0043",
+   "text": "difference is that while humans imitate, we understand the task at a high level as opposed to only"
+  },
+  {
+   "id": "c000u0044",
+   "text": "remembering a mapping from images to actions [ 3], and indeed, generalization failures can also occur"
+  },
+  {
+   "id": "c000u0045",
+   "text": "in humans when there is a lack of understanding of the underlying reasons for the behavior, such as"
+  },
+  {
+   "id": "c000u0046",
+   "text": "solving a complex math problem. As a result, students are told to “learn principles, not formulas” and"
+  },
+  {
+   "id": "c000u0047",
+   "text": "1https://github.com/google-research/google-research/tree/master/procedure_cloning ."
+  },
+  {
+   "id": "c000u0048",
+   "text": "Preprint. Under review.arXiv:2205.10816v1  [cs.LG]  22 May 2022"
+  },
+  {
+   "id": "c000u0049",
+   "text": "TrainingDatasetsStateAction = R (right)"
+  },
+  {
+   "id": "c000u0050",
+   "text": "Proceduree.g., search, planningStateπBCActionBehavioral cloning:StateActionπPC=ΠLl=1p(xl|xl−1)Procedure cloning:InferenceState πBC?πPC?…Chain of thought:………Figure 1: Visualization of the dataset collection, training, and inference of BC and PC on a maze"
+  },
+  {
+   "id": "c000u0051",
+   "text": "navigation task. During dataset collection, the expert uses a search procedure to determine the"
+  },
+  {
+   "id": "c000u0052",
+   "text": "optimal action to generate a path to the goal location (red star). During training, BC discards these"
+  },
+  {
+   "id": "c000u0053",
+   "text": "intermediate search outputs and learns to map states to actions directly. In contrast, PC learns the"
+  },
+  {
+   "id": "c000u0054",
+   "text": "complete sequence of intermediate computations (i.e., branches and backtracks) associated with"
+  },
+  {
+   "id": "c000u0055",
+   "text": "the search procedure. During inference, PC generates a sequence of intermediate search outcomes"
+  },
+  {
+   "id": "c000u0056",
+   "text": "emulating the search procedure on a new test map before outputting the ﬁnal action."
+  },
+  {
+   "id": "c000u0057",
+   "text": "“understand, do not memorize” to encourage better generalization — to be able to solve problems"
+  },
+  {
+   "id": "c000u0058",
+   "text": "that are similar but different from the ones taught in lectures [ 4,5,6]. Just as students are taught"
+  },
+  {
+   "id": "c000u0059",
+   "text": "the step-by-step derivations of a math problem during a lecture, is it possible to have an equivalent"
+  },
+  {
+   "id": "c000u0060",
+   "text": "“chain of thought” supervision for training autonomous agents?"
+  },
+  {
+   "id": "c000u0061",
+   "text": "While solving complex math derivations may not be the predominant application of today’s imitation-"
+  },
+  {
+   "id": "c000u0062",
+   "text": "learned autonomous agents, the tasks they are commonly applied to — e.g., path navigation, robot"
+  },
+  {
+   "id": "c000u0063",
+   "text": "manipulation, and strategy games — often doemploy chain-of-thought reasoning procedures in the"
+  },
+  {
+   "id": "c000u0064",
+   "text": "form of planning, search, or other multi-step algorithms when collecting expert data [7, 8, 9]. Since"
+  },
+  {
+   "id": "c000u0065",
+   "text": "such multi-step algorithms are application-speciﬁc and therefore lack a common representation which"
+  },
+  {
+   "id": "c000u0066",
+   "text": "can be systematically characterized, it is typical for imitation learning to assume access to only logged"
+  },
+  {
+   "id": "c000u0067",
+   "text": "demonstrations of state-action pairs, leaving out the much richer insight into expert behavior provided"
+  },
+  {
+   "id": "c000u0068",
+   "text": "by the algorithm’s intermediate computations. In addition, the planning or search procedures used by"
+  },
+  {
+   "id": "c000u0069",
+   "text": "the expert may rely on tools not available to the agent during inference (e.g., environment simulators),"
+  },
+  {
+   "id": "c000u0070",
+   "text": "so how these intermediate computations should be used to facilitate imitation learning is not clear."
+  },
+  {
+   "id": "c000u0071",
+   "text": "In this work, we formulate chain of thought imitation as an extension of traditional imitation learning."
+  },
+  {
+   "id": "c000u0072",
+   "text": "Different from the traditional imitation learning setup where an agent only has access to expert"
+  },
+  {
+   "id": "c000u0073",
+   "text": "state-action pairs as demonstrations, chain of thought imitation also has access to the intermedi-"
+  },
+  {
+   "id": "c000u0074",
+   "text": "ate computations that generated the expert state-action pairs in the training data (Figure 1). We"
+  },
+  {
+   "id": "c000u0075",
+   "text": "then propose procedure cloning (PC), an alternative to behavioral cloning (BC) [ 10], which applies"
+  },
+  {
+   "id": "c000u0076",
+   "text": "supervised sequence prediction to imitate the complete series of of expert computations before"
+  },
+  {
+   "id": "c000u0077",
+   "text": "outputting an expert action (Figure 1). Procedure cloning learns a policy by maximizing the likeli-"
+  },
+  {
+   "id": "c000u0078",
+   "text": "hood of the joint distribution of procedure observations and expert actions, which can be modeled"
+  },
+  {
+   "id": "c000u0079",
+   "text": "autoregressively using a transformer-like architecture [ 11]. During inference, a procedure cloned"
+  },
+  {
+   "id": "c000u0080",
+   "text": "policy autoregressively generates procedure observations from a given input state, mimicking the"
+  },
+  {
+   "id": "c000u0081",
+   "text": "computations of a search or planning algorithm before outputting the ﬁnal action, thus avoiding"
+  },
+  {
+   "id": "c000u0082",
+   "text": "any reliance on privileged tools or information used by the expert’s procedure. From a modeling"
+  },
+  {
+   "id": "c000u0083",
+   "text": "perspective, procedure cloning can employ a more expressive model (e.g., transformer) trained on"
+  },
+  {
+   "id": "c000u0084",
+   "text": "more data (i.e., procedure observations), which leads to better generalization according to the new"
+  },
+  {
+   "id": "c000u0085",
+   "text": "“scaling law” of large language models [ 12]. Intuitively, procedure cloning learns not only what to do"
+  },
+  {
+   "id": "c000u0086",
+   "text": "(i.e., the output action), but how and why to do it (i.e., the procedure), which further resembles how"
+  },
+  {
+   "id": "c000u0087",
+   "text": "humans learn complex tasks."
+  },
+  {
+   "id": "c000u0088",
+   "text": "We demonstrate how to conduct procedure cloning and leverage the generalization ability of procedure"
+  },
+  {
+   "id": "c000u0089",
+   "text": "cloned agents on a variety of path navigation, robotic manipulation, and strategy game tasks. For"
+  },
+  {
+   "id": "c000u0090",
+   "text": "example, in path navigation an expert trajectory may be determined by using a BFS search algorithm"
+  },
+  {
+   "id": "c000u0091",
+   "text": "on an annotated map (e.g., x;ycoordinates of obstacles), which are expensive to obtain [ 13]. We"
+  },
+  {
+   "id": "c000u0092",
+   "text": "show that a procedure cloning agent can successfully learn to imitate BFS on a previously unseen"
+  },
+  {
+   "id": "c000u0093",
+   "text": "test map without requiring additional annotations, achieving 100% test accuracy while a BC agent"
+  },
+  {
+   "id": "c000u0094",
+   "text": "completely fails to navigate (0% accuracy) when the maze layout changes. Similarly, in an image-"
+  },
+  {
+   "id": "c000u0095",
+   "text": "based robotic manipulation task, we observe that BC quickly overﬁts to the set of training images,"
+  },
+  {
+   "id": "c000u0096",
+   "text": "whereas procedure cloning learns to predict the intermediate computation outcomes of a scripting"
+  }
+ ]
+}

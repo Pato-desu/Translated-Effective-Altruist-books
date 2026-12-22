@@ -1,0 +1,1062 @@
+Imitación de cadena de pensamiento con clonación de procedimientos
+Mengjiao Yang
+Google Brain, UC Berkeley
+sherryy@google.comDale Schuurmans
+Google Brain, Universidad de Alberta
+schuurmans@google.com
+Pieter Abbeel
+UC Berkeley
+pabbeel@cs.berkeley.eduOﬁr Nachum
+Google Brain
+ofirnachum@google.com
+Resumen
+El aprendizaje por imitación tiene como objetivo extraer políticas de alto rendimiento de las demon-
+straciones registradas del comportamiento de un experto. Es común plantear el aprendizaje por imitación como un problema de
+aprendizaje supervisado en el que se ajusta un aproximador de funciones al mapeo de entrada-salida
+exhibido por las demostraciones registradas (observaciones de entrada a acciones de salida).
+Si bien el planteamiento del aprendizaje por imitación como un problema de aprendizaje supervisado de entrada-salida
+permite su aplicabilidad en una amplia variedad de entornos, también es una
+visión excesivamente simplista del problema en situaciones donde las demostraciones de los expertos
+proporcionan una visión mucho más rica del comportamiento del experto. Por ejemplo, aplicaciones como
+la navegación de rutas, la manipulación robótica y los juegos de estrategia adquieren demostraciones de expertos
+mediante planificación, búsqueda o algún otro algoritmo de varios pasos, revelando no solo la
+acción de salida que se debe imitar, sino también el procedimiento sobre cómo determinar esta acción.
+Si bien estos cálculos intermedios pueden utilizar herramientas no disponibles para el agente
+durante la inferencia (por ejemplo, simuladores de entorno), son, no obstante, informativos
+como una forma de explicar el mapeo de estados a acciones de un experto. Para aprovechar adecuadamente
+la información del procedimiento del experto sin depender de las herramientas privilegiadas que el experto
+pueda haber utilizado para realizar el procedimiento, proponemos la clonación de procedimientos, que
+aplica la predicción de secuencias supervisada para imitar la serie de cálculos del experto.
+De esta manera, la clonación de procedimientos aprende no solo qué hacer (es decir, la acción de salida),
+sino cómo y por qué hacerlo (es decir, el procedimiento). A través de un análisis empírico en
+entornos de navegación, manipulación robótica simulada y juegos,
+mostramos que imitar los cálculos intermedios del comportamiento de un experto permite
+a la clonación de procedimientos aprender políticas que exhiben una generalización significativa a
+configuraciones de entorno no vistas, incluidas aquellas configuraciones para las cuales ejecutar el
+procedimiento del experto directamente es inviable.1
+1 Introducción
+La idea de aprender por imitación en agentes autónomos se parece mucho a cómo los humanos (especialmente
+los niños) aprenden en la vida real: observando y imitando cómo alguien más realiza una determinada tarea [1].
+Si bien los humanos son capaces de generalizar extremadamente bien a partir de un pequeño número de demostraciones, los agentes autónomos
+aprendidos por imitación de hoy en día a menudo tienen dificultades en situaciones que difieren solo ligeramente de las
+demostraciones, por ejemplo, abrir una puerta de una forma o color diferente [2]. Una explicación para tal
+diferencia es que, si bien los humanos imitan, entendemos la tarea a un nivel alto en lugar de solo
+recordar un mapeo de imágenes a acciones [3], y de hecho, las fallas de generalización también pueden ocurrir
+en los humanos cuando hay una falta de comprensión de las razones subyacentes del comportamiento, como
+resolver un problema matemático complejo. Como resultado, a los estudiantes se les dice que "aprendan principios, no fórmulas" y
+1https://github.com/google-research/google-research/tree/master/procedure_cloning .
+Preimpresión. Bajo revisión.arXiv:2205.10816v1 [cs.LG] 22 de mayo de 2022
+Conjuntos de datos de entrenamientoEstadoAcción = D (derecha)
+Procedimiento p. ej., búsqueda, planificaciónEstadoπBCAcciónClonación conductual:EstadoAcciónπPC=ΠLl=1p(xl|xl−1)Clonación de procedimientos:InferenciaEstado πBC?πPC?…Cadena de pensamiento:………Figura 1: Visualización de la recopilación de datos, el entrenamiento y la inferencia de BC y PC en una tarea de
+navegación de laberinto. Durante la recopilación de datos, el experto utiliza un procedimiento de búsqueda para determinar la
+acción óptima para generar una ruta hacia la ubicación objetivo (estrella roja). Durante el entrenamiento, BC descarta estos
+resultados de búsqueda intermedios y aprende a mapear estados a acciones directamente. Por el contrario, PC aprende la
+secuencia completa de cálculos intermedios (es decir, ramas y retrocesos) asociados con
+el procedimiento de búsqueda. Durante la inferencia, PC genera una secuencia de resultados de búsqueda intermedios
+emulando el procedimiento de búsqueda en un nuevo mapa de prueba antes de emitir la acción final.
+"entiendan, no memoricen" para fomentar una mejor generalización: ser capaces de resolver problemas
+que son similares pero diferentes a los enseñados en las clases [4,5,6]. Así como a los estudiantes se les enseña
+las derivaciones paso a paso de un problema matemático durante una clase, ¿es posible tener una
+supervisión de "cadena de pensamiento" equivalente para entrenar agentes autónomos?
+Si bien resolver derivaciones matemáticas complejas puede no ser la aplicación predominante de los agentes autónomos
+aprendidos por imitación de hoy en día, las tareas a las que se aplican comúnmente, por ejemplo, navegación de rutas, manipulación
+robótica y juegos de estrategia, a menudo emplean procedimientos de razonamiento de cadena de pensamiento en la
+forma de planificación, búsqueda u otros algoritmos de varios pasos al recopilar datos de expertos [7, 8, 9]. Dado que
+dichos algoritmos de varios pasos son específicos de la aplicación y, por lo tanto, carecen de una representación común que
+pueda caracterizarse sistemáticamente, es típico que el aprendizaje por imitación asuma el acceso solo a demostraciones registradas
+de pares estado-acción, dejando fuera la visión mucho más rica del comportamiento del experto proporcionada
+por los cálculos intermedios del algoritmo. Además, los procedimientos de planificación o búsqueda utilizados por
+el experto pueden depender de herramientas no disponibles para el agente durante la inferencia (por ejemplo, simuladores de entorno),
+por lo que no está claro cómo deben utilizarse estos cálculos intermedios para facilitar el aprendizaje por imitación.
+En este trabajo, formulamos la imitación de cadena de pensamiento como una extensión del aprendizaje por imitación tradicional.
+A diferencia de la configuración tradicional de aprendizaje por imitación donde un agente solo tiene acceso a pares
+estado-acción de expertos como demostraciones, la imitación de cadena de pensamiento también tiene acceso a los cálculos intermedios
+que generaron los pares estado-acción de expertos en los datos de entrenamiento (Figura 1). Luego
+proponemos la clonación de procedimientos (PC), una alternativa a la clonación conductual (BC) [10], que aplica
+la predicción de secuencias supervisada para imitar la serie completa de cálculos del experto antes de
+emitir una acción de experto (Figura 1). La clonación de procedimientos aprende una política maximizando la verosimilitud
+de la distribución conjunta de las observaciones del procedimiento y las acciones del experto, que puede modelarse
+autorregresivamente utilizando una arquitectura tipo transformer [11]. Durante la inferencia, una política de clonación de procedimientos
+genera autorregresivamente observaciones de procedimiento a partir de un estado de entrada dado, imitando los
+cálculos de un algoritmo de búsqueda o planificación antes de emitir la acción final, evitando así
+cualquier dependencia de herramientas o información privilegiadas utilizadas por el procedimiento del experto. Desde una perspectiva de modelado,
+la clonación de procedimientos puede emplear un modelo más expresivo (por ejemplo, transformer) entrenado en
+más datos (es decir, observaciones de procedimiento), lo que conduce a una mejor generalización de acuerdo con la nueva
+"ley de escala" de los modelos de lenguaje grandes [12]. Intuitivamente, la clonación de procedimientos aprende no solo qué hacer
+(es decir, la acción de salida), sino cómo y por qué hacerlo (es decir, el procedimiento), lo que se parece aún más a cómo
+los humanos aprenden tareas complejas.
+Demostramos cómo llevar a cabo la clonación de procedimientos y aprovechar la capacidad de generalización de los agentes de clonación de procedimientos
+en una variedad de tareas de navegación de rutas, manipulación robótica y juegos de estrategia. Por
+ejemplo, en la navegación de rutas, una trayectoria de experto puede determinarse utilizando un algoritmo de búsqueda BFS
+en un mapa anotado (por ejemplo, coordenadas x;y de obstáculos), que son costosas de obtener [13].
+Mostramos que un agente de clonación de procedimientos puede aprender con éxito a imitar BFS en un mapa de prueba
+previamente no visto sin requerir anotaciones adicionales, logrando una precisión de prueba del 100% mientras que un agente BC
+2
+falla completamente al navegar (0% de precisión) cuando cambia el diseño del laberinto. De manera similar, en una tarea de manipulación robótica
+basada en imágenes, observamos que BC se sobreajusta rápidamente al conjunto de imágenes de entrenamiento,
+mientras que la clonación de procedimientos aprende a predecir los resultados de los cálculos intermedios de un script
+política, generalizando así mucho mejor y logrando una métrica de éxito del 83,9% en comparación con el 78,2%
+del estado del arte anterior [ 14]. Por óltimo, en los juegos de estrategia se recopilan trayectorias de expertos
+ejecutando MCTS [ 15], lo cual requiere acceso a un simulador y puede ser extremadamente lento [ 16]. Nosotros
+demostramos que la clonación de procedimientos puede aprender eficazmente de la ruta recorrida por MCTS recopilada en
+un entorno determinista para luego generalizar con éxito de manera zero-shot a entornos estocásticos
+y configuraciones de juego más difíciles, donde ejecutar MCTS, incluso si se tiene acceso a un
+simulador, funciona mal.
+2 Trabajo relacionado
+Generalización en la toma de decisiones secuencial. El aprendizaje de políticas de toma de decisiones con buenas
+propiedades de generalización tiene una larga historia en entornos de bandidos [ 17,18,19], aprendizaje por imitación [ 20] y
+aprendizaje por refuerzo (RL) [ 21,22,23,24] en forma de análisis de cota de arrepentimiento o Probablemente Aproximadamente
+Correcto (PAC). Estos estudios se ocupan de la generalización en una configuración de aprendizaje continuo
+sin una separación explícita de las etapas de entrenamiento y prueba. Estamos más interesados en
+la capacidad de un agente para generalizar a un entorno de "prueba" separado cuya configuración es diferente
+del entorno de entrenamiento, que es a menudo lo que sucede cuando un agente se despliega en el mundo
+real después de haber sido entrenado en un simulador. Dado que las políticas parametrizadas por redes neuronales de alta capacidad
+son la norma en el entrenamiento de agentes basados en imágenes, el riesgo de sobreajuste al entorno de entrenamiento
+es no trivial [ 25,26]. Diversos trabajos han inyectado estocasticidad en el proceso de entrenamiento, incluyendo
+el uso de políticas estocásticas [ 27], inicios aleatorios [ 28,29], acciones pegajosas [ 30] y salto de fotogramas [ 31]
+como un medio para evitar el sobreajuste a la dinámica específica del entorno experimentada por el agente
+durante el entrenamiento. También se ha aplicado una variedad de técnicas de regularización basadas en imágenes al RL
+profundo, incluyendo abandono (dropout) y regularización l-2 [ 32], aumento de datos y normalización por lotes [ 33],
+aleatorización de dominio [ 34] y aleatorización de red [ 35]. En lugar de mejorar la generalización
+mediante regularización o aumento de datos como en trabajos existentes, planteamos la pregunta de
+si aprender la secuencia de cómputos, en lugar de solo la acción experta final durante
+el entrenamiento, puede ayudar a un agente a generalizar mejor.
+Acceso a información adicional de la tarea Muchos trabajos previos en aprendizaje por imitación y RL han
+observado que el acceso a información adicional de la tarea puede ayudar a un agente a aprender mejores políticas. Por
+ejemplo, [ 36] se basa en el acceso al simulador para recopilar más trayectorias de expertos para reducir
+el error cuadrático en el horizonte de la tarea a lineal. [ 37] asume que las demostraciones de expertos contienen tanto
+trayectorias de alto nivel como de bajo nivel, y aprende una política jerárquica explícitamente. Si bien nuestras observaciones
+de procedimiento pueden parecer etiquetas de alto nivel o subobjetivos similares a [ 37,38], no hacemos
+suposiciones sobre la estructura de las observaciones de procedimiento, que pueden ser simplemente valores de variables
+escalares calculados durante la ejecución del programa. También existe un gran cuerpo de literatura que asume
+el acceso a un conjunto de datos fuera de línea subóptimo además de los datos de demostración de expertos recopilados de
+el mismo entorno, y realiza aprendizaje de representación [ 39,40,41,42,43], extracción de habilidades jerárquicas
+[ 44,45,46] o aprendizaje de modelos de dinámica [ 47,48,49] en los datos fuera de línea subóptimos
+seguido de aprendizaje por imitación de un experto. Estos trabajos comónmente asumen una buena cobertura en
+los datos fuera de línea, lo que requiere que se recopilen grandes cantidades de pares estado-acción ejecutando
+políticas adicionales en el entorno. En cambio, proponemos observar información adicional
+solo ejecutando la política experta, lo que requiere recopilar muchos menos pares estado-acción para
+el entrenamiento. Otra línea de trabajo existente en la dirección del aprendizaje multitarea sugiere que aprender una
+tarea auxiliar mejora el aprendizaje por imitación o RL [ 50,51,2,52,2,53,54]. Por ejemplo, [ 55] demostró
+que predecir características internas del emulador (p. ej., enemigo en la pantalla) es beneficioso, [ 56] descubrió que
+predecir la profundidad de la escena ayuda a la navegación, y [ 57] descubrió que predecir explicaciones ayuda en tareas relacionales
+con estructura causal. La imitación de cadena de pensamiento difiere del aprendizaje multitarea en que los procedimientos
+influyen directamente en los resultados de la acción a través de cómputos, en cuyo caso aprender el procedimiento
+directamente (en lugar de tratarlo como un objetivo auxiliar similar a trabajos existentes) es más beneficioso.
+El modelo gráfico en la Figura 2 visualiza esta distinción.
+Modelado de secuencias de cadena de pensamiento. La idea de descomponer problemas de varios pasos en pasos
+intermedios (la llamada cadena de pensamiento [ 58]) y aprender los pasos intermedios usando un modelo de secuencia
+se ha aplicado a problemas específicos de dominio como la inducción de programas [ 59], aprender a
+resolver problemas matemáticos [ 60], aprender a ejecutar [ 61], aprender a razonar [ 62,63,64,65,66,67] y
+la incitación (prompting) de modelos de lenguaje [ 58]. El problema de aprendizaje por imitación de cadena de pensamiento que formulamos
+3
+es agnóstico al dominio y aplicable a muchas tareas de toma de decisiones secuenciales tradicionalmente resueltas
+por aprendizaje por imitación en un entorno markoviano, como la locomoción de robots, navegación, manipulación
+y juegos de estrategia. A diferencia de las tareas basadas en el lenguaje, los problemas en la toma de decisiones solo recientemente
+han comenzado a ser explorados por modelos de lenguaje [ 68,69,70,71,72,73], ya que la naturaleza markoviana de estos
+problemas pone en duda el valor del modelado de secuencias. Nuestro trabajo contribuye a cerrar la
+brecha entre el aprendizaje de políticas sin memoria en entornos markovianos y la intuición de que los grandes
+modelos de secuencia deberían ayudar en la toma de decisiones basada en el razonamiento.
+3 Preliminares
+En esta sección, definimos las notaciones relevantes e introducimos el problema del aprendizaje por imitación. También
+revisamos la clonación conductual (BC), que nuestro trabajo pretende mejorar.
+Notaciones de MDP. Considere un proceso de decisión de Markov (MDP) [ 74] M := hS; A; R; T; ρ;
+i, que
+consiste en un espacio de estados S, un espacio de acciones A, una función de recompensa R: S × A → R, una función
+de transición T: S × A → Δ(S), una distribución de estado inicial ρ ∈ Δ(S) y un factor de descuento
+
+γ ∈ [0; 1). Una política π: S → Δ(A) interactúa con el entorno comenzando en un estado inicial
+s0 ∼ ρ. En cada paso de tiempo t ≥ 0, se muestrea una acción at ∼ π(st) y se aplica al entorno,
+y el entorno transiciona al siguiente estado st+1 ∼ T(st; at) mientras produce una
+recompensa escalar R(st; at). La distribución de visitación de estados dπ(s) inducida por una política π se define como
+dπ(s) := (1 − γ) ∑
+∞
+t=0
+γt Pr[st = s | π; M]. Usamos (s; a) ∼ dπ para denotar s ∼ dπ; a ∼ π(s).
+Aprendizaje por imitación. En el entorno estándar de aprendizaje por imitación, R, T y ρ son desconocidos para el
+agente. El aprendizaje tiene lugar ónicamente en un conjunto de datos fijo de pares estado-acción de expertos Dπ* = {(s(i); a(i))}n
+i=1
+recopilados por una política experta π* mediante el muestreo de s(i) ∼ dπ* y a(i) ∼ π*(s(i)). El objetivo del aprendizaje por imitación
+es entrenar una política π: S → Δ(A) en Dπ*, de tal manera que π aproxime estrechamente a π* de acuerdo
+a alguna métrica, como la divergencia de Kullback-Leibler (KL) de sus distribuciones de visitación de estados
+DKL(dπ*(s) || dπ(s)). Independientemente de la elección de esta métrica, se calcula sobre estados que incluyen
+aquellos fuera de los datos de entrenamiento Dπ*, y requiere que un agente generalice sobre estados no vistos para lograr
+un buen rendimiento en la prueba.
+Clonación conductual (BC). La naturaleza del aprendizaje a partir de un conjunto de datos de expertos Dπ* conduce al marco comón
+del aprendizaje por imitación como un problema supervisado de aprender mapeos de estado a acción. Bajo este
+marco, la clonación conductual (BC) [ 10] propone resolver el problema del aprendizaje por imitación aprendiendo π
+que minimiza
+JBC(π) := E(s;a) ∼ (dπ*; π*) [-log π(a|s)] (1)
+usando muestras de los datos de entrenamiento (s; a) ∼ Dπ*. La Ecuación 1 también puede verse como la pérdida de
+entropía cruzada para la clasificación multiclase de mapeos de estado a acción. Los agentes entrenados con este
+objetivo de BC simple (es decir, máxima verosimilitud directa en el conjunto de datos de entrenamiento Dπ*) pueden fallar rápidamente al
+generalizar a estados no vistos cuando el tamaño de los datos de expertos es pequeño en comparación con el espacio estado-acción de
+el entorno [ 36,75], lo cual suele ocurrir cuando los estados se basan en imágenes. Basado en imágenes
+las entradas también plantean el desafío de aprender las invariancias correctas para que el agente generalice desde
+entornos de entrenamiento a entornos de prueba con diferentes configuraciones (por ejemplo, diseños de laberintos y estocasticidad
+del entorno).
+4 Clonación de procedimientos
+En esta sección, observamos primero que, en muchas situaciones de aprendizaje por imitación, las demostraciones de expertos
+pueden proporcionar una visión mucho más rica del comportamiento deseable que solo la acción óptima final. Formulamos
+el aprendizaje en estas situaciones como imitación de cadena de pensamiento, donde un agente puede aprender no solo
+de la acción óptima, sino del "proceso de pensamiento" que sigue un experto antes de llegar a la
+decisión final. Luego formalizamos dicho proceso de pensamiento como procedimientos y proponemos la clonación de procedimientos
+para aprender dicho proceso de pensamiento mediante la predicción de secuencias supervisada.
+4.1 Imitación de cadena de pensamiento
+Dependiendo de la forma de la política experta utilizada para generar los datos de entrenamiento D, un agente
+potencialmente tiene acceso a un rico conjunto de información sobre una tarea que puede facilitar el aprendizaje. Por
+ejemplo, cuando es alguna política de script que sigue un conjunto fijo de reglas [ 76], las reglas (por ejemplo, "si
+estás cerca del enemigo, dispara") revelan información causal entre disparar y la desaparición del enemigo. En
+2(X)denota el símplex sobre un conjunto X.
+4
+ax0sasaxsaBC auxiliarClonación de procedimientosBC vainillaxLsAutorregresivoIndependencia condicionalx0xL……Figura 2: Modelos gráficos de BC vainilla, BC auxiliar y clonación de procedimientos con factorización autorregresiva
+y condicionalmente independiente. El nodo srepresenta un estado MDP de entrada, arepresenta una
+acción experta, y xrepresenta la secuencia de observaciones del procedimiento (x0;:::;xL).
+otros entornos, cuando es un algoritmo de búsqueda, el árbol de búsqueda inducido expone la ruta para encontrar la
+acción óptima. Cuando es un algoritmo codificado manualmente de varios pasos, el desglose de los pasos (por ejemplo, "primero
+muévete a los objetos y luego barre") revela información de orden importante sobre la tarea. Incluso en el caso
+dondees un demostrador humano, podemos pedirle al humano que explique el proceso de pensamiento que condujo a
+su decisión. Nos referimos al aprendizaje a partir de los procedimientos (por ejemplo, planificación, búsqueda, algoritmo de varios pasos)
+que generó la acción final como imitación de cadena de pensamiento.
+4.2 Procedimientos y observaciones de procedimiento
+Para formular la imitación de cadena de pensamiento como un problema de aprendizaje, definimos un procedimiento :S!(A)
+como una secuencia de cálculos (0;1;:::;L;L+1)que primero transforman un estado de entrada s2S en
+algún estado de cálculo (por ejemplo, un valor de variable) usando 0:S!Rd, seguido de la aplicación repetida de
+cada subprocedimiento, `:Rd!Rd;8`2[1;L], al estado de cálculo antes de mapear el último
+estado de cálculo de vuelta al espacio de acción MDP usando L+1:Rd!(A), en orden secuencial. Un
+procedimiento puede desglosarse en subprocedimientos con cualquier granularidad definida por el usuario (por ejemplo, una función o
+un bucle for), dependiendo de la frecuencia con la que se recupere el estado de cálculo para el aprendizaje del procedimiento.
+Cada par de datos de entrenamiento, (s;a)D, se adquiere mediante la ejecución de dicho procedimiento, es decir, =.
+Definimos las observaciones del procedimiento como la secuencia de estados de cálculo capturados de un procedimiento:
+x= (x0;:::xL)2R(L+1)d donde x0=  0(s) y x`= `l 1:::10(s);8`2[1;L].
+Los datos de entrenamiento con observaciones de procedimiento se denotan como D=f(s(i);x(i);a(i))gn
+i=1. Tenga en cuenta que
+no asumimos que ningún procedimiento u observación de procedimiento esté disponible en el momento de la prueba, por lo que todavía
+necesitamos aprender una política que solo tome s como entrada.
+4.3 Clonación de procedimientos
+Con las observaciones de procedimiento definidas anteriormente, estamos listos para aprender procedimientos mediante
+la clonación de procedimientos (PC). Modelamos una política de PC estimando la distribución conjunta del procedimiento
+observaciones y la acción final condicionada al estado de entrada p(a;xjs), que podemos factorizar
+autorregresivamente como:
+p(a;xjs) =p(ajx;s)L
+l=1p(x`jx<`;s)p(x0js): (2)
+Bajo esta factorización, estimar p(a;xjs) se reduce a estimar cada factor condicional, que puede
+parametrizarse utilizando un modelo transformer [ 11]. La factorización autorregresiva es altamente flexible,
+pero si la cantidad de demostraciones de expertos es pequeña, y cada observación de procedimiento x` solo depende
+de la observación de procedimiento anterior x` 1 (es decir, los estados de cálculo están completamente observados), y la
+acción final solo depende del último estado de cálculo, una factorización condicionalmente independiente puede
+ser más deseable:
+p(a;xjs) =p(ajxL)L
+l=1p(x`jx` 1)p(x0js): (3)
+Los modelos gráficos de las dos factorizaciones de las políticas de PC se muestran en la Figura 2. Para aprender una política
+de PC, maximizamos la verosimilitud empírica de la distribución conjunta en la Ecuación 2 sobre las muestras dadas
+D=f(s(i);x(i);a(i))gn
+i=1:
+min
+;; JPC(;; ) =^E(s;x;a)D[ logp(a;xjs)] (4)
+=^E(s;x;a)D"
+ logq (ajx;s) LX
+`=1logp(x`jx<`;s) logp(x0js)#
+:(5)
+5
+Acción = REstado URURRRURRRRURRRRURRRRRRRURx0=Π0(s)Π1Π2Π3Π4Π5Π6Π7x1x2x3x4x5x6Ejecución del procedimiento BFS Ejecutar BFS expandir (hacer seguimiento de las acciones a cada celda). Ejecutar retroceso BFS. 
+Conjuntos de datosEstado XAcción = R
+Clonación de procedimientospθ(x1|x0)pθ(x2|x1)qψ(a|x6)pϕ(x0|s)pθ(x3|x2)pθ(x4|x3)pθ(x5|x4)pθ(x6|x5)⋅⋅⋅⋅⋅⋅⋅πPC=Figura 3: En un laberinto discreto, el experto emplea BFS expandiendo primero un perímetro de búsqueda hasta
+que encuentra la celda objetivo, momento en el cual retrocede para encontrar la acción óptima en el estado
+inicial (las celdas en azul claro son visitadas y las azul oscuro son retrocedidas). Codificamos este algoritmo como una
+secuencia de observaciones de procedimiento (x0;:::;x 6) de los estados de cálculo intermedios, con cada
+xi representado por una matriz 2D y cada celda de la matriz conteniendo información relevante para BFS (es decir,
+si esta celda se está expandiendo o retrocediendo y la acción registrada al expandirse a esta
+celda). La clonación de procedimientos se entrena para predecir toda la secuencia de cálculos desde el estado de entrada hasta
+la acción de salida usando un modelo secuencial p(ajxL)L
+l=1p(x`jx` 1)p(x0js).
+Conexión con BC con tareas auxiliares. El objetivo de PC en la Ecuación 5 puede reducirse al
+objetivo de BC vainilla en la Ecuación 1 descartando el segundo y tercer término dentro de la esperanza
+de la Ecuación 5 y estableciendo q (ajx;s) =(ajs). Observamos que varios trabajos anteriores [ 51,50,2,
+52,55,56] han utilizado información de procedimientos como tareas auxiliares para BC, lo que puede interpretarse como
+aprender p(a;xjs) bajo la suposición de que a y x son independientes condicionados a s: p(a;xjs) =
+(ajs)p(xjs). La clonación de procedimientos, en cambio, se centra en situaciones donde dicha suposición de independencia condicional
+no se cumple (es decir, a es calculado directamente por el procedimiento representado por x), y en
+estas situaciones, como mostraremos en nuestros experimentos, tratar la información del procedimiento como un precursor
+de a puede funcionar mejor que usarla como una tarea auxiliar. Los modelos gráficos de BC vainilla y BC
+con objetivo de tarea auxiliar se muestran en la Figura 2.
+5 Prueba de concepto: Navegación sintética en laberinto
+En esta sección, estudiamos una tarea de navegación en laberinto tabular con diseños de laberinto generados sintéticamente (ver
+Figura 3). Describimos la configuración de la tarea, seguida de cómo extraer datos de procedimiento de un algoritmo de planificación de rutas
+de búsqueda en anchura (BFS) para entrenar un agente de clonación de procedimientos, y mostramos empíricamente que
+la clonación de procedimientos de hecho generaliza mucho mejor a diseños de laberinto no vistos que otras líneas base de BC.
+Si bien esta ilustración de prueba de concepto podría parecer específica del dominio de BFS en laberintos, veremos en
+la Sección 6.3 que la clonación de procedimientos puede aplicarse a muchos tipos de algoritmos de búsqueda o de varios pasos.
+Descripción de la tarea y protocolo de evaluación. Utilizamos un entorno de laberinto de cuadrícula en el que un
+agente busca navegar hacia una ubicación objetivo en un laberinto desde una ubicación inicial aleatoria usando 4 acciones discretas
+incluyendo arriba ( U), abajo ( D), izquierda ( L) y derecha ( R). La entrada para el agente es una "imagen" multicanal
+con la pared del laberinto, la ubicación objetivo y la ubicación del agente codificadas en canales separados. El
+diseño del laberinto se genera algorítmicamente con paredes internas aleatorias que forman un mapa en forma de túnel
+(ver ejemplo de laberinto en la Figura 4 y detalles en el Apéndice A.1). Generamos un conjunto de laberintos S0S
+y dividimos S0 en Strain de entrenamiento disjunto
+0y conjuntos de prueba Stest.
+0conjuntos. Luego generamos trayectorias de expertos mediante
+la ejecución de BFS solo en el conjunto de entrenamiento de laberintos Strain
+0. En el momento de la prueba, el agente se evalúa en Stest
+0mediante
+su tasa de éxito al navegar hacia la meta. La Figura 3 visualiza los datos y el proceso de entrenamiento.
+Procedimiento de recolección de datos. BFS es un algoritmo común de planificación de rutas para la navegación [77, 78,
+79, 80], que utilizamos para generar trayectorias de expertos para entrenar a un agente de aprendizaje por imitación. Para
+calcular la acción óptima en cada paso de tiempo, BFS realiza un seguimiento de una matriz 2D visitada (celdas coloreadas
+en la Figura 3) que marca si cada posición (1) ha sido visitada por la búsqueda, (2) si es así, qué
+acción la visitó, y (3) si una posición ha sido retrocedida. Simplemente tomamos una instantánea de toda la
+matriz visitada como observaciones de procedimiento x` cada vez que BFS expande el perímetro de búsqueda, lo que resulta
+en una serie de datos de procedimiento x= (x1;:::;xL) como se muestra en la Figura 3. 0 es el mapa de identidad y
+x0=s. Consulte el pseudocódigo para recopilar observaciones de procedimiento en el Apéndice A.2.
+Aprendizaje de procedimientos. Dado que cada una de las matrices 2D visitadas x` solo depende de la anterior
+matriz visitada x` 1, y la matriz visitada final después del retroceso identifica de forma única la acción
+del experto por sí misma, elegimos la factorización condicionalmente independiente de p(a;xjs) (Ecuación 3)
+descrita en la Sección 4.3. Específicamente, parametrizamos p(x`jx` 1);8`2[1;L] usando una red neuronal
+convolucional profunda que toma la matriz visitada actual x` 1 como entrada y produce la
+siguiente matriz visitada x` como salida. Optimizamos  usando la pérdida de entropía cruzada entre la predicha
+6
+Laberinto de entrenamiento Laberinto de prueba
+AntMazeUDLR Laberinto discreto
+Figura 4: [Izquierda] Visualización del laberinto discreto (4 acciones discretas) y AntMaze (8 acciones
+continuas). [Derecha] Tasa de éxito promedio de los agentes PC y BC navegando hacia la meta desde ubicaciones
+de inicio aleatorias en 10 laberintos de prueba. Los agentes se entrenan en 5, 10, 20, 40 laberintos de 1 y 5 trayectorias de expertos
+en el laberinto discreto y AntMaze, respectivamente. Encontramos que la clonación de procedimientos conduce a una
+generalización mucho mejor en los laberintos de prueba en comparación con enfoques alternativos.
+y la verdadera siguiente matriz visitada. Dado que las observaciones de procedimiento x` y la entrada original s están en el
+mismo espacio de imagen, (x) comparte los mismos parámetros que p(x`jx` 1). Durante la inferencia, cuando se proporciona un nuevo
+diseño de laberinto de prueba s, aplicamos ^x0=(s) y ^x`p(j^x` 1) repetidamente hasta que se predice una matriz ^xL
+para la cual la entrada en ^xL correspondiente a la ubicación actual del agente está etiquetada como
+“retrocedida”, y devolvemos la acción retrocedida como la acción de salida final.
+Resultados de generalización. Comparamos la clonación de procedimientos con la aplicación de aumento de datos con recorte
+aleatorio, traslación y zoom (Aug BC) o un objetivo auxiliar de predecir la matriz visitada (Aux
+BC) frente a BC estándar. Las políticas de BC se parametrizan con redes neuronales convolucionales (CNN) y
+perceptrones multicapa (MLP) (ver hiperparámetros en el Apéndice A.5). La Figura 4 (Disc. 16 × 16
+y Disc. 32 × 32) muestra la tasa de éxito promedio (sobre 5 trayectorias) de llegar a la meta desde
+ubicaciones de inicio aleatorias en 10 diseños de laberintos de prueba no vistos durante el entrenamiento. La clonación de procedimientos generaliza con éxito
+a los laberintos de prueba, mientras que BC estándar falla completamente en aprender (0% de tasa de éxito) en el laberinto
+más grande de 32 × 32. Aux BC y Aug BC ayudan en el laberinto más pequeño pero no en el más grande. El bajo
+rendimiento en las pruebas de BC se debe a un fallo de generalización en lugar de a una capacidad insuficiente del modelo, ya que
+la tasa de éxito de BC en los laberintos de entrenamiento es cercana al 100% (ver Figura 10 en el Apéndice B.2). También
+incluimos experimentos adicionales utilizando VIN [81] como línea base en el Apéndice B.1, lo que demuestra que incluso un
+enfoque especializado en la estructura de las tareas de gridworld exhibe una mala generalización.
+6 Experimentos
+Ahora evaluamos la clonación de procedimientos en entornos de mayor escala en tareas que incluyen navegación robótica
+simulada [82] y manipulación [83, 14], y el aprendizaje para jugar MinAtar [84] (una versión en miniatura
+de Atari [85]). La clonación de procedimientos exhibe una generalización significativa a diseños de laberintos,
+posiciones de objetos manipulados y configuraciones de entorno previamente no vistos, como la estocasticidad de transición
+y la dificultad del juego en cada una de las tareas, respectivamente. Consulte el Apéndice B para obtener más resultados.
+6.1 Evaluación de la navegación robótica continua en AntMaze
+Descripción de la tarea. Siguiendo la tarea de navegación en laberinto discreto de la Sección 5, ahora consideramos un
+entorno más realista de imitación de la navegación robótica del mundo real. Adoptamos el entorno AntMaze
+de D4RL [82], donde un robot cuadrúpedo “Ant” de 8 grados de libertad con espacios de estado y acción continuos
+se coloca en un entorno de laberinto 2D. La tarea original diseñada para RL fuera de línea solo tiene un diseño de laberinto
+que no se revela al agente (el agente solo ve su posición actual y las mediciones de estado basadas en las articulaciones).
+Para adaptar la tarea a la evaluación de la generalización a través de diseños de laberintos, también pasamos los
+diseños de laberintos generados algorítmicamente de la Sección 5 al agente como entradas. Durante la evaluación, el
+agente necesita navegar hacia la meta en diseños de laberintos previamente no vistos.
+Implementación de PC. El procedimiento que generó las trayectorias de entrenamiento de expertos para alcanzar la meta
+en AntMaze involucra un controlador PID de bajo nivel que es bueno para navegar a ubicaciones locales cercanas
+al robot y un generador de puntos de referencia de alto nivel que utiliza la búsqueda BFS para encontrar el siguiente punto de referencia
+local [82]. Aplicamos la clonación de procedimientos al generador de puntos de referencia de alto nivel siguiendo los mismos
+pasos que en el laberinto discreto descrito en la Sección 5. El punto de referencia predicho se pasa luego a una política
+parametrizada gaussiana (optimizada con máxima verosimilitud) junto con las mediciones de las articulaciones del agente.
+Para BC y sus variantes, utilizamos una red neuronal convolucional para incrustar el diseño del laberinto en un vector
+de dimensión fija y concatenamos las mediciones de las articulaciones del robot junto con las ubicaciones del agente y
+la meta en una política gaussiana.
+Resultados de generalización. La Figura 4 (Ant 10 × 10 y Ant 13 × 13) muestra la tasa de éxito promedio (sobre 5
+trayectorias) del robot al llegar a la meta desde ubicaciones de inicio aleatorias en 10 laberintos de prueba.
+7
+Barrido bimanual
+0k 100k 200k 300k 400k 500k
+Paso de entrenamiento 0.0 0.2 0.4 0.6 0.8 Métrica de éxito Tamaño de datos = 10
+0k 100k 200k 300k 400k 500k
+Paso de entrenamiento 0.0 0.2 0.4 0.6 Métrica de éxito Tamaño de datos = 100
+0k 100k 200k 300k 400k 500k
+Paso de entrenamiento 0.0 0.2 0.4 0.6 0.8 Métrica de éxito Tamaño de datos = 1000 PC BC Aux BC Aug BC
+10 100 1000
+Tamaño del conjunto de datos (# demostraciones de expertos) 0.0 0.2 0.4 0.6 0.8 Métrica de éxito Resultados con parada temprana PC BC Aux BC Aug BC Figura 5: [Izquierda] Visualización de la tarea de barrido bimanual. [Medio] Métrica de éxito promedio (propor-
+ción de partículas en los cuencos al final del episodio) de los agentes PC y BC completando la tarea de barrido
+bimanual después de aprender en 10, 100, 1000 trayectorias de expertos; cada variante es un agregado de
+10 ejecuciones. Todas nuestras implementaciones de algoritmos utilizan la función de pérdida implícita descrita en [14] para
+esta tarea. [Derecha] Al usar 1000 demostraciones de expertos con parada temprana, PC logra un 83.9%
+en comparación con el 78.2% de éxito del estado del arte existente logrado por BC implícito.
+laberintos. La clonación de procedimientos proporciona beneficios significativos de manera consistente sobre BC estándar, mientras que el aumento de datos
+en el diseño del laberinto y la predicción de la matriz visitada como una pérdida auxiliar son menos
+útiles. Sabemos que el bajo rendimiento en las pruebas de BC (y otros métodos de línea base) se debe más a
+un fallo de generalización en lugar de a una capacidad insuficiente del modelo, porque la tasa de éxito en los
+laberintos de entrenamiento entre la clonación de procedimientos y BC auxiliar son similares (Figura 11 en el Apéndice B.3).
+6.2 Evaluación de la manipulación robótica basada en imágenes
+Descripción de la tarea. La tarea de barrido bimanual [83, 14] requiere dos brazos robóticos de 7 grados de libertad equipados
+con efectores finales tipo espátula para barrer una pila de partículas uniformemente hacia dos cuencos mientras se evita
+que las partículas caigan entre las puntas de las espátulas. El oráculo programado para recopilar trayectorias de expertos
+utiliza acceso a información privilegiada, incluidas las poses de los objetos y los puntos de contacto, que no son
+accesibles en el momento de la prueba. En cambio, solo imágenes de alta resolución (96 × 96) junto con el efector final
+las posiciones y orientaciones se proporcionan al agente entrenado por imitación durante la inferencia. Las acciones son
+posiciones del efector final para cada brazo de robot (6 dimensiones para cada brazo para un total de 12 dimensiones
+para la acción); sobre cómo incorporar acciones cinemáticas en este entorno, remitimos al lector
+a [83]. Las semillas aleatorias que determinan la posición inicial de las partículas se dividen para que las configuraciones
+de tiempo de prueba no se observen durante el entrenamiento.
+Implementación de PC y resultados. La política programada primero recoge las partículas moviendo las
+espátulas a su centro geométrico calculado y luego las mueve a un tazón antes de soltar
+las partículas. En cada estado de una trayectoria, recopilamos las coordenadas cartesianas de uno de estos dos
+puntos objetivo —el centro geométrico de las partículas o la posición del tazón— dependiendo del modo de comportamiento
+del experto en ese estado, y las utilizamos como observaciones de procedimiento. Supervisamos al agente de PC para que
+primero prediga estas coordenadas, luego prediga las acciones condicionadas a las coordenadas predichas y
+a las posiciones y orientaciones del efector final. Tanto para BC como para PC, parametrizamos la verosimilitud logarítmica utilizando
+modelos basados en energía, también conocidos como pérdida implícita, lo cual representa el estado del arte para esta tarea [ 14]. Comparamos
+PC con BC entrenada directamente en entradas de imagen y con una BC auxiliar que aprende a predecir coordenadas de oráculo
+como objetivo auxiliar. Observamos que las variantes de BC presentan sobreajuste rápidamente en el conjunto de entrenamiento de
+observaciones, mientras que PC generaliza mucho mejor (Figura 5, izquierda). A pesar de la parada temprana (tomando la
+tasa de éxito de evaluación máxima en todos los pasos de entrenamiento), PC sigue superando a todas las variantes de BC
+(Figura 5, derecha), mejorando significativamente respecto al estado del arte.
+6.3 Evaluación de juegos de estrategia en MinAtar
+Descripción de la tarea. MinAtar es una versión en miniatura del entorno de aprendizaje de Atari [ 85]
+que consta de 5 juegos con imágenes multicanal simplificadas de 10 ×10 como entradas. Para generar las trayectorias de los expertos
+para el entrenamiento, ejecutamos un algoritmo de búsqueda en árbol de Monte Carlo (MCTS) al estilo de AlphaZero [ 15]
+en la versión determinista de los entornos para recopilar trayectorias de expertos (consulte el Apéndice A.3 para
+más detalles). Durante la evaluación, probamos los agentes entrenados por imitación en un conjunto de entornos de prueba con
+semillas diferentes a las de los entornos de entrenamiento donde se recopilan las trayectorias de los expertos. Para evaluar aún más
+la generalización, aplicamos acciones adherentes con una probabilidad de 0.1 y un incremento de la dificultad del juego
+en los entornos de prueba donde dicha opción está disponible.
+Implementación de PC. A diferencia de la ejecución de BFS en navegación de laberintos, donde la matriz visitada
+captura claramente todo el estado de la búsqueda, la ejecución de MCTS en MinAtar es más compleja,
+ya que implica una serie de ejecuciones de simulación de MCTS, cada una con pasos de selección, expansión, despliegue y retroceso,
+y diferentes estructuras de árbol, lo que dificulta capturar el estado completo de la búsqueda. Afortunadamente,
+8
+Estado Raíz de MCTS
+L
+L
+L
+RR
+R
+Π0...ΠLMCTS Ejecución de procedimientoAcción (izquierda)ΠL+1Ejecutar MCTS Estado  
+ObjetivoX = [Objetivo, R, L]Acción (izquierda)Conjuntos de datos pϕ(x0|s)⋅pθ(xl|x<l,s)⋅qψ(a|x,s)EstadoObjetivoRLObjetivoRLAcciónClonación de procedimientos
+Entornos de juegosGPTπPC=Figura 6: En el entorno de juego de MinAtar, el experto utiliza MCTS (0;:::;L) para encontrar una
+traquea futura óptima [ L,R,Objetivo ]. Tratamos esta trayectoria futura en orden inverso [ Objetivo ,R,L] como
+observaciones de procedimiento, de modo que la clonación de procedimientos se entrena para predecir primero la imagen objetivo (nodo hoja de MCTS)
+y luego predecir la secuencia de acciones óptima hacia atrás desde el objetivo utilizando un modelo autorregresivo tipo GPT,
+prediciendo en última instancia la acción de salida del experto como su última predicción.
+1 5 10 15
+# Semillas de entrenamiento0246Recompensa del episodio
+Asterix, Adherente
+1 5 10 15
+# Semillas de entrenamiento24681012
+Breakout, Adherente
+1 5 10 15
+# Semillas de entrenamiento05101520
+Freeway, Adherente
+1 5 10 15
+# Semillas de entrenamiento0246
+Seaquest, Adherente
+1 5 10 15
+# Semillas de entrenamiento102030
+SpaceInvaders, AdherentePC BC Aux BC Aug BC MCTS
+1 5 10 15
+# Semillas de entrenamiento0.02.55.07.510.012.5Recompensa del episodio
+Asterix, Rampa
+1 5 10 15
+# Semillas de entrenamiento0246810
+Seaquest, Rampa
+1 5 10 15
+# Semillas de entrenamiento204060
+SpaceInvaders, RampaPC BC Aux BC Aug BC
+Figura 7: Recompensa promedio por episodio (durante 50 episodios) de agentes PC y BC que juegan a MinAtar
+en 3 entornos de prueba utilizando acciones adherentes (izquierda) y aumento de dificultad del juego (derecha) no vistos en los
+entornos de entrenamiento.
+la clonación de procedimientos con factorización autorregresiva (Ecuación 2) permite que los datos de procedimiento sean observaciones parciales
+del estado de cálculo, por lo que elegimos utilizar solo un subconjunto de los estados de cálculo de MCTS
+como supervisión para PC. Es decir, registramos la secuencia de acciones óptima después de la última ejecución de simulación de MCTS
+(del árbol de búsqueda final) y la imagen objetivo en la hoja del árbol como observaciones de procedimiento
+(resaltadas en azul en la Figura 6); esto es efectivamente la trayectoria futura óptima determinada por MCTS.
+Una política de PC se entrena para usar el estado de entrada con el fin de predecir primero la imagen objetivo utilizando una CNN y luego usar
+el objetivo como entrada para un modelo de secuencia de acciones autorregresivo p(x`jx<`;s) donde x` es la acción óptima
+que está a `-pasos de distancia del objetivo (es decir, prediciendo la secuencia de acciones óptima hacia atrás desde
+el objetivo). La Figura 6 ilustra los datos y el proceso de entrenamiento de la clonación de procedimientos.
+Resultados de generalización. La Figura 7 muestra la recompensa promedio (en 50 episodios) recopilada al ejecutar
+políticas de PC y BC en 3 entornos de prueba con semillas de entorno diferentes a las de los entornos
+utilizados para recopilar las trayectorias de entrenamiento. La Figura 7 (izquierda) evalúa la generalización a entornos estocásticos,
+donde descubrimos que las acciones adherentes hacían que MCTS (gris) tuviera dificultades para buscar buenas acciones sin
+un ajuste exhaustivo. La Figura 7 (derecha) evalúa la generalización a configuraciones de juego más difíciles (disponibles
+en 3 de los 5 juegos de MinAtar). La política de PC autorregresiva generaliza mejor en todos los juegos y todas
+las configuraciones.
+7 Conclusión
+Hemos identificado una brecha importante entre la configuración del problema de aprendizaje por imitación y cómo se obtienen a menudo
+los datos de entrenamiento para la imitación en la práctica. Específicamente, las aplicaciones que utilizan planificación, búsqueda u
+otros algoritmos de múltiples pasos revelan el procedimiento para determinar la acción de un experto además de
+emitir la acción del experto en sí. Esto nos llevó a formular el aprendizaje por imitación con cadena de pensamiento, donde
+a un agente también se le da acceso a los cálculos intermedios que generaron los pares de estado-acción del experto.
+Para generalizar a entornos de prueba donde el cálculo intermedio no está disponible,
+proponemos la clonación de procedimientos, que aprende a predecir los resultados del cálculo intermedio paso a
+paso utilizando un modelo de secuencia, y emula los cálculos intermedios durante la inferencia mediante
+generación autorregresiva. La evaluación en una variedad de tareas de navegación, manipulación y juego
+muestra que la clonación de procedimientos generaliza mucho mejor a entornos de prueba de diferentes configuraciones
+que las mejoras alternativas sobre la clonación por comportamiento. Esperamos que el éxito de aplicar el modelado de secuencias
+al aprendizaje por imitación logrado por la clonación de procedimientos abra nuevas direcciones de investigación en
+la intersección del modelado de secuencias a gran escala y la toma de decisiones secuenciales.
+9
+Limitaciones. Una limitación importante de la clonación de procedimientos en comparación con la BC tradicional es la
+sobrecarga computacional, ya que PC necesita predecir procedimientos intermedios. Además, la elección
+de cómo codificar el algoritmo del experto en una forma adecuada para PC queda a criterio del profesional. Aunque
+hemos presentado formas de codificar una variedad de políticas aquí (BFS, MCTS, políticas robóticas programadas),
+aplicar PC a otros dominios puede requerir cierta cantidad de prueba y error en el diseño de la
+secuencia de cómputo ideal para PC.
+Agradecimientos y divulgación de financiación
+Gracias a Hanjun Dai, Kimin Lee y Olivia Watkins por revisar las versiones preliminares de este manuscrito.
+Gracias a Hanjun Dai por las discusiones sobre la tarea MinAtar. Gracias a Pete Florence, Andy Zeng
+y Jake Varley por la asistencia con la tarea de barrido bimanual, y a Justin Fu y Aviral Kumar por
+la asistencia con la tarea AntMaze.
+Referencias
+[1]Stefan Schaal. Is imitation learning the route to humanoid robots? Trends in cognitive sciences ,
+3(6):233–242, 1999.
+[2]Yuke Zhu, Ziyu Wang, Josh Merel, Andrei Rusu, Tom Erez, Serkan Cabi, Saran Tunyasuvu-
+nakool, János Kramár, Raia Hadsell, Nando de Freitas, et al. Reinforcement and imitation
+learning for diverse visuomotor skills. arXiv preprint arXiv:1802.09564 , 2018.
+[3] Peter Jarvis. Towards a comprehensive theory of human learning . Routledge, 2012.
+[4]George Katona. Organizing and memorizing: studies in the psychology of learning and teaching.
+1940.
+[5]Michael L Crawford. Teaching contextually. Research, rationale, and techniques for improving
+student motivation and achievement in mathematics and science. Texas: Cord , 2001.
+[6]Heidi L Lujan and Stephen E DiCarlo. Too much teaching, not enough learning: what is the
+solution? Advances in physiology education , 30(1):17–22, 2006.
+[7]James Bruce and Manuela M Veloso. Real-time randomized path planning for robot navigation.
+InRobot soccer world cup , pages 288–295. Springer, 2002.
+[8]Richard M Murray, Zexiang Li, and S Shankar Sastry. A mathematical introduction to robotic
+manipulation . CRC press, 2017.
+[9]David Silver, Aja Huang, Chris J Maddison, Arthur Guez, Laurent Sifre, George Van Den Driess-
+che, Julian Schrittwieser, Ioannis Antonoglou, Veda Panneershelvam, Marc Lanctot, et al. Mas-
+tering the game of go with deep neural networks and tree search. nature , 529(7587):484–489,
+2016.
+[10] Dean A Pomerleau. Alvinn: An autonomous land vehicle in a neural network. Technical
+report, CARNEGIE-MELLON UNIV PITTSBURGH PA ARTIFICIAL INTELLIGENCE
+AND PSYCHOLOGY . . . , 1989.
+[11] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez,
+Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. Advances in neural information
+processing systems , 30, 2017.
+[12] Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B Brown, Benjamin Chess, Rewon Child,
+Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. Scaling laws for neural language
+models. arXiv preprint arXiv:2001.08361 , 2020.
+[13] Charles Thorpe and Jay Gowdy. Annotated maps for autonomous land vehicles. In 1990 IEEE
+International Conference on Systems, Man, and Cybernetics Conference Proceedings , pages
+282–288. IEEE, 1990.
+[14] Pete Florence, Corey Lynch, Andy Zeng, Oscar A Ramirez, Ayzaan Wahid, Laura Downs,
+Adrian Wong, Johnny Lee, Igor Mordatch, and Jonathan Tompson. Implicit behavioral cloning.
+InConference on Robot Learning , pages 158–168. PMLR, 2022.
+10
+[15] David Silver, Thomas Hubert, Julian Schrittwieser, Ioannis Antonoglou, Matthew Lai, Arthur
+Guez, Marc Lanctot, Laurent Sifre, Dharshan Kumaran, Thore Graepel, et al. Mastering
+chess and shogi by self-play with a general reinforcement learning algorithm. arXiv preprint
+arXiv:1712.01815 , 2017.
+[16] Tristan Cazenave and Nicolas Jouandeau. A parallel monte-carlo tree search algorithm. In
+International Conference on Computers and Games , pages 72–80. Springer, 2008.
+[17] Peter Auer, Nicolo Cesa-Bianchi, and Paul Fischer. Finite-time analysis of the multiarmed
+bandit problem. Machine learning , 47(2):235–256, 2002.
+[18] Sébastien Bubeck and Nicolo Cesa-Bianchi. Regret analysis of stochastic and nonstochastic
+multi-armed bandit problems. arXiv preprint arXiv:1204.5721 , 2012.
+[19] Alekh Agarwal, Daniel Hsu, Satyen Kale, John Langford, Lihong Li, and Robert Schapire.
+Taming the monster: A fast and simple algorithm for contextual bandits. In International
+Conference on Machine Learning , pages 1638–1646. PMLR, 2014.
+[20] Stéphane Ross and Drew Bagnell. Efﬁcient reductions for imitation learning. In Proceedings of
+the thirteenth international conference on artiﬁcial intelligence and statistics , pages 661–668.
+JMLR Workshop and Conference Proceedings, 2010.
+[21] Peter Auer, Thomas Jaksch, and Ronald Ortner. Near-optimal regret bounds for reinforcement
+learning. Advances in neural information processing systems , 21, 2008.
+[22] Alexander L Strehl, Lihong Li, and Michael L Littman. Reinforcement learning in ﬁnite mdps:
+Pac analysis. Journal of Machine Learning Research , 10(11), 2009.
+[23] Christoph Dann, Tor Lattimore, and Emma Brunskill. Unifying pac and regret: Uniform
+pac bounds for episodic reinforcement learning. Advances in Neural Information Processing
+Systems , 30, 2017.
+[24] Mohammad Gheshlaghi Azar, Ian Osband, and Rémi Munos. Minimax regret bounds for
+reinforcement learning. In International Conference on Machine Learning , pages 263–272.
+PMLR, 2017.
+[25] Chiyuan Zhang, Oriol Vinyals, Remi Munos, and Samy Bengio. A study on overﬁtting in deep
+reinforcement learning. arXiv preprint arXiv:1804.06893 , 2018.
+[26] Karl Cobbe, Chris Hesse, Jacob Hilton, and John Schulman. Leveraging procedural generation
+to benchmark reinforcement learning. In International conference on machine learning , pages
+2048–2056. PMLR, 2020.
+[27] Matthew Hausknecht and Peter Stone. The impact of determinism on learning atari 2600 games.
+InWorkshops at the Twenty-Ninth AAAI Conference on Artiﬁcial Intelligence , 2015.
+[28] V olodymyr Mnih, Koray Kavukcuoglu, David Silver, Andrei A Rusu, Joel Veness, Marc G
+Bellemare, Alex Graves, Martin Riedmiller, Andreas K Fidjeland, Georg Ostrovski, et al.
+Human-level control through deep reinforcement learning. nature , 518(7540):529–533, 2015.
+[29] Arun Nair, Praveen Srinivasan, Sam Blackwell, Cagdas Alcicek, Rory Fearon, Alessandro
+De Maria, Vedavyas Panneershelvam, Mustafa Suleyman, Charles Beattie, Stig Petersen, et al.
+Massively parallel methods for deep reinforcement learning. arXiv preprint arXiv:1507.04296 ,
+2015.
+[30] Marlos C Machado, Marc G Bellemare, Erik Talvitie, Joel Veness, Matthew Hausknecht, and
+Michael Bowling. Revisiting the arcade learning environment: Evaluation protocols and open
+problems for general agents. Journal of Artiﬁcial Intelligence Research , 61:523–562, 2018.
+[31] Greg Brockman, Vicki Cheung, Ludwig Pettersson, Jonas Schneider, John Schulman, Jie Tang,
+and Wojciech Zaremba. Openai gym. arXiv preprint arXiv:1606.01540 , 2016.
+[32] Jesse Farebrother, Marlos C Machado, and Michael Bowling. Generalization and regularization
+in dqn. arXiv preprint arXiv:1810.00123 , 2018.
+11
+[33] Karl Cobbe, Oleg Klimov, Chris Hesse, Taehoon Kim, and John Schulman. Quantifying
+generalization in reinforcement learning. In International Conference on Machine Learning ,
+pages 1282–1289. PMLR, 2019.
+[34] Josh Tobin, Rachel Fong, Alex Ray, Jonas Schneider, Wojciech Zaremba, and Pieter Abbeel.
+Domain randomization for transferring deep neural networks from simulation to the real world.
+In2017 IEEE/RSJ international conference on intelligent robots and systems (IROS) , pages
+23–30. IEEE, 2017.
+[35] Kimin Lee, Kibok Lee, Jinwoo Shin, and Honglak Lee. Network randomization: A simple
+technique for generalization in deep reinforcement learning. arXiv preprint arXiv:1910.05396 ,
+2019.
+[36] Stéphane Ross, Geoffrey Gordon, and Drew Bagnell. A reduction of imitation learning and
+structured prediction to no-regret online learning. In Proceedings of the fourteenth interna-
+tional conference on artiﬁcial intelligence and statistics , pages 627–635. JMLR Workshop and
+Conference Proceedings, 2011.
+[37] Hoang Le, Nan Jiang, Alekh Agarwal, Miroslav Dudik, Yisong Yue, and Hal Daumé III.
+Hierarchical imitation and reinforcement learning. In International conference on machine
+learning , pages 2917–2926. PMLR, 2018.
+[38] Michael H Lim, Andy Zeng, Brian Ichter, Maryam Bandari, Erwin Coumans, Claire Tomlin,
+Stefan Schaal, and Aleksandra Faust. Multi-task learning with sequence-conditioned transporter
+networks. arXiv preprint arXiv:2109.07578 , 2021.
+[39] Sanjeev Arora, Simon Du, Sham Kakade, Yuping Luo, and Nikunj Saunshi. Provable represen-
+tation learning for imitation learning via bi-level optimization. In International Conference on
+Machine Learning , pages 367–376. PMLR, 2020.
+[40] Amy Zhang, Rowan McAllister, Roberto Calandra, Yarin Gal, and Sergey Levine. Learning
+invariant representations for reinforcement learning without reconstruction. arXiv preprint
+arXiv:2006.10742 , 2020.
+[41] Mengjiao Yang and Oﬁr Nachum. Representation matters: Ofﬂine pretraining for sequential
+decision making. In International Conference on Machine Learning , pages 11784–11794.
+PMLR, 2021.
+[42] Ofir Nachum y Mengjiao Yang. Provable representation learning for imitation with contrastive
+fourier features. Advances in Neural Information Processing Systems , 34, 2021.
+[43] Mengjiao Yang, Sergey Levine y Ofir Nachum. Trail: Near-optimal imitation learning with
+suboptimal data. arXiv preprint arXiv:2110.14770 , 2021.
+[44] Thomas Kipf, Yujia Li, Hanjun Dai, Vinicius Zambaldi, Alvaro Sanchez-Gonzalez, Edward
+Grefenstette, Pushmeet Kohli y Peter Battaglia. Compile: Compositional imitation learning
+and execution. In International Conference on Machine Learning , páginas 3418–3428. PMLR,
+2019.
+[45] Anurag Ajay, Aviral Kumar, Pulkit Agrawal, Sergey Levine y Ofir Nachum. Opal: Of-
+ﬂine primitive discovery for accelerating ofﬂine reinforcement learning. arXiv preprint
+arXiv:2010.13611 , 2020.
+[46] Kourosh Hakhamaneshi, Ruihan Zhao, Albert Zhan, Pieter Abbeel y Michael Laskin. Hi-
+erarchical few-shot imitation with skill transition models. arXiv preprint arXiv:2107.08981 ,
+2021.
+[47] Arun Venkatraman, Martial Hebert y J. Andrew Bagnell. Improving multi-step prediction of
+learned time series models. En Twenty-Ninth AAAI Conference on Artiﬁcial Intelligence , 2015.
+[48] Jonathan Chang, Masatoshi Uehara, Dhruv Sreenivas, Rahul Kidambi y Wen Sun. Mitigating
+covariate shift in imitation learning via ofﬂine data with partial coverage. Advances in Neural
+Information Processing Systems , 34, 2021.
+12
+[49] Rafael Rafailov, Tianhe Yu, Aravind Rajeswaran y Chelsea Finn. Visual adversarial imitation
+learning using variational models. Advances in Neural Information Processing Systems , 34,
+2021.
+[50] Long-Ji Lin y Tom M. Mitchell. Memory approaches to reinforcement learning in non-
+Markovian domains . Citeseer, 1992.
+[51] Xiujun Li, Lihong Li, Jianfeng Gao, Xiaodong He, Jianshu Chen, Li Deng y Ji He. Recurrent
+reinforcement learning: a hybrid approach. arXiv preprint arXiv:1509.03044 , 2015.
+[52] Max Jaderberg, V olodymyr Mnih, Wojciech Marian Czarnecki, Tom Schaul, Joel Z. Leibo,
+David Silver y Koray Kavukcuoglu. Reinforcement learning with unsupervised auxiliary
+tasks. arXiv preprint arXiv:1611.05397 , 2016.
+[53] Joonho Lee, Jemin Hwangbo, Lorenz Wellhausen, Vladlen Koltun y Marco Hutter. Learning
+quadrupedal locomotion over challenging terrain. Science robotics , 5(47):eabc5986, 2020.
+[54] Dian Chen, Brady Zhou, Vladlen Koltun y Philipp Krähenbühl. Learning by cheating. En
+Conference on Robot Learning , páginas 66–75. PMLR, 2020.
+[55] Guillaume Lample y Devendra Singh Chaplot. Playing fps games with deep reinforcement
+learning. En Thirty-First AAAI Conference on Artiﬁcial Intelligence , 2017.
+[56] Piotr Mirowski, Razvan Pascanu, Fabio Viola, Hubert Soyer, Andrew J. Ballard, Andrea Banino,
+Misha Denil, Ross Goroshin, Laurent Sifre, Koray Kavukcuoglu, et al. Learning to navigate in
+complex environments. arXiv preprint arXiv:1611.03673 , 2016.
+[57] Andrew K. Lampinen, Nicholas A. Roy, Ishita Dasgupta, Stephanie C. Y. Chan, Allison C. Tam,
+James L. McClelland, Chen Yan, Adam Santoro, Neil C. Rabinowitz, Jane X. Wang, et al. Tell
+me why!–explanations support learning of relational and causal structure. arXiv preprint
+arXiv:2112.03753 , 2021.
+[58] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Ed Chi, Quoc Le y Denny
+Zhou. Chain of thought prompting elicits reasoning in large language models. arXiv preprint
+arXiv:2201.11903 , 2022.
+[59] Wang Ling, Dani Yogatama, Chris Dyer y Phil Blunsom. Program induction by ratio-
+nale generation: Learning to solve and explain algebraic word problems. arXiv preprint
+arXiv:1705.04146 , 2017.
+[60] Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Jacob Hilton, Reiichiro Nakano, Christo-
+pher Hesse y John Schulman. Training veriﬁers to solve math word problems. arXiv preprint
+arXiv:2110.14168 , 2021.
+[61] Maxwell Nye, Anders Johan Andreassen, Guy Gur-Ari, Henryk Michalewski, Jacob Austin,
+David Bieber, David Dohan, Aitor Lewkowycz, Maarten Bosma, David Luan, et al. Show
+your work: Scratchpads for intermediate computation with language models. arXiv preprint
+arXiv:2112.00114 , 2021.
+[62] Peter Clark, Oyvind Tafjord y Kyle Richardson. Transformers as soft reasoners over language.
+arXiv preprint arXiv:2002.05867 , 2020.
+[63] Mohammed Saeed, Naser Ahmadi, Preslav Nakov y Paolo Papotti. Rulebert: Teaching soft
+rules to pre-trained language models. arXiv preprint arXiv:2109.13006 , 2021.
+[64] Nazneen Fatema Rajani, Bryan McCann, Caiming Xiong y Richard Socher. Explain yourself!
+leveraging language models for commonsense reasoning. arXiv preprint arXiv:1906.02361 ,
+2019.
+[65] Alon Talmor, Oyvind Tafjord, Peter Clark, Yoav Goldberg y Jonathan Berant. Teaching
+pre-trained models to systematically reason over implicit knowledge. 2020.
+13
+[66] Zhengzhong Liang, Steven Bethard y Mihai Surdeanu. Explainable multi-hop verbal reason-
+ing through internal monologue. En Proceedings of the 2021 Conference of the North American
+Chapter of the Association for Computational Linguistics: Human Language Technologies ,
+páginas 1225–1250, 2021.
+[67] Eric Zelikman, Yuhuai Wu y Noah D. Goodman. Star: Bootstrapping reasoning with
+reasoning. arXiv preprint arXiv:2203.14465 , 2022.
+[68] Emilio Parisotto, Francis Song, Jack Rae, Razvan Pascanu, Caglar Gulcehre, Siddhant Jayaku-
+mar, Max Jaderberg, Raphael Lopez Kaufman, Aidan Clark, Seb Noury, et al. Stabilizing
+transformers for reinforcement learning. En International Conference on Machine Learning ,
+páginas 7487–7498. PMLR, 2020.
+[69] Lili Chen, Kevin Lu, Aravind Rajeswaran, Kimin Lee, Aditya Grover, Misha Laskin, Pieter
+Abbeel, Aravind Srinivas e Igor Mordatch. Decision transformer: Reinforcement learning
+via sequence modeling. Advances in neural information processing systems , 34, 2021.
+[70] Michael Janner, Qiyang Li y Sergey Levine. Ofﬂine reinforcement learning as one big
+sequence modeling problem. Advances in neural information processing systems , 34, 2021.
+[71] Hiroki Furuta, Yutaka Matsuo y Shixiang Shane Gu. Generalized decision transformer for
+ofﬂine hindsight information matching. arXiv preprint arXiv:2111.10364 , 2021.
+[72] Qinqing Zheng, Amy Zhang y Aditya Grover. Online decision transformer. arXiv preprint
+arXiv:2202.05607 , 2022.
+[73] Machel Reid, Yutaro Yamada y Shixiang Shane Gu. Can wikipedia help ofﬂine reinforcement
+learning? arXiv preprint arXiv:2201.12122 , 2022.
+[74] Martin L. Puterman. Markov Decision Processes: Discrete Stochastic Dynamic Programming .
+John Wiley & Sons, Inc., 1994.
+[75] Stephen Tu, Alexander Robey y Nikolai Matni. Closing the closed-loop distribution shift in
+safe imitation learning. arXiv preprint arXiv:2102.09161 , 2021.
+[76] Steven Rabin. Game AI pro: collected wisdom of game AI professionals . CRC Press, 2013.
+[77] Don Murray y James J. Little. Using real-time stereo vision for mobile robot navigation.
+autonomous robots , 8(2):161–171, 2000.
+[78] Wael Sabra, Matthew Khouzam, Arnaud Chanu y Sylvain Martel. Use of 3d potential ﬁeld
+and an enhanced breadth-ﬁrst search algorithms for the path planning of microdevices propelled
+in the cardiovascular system. En 2005 IEEE Engineering in Medicine and Biology 27th Annual
+Conference , páginas 3916–3920. IEEE, 2006.
+[79] Soumabha Bhowmick, Abhishek Pant, Jayanta Mukherjee y Alok Kanti Deb. A novel ﬂoor
+segmentation algorithm for mobile robot navigation. En 2015 Fifth National Conference on
+Computer Vision, Pattern Recognition, Image Processing and Graphics (NCVPRIPG) , páginas
+1–4. IEEE, 2015.
+[80] Hrudaya Kumar Tripathy, Sushruta Mishra, Hiren Kumar Thakkar y Deepak Rai. Care: a
+collision-aware mobile robot navigation in grid environment using improved breadth ﬁrst search.
+Computers & Electrical Engineering , 94:107327, 2021.
+[81] Aviv Tamar, Yi Wu, Garrett Thomas, Sergey Levine y Pieter Abbeel. Value iteration networks.
+Advances in neural information processing systems , 29, 2016.
+[82] Justin Fu, Aviral Kumar, Ofir Nachum, George Tucker y Sergey Levine. D4rl: Datasets for
+deep data-driven reinforcement learning. arXiv preprint arXiv:2004.07219 , 2020.
+[83] Aditya Ganapathi, Pete Florence, Jake Varley, Kaylee Burns, Ken Goldberg y Andy Zeng.
+Implicit kinematic policies: Unifying joint and cartesian action spaces in end-to-end robot
+learning. arXiv preprint arXiv:2203.01983, 2022.
+14
+[84] Kenny Young y Tian Tian. Minatar: An atari-inspired testbed for thorough and reproducible
+reinforcement learning experiments. arXiv preprint arXiv:1903.03176, 2019.
+[85] Marc G. Bellemare, Yavar Naddaf, Joel Veness y Michael Bowling. The arcade learning
+environment: An evaluation platform for general agents. Journal of Artificial Intelligence
+Research, 47:253–279, 2013.
+[86] Levente Kocsis y Csaba Szepesvári. Bandit based monte-carlo planning. En European
+conference on machine learning, páginas 282–293. Springer, 2006.
+[87] Matt Hoffman, Bobak Shahriari, John Aslanides, Gabriel Barth-Maron, Feryal Behbahani,
+Tamara Norman, Abbas Abdolmaleki, Albin Cassirer, Fan Yang, Kate Baumli et al. Acme: A
+research framework for distributed reinforcement learning. arXiv preprint arXiv:2006.00979,
+2020.
+[88] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D. Kaplan, Prafulla Dhariwal,
+Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell et al. Language models are
+few-shot learners. Advances in neural information processing systems, 33:1877–1901, 2020.
+15
+A Detalles experimentales
+A.1 Detalles de la generación de laberintos
+Generamos algorítmicamente diseños de laberintos en un entorno de cuadrícula 2D. Cada laberinto contiene una
+ubicación de meta generada aleatoriamente y paredes internas generadas aleatoriamente que forman un mapa similar a un túnel
+como se muestra en la Figura 8. Los largos pasillos de los diseños de laberintos dificultan el aprendizaje de una buena
+política de navegación con pocos datos, especialmente cuando el laberinto es grande. El generador de diseños de laberintos
+garantiza que haya al menos un camino válido desde cualquier ubicación vacía hasta la meta.
+Figura 8: Ejemplos de diseños de laberintos con tamaños crecientes.
+A.2 Pseudocódigo para la extracción de datos de los procedimientos BFS y MCTS
+El Algoritmo 1 y el Algoritmo 2 muestran el pseudocódigo de los procedimientos BFS y MCTS para calcular
+la acción experta utilizada en nuestros experimentos. Las observaciones del procedimiento para entrenar a un agente PC están coloreadas
+en azul (es decir, la matriz visited para BFS y la lista [ goal ,traj ] para MCTS). Las observaciones del procedimiento
+se añaden a los datos de entrenamiento D según lo anotado. El Algoritmo 2 muestra la selección de acciones UCT [ 86] como parte
+de MCTS, pero en la práctica solo registramos la selección de acciones codiciosas después de ejecutar las simulaciones de MCTS
+como observaciones del procedimiento.
+Algoritmo 1 Anotación del procedimiento BFS
+Entradas: ubicación inicial s0, queue = [s0]
+Inicializar visited BRealiza un seguimiento de la acción
+que visita cada celda.
+while queue do BExpandir búsqueda.
+s= queue.dequeue()
+for a, s0 in actions, neighbors do
+if visited [s0] then continue
+visited [s0] = a
+queue.enqueue( s0)
+end for B“visited” ! D.
+while not visited [s0] do BRetroceder.
+visited [parent[s]] = visited [s]
+B“visited” ! D.
+s= parent[s]
+Return visited [s0] Algoritmo 2 Anotación del procedimiento MCTS
+Entradas: nodo raíz n, prior p
+Inicializar traj = [n]
+while node.children do
+a= UCT(n) BSelección.
+n= n:children [a]
+traj += [n] BAñadir “traj” a D.
+n= n:expand (p) BExpansión.
+v, goal = rollout (n) BSimulación.
+BAñadir “goal” a D.
+while traj do
+n= traj .pop()
+update(n,v)
+Return argmax (n.children.v)
+A.3 Detalles del entrenamiento del experto MCTS al estilo AlphaZero
+Para la política experta MCTS en MinAtar, modificamos la implementación del agente MCTS al estilo AlphaZero
+de la librería Acme [ 87] 3. Usamos el simulador del entorno MinAtar para las ejecuciones (en lugar de
+3Código de Acme: https://github.com/deepmind/acme
+16
+aprender un modelo del entorno). Durante cada ejecución de simulación de MCTS, se selecciona una acción de manera similar a
+UCT [86] de acuerdo con:
+asearch = arg max
+a
+Q(s;a) +p
+N(s)
+N(s;a)+1prior(ajs)
+; (6)
+donde Q(s;a) es una función de valor aprendida mediante aprendizaje por diferencia temporal (TD-learning), N es el recuento de visitas del nodo del árbol
+correspondiente a s, is un hiperparámetro para controlar cuán codiciosa es la búsqueda, y prior es un valor a priori
+para guiar la búsqueda de MCTS y se actualiza minimizando DKL(prior(js)kMCTS(js)), donde
+MCTS(js) es la softmax de los recuentos de visitas de los hijos del nodo s. Los hiperparámetros para entrenar al
+experto MCTS se muestran en la Tabla 1.
+Tabla 1: Hiperparámetros de MCTS en MinAtar.
+Hiperparámetro Valor
+Número de ejecuciones de simulación 500
+UCT  1.0
+Descuento TD 
+ 0.99
+Tamaño del búfer de TD 100.000
+Tasa de aprendizaje 0.0003
+Tamaño de lote 64
+A.4 Detalles para el entrenamiento de las políticas PC
+Predicción de múltiples metas en MinAtar. Dado que no limitamos explícitamente la profundidad de búsqueda del agente MCTS,
+el árbol de búsqueda resultante después de 500 ejecuciones de simulación puede tener ramas de longitud arbitraria.
+Por lo tanto, para recopilar datos de procedimientos, establecemos una profundidad fija (es decir, 15) como la meta que representa
+el estado 15 pasos hacia el futuro, y el modelo de predicción autorregresivo tipo GPT [ 88] se entrena en
+una secuencia de 15 acciones de longitud. Además, descubrimos que predecir más de una sola meta a lo largo del
+camino óptimo y más de una sola secuencia de acciones hacia atrás durante cada paso de tiempo mejora el rendimiento
+de PC.
+Número de muestras expertas en D. El tiempo de espera (timeout) para recopilar trayectorias expertas y evaluar
+agentes entrenados por imitación se establece en 100, 1000 y 2500 para el laberinto discreto, AntMaze y MinAtar,
+respectivamente. Debido a que algunos juegos de MinAtar son más fáciles de aprender que otros (por ejemplo, Freeway solo requiere
+una única trayectoria experta para aprender una buena política de BC), tomamos solo las primeras 50 muestras de una sola
+trayectoria como datos expertos para Freeway con el fin de aumentar el desafío del aprendizaje por imitación. Para el resto de
+los juegos, tomamos las trayectorias completas. Los resultados en el texto principal (Figura 7) utilizan 10 trayectorias expertas
+para cada juego. Los resultados para otros números de trayectorias expertas se pueden encontrar en el Apéndice B.4.
+Tiempo de espera de PC. Durante la evaluación, PC necesita predecir la condición de parada para emitir una acción final
+después de predecir una serie de procedimientos intermedios. Esto puede dar lugar a que el procedimiento intermedio
+sea arbitrariamente largo. Por lo tanto, utilizamos los pasos de tiempo de espera del entorno como una condición estricta de parada
+para PC, y emitimos una acción muestreada de manera uniforme al azar si se agota el tiempo de espera de PC.
+A.5 Arquitectura e hiperparámetros
+Arquitectura. Las CNN utilizadas en el laberinto discreto, AntMaze y MinAtar de nuestros experimentos tienen 5
+capas de convolución con tamaño de kernel (3, 3, 3, 3, 3), paso (stride) (1, 1, 1, 1, 1), canales (128, 128, 256, 256,
+256), relleno (padding) SAME y sin ningún tipo de agrupación (pooling). Los MLP en el laberinto discreto, AntMaze y MinAtar
+tienen 2 capas ocultas de 256 unidades cada una intercaladas con activación ReLU. Hemos experimentado con
+una mayor capacidad en los modelos CNN y MLP, pero no mejoran el rendimiento de generalización de los
+agentes. El modelo autorregresivo transformer en el experimento de MinAtar tiene 4 capas de autoatención
+de 8 cabezales con 128 unidades ocultas cada una, seguidas de 2 capas totalmente conectadas (feedforward) de 256 unidades intercaladas
+con activación ReLU. El experimento de barrido bimanual sigue la misma arquitectura que [ 14]; esta
+arquitectura original ya realiza modelado autorregresivo sobre las acciones, por lo que resulta sencillo
+incorporar observaciones de procedimientos en este modelo, tratándolas como predicciones adicionales que
+aparecen antes de las acciones de salida. Para todas las líneas base de aumento de datos, aplicamos un recorte aleatorio del
+tamaño de la imagen, traslación horizontal y vertical aleatoria de [-10%, +10%] y zoom horizontal
+y vertical aleatorio de [-10%, +10%] de forma secuencial.
+17
+Entrenamiento. Para el laberinto discreto, AntMaze y MinAtar, usamos el optimizador Adam con una tasa de aprendizaje
+de 3e-4, entrenamos los modelos durante 500 mil pasos con un tamaño de lote de 32 y evaluamos cada 10 mil pasos. Las gráficas de líneas
+que presentamos muestran los resultados promedio de las últimas 3 evaluaciones. Cada modelo se entrena en una
+sola GPU NVIDIA P100. Para el barrido bimanual, seguimos el mismo procedimiento de entrenamiento que [ 14] utilizando
+TPU v2.
+B Resultados experimentales adicionales
+B.1 Resultados en redes de iteración de valores
+Sentíamos curiosidad por saber si tener un módulo similar a la planificación (similar a un procedimiento) en la parametrización
+de la política, parecido a la Value Iteration Network (VIN) [ 81], puede resolver la tarea de generalización
+en nuestra configuración de laberinto. Por lo tanto, evaluamos VIN en 5, 10, 20 y 40 laberintos de entrenamiento de tamaño 8 × 8, 16 × 16,
+y 32 ×32 con 1 y 16 trayectorias cada uno y probar si VIN puede generalizar a los 10 laberintos de prueba no vistos.
+El artículo original de VIN utilizó k= 10 (el número de bloques de VI) y k= 20 para el tamaño de laberinto 8 ×8, 16 ×
+16, lo cual seguimos, y usamos k= 40 para el laberinto 32 ×32. La Figura 9 muestra que VIN no generaliza
+en nuestro entorno, probablemente debido a que VIN depende en gran medida de la estructura de cuadrícula de la tarea, mientras que
+nuestro mapa en forma de túnel es altamente convolucionado y requiere muchos más datos de entrenamiento (VIN fue originalmente
+entrenado en 5000 laberintos de entrenamiento con 7 trayectorias cada uno, lo cual es mucha más información que nuestro entorno
+de evaluación).
+0.00.51.0Tasa de éxito
+Disc.8x8, #Tray1
+ Disc.16x16, #Tray1
+ Disc.32x32, #Tray1
+5 10 20 40
+# Mapas de entrenamiento0.00.51.0Tasa de éxito
+Disc.8x8, #Tray16
+5 10 20 40
+# Mapas de entrenamiento
+Disc.16x16, #Tray16
+5 10 20 40
+# Mapas de entrenamiento
+Disc.32x32, #Tray16PC
+BCAux BC
+Aug BCVIN
+Figura 9: Tasa de éxito promedio de PC, BC (variantes) y VIN navegando hacia la meta desde ubicaciones de inicio
+aleatorias sobre 10 diseños de laberinto de prueba en laberinto discreto.
+18
+B.2 Resultados adicionales en laberinto discreto
+0.00.51.0Tasa de éxito
+Disc.8x8, #Tray1
+ Disc.16x16, #Tray1
+ Disc.32x32, #Tray1
+0.00.51.0Tasa de éxito
+Disc.8x8, #Tray4
+ Disc.16x16, #Tray4
+ Disc.32x32, #Tray4
+5 10 20 40
+# Mapas de entrenamiento0.00.51.0Tasa de éxito
+Disc.8x8, #Tray16
+5 10 20 40
+# Mapas de entrenamiento
+Disc.16x16, #Tray16
+5 10 20 40
+# Mapas de entrenamiento
+Disc.32x32, #Tray16PC BC Aux BC Aug BC
+0.00.51.0Tasa de éxito
+Disc.8x8, # Tray1
+ Disc.16x16, # Tray1
+ Disc.32x32, # Tray1
+0.00.51.0Tasa de éxito
+Disc.8x8, # Tray4
+ Disc.16x16, # Tray4
+ Disc.32x32, # Tray4
+5 10 20 40
+# Mapas de entrenamiento0.00.51.0Tasa de éxito
+Disc.8x8, # Tray16
+5 10 20 40
+# Mapas de entrenamiento
+Disc.16x16, # Tray16
+5 10 20 40
+# Mapas de entrenamiento
+Disc.32x32, # Tray16PC BC Aux BC Aug BC
+Figura 10: Tasa de éxito promedio de agentes PC y BC navegando hacia la meta desde ubicaciones de inicio
+aleatorias sobre laberintos de prueba (arriba) y laberintos de entrenamiento (abajo) en laberinto discreto. Aunque las variantes de BC
+pueden lograr un alto rendimiento de entrenamiento cuando el número de trayectorias de expertos es grande, todavía
+exhiben un rendimiento de generalización deficiente en los laberintos de prueba.
+19
+B.3 Resultados adicionales en AntMaze
+0.000.250.500.751.00Tasa de éxito
+Ant 10x 10, #Tray1
+ Ant13x13, #Tray1
+ Ant16x16, #Tray1
+ Ant16x16, #Tray1
+0.000.250.500.751.00Tasa de éxito
+Ant 10x 10, #Tray5
+ Ant13x13, #Tray5
+ Ant16x16, #Tray5
+ Ant16x16, #Tray5
+5 10 20 40
+# Mapas de entrenamiento0.000.250.500.751.00Tasa de éxito
+Ant 10x 10, #Tray10
+5 10 20 40
+# Mapas de entrenamiento
+Ant13x13, #Tray10
+5 10 20 40
+# Mapas de entrenamiento
+Ant16x16, #Tray10
+5 10 20 40
+# Mapas de entrenamiento
+Ant16x16, #Tray10PC BC Aux BC Aug BC
+0.00.51.0Tasa de éxito
+Ant 10x 10, # Tray1
+ Ant13x13, # Tray1
+ Ant16x16, # Tray1
+ Ant16x16, # Tray1
+0.00.51.0Tasa de éxito
+Ant 10x 10, # Tray5
+ Ant13x13, # Tray5
+ Ant16x16, # Tray5
+ Ant16x16, # Tray5
+5 10 20 40
+# Mapas de entrenamiento0.00.51.0Tasa de éxito
+Ant 10x 10, # Tray10
+5 10 20 40
+# Mapas de entrenamiento
+Ant13x13, # Tray10
+5 10 20 40
+# Mapas de entrenamiento
+Ant16x16, # Tray10
+5 10 20 40
+# Mapas de entrenamiento
+Ant16x16, # Tray10PC BC Aux BC Aug BC
+Figura 11: Tasa de éxito promedio de agentes PC y BC navegando hacia la meta desde ubicaciones de inicio
+aleatorias sobre laberintos de prueba (arriba) y laberintos de entrenamiento (abajo) en AntMaze. Aunque Aux BC puede
+lograr un rendimiento de entrenamiento similar al de PC, Aux BC todavía exhibe un rendimiento de generalización más pobre
+en los laberintos de prueba.
+20
+B.4 Resultados adicionales en MinAtar
+0.02.55.07.510.012.5Recompensa del episodio
+Asterix#5,Eval
+20406080
+Breakout#5,Eval
+024681012
+Seaquest#5,Eval
+51015202530
+SpaceInvaders#5,Eval
+0.02.55.07.510.012.5Recompensa del episodio
+Asterix#10,Eval
+20406080100120
+Breakout#10,Eval
+02468
+Seaquest#10,Eval
+01020304050
+SpaceInvaders#10,Eval
+1 5 10 15
+# Semillas de entrenamiento0246810Recompensa del episodio
+Asterix#20,Eval
+1 5 10 15
+# Semillas de entrenamiento0255075100125150
+Breakout#20,Eval
+1 5 10 15
+# Semillas de entrenamiento0.02.55.07.510.012.5
+Seaquest#20,Eval
+1 5 10 15
+# Semillas de entrenamiento0102030405060
+SpaceInvaders#20,EvalPC BC Aux BC Aug BC
+01234567Recompensa del episodio
+Asterix#5, Sticky
+24681012
+Breakout#5, Sticky
+0246
+Seaquest#5, Sticky
+510152025
+SpaceInvaders#5, Sticky
+02468Recompensa del episodio
+Asterix#10, Sticky
+24681012
+Breakout#10, Sticky
+01234567
+Seaquest#10, Sticky
+5101520253035
+SpaceInvaders#10, Sticky
+1 5 10 15
+# Semillas de entrenamiento2468Recompensa del episodio
+Asterix#20, Sticky
+1 5 10 15
+# Semillas de entrenamiento24681012
+Breakout#20, Sticky
+1 5 10 15
+# Semillas de entrenamiento02468
+Seaquest#20, Sticky
+1 5 10 15
+# Semillas de entrenamiento51015202530
+SpaceInvaders#20, StickyPC BC Aux BC Aug BC MCTS
+02468101214Recompensa del episodio
+Asterix#5, Ramp
+024681012
+Seaquest#5, Ramp
+51015202530
+SpaceInvaders#5, Ramp
+02468101214Recompensa del episodio
+Asterix#10, Ramp
+0246810
+Seaquest#10, Ramp
+102030405060
+SpaceInvaders#10, Ramp
+1 5 10 15
+# Semillas de entrenamiento024681012Recompensa del episodio
+Asterix#20, Ramp
+1 5 10 15
+# Semillas de entrenamiento024681012
+Seaquest#20, Ramp
+1 5 10 15
+# Semillas de entrenamiento01020304050
+SpaceInvaders#20, RampPC BC Aux BC Aug BC
+Figura 12: Recompensa promedio del episodio de PC y BC en MinAtar sobre 3 entornos de prueba con la misma
+configuración que el entrenamiento (arriba), con acciones pegajosas (medio) y con aumento de dificultad (abajo).
+Las filas tienen diferente número de trayectorias de expertos (50, 10, 20). PC generalmente proporciona ganancias sobre BC
+en diferentes entornos de evaluación.
+21

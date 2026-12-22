@@ -2665,3 +2665,6 @@
 | **2006.16241** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2006.16241.txt) · [英语 TXT](English%2C%20Original/posts/2006.16241.txt) |
 | **2103.03386** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2103.03386.txt) · [英语 TXT](English%2C%20Original/posts/2103.03386.txt) |
 | **2107.07394** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2107.07394.txt) · [英语 TXT](English%2C%20Original/posts/2107.07394.txt) |
+| **2103.04551** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2103.04551.txt) · [英语 TXT](English%2C%20Original/posts/2103.04551.txt) |
+| **2205.10816** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2205.10816.txt) · [英语 TXT](English%2C%20Original/posts/2205.10816.txt) |
+| **s41598-022-05729-3** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/s41598-022-05729-3.txt) · [英语 TXT](English%2C%20Original/posts/s41598-022-05729-3.txt) |
