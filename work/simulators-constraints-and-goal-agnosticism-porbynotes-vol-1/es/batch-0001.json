@@ -1,0 +1,44 @@
+{
+ "book": "simulators-constraints-and-goal-agnosticism-porbynotes-vol-1",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Simulator Theory"
+  },
+  {
+   "id": "c000u0002",
+   "text": "AI"
+  },
+  {
+   "id": "c000u0003",
+   "text": "FrontpageThis is a part of a maybe-series where Ibraindump safety notes while waiting ontraining runs to complete. It's mostly talkingto myself, but talking to myself in publicseems somewhat more productive. Thecontent of this post is not guaranteed to benovel, interesting, or correct, though I do tryfor at least one of those. Many parts involvehandwaving where more rigorous reasoningand proofs would be nice.Feel free to skip sections; while there is atenuous thread running through the wholepost, most sections can be understoodlocally.Can we bound thecapability of a model?Giant black box networks can be highlycapable but are hard to interpret and aremore likely to contain spookiness. Can weﬁnd a way to make them smaller, usefully?Considering a single forward pass of a ﬁxedSimulators,constraints, andgoal agnosticism:porbynotes vol. 1by porby22nd Nov 2022"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Simulators, constraints, and goalagnosticism: porbynotes vol. 1Can we bound the capability of a model?Networks as parallel computational graphsEmpirical boundsSequence modeling as Bayesian updateIsn't restricting parameter counts and depthjust going to make the model useless?Optimization targetTesting for goal agnosticismE&ect of hybrid optimization targetsReinforcement learning via conditioningpredictorsExtracting agent goals from biasHow well can agenthood hide in a simulator?Where are misaligned agents in a simulation?Do strong internal simulations kill goalagnosticism?Can internal agent simulations be strongerthan their simulator?Learning e'ciency for safety ... ?Do predictors want to predict correctly?Can a simulated agent gradient hack itssimulator?13"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Considering a single forward pass of a ﬁxednetwork graph and ignoring any informationcarried between passes (e.g. autoregressivegeneration, RNN memory, tapes/stacks), thetypes of computation a network caninternally express are bounded. A singletoken prediction in a GPT-like architectureruns in constant time°. Algorithms whichrequire more steps than the network canexpress just don't ﬁt. No training data, ﬁnetuning, or magic optimizer can change that.Networks seem to show discontinuousimprovements in capability akin to'unlocking' new features with scale. I suspectthat this unlock often corresponds to a newalgorithm becoming accessible to thenetwork. \"Accessible\" includes some slop;the search for an algorithmic representationwill be a&ected by the training data, thenetwork's structure, and the optimizer itself.For example, it's possible that a broadertraining set could result in ﬁnding a moreconcise (simpler) representation that wouldbe accessible to a smaller network, or that apost-process could distill the original largenetwork's solution into smaller networks, orexpress the solution in fewer steps.If your goal is to limit the capabilityexpressible within a single forward pass, thenknowing the network scale required to ﬁndan unwanted capability is valuable.Networks as parallelcomputational graphsFor explicit algorithms, strong lower boundsare sometimes available. For example, if youTest coverage mappingOut of distribution simulationEmbedded agency in simulator self-playIs goal agnosticism fragile?What architectures preserve or break goalagnosticism?"
+  },
+  {
+   "id": "c000u0006",
+   "text": "are sometimes available. For example, if youwanted to \"train\" a network to add 8ﬂoating point numbers together, the ﬁxedfunction hardware exposed by the network'sstructure makes it pretty easy:"
+  },
+  {
+   "id": "c000u0007",
+   "text": "truly a breakthrough in machinelearningThis di&ers from the naive serial algorithmwhere one value is added on each step. Evenif there were thousands of inputs, it'snaturally parallelizable.Each linear transform between fullyconnected layers can be thought of as doingone parallel step of execution. Any part of analgorithm amenable to this kind ofparallelization should be assumed to ﬂattenout for the purposes of serial stepcalculations. Note that this capability is a bitmore extreme than it appears- if thealgorithm could be squeezed into fewersteps by using large lookup tables, such astructure may be found. In the limit, aninﬁnitely wide network can su'ce toapproximately any function arbitrarily wellwithout needing many serial steps.Training a network to multiply two ﬂoatingpoint inputs is trickier if no log normalizationis used and no multiplication unit isotherwise exposed. To make stepwiseexecution more explicit, consider a networkthat takes as input tokenized integers, and itsjob is to output the tokenized result.(Assume that this is all in one step; it's not"
+  },
+  {
+   "id": "c000u0008",
+   "text": "(Assume that this is all in one step; it's notautoregressively outputting multiple tokensin the answer.)Converting this into a minimalrepresentation that a neural network couldﬁnd is... di'cult. The naive iterated additionalgorithm would require a number of serialsteps at least as large as the number ofadditions which is input dependent. Thatwould suggest the depth of the networkneeds to scale with the size of the inputinteger.But iterated addition is not the fastestalgorithm. There exists an O(n log n)algorithm for integer multiplication for twon-bit integers. Figuring out the minimalrepresentation in a particular neuralarchitecture is another step of complexity.Perhaps you could programmatically convertexplicit algorithms into a particular neuralarchitecture's representation. That wouldamount to another optimization process.This whole thing is highly e&ortful.Empirical boundsBeyond being e&ortful, not all algorithmshave algorithms known to be at the lowerbound; it's conceivable that an SGD-optimized network could ﬁnd its way to analgorithm we don't know about. And thereare algorithms we don't actually know howto write at all- deep learning is often prettygood at handling those. And the constantfactor of the implementation matters fordetermining whether a given neural network"
+  },
+  {
+   "id": "c000u0009",
+   "text": "could learn it.If we are willing to accept an upper bound inour algorithmic requirement estimates, wecan simply attempt to learn the algorithm onan architecture to see if it ﬁts. If it can't belearned, try scaling it up until it does ﬁt.Once you've got a solution, you can attemptto compress the representation throughiterated simpliﬁcation. The point at whichthe model becomes incapable of expressingan algorithm is a rough estimate of itscomplexity with respect to that architecture,as found by the current optimizer. Thisresult cannot be assumed to be close to thelower bound in all cases.This doesn't work at all if the model oralgorithm in question is potentiallydangerous. Empirical testing would just beopening up an attack surface. It only makessense to use this kind of approach for trivialtasks that have no realistic possibility ofgoing wonky.Sequence modeling asBayesian updateTransformers (and other sequence models)can perform Bayesian updates. Evensequence models not explicitly trained toperform such updates are doing somethinglike it. In a token predictor, the probabilitydistribution over possible next tokens isconditioned upon the input sequence.The ability of a sequence model tosuccessfully predict tokens (or moreaccurately, to properly model the posterior"
+  }
+ ]
+}

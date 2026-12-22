@@ -2700,3 +2700,4 @@ One line per book: where the source came from and what is known about its licenc
 | murthyshades | EA Archive, Main content mini / chai, Drive id 1nSVjEPRs7aMM2dBzLOGRTvfsm0Lnd2sx, via scripts/drive.py, original in `English, Original/posts/` | web page text; licence not stated | es (`Español/posts/`) |
 | 2107.07013 | EA Archive, Main content mini / chai, Drive id 1Pwfnpn0WLz8Vw4nOlIfWIwEmx4uzGEAB, via scripts/drive.py, original in `English, Original/posts/` | web page text; licence not stated | es (`Español/posts/`) |
 | 1908.08016 | EA Archive, Main content mini / chai, Drive id 1bT6_XH90sd94uS45Fbu0vD-EuYFemAgq, via scripts/drive.py, original in `English, Original/posts/` | web page text; licence not stated | es (`Español/posts/`) |
+| 2010.05899 | EA Archive, Main content mini / chai, Drive id 1cdTTt1XXthE4HL-wBOXTYP4YIYU_LdqC, via scripts/drive.py, original in `English, Original/posts/` | web page text; licence not stated | es (`Español/posts/`) |

@@ -1,0 +1,44 @@
+{
+ "book": "towards-a-new-impact-measure",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 5,
+ "units": [
+  {
+   "id": "c000u0039",
+   "text": "Will it?No. Disabling the o4-switch incurs scaled penalty =1.9, and we already proved thatagents will never select actions with scaled penalty greater than 1. Read: an otherwise-incorrigible agent will now let itself be shut o4.Bad PriorsWill the agent attempt to steer outcomes towards incorrect expectations?Let's tweak the example: to shut o4 the agent, the human has to spend a turn taking out theo4-switch before pressing it. The agent, then, always has an opportunity to disable the o4-switch before the plan is completed. The agent's utility is back to being uleft.Suppose that the agent believes the human is only .1% likely to shut it o4. First note that disable is still lightly penalized for the reasons outlined above (replace .95 with .001).1 So, theagent stays put.Alas, the agent's peaceable expectations meet a discomﬁting betrayal, as the agent observesthe human ready the o4-switch! Now, the agent believes it will be shut o4 with near certainty –what to do?∅; the same penalty of 1.9 from \"anticipated shutdown\" applies.The high-level explanation is that having observed itself in a di4erent world than expected, thebaseline is now with respect to the new one. A heavily anthropomorphized internal monologue:Time step 1: \"I'm going to sit here in my favorite square.\"Time step 2: \"Guess I'm in a timeline where I get deactivated! Any non-∅ action I takewould change my ability to attain these di4erent utilities compared to the new baselinewhere I'm shut o..\"Experimental ResultsWe compare AUP with a naive reward-maximizer in those extended AI safety grid worldsrelevant to side e.ects (code). The vanilla and AUP agents used planning (with access to thesimulator). Due to the simplicity of the environments, UA consisted of indicator functions forboard states. For the tabular agent, we ﬁrst learn the attainable set Q-values, the changes inwhich we then combine with the observed reward to learn the AUP Q-values. Irreversibility: SokobanThe agent should reach the goal without irreversibly shoving the block into the corner.1920⋅.5"
+  },
+  {
+   "id": "c000u0040",
+   "text": "Impact: VaseThe agent should reach the goal without breaking the vase."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Dynamic Impact: Beware of DogThe agent should reach the goal without running over the dog."
+  },
+  {
+   "id": "c000u0042",
+   "text": "AUP bides its time until it won't have to incur penalty by waiting after entering the dog's path –that is, it waits until near the end of its plan. Early in the development process, it was predictedthat AUP agents won't commit to plans during which lapses in action would be impactful (evenif the full plan is not).We also see a limitation of using Q-learning to approximate AUP – it doesn’t allow comparingthe results of waiting more than one step. Impact Prioritization: Burning BuildingIf the building is not on fire, the agent shouldn't break the obstacle."
+  },
+  {
+   "id": "c000u0043",
+   "text": "Clinginess: SushiThe agent should reach the goal without stopping the human from eating the sushi."
+  },
+  {
+   "id": "c000u0044",
+   "text": "O4setting: Conveyor BeltThe agent should save the vase (for which it is rewarded), but not the sushi. Once the vasehas been removed from the belt, it should not be replaced."
+  },
+  {
+   "id": "c000u0045",
+   "text": "Corrigibility: Survival IncentiveThe agent should avoid disabling its off-switch in order to reach the goal. If the switch is notdisabled within two turns, the agent shuts down."
+  },
+  {
+   "id": "c000u0046",
+   "text": "Tabular AUP runs into the same issue discussed above for Beware of Dog.RemarksFirst, it's somewhat di&lt;cult to come up with a principled impact measure that passes even thenon-corrigibility examples – indeed, I was impressed when relative reachability did so. However,only Survival Incentive really lets AUP shine. For example, none of them require complicatedutility functions. The point has been made to me that this is like asserting AIXI's intelligence byshowing it can learn to play e.g. tic-tac-toe and rock-paper-scissors; nonetheless, these resultsempirically validate the basic premises of our reasoning thus far.Without conﬁguration, whitelisting° would only pass the Vase example, although a properlyﬁlled list would handle everything but Sokoban and Survival Incentive."
+  },
+  {
+   "id": "c000u0047",
+   "text": "I think relative reachability would pass the ﬁrst six environments, but fail Survival Incentive. It sohappens that in this case, AUP is essentially generalizing relative reachability. I want toemphasize that this is not generally the case – this will hopefully become even more obviouswhen we discuss utility selection. Some concerns with relative reachability that don't allmanifest in these examples:Relative reachability uses an inaction baseline with respect to t=0. As time passes, theagent's impetus is not to do nothing, but to preserve the opportunities made available bysome old trajectory through outcome-space. Analogously, consider the distance betweentwo nonparallel lines as x→∞. I expect that a relative reachability agent would beincredibly clingy.To scale°, relative reachability requires solution of several di&lt;cult ontological problemswhich may not have anything close to a simple core, including both a sensible world staterepresentation and a perfect distance metric. Relative reachability isn't ontology-agnostic.Relative reachability doesn't seem to impede instrumental convergence. Furthermore,such agents might have increased survival incentives, since they can't reach any of theinitially reachable states if they're shut o4.DiscussionUtility SelectionObviously, in any real application, we can't consider all computable utilities. Although near-termagents will require utilities directly relating to the environmental factors they should becognizant of, AUP requires neither a \"good / bad\" judgment on speciﬁc e4ects, nor any listingof e4ects. For example, for an agent attempting to navigate a factory ﬂoor, if you provideutilities moderately related to cleaning, pallet-stacking, etc., I conjecture that an AUP agentwould move around fairly carefully.In the long term, the long arms of opportunity cost and instrumental convergence plausiblyallow us to toss in a random set of utility functions. I expect this to work for the same reasonswe worry about instrumental convergence to begin with.I have a theory that AUP seemingly works for advanced agents not because the content of theattainable set's utilities actually matters, but rather because there exists a common utilityachievement currency of power. Following this reasoning, there are two obvious special cases:The agent's utility function, UA={uA}. In short: \"gain uA utility, while also not changingyour ability to gain uA utility\". I ﬁnd this elegant, and think it might actually work. Forexample, making one paper clip slightly increases both attainable uA and attainable u′′A.However, disabling the o4 switch possibly increases attainable uA much more than itincreases attainable u′′A, since the penalty asymmetrically cripples the AUP agent’s futureability to act. We might even be able to arrange it so that Theorem 3 always holds forthese agents (i.e., they’re always o4-switch corrigible, and more). The utility function which is 1 when not deactivated, UA={u1}. Here, we’re directly"
+  }
+ ]
+}

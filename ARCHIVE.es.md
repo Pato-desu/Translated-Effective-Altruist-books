@@ -2679,3 +2679,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **murthyshades** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/murthyshades.txt) · [Inglés TXT](English%2C%20Original/posts/murthyshades.txt) |
 | **2107.07013** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/2107.07013.txt) · [Inglés TXT](English%2C%20Original/posts/2107.07013.txt) |
 | **1908.08016** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1908.08016.txt) · [Inglés TXT](English%2C%20Original/posts/1908.08016.txt) |
+| **2010.05899** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/2010.05899.txt) · [Inglés TXT](English%2C%20Original/posts/2010.05899.txt) |
