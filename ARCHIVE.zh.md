@@ -2638,3 +2638,18 @@
 | **researchagenda2020** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/researchagenda2020.txt) · [英语 TXT](English%2C%20Original/posts/researchagenda2020.txt) |
 | **avitrol** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/avitrol.txt) · [英语 TXT](English%2C%20Original/posts/avitrol.txt) |
 | **past-interventions-future-welfare-applications** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/past-interventions-future-welfare-applications.txt) · [英语 TXT](English%2C%20Original/posts/past-interventions-future-welfare-applications.txt) |
+| **Trammell-Dynamic-Public-Good-Provision-under-Time-Preference-Heterogeneity** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Trammell-Dynamic-Public-Good-Provision-under-Time-Preference-Heterogeneity.txt) · [英语 TXT](English%2C%20Original/posts/Trammell-Dynamic-Public-Good-Provision-under-Time-Preference-Heterogeneity.txt) |
+| **trophicinteractions** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/trophicinteractions.txt) · [英语 TXT](English%2C%20Original/posts/trophicinteractions.txt) |
+| **grantee-altricial-birds** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/grantee-altricial-birds.txt) · [英语 TXT](English%2C%20Original/posts/grantee-altricial-birds.txt) |
+| **contraception-and-welfare** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/contraception-and-welfare.txt) · [英语 TXT](English%2C%20Original/posts/contraception-and-welfare.txt) |
+| **grantee-crickets** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/grantee-crickets.txt) · [英语 TXT](English%2C%20Original/posts/grantee-crickets.txt) |
+| **grantee-murray-cod** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/grantee-murray-cod.txt) · [英语 TXT](English%2C%20Original/posts/grantee-murray-cod.txt) |
+| **antiracism-in-animal-advocacy** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/antiracism-in-animal-advocacy.txt) · [英语 TXT](English%2C%20Original/posts/antiracism-in-animal-advocacy.txt) |
+| **grantee-octopus** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/grantee-octopus.txt) · [英语 TXT](English%2C%20Original/posts/grantee-octopus.txt) |
+| **large-grants-2023** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/large-grants-2023.txt) · [英语 TXT](English%2C%20Original/posts/large-grants-2023.txt) |
+| **optimalpopulationdensity** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/optimalpopulationdensity.txt) · [英语 TXT](English%2C%20Original/posts/optimalpopulationdensity.txt) |
+| **cause-of-death-2** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/cause-of-death-2.txt) · [英语 TXT](English%2C%20Original/posts/cause-of-death-2.txt) |
+| **research-fund** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/research-fund.txt) · [英语 TXT](English%2C%20Original/posts/research-fund.txt) |
+| **jane-capozzelli-interview** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/jane-capozzelli-interview.txt) · [英语 TXT](English%2C%20Original/posts/jane-capozzelli-interview.txt) |
+| **biomarkers-cumulative-welfare** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/biomarkers-cumulative-welfare.txt) · [英语 TXT](English%2C%20Original/posts/biomarkers-cumulative-welfare.txt) |
+| **grantee-sirens** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/grantee-sirens.txt) · [英语 TXT](English%2C%20Original/posts/grantee-sirens.txt) |

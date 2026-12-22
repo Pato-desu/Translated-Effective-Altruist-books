@@ -1852,7 +1852,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Leopold-Aschenbrenner_Existential-risk-and-growth_.txt · 1PGaTXbAmV-PZ0AVobkTruj0nUeWT4a_8 · 147 KB · txt · es done 2026-12-21 (17/17 batches, `Español/posts/Leopold-Aschenbrenner_Existential-risk-and-growth_.txt`)
 - [x] es · gpi / Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt · 1TiqEKUz-3oVaPy4Tux7-hvLxL83cdUvA · 150 KB · txt · es done 2026-12-21 (19/19 batches, `Español/posts/Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt`)
 - [-] es · gpi / gpi-research-agenda-201902.txt · 13E6NYPnxuh-2IwaPaEmA8n_n2zoYsNVl · 151 KB · txt · skipped 2026-12-21: February 2019 version of the GPI research agenda (97.5% the same words as the July 2019 revision already translated as `Español/posts/gpi-research-agenda.txt`)
-- [ ] es · gpi / Trammell-Dynamic-Public-Good-Provision-under-Time-Preference-Heterogeneity.txt · 1-F7YH8YeBbkgFcXZVcLlMz41csvGWihw · 159 KB · txt
+- [x] es · gpi / Trammell-Dynamic-Public-Good-Provision-under-Time-Preference-Heterogeneity.txt · 1-F7YH8YeBbkgFcXZVcLlMz41csvGWihw · 159 KB · txt · es done 2026-12-22 (20/20 batches, `Español/posts/Trammell-Dynamic-Public-Good-Provision-under-Time-Preference-Heterogeneity.txt`)
 - [x] es · gpi / GPI-research-agenda-version-2.1.txt · 1sJELjPhWvO_wSWS1rGsjhrj3RZ-rwYyr · 236 KB · txt · es done 2026-12-22 (21/21 batches, `Español/posts/GPI-research-agenda-version-2.1.txt`)
 - [x] es · animal charity evaluators / 2014-year-in-review.txt · 1ygN8PLecGvIG4TG2bo1NUEf3A_mtpDjZ · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/2014-year-in-review.txt`)
 - [x] es · animal charity evaluators / new-video-efficacy-comparison-study.txt · 1Qxt6n2ISsrh8T4xqW8SdkmuiQRLmgnB1 · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/new-video-efficacy-comparison-study.txt`)
@@ -2113,20 +2113,20 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · wild animal initiative / researchagenda2020.txt · 1E9_kG6LC-ikA2aQFT962eU8-W3kH_Ku9 · 297 KB · txt · es done 2026-12-22 (3/3 batches, `Español/posts/researchagenda2020.txt`)
 - [x] es · wild animal initiative / avitrol.txt · 1ZujX7qkgSFHcz5du1lbngzMsD6P9Ydjl · 299 KB · txt · es done 2026-12-22 (3/3 batches, `Español/posts/avitrol.txt`)
 - [x] es · wild animal initiative / past-interventions-future-welfare-applications.txt · 18sKIot_h3GKfKx_8PYalCTZJ2uyFq336 · 300 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/past-interventions-future-welfare-applications.txt`)
-- [ ] es · wild animal initiative / trophicinteractions.txt · 1-xyBDfM21mNTxcjt_tePptohJo3dcZV6 · 300 KB · txt
-- [ ] es · wild animal initiative / grantee-altricial-birds.txt · 1NcVgTo0RN89CbhSylWOsjTvJdKquoMTi · 301 KB · txt
-- [ ] es · wild animal initiative / contraception-and-welfare.txt · 1Cm4evnwNsSax1aDW7zel_T-aNZnKp7H5 · 301 KB · txt
-- [ ] es · wild animal initiative / grantee-crickets.txt · 1_N43yjzxhEuGDNbDavgMT7RhDRQH3uSQ · 301 KB · txt
-- [ ] es · wild animal initiative / grantee-murray-cod.txt · 1wgxQRO0xiQH1-D7icl1xx1FH3X8VqYz1 · 302 KB · txt
-- [ ] es · wild animal initiative / antiracism-in-animal-advocacy.txt · 1zNrZMoHf6bIX4N0u_EMp-j2E3n8vPAUH · 304 KB · txt
-- [ ] es · wild animal initiative / grantee-octopus.txt · 16fYwjzF3yizosyd35VLgRC_ot40NnV-c · 307 KB · txt
-- [ ] es · wild animal initiative / large-grants-2023.txt · 18_YHFez5bfKzpDQQ4johUs-W1jmvpBAL · 307 KB · txt
-- [ ] es · wild animal initiative / optimalpopulationdensity.txt · 11DBTXMhcCYq1TbbvhYIrbXPIkFjg-IqR · 309 KB · txt
-- [ ] es · wild animal initiative / cause-of-death-2.txt · 1pLsk4__FBDaRhLa27hCvCWoOtqhUSSw6 · 311 KB · txt
-- [ ] es · wild animal initiative / research-fund.txt · 1v1ZZMoV-a5d45N5dVxrR0NmobRTQckcD · 317 KB · txt
-- [ ] es · wild animal initiative / jane-capozzelli-interview.txt · 13EGRfwZpDbMDBVv7b1SJ9WJX0LeaKe4S · 317 KB · txt
-- [ ] es · wild animal initiative / biomarkers-cumulative-welfare.txt · 1UyPw6xBCIXXztMDTwAG0TweXJ6iC7D8Q · 339 KB · txt
-- [ ] es · wild animal initiative / grantee-sirens.txt · 1dxb-zTrj5psleGSIlx_mLBRUXfj6U-tx · 339 KB · txt
+- [x] es · wild animal initiative / trophicinteractions.txt · 1-xyBDfM21mNTxcjt_tePptohJo3dcZV6 · 300 KB · txt · es done 2026-12-22 (3/3 batches, `Español/posts/trophicinteractions.txt`)
+- [x] es · wild animal initiative / grantee-altricial-birds.txt · 1NcVgTo0RN89CbhSylWOsjTvJdKquoMTi · 301 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/grantee-altricial-birds.txt`)
+- [x] es · wild animal initiative / contraception-and-welfare.txt · 1Cm4evnwNsSax1aDW7zel_T-aNZnKp7H5 · 301 KB · txt · es done 2026-12-22 (3/3 batches, `Español/posts/contraception-and-welfare.txt`)
+- [x] es · wild animal initiative / grantee-crickets.txt · 1_N43yjzxhEuGDNbDavgMT7RhDRQH3uSQ · 301 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/grantee-crickets.txt`)
+- [x] es · wild animal initiative / grantee-murray-cod.txt · 1wgxQRO0xiQH1-D7icl1xx1FH3X8VqYz1 · 302 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/grantee-murray-cod.txt`)
+- [x] es · wild animal initiative / antiracism-in-animal-advocacy.txt · 1zNrZMoHf6bIX4N0u_EMp-j2E3n8vPAUH · 304 KB · txt · es done 2026-12-22 (3/3 batches, `Español/posts/antiracism-in-animal-advocacy.txt`)
+- [x] es · wild animal initiative / grantee-octopus.txt · 16fYwjzF3yizosyd35VLgRC_ot40NnV-c · 307 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/grantee-octopus.txt`)
+- [x] es · wild animal initiative / large-grants-2023.txt · 18_YHFez5bfKzpDQQ4johUs-W1jmvpBAL · 307 KB · txt · es done 2026-12-22 (3/3 batches, `Español/posts/large-grants-2023.txt`)
+- [x] es · wild animal initiative / optimalpopulationdensity.txt · 11DBTXMhcCYq1TbbvhYIrbXPIkFjg-IqR · 309 KB · txt · es done 2026-12-22 (4/4 batches, `Español/posts/optimalpopulationdensity.txt`)
+- [x] es · wild animal initiative / cause-of-death-2.txt · 1pLsk4__FBDaRhLa27hCvCWoOtqhUSSw6 · 311 KB · txt · es done 2026-12-22 (4/4 batches, `Español/posts/cause-of-death-2.txt`)
+- [x] es · wild animal initiative / research-fund.txt · 1v1ZZMoV-a5d45N5dVxrR0NmobRTQckcD · 317 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/research-fund.txt`)
+- [x] es · wild animal initiative / jane-capozzelli-interview.txt · 13EGRfwZpDbMDBVv7b1SJ9WJX0LeaKe4S · 317 KB · txt · es done 2026-12-22 (3/3 batches, `Español/posts/jane-capozzelli-interview.txt`)
+- [x] es · wild animal initiative / biomarkers-cumulative-welfare.txt · 1UyPw6xBCIXXztMDTwAG0TweXJ6iC7D8Q · 339 KB · txt · es done 2026-12-22 (6/6 batches, `Español/posts/biomarkers-cumulative-welfare.txt`)
+- [x] es · wild animal initiative / grantee-sirens.txt · 1dxb-zTrj5psleGSIlx_mLBRUXfj6U-tx · 339 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/grantee-sirens.txt`)
 - [ ] es · wild animal initiative / grantee-caterpillars.txt · 1MLOd8PNRoZ88n7gFmSIXEQupLEpAUFvb · 343 KB · txt
 - [ ] es · wild animal initiative / small-grants-2023.txt · 13_dE87sihK5OYryc8HxTYlEaqDk0AUDf · 455 KB · txt
 - [-] es · good food institute research library / www.ncbi.nlm.nih.gov.txt · 1aZcWbyp9ZoodRmSbUFJXzUcNSXKpwYFP · 1 KB · txt · under 2 KB: empty page or stub
