@@ -2084,35 +2084,35 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · wild animal initiative / director-scientific-affairs.txt · 1cTXJyU--kZvCp3dyGPqIidS4cZMTPpU2 · 281 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/director-scientific-affairs.txt`)
 - [x] es · wild animal initiative / summer-interns.txt · 1laz9NiLtKHycMetu4LOSZXWsy65vTdn1 · 282 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/summer-interns.txt`)
 - [x] es · wild animal initiative / vox-article.txt · 1QLKIHdmHBEPYosPb9-4PhpF7RvI6R3BZ · 283 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/vox-article.txt`)
-- [ ] es · wild animal initiative / top-charity-2022.txt · 18smYuIoN3zdGy6Z_DeNL0jCCKpaMFAb5 · 283 KB · txt
-- [ ] es · wild animal initiative / humane-insecticides.txt · 19sAoFpLI7NApLQDllPKtv2mIc8WVgpbX · 283 KB · txt
-- [ ] es · wild animal initiative / core-concepts-wild-animal-welfare-science.txt · 1OQiv6xy9Zb3pJRm2lCB_pEA5GHDBhjlS · 283 KB · txt
-- [ ] es · wild animal initiative / audio-series.txt · 1iguA0F7qy9k884ObcnWetxaOtn_5wLSf · 285 KB · txt
-- [ ] es · wild animal initiative / inclusion-in-the-sciences.txt · 1nzOILyNVVMem8QFwX3nReOhqUTTzmQA8 · 285 KB · txt
-- [ ] es · wild animal initiative / career-advice.txt · 1BqbQGR5O6NHE30iA-7Br-1hHKIjUzpRt · 285 KB · txt
-- [ ] es · wild animal initiative / inclusive-view-of-nature.txt · 1RQz1hrBe3wk_KnshDvutBJ7tUIETh-4c · 286 KB · txt
-- [ ] es · wild animal initiative / strategic-plan.txt · 1u2uwAfNtW2ONb-Go6SEdtJt80P0GHw_O · 286 KB · txt
-- [ ] es · wild animal initiative / shifting-roles-at-wild-animal-initiative.txt · 1Z3kIt2v8jcVd7zp4OKzxT4TJ9vzlDUWu · 287 KB · txt
-- [ ] es · wild animal initiative / funding-insect-welfare-research.txt · 1fabCiq3t1uyTsOzatPpFL6CRZO49mh7s · 287 KB · txt
-- [ ] es · wild animal initiative / restoration-ecology-synergy.txt · 1ajxxmhFHzvWBlGqGSqLrT2vG7WTxjzKc · 287 KB · txt
-- [ ] es · wild animal initiative / ea-northeastern.txt · 1ce873sHOn8ocIJEAseMpg-QmjPkKPDaZ · 287 KB · txt
-- [ ] es · wild animal initiative / frigatebird-funding.txt · 1V1uk2XiOK5FSvmj-7Wbdh9bNHGamYLMH · 288 KB · txt
-- [ ] es · wild animal initiative / death-in-the-wild-faunalytics.txt · 113qJ_aD4iAARN9vJXF2GwescgHfs61IP · 288 KB · txt
-- [ ] es · wild animal initiative / how-diverse-is-wild-animal-initiative.txt · 19Daez9oStQXvDG2HRIg5LjZth_6tiqnt · 288 KB · txt
-- [ ] es · wild animal initiative / field-inclusive-feature.txt · 1MLemutVM2HNlonLhFjcuTk7BOkeOMKSV · 288 KB · txt
-- [ ] es · wild animal initiative / signposts.txt · 1y_4BEtKYTtc_S9SVpPnA5A8URl5ge4cY · 289 KB · txt
-- [ ] es · wild animal initiative / juvenile-welfare.txt · 1uBurgZoB9EUjqtXocpy67nvEiibsJoJN · 289 KB · txt
-- [ ] es · wild animal initiative / net-negative-lives.txt · 1iAQOPg6ctP-yjvEkfmd1tBf1YnsETjUk · 289 KB · txt
-- [ ] es · wild animal initiative / welfare.txt · 1Mh_NYR9Rnts1xW193yEqp1hlx1jyMcVF · 290 KB · txt
-- [ ] es · wild animal initiative / beausoleil-et-al.txt · 1-EnzsEC_MQjJv07cNj77uTK2yNwwJ7ag · 290 KB · txt
-- [ ] es · wild animal initiative / our-wishlist-for-2023.txt · 1P6YRjCdeJsBGNoodwrLrOVpu4RYsiZL2 · 292 KB · txt
-- [ ] es · wild animal initiative / farmed-and-wild-animal-welfare.txt · 1KHKSQp5w9EvDuAsN4_OFPNC5B8BTVJHv · 292 KB · txt
-- [ ] es · wild animal initiative / grants-2022.txt · 1zArDCMgQc3CK0Xx6eTIDdIh2vV4lvqgW · 294 KB · txt
-- [ ] es · wild animal initiative / pigeon-contraception.txt · 1jZ_V3GnxsO0BQPrgAObQhlgIXrU8CXt1 · 294 KB · txt
-- [ ] es · wild animal initiative / our-plans-for-2022.txt · 1prrAS-uIMpndlFZ8WOIug5RQ0PxD-odn · 296 KB · txt
-- [ ] es · wild animal initiative / researchagenda2020.txt · 1E9_kG6LC-ikA2aQFT962eU8-W3kH_Ku9 · 297 KB · txt
-- [ ] es · wild animal initiative / avitrol.txt · 1ZujX7qkgSFHcz5du1lbngzMsD6P9Ydjl · 299 KB · txt
-- [ ] es · wild animal initiative / past-interventions-future-welfare-applications.txt · 18sKIot_h3GKfKx_8PYalCTZJ2uyFq336 · 300 KB · txt
+- [x] es · wild animal initiative / top-charity-2022.txt · 18smYuIoN3zdGy6Z_DeNL0jCCKpaMFAb5 · 283 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/top-charity-2022.txt`)
+- [x] es · wild animal initiative / humane-insecticides.txt · 19sAoFpLI7NApLQDllPKtv2mIc8WVgpbX · 283 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/wild animal initiative humane-insecticides.txt`)
+- [x] es · wild animal initiative / core-concepts-wild-animal-welfare-science.txt · 1OQiv6xy9Zb3pJRm2lCB_pEA5GHDBhjlS · 283 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/core-concepts-wild-animal-welfare-science.txt`)
+- [x] es · wild animal initiative / audio-series.txt · 1iguA0F7qy9k884ObcnWetxaOtn_5wLSf · 285 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/audio-series.txt`)
+- [x] es · wild animal initiative / inclusion-in-the-sciences.txt · 1nzOILyNVVMem8QFwX3nReOhqUTTzmQA8 · 285 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/inclusion-in-the-sciences.txt`)
+- [x] es · wild animal initiative / career-advice.txt · 1BqbQGR5O6NHE30iA-7Br-1hHKIjUzpRt · 285 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/career-advice.txt`)
+- [x] es · wild animal initiative / inclusive-view-of-nature.txt · 1RQz1hrBe3wk_KnshDvutBJ7tUIETh-4c · 286 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/inclusive-view-of-nature.txt`)
+- [x] es · wild animal initiative / strategic-plan.txt · 1u2uwAfNtW2ONb-Go6SEdtJt80P0GHw_O · 286 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/strategic-plan.txt`)
+- [x] es · wild animal initiative / shifting-roles-at-wild-animal-initiative.txt · 1Z3kIt2v8jcVd7zp4OKzxT4TJ9vzlDUWu · 287 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/shifting-roles-at-wild-animal-initiative.txt`)
+- [x] es · wild animal initiative / funding-insect-welfare-research.txt · 1fabCiq3t1uyTsOzatPpFL6CRZO49mh7s · 287 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/funding-insect-welfare-research.txt`)
+- [x] es · wild animal initiative / restoration-ecology-synergy.txt · 1ajxxmhFHzvWBlGqGSqLrT2vG7WTxjzKc · 287 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/restoration-ecology-synergy.txt`)
+- [x] es · wild animal initiative / ea-northeastern.txt · 1ce873sHOn8ocIJEAseMpg-QmjPkKPDaZ · 287 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/ea-northeastern.txt`)
+- [x] es · wild animal initiative / frigatebird-funding.txt · 1V1uk2XiOK5FSvmj-7Wbdh9bNHGamYLMH · 288 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/frigatebird-funding.txt`)
+- [x] es · wild animal initiative / death-in-the-wild-faunalytics.txt · 113qJ_aD4iAARN9vJXF2GwescgHfs61IP · 288 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/death-in-the-wild-faunalytics.txt`)
+- [x] es · wild animal initiative / how-diverse-is-wild-animal-initiative.txt · 19Daez9oStQXvDG2HRIg5LjZth_6tiqnt · 288 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/how-diverse-is-wild-animal-initiative.txt`)
+- [x] es · wild animal initiative / field-inclusive-feature.txt · 1MLemutVM2HNlonLhFjcuTk7BOkeOMKSV · 288 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/field-inclusive-feature.txt`)
+- [x] es · wild animal initiative / signposts.txt · 1y_4BEtKYTtc_S9SVpPnA5A8URl5ge4cY · 289 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/signposts.txt`)
+- [x] es · wild animal initiative / juvenile-welfare.txt · 1uBurgZoB9EUjqtXocpy67nvEiibsJoJN · 289 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/juvenile-welfare.txt`)
+- [x] es · wild animal initiative / net-negative-lives.txt · 1iAQOPg6ctP-yjvEkfmd1tBf1YnsETjUk · 289 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/net-negative-lives.txt`)
+- [x] es · wild animal initiative / welfare.txt · 1Mh_NYR9Rnts1xW193yEqp1hlx1jyMcVF · 290 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/welfare.txt`)
+- [x] es · wild animal initiative / beausoleil-et-al.txt · 1-EnzsEC_MQjJv07cNj77uTK2yNwwJ7ag · 290 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/beausoleil-et-al.txt`)
+- [x] es · wild animal initiative / our-wishlist-for-2023.txt · 1P6YRjCdeJsBGNoodwrLrOVpu4RYsiZL2 · 292 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/our-wishlist-for-2023.txt`)
+- [x] es · wild animal initiative / farmed-and-wild-animal-welfare.txt · 1KHKSQp5w9EvDuAsN4_OFPNC5B8BTVJHv · 292 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/farmed-and-wild-animal-welfare.txt`)
+- [x] es · wild animal initiative / grants-2022.txt · 1zArDCMgQc3CK0Xx6eTIDdIh2vV4lvqgW · 294 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/grants-2022.txt`)
+- [x] es · wild animal initiative / pigeon-contraception.txt · 1jZ_V3GnxsO0BQPrgAObQhlgIXrU8CXt1 · 294 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/pigeon-contraception.txt`)
+- [x] es · wild animal initiative / our-plans-for-2022.txt · 1prrAS-uIMpndlFZ8WOIug5RQ0PxD-odn · 296 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/our-plans-for-2022.txt`)
+- [x] es · wild animal initiative / researchagenda2020.txt · 1E9_kG6LC-ikA2aQFT962eU8-W3kH_Ku9 · 297 KB · txt · es done 2026-12-22 (3/3 batches, `Español/posts/researchagenda2020.txt`)
+- [x] es · wild animal initiative / avitrol.txt · 1ZujX7qkgSFHcz5du1lbngzMsD6P9Ydjl · 299 KB · txt · es done 2026-12-22 (3/3 batches, `Español/posts/avitrol.txt`)
+- [x] es · wild animal initiative / past-interventions-future-welfare-applications.txt · 18sKIot_h3GKfKx_8PYalCTZJ2uyFq336 · 300 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/past-interventions-future-welfare-applications.txt`)
 - [ ] es · wild animal initiative / trophicinteractions.txt · 1-xyBDfM21mNTxcjt_tePptohJo3dcZV6 · 300 KB · txt
 - [ ] es · wild animal initiative / grantee-altricial-birds.txt · 1NcVgTo0RN89CbhSylWOsjTvJdKquoMTi · 301 KB · txt
 - [ ] es · wild animal initiative / contraception-and-welfare.txt · 1Cm4evnwNsSax1aDW7zel_T-aNZnKp7H5 · 301 KB · txt
