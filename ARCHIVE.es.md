@@ -2671,3 +2671,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **morgan2022experimental** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/morgan2022experimental.txt) · [Inglés TXT](English%2C%20Original/posts/morgan2022experimental.txt) |
 | **2110.08058** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/2110.08058.txt) · [Inglés TXT](English%2C%20Original/posts/2110.08058.txt) |
 | **2012.02096** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/2012.02096.txt) · [Inglés TXT](English%2C%20Original/posts/2012.02096.txt) |
+| **callawayleveraging** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/callawayleveraging.txt) · [Inglés TXT](English%2C%20Original/posts/callawayleveraging.txt) |

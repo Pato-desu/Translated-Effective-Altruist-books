@@ -2499,7 +2499,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · chai / s41598-022-05729-3.txt · 10tYUEy4zqXnfdlF0TvrMq36C6E4GpIg9 · 70 KB · txt · es done 2026-12-22 (9/9 batches, `Español/posts/s41598-022-05729-3.txt`)
 - [x] es · chai / morgan2022experimental.txt · 1OhdyaDlEAFS3eywzmgrRs-N84s90DrcR · 71 KB · txt · es done 2026-12-22 (9/9 batches, `Español/posts/morgan2022experimental.txt`)
 - [x] es · chai / 2110.08058.txt · 14hOrQCS1-rg9K--0gxxdsUeJIxX6Nq_t · 72 KB · txt · es done 2026-12-22 (9/9 batches, `Español/posts/2110.08058.txt`)
-- [ ] es · chai / callawayleveraging.txt · 1-Vqd4ZTV5nKtrE8FIbJsBgbQiD6kd6sE · 73 KB · txt
+- [x] es · chai / callawayleveraging.txt · 1-Vqd4ZTV5nKtrE8FIbJsBgbQiD6kd6sE · 73 KB · txt · es done 2026-12-22 (9/9 batches, `Español/posts/callawayleveraging.txt`)
 - [x] es · chai / 2012.02096.txt · 19BxDHBAaN35pD6DirGjOQpt-EkMqMLyi · 80 KB · txt · es done 2026-12-22 (10/10 batches, `Español/posts/2012.02096.txt`)
 - [ ] es · chai / 2004.07450.txt · 18mg1J3SkCeCjcuNjh5h4t5mqmJfXjCIa · 80 KB · txt
 - [ ] es · chai / 2009.03300.txt · 1oYPmtp8kHHO20ovl8RVSrBuPtDl7hyxl · 84 KB · txt
