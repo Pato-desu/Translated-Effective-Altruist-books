@@ -1,0 +1,384 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "EXPLORACIÓN Y CONTROL CON SORPRESA ADVERSARIAL"
+  },
+  {
+   "id": "c000u0002",
+   "text": "SORPRESA"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Arnaud Fickinger\u00031, Natasha Jaques\u000312, Samyak Parajuli1, Michael Chang1,"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Nicholas Rhinehart1, Glen Berseth1, Stuart Russell1, Sergey Levine12"
+  },
+  {
+   "id": "c000u0005",
+   "text": "1UC Berkeley"
+  },
+  {
+   "id": "c000u0006",
+   "text": "2Google Research, Brain Team"
+  },
+  {
+   "id": "c000u0007",
+   "text": "arnaud.fickinger@berkeley.edu, natashajaques@google.com"
+  },
+  {
+   "id": "c000u0008",
+   "text": "RESUMEN"
+  },
+  {
+   "id": "c000u0009",
+   "text": "El aprendizaje por refuerzo no supervisado estudia cómo aprovechar las estadísticas"
+  },
+  {
+   "id": "c000u0010",
+   "text": "del entorno para aprender comportamientos útiles sin el costo del diseño de recompensas. Sin"
+  },
+  {
+   "id": "c000u0011",
+   "text": "embargo, un desafío central en el aprendizaje por refuerzo no supervisado es extraer comportamientos que"
+  },
+  {
+   "id": "c000u0012",
+   "text": "afecten significativamente al mundo y cubran el rango de resultados posibles, sin distraerse"
+  },
+  {
+   "id": "c000u0013",
+   "text": "por elementos inherentemente impredecibles, incontrolables y estocásticos del"
+  },
+  {
+   "id": "c000u0014",
+   "text": "entorno. Con este fin, proponemos un método de aprendizaje por refuerzo no supervisado diseñado"
+  },
+  {
+   "id": "c000u0015",
+   "text": "para entornos estocásticos de alta dimensionalidad basado en un juego adversarial entre"
+  },
+  {
+   "id": "c000u0016",
+   "text": "dos políticas (a las que llamamos Exploración y Control) que controlan un solo cuerpo"
+  },
+  {
+   "id": "c000u0017",
+   "text": "y compiten por la cantidad de entropía de observación que experimenta el agente. El"
+  },
+  {
+   "id": "c000u0018",
+   "text": "agente de exploración busca estados que sorprendan al máximo al agente de control, el cual a su vez"
+  },
+  {
+   "id": "c000u0019",
+   "text": "tiene como objetivo minimizar la sorpresa y, por lo tanto, manipular el entorno para regresar"
+  },
+  {
+   "id": "c000u0020",
+   "text": "a estados familiares y previsibles. La competencia entre estas dos políticas"
+  },
+  {
+   "id": "c000u0021",
+   "text": "las impulsa a buscar partes cada vez más sorprendentes del entorno mientras"
+  },
+  {
+   "id": "c000u0022",
+   "text": "aprenden a dominarlo. Demostramos formalmente que el algoritmo resultante"
+  },
+  {
+   "id": "c000u0023",
+   "text": "maximiza la cobertura del estado subyacente en MDP de bloques con observaciones estocásticas,"
+  },
+  {
+   "id": "c000u0024",
+   "text": "lo que proporciona un respaldo teórico a nuestra hipótesis de que este procedimiento"
+  },
+  {
+   "id": "c000u0025",
+   "text": "evita distracciones estocásticas e incontrolables. Nuestros experimentos demuestran además"
+  },
+  {
+   "id": "c000u0026",
+   "text": "demostrar que la Sorpresa Adversaria conduce al surgimiento de habilidades complejas y"
+  },
+  {
+   "id": "c000u0027",
+   "text": "significativas, y supera a los métodos de aprendizaje por refuerzo no supervisado de vanguardia"
+  },
+  {
+   "id": "c000u0028",
+   "text": "en términos tanto de exploración como de transferencia de aprendizaje de disparo cero a tareas posteriores."
+  },
+  {
+   "id": "c000u0029",
+   "text": "1 INTRODUCCIÓN"
+  },
+  {
+   "id": "c000u0030",
+   "text": "Los métodos de aprendizaje por refuerzo han logrado resultados impresionantes en diversos dominios (por ejemplo,"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Berner et al. (2019); Kober et al. (2013); Levine et al. (2016); Vinyals et al. (2019)). Sin embargo,"
+  },
+  {
+   "id": "c000u0032",
+   "text": "los métodos actuales de aprendizaje por refuerzo suelen requerir una gran cantidad de muestras para cada nueva tarea (Dann et al.,"
+  },
+  {
+   "id": "c000u0033",
+   "text": "2018). En otras áreas del aprendizaje automático, una forma eficaz de mitigar los altos requisitos de datos ha"
+  },
+  {
+   "id": "c000u0034",
+   "text": "sido el uso del aprendizaje no supervisado o auto-supervisado (Sutskever et al., 2014; Radford et al.,"
+  },
+  {
+   "id": "c000u0035",
+   "text": "2019). De manera similar, los humanos y los animales parecen ser capaces de aprender conocimientos previos ricos a partir de su propia experiencia"
+  },
+  {
+   "id": "c000u0036",
+   "text": "sin que se les diga qué hacer, y los niños participan en juegos estructurados pero no supervisados en parte"
+  },
+  {
+   "id": "c000u0037",
+   "text": "como una forma de adquirir una comprensión funcional del mundo (Smith & Gasser, 2005). Basándose en"
+  },
+  {
+   "id": "c000u0038",
+   "text": "esta intuición, los métodos de aprendizaje por refuerzo no supervisado se basan en la motivación intrínseca (MI): objetivos independientes de la tarea"
+  },
+  {
+   "id": "c000u0039",
+   "text": "que incentivan al agente a explorar el mundo de forma autónoma y aprender comportamientos que pueden utilizarse"
+  },
+  {
+   "id": "c000u0040",
+   "text": "para resolver una serie de tareas posteriores con poca supervisión. Una estrategia general consiste en expresar exacta o"
+  },
+  {
+   "id": "c000u0041",
+   "text": "aproximadamente este objetivo independiente de la tarea en forma de una función de recompensa que utiliza únicamente"
+  },
+  {
+   "id": "c000u0042",
+   "text": "estadísticas del entorno, y luego optimizarla utilizando algoritmos de aprendizaje por refuerzo estándar."
+  },
+  {
+   "id": "c000u0043",
+   "text": "Un objetivo razonable para un buen algoritmo de aprendizaje no supervisado es explorar completamente el espacio de estados de"
+  },
+  {
+   "id": "c000u0044",
+   "text": "el entorno, ya que esto garantiza que el agente tendrá la experiencia con la cual aprender la política"
+  },
+  {
+   "id": "c000u0045",
+   "text": "óptima para una tarea posterior. Por lo tanto, trabajos anteriores sobre MI se han centrado frecuentemente en agentes"
+  },
+  {
+   "id": "c000u0046",
+   "text": "que buscan la novedad y maximizan la sorpresa o el error de predicción (Achiam & Sastry, 2017; Schmidhuber, 1991; Ya-"
+  },
+  {
+   "id": "c000u0047",
+   "text": "mamoto & Ishikawa, 2010; Pathak et al., 2017; Burda et al., 2018). Sin embargo, estos métodos son"
+  },
+  {
+   "id": "c000u0048",
+   "text": "Contribución igualitaria."
+  },
+  {
+   "id": "c000u0049",
+   "text": "1arXiv:2107.07394v2 [cs.LG] 28 dic 2021"
+  },
+  {
+   "id": "c000u0050",
+   "text": "Figura 1: La Sorpresa Adversaria es una competición multiagente en la que dos políticas se turnan para con-"
+  },
+  {
+   "id": "c000u0051",
+   "text": "trollear a un solo agente. La política de Exploración actúa primero e intenta poner al agente en estados sorprendentes"
+  },
+  {
+   "id": "c000u0052",
+   "text": "y de alta entropía. En su turno, la política de Control intenta minimizar la sorpresa buscando estados familiares,"
+  },
+  {
+   "id": "c000u0053",
+   "text": "de baja entropía y predecibles. A medida que continúa el entrenamiento, la competencia impulsa a los agentes a aprender"
+  },
+  {
+   "id": "c000u0054",
+   "text": "comportamientos cada vez más complejos. En el ejemplo anterior, la política de Control finalmente aprende a recoger"
+  },
+  {
+   "id": "c000u0055",
+   "text": "una llave y cerrar la puerta para evitar que el agente de Exploración la lleve a la habitación con objetos"
+  },
+  {
+   "id": "c000u0056",
+   "text": "que se mueven aleatoriamente (un estado de televisión ruidosa)."
+  },
+  {
+   "id": "c000u0057",
+   "text": "vulnerable a distraerse por elementos intrínsecamente estocásticos del entorno, como una"
+  },
+  {
+   "id": "c000u0058",
+   "text": "“televisión ruidosa” (Schmidhuber, 2010). Por el contrario, los investigadores de inferencia activa inspirados en agentes"
+  },
+  {
+   "id": "c000u0059",
+   "text": "biológicos se han centrado en desarrollar agentes que buscan controlar su entorno y minimizar la"
+  },
+  {
+   "id": "c000u0060",
+   "text": "sorpresa (Friston, 2009; Friston et al., 2009; 2016; Berseth et al., 2021). Estos métodos sufren del"
+  },
+  {
+   "id": "c000u0061",
+   "text": "problema opuesto, el “problema de la habitación oscura”, en el que un agente que minimiza la sorpresa en un entorno"
+  },
+  {
+   "id": "c000u0062",
+   "text": "de baja entropía no necesita aprender ningún comportamiento en absoluto para cumplir su objetivo (Friston et al.,"
+  },
+  {
+   "id": "c000u0063",
+   "text": "2012). Sin embargo, los humanos parecen mantener un equilibrio entre la optimización de la novedad y la familiaridad."
+  },
+  {
+   "id": "c000u0064",
+   "text": "Por ejemplo, un niño en una sala de juegos no solo intenta tirar sus juguetes al suelo en todos los"
+  },
+  {
+   "id": "c000u0065",
+   "text": "patrones posibles, o guardarlos inmediatamente en la caja de juguetes, sino que intenta apilarlos, encontrar"
+  },
+  {
+   "id": "c000u0066",
+   "text": "nuevos usos para las piezas o combinarlas de diversas formas estructuradas."
+  },
+  {
+   "id": "c000u0067",
+   "text": "Sostenemos que un método de aprendizaje por refuerzo no supervisado eficaz debería encontrar el equilibrio adecuado entre exploración"
+  },
+  {
+   "id": "c000u0068",
+   "text": "y control. Con este objetivo en mente, introducimos un nuevo algoritmo basado en un juego"
+  },
+  {
+   "id": "c000u0069",
+   "text": "adversario entre dos políticas, que se turnan secuencialmente para actuar en nombre del mismo agente de aprendizaje por refuerzo. El objetivo"
+  },
+  {
+   "id": "c000u0070",
+   "text": "de la política de Control es minimizar la sorpresa, aprendiendo a manipular su entorno para"
+  },
+  {
+   "id": "c000u0071",
+   "text": "regresar a estados seguros y predecibles. A su vez, la política de Exploración busca la novedad e intenta"
+  },
+  {
+   "id": "c000u0072",
+   "text": "maximizar la sorpresa para la política de Control, poniéndola en una amplia gama de estados novedosos. Cuando"
+  },
+  {
+   "id": "c000u0073",
+   "text": "se combinan, los dos adversarios participan en una carrera armamentista, colocando repetidamente al agente en situaciones"
+  },
+  {
+   "id": "c000u0074",
+   "text": "nuevas y desafiantes, para luego intentar obtener el control de esas situaciones. La Figura 8 muestra una ilustración del"
+  },
+  {
+   "id": "c000u0075",
+   "text": "método, incluida una interacción de muestra. En lugar de simplemente añadir ruido al entorno, el"
+  },
+  {
+   "id": "c000u0076",
+   "text": "La política de exploración aprende a adaptarse a la política de control y a buscar situaciones cada vez más desafiantes"
+  },
+  {
+   "id": "c000u0077",
+   "text": "de las cuales la política de control debe recuperarse. Por lo tanto, nuestro método, Sorpresa Adversaria (AS, por sus siglas en inglés),"
+  },
+  {
+   "id": "c000u0078",
+   "text": "aprovecha el poder del entrenamiento multiagente para generar un plan de estudios de problemas de exploración y control"
+  },
+  {
+   "id": "c000u0079",
+   "text": "cada vez más desafiantes, lo que conduce al surgimiento de comportamientos complejos y significativos."
+  },
+  {
+   "id": "c000u0080",
+   "text": "Las contribuciones de este artículo son: i) El algoritmo de Sorpresa Adversaria; ii) Resultados teóricos"
+  },
+  {
+   "id": "c000u0081",
+   "text": "que demuestran que, cuando el entorno se formula como un MDP de bloques estocástico (Du et al., 2019),"
+  },
+  {
+   "id": "c000u0082",
+   "text": "los métodos tradicionales de maximización de la sorpresa no lograrán explorar completamente el espacio de estados subyacente, pero"
+  },
+  {
+   "id": "c000u0083",
+   "text": "la Sorpresa Adversaria tendrá éxito; iii) Evidencia empírica que respalda los resultados teóricos,"
+  },
+  {
+   "id": "c000u0084",
+   "text": "y muestra que AS explora completamente el espacio de estados tanto de los MDP de bloques como de los entornos de evaluación"
+  },
+  {
+   "id": "c000u0085",
+   "text": "tradicionales como VizDoom; iv) Experimentos que comparan AS con las líneas base de aprendizaje por refuerzo (RL) no supervisado"
+  },
+  {
+   "id": "c000u0086",
+   "text": "de vanguardia: Random Network Distillation (RND) (Burda et al., 2018), Asymmetric Self-Play"
+  },
+  {
+   "id": "c000u0087",
+   "text": "(ASP) (Sukhbaatar et al., 2017), Adversarially Guided Actor-Critic (AGAC) (Flet-Berliac et al.,"
+  },
+  {
+   "id": "c000u0088",
+   "text": "2021) y Surprise Minimizing RL (SMiRL) (Berseth et al., 2021), y muestran que AS es capaz de"
+  },
+  {
+   "id": "c000u0089",
+   "text": "explorar de manera más efectiva, aprender comportamientos más significativos y lograr una mayor recompensa de tarea cuando"
+  },
+  {
+   "id": "c000u0090",
+   "text": "se transfiere mediante aprendizaje de disparo cero (zero-shot) a entornos de evaluación comunes como Atari y VizDoom. Los videos de nuestros"
+  },
+  {
+   "id": "c000u0091",
+   "text": "agentes están disponibles en el sitio web del proyecto: https://sites.google.com/corp/view/"
+  },
+  {
+   "id": "c000u0092",
+   "text": "adversarialsurprise/home, y muestran que AS es capaz de aprender comportamientos emergentes interesantes"
+  },
+  {
+   "id": "c000u0093",
+   "text": "en Atari, VizDoom y MiniGrid, incluso sin haber entrenado nunca con la recompensa del juego."
+  },
+  {
+   "id": "c000u0094",
+   "text": "2 TRABAJOS RELACIONADOS"
+  },
+  {
+   "id": "c000u0095",
+   "text": "Los métodos de búsqueda de novedad y exploración llevan al agente a aumentar la cobertura del entorno."
+  }
+ ]
+}

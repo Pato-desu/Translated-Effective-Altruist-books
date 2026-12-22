@@ -1,0 +1,1107 @@
+Capacidad de agrupamiento en redes neuronales
+Daniel Filan1, *, Stephen Casper2, *, Shlomi Hod3, *,
+Cody Wild1, Andrew Critch1, Stuart Russell1
+1UC Berkeley, 2Harvard, 3Boston University
+fdaniel filan, codywild, critch, russell g@berkeley.edu, scasper@college.harvard.edu, shlomi@bu.edu
+Resumen
+A menudo se ha considerado que los pesos aprendidos de una red neuronal
+carecen de una estructura interna escrutable. En este artículo,
+sin embargo, buscamos estructura en forma de capacidad de agrupamiento:
+qué tan bien puede dividirse una red en grupos de neuronas
+con una fuerte conectividad interna pero una conectividad externa débil.
+Descubrimos que una red neuronal entrenada suele ser
+más agrupable que las redes inicializadas aleatoriamente, y a
+menudo agrupable en relación con redes aleatorias con la misma
+distribución de pesos. También presentamos métodos novedosos para
+promover la capacidad de agrupamiento en el entrenamiento de redes neuronales, y descubrimos que
+en los perceptrones multicapa conducen a redes más agrupables
+con poca reducción en la precisión. Comprender y
+controlar la capacidad de agrupamiento de las redes neuronales
+con suerte hará que su funcionamiento interno sea más interpretable para los ingenieros
+al facilitar la partición en grupos significativos.
+La modularidad es una propiedad común de los sistemas biológicos y
+diseñados (Clune, Mouret y Lipson 2013; Baldwin
+y Clark 2000; Booch et al. 2007). Las razones de la modularidad
+incluyen la adaptabilidad y la capacidad de manejar diferentes situaciones
+con subproblemas comunes. También es deseable desde
+una perspectiva de transparencia: los sistemas modulares permiten a quienes
+analizan el sistema inspeccionar la función de los módulos
+individuales y combinar su comprensión de cada uno en una
+comprensión de todo el sistema.
+En este trabajo, estudiamos un análogo teórico de grafos a la
+modularidad: el grado en que una red puede particionarse en
+conjuntos de neuronas donde cada conjunto está fuertemente conectado internamente,
+pero solo débilmente conectado a otros conjuntos. Esta definición
+se refiere solo a los pesos aprendidos de la red, no
+a la distribución de datos, ni a las distribuciones de salidas o
+activaciones del modelo. Más específicamente, utilizamos un algoritmo de
+agrupamiento espectral (Shi y Malik 2000) para descomponer
+redes entrenadas en grupos, y medimos la bondad de
+esta descomposición. Dado que cualquier grado de no uniformidad de
+pesos puede inducir capacidad de agrupamiento, también medimos la
+capacidad de agrupamiento relativa de una red en comparación con redes con
+el mismo conjunto de pesos en cada capa pero mezclados aleatoriamente,
+para determinar si cualquier capacidad de agrupamiento se debe simplemente
+a la distribución de pesos de cada capa.
+Llevamos a cabo una investigación empírica sobre la
+capacidad de agrupamiento de perceptrones multicapa (MLP) y redes neuronales
+convolucionales (CNN) entrenadas en MNIST, Fashion-
+* Autores principales.
+Figura 1: Una red neuronal podada, dividida en grupos.
+MNIST y CIFAR-10 (LeCun et al. 1998; Xiao, Rasul,
+y Vollgraf 2017; Krizhevsky 2009), utilizando poda de pesos
+y otros métodos de regularización. También probamos si la capacidad de
+agrupamiento puede inducirse mediante el entrenamiento en conjuntos de datos que se benefician
+de cierto grado de paralelismo para clasificar. Además,
+probamos la capacidad de agrupamiento de redes neuronales entrenadas por otros
+investigadores en las familias VGG, ResNet e Inception (Si-
+monyan y Zisserman 2015; He et al. 2016a; Szegedy et al.
+2016) para la clasificación de ImageNet (Deng et al. 2009). Fi-
+nalmente, investigamos dos formas de entrenar redes neuronales
+específicamente para promover la capacidad de agrupamiento: regularización para la
+capacidad de agrupamiento e inicialización agrupable.
+Nuestras principales contribuciones son:
+• Presentar una definición de capacidad de agrupamiento absoluta y relativa
+de una red neuronal (sección 1).
+• Mostrar que las redes neuronales entrenadas suelen ser más absolutamente
+agrupables que las redes inicializadas aleatoriamente
+(secciones 2 y 3).
+• Mostrar que las redes neuronales entrenadas con dropout y/o
+poda de pesos suelen ser relativamente agrupables, y
+a menudo más agrupables que todas las 50 redes mezcladas con
+las que las comparamos (secciones 2 y 3).
+• Mostrar que las grandes redes neuronales entrenadas para la clasificación
+de vanguardia en ImageNet son confiablemente más agrupables
+que 99 de cada 100 redes mezcladas, y que una VGG de tamaño
+mediano entrenada con dropout y poda de pesos en
+la clasificación de CIFAR-10 produce de manera confiable redes más
+agrupables que todas las 50 de sus mezclas (sección 3). arXiv:2103.03386v1 [cs.NE] 4 Mar 2021
+• Demostrar métodos novedosos para promover la capacidad de agrupamiento
+en MLP de una manera que sea compatible con las arquitecturas de redes
+neuronales estándar y los procedimientos de entrenamiento, con poca
+pérdida de precisión (sección 4).
+El código está disponible en https://github.com/dfilan/
+clusterability inneural networks.
+1 Agrupamiento de redes neuronales
+1.1 Definiciones
+Representamos una red neuronal como un grafo G ponderado y no dirigido.
+Para hacer esto para un MLP, identificamos cada neurona
+con cualquier peso distinto de cero entrante o saliente1, incluyendo
+las entradas de píxeles y las salidas logit, con un número entero entre 1
+y N, donde N es el número total de neuronas, y tomamos
+el conjunto de neuronas como el conjunto V de vértices en G. Dos neu-
+ronas tienen una arista no dirigida entre ellas si están en
+capas adyacentes, y el peso de la arista es igual al
+valor absoluto del peso de la conexión entre las
+dos neuronas. Representamos el conjunto de pesos mediante la matriz de adya-
+cencia A definida por Aij=Aji:= el peso de la arista
+entre las neuronas i y j. Si no hay arista entre i y
+j, entonces Aij=Aji:= 0. Como tal, A codifica todas las matrices de pesos
+de la red neuronal, pero no los sesgos.
+Para una CNN, las 'neuronas' que usamos son canales de las capas
+ocultas; omitimos la capa de entrada y las capas totalmente conectadas
+al final de la red. En este caso, el peso de
+la arista entre dos canales es la norma L1 del corte
+bidimensional del filtro convolucional mediante el cual el
+canal de entrada se mapea al canal de salida.2 Cuando se utiliza la normalización
+por lotes entre dos capas convolucionales, dividimos los pesos
+por la desviación estándar móvil y los multiplicamos
+por el factor de escala 
+.
+El grado de una neurona i se define por di:=P
+jAij. La
+matriz de grado D es una matriz diagonal donde los elementos
+diagonales son los grados: Dii:=di. Definimos el volumen
+de un conjunto de neuronas X⊆V como vol (X) :=P
+i∈Xdi, y el
+peso entre dos conjuntos disjuntos de neuronas X;Y⊆V como
+W(X;Y ) :=P
+i∈X;j∈YAij. Si X⊆V es un conjunto de neuronas,
+entonces denotamos su complemento como X:=VnX.
+Una partición de la red es una colección de subconjuntos
+disjuntos X1;:::;X k⊆V cuya unión forma todo el
+conjunto de vértices. Nuestra 'medida de bondad' de una partición es la
+métrica de corte normalizado (Shi y Malik 2000) definida como
+n-cut(X1;:::;X k) :=Pk
+i=1W(Xi;Xi)=vol(Xi), que
+llamamos 'n-cut' en el texto. El n-cut será bajo si las neuronas en
+el mismo elemento de partición tienden a compartir aristas de alto peso
+y aquellas en diferentes elementos de partición comparten aristas de bajo peso
+o ninguna arista, siempre que las sumas de los grados de
+las neuronas en cada elemento de partición estén aproximadamente equilibradas.3
+1Cuando las redes se podan, a menudo algunas neuronas tienen todos los pesos
+incidentes podados, dejándolas sin un papel funcional
+en la red. Ignoramos estas neuronas para ejecutar el agrupamiento
+espectral.
+2También intentamos construir el grafo con la norma L2, y
+encontramos resultados esencialmente similares.
+3Para una interpretación probabilística del n-cut que da un significado más
+intuitivo a la cantidad, ver el apéndice A.1. Algoritmo 1 Agrupamiento espectral normalizado
+Entrada: Matriz de adyacencia A, número k de grupos
+Calcular el Laplaciano normalizado Lnorm
+Calcular los primeros k autovectores u1;:::;u k∈RN de
+Lnorm
+Formar la matriz U∈Rk×N cuya j-ésima fila es u>
+j
+Para n∈{1;:::;N}, sea yn∈Rk la n-ésima columna de U
+Agrupar los puntos (yn)N
+n=1 con el algoritmo k-means
+en grupos C1;:::;C k
+Retorno: Grupos X1;:::;X k con Xi={n∈
+{1;:::;N}|yn∈Ci}
+Finalmente, el Laplaciano del grafo se define como L:=D−A,4
+y el Laplaciano normalizado como Lnorm :=D−1L. Lnorm
+es una matriz semidefinida positiva con N autovalores reales
+no negativos (von Luxburg 2007). Los autovectores
+y autovalores de Lnorm son los autovectores generalizados
+y autovalores del problema de autovalores generalizado
+Lu=λDu .
+1.2 Agrupamiento espectral
+Para medir la capacidad de agrupamiento de un grafo, utilizamos un espec-
+algoritmo de agrupamiento espectral para calcular una partici3n, a la que
+llamamos agrupamiento, y evaluamos el n-cut. El algoritmo que
+utilizamos (Shi y Malik 2000) resuelve una relajaci3n del problema
+NP-duro de encontrar un agrupamiento que minimice el n-
+cut (von Luxburg 2007). Se detalla en el algoritmo 1, que
+est1 adaptado de von Luxburg (2007). Utilizamos la implementaci3n
+de scikit-learn (Pedregosa et al. 2011) usando el solucionador
+de valores propios ARPACK (Lehoucq, Sorensen y Yang 1998).
+Definimos el n-cut de una red como el n-cut del agrupa-
+miento que devuelve este algoritmo 1, ejecutado con k= 12 .5Dado que el
+n-cut es bajo cuando la red es agrupable, describiremos
+una disminuci3n en el n-cut como un aumento en la agrupabilidad
+absoluta y viceversa.
+Para medir la agrupabilidad relativa de un MLP, muestreamos
+50 redes aleatorias barajando al azar la matriz de pesos
+de cada capa de la red entrenada. Convertimos estas
+redes en grafos, las agrupamos y encontramos sus n-cuts. Para
+las CNN, barajamos los pesos de las aristas entre canales una vez
+que la red se ha convertido en un grafo, lo cual es equiva-
+lente a barajar qu3 dos canales est1n conectados por cada
+segmento de kernel espacial. Luego comparamos el n-cut de la red
+entrenada con los n-cuts muestreados, estimando el valor p
+unilateral izquierdo (North, Curtis y Sham 2002) y la puntuaci3n Z: el
+n3mero de desviaciones est1ndar que el n-cut de la red se encuentra
+por debajo o por encima de la media de la distribuci3n barajada. Esto deter-
+mina si la red entrenada es m1s agrupable de lo que uno
+predecir1 bas1ndose solo en su dispersi3n y distribuci3n
+de pesos.
+4Para la conexi3n con el operador de segunda derivada en Rn,
+v3ase Czaja (2015) y von Luxburg (2007).
+5El ap3ndice A.3 muestra los resultados de algunos experimentos de
+agrupabilidad para k 2 {2, 4, 7, 10}. Los resultados son similares para todos los valores excepto
+k= 2.
+Figura 2: Agrupabilidad de MLP entrenados sin poda.
+Los puntos est1n etiquetados con su valor p unilateral.
+2 Agrupabilidad en MLP
+En esta secci3n, informamos los resultados de los experimentos dise1ados
+para determinar el grado de agrupabilidad de los MLP. Para cada
+experimento entrenamos un MLP con 4 capas ocultas, cada una
+de ancho 256, usando Adam (Kingma y Ba 2014). Despu3s de que
+la red se ha acercado a la convergencia, entrenamos durante 3pocas
+adicionales con poda de pesos en un programa de decaimiento polin3mico
+(Zhu y Gupta 2017) hasta un 90% de dispersi3n. La poda se utiliza
+ya que la presi3n para minimizar las conexiones causa de manera plausible
+modularidad en los sistemas biol3gicos (Clune, Mouret y Lip-
+son 2013). Para m1s detalles sobre el m3todo de entrenamiento, v3ase
+el ap3ndice A.2.
+Primero, mostramos los resultados para los MLP entrenados en los conjuntos de datos
+MNIST y Fashion-MNIST. Investigamos redes
+entrenadas sin regularizaci3n, con dropout con p= 0,5,
+regularizaci3n L1 con peso 5 2 105, o regularizaci3n L2
+con peso 5 2 105. Para cada condici3n, entrenamos durante 5 ejecuciones,
+y verificamos la agrupabilidad tanto justo antes de la poda como
+al final del entrenamiento. En todas las condiciones, las redes se entrenan hasta
+198% de precisi3n de prueba en MNIST, y 87-89% de precisi3n de prueba
+en Fashion-MNIST. En la inicializaci3n, estas redes tienen
+n-cuts de entre 10,2 y 10,4, como se grafica en la figura A.1.
+Al entrenar con regularizaci3n L2, ocasionalmente
+encontramos que las redes ten1an un n-cut cercano a cero. Esto parec1a deberse
+a agrupamientos extremadamente desequilibrados donde peque1os grupos
+de neuronas estaban efectivamente desconectados del resto de la
+red. Cuando esto suced1a, volvi3bamos a entrenar hasta que el n-cut
+estuviera significativamente por encima de cero, ya que consider1bamos que los
+n-cuts cercanos a cero no reflejaban la verdadera agrupabilidad de la mayor parte de la
+red.
+Los resultados se muestran en las figuras 2 y 3, y en las tablas A.5 y
+A.6. Vemos que la poda promueve la agrupabilidad absoluta,
+y el dropout promueve la agrupabilidad absoluta y relativa. La regularizaci3n L1
+y L2 promueve la agrupabilidad absoluta antes de la
+poda, pero no despu3s de ella, a expensas de la agrupabilidad relativa.
+Todas las redes parecen ser m1s agrupables que
+en la inicializaci3n, excepto aquellas entrenadas con regularizaci3n L1
+y poda.
+Figura 3: Agrupabilidad de MLP entrenados con poda.
+Los puntos est1n etiquetados con su valor p unilateral.
+2.1 Conjuntos de datos 1mitades2
+Planteamos la hip3tesis de que la agrupabilidad proviene de diferentes
+partes de la red que calculan de forma independiente diferentes
+cosas. Para probar esto, entrenamos con conjuntos de datos que supusimos
+que se prestar1n al procesamiento en paralelo.
+El primer tipo de conjunto de datos, llamado 1MNIST-halves2, presenta
+dos im1genes MNIST lado a lado, cada una reducida en ancho para
+que la imagen combinada siga siendo de 28 2 28 p1xeles. En 1MNIST-
+halves-same2, ambas im1genes son elementos de la misma clase,
+y la clase de la imagen compuesta es la clase que tienen
+las mitades. Por el contrario, en 1MNIST-halves-diff2, las im1-
+genes provienen de clases aleatorias, y la clase de la com-
+puesta es la suma de las clases de cada mitad, m3dulo
+10. Para esta tarea, ser1a ventajoso si la red
+pudiera dedicar algunas neuronas a procesar una mitad,
+algunas a procesar la otra, y luego combinar los resultados.
+Dado que las neuronas que procesan una mitad no necesitar1n infor-
+maci3n de las que procesan la otra, especulamos
+que las redes entrenadas en 1halves-diff2 ser1n m1s agrupables
+que las entrenadas en 1halves-same2.
+Tambi3n hacemos la misma construcci3n a partir del conjunto de datos Fashion-
+MNIST, utilizando las etiquetas de clase num3ricas asociadas
+con el conjunto de datos. Muestras de estos conjuntos de datos se muestran
+en la figura 4. Las redes se entrenan hasta aproximadamente un 99% de precisi3n en
+MNIST-halves-same, 92% en MNIST-halves-diff, 93-94%
+en Fashion-halves-same, y 71-72% en Fashion-halves-
+diff.
+Los resultados se muestran en la figura 5 y la tabla A.7. Las redes
+entrenadas en conjuntos de datos halves-diff son m1s relativamente agrupables
+que las entrenadas en conjuntos de datos halves-same, pero no m1s abso-
+lutamente agrupables. Todas las redes son m1s agrupables que
+en la inicializaci3n.
+Tambi3n encontramos que entrenar para realizar una regresi3n de m3ltiples polin3-
+mios induce agrupabilidad: para m1s detalles, v3ase el ap3ndice A.7.
+Sin embargo, entrenar en un conjunto de datos que es una mezcla simple de
+otros dos conjuntos de datos tiene resultados ambiguos, como se detalla en el ap3n-
+dice A.8.
+Adem1s, realizamos experimentos para explorar las razones de la
+agrupabilidad en los MLP podados. En el ap3ndice A.5 describimos
+Figura 4: Muestras de conjuntos de datos 1halves2, todos de la clase 3. Cada
+fila tiene 10 im1genes del conjunto de datos respectivo. La primera fila es
+MNIST-halves-same, la segunda es MNIST-halves-diff, la tercera es
+Fashion-halves-same, la cuarta es Fashion-halves-diff.
+Figura 5: Agrupabilidad de MLP entrenados en conjuntos de datos
+1halves2. Los puntos est1n etiquetados con su valor p unilateral.
+experimentos que var1an si las redes pueden o no memo-
+rizar un conjunto de datos de im1genes aleatorias para mostrar que la agrupabilidad
+se desarrolla junto con el aprendizaje, y en el ap3ndice A.6
+determinamos que la agrupabilidad no se debe solo a la topolog1a
+de la red, sino tambi3n a la disposici3n particular de los pesos.
+3 Agrupabilidad en CNN
+Para probar si los resultados encontrados en MNIST y Fashion-MNIST
+en la secci3n 2 son espec1ficos de la arquitectura MLP, los
+repetimos usando una CNN peque1a. Nuestra red tiene 3 capas ocultas convolu-
+cionales de 64 canales cada una, seguidas de una capa oculta totalmente
+conectada con 128 neuronas (m1s detalles sobre
+la arquitectura en la secci3n A.2 del ap3ndice). La fuerza de la regularizaci3n L1 y L2
+es la misma que para los MLP, y la tasa de dropout
+es 0,25 para las capas convolucionales y 0,5 para las totalmente conectadas
+capas. En todos los esquemas de regularizaci3n, las redes se entrenaron hasta
+alrededor del 99% de precisi3n en MNIST y 90-92% de precisi3n en
+Fashion-MNIST. En la inicializaci3n, sus n-cuts est1n entre
+10,90 y 10,95, como se muestra en la figura A.2.
+Los resultados se muestran en las figuras 6 y 7, y en las tablas A.8 y
+A.9. Vemos que la poda no logra promover la agrupabilidad relativa
+en absoluto, que la regularizaci3n L1 promueve la absoluta pero
+Figura 6: Agrupabilidad de CNN peque1as entrenadas sin poda.
+Los puntos est1n etiquetados con su valor p unilateral. Para m1s
+detalles sobre las redes entrenadas sin regularizaci3n o dropout,
+v3ase la figura A.4.
+Figura 7: Agrupabilidad de CNN peque1as entrenadas con poda.
+Los puntos est1n etiquetados con su valor p unilateral.
+no la agrupabilidad relativa, y que antes de la poda, la regularizaci3n L2
+promueve la agrupabilidad absoluta y relativa. Red-
+las redes son notablemente más agrupables que en la inicialización, ex-
+cepto aquellas entrenadas con regularización L2 después de la poda.
+Para ver si estos resultados se generalizan a redes más grandes en
+conjuntos de datos más complejos, realizamos los mismos experimentos usan-
+do una versión de VGG-16 descrita por Liu y Deng (2015)
+entrenada en CIFAR-10. Se utiliza aumento de datos según lo des-
+crito en la sección A.2 del apéndice. Usamos una tasa de deserción por capa
+según lo especificado en Liu y Deng (2015). Sin poda,
+logramos una precisión de prueba del 86-90%, y con poda,
+alcanzamos una precisión de prueba del 88-91%. En la inicialización, estas re-
+des tienen cortes n entre 8.45 y 8.63, como se grafica en la figu-
+ra A.3. Los resultados se muestran en las figuras 8 y 9, y en la tabla A.10.
+Vemos que estas CNN típicamente no son relativamente agrupa-
+bles, excepto cuando se entrenan solo con deserción y poda,
+o con la combinación de deserción y regularización L2 de Liu y Deng (2015)
+así como poda. Las redes entrenadas sin
+poda no son más agrupables que en la inicialización, pero
+Figura 8: Agrupabilidad de VGG entrenadas sin poda en
+CIFAR-10. Los puntos están etiquetados con su valor p unilateral.
+Figura 9: Agrupabilidad de VGG entrenadas con poda en
+CIFAR-10. Los puntos están etiquetados con su valor p unilateral.
+las redes entrenadas con poda sí lo son, excepto cuando solo se usa regulariza-
+ción L2.
+3.1 Agrupabilidad de los modelos de ImageNet
+También exploramos la agrupabilidad de redes entrenadas en
+ImageNet (Deng et al. 2009). Específicamente, examinamos
+VGG-16 y 19 (Simonyan y Zisserman 2015), ResNet-
+18, 34 y 50 (He et al. 2016a) e Inception-V3 (Szegedy
+et al. 2016). Los pesos se obtuvieron del paquete de Python
+image-classifiers, versión 1.0.0. El agrupamiento
+fue menos estable para estas redes, probablemente debido a su
+gran tamaño, por lo que usamos 100 inicios aleatorios para el agrupamiento
+k-means en lugar de los 10 predeterminados, y los modelos se compararon con
+una distribución de 100 mezclas. Los resultados se muestran en la figura 10
+y la tabla A.11. Como vemos, Inception-V3 es bastante agrupable
+en un sentido absoluto, probablemente debido a su arquitectura modular,
+y todas las redes son relativamente agrupables.
+3.2 Conjuntos de datos “Stack”
+Al igual que en la subsección 2.1, exploramos los efectos de los conjuntos de datos
+que diseñamos para inducir modularidad. En lugar de las mitades
+Figura 10: Agrupabilidad de modelos entrenados en ImageNet.
+Los puntos están etiquetados con su valor p unilateral.
+de conjuntos de datos, utilizamos conjuntos de datos “stack” donde diferentes imágenes están
+en diferentes canales de entrada, en lugar de reducirse y colocarse una al lado
+de la otra en un solo canal, porque las capas convolucionales
+seguidas de agrupación máxima promueven la invariancia de ubicación espacial
+dentro de los canales. Los conjuntos de datos son por lo demás iguales:
+en “stack-same”, los canales son imágenes de la misma clase,
+mientras que en “stack-diff”, los canales son de diferentes clases y
+la etiqueta es la suma de las clases módulo 10. Las imágenes se muestran en
+la figura 11. Entrenamos la misma CNN que se entrenó en MNIST
+y Fashion-MNIST.
+Los resultados se muestran en la figura 12 y la tabla A.12. Vemos
+que la poda promueve la agrupabilidad absoluta pero no relativa,
+mientras que las redes entrenadas en conjuntos de datos stack-diff son algo
+más agrupables, tanto en términos absolutos como relativos, que
+aquellas entrenadas en conjuntos de datos stack-same. Siempre son más
+agrupables que en la inicialización.
+Figura 11: Muestras de conjuntos de datos “stack”, todas de la clase 3. Cada
+fila tiene 10 imágenes del conjunto de datos respectivo. Un cana-
+l está coloreado de azul, el otro de verde. La primera fila
+es MNIST-stack-same, la segunda es MNIST-stack-diff, la tercera es
+Fashion-stack-same y la cuarta es Fashion-stack-diff.
+4 Promoción de la agrupabilidad
+Exploramos dos métodos para promover la agrupabilidad mientras
+nos atenemos rigurosamente al procedimiento de entrenamiento estándar: regulariza-
+Figura 12: Agrupabilidad de modelos entrenados en conjuntos
+de datos “stack”. Los puntos están etiquetados con su valor p unilateral.
+ción e inicialización.
+4.1 Regularización
+El enfoque más directo para promover la agrupabilidad
+es la regularización. Las desigualdades de Cheeger (Dodziuk 1984;
+Alon y Milman 1985) proporcionan un límite para la constante de Cheeger
+de un grafo (estrechamente relacionada con el corte n para k = 2) en función
+del segundo valor propio de la matriz laplaciana normalizada
+Lnorm: a saber, cuanto menor sea el valor propio, más fácil será
+dividir la red en dos. Lee et al. (2014) han demostrado
+que este límite se extiende al análogo de la constante de Cheeger
+para k > 2. Como tal, regularizar el k-ésimo valor propio debería
+producir una red con un valor de corte n bajo para k grupos.
+Esto es posible porque si una matriz simétrica nn S tiene
+valores propios distintos 1;:::; n asociados con vectores propios
+ortonomormales u1;:::;u n, la derivada de i con respecto
+a S es uiu>
+i (Magnus 1985). Lnorm no es simétrica, pero
+tiene el mismo conjunto de valores propios que la matriz simétrica
+Lsym:=D 1=2LD 1=2. Por lo tanto, podemos tomar la derivada de
+los valores propios con respecto a Lsym, que a su vez es una función diferen-
+ciable de los pesos de la red, lo que nos permite regu-
+larizar los valores propios de Lnorm. Para una derivación de este gradien-
+te, consulte el apéndice A.9. Para garantizar que la agrupabilidad producida
+sea significativa, también normalizamos los pesos como se describe en
+el apéndice A.10.
+Debido al costo del cálculo de valores propios en redes
+grandes6, probamos este regularizador en un PFN con 3 capas
+ocultas de ancho 64 que fue entrenado en imágenes de MNIST
+submuestreadas a 77 píxeles. Entrenamos 10 redes sin
+regularización y 10 con el 2.º, 3.er y 4.º valores propios
+regularizados con un peso de 0.1. Como vemos en la tabla 1, se pierde
+poca precisión y las redes regularizadas son más agrupa-
+bles tanto en términos absolutos como relativos. Los resultados también
+se grafican en la figura A.5.
+6 Costo causado en gran medida por un problema de codificación que
+solo se notó cuando este artículo estaba listo para ser publicado.
+Figura 13: Agrupabilidad de PFN entrenados con y sin
+inicialización agrupable. Los puntos están etiquetados con su valor
+p unilateral.
+4.2 Inicialización
+Otra forma de promover la agrupabilidad es inicializar los pesos
+para que sean agrupables y, a partir de entonces, entrenar como de costumbre. Tras
+la inicialización estándar, asociamos aleatoriamente cada neurona
+en las capas ocultas con una de c etiquetas. Luego debilitamos el
+peso de cada arista que va entre neuronas con etiquetas diferentes
+multiplicándolo por (0;1), y fortalecemos cada
+arista que va entre neuronas con la misma etiqueta por un factor de
+1+(1 )(c 1). Esto preserva el valor absoluto medio de
+los pesos en una capa. Este método es computacionalmente más económico
+que la regularización continua, ya que solo debe realizarse
+una vez y no requiere el cálculo de valores propios.
+Entrenamos PFN inicializados de forma agrupable en MNIST y
+Fashion-MNIST con c = 10 y  = 0:6, elegidos para equi-
+librar el rendimiento con la agrupabilidad final. No vimos pérdida en
+la precisión de prueba. Los resultados se muestran en la figura 13 y la tabla A.13.
+Este método de inicialización parece ser eficaz para promover
+la agrupabilidad relativa y absoluta, especialmente en conjunto
+con la poda de pesos. También entrenamos PFN inicializados de forma agrupable
+en MNIST y Fashion-MNIST, y una VGG inicializada de forma agrupable
+en CIFAR-10. Para estos, mantuvimos c = 10
+pero en su lugar usamos  = 0:8. Nuevamente, no vimos pérdida en la precisión
+de prueba. Los resultados se muestran en las figuras 14 y 15 y en las tablas A.14
+y A.15. En contraste con los resultados del PFN, la inicialización
+parece mucho menos eficaz para promover la agrupabilidad absoluta y
+relativa.
+5 Trabajo relacionado
+La investigación previa también ha explorado la modularidad aprendida en
+redes neuronales. Watanabe et al. (2018; 2019; 2019) demues-
+tran una forma diferente de agrupar neuronas en módulos, in-
+vestigan las propiedades de los módulos y vinculan su noción de
+modularidad con el error de generalización. Davis et al. (2020) utilizan
+un método de agrupamiento basado en propiedades estadísticas (en lugar
+de directamente en los pesos de la red) para visualizar redes,
+podarlas y realizar atribución de características. Lu y Ester
+(2019) agrupan en dos dimensiones las neuronas en una capa oculta y muestran que
+esto divide a las neuronas en grupos relacionados funcionalmente que son
+¿Reg. de agrup.? ¿Poda? Corte n Dist. cortes n.º Prop. p < 0:02 Prec. ent. Prec. prueb.
+  10:020 10 :0350:030 2 =10 0 :955 0 :957
+ p 7:11 7 :430:12 4 =10 0 :930 0 :934 p 8:93 8 :140:23 1 =10 0 :961 0 :959 p p 5:51 6 :310:20 7 =10 0 :888 0 :896
+Tabla 1: Agrupabilidad de redes entrenadas con y sin el regularizador de agrupabilidad, con y sin poda. \u201cDist. n-
+cortes\u201d contiene la media y la desviación estándar de la distribución de n-cortes de redes mezcladas. Todas las cifras mostradas son el promedio
+de 10 ejecuciones de entrenamiento, excepto \u201cProp. p<0:02\u201d, que muestra cuántas redes fueron más agrupables que las 50 mezclas.
+Figura 14: Agrupabilidad de CNN pequeñas entrenadas con y
+sin inicialización agrupable. Los puntos están etiquetados con
+su valor p unilateral.
+importante para la clasificación. Ninguno de estos artículos compara
+la modularidad de redes entrenadas de diferentes maneras, ni
+muestran que las redes sean más modulares que las redes inicializadas
+o las redes con la misma distribución de pesos por capa.
+También existe bibliografía sobre la imposición de una estructura
+modular en redes neuronales, ya sea mediante algún tipo de
+enrutamiento dinámico (Andreas et al. 2016; Chang et al. 2018;
+Kirsch, Kunze y Barber 2018; Alet, Lozano-Pérez y
+Kaelbling 2018) o aplicando explícitamente la estructura
+modular deseada (Lee et al. 2018; Oyama et al. 2001). Estas
+suelen implicar el entrenamiento con una arquitectura no estándar,
+lo que limita su aplicabilidad más amplia. Amer y Maul (2019)
+ofrecen una revisión de las técnicas de modularización.
+Varios artículos han investigado algún aspecto de la
+estructura de las redes neuronales. Contribuciones similares a este
+trabajo incluyen las de Cammarata et al. (2020), quienes in-
+vestigan pequeños grupos de neuronas que evalúan alguna función
+inteligible dentro de Inception-V1; Frankle y Carbin
+(2019), que descubren que las redes neuronales entrenadas contienen
+subredes entrenables de manera eficiente, lo que inspira múltiples
+artículos de seguimiento (Zhou et al. 2019; Frankle et al. 2019); y
+You et al. (You et al. 2020), quienes forman un 'grafo relacional'
+a partir de una red neuronal y estudian cómo el rendimiento de la red
+se relaciona con las propiedades del grafo relacional.
+Figura 15: Agrupabilidad de VGG entrenadas con y sin
+inicialización agrupable. Los puntos están etiquetados con su valor p
+unilateral.
+6 Conclusión
+Vemos que muchas redes neuronales son agrupables hasta un de-
+grado que no se esperaría meramente a partir de su inicializa-
+ción o de sus distribuciones de pesos. Los perceptrones multicapa (MLP) entrenados en
+clasificación de imágenes son notablemente más agrupables que el 98 %
+de sus mezclas cuando no se utiliza la regularización L1 o L2,
+al igual que las redes entrenadas en la clasificación de ImageNet. Lo mismo ocurre con
+las VGG entrenadas en CIFAR-10, siempre que se entrenen con
+descarte (dropout, que es una práctica estándar) y se podan (lo
+que no lo es). La regularización L1 y L2 parece tener efectos irregulares
+sobre la agrupabilidad, produciendo a veces redes falsamente agrupa-
+bles y otras veces redes notablemente no agrupables.
+También demostramos que la agrupabilidad
+se puede inducir en los MLP ya sea inicializando los pesos de forma diferente
+o mediante regularización, con un costo mínimo para el rendimiento y
+sin codificar manualmente una arquitectura no estándar o modificar
+significativamente el procedimiento de entrenamiento.
+En general, encontramos que la agrupabilidad es un fenómeno común,
+lo que da esperanza de que las redes también sean, en cierto sentido,
+modulares. Dicho esto, nuestro trabajo se limita a redes de
+clasificación de imágenes, lo que deja abierta la pregunta sobre la agrupabilidad
+en otros dominios. Tampoco logramos inducir agrupabilidad
+en las CNN mediante inicialización o regularización, lo que sugiere
+una dirección para futuros trabajos.
+Agradecimientos
+Los autores desean agradecer a Open Philanthropy por su
+apoyo financiero a esta investigación, a los investigadores del
+Center for Human-Compatible AI de UC Berkeley por sus consejos
+y a los revisores anónimos por sus contribuciones para mejorar
+el artículo. Daniel Filan desea agradecer a Paul
+Christiano, Rohin Shah, Matthew 'Vaniver' Graves y
+Buck Shlegeris por las valiosas discusiones que ayudaron a dar forma
+a esta investigación, así como a Andrei Knyazev por su trabajo
+ayudando a depurar la implementación de agrupamiento espectral de scikit-learn.
+Shlomi Hod desea agradecer a Dmitrii Krasheninnikov
+por las fructíferas conversaciones durante el verano de
+2019.
+Referencias
+Abadi, M.; Agarwal, A.; Barham, P.; Brevdo, E.; Chen, Z.;
+Citro, C.; Corrado, G. S.; Davis, A.; Dean, J.; Devin, M.;
+Ghemawat, S.; Goodfellow, I.; Harp, A.; Irving, G.; Isard,
+M.; Jia, Y.; Jozefowicz, R.; Kaiser, L.; Kudlur, M.; Lev-
+enberg, J.; Mané, D.; Monga, R.; Moore, S.; Murray, D.;
+Olah, C.; Schuster, M.; Shlens, J.; Steiner, B.; Sutskever,
+I.; Talwar, K.; Tucker, P.; Vanhoucke, V.; Vasudevan, V.;
+Viégas, F.; Vinyals, O.; Warden, P.; Wattenberg, M.; Wicke,
+M.; Yu, Y.; y Zheng, X. 2015. TensorFlow: Large-
+Scale Machine Learning on Heterogeneous Systems. URL
+https://www.tensorﬂow.org/. Software disponible en ten-
+sorflow.org.
+Alet, F.; Lozano-Pérez, T.; y Kaelbling, L. P. 2018. Mod-
+ular meta-learning. arXiv preprint arXiv:1806.10166 .
+Alon, N.; y Milman, V. D. 1985. 1, isoperimetric in-
+equalities for graphs, and superconcentrators. Journal of
+Combinatorial Theory, Series B 38(1): 73–88.
+Amer, M.; y Maul, T. 2019. A review of modularization
+techniques in artificial neural networks. Artificial Intelli-
+gence Review 52(1): 527–561.
+Andreas, J.; Rohrbach, M.; Darrell, T.; y Klein, D. 2016.
+Neural module networks. En Proceedings of the IEEE con-
+ference on computer vision and pattern recognition, 39–48.
+Baldwin, C. Y.; y Clark, K. B. 2000. Design rules: The
+power of modularity, volume 1. MIT press.
+Booch, G.; Maksimchuk, R. A.; Engle, M. W.; Young, B.;
+Conallen, J.; y Houston, K. A. 2007. Object-Oriented
+Analysis and Design with Applications. Addison-Wesley
+Professional, third edition.
+Cammarata, N.; Carter, S.; Goh, G.; Olah, C.; Petrov, M.;
+y Schubert, L. 2020. Thread: Circuits. Distill doi:
+10.23915/distill.00024. https://distill.pub/2020/circuits.
+Chang, M. B.; Gupta, A.; Levine, S.; y Griffiths, T. L.
+2018. Automatically composing representation transfor-
+mations as a means for generalization. arXiv preprint
+arXiv:1807.04640 .
+Chollet, F.; et al. 2015. Keras. https://keras.io.
+Clune, J.; Mouret, J.-B.; y Lipson, H. 2013. The evolu-
+tionary origins of modularity. Proceedings of the Royal So-
+ciety B: Biological sciences 280(1755). Czaja, W. 2015. Math 401, Graph Laplacian. http://www.
+math.umd.edu/ czaja/laplacian.pdf.
+Davis, B.; Bhatt, U.; Bhardwaj, K.; Marculescu, R.; y
+Moura, J. 2020. On Network Science and Mutual Informa-
+tion for Explaining Deep Neural Networks. En ICASSP 2020
+- 2020 IEEE International Conference on Acoustics, Speech
+and Signal Processing (ICASSP), 8399–8403.
+Deng, J.; Dong, W.; Socher, R.; Li, L.-J.; Li, K.; y Fei-
+Fei, L. 2009. ImageNet: A Large-Scale Hierarchical Image
+Database. En CVPR09 .
+Dodziuk, J. 1984. Difference equations, isoperimetric in-
+equality and transience of certain random walks. Transac-
+tions of the American Mathematical Society 284(2): 787–
+794.
+Frankle, J.; y Carbin, M. 2019. The Lottery Ticket Hy-
+pothesis: Finding Sparse, Trainable Neural Networks. En In-
+ternational Conference on Learning Representations. https:
+//openreview.net/forum?id=rJl-b3RcF7.
+Frankle, J.; Dziugaite, G. K.; Roy, D. M.; y Carbin, M.
+2019. Linear Mode Connectivity and the Lottery Ticket Hy-
+pothesis. arXiv preprint arXiv:1912.05671 .
+He, K.; Zhang, X.; Ren, S.; y Sun, J. 2016a. Deep Resid-
+ual Learning for Image Recognition. En 2016 IEEE Confer-
+ence on Computer Vision and Pattern Recognition, CVPR
+2016, Las Vegas, NV, USA, June 27-30, 2016, 770–778.
+IEEE Computer Society. doi:10.1109/CVPR.2016.90. URL
+https://doi.org/10.1109/CVPR.2016.90.
+He, K.; Zhang, X.; Ren, S.; y Sun, J. 2016b. Delving deep
+into rectifiers: surpassing human-level performance on ima-
+genet classification. En Proceedings of the IEEE conference
+on computer vision, 1026–1034.
+Kingma, D. P.; y Ba, J. 2014. Adam: A method for
+stochastic optimization. arXiv preprint arXiv:1412.6980 .
+Kirsch, L.; Kunze, J.; y Barber, D. 2018. Modular net-
+works: Learning to decompose neural computation. En Ad-
+vances in Neural Information Processing Systems, 2408–
+2418.
+Krizhevsky, A. 2009. Learning Multiple Layers of Features
+from Tiny Images. Technical report, University of Toronto.
+Kumar, S. K. 2017. On weight initialization in deep neural
+networks. arXiv preprint arXiv:1704.08863 .
+LeCun, Y .; Bottou, L.; Bengio, Y .; y Haffner, P. 1998.
+Gradient-based learning applied to document recognition.
+Proceedings of the IEEE 86(11): 2278–2324.
+Lee, D.; Tang, H.; Zhang, J. O.; Xu, H.; Darrell, T.;
+y Abbeel, P. 2018. Modular architecture for Star-
+craft II with deep reinforcement learning. arXiv preprint
+arXiv:1811.03555 .
+Lee, J. R.; Gharan, S. O.; y Trevisan, L. 2014. Multiway
+spectral partitioning and higher-order Cheeger inequalities.
+Journal of the ACM 61(6): 1–30.
+Lehoucq, R. B.; Sorensen, D. C.; y Yang, C. 1998.
+ARPACK users’ guide: solution of large-scale eigenvalue
+problems with implicitly restarted Arnoldi methods . SIAM.
+Liu, S.; y Deng, W. 2015. Very deep convolutional neural
+network based image classiﬁcation using small training sam-
+ple size. In 3rd IAPR Asian Conference on Pattern Recogni-
+tion, ACPR 2015, Kuala Lumpur, Malaysia, November 3-6,
+2015 , 730–734. IEEE. doi:10.1109/ACPR.2015.7486599.
+URL https://doi.org/10.1109/ACPR.2015.7486599.
+Lu, J.; y Ester, M. 2019. Checking Functional Modularity
+in DNN By Biclustering Task-speciﬁc Hidden Neurons .
+Magnus, J. R. 1985. On differentiating eigenvalues and
+eigenvectors. Econometric Theory 179–191.
+Meil ˘a, M.; y Shi, J. 2001. A random walks view of spec-
+tral segmentation .
+North, B. V .; Curtis, D.; y Sham, P. C. 2002. A note on
+the calculation of empirical Pvalues from Monte Carlo pro-
+cedures. The American Journal of Human Genetics 71(2):
+439–441.
+Oyama, E.; Chong, N. Y .; Agah, A.; y Maeda, T. 2001.
+Inverse kinematics learning by modular architecture neural
+networks with performance prediction networks. In Pro-
+ceedings 2001 ICRA. IEEE International Conference on
+Robotics and Automation (Cat. No. 01CH37164) , volume 1,
+1006–1012. IEEE.
+Pedregosa, F.; Varoquaux, G.; Gramfort, A.; Michel, V .;
+Thirion, B.; Grisel, O.; Blondel, M.; Prettenhofer, P.; Weiss,
+R.; Dubourg, V .; Vanderplas, J.; Passos, A.; Cournapeau, D.;
+Brucher, M.; Perrot, M.; y Duchesnay, E. 2011. Scikit-
+learn: Machine Learning in Python. Journal of Machine
+Learning Research 12: 2825–2830.
+Shi, J.; y Malik, J. 2000. Normalized cuts and image seg-
+mentation. IEEE Transactions on pattern analysis and ma-
+chine intelligence 22(8): 888–905.
+Simonyan, K.; y Zisserman, A. 2015. Very Deep Convolu-
+tional Networks for Large-Scale Image Recognition. arXiv
+preprint arXiv:1409:1556 .
+Szegedy, C.; Vanhoucke, V .; Ioffe, S.; Shlens, J.; y Wojna,
+Z. 2016. Rethinking the Inception Architecture for Com-
+puter Vision. In 2016 IEEE Conference on Computer Vi-
+sion and Pattern Recognition, CVPR 2016, Las Vegas, NV ,
+USA, June 27-30, 2016 , 2818–2826. IEEE Computer Soci-
+ety. doi:10.1109/CVPR.2016.308. URL https://doi.org/10.
+1109/CVPR.2016.308.
+von Luxburg, U. 2007. A tutorial on spectral clustering.
+Statistics and computing 17(4): 395–416.
+Waskom, M.; Botvinnik, O.; O’Kane, D.; Hobson, P.; Os-
+tblom, J.; Lukauskas, S.; Gemperline, D. C.; Augspurger,
+T.; Halchenko, Y .; Cole, J. B.; Warmenhoven, J.; de Ruiter,
+J.; Pye, C.; Hoyer, S.; Vanderplas, J.; Villalba, S.; Kunter,
+G.; Quintero, E.; Bachant, P.; Martin, M.; Meyer, K.; Miles,
+A.; Ram, Y .; Brunner, T.; Yarkoni, T.; Williams, M. L.;
+Evans, C.; Fitzgerald, C.; Brian; y Qalieh, A. 2018.
+mwaskom/seaborn: v0.9.0. doi:10.5281/zenodo.1313201.
+Watanabe, C. 2019. Interpreting Layered Neural Networks
+via Hierarchical Modular Representation. In International
+Conference on Neural Information Processing , 376–388.
+Springer.Watanabe, C.; Hiramatsu, K.; y Kashino, K. 2018. Mod-
+ular representation of layered neural networks. Neural Net-
+works 97: 62–73.
+Watanabe, C.; Hiramatsu, K.; y Kashino, K. 2019. Under-
+standing community structure in layered neural networks.
+Neurocomputing 367: 84–102.
+Xiao, H.; Rasul, K.; y V ollgraf, R. 2017. Fashion-MNIST:
+a novel image dataset for benchmarking machine learning
+algorithms. arXiv preprint arXiv:1708.07747 .
+You, J.; Leskovec, J.; He, K.; y Xie, S. 2020. Graph struc-
+ture of neural networks. arXiv preprint arXiv:2007.06559
+.
+Zhou, H.; Lan, J.; Liu, R.; y Yosinski, J. 2019. Decon-
+structing lottery tickets: Zeros, signs, and the supermask. In
+Advances in Neural Information Processing Systems , 3592–
+3602.
+Zhu, M.; y Gupta, S. 2017. To prune, or not to prune: ex-
+ploring the efﬁcacy of pruning for model compression. arXiv
+preprint arXiv:1710.01878 .
+A Material suplementario
+A.1 Interpretación probabilística del corte n
+Además de la definición formal dada en la sección 1, el corte n tiene una interpretación más intuitiva. Note que un argumento similar aparece
+en Meil ˘a y Shi (2001).
+Divida cada arista entre los vértices iyjen dos «extremos», uno unido ai y el otro unido a j, y asocie a
+cada extremo el peso de toda la arista. Ahora bien: suponga que (X1;:::;X k) es una partición del grafo. Primero, elija un entero l entre 1
+y k de manera uniforme al azar. En segundo lugar, de entre todos los extremos unidos a los vértices de Xl, elija uno con probabilidad proporcional a
+su peso. Digamos que este procedimiento «tiene éxito» si la arista asociada con ese extremo conecta dos vértices dentro de Xl, y «falla» si
+la arista conecta un vértice dentro de Xl con un vértice fuera de Xl. La probabilidad de que el procedimiento falle es corte n (X1;:::;X k)=k.
+Por lo tanto, el corte n dividido por k es más o menos una medida de qué proporción del peso de las aristas provenientes de los vértices dentro de un
+elemento de partición cruza el límite de la partición.
+A.2 Detalles de entrenamiento
+Durante el entrenamiento, utilizamos el algoritmo Adam (Kingma y Ba 2014) con los hiperparámetros estándar de Keras: tasa de aprendizaje
+0:001,1= 0:9,2= 0:999, sin amsgrad. La función de pérdida fue entropía cruzada categórica, excepto para las redes entrenadas en
+regresión polinómica (véase el apéndice A.7, donde utilizamos el error cuadrático medio). Para la poda, nuestra escasez inicial es 0,5, nuestra
+escasez final es 0,9, la frecuencia de poda es de 10 pasos y utilizamos un programa de poda cúbico (véase Zhu y Gupta (2017)). La escasez inicial y
+la final se eligieron debido a su uso en el tutorial de optimización de modelos de TensorFlow.7 Se utilizó un tamaño de lote de 128 para
+los Perceptrones Multicapa (MLP) y las VGG, mientras que se utilizó un tamaño de lote de 64 para las CNN pequeñas. Para los MLP, el entrenamiento duró 20 épocas antes de
+la poda y 20 épocas de poda. Para las CNN pequeñas, fueron 10 épocas antes de la poda y 10 épocas de poda. Para las VGG
+entrenadas en CIFAR-10, fueron 200 épocas antes de la poda y 50 épocas de poda. Para las redes entrenadas en 77MNIST para probar
+la regularización de agrupabilidad, fueron 10 épocas antes de la poda y 10 épocas de poda. Las CNN pequeñas entrenadas en MNIST,
+Fashion-MNIST y los conjuntos de datos de pila tienen todos los núcleos convolucionales de 3 por 3, y la segunda y tercera capa oculta
+van seguidas de agrupación máxima («max pooling») con una ventana de 2 por 2. Para entrenar la VGG en CIFAR-10, las aumentaciones de datos utilizadas son rotaciones aleatorias
+entre 0 y 15 grados, desplazamientos aleatorios tanto vertical como horizontalmente de hasta el 10% de la longitud del lado, e inversión
+horizontal aleatoria. Utilizamos la implementación de TensorFlow de la API de Keras (Abadi et al. 2015; Chollet et al. 2015).
+A.3 Elección del número de conglomerados
+El número de conglomerados es un hiperparámetro del algoritmo de agrupamiento espectral. En el artículo informamos de los resultados obtenidos al utilizar
+12 conglomerados.
+Para probar la solidez de nuestros resultados frente a este hiperparámetro, volvimos a ejecutar los experimentos de agrupabilidad de los MLP en redes podadas
+entrenadas con y sin deserción («dropout»), utilizando 2, 4, 7 y 10 conglomerados. En cada condición, entrenamos 10 redes, las comparamos con una
+distribución de 320 mezclas aleatorias y contamos cuántas redes eran más agrupables que las 320 mezclas aleatorias. Para 4, 7 y
+10 conglomerados, los resultados coincidieron con lo que informamos en la sección 2: las redes eran relativamente agrupables y más agrupables
+(tanto absoluta como relativamente) cuando se entrenaban con deserción. Esto incluye patrones de significancia más sólidos y un corte n medio más bajo para
+los modelos entrenados con deserción frente a los sin deserción. Los resultados se muestran en las tablas A.1, A.2 y A.3 respectivamente.
+Conjunto de datos Deserción Cortes n Dist. cortes n Prop. p<1=320 Prec. ent. Prec. prub
+MNIST 2:0000:035 2:0420:017 7 =10 1 :00 0:984
+MNISTp1:8400:015 2:0390:019 10 =10 0 :967 0:979
+Fashion 1:8800:030 1:9920:018 10 =10 0 :983 0:893
+Fashionp1:7260:022 2:0130:017 10 =10 0 :863 0:869
+Tabla A.1: Resultados de agrupabilidad para perceptrones multicapa (MLP) podados con 4 cúmulos. N-cuts muestra la media y las desviaciones estándar de los n-cuts
+de las redes entrenadas. Dist. n-cuts muestra la media y la desviación estándar promedio de las distribuciones de barajados, siendo el promedio
+calculado entre las 10 redes entrenadas. Prop. p < 1=320muestra cuántas redes fueron más agrupables que los 320
+barajados. Las precisiones se promedian entre ejecuciones.
+Cuando ejecutamos los experimentos con 2 cúmulos, los resultados de significancia fueron muy diferentes, como se muestra en la tabla A.4. Ninguna red
+entrenada en MNIST o Fashion-MNIST fue estadísticamente significativa en cuanto a agrupabilidad. Por lo tanto, conjeturamos que nuestros resultados
+se generalizan a cualquier número de cúmulos que no sea demasiado pequeño (o comparable al número de neuronas).
+A.4 Datos de agrupabilidad
+En esta sección, ofrecemos tablas y gráficos que proporcionan más información sobre los datos presentados en el artículo.
+7URL: https://web.archive.org/web/20190817115045/https://www.tensorﬂow.org/model optimization/guide/pruning/pruning with keras
+Conjunto de datos Desactivación N-cuts Dist. n-cuts Prop. p<1=320 Prec. ent. Prec. pr.
+MNIST 4:5560:052 4:7100:026 10 =10 1 :00 0:984
+MNISTp4:2220:035 4:7120:023 10 =10 0 :967 0:979
+Fashion 4:3510:057 4:6130:029 10 =10 0 :983 0:893
+Fashionp4:0790:046 4:6630:029 10 =10 0 :863 0:869
+Tabla A.2: Resultados de agrupabilidad para perceptrones multicapa (MLP) podados con 7 cúmulos. Informado como en la tabla A.1.
+Conjunto de datos Desactivación N-cuts Dist. n-cuts Prop. p<1=320 Prec. ent. Prec. pr.
+MNIST 7:1370:042 7:3970:037 10 =10 1 :00 0:984
+MNISTp6:6880:035 7:4210:031 10 =10 0 :967 0:979
+Fashion 6:9750:117 7:2570:036 9 =10 0 :983 0:893
+Fashionp6:4600:041 7:3390:034 10 =10 0 :863 0:869
+Tabla A.3: Resultados de agrupabilidad para perceptrones multicapa (MLP) podados con 10 cúmulos. Informado como en la tabla A.1
+Primero, las figuras A.1, A.2 y A.3 muestran la distribución de n-cuts de perceptrones multicapa (MLP), redes convolucionales pequeñas (CNN) y redes VGG
+inicializadas aleatoriamente, respectivamente.
+También mostramos tablas con las estadísticas de los experimentos de agrupabilidad presentados en el artículo principal: las tablas A.5, A.6, A.7, A.8, A.9, A.10,
+A.11, A.12, A.13, A.14 y A.15. En estas, la columna «N-cut» muestra el n-cut medio de las redes, «Dist. n-cuts» muestra la
+media y la desviación estándar promedio de la distribución de n-cuts de las redes barajadas, donde el promedio se calcula entre diferentes
+redes entrenadas (las cuales inducen diferentes distribuciones de redes barajadas), y las precisiones de entrenamiento y prueba también se promedian
+entre ejecuciones. En la tabla A.11, dado que solo tenemos una de cada red, no se realiza ningún promedio. «Prop. p <0:02» muestra cuántas
+redes son más agrupables que los 50 barajados.
+La figura A.4 grafica la agrupabilidad de redes convolucionales pequeñas sin podar entrenadas con y sin desactivación (dropout). Esto sirve para acercarse a una
+región de la figura 6, que también grafica redes regularizadas con L1 y L2, donde resulta difícil distinguir los detalles de las redes
+entrenadas sin regularización ni desactivación.
+Por último, la figura A.5 muestra un gráfico de dispersión de la agrupabilidad de perceptrones multicapa pequeños entrenados con y sin regularización
+de agrupabilidad.
+A.5 Experimentos con conjuntos de datos aleatorios
+Existen dos posibles explicaciones independientes del conjunto de datos sobre por qué la agrupabilidad aumentaría durante el entrenamiento. La primera es que
+aumenta de forma natural como un subproducto de la aplicación de actualizaciones de gradiente. La segunda es que, para clasificar con precisión las entradas,
+las redes adoptan una estructura relativamente agrupable. Para distinguir entre estas dos explicaciones, llevamos a cabo tres experimentos en un
+conjunto de datos de 2828 imágenes con valores de píxeles uniformemente aleatorios i.i.d., asociados con etiquetas aleatorias entre 0 y 9.
+En el experimento con conjuntos de datos aleatorios no aprendibles, entrenamos un perceptrón multicapa con 60 000 imágenes aleatorias utilizando hiperparámetros predeterminados,
+10 ejecuciones con desactivación y 10 ejecuciones sin ella. Dado que las redes no pueden memorizar las etiquetas, esto pone a prueba los efectos del
+descenso de gradiente estocástico (SGD) controlando la precisión. Comparamos los n-cuts de las redes sin podar con la distribución de redes inicializadas
+aleatoriamente para comprobar si el SGD sin poda aumenta la agrupabilidad. También comparamos los n-cuts de las redes podadas
+con la distribución de n-cuts de los barajados de dichas redes, para comprobar si el SGD aumenta la agrupabilidad en presencia de
+poda más de lo que cabría predecir basándose puramente en el aumento de la escasez.
+En el experimento con conjuntos de datos aleatorios de kiloephocs, modificamos el experimento de conjuntos de datos aleatorios no aprendibles para eliminar la poda
+y entrenamos durante 1000 épocas en lugar de 20, para comprobar si la agrupabilidad simplemente tarda más en surgir del entrenamiento cuando el conjunto de datos
+es aleatorio. Nótese que incluso en este caso, la red es incapaz de clasificar el conjunto de entrenamiento mejor que al azar.
+En el experimento de memorización, modificamos el conjunto de datos aleatorio y el método de entrenamiento para que sean más fáciles de aprender. Para lograrlo,
+reducimos el número de ejemplos de entrenamiento a 3000, entrenamos sin poda durante 100 épocas y luego con poda durante otras 100
+Conjunto de datos Desactivación N-cuts Dist. n-cuts Prop. p<1=320 Prec. ent. Prec. pr.
+MNIST 0:3330:003 0:3300:003 0 =10 1 :00 0:984
+MNISTp0:3320:002 0:3230:003 0 =10 0 :967 0:979
+Fashion 0:3190:003 0:3130:003 0 =10 0 :983 0:893
+Fashionp0:3120:003 0:3120:003 0 =10 0 :863 0:869
+Tabla A.4: Resultados de agrupabilidad para perceptrones multicapa (MLP) podados con 2 cúmulos. Informado como en la tabla A.1.
+Figura A.1: N-cuts de 100 perceptrones multicapa (MLP) inicializados aleatoriamente. El eje vertical muestra la densidad de probabilidad. El gráfico se generó utilizando la
+función distplot de seaborn 0.9.0 (Waskom et al. 2018) con kde establecido en True .
+Figura A.2: N-cuts de 100 redes convolucionales pequeñas (CNN) inicializadas aleatoriamente. El eje vertical muestra la densidad de probabilidad. El gráfico se generó utilizando
+la función distplot de seaborn 0.9.0 (Waskom et al. 2018) con kde establecido en True .
+Figura A.3: N-cuts de 100 redes VGG inicializadas aleatoriamente. El eje vertical muestra la densidad de probabilidad. El gráfico se generó utilizando la
+función distplot de seaborn 0.9.0 (Waskom et al. 2018) con kde establecido en True .
+Método reg. ¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Prec. ent. Prec. pr.
+Ninguno  10:024 10:1650:035 5 =5 0 :997 0:980
+Desactivación  9:97 10:300:11 5 =5 0 :973 0:980
+L1 9:06 6:500:14 0 =5 0 :991 0:979
+L2 9:639 9:3870:066 1 =5 0 :992 0:980
+Ningunop8:880 9:1830:031 5 =5 1 :000 0:984
+Desactivaciónp8:350 9:2470:039 5 =5 0 :967 0:979
+L1p10:063 2:720:33 0 =5 0 :997 0:981
+L2p8:335 8:5990:081 3 =5 0 :998 0:982
+Tabla A.5: Agrupabilidad de los perceptrones multicapa (MLP) entrenados en MNIST. Véase el inicio del apéndice A.4 para más detalles.
+Método reg. ¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Prec. ent. Prec. pr.
+Ninguno  9:884 10:0800:037 5 =5 0 :939 0:891
+Desactivación  9:698 10:0520:034 5 =5 0 :862 0:872
+L1 8:41 7:210:10 0 =5 0 :907 0:880
+L2 9:468 9:1850:068 0 =5 0 :913 0:879
+Ningunop8:687 9:0320:035 5 =5 0 :983 0:894
+Desactivaciónp8:110 9:1310:041 5 =5 0 :864 0:867
+L1p9:94 4:590:23 0 =5 0 :933 0:887
+L2p8:524 8:7460:077 3 =5 0 :951 0:892
+Tabla A.6: Agrupabilidad de los perceptrones multicapa (MLP) entrenados en Fashion-MNIST. Véase el inicio del apéndice A.4 para más detalles.
+Conjunto de datos Mismo o dif. ¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Prec. ent. Prec. pr.
+MNIST mismo  10:041 10:1040:027 2 =5 0 :999 0:993
+MNIST dif.  9:874 10:3120:091 5 =5 0 :989 0:926
+MNIST mismop8:923 9:0360:035 3 =5 1 :000 0:995
+MNIST dif.p8:460 9:1810:033 5 =5 1 :000 0:940
+Fashion mismo  9:782 9:9190:032 4 =5 0 :972 0:940
+Fashion dif.  9:881 10:2460:021 5 =5 0 :849 0:716
+Fashion mismop8:447 8:8000:038 4 =5 0 :997 0:947
+Fashion dif.p8:637 9:0460:028 5 =5 0 :899 0:724
+Tabla A.7: Agrupabilidad de los perceptrones multicapa (MLP) entrenados en conjuntos de datos de «mitades». Véase el inicio del apéndice A.4 para más detalles.
+Método reg. ¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Prec. ent. Prec. pr.
+Ninguno  10:687 10:6730:018 0 =5 0 :998 0:992
+Desactivación  10:688 10:6980:016 0 =5 0 :990 0:994
+L1 10:31 5:300:18 0 =5 0 :993 0:991
+L2 8:050 10:2520:032 5 =5 0 :996 0:991
+Ningunop10:462 10:0340:039 0 =5 1 :000 0:993
+Desactivaciónp10:267 10:0730:039 0 =5 0 :974 0:993
+L1p9:31 3:050:28 0 =5 0 :995 0:991
+L2p10:754 9:7640:059 0 =5 0 :999 0:992
+Tabla A.8: Agrupabilidad de redes convolucionales pequeñas (CNN) entrenadas en MNIST. Véase el inicio del apéndice A.4 para más detalles.
+Mét. reg. ¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Prec. ent. Prec. de pr.
+Ninguno  10:643 10:6710:018 1 =5 0 :982 0:922
+Dropout  10:615 10:6460:019 2 =5 0 :922 0:925
+L1 9:98 7:490:11 0 =5 0 :939 0:913
+L2 9:303 10:5780:023 5 =5 0 :972 0:923
+Ningunop10:377 10:0600:041 0 =5 0 :995 0:922
+Dropoutp9:974 9:9510:042 0 =5 0 :863 0:905
+L1p10:28 8:620:13 0 =5 0 :954 0:919
+L2p10:445 9:9760:043 0 =5 0 :994 0:923
+Tabla A.9: Agrupabilidad de CNN pequeñas entrenadas en Fashion-MNIST. Véase el inicio del apéndice A.4 para obtener más detalles.
+Figura A.4: Agrupabilidad de CNN pequeñas entrenadas sin poda, con y sin dropout (un subconjunto de la figura 6).
+Mét. reg. ¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Prec. ent. Prec. de pr.
+Ninguno  8:189 3:8190:235 0 =5 0 :958 0:882
+Dropout  8:844 8:2830:117 0 =5 0 :904 0:896
+L1  5:294 2:0740:036 0 =5 0 :912 0:871
+L2  8:548 2:1040:194 0 =5 0 :958 0:899
+Dropout & L2 8:355 8:2460:101 1 =5 0 :900 0:898
+Controlp8:133 3:6030:213 0 =5 0 :974 0:909
+Dropoutp6:341 7:9770:206 5 =5 0 :905 0:905
+L1p4:701 0:7410:052 0 =5 0 :930 0:881
+L2p8:701 1:7300:223 0 =5 0 :974 0:908
+Dropout & L2p6:135 7:9940:184 4 =5 0 :905 0:902
+Tabla A.10: Agrupabilidad de VGG entrenadas en CIFAR-10. Véase el inicio del apéndice A.4 para obtener más detalles.
+Red N-cut Dist. n-cuts Valor p Prec. top-1
+VGG-16 7:800 8:2130:019 0:01 0:708
+VGG-19 7:330 7:6550:043 0:01 0:709
+ResNet-18 7:90 8:510:28 0:01 0:682
+ResNet-34 6:318 6:3750:001 0:01 0:722
+ResNet-50 4:125 4:1850:001 0:01 0:748
+Inception-V3 2:906 2:9380:007 0:02 0:776
+Tabla A.11: Estadísticas de agrupabilidad de redes entrenadas en ImageNet. Las precisiones top-1 se obtienen de https://github.com/
+qubvel/classiﬁcation models.
+Conjunto Igual o dif. ¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Prec. ent. Prec. de pr.
+MNIST igual  10:702 10:6790:017 0 =5 0 :999 0:998
+MNIST dif.  10:548 10:5830:021 1 =5 0 :979 0:914
+MNIST igualp10:347 9:9690:040 0 =5 1 :000 0:999
+MNIST dif.p10:225 10:0190:039 0 =5 0 :978 0:902
+Fashion igual  10:701 10:7030:017 0 =5 0 :992 0:958
+Fashion dif.  10:524 10:5670:020 3 =5 0 :860 0:703
+Fashion igualp10:328 10:1090:039 0 =5 1 :000 0:966
+Fashion dif.p9:953 9:9900:044 0 =5 0 :818 0:683
+Tabla A.12: Agrupabilidad de CNN pequeñas entrenadas en conjuntos apilados. Véase el inicio del apéndice A.4 para obtener más detalles.
+Figura A.5: Agrupabilidad de perceptrones multicapa (MLP) pequeños entrenados con y sin el regularizador de agrupabilidad. Los puntos se etiquetan con su
+valor p unilateral.
+Conjunto ¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Prec. ent. Prec. de pr.
+MNIST 8:718 10:0650:031 5 =5 0 :996 0:979
+MNISTp5:750 9:2000:038 5 =5 1 :000 0:983
+Fashion 8:746 10:0220:038 5 =5 0 :938 0:892
+Fashionp6:265 9:0650:035 5 =5 0 :980 0:893
+Tabla A.13: Agrupabilidad de MLP inicializados de forma agrupable. Véase el inicio del apéndice A.4 para obtener más detalles.
+Conjunto ¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Prec. ent. Prec. de pr.
+MNIST 10:528 10:6580:018 5 =5 0 :998 0:991
+MNISTp10:148 10:0010:039 0 =5 1 :000 0:993
+Fashion 10:574 10:6620:018 5 =5 0 :982 0:921
+Fashionp10:357 10:0340:040 0 =5 0 :995 0:923
+Tabla A.14: Agrupabilidad de CNN pequeñas inicializadas de forma agrupable. Véase el inicio del apéndice A.4 para obtener más detalles.
+épocas, y se evita barajar el conjunto de datos entre épocas. Como resultado, la red suele ser capaz de memorizar el conjunto de datos,
+lo que nos permite observar si el descenso de gradiente estocástico (SGD), la poda y el aprendizaje pueden aumentar la agrupabilidad en un conjunto de datos arbitrario.
+Como se muestra en la tabla A.16, el experimento con un conjunto de datos aleatorio no aprendible no muestra ningún incremento en la agrupabilidad antes de la poda
+en relación con la distribución inicial mostrada en la figura A.1, lo que sugiere que no es resultado únicamente del optimizador. Observamos un incremento
+en la agrupabilidad tras la poda, pero sin agrupabilidad relativa, y la agrupabilidad absoluta se encuentra por debajo de la de los MLP entrenados en MNIST
+o Fashion-MNIST sin regularización o con dropout, tal como se muestra en la figura 3.
+Los resultados del experimento con el conjunto de datos aleatorio de mil épocas se muestran en la tabla A.17. Las medias y desviaciones estándar
+sugieren que incluso un periodo prolongado de entrenamiento no provocó ningún aumento en la agrupabilidad en relación con la distribución mostrada en la figura A.1,
+mientras que las redes podadas no fueron relativamente agrupables ni tan agrupables como las entrenadas en MNIST o Fashion-MNIST representadas
+en la figura 2.
+Los resultados del experimento de memorización, mostrados en la tabla A.18, son diferentes para las redes entrenadas con y sin
+dropout. Algunas redes entrenadas con dropout memorizaron el conjunto de datos y parecen ser relativamente agrupables. Las entrenadas
+sin dropout memorizaron todas el conjunto de datos y fueron todas relativamente agrupables. De hecho, su grado de agrupabilidad es similar al
+de aquellas entrenadas en Fashion-MNIST o MNIST sin dropout. Antes del inicio de la poda, los n-cuts de las redes
+entrenadas sin dropout fueron consistentemente inferiores a los de las redes inicializadas aleatoriamente, como se muestra en la figura A.1, y los
+n-cuts de las entrenadas con dropout se situaron en el extremo inferior de la distribución inicializada aleatoriamente.
+En general, estos resultados sugieren que el proceso de entrenamiento fomenta la modularidad como subproducto del aprendizaje o la memorización, y
+no de forma automática. Además, observamos que el dropout no logra fomentar la agrupabilidad cuando inhibe la memorización.
+A.6 Barajados que preservan la topología
+Dado que el SGD por sí solo no parece aumentar la agrupabilidad, podría suponerse que el incremento en la agrupabilidad en relación con las
+redes aleatorias se debe a que la poda produce una topología agrupable, y que los valores de los pesos distintos de cero son
+poco importantes. Para comprobar esto, comparamos cada red entrenada con una nueva distribución: en lugar de barajar aleatoriamente todos los elementos de
+cada matriz de pesos, solo barajamos los elementos distintos de cero, preservando así la topología de la red.
+La figura A.6 muestra los n-cuts de algunas redes representativas en comparación con la distribución de n-cuts de todas las redes barajadas,
+y también con la distribución de n-cuts de los barajados que preservan la topología. Observamos tres cosas: primero, que en todos los casos nuestras redes
+son más agrupables de lo que cabría esperar dada su topología; segundo, que los barajados que preservan la topología son más
+agrupables que otros barajados, lo que sugiere que el proceso de poda elimina los pesos adecuados para fomentar la agrupabilidad;
+y tercero, que con el dropout, la distribución de los barajados que preservan la topología tiene n-cuts mucho más bajos que la distribución de todos
+los barajados.
+¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Prec. ent. Prec. de pr.
+ 8:213 3:9050:219 0 =5 0 :957 0:898p8:212 3:5820:229 0 =5 0 :974 0:902
+Tabla A.15: Agrupabilidad de VGG inicializadas de forma agrupable y entrenadas en CIFAR-10. Véase el inicio del apéndice A.4 para obtener más detalles.
+Dropout N-cuts sin p. N-cuts Dist. n-cuts Prop. p<0:02 Prec. ent.
+ 10:2890:035 9:3360:026 9:3260:046 0 =10 0 :101p10:2660:041 9:3120:040 9:3160:042 0 =10 0 :102
+Tabla A.16: Resultados del experimento con el conjunto de datos aleatorio no aprendible. Presentación de informes como en las tablas del apéndice A.4. “N-cuts sin p.” es abreviatura
+de redes no podadas. Las precisiones y las distribuciones de n-cuts corresponden a las redes podadas.
+Dropout N-cuts sin p. N-cuts Dist. n-cuts Prop. p<0:02 Prec. ent.
+ 10:2670:044 9:3320:022 9:3310:050 0 =10 0 :101p10:2740:031 9:2990:045 9:3050:045 0 =10 0 :101
+Tabla A.17: Resultados del experimento con el conjunto de datos aleatorio de mil épocas. Presentación de informes como en la tabla A.16.
+Dropout N-cuts sin p. N-cuts Dist. n-cuts Prop. p<0:02 Prec. ent.
+ 10:0930:025 8:7460:029 9:1540:035 10 =10 1 :000p10:2210:061 8:820:15 8:9840:042 6 =10 0 :213
+Tabla A.18: Resultados del experimento de memorización. Presentación de informes como en la tabla A.16.
+Figura A.6: N-cuts de redes podadas entrenadas en MNIST y Fashion-MNIST con y sin dropout, en comparación con la
+distribución de n-cuts de redes generadas al barajar todos los elementos de cada matriz de pesos (se muestra en azul, etiquetada como ‘layer’),
+así como la distribución de n-cuts de redes generadas al barajar únicamente los elementos distintos de cero de cada matriz de pesos para
+preservar la topología de la red (se muestra en naranja, etiquetada como ‘layer-nonzero’). Los n-cuts obtenidos se muestran como líneas verticales negras.
+Producido por la función distplot de seaborn 0.9.0 (Waskom et al. 2018) con los argumentos predeterminados.
+Figura A.7: Capacidad de agrupamiento de los MLP entrenados en regresión polinómica. Los puntos están etiquetados con su valor p unilateral.
+Método de reg. ¿Poda? N-cut Dist. n-cuts Prop. p<0:02 Pérdida de entrenamiento Pérdida de prueba
+Ninguno  9:808 10:1870:013 5 =5 0 :078 0:046
+Ninguno p 8:009 9:3010:032 5 =5 0 :025 0:024
+L1 9:210 9:2780:031 3 =5 0 :350 0:319
+L1 p 6:665 8:4680:059 5 =5 0 :211 0:192
+L2 8:115 9:8670:012 5 =5 0 :175 0:140
+L2 p 8:438 9:8000:067 5 =5 0 :101 0:078
+Tabla A.19: Capacidad de agrupamiento de los MLP entrenados en regresión polinómica. Véase el inicio del apéndice A.4 para más detalles. Pérdidas promediadas
+en 5 ejecuciones.
+A.7 Regresión polinómica
+También entrenamos un MLP en un tipo de tarea de regresión polinómica. Las entradas a la red son dos números, x e y, cada uno
+distribuido de forma independiente y normal con media 0 y varianza 1. Cada entrada está asociada con una etiqueta de 512 dimensiones. Cada
+dimensión de la etiqueta está asociada con uno de los 512 polinomios en x e y con coeficientes en {0,1} y exponentes en {0,1,2}.
+Para una entrada dada, cada dimensión de la etiqueta tiene el valor del polinomio correspondiente evaluado en esa entrada. La
+red, con 4 capas ocultas de 256 neuronas cada una y 512 salidas, se entrena para minimizar el error cuadrático medio entre sus
+salidas y la etiqueta. Las pérdidas de prueba oscilan entre 0,005 y 0,16 sin regularización (siendo la mayoría de las pérdidas aproximadamente
+0,01), 0,3 cuando se utiliza regularización L1, y entre 0,07 y 0,3 cuando se utiliza regularización L2. El abandono (dropout) pareció perjudicar
+el rendimiento y, por lo tanto, no se utilizó.
+Dado que los monomios como x2y2 pueden calcularse a partir de los monomios x2 e y2, y dado que cada uno de los 8 monomios
+no constantes válidos aparece en 256 de los polinomios, cabría esperar que la red adoptara una estructura agrupable, calculando
+diferentes monomios de forma algo independiente y combinando sus resultados en la salida.
+Los resultados se muestran en la figura A.7 y la tabla A.19. Observamos que las redes entrenadas en esta tarea son consistentemente relativamente
+agrupables, y que la poda mejora la capacidad de agrupamiento como es habitual.
+A.8 Resultados del conjunto de datos de mezcla
+Inicialmente planteamos la hipótesis de que la modularidad es el resultado de que diferentes regiones de la red procesan diferentes tipos de entrada.
+Para probar esto, desarrollamos conjuntos de datos de mezcla compuestos por dos conjuntos de datos originales. Estos conjuntos de datos son del tipo 'separado',
+Conjunto de datos N-cuts Media de precisión de entrenamiento Media de precisión de prueba
+MNIST 8:8800:049 1 :000 0 :984
+LINES 7:3610:096 1 :000 1 :000
+LINES-MNIST 7:9550:096 1 :000 0 :991
+LINES-MNIST-SEP 8:260:19 1 :000 0 :994
+Tabla A.20: N-cuts y precisiones para redes entrenadas sin abandono (dropout). LINES-MNIST se refiere al conjunto de datos donde cada clase
+tiene datos tanto de LINES como de MNIST, mientras que LINES-MNIST-SEP se refiere al conjunto de datos donde las clases 0-4 tienen ejemplos de
+LINES y las clases 5-9 tienen ejemplos de MNIST. Cada fila presenta estadísticas para 5 redes. La columna "N-cuts" muestra
+la media y la desviación estándar sobre 5 redes.
+Conjunto de datos N-cuts Media de precisión de entrenamiento Media de precisión de prueba
+MNIST 8:3500:046 0 :967 0 :979
+LINES 6:850:16 0 :912 0 :296
+LINES-MNIST 6:9330:094 0 :873 0 :637
+LINES-MNIST-SEP 7:7790:072 0 :984 0 :894
+Tabla A.21: N-cuts y precisiones para redes entrenadas con abandono (dropout). Notación como en la tabla A.20.
+donde un conjunto de datos original solo tiene incluidas las clases 0 a 4 y el otro tiene incluidas las clases 5 a 9; o del tipo
+'superpuesto', donde ambos conjuntos de datos originales aportan ejemplos de todas las clases. Los conjuntos de datos que mezclamos son MNIST y
+LINES, que consiste en imágenes de 28 28 de líneas verticales blancas sobre un fondo negro, etiquetadas con el número de líneas
+verticales.
+Si la modularidad fuera el resultado de que diferentes regiones de la red se especializan en procesar diferentes tipos de información, esperaríamos
+que las redes entrenadas en conjuntos de datos de mezcla tuvieran n-cuts más bajos que las entrenadas en cualquiera de los conjuntos de datos constituyentes.
+Esto no es lo que observamos.
+La tabla A.20 muestra los n-cuts y las precisiones para las redes entrenadas con poda pero sin abandono (dropout), mientras que la tabla A.21 muestra lo
+mismo para las redes entrenadas con poda y abandono (dropout). Las redes entrenadas en mezclas entre LINES y MNIST tienen n-cuts
+intermedios entre los entrenados en LINES y los entrenados en MNIST. Dicho esto, la naturaleza artificial del conjunto de datos LINES,
+así como la baja precisión de prueba de las redes entrenadas con abandono (dropout) en LINES (lo que aparentemente implica que el abandono en este
+caso aumentó el grado de sobreajuste), ponen en duda la generalizabilidad de estos resultados.
+A.9 Derivación del regularizador de capacidad de agrupamiento
+En esta sección, mostramos cómo calcular el gradiente del k-ésimo autovalor, k, de Lnorm con respecto a cada matriz de pesos
+Ws. Primero, recordamos que podemos considerar de forma equivalente ese autovalor como el k-ésimo autovalor de Lsym, y que el gradiente
+de k con respecto a Lsym es el producto exterior del autovector correspondiente uk consigo mismo, ukuk>
+k. Por lo tanto, solo necesitamos
+calcular el gradiente de Lsym con respecto a cada matriz de pesos Ws. Entonces tendremos
+@k
+@Wsn;m=X
+ij(uk)i(uk)j@(Lsym)i;j
+@Wsn;m:
+Dado que Lsym=I D 1=2AD 1=2,(Lsym)i;j=i;j d 1=2
+id 1=2
+jAi;j, donde i;j es la función que es 1 si i=j y 0
+en caso contrario. Además, por simetría, escribimos di= (1=2)(P
+kAi;k+P
+lAl;i). Esto da las derivadas parciales
+@di
+@Ai;i= 1
+@di
+@Ai;j=1
+2
+@di
+@Ak;i=1
+2;
+donde j;k6=i.
+De aquí en adelante, no necesitamos considerar las derivadas con respecto a (Lsym)i;i o Ai;i, ya que (Lsym)i;i=Ai;i= 0 siempre por
+Algoritmo 2 Normalización para la regularización de la capacidad de agrupamiento de MLP
+entrada: Matrices de pesos W1;:::;W m, vectores de sesgo b1;:::;b m
+para las capas ocultas i desde 1 hasta m 1 hacer
+para todas las neuronas n en la capa hacer
+formar v concatenando la n-ésima columna de Wi (es decir, los pesos que alimentan a la neurona n) y la n-ésima entrada de bi
+establecer x:=qP
+jv2
+j
+si x6= 0 entonces
+multiplicar la n-ésima columna de Wi por p
+2=x
+multiplicar la n-ésima entrada de bi por p
+2=x
+fin si
+multiplicar la n-ésima fila de Wi+1 por x=p
+2
+fin para
+fin para
+retorno: Nuevas matrices de pesos W1;:::;W m y vectores de sesgo b1;:::;b m
+definición, porque los nodos no tienen aristas hacia sí mismos. Ahora podemos calcular las derivadas de Lsym con respecto a A:
+@(Lsym)i;j
+@Ai;j= d 1=2
+id 1=2
+j +1
+4Ai;j
+d 3=2
+id 1=2
+j +d 1=2
+id 3=2
+j
+@(Lsym)i;j
+@Ai;l=1
+4Ai;jd 3=2
+id 1=2
+j
+@(Lsym)i;j
+@Ak;j=1
+4Ai;jd 1=2
+id 3=2
+j
+@(Lsym)i;j
+@Ak;l= 0;
+donde i6=k y j6=l.
+A continuación, sea e(n;s) el índice de la neurona n de la capa s, y sean las matrices de pesos W1 hasta WS. Entonces se cumple que
+@Ae(n;s);e(m;s+1)
+@Wsn;m=@Ae(m;s+1);e(n;s)
+@Wsn;m=sgn(Ws
+n;m);
+y @Ai;j=@Ws
+n;m= 0 para todos los demás i y j, por la definición de cómo se construye A a partir de las matrices de pesos, donde sgn (x)
+es el signo de x: 1 si x>0,  1 si x<0, y 0 si x= 0.
+Por lo tanto, combinando todas las ecuaciones anteriores, tenemos:
+@(Lsym)i;j
+@Wsn;m=sgn(Ws
+n;m)@(Lsym)i;j
+@Ae(n;s);e(m;s+1)+@(Lsym)i;j
+@Ae(m;s+1);e(n;s)
+=sgn(Ws
+n;m)
+i;e(n;s)1
+4Ai;jd 3=2
+id 1=2
+j +j;e(m;s+1)1
+4Ai;jd 1=2
+id 3=2
+j i;e(n;s)j;e(m;s+1)d 1=2
+id 1=2
+j
++i;e(m;s+1)1
+4Ai;jd 3=2
+id 1=2
+j +j;e(n;s)1
+4Ai;jd 1=2
+id 3=2
+j i;e(m;s+1)j;e(n;s)d 1=2
+id 1=2
+j
+:
+Esto concluye nuestra derivación.
+A.10 Normalización para la regularización de la capacidad de agrupamiento
+En una red con funciones de activación ReLU, es posible escalar las entradas de una neurona oculta por una constante positiva c mientras
+se escalan las salidas por 1=c sin cambiar la función que calcula la red. Dado que tener más pesos cercanos a cero hace
+que sea más fácil para los algoritmos de agrupamiento cortar aristas de bajo peso mientras se preservan las aristas de alto peso, regularizar para la capacidad de agrupamiento
+inducirá estas transformaciones. Sin embargo, no hacen que la red sea más modular en ningún sentido real, que es nuestro
+objetivo.
+Por lo tanto, al aplicar este regularizador, aplicamos manualmente esta transformación después de cada paso de gradiente para imponer la
+invariante de que la norma de los pesos de entrada a cada neurona oculta debe ser p
+2, elegida para mantener los beneficios de la inicialización de He
+(He et al. 2016b; Kumar 2017). Esto se detalla en el algoritmo 2.

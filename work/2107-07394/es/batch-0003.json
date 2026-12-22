@@ -1,0 +1,488 @@
+{
+ "book": "2107-07394",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 3,
+ "units": [
+  {
+   "id": "c000u0194",
+   "text": "it optimizes a well-deﬁned exploration metric under some assumptions. In our case, we will show"
+  },
+  {
+   "id": "c000u0195",
+   "text": "that our two-player game maximizes coverage of the underlying state space of a stochastic BMDP."
+  },
+  {
+   "id": "c000u0196",
+   "text": "To achieve these goals, we design an adversarial game that pits two policies against each other in a"
+  },
+  {
+   "id": "c000u0197",
+   "text": "competition over the amount of surprise encountered through exploration. Speciﬁcally, we learn an"
+  },
+  {
+   "id": "c000u0198",
+   "text": "Explore policy, \u0019E, and a Control policy, \u0019C. The goal of the Control policy is to minimize its own"
+  },
+  {
+   "id": "c000u0199",
+   "text": "surprise, or observation entropy, using a learned density model p\u0012(o). The Explore policy’s goal is to"
+  },
+  {
+   "id": "c000u0200",
+   "text": "maximize the surprise that the Control policy experiences. The policies take turns taking actions for"
+  },
+  {
+   "id": "c000u0201",
+   "text": "the agent, switching back and forth throughout the episode. To simplify notation, assume the policy"
+  },
+  {
+   "id": "c000u0202",
+   "text": "taking actions switches every ksteps, such that for the ﬁrst ksteps,at\u0018\u0019E(atjot)(the Explore"
+  },
+  {
+   "id": "c000u0203",
+   "text": "policy acts), then for timesteps k\u00002k,at\u0018\u0019C(atjot)(the Control policy acts). The policies"
+  },
+  {
+   "id": "c000u0204",
+   "text": "continue switching until the end of the episode. Each policy is given ksteps to act to enable it to"
+  },
+  {
+   "id": "c000u0205",
+   "text": "reach states that will be challenging for the other policy to recover from, thus facilitating learning"
+  },
+  {
+   "id": "c000u0206",
+   "text": "more complex and long-term exploration and control behaviors (see Figure 8)."
+  },
+  {
+   "id": "c000u0207",
+   "text": "Surprise is computed using a learned density model that estimates the agent’s likelihood of expe-"
+  },
+  {
+   "id": "c000u0208",
+   "text": "riencing observation o,p\u0012(o). Following Berseth et al. (2021), p\u0012(o)is re-initialized each episode"
+  },
+  {
+   "id": "c000u0209",
+   "text": "and trained using maximum likelihood estimation (MLE) to ﬁt the observations of the agent within"
+  },
+  {
+   "id": "c000u0210",
+   "text": "a single episode, which are stored in a buffer \f. The density model is either represented using a"
+  },
+  {
+   "id": "c000u0211",
+   "text": "multivariate Gaussian distribution ﬁt to the pixels within o(as in Berseth et al. (2021)), or using"
+  },
+  {
+   "id": "c000u0212",
+   "text": "independent categorical distributions for each pixel. For more details see Appendix C."
+  },
+  {
+   "id": "c000u0213",
+   "text": "Because the Control policy is surprise-minimizing, its reward is rC"
+  },
+  {
+   "id": "c000u0214",
+   "text": "t= logp\u0012(ot), which resembles"
+  },
+  {
+   "id": "c000u0215",
+   "text": "SMiRL (Berseth et al., 2021), except using the observation in place of the state. The goal of the"
+  },
+  {
+   "id": "c000u0216",
+   "text": "Explore policy is to maximize the observation surprise during the Control agent’s turn . This creates"
+  },
+  {
+   "id": "c000u0217",
+   "text": "an adversarial game, in which the Explore policy attempts to ﬁnd surprising situations with which"
+  },
+  {
+   "id": "c000u0218",
+   "text": "to expose the Control policy, and the Control policy’s objective is to recover from them. Therefore,"
+  },
+  {
+   "id": "c000u0219",
+   "text": "the Explore policy’s reward is based on the surprise for the observations of the Control policy."
+  },
+  {
+   "id": "c000u0220",
+   "text": "Assume that the Control policy’s turn begins at timestep tC, and it receives a total reward of Ri=PtC+k"
+  },
+  {
+   "id": "c000u0221",
+   "text": "t=tC"
+  },
+  {
+   "id": "c000u0222",
+   "text": "klogp\u0012(ot)for that turn. Then, the Explore policy’s reward is \u0000Ri, and is applied to the"
+  },
+  {
+   "id": "c000u0223",
+   "text": "last timestep of the Explore policy’s turn (i.e. timestep tC\u00001). Thus, Adversarial Surprise deﬁnes"
+  },
+  {
+   "id": "c000u0224",
+   "text": "the following adversarial game between the two policies:"
+  },
+  {
+   "id": "c000u0225",
+   "text": "max"
+  },
+  {
+   "id": "c000u0226",
+   "text": "\u0019Emin"
+  },
+  {
+   "id": "c000u0227",
+   "text": "\u0019C\u0000E2"
+  },
+  {
+   "id": "c000u0228",
+   "text": "4tC+kX"
+  },
+  {
+   "id": "c000u0229",
+   "text": "t=tClogp\u0012(ot)3"
+  },
+  {
+   "id": "c000u0230",
+   "text": "where the Explore policy can only effect p\u0012(ot)through the ﬁnal state that it produces at the end of"
+  },
+  {
+   "id": "c000u0231",
+   "text": "its turn, which is the initial state for the Control policy. Algorithm 1 (Appendix D) gives the full"
+  },
+  {
+   "id": "c000u0232",
+   "text": "training procedure."
+  },
+  {
+   "id": "c000u0233",
+   "text": "We can show that optimizing these rewards leads the two players to compete over the amount of"
+  },
+  {
+   "id": "c000u0234",
+   "text": "observation entropy, where the Explore policy’s objective is to maximize observation entropy:"
+  },
+  {
+   "id": "c000u0235",
+   "text": "JE=\u0000E2"
+  },
+  {
+   "id": "c000u0236",
+   "text": "4tC+kX"
+  },
+  {
+   "id": "c000u0237",
+   "text": "t=tClogp\u0012(ot)3"
+  },
+  {
+   "id": "c000u0238",
+   "text": "5\u0019H(d\u0019C(o)); (3)"
+  },
+  {
+   "id": "c000u0239",
+   "text": "And the Control policy’s goal is to minimize its observation entropy: \u0000H(d\u0019C(o)). We prove the"
+  },
+  {
+   "id": "c000u0240",
+   "text": "relationship between logp\u0012(o)and the observation entropy in Appendix A."
+  },
+  {
+   "id": "c000u0241",
+   "text": "Implementation details: We parameterize the policies for the Explore and Control policy using"
+  },
+  {
+   "id": "c000u0242",
+   "text": "deep neural networks (NN) with parameters \u001eEand\u001eC, respectively. The policy is based on a"
+  },
+  {
+   "id": "c000u0243",
+   "text": "convolutional NN, which takes in the last 4 observation frames. The networks are trained using"
+  },
+  {
+   "id": "c000u0244",
+   "text": "Proximal Policy Optimization (PPO) (Schulman et al., 2017); further details are given in Appendix"
+  },
+  {
+   "id": "c000u0245",
+   "text": "C. We have found it helpful to only compute the surprise reward using observations from the second"
+  },
+  {
+   "id": "c000u0246",
+   "text": "half of the Control policy’s turn. This gives the agent greater ability to take actions that may lead"
+  },
+  {
+   "id": "c000u0247",
+   "text": "to initial surprise, but reduce entropy over the long term. Finally, we allow the Explore and Control"
+  },
+  {
+   "id": "c000u0248",
+   "text": "policys to act for a different number of timesteps (that is, we have a separate kCandkE), enabling"
+  },
+  {
+   "id": "c000u0249",
+   "text": "us to tune the emphasis on exploration or control depending on the environment."
+  },
+  {
+   "id": "c000u0250",
+   "text": "4.1 A DVERSARIAL SURPRISE MAXIMIZES STATE COVERAGE IN BLOCK MDP S"
+  },
+  {
+   "id": "c000u0251",
+   "text": "We will show that AS covers the underlying state space of a Block MDP, under some assumptions"
+  },
+  {
+   "id": "c000u0252",
+   "text": "about the density of states with low observation entropy. Full proofs are in Appendix A."
+  },
+  {
+   "id": "c000u0253",
+   "text": "We are interested in maximizing the entropy of the marginal state distribution H(d\u0019(s)), using a"
+  },
+  {
+   "id": "c000u0254",
+   "text": "density model of the observation, p\u0012(o). To that end, we prove the following lemma in Appendix A:"
+  },
+  {
+   "id": "c000u0255",
+   "text": "Lemma 1. The cumulative surprise measured by the observation density model p\u0012(o)forms an up-"
+  },
+  {
+   "id": "c000u0256",
+   "text": "per bound of the observation marginal entropy H(d\u0019(o)), which becomes tight when the observation"
+  },
+  {
+   "id": "c000u0257",
+   "text": "density model ﬁts the observation marginal d\u0019(o):\u0000E\u0019P1"
+  },
+  {
+   "id": "c000u0258",
+   "text": "t=0logp\u0012(ot)\u0015H(d\u0019(o))."
+  },
+  {
+   "id": "c000u0259",
+   "text": "Lemma 2. Given the disjointness assumption of the BMDP stated in Section 3, we show a useful"
+  },
+  {
+   "id": "c000u0260",
+   "text": "relation between observation marginal entropy and state marginal entropy:"
+  },
+  {
+   "id": "c000u0261",
+   "text": "H(d\u0019(o)) =Ed\u0019(s)H(p(OjS=s)) +H(d\u0019(s)): (4)"
+  },
+  {
+   "id": "c000u0262",
+   "text": "See Appendix A for the proof. Equation 4 shows that maximizing entropy in the marginal obser-"
+  },
+  {
+   "id": "c000u0263",
+   "text": "vation distribution d\u0019(o)amounts to maximizing two terms: the emission entropy H(p(OjS)), and"
+  },
+  {
+   "id": "c000u0264",
+   "text": "the state marginal entropy H(d\u0019(s))."
+  },
+  {
+   "id": "c000u0265",
+   "text": "Denote by\u0016\u0003"
+  },
+  {
+   "id": "c000u0266",
+   "text": "RND the state stationary distribution of an RND agent trying to maximize the obser-"
+  },
+  {
+   "id": "c000u0267",
+   "text": "vation stationary distribution. It follows by lemma 2 that \u0016\u0003"
+  },
+  {
+   "id": "c000u0268",
+   "text": "RND is the solution to the entropy-"
+  },
+  {
+   "id": "c000u0269",
+   "text": "regularized LP"
+  },
+  {
+   "id": "c000u0270",
+   "text": "RND = arg max"
+  },
+  {
+   "id": "c000u0271",
+   "text": "\u0016h\u0016;hi+H(\u0016)"
+  },
+  {
+   "id": "c000u0272",
+   "text": "wherehis the vector indexed by Sgiving the emission entropy of all states. This program has a"
+  },
+  {
+   "id": "c000u0273",
+   "text": "closed form solution which is given by \u0016\u0003"
+  },
+  {
+   "id": "c000u0274",
+   "text": "RNDi=ehiP"
+  },
+  {
+   "id": "c000u0275",
+   "text": "jehj:Therefore, the distribution exponentially"
+  },
+  {
+   "id": "c000u0276",
+   "text": "favors states with high emission entropy. This explains why algorithms which maximize observation"
+  },
+  {
+   "id": "c000u0277",
+   "text": "entropy fail to explore environments with noisy TV states."
+  },
+  {
+   "id": "c000u0278",
+   "text": "In Adversarial Surprise, the Controller policy is actively trying to transform the observation distri-"
+  },
+  {
+   "id": "c000u0279",
+   "text": "bution given by the Explorer policy into a low entropic distribution after Tsteps. Therefore the"
+  },
+  {
+   "id": "c000u0280",
+   "text": "objective can be written as"
+  },
+  {
+   "id": "c000u0281",
+   "text": "min"
+  },
+  {
+   "id": "c000u0282",
+   "text": "Mmax"
+  },
+  {
+   "id": "c000u0283",
+   "text": "\u0016hM\u0016;hi+H(M\u0016)"
+  },
+  {
+   "id": "c000u0284",
+   "text": "whereMmust lie infPT"
+  },
+  {
+   "id": "c000u0285",
+   "text": "\u0019:\u0019is a stationary policy g:Therefore the Explorer policy is now con-"
+  },
+  {
+   "id": "c000u0286",
+   "text": "strained to ﬁnd a maximum in the image of M. We provide now a sufﬁcient condition on the"
+  },
+  {
+   "id": "c000u0287",
+   "text": "structure of the BMDP such that the Control policy can choose a matrix Mthat induces the Explore"
+  },
+  {
+   "id": "c000u0288",
+   "text": "policy to maximize the state entropy by maximizing the observation entropy after Tsteps."
+  },
+  {
+   "id": "c000u0289",
+   "text": "We ﬁrst deﬁne a (semiquasi)metric on the latent state space: ~d(s;s0) = minfk:9\u0019;P\u0019"
+  },
+  {
+   "id": "c000u0290",
+   "text": "k(s0js) = 1g,"
+  },
+  {
+   "id": "c000u0291",
+   "text": "where by convention P\u0019"
+  },
+  {
+   "id": "c000u0292",
+   "text": "0(sjs) = 1 for alls. In other words, ~d(s;s0) =kif there is a policy that"
+  },
+  {
+   "id": "c000u0293",
+   "text": "reachess0fromsinksteps with probability 1. We symmetrize this metric by deﬁning the following"
+  },
+  {
+   "id": "c000u0294",
+   "text": "semimetric: d(s;s0) = maxf~d(s;s0);~d(s0;s)g"
+  },
+  {
+   "id": "c000u0295",
+   "text": "Deﬁnition 1. We now give a formal deﬁnition of “dark rooms”. We say that a state sis adark room"
+  },
+  {
+   "id": "c000u0296",
+   "text": "if it has minimal emission entropy: H(p(OjS=s)) = mins2SH(p(OjS=s))."
+  },
+  {
+   "id": "c000u0297",
+   "text": "Assumption 1. We assume that for every state s, there is a dark room s0such thatd(s;s0) =T."
+  },
+  {
+   "id": "c000u0298",
+   "text": "That is, the set of dark rooms is a T-cover of the state space with respect to d, and from every state"
+  },
+  {
+   "id": "c000u0299",
+   "text": "there is a dark room can be reached in exactly Tsteps."
+  },
+  {
+   "id": "c000u0300",
+   "text": "We can now state our main result:"
+  },
+  {
+   "id": "c000u0301",
+   "text": "Theorem 1. Under the BMDP assumption and Assumption 1, the Markov chain induced by the"
+  },
+  {
+   "id": "c000u0302",
+   "text": "following AS game:"
+  },
+  {
+   "id": "c000u0303",
+   "text": "max"
+  },
+  {
+   "id": "c000u0304",
+   "text": "d\u0019E(s0)min"
+  },
+  {
+   "id": "c000u0305",
+   "text": "d\u0019C"
+  },
+  {
+   "id": "c000u0306",
+   "text": "1:T(sjs0)H(d\u0019C"
+  },
+  {
+   "id": "c000u0307",
+   "text": "T(o))"
+  },
+  {
+   "id": "c000u0308",
+   "text": "T-covers the latent state space, i.e., for all states s, there is a state s0such thatd\u0019(s0)&gt;0and"
+  },
+  {
+   "id": "c000u0309",
+   "text": "d(s;s0)\u0014T, whered\u0019is the state marginal distribution induced by the game between the Explore"
+  },
+  {
+   "id": "c000u0310",
+   "text": "(\u0019E) and Control ( \u0019C) policies."
+  },
+  {
+   "id": "c000u0311",
+   "text": "Proof. (sketch.) Assumption 1 guarantees that for any states that the Explore policy reaches, the"
+  },
+  {
+   "id": "c000u0312",
+   "text": "Control policy can ﬁnd a low-emission-entropy state within its turn ( Ttimesteps), so that H(p(Ojs))"
+  },
+  {
+   "id": "c000u0313",
+   "text": "is minimized. Thus, by Lemma 2, when the Control policy is factored out, the objective of the"
+  }
+ ]
+}

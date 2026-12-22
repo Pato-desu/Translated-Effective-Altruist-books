@@ -1,0 +1,484 @@
+{
+ "units": [
+  {
+   "id": "c000u0194",
+   "text": "optimiza una métrica de exploración bien definida bajo ciertos supuestos. En nuestro caso, mostraremos"
+  },
+  {
+   "id": "c000u0195",
+   "text": "que nuestro juego de dos jugadores maximiza la cobertura del espacio de estados subyacente de un BMDP estocástico."
+  },
+  {
+   "id": "c000u0196",
+   "text": "Para lograr estos objetivos, diseñamos un juego adversarial que enfrenta a dos políticas entre sí en una"
+  },
+  {
+   "id": "c000u0197",
+   "text": "competencia sobre la cantidad de sorpresa encontrada a través de la exploración. Específicamente, aprendemos una"
+  },
+  {
+   "id": "c000u0198",
+   "text": "política de Exploración, \u0019E, y una política de Control, \u0019C. El objetivo de la política de Control es minimizar su propia"
+  },
+  {
+   "id": "c000u0199",
+   "text": "sorpresa, o entropía de observación, utilizando un modelo de densidad aprendido p\u0012(o). El objetivo de la política de Exploración es"
+  },
+  {
+   "id": "c000u0200",
+   "text": "maximizar la sorpresa que experimenta la política de Control. Las políticas se turnan para realizar acciones para"
+  },
+  {
+   "id": "c000u0201",
+   "text": "el agente, alternando a lo largo del episodio. Para simplificar la notación, suponga que la política"
+  },
+  {
+   "id": "c000u0202",
+   "text": "que realiza las acciones cambia cada k pasos, de modo que durante los primeros k pasos, at\u0018\u0019E(atjot) (la política de"
+  },
+  {
+   "id": "c000u0203",
+   "text": "Exploración actúa), luego para los pasos de tiempo k a 2k, at\u0018\u0019C(atjot) (la política de Control actúa). Las políticas"
+  },
+  {
+   "id": "c000u0204",
+   "text": "continúan alternando hasta el final del episodio. A cada política se le dan k pasos para actuar, lo que le permite"
+  },
+  {
+   "id": "c000u0205",
+   "text": "alcanzar estados de los que será difícil recuperarse para la otra política, facilitando así el aprendizaje de"
+  },
+  {
+   "id": "c000u0206",
+   "text": "comportamientos de exploración y control más complejos y a largo plazo (véase la Figura 8)."
+  },
+  {
+   "id": "c000u0207",
+   "text": "La sorpresa se calcula utilizando un modelo de densidad aprendido que estima la probabilidad de que el agente experimente"
+  },
+  {
+   "id": "c000u0208",
+   "text": "la observación o, p\u0012(o). Siguiendo a Berseth et al. (2021), p\u0012(o) se reinicializa en cada episodio"
+  },
+  {
+   "id": "c000u0209",
+   "text": "y se entrena utilizando la estimación de máxima verosimilitud (MLE) para ajustar las observaciones del agente dentro de"
+  },
+  {
+   "id": "c000u0210",
+   "text": "un solo episodio, las cuales se almacenan en un búfer \f. El modelo de densidad se representa ya sea utilizando una"
+  },
+  {
+   "id": "c000u0211",
+   "text": "distribución gaussiana multivariante ajustada a los píxeles dentro de o (como en Berseth et al. (2021)), o utilizando"
+  },
+  {
+   "id": "c000u0212",
+   "text": "distribuciones categóricas independientes para cada píxel. Para más detalles, véase el Apéndice C."
+  },
+  {
+   "id": "c000u0213",
+   "text": "Debido a que la política de Control minimiza la sorpresa, su recompensa es rC"
+  },
+  {
+   "id": "c000u0214",
+   "text": "t= logp\u0012(ot), lo cual se asemeja a"
+  },
+  {
+   "id": "c000u0215",
+   "text": "SMiRL (Berseth et al., 2021), excepto que utiliza la observación en lugar del estado. El objetivo de la"
+  },
+  {
+   "id": "c000u0216",
+   "text": "política de Exploración es maximizar la sorpresa de observación durante el turno del agente de Control. Esto crea"
+  },
+  {
+   "id": "c000u0217",
+   "text": "un juego adversarial, en el cual la política de Exploración intenta encontrar situaciones sorprendentes con las cuales"
+  },
+  {
+   "id": "c000u0218",
+   "text": "exponer a la política de Control, y el objetivo de la política de Control es recuperarse de ellas. Por lo tanto,"
+  },
+  {
+   "id": "c000u0219",
+   "text": "la recompensa de la política de Exploración se basa en la sorpresa para las observaciones de la política de Control."
+  },
+  {
+   "id": "c000u0220",
+   "text": "Suponga que el turno de la política de Control comienza en el paso de tiempo tC, y recibe una recompensa total de Ri=PtC+k"
+  },
+  {
+   "id": "c000u0221",
+   "text": "t=tC"
+  },
+  {
+   "id": "c000u0222",
+   "text": "klogp\u0012(ot) para ese turno. Entonces, la recompensa de la política de Exploración es \u0000Ri, y se aplica al"
+  },
+  {
+   "id": "c000u0223",
+   "text": "último paso de tiempo del turno de la política de Exploración (es decir, el paso de tiempo tC\u00001). Por lo tanto, la Sorpresa Adversarial define"
+  },
+  {
+   "id": "c000u0224",
+   "text": "el siguiente juego adversarial entre las dos políticas:"
+  },
+  {
+   "id": "c000u0225",
+   "text": "max"
+  },
+  {
+   "id": "c000u0226",
+   "text": "\u0019Emin"
+  },
+  {
+   "id": "c000u0227",
+   "text": "\u0019C\u0000E2"
+  },
+  {
+   "id": "c000u0228",
+   "text": "4tC+kX"
+  },
+  {
+   "id": "c000u0229",
+   "text": "t=tClogp\u0012(ot)3"
+  },
+  {
+   "id": "c000u0230",
+   "text": "donde la política de Exploración solo puede afectar p\u0012(ot) a través del estado final que produce al final de"
+  },
+  {
+   "id": "c000u0231",
+   "text": "su turno, el cual es el estado inicial para la política de Control. El Algoritmo 1 (Apéndice D) proporciona el"
+  },
+  {
+   "id": "c000u0232",
+   "text": "procedimiento de entrenamiento completo."
+  },
+  {
+   "id": "c000u0233",
+   "text": "Podemos demostrar que optimizar estas recompensas lleva a los dos jugadores a competir por la cantidad de"
+  },
+  {
+   "id": "c000u0234",
+   "text": "entropía de observación, donde el objetivo de la política de Exploración es maximizar la entropía de observación:"
+  },
+  {
+   "id": "c000u0235",
+   "text": "JE=\u0000E2"
+  },
+  {
+   "id": "c000u0236",
+   "text": "4tC+kX"
+  },
+  {
+   "id": "c000u0237",
+   "text": "t=tClogp\u0012(ot)3"
+  },
+  {
+   "id": "c000u0238",
+   "text": "5\u0019H(d\u0019C(o)); (3)"
+  },
+  {
+   "id": "c000u0239",
+   "text": "Y el objetivo de la política de Control es minimizar su entropía de observación: \u0000H(d\u0019C(o)). Probamos la"
+  },
+  {
+   "id": "c000u0240",
+   "text": "relación entre logp\u0012(o) y la entropía de observación en el Apéndice A."
+  },
+  {
+   "id": "c000u0241",
+   "text": "Detalles de implementación: Parametrizamos las políticas para la política de Exploración y de Control utilizando"
+  },
+  {
+   "id": "c000u0242",
+   "text": "redes neuronales (NN) profundas con parámetros \u0019E y \u0019C, respectivamente. La política se basa en una"
+  },
+  {
+   "id": "c000u0243",
+   "text": "NN convolucional, que toma los últimos 4 fotogramas de observación. Las redes se entrenan utilizando"
+  },
+  {
+   "id": "c000u0244",
+   "text": "Optimización de Política Proximal (PPO) (Schulman et al., 2017); se proporcionan más detalles en el Apéndice"
+  },
+  {
+   "id": "c000u0245",
+   "text": "C. Hemos encontrado útil calcular la recompensa de sorpresa solo utilizando observaciones de la segunda"
+  },
+  {
+   "id": "c000u0246",
+   "text": "mitad del turno de la política de Control. Esto le da al agente una mayor capacidad para realizar acciones que pueden llevar"
+  },
+  {
+   "id": "c000u0247",
+   "text": "a una sorpresa inicial, pero reducir la entropía a largo plazo. Finalmente, permitimos que las políticas de Exploración y Control"
+  },
+  {
+   "id": "c000u0248",
+   "text": "actúen durante un número diferente de pasos de tiempo (es decir, tenemos kC y kE separados), lo que nos permite"
+  },
+  {
+   "id": "c000u0249",
+   "text": "ajustar el énfasis en la exploración o el control dependiendo del entorno."
+  },
+  {
+   "id": "c000u0250",
+   "text": "4.1 LA SORPRESA ADVERSARIAL MAXIMIZA LA COBERTURA DE ESTADOS EN MDP DE BLOQUES"
+  },
+  {
+   "id": "c000u0251",
+   "text": "Mostraremos que la AS cubre el espacio de estados subyacente de un MDP de Bloques, bajo ciertos supuestos"
+  },
+  {
+   "id": "c000u0252",
+   "text": "sobre la densidad de estados con baja entropía de observación. Las pruebas completas se encuentran en el Apéndice A."
+  },
+  {
+   "id": "c000u0253",
+   "text": "Estamos interesados en maximizar la entropía de la distribución marginal de estados H(d\u0019(s)), utilizando un"
+  },
+  {
+   "id": "c000u0254",
+   "text": "modelo de densidad de la observación, p\u0012(o). Con ese fin, probamos el siguiente lema en el Apéndice A:"
+  },
+  {
+   "id": "c000u0255",
+   "text": "Lema 1. La sorpresa acumulada medida por el modelo de densidad de observación p\u0012(o) forma una cota"
+  },
+  {
+   "id": "c000u0256",
+   "text": "superior de la entropía marginal de observación H(d\u0019(o)), la cual se vuelve ajustada cuando el modelo de"
+  },
+  {
+   "id": "c000u0257",
+   "text": "densidad de observación se ajusta a la marginal de observación d\u0019(o):\u0000E\u0019P1"
+  },
+  {
+   "id": "c000u0258",
+   "text": "t=0logp\u0012(ot)\u0015H(d\u0019(o))."
+  },
+  {
+   "id": "c000u0259",
+   "text": "Lema 2. Dado el supuesto de disyunción del BMDP establecido en la Sección 3, mostramos una relación útil"
+  },
+  {
+   "id": "c000u0260",
+   "text": "entre la entropía marginal de observación y la entropía marginal de estado:"
+  },
+  {
+   "id": "c000u0261",
+   "text": "H(d\u0019(o)) =Ed\u0019(s)H(p(OjS=s)) +H(d\u0019(s)): (4)"
+  },
+  {
+   "id": "c000u0262",
+   "text": "Véase el Apéndice A para la prueba. La Ecuación 4 muestra que maximizar la entropía en la distribución marginal de"
+  },
+  {
+   "id": "c000u0263",
+   "text": "observación d\u0019(o) equivale a maximizar dos términos: la entropía de emisión, H(p(OjS)), y"
+  },
+  {
+   "id": "c000u0264",
+   "text": "la entropía marginal de estado, H(d\u0019(s))."
+  },
+  {
+   "id": "c000u0265",
+   "text": "Denotemos por \u0016\u0003"
+  },
+  {
+   "id": "c000u0266",
+   "text": "RND la distribución estacionaria de estado de un agente RND que intenta maximizar la"
+  },
+  {
+   "id": "c000u0267",
+   "text": "distribución estacionaria de observación. Se sigue por el lema 2 que \u0016\u0003"
+  },
+  {
+   "id": "c000u0268",
+   "text": "RND es la solución al LP"
+  },
+  {
+   "id": "c000u0269",
+   "text": "regularizado por entropía"
+  },
+  {
+   "id": "c000u0270",
+   "text": "RND = arg max"
+  },
+  {
+   "id": "c000u0271",
+   "text": "\u0016h\u0016;hi+H(\u0016)"
+  },
+  {
+   "id": "c000u0272",
+   "text": "donde h es el vector indexado por S que da la entropía de emisión de todos los estados. Este programa tiene una"
+  },
+  {
+   "id": "c000u0273",
+   "text": "solución de forma cerrada que viene dada por \u0016\u0003"
+  },
+  {
+   "id": "c000u0274",
+   "text": "RNDi=ehiP"
+  },
+  {
+   "id": "c000u0275",
+   "text": "jehj: Por lo tanto, la distribución favorece exponencialmente"
+  },
+  {
+   "id": "c000u0276",
+   "text": "a los estados con alta entropía de emisión. Esto explica por qué los algoritmos que maximizan la entropía de"
+  },
+  {
+   "id": "c000u0277",
+   "text": "observación fallan al explorar entornos con estados de televisión ruidosos."
+  },
+  {
+   "id": "c000u0278",
+   "text": "En la Sorpresa Adversarial, la política del Controlador intenta activamente transformar la distribución de observación"
+  },
+  {
+   "id": "c000u0279",
+   "text": "dada por la política del Explorador en una distribución de baja entropía después de T pasos. Por lo tanto, el"
+  },
+  {
+   "id": "c000u0280",
+   "text": "objetivo puede escribirse como"
+  },
+  {
+   "id": "c000u0281",
+   "text": "min"
+  },
+  {
+   "id": "c000u0282",
+   "text": "Mmax"
+  },
+  {
+   "id": "c000u0283",
+   "text": "\u0016hM\u0016;hi+H(M\u0016)"
+  },
+  {
+   "id": "c000u0284",
+   "text": "donde M debe estar en fPT"
+  },
+  {
+   "id": "c000u0285",
+   "text": "\u0019:\u0019 es una política estacionaria g: Por lo tanto, la política del Explorador ahora está"
+  },
+  {
+   "id": "c000u0286",
+   "text": "restringida a encontrar un máximo en la imagen de M. Proporcionamos ahora una condición suficiente sobre la"
+  },
+  {
+   "id": "c000u0287",
+   "text": "estructura del BMDP tal que la política de Control pueda elegir una matriz M que induzca a la política de Exploración"
+  },
+  {
+   "id": "c000u0288",
+   "text": "a maximizar la entropía de estado maximizando la entropía de observación después de T pasos."
+  },
+  {
+   "id": "c000u0289",
+   "text": "Primero definimos una (semicuasi)métrica en el espacio de estados latentes: ~d(s;s0) = minfk:9\u0019;P\u0019"
+  },
+  {
+   "id": "c000u0290",
+   "text": "k(s0js) = 1g,"
+  },
+  {
+   "id": "c000u0291",
+   "text": "donde por convención P\u0019"
+  },
+  {
+   "id": "c000u0292",
+   "text": "0(sjs) = 1 para todo s. En otras palabras, ~d(s;s0) = k si existe una política que"
+  },
+  {
+   "id": "c000u0293",
+   "text": "alcanza s0 desde s en k pasos con probabilidad 1. Simetrizamos esta métrica definiendo la siguiente"
+  },
+  {
+   "id": "c000u0294",
+   "text": "semimétrica: d(s;s0) = maxf~d(s;s0);~d(s0;s)g"
+  },
+  {
+   "id": "c000u0295",
+   "text": "Definición 1. Ahora damos una definición formal de \"habitaciones oscuras\". Decimos que un estado s es una habitación oscura"
+  },
+  {
+   "id": "c000u0296",
+   "text": "si tiene una entropía de emisión mínima: H(p(OjS=s)) = mins2SH(p(OjS=s))."
+  },
+  {
+   "id": "c000u0297",
+   "text": "Supuesto 1. Suponemos que para cada estado s, hay una habitación oscura s0 tal que d(s;s0) = T."
+  },
+  {
+   "id": "c000u0298",
+   "text": "Es decir, el conjunto de habitaciones oscuras es una T-cobertura del espacio de estados con respecto a d, y desde cada estado"
+  },
+  {
+   "id": "c000u0299",
+   "text": "se puede llegar a una habitación oscura en exactamente T pasos."
+  },
+  {
+   "id": "c000u0300",
+   "text": "Ahora podemos enunciar nuestro resultado principal:"
+  },
+  {
+   "id": "c000u0301",
+   "text": "Teorema 1. Bajo el supuesto de BMDP y el Supuesto 1, la cadena de Markov inducida por el"
+  },
+  {
+   "id": "c000u0302",
+   "text": "siguiente juego de AS:"
+  },
+  {
+   "id": "c000u0303",
+   "text": "max"
+  },
+  {
+   "id": "c000u0304",
+   "text": "d\u0019E(s0)min"
+  },
+  {
+   "id": "c000u0305",
+   "text": "d\u0019C"
+  },
+  {
+   "id": "c000u0306",
+   "text": "1:T(sjs0)H(d\u0019C"
+  },
+  {
+   "id": "c000u0307",
+   "text": "T(o))"
+  },
+  {
+   "id": "c000u0308",
+   "text": "T-cubre el espacio de estados latentes, es decir, para todos los estados s, hay un estado s0 tal que d\u0019(s0)&gt;0 y"
+  },
+  {
+   "id": "c000u0309",
+   "text": "d(s;s0)\u0014T, donde d\u0019 es la distribución marginal de estado inducida por el juego entre las políticas de Exploración"
+  },
+  {
+   "id": "c000u0310",
+   "text": "(\u0019E) y de Control (\u0019C)."
+  },
+  {
+   "id": "c000u0311",
+   "text": "Prueba. (esbozo.) El Supuesto 1 garantiza que para cualquier estado que alcance la política de Exploración, la"
+  },
+  {
+   "id": "c000u0312",
+   "text": "política de Control puede encontrar un estado de baja entropía de emisión dentro de su turno (T pasos de tiempo), de modo que H(p(Ojs))"
+  },
+  {
+   "id": "c000u0313",
+   "text": "se minimiza. Por lo tanto, según el Lema 2, cuando se factoriza la política de Control, el objetivo de la"
+  }
+ ]
+}

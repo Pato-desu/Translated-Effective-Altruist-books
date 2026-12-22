@@ -1,0 +1,416 @@
+{
+ "book": "1812-04606",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Published as a conference paper at ICLR 2019"
+  },
+  {
+   "id": "c000u0002",
+   "text": "DEEPANOMALY DETECTION WITH"
+  },
+  {
+   "id": "c000u0003",
+   "text": "OUTLIER EXPOSURE"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Dan Hendrycks"
+  },
+  {
+   "id": "c000u0005",
+   "text": "University of California, Berkeley"
+  },
+  {
+   "id": "c000u0006",
+   "text": "hendrycks@berkeley.eduMantas Mazeika"
+  },
+  {
+   "id": "c000u0007",
+   "text": "University of Chicago"
+  },
+  {
+   "id": "c000u0008",
+   "text": "mantas@ttic.eduThomas Dietterich"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Oregon State University"
+  },
+  {
+   "id": "c000u0010",
+   "text": "tgd@oregonstate.edu"
+  },
+  {
+   "id": "c000u0011",
+   "text": "ABSTRACT"
+  },
+  {
+   "id": "c000u0012",
+   "text": "It is important to detect anomalous inputs when deploying machine learning"
+  },
+  {
+   "id": "c000u0013",
+   "text": "systems. The use of larger and more complex inputs in deep learning magniﬁes"
+  },
+  {
+   "id": "c000u0014",
+   "text": "the difﬁculty of distinguishing between anomalous and in-distribution examples."
+  },
+  {
+   "id": "c000u0015",
+   "text": "At the same time, diverse image and text data are available in enormous quantities."
+  },
+  {
+   "id": "c000u0016",
+   "text": "We propose leveraging these data to improve deep anomaly detection by training"
+  },
+  {
+   "id": "c000u0017",
+   "text": "anomaly detectors against an auxiliary dataset of outliers, an approach we call"
+  },
+  {
+   "id": "c000u0018",
+   "text": "Outlier Exposure (OE). This enables anomaly detectors to generalize and detect"
+  },
+  {
+   "id": "c000u0019",
+   "text": "unseen anomalies. In extensive experiments on natural language processing and"
+  },
+  {
+   "id": "c000u0020",
+   "text": "small- and large-scale vision tasks, we ﬁnd that Outlier Exposure signiﬁcantly"
+  },
+  {
+   "id": "c000u0021",
+   "text": "improves detection performance. We also observe that cutting-edge generative"
+  },
+  {
+   "id": "c000u0022",
+   "text": "models trained on CIFAR-10 may assign higher likelihoods to SVHN images"
+  },
+  {
+   "id": "c000u0023",
+   "text": "than to CIFAR-10 images; we use OE to mitigate this issue. We also analyze the"
+  },
+  {
+   "id": "c000u0024",
+   "text": "ﬂexibility and robustness of Outlier Exposure, and identify characteristics of the"
+  },
+  {
+   "id": "c000u0025",
+   "text": "auxiliary dataset that improve performance."
+  },
+  {
+   "id": "c000u0026",
+   "text": "1 I NTRODUCTION"
+  },
+  {
+   "id": "c000u0027",
+   "text": "Machine Learning systems in deployment often encounter data that is unlike the model’s training"
+  },
+  {
+   "id": "c000u0028",
+   "text": "data. This can occur in discovering novel astronomical phenomena, ﬁnding unknown diseases, or"
+  },
+  {
+   "id": "c000u0029",
+   "text": "detecting sensor failure. In these situations, models that can detect anomalies (Liu et al., 2018;"
+  },
+  {
+   "id": "c000u0030",
+   "text": "Emmott et al., 2013) are capable of correctly ﬂagging unusual examples for human intervention, or"
+  },
+  {
+   "id": "c000u0031",
+   "text": "carefully proceeding with a more conservative fallback policy."
+  },
+  {
+   "id": "c000u0032",
+   "text": "Behind many machine learning systems are deep learning models (Krizhevsky et al., 2012) which"
+  },
+  {
+   "id": "c000u0033",
+   "text": "can provide high performance in a variety of applications, so long as the data seen at test time is"
+  },
+  {
+   "id": "c000u0034",
+   "text": "similar to the training data. However, when there is a distribution mismatch, deep neural network"
+  },
+  {
+   "id": "c000u0035",
+   "text": "classiﬁers tend to give high conﬁdence predictions on anomalous test examples (Nguyen et al.,"
+  },
+  {
+   "id": "c000u0036",
+   "text": "2015). This can invalidate the use of prediction probabilities as calibrated conﬁdence estimates"
+  },
+  {
+   "id": "c000u0037",
+   "text": "(Guo et al., 2017), and makes detecting anomalous examples doubly important."
+  },
+  {
+   "id": "c000u0038",
+   "text": "Several previous works seek to address these problems by giving deep neural network classiﬁers"
+  },
+  {
+   "id": "c000u0039",
+   "text": "a means of assigning anomaly scores to inputs. These scores can then be used for detecting out-"
+  },
+  {
+   "id": "c000u0040",
+   "text": "of-distribution (OOD) examples (Hendrycks & Gimpel, 2017; Lee et al., 2018; Liu et al., 2018)."
+  },
+  {
+   "id": "c000u0041",
+   "text": "These approaches have been demonstrated to work surprisingly well for complex input spaces, such"
+  },
+  {
+   "id": "c000u0042",
+   "text": "as images, text, and speech. Moreover, they do not require modeling the full data distribution, but"
+  },
+  {
+   "id": "c000u0043",
+   "text": "instead can use heuristics for detecting unmodeled phenomena. Several of these methods detect"
+  },
+  {
+   "id": "c000u0044",
+   "text": "unmodeled phenomena by using representations from only in-distribution data."
+  },
+  {
+   "id": "c000u0045",
+   "text": "In this paper, we investigate a complementary method where we train models to detect unmodeled"
+  },
+  {
+   "id": "c000u0046",
+   "text": "data by learning cues for whether an input is unmodeled. While it is difﬁcult to model the full data"
+  },
+  {
+   "id": "c000u0047",
+   "text": "distribution, we can learn effective heuristics for detecting out-of-distribution inputs by exposing"
+  },
+  {
+   "id": "c000u0048",
+   "text": "the model to OOD examples, thus learning a more conservative concept of the inliers and enabling"
+  },
+  {
+   "id": "c000u0049",
+   "text": "the detection of novel forms of anomalies. We propose leveraging diverse, realistic datasets for this"
+  },
+  {
+   "id": "c000u0050",
+   "text": "purpose, with a method we call Outlier Exposure (OE). OE provides a simple and effective way to"
+  },
+  {
+   "id": "c000u0051",
+   "text": "consistently improve existing methods for OOD detection."
+  },
+  {
+   "id": "c000u0052",
+   "text": "Through numerous experiments, we extensively evaluate the broad applicability of Outlier Expo-"
+  },
+  {
+   "id": "c000u0053",
+   "text": "sure. For multiclass neural networks, we provide thorough results on Computer Vision and Natural"
+  },
+  {
+   "id": "c000u0054",
+   "text": "1arXiv:1812.04606v3  [cs.LG]  28 Jan 2019"
+  },
+  {
+   "id": "c000u0055",
+   "text": "Published as a conference paper at ICLR 2019"
+  },
+  {
+   "id": "c000u0056",
+   "text": "Language Processing tasks which show that Outlier Exposure can help anomaly detectors generalize"
+  },
+  {
+   "id": "c000u0057",
+   "text": "to and perform well on unseen distributions of outliers, even on large-scale images. We also demon-"
+  },
+  {
+   "id": "c000u0058",
+   "text": "strate that Outlier Exposure provides gains over several existing approaches to out-of-distribution"
+  },
+  {
+   "id": "c000u0059",
+   "text": "detection. Our results also show the ﬂexibility of Outlier Exposure, as we can train various mod-"
+  },
+  {
+   "id": "c000u0060",
+   "text": "els with different sources of outlier distributions. Additionally, we establish that Outlier Exposure"
+  },
+  {
+   "id": "c000u0061",
+   "text": "can make density estimates of OOD samples signiﬁcantly more useful for OOD detection. Fi-"
+  },
+  {
+   "id": "c000u0062",
+   "text": "nally, we demonstrate that Outlier Exposure improves the calibration of neural network classiﬁers"
+  },
+  {
+   "id": "c000u0063",
+   "text": "in the realistic setting where a fraction of the data is OOD. Our code is made publicly available at"
+  },
+  {
+   "id": "c000u0064",
+   "text": "https://github.com/hendrycks/outlier-exposure ."
+  },
+  {
+   "id": "c000u0065",
+   "text": "2 R ELATED WORK"
+  },
+  {
+   "id": "c000u0066",
+   "text": "Out-of-Distribution Detection with Deep Networks. Hendrycks & Gimpel (2017) demonstrate"
+  },
+  {
+   "id": "c000u0067",
+   "text": "that a deep, pre-trained classiﬁer has a lower maximum softmax probability on anomalous examples"
+  },
+  {
+   "id": "c000u0068",
+   "text": "than in-distribution examples, so a classiﬁer can conveniently double as a consistently useful out-"
+  },
+  {
+   "id": "c000u0069",
+   "text": "of-distribution detector. Building on this work, DeVries & Taylor (2018) attach an auxiliary branch"
+  },
+  {
+   "id": "c000u0070",
+   "text": "onto a pre-trained classiﬁer and derive a new OOD score from this branch. Liang et al. (2018) present"
+  },
+  {
+   "id": "c000u0071",
+   "text": "a method which can improve performance of OOD detectors that use a softmax distribution. In"
+  },
+  {
+   "id": "c000u0072",
+   "text": "particular, they make the maximum softmax probability more discriminative between anomalies and"
+  },
+  {
+   "id": "c000u0073",
+   "text": "in-distribution examples by pre-processing input data with adversarial perturbations (Goodfellow"
+  },
+  {
+   "id": "c000u0074",
+   "text": "et al., 2015). Unlike in our work, their parameters are tailored to each source of anomalies."
+  },
+  {
+   "id": "c000u0075",
+   "text": "Lee et al. (2018) train a classiﬁer concurrently with a GAN (Radford et al., 2016; Goodfellow et al.,"
+  },
+  {
+   "id": "c000u0076",
+   "text": "2014), and the classiﬁer is trained to have lower conﬁdence on GAN samples. For each testing"
+  },
+  {
+   "id": "c000u0077",
+   "text": "distribution of anomalies, they tune the classiﬁer and GAN using samples from that out-distribution,"
+  },
+  {
+   "id": "c000u0078",
+   "text": "as discussed in Appendix B of their work. Unlike Liang et al. (2018); Lee et al. (2018), in this work"
+  },
+  {
+   "id": "c000u0079",
+   "text": "we train our method without tuning parameters to ﬁt speciﬁc types of anomaly test distributions, so"
+  },
+  {
+   "id": "c000u0080",
+   "text": "our results are not directly comparable with their results. Many other works (de Vries et al., 2016;"
+  },
+  {
+   "id": "c000u0081",
+   "text": "Subramanya et al., 2017; Malinin & Gales, 2018; Bevandic et al., 2018) also encourage the model"
+  },
+  {
+   "id": "c000u0082",
+   "text": "to have lower conﬁdence on anomalous examples. Recently, Liu et al. (2018) provide theoretical"
+  },
+  {
+   "id": "c000u0083",
+   "text": "guarantees for detecting out-of-distribution examples under the assumption that a suitably powerful"
+  },
+  {
+   "id": "c000u0084",
+   "text": "anomaly detector is available."
+  },
+  {
+   "id": "c000u0085",
+   "text": "Utilizing Auxiliary Datasets. Outlier Exposure uses an auxiliary dataset entirely disjoint from"
+  },
+  {
+   "id": "c000u0086",
+   "text": "test-time data in order to teach the network better representations for anomaly detection. Goodfel-"
+  },
+  {
+   "id": "c000u0087",
+   "text": "low et al. (2015) train on adversarial examples to increased robustness. Salakhutdinov et al. (2011)"
+  },
+  {
+   "id": "c000u0088",
+   "text": "pre-train unsupervised deep models on a database of web images for stronger features. Radford"
+  },
+  {
+   "id": "c000u0089",
+   "text": "et al. (2017) train an unsupervised network on a corpus of Amazon reviews for a month in order"
+  },
+  {
+   "id": "c000u0090",
+   "text": "to obtain quality sentiment representations. Zeiler & Fergus (2014) ﬁnd that pre-training a network"
+  },
+  {
+   "id": "c000u0091",
+   "text": "on the large ImageNet database (Russakovsky et al., 2015) endows the network with general"
+  },
+  {
+   "id": "c000u0092",
+   "text": "representations that are useful in many ﬁne-tuning applications. Chen & Gupta (2015); Mahajan"
+  },
+  {
+   "id": "c000u0093",
+   "text": "et al. (2018) show that representations learned from images scraped from the nigh unlimited source"
+  },
+  {
+   "id": "c000u0094",
+   "text": "of search engines and photo-sharing websites improve object detection performance."
+  },
+  {
+   "id": "c000u0095",
+   "text": "3 O UTLIER EXPOSURE"
+  },
+  {
+   "id": "c000u0096",
+   "text": "We consider the task of deciding whether or not a sample is from a learned distribution called Din."
+  },
+  {
+   "id": "c000u0097",
+   "text": "Samples fromDinare called “in-distribution,” and otherwise are said to be “out-of-distribution”"
+  },
+  {
+   "id": "c000u0098",
+   "text": "(OOD) or samples from Dout. In real applications, it may be difﬁcult to know the distribution"
+  },
+  {
+   "id": "c000u0099",
+   "text": "of outliers one will encounter in advance. Thus, we consider the realistic setting where Doutis"
+  },
+  {
+   "id": "c000u0100",
+   "text": "unknown. Given a parametrized OOD detector and an Outlier Exposure (OE) dataset DOE"
+  },
+  {
+   "id": "c000u0101",
+   "text": "out, disjoint"
+  },
+  {
+   "id": "c000u0102",
+   "text": "fromDtest"
+  }
+ ]
+}

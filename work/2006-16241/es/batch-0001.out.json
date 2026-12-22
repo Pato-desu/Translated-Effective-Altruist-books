@@ -1,0 +1,576 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Las muchas caras de la robustez: Un análisis crítico de"
+  },
+  {
+   "id": "c000u0002",
+   "text": "la generalización fuera de la distribución"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Dan Hendrycks1Steven Basart2* Norman Mu1* Saurav Kadavath1Frank Wang3"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Evan Dorundo3Rahul Desai1Tyler Zhu1Samyak Parajuli1Mike Guo1"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Dawn Song1Jacob Steinhardt1Justin Gilmer3"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Presentamos cuatro nuevos conjuntos de datos de cambios"
+  },
+  {
+   "id": "c000u0008",
+   "text": "de distribución del mundo real que consisten en cambios en el estilo de imagen, la falta de nitidez"
+  },
+  {
+   "id": "c000u0009",
+   "text": "de la imagen, la ubicación geográfica, la operación de la cámara y más."
+  },
+  {
+   "id": "c000u0010",
+   "text": "Con nuestros nuevos conjuntos de datos, evaluamos los métodos propuestos anteriormente"
+  },
+  {
+   "id": "c000u0011",
+   "text": "para mejorar la robustez fuera de la distribución y"
+  },
+  {
+   "id": "c000u0012",
+   "text": "los ponemos a prueba. Encontramos que el uso de modelos más grandes y"
+  },
+  {
+   "id": "c000u0013",
+   "text": "aumentos de datos artificiales puede mejorar la robustez ante los cambios de distribución"
+  },
+  {
+   "id": "c000u0014",
+   "text": "del mundo real, contrariamente a lo que se afirma en trabajos anteriores."
+  },
+  {
+   "id": "c000u0015",
+   "text": "Encontramos que las mejoras en los puntos de referencia de robustez artificial"
+  },
+  {
+   "id": "c000u0016",
+   "text": "pueden transferirse a los cambios de distribución del mundo real, contrariamente a"
+  },
+  {
+   "id": "c000u0017",
+   "text": "lo afirmado en trabajos anteriores. Motivados por nuestra observación de que los aumentos"
+  },
+  {
+   "id": "c000u0018",
+   "text": "de datos pueden ayudar con los cambios de distribución del mundo real,"
+  },
+  {
+   "id": "c000u0019",
+   "text": "también presentamos un nuevo método de aumento de datos que"
+  },
+  {
+   "id": "c000u0020",
+   "text": "avanza el estado del arte y supera a los modelos preentrenados"
+  },
+  {
+   "id": "c000u0021",
+   "text": "con 1000\u0002más datos etiquetados. En general, encontramos que"
+  },
+  {
+   "id": "c000u0022",
+   "text": "algunos métodos ayudan consistentemente con los cambios de distribución en la textura"
+  },
+  {
+   "id": "c000u0023",
+   "text": "y las estadísticas de imagen locales, pero estos métodos no ayudan"
+  },
+  {
+   "id": "c000u0024",
+   "text": "con otros cambios de distribución como los cambios geográficos."
+  },
+  {
+   "id": "c000u0025",
+   "text": "Nuestros resultados muestran que la investigación futura debe estudiar múltiples"
+  },
+  {
+   "id": "c000u0026",
+   "text": "cambios de distribución simultáneamente, ya que demostramos que"
+  },
+  {
+   "id": "c000u0027",
+   "text": "ningún método evaluado mejora consistentemente la robustez."
+  },
+  {
+   "id": "c000u0028",
+   "text": "1. Introducción"
+  },
+  {
+   "id": "c000u0029",
+   "text": "Si bien la comunidad investigadora debe crear modelos robustos"
+  },
+  {
+   "id": "c000u0030",
+   "text": "que se generalicen a nuevos escenarios, la literatura sobre robustez"
+  },
+  {
+   "id": "c000u0031",
+   "text": "[7,12] carece de consenso sobre los puntos de referencia de evaluación y"
+  },
+  {
+   "id": "c000u0032",
+   "text": "contiene muchas hipótesis discordantes. Hendrycks et al., 2020 [ 17]"
+  },
+  {
+   "id": "c000u0033",
+   "text": "encuentran que muchos modelos de lenguaje recientes ya son robustos ante"
+  },
+  {
+   "id": "c000u0034",
+   "text": "muchas formas de cambio de distribución, mientras que otros [ 42,13] encuentran"
+  },
+  {
+   "id": "c000u0035",
+   "text": "que los modelos de visión son en gran medida frágiles y argumentan que el aumento de datos"
+  },
+  {
+   "id": "c000u0036",
+   "text": "ofrece una solución. En contraste, otros investigadores"
+  },
+  {
+   "id": "c000u0037",
+   "text": "[34] proporcionan resultados que sugieren que el uso del preentrenamiento y"
+  },
+  {
+   "id": "c000u0038",
+   "text": "la mejora de la precisión del conjunto de prueba en la distribución mejora la robustez natural,"
+  },
+  {
+   "id": "c000u0039",
+   "text": "mientras que otros métodos no lo hacen."
+  },
+  {
+   "id": "c000u0040",
+   "text": "*Contribución igualitaria. 1UC Berkeley, 2UChicago, 3Google. El código está"
+  },
+  {
+   "id": "c000u0041",
+   "text": "disponible en https://github.com/hendrycks/imagenet-r . Trabajos anteriores también han ofrecido varias interpretaciones de"
+  },
+  {
+   "id": "c000u0042",
+   "text": "resultados empíricos, como la hipótesis del sesgo de textura que"
+  },
+  {
+   "id": "c000u0043",
+   "text": "afirma que las redes convolucionales están sesgadas hacia la textura, perjudicando"
+  },
+  {
+   "id": "c000u0044",
+   "text": "la robustez [ 13]. Además, algunos autores postulan una distinción"
+  },
+  {
+   "id": "c000u0045",
+   "text": "fundamental entre la robustez en puntos de referencia sintéticos frente a"
+  },
+  {
+   "id": "c000u0046",
+   "text": "cambios de distribución del mundo real, lo que arroja dudas sobre la"
+  },
+  {
+   "id": "c000u0047",
+   "text": "generalidad de las conclusiones extraídas de experimentos realizados"
+  },
+  {
+   "id": "c000u0048",
+   "text": "en puntos de referencia sintéticos [34]."
+  },
+  {
+   "id": "c000u0049",
+   "text": "Ha sido difícil arbitrar estas hipótesis porque"
+  },
+  {
+   "id": "c000u0050",
+   "text": "los conjuntos de datos de robustez existentes varían múltiples factores (p. ej., tiempo,"
+  },
+  {
+   "id": "c000u0051",
+   "text": "cámara, ubicación, etc.) simultáneamente de maneras no especificadas"
+  },
+  {
+   "id": "c000u0052",
+   "text": "[30,19]. Los conjuntos de datos existentes también carecen de la diversidad necesaria para que sea"
+  },
+  {
+   "id": "c000u0053",
+   "text": "difícil extrapolar qué métodos mejorarán la robustez"
+  },
+  {
+   "id": "c000u0054",
+   "text": "de manera más amplia. Para abordar estos problemas y probar los métodos"
+  },
+  {
+   "id": "c000u0055",
+   "text": "descritos anteriormente, presentamos cuatro nuevos conjuntos de datos de robustez"
+  },
+  {
+   "id": "c000u0056",
+   "text": "y un nuevo método de aumento de datos."
+  },
+  {
+   "id": "c000u0057",
+   "text": "Primero presentamos ImageNet-Renditions (ImageNet-R),"
+  },
+  {
+   "id": "c000u0058",
+   "text": "un conjunto de prueba de 30 000 imágenes que contiene varias interpretaciones (p. ej.,"
+  },
+  {
+   "id": "c000u0059",
+   "text": "pinturas, bordados, etc.) de las clases de objetos de ImageNet."
+  },
+  {
+   "id": "c000u0060",
+   "text": "Estas interpretaciones ocurren naturalmente, con texturas y"
+  },
+  {
+   "id": "c000u0061",
+   "text": "estadísticas de imagen locales distintas a las de las imágenes de ImageNet, lo que"
+  },
+  {
+   "id": "c000u0062",
+   "text": "nos permite comparar con las ganancias en puntos de referencia de robustez"
+  },
+  {
+   "id": "c000u0063",
+   "text": "sintéticos."
+  },
+  {
+   "id": "c000u0064",
+   "text": "A continuación, investigamos el efecto de los cambios en el proceso"
+  },
+  {
+   "id": "c000u0065",
+   "text": "de captura de imágenes con StreetView StoreFronts (SVSF) y"
+  },
+  {
+   "id": "c000u0066",
+   "text": "DeepFashion Remixed (DFR). SVSF contiene imágenes de escaparates"
+  },
+  {
+   "id": "c000u0067",
+   "text": "de negocios recopiladas de Google StreetView, junto con"
+  },
+  {
+   "id": "c000u0068",
+   "text": "metadatos que nos permiten variar la ubicación, el año e incluso el"
+  },
+  {
+   "id": "c000u0069",
+   "text": "tipo de cámara. DFR aprovecha los metadatos de DeepFashion2"
+  },
+  {
+   "id": "c000u0070",
+   "text": "[ 11] para cambiar sistemáticamente la oclusión, la orientación,"
+  },
+  {
+   "id": "c000u0071",
+   "text": "el acercamiento y la escala de los objetos en el momento de la prueba. Tanto SVSF como DFR"
+  },
+  {
+   "id": "c000u0072",
+   "text": "proporcionan controles de cambio de distribución y no alteran la textura,"
+  },
+  {
+   "id": "c000u0073",
+   "text": "lo que elimina posibles variables de confusión que afectaban a los"
+  },
+  {
+   "id": "c000u0074",
+   "text": "puntos de referencia anteriores."
+  },
+  {
+   "id": "c000u0075",
+   "text": "Además, recopilamos imágenes borrosas reales (Real Blurry Images), que consisten"
+  },
+  {
+   "id": "c000u0076",
+   "text": "en 1 000 imágenes naturales borrosas de un subconjunto de 100 clases"
+  },
+  {
+   "id": "c000u0077",
+   "text": "de las clases de ImageNet. Este punto de referencia sirve como"
+  },
+  {
+   "id": "c000u0078",
+   "text": "análogo en el mundo real para las corrupciones de falta de nitidez sintéticas del"
+  },
+  {
+   "id": "c000u0079",
+   "text": "punto de referencia ImageNet-C [15]. Con él encontramos que las corrupciones sintéticas"
+  },
+  {
+   "id": "c000u0080",
+   "text": "se correlacionan con las corrupciones que aparecen en la naturaleza,"
+  },
+  {
+   "id": "c000u0081",
+   "text": "1arXiv:2006.16241v3 [cs.CV] 24 de julio de 2021"
+  },
+  {
+   "id": "c000u0082",
+   "text": "Figura 1: Imágenes de tres de nuestros cuatro nuevos conjuntos de datos: ImageNet-Renditions (ImageNet-R), DeepFashion Remixed (DFR)"
+  },
+  {
+   "id": "c000u0083",
+   "text": "y StreetView StoreFronts (SVSF). Las imágenes de SVSF se recrean a partir del Google StreetView público. Nuestros conjuntos de datos evalúan"
+  },
+  {
+   "id": "c000u0084",
+   "text": "la robustez ante varios cambios de distribución naturales que incluyen el estilo de interpretación, el punto de vista de la cámara y la geografía."
+  },
+  {
+   "id": "c000u0085",
+   "text": "lo que contradice las especulaciones de trabajos anteriores [34]."
+  },
+  {
+   "id": "c000u0086",
+   "text": "Finalmente, contribuimos con DeepAugment para aumentar la robustez"
+  },
+  {
+   "id": "c000u0087",
+   "text": "frente a algunos nuevos tipos de cambio de distribución. Esta técnica de aumento"
+  },
+  {
+   "id": "c000u0088",
+   "text": "utiliza redes neuronales de imagen a imagen para el aumento de datos."
+  },
+  {
+   "id": "c000u0089",
+   "text": "DeepAugment mejora la robustez en nuestro"
+  },
+  {
+   "id": "c000u0090",
+   "text": "nuevo punto de referencia ImageNet-R y también se puede"
+  },
+  {
+   "id": "c000u0091",
+   "text": "combinar con otros métodos de aumento para superar a un"
+  },
+  {
+   "id": "c000u0092",
+   "text": "modelo preentrenado con 1000\u0002más datos etiquetados."
+  },
+  {
+   "id": "c000u0093",
+   "text": "Utilizamos estos nuevos conjuntos de datos para probar cuatro clases generales"
+  },
+  {
+   "id": "c000u0094",
+   "text": "de métodos para mejorar la robustez:"
+  },
+  {
+   "id": "c000u0095",
+   "text": "• Modelos más grandes: aumentar el tamaño del modelo mejora la robustez"
+  },
+  {
+   "id": "c000u0096",
+   "text": "frente al cambio de distribución [15, 40]."
+  },
+  {
+   "id": "c000u0097",
+   "text": "• Autoatención: agregar capas de autoatención a los modelos"
+  },
+  {
+   "id": "c000u0098",
+   "text": "mejora la robustez [19]."
+  },
+  {
+   "id": "c000u0099",
+   "text": "• Aumento de datos diverso: la robustez puede aumentar"
+  },
+  {
+   "id": "c000u0100",
+   "text": "mediante el aumento de datos [42]."
+  },
+  {
+   "id": "c000u0101",
+   "text": "• Preentrenamiento: preentrenar en conjuntos de datos más grandes y diversos"
+  },
+  {
+   "id": "c000u0102",
+   "text": "mejora la robustez [29, 16]."
+  },
+  {
+   "id": "c000u0103",
+   "text": "Después de examinar nuestros resultados en estos cuatro nuevos conjuntos de datos así"
+  },
+  {
+   "id": "c000u0104",
+   "text": "como en puntos de referencia anteriores, podemos descartar varias hipótesis previas"
+  },
+  {
+   "id": "c000u0105",
+   "text": "a la vez que fortalecemos el respaldo a otras. Como un"
+  },
+  {
+   "id": "c000u0106",
+   "text": "ejemplo, encontramos que las intervenciones de robustez con aumento de datos sintéticos"
+  },
+  {
+   "id": "c000u0107",
+   "text": "mejoran la precisión en ImageNet-R y"
+  },
+  {
+   "id": "c000u0108",
+   "text": "en los cambios de distribución de falta de nitidez de imágenes del mundo real, lo que da"
+  },
+  {
+   "id": "c000u0109",
+   "text": "credibilidad al uso de puntos de referencia de robustez sintéticos y también"
+  },
+  {
+   "id": "c000u0110",
+   "text": "refuerza la hipótesis del sesgo de textura. En la conclusión,"
+  },
+  {
+   "id": "c000u0111",
+   "text": "resumimos los diversos hilos de evidencia a favor y en contra de"
+  },
+  {
+   "id": "c000u0112",
+   "text": "cada hipótesis. A través de nuestros numerosos experimentos, no"
+  },
+  {
+   "id": "c000u0113",
+   "text": "encontramos un método general que mejore consistentemente la robustez,"
+  },
+  {
+   "id": "c000u0114",
+   "text": "y algunas hipótesis requieren cualificaciones adicionales."
+  },
+  {
+   "id": "c000u0115",
+   "text": "Si bien a menudo se habla de la robustez y se mide como una sola"
+  },
+  {
+   "id": "c000u0116",
+   "text": "propiedad escalar como la precisión, nuestras investigaciones muestran que"
+  },
+  {
+   "id": "c000u0117",
+   "text": "la robustez no es tan simple. Nuestros resultados muestran que la futura"
+  },
+  {
+   "id": "c000u0118",
+   "text": "investigación sobre robustez requiere una evaluación más exhaustiva utilizando más conjuntos de datos de robustez."
+  },
+  {
+   "id": "c000u0119",
+   "text": "2. Trabajo relacionado"
+  },
+  {
+   "id": "c000u0120",
+   "text": "Puntos de referencia de robustez. Trabajos recientes [ 15,30,17]"
+  },
+  {
+   "id": "c000u0121",
+   "text": "han comenzado a caracterizar el rendimiento de los modelos en datos"
+  },
+  {
+   "id": "c000u0122",
+   "text": "fuera de la distribución (OOD) con varios nuevos conjuntos de prueba, con"
+  },
+  {
+   "id": "c000u0123",
+   "text": "hallazgos discordantes. Por ejemplo, trabajos anteriores [ 17] demuestran"
+  },
+  {
+   "id": "c000u0124",
+   "text": "que los modelos modernos de procesamiento del lenguaje natural son moderadamente robustos"
+  },
+  {
+   "id": "c000u0125",
+   "text": "a numerosos cambios de distribución naturales, y"
+  },
+  {
+   "id": "c000u0126",
+   "text": "que la precisión IID no es un predictor directo de la precisión OOD"
+  },
+  {
+   "id": "c000u0127",
+   "text": "para tareas de lenguaje natural. Para el reconocimiento de imágenes,"
+  },
+  {
+   "id": "c000u0128",
+   "text": "otro trabajo [ 15] analiza los modelos de imagen y muestra que"
+  },
+  {
+   "id": "c000u0129",
+   "text": "son sensibles a varias corrupciones de imagen simuladas (p. ej.,"
+  },
+  {
+   "id": "c000u0130",
+   "text": "ruido, falta de nitidez, clima, compresión JPEG, etc.) de su"
+  },
+  {
+   "id": "c000u0131",
+   "text": "punto de referencia ImageNet-C."
+  },
+  {
+   "id": "c000u0132",
+   "text": "Recht et al., 2019 [ 30] reproducen el conjunto de validación de ImageNet"
+  },
+  {
+   "id": "c000u0133",
+   "text": "[ 32] para usarlo como punto de referencia de cambios de distribución naturales"
+  },
+  {
+   "id": "c000u0134",
+   "text": "en visión por computadora. Sus evaluaciones muestran"
+  },
+  {
+   "id": "c000u0135",
+   "text": "una caída del 11-14% en la precisión desde ImageNet hasta el nuevo conjunto"
+  },
+  {
+   "id": "c000u0136",
+   "text": "de validación, llamado ImageNetV2, en una amplia gama de arquitecturas."
+  },
+  {
+   "id": "c000u0137",
+   "text": "[ 34] utilizan ImageNetV2 para medir la robustez natural"
+  },
+  {
+   "id": "c000u0138",
+   "text": "y concluyen que métodos como el aumento de datos"
+  },
+  {
+   "id": "c000u0139",
+   "text": "no mejoran significativamente la robustez. Recientemente, [ 8] identifican"
+  },
+  {
+   "id": "c000u0140",
+   "text": "sesgos estadísticos en la construcción de ImageNetV2, y"
+  },
+  {
+   "id": "c000u0141",
+   "text": "estiman que la reponderación de ImageNetV2 para corregir estos"
+  },
+  {
+   "id": "c000u0142",
+   "text": "sesgos da como resultado una caída menos sustancial del 3.6%."
+  },
+  {
+   "id": "c000u0143",
+   "text": "Aumento de datos. Trabajos recientes [ 13,42,18] demuestran"
+  }
+ ]
+}

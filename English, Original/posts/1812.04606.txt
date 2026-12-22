@@ -1,0 +1,1001 @@
+Published as a conference paper at ICLR 2019
+DEEPANOMALY DETECTION WITH
+OUTLIER EXPOSURE
+Dan Hendrycks
+University of California, Berkeley
+hendrycks@berkeley.eduMantas Mazeika
+University of Chicago
+mantas@ttic.eduThomas Dietterich
+Oregon State University
+tgd@oregonstate.edu
+ABSTRACT
+It is important to detect anomalous inputs when deploying machine learning
+systems. The use of larger and more complex inputs in deep learning magniﬁes
+the difﬁculty of distinguishing between anomalous and in-distribution examples.
+At the same time, diverse image and text data are available in enormous quantities.
+We propose leveraging these data to improve deep anomaly detection by training
+anomaly detectors against an auxiliary dataset of outliers, an approach we call
+Outlier Exposure (OE). This enables anomaly detectors to generalize and detect
+unseen anomalies. In extensive experiments on natural language processing and
+small- and large-scale vision tasks, we ﬁnd that Outlier Exposure signiﬁcantly
+improves detection performance. We also observe that cutting-edge generative
+models trained on CIFAR-10 may assign higher likelihoods to SVHN images
+than to CIFAR-10 images; we use OE to mitigate this issue. We also analyze the
+ﬂexibility and robustness of Outlier Exposure, and identify characteristics of the
+auxiliary dataset that improve performance.
+1 I NTRODUCTION
+Machine Learning systems in deployment often encounter data that is unlike the model’s training
+data. This can occur in discovering novel astronomical phenomena, ﬁnding unknown diseases, or
+detecting sensor failure. In these situations, models that can detect anomalies (Liu et al., 2018;
+Emmott et al., 2013) are capable of correctly ﬂagging unusual examples for human intervention, or
+carefully proceeding with a more conservative fallback policy.
+Behind many machine learning systems are deep learning models (Krizhevsky et al., 2012) which
+can provide high performance in a variety of applications, so long as the data seen at test time is
+similar to the training data. However, when there is a distribution mismatch, deep neural network
+classiﬁers tend to give high conﬁdence predictions on anomalous test examples (Nguyen et al.,
+2015). This can invalidate the use of prediction probabilities as calibrated conﬁdence estimates
+(Guo et al., 2017), and makes detecting anomalous examples doubly important.
+Several previous works seek to address these problems by giving deep neural network classiﬁers
+a means of assigning anomaly scores to inputs. These scores can then be used for detecting out-
+of-distribution (OOD) examples (Hendrycks & Gimpel, 2017; Lee et al., 2018; Liu et al., 2018).
+These approaches have been demonstrated to work surprisingly well for complex input spaces, such
+as images, text, and speech. Moreover, they do not require modeling the full data distribution, but
+instead can use heuristics for detecting unmodeled phenomena. Several of these methods detect
+unmodeled phenomena by using representations from only in-distribution data.
+In this paper, we investigate a complementary method where we train models to detect unmodeled
+data by learning cues for whether an input is unmodeled. While it is difﬁcult to model the full data
+distribution, we can learn effective heuristics for detecting out-of-distribution inputs by exposing
+the model to OOD examples, thus learning a more conservative concept of the inliers and enabling
+the detection of novel forms of anomalies. We propose leveraging diverse, realistic datasets for this
+purpose, with a method we call Outlier Exposure (OE). OE provides a simple and effective way to
+consistently improve existing methods for OOD detection.
+Through numerous experiments, we extensively evaluate the broad applicability of Outlier Expo-
+sure. For multiclass neural networks, we provide thorough results on Computer Vision and Natural
+1arXiv:1812.04606v3  [cs.LG]  28 Jan 2019
+Published as a conference paper at ICLR 2019
+Language Processing tasks which show that Outlier Exposure can help anomaly detectors generalize
+to and perform well on unseen distributions of outliers, even on large-scale images. We also demon-
+strate that Outlier Exposure provides gains over several existing approaches to out-of-distribution
+detection. Our results also show the ﬂexibility of Outlier Exposure, as we can train various mod-
+els with different sources of outlier distributions. Additionally, we establish that Outlier Exposure
+can make density estimates of OOD samples signiﬁcantly more useful for OOD detection. Fi-
+nally, we demonstrate that Outlier Exposure improves the calibration of neural network classiﬁers
+in the realistic setting where a fraction of the data is OOD. Our code is made publicly available at
+https://github.com/hendrycks/outlier-exposure .
+2 R ELATED WORK
+Out-of-Distribution Detection with Deep Networks. Hendrycks & Gimpel (2017) demonstrate
+that a deep, pre-trained classiﬁer has a lower maximum softmax probability on anomalous examples
+than in-distribution examples, so a classiﬁer can conveniently double as a consistently useful out-
+of-distribution detector. Building on this work, DeVries & Taylor (2018) attach an auxiliary branch
+onto a pre-trained classiﬁer and derive a new OOD score from this branch. Liang et al. (2018) present
+a method which can improve performance of OOD detectors that use a softmax distribution. In
+particular, they make the maximum softmax probability more discriminative between anomalies and
+in-distribution examples by pre-processing input data with adversarial perturbations (Goodfellow
+et al., 2015). Unlike in our work, their parameters are tailored to each source of anomalies.
+Lee et al. (2018) train a classiﬁer concurrently with a GAN (Radford et al., 2016; Goodfellow et al.,
+2014), and the classiﬁer is trained to have lower conﬁdence on GAN samples. For each testing
+distribution of anomalies, they tune the classiﬁer and GAN using samples from that out-distribution,
+as discussed in Appendix B of their work. Unlike Liang et al. (2018); Lee et al. (2018), in this work
+we train our method without tuning parameters to ﬁt speciﬁc types of anomaly test distributions, so
+our results are not directly comparable with their results. Many other works (de Vries et al., 2016;
+Subramanya et al., 2017; Malinin & Gales, 2018; Bevandic et al., 2018) also encourage the model
+to have lower conﬁdence on anomalous examples. Recently, Liu et al. (2018) provide theoretical
+guarantees for detecting out-of-distribution examples under the assumption that a suitably powerful
+anomaly detector is available.
+Utilizing Auxiliary Datasets. Outlier Exposure uses an auxiliary dataset entirely disjoint from
+test-time data in order to teach the network better representations for anomaly detection. Goodfel-
+low et al. (2015) train on adversarial examples to increased robustness. Salakhutdinov et al. (2011)
+pre-train unsupervised deep models on a database of web images for stronger features. Radford
+et al. (2017) train an unsupervised network on a corpus of Amazon reviews for a month in order
+to obtain quality sentiment representations. Zeiler & Fergus (2014) ﬁnd that pre-training a network
+on the large ImageNet database (Russakovsky et al., 2015) endows the network with general
+representations that are useful in many ﬁne-tuning applications. Chen & Gupta (2015); Mahajan
+et al. (2018) show that representations learned from images scraped from the nigh unlimited source
+of search engines and photo-sharing websites improve object detection performance.
+3 O UTLIER EXPOSURE
+We consider the task of deciding whether or not a sample is from a learned distribution called Din.
+Samples fromDinare called “in-distribution,” and otherwise are said to be “out-of-distribution”
+(OOD) or samples from Dout. In real applications, it may be difﬁcult to know the distribution
+of outliers one will encounter in advance. Thus, we consider the realistic setting where Doutis
+unknown. Given a parametrized OOD detector and an Outlier Exposure (OE) dataset DOE
+out, disjoint
+fromDtest
+out, we train the model to discover signals and learn heuristics to detect whether a query is
+sampled fromDinorDOE
+out. We ﬁnd that these heuristics generalize to unseen distributions Dout.
+Deep parametrized anomaly detectors typically leverage learned representations from an auxiliary
+task, such as classiﬁcation or density estimation. Given a model fand the original learning objective
+L, we can thus formalize Outlier Exposure as minimizing the objective
+E(x;y)D in[L(f(x);y) +Ex0DOE
+out[LOE(f(x0);f(x);y)]]
+over the parameters of f. In cases where labeled data is not available, then ycan be ignored.
+2
+Published as a conference paper at ICLR 2019
+Outlier Exposure can be applied with many types of data and original tasks. Hence, the speciﬁc
+formulation ofLOEis a design choice, and depends on the task at hand and the OOD detector
+used. For example, when using the maximum softmax probability baseline detector (Hendrycks &
+Gimpel, 2017), we set LOEto the cross-entropy from f(x0)to the uniform distribution (Lee et al.,
+2018). When the original objective Lis density estimation and labels are not available, we set LOE
+to a margin ranking loss on the log probabilities f(x0)andf(x).
+4 E XPERIMENTS
+We evaluate OOD detectors with and without OE on a wide range of datasets. Each evaluation con-
+sists of an in-distribution dataset Dinused to train an initial model, a dataset of anomalous examples
+DOE
+out, and a baseline detector to which we apply OE. We describe the datasets in Section 4.2. The
+OOD detectors and LOElosses are described on a case-by-case basis.
+In the ﬁrst experiment, we show that OE can help detectors generalize to new text and image
+anomalies. This is all accomplished without assuming access to the test distribution during training
+or tuning, unlike much previous work. In the conﬁdence branch experiment, we show that OE is
+ﬂexible and complements a binary anomaly detector. Then we demonstrate that using synthetic
+outliers does not work as well as using real and diverse data; previously it was assumed that we
+need synthetic data or carefully selected close-to-distribution data, but real and diverse data is
+enough. We conclude with experiments in density estimation. In these experiments we ﬁnd that a
+cutting-edge density estimator unexpectedly assigns higher density to out-of-distribution samples
+than in-distribution samples, and we ameliorate this surprising behavior with Outlier Exposure.
+4.1 E VALUATING OUT-OF-DISTRIBUTION DETECTION METHODS
+0.0 0.2 0.4 0.6 0.8 1.0
+False Positive Rate0.00.20.40.60.81.0True Positive RateROC Curve of Textures
+versus Tiny ImageNet
++OE
+MSP
+Random
+Figure 1: ROC curve with Tiny Im-
+ageNet (Din) and Textures (Dtest
+out).We evaluate out-of-distribution detection methods on their
+ability to detect OOD points. For this purpose, we treat the
+OOD examples as the positive class, and we evaluate three
+metrics: area under the receiver operating characteristic curve
+(AUROC ), area under the precision-recall curve ( AUPR ), and
+the false positive rate at N%true positive rate ( FPRN). The
+AUROC and AUPR are holistic metrics that summarize the
+performance of a detection method across multiple thresholds.
+The AUROC can be thought of as the probability that an
+anomalous example is given a higher OOD score than a
+in-distribution example (Davis & Goadrich, 2006). Thus, a
+higher AUROC is better, and an uninformative detector has
+an AUROC of 50%. The AUPR is useful when anomalous
+examples are infrequent (Manning & Sch ¨utze, 1999), as
+it takes the base rate of anomalies into account. During
+evaluation with these metrics, the base rate of Dtest
+outtoDtest
+in
+test examples in all of our experiments is 1:5.
+Whereas the previous two metrics represent the detection performance across various thresholds, the
+FPRNmetric represents performance at one strict threshold. By observing performance at a strict
+threshold, we can make clear comparisons among strong detectors. The FPR Nmetric (Liu et al.,
+2018; Kumar et al., 2016; Balntas et al., 2016) is the probability that an in-distribution example
+(negative) raises a false alarm when N%of anomalous examples (positive) are detected, so a lower
+FPRNis better. Capturing nearly all anomalies with few false alarms can be of high practical value.
+4.2 D ATASETS
+4.2.1 I N-DISTRIBUTION DATASETS
+SVHN. The SVHN dataset (Netzer et al., 2011) contains 3232color images of house numbers.
+There are ten classes comprised of the digits 0-9. The training set has 604;388images, and the test
+set has 26;032images. For preprocessing, we rescale the pixels to be in the interval [0;1].
+CIFAR. The two CIFAR (Krizhevsky & Hinton, 2009) datasets contain 3232natural color
+images. CIFAR-10 has ten classes while CIFAR-100 has 100. CIFAR-10 and CIFAR-100 classes
+3
+Published as a conference paper at ICLR 2019
+are disjoint but have similiarities. For example, CIFAR-10 has “automobiles” and “trucks” but not
+CIFAR-100’s “pickup truck” class. Both have 50;000training images and 10;000test images. For
+this and the remaining image datasets, each image is standardized channel-wise.
+Tiny ImageNet. The Tiny ImageNet dataset (Johnson et al.) is a 200-class subset of the ImageNet
+(Russakovsky et al., 2015) dataset where images are resized and cropped to 6464resolution.
+The dataset’s images were cropped using bounding box information so that cropped images contain
+the target, unlike Downsampled ImageNet (Chrabaszcz et al., 2017). The training set has 100;000
+images and the test set has 10;000images.
+Places365. The Places365 training dataset (Zhou et al., 2017) consists in 1;803;460large-scale
+photographs of scenes. Each photograph belongs to one of 365 classes.
+20 Newsgroups. 20 Newsgroups is a text classiﬁcation dataset of newsgroup documents with 20
+classes and approximately 20;000examples split evenly among the classes. We use the standard
+60/40train/test split.
+TREC. TREC is a question classiﬁcation dataset with 50ﬁne-grained classes and 5;952individ-
+ual questions. We reserve 500examples for the test set, and use the rest for training.
+SST. The Stanford Sentiment Treebank dataset (Socher et al., 2013) consists of movie reviews
+expressing positive or negative sentiment. SST has 8;544reviews for training and 2;210for testing.
+4.2.2 O UTLIER EXPOSURE DATASETS
+80 Million Tiny Images. 80 Million Tiny Images (Torralba et al., 2008) is a large-scale, diverse
+dataset of 3232natural images scrapped from the web. We use this dataset as DOE
+outfor experiments
+with SVHN, CIFAR-10, and CIFAR-100 as Din. We remove all examples of 80 Million Tiny Images
+which appear in the CIFAR datasets, so that DOE
+outandDtest
+outare disjoint. In Section 5 we note that
+only a small fraction of this dataset is necessary for successful OE.
+ImageNet-22K. We use the ImageNet dataset with images from approximately 22 thousand
+classes asDOE
+outfor Tiny ImageNet and Places365 since images from 80 Million Tiny Images are
+too low-resolution. To make DOE
+outandDtest
+outare disjoint, images in ImageNet-1K are removed.
+WikiText-2. WikiText-2 is a corpus of Wikipedia articles typically used for language modeling.
+We use WikiText-2 as DOE
+outfor language modeling experiments with Penn Treebank as Din. For
+classiﬁcation tasks on 20 Newsgroups, TREC, and SST, we treat each sentence of WikiText-2 as an
+individual example, and use simple ﬁlters to remove low-quality sentences.
+4.3 M ULTICLASS CLASSIFICATION
+In what follows, we use Outlier Exposure to enhance the performance of existing OOD detection
+techniques with multiclass classiﬁcation as the original task. Throughout the following experiments,
+we letx2X be a classiﬁer’s input and y2Y =f1;2;:::;kgbe a class. We also represent the
+classiﬁer with the function f:X!Rk, such that for any x,1Tf(x) = 1 andf(x)0.
+Maximum Softmax Probability (MSP). Consider the maximum softmax probability baseline
+(Hendrycks & Gimpel, 2017) which gives an input xthe OOD score max cfc(x). Out-of-
+distribution samples are drawn from various unseen distributions (Appendix A). For each task, we
+test with approximately twice the number of Dtest
+outdistributions compared to most other papers, and
+we also test on NLP tasks. The quality of the OOD example scores are judged with the metrics
+described in Section 4.1. For this multiclass setting, we perform Outlier Exposure by ﬁne-tuning a
+pre-trained classiﬁer fso that its posterior is more uniform on DOE
+outsamples. Speciﬁcally, the ﬁne-
+tuning objective is E(x;y)D in[ logfy(x)] +ExDOE
+out[H(U;f(x))];whereHis the cross entropy
+andUis the uniform distribution over kclasses. When there is class imbalance, we could encourage
+f(x)to match (P(y= 1);:::;P (y=k)); yet for the datasets we consider, matching Uworks well
+enough. Also, note that training from scratch with OE can result in even better performance than
+ﬁne-tuning (Appendix C). This approach works on different architectures as well (Appendix D).
+Unlike Liang et al. (2018); Lee et al. (2018) and like Hendrycks & Gimpel (2017); DeVries & Taylor
+(2018), we do not tune our hyperparameters for each Dtest
+outdistribution, so that Dtest
+outis kept unknown
+like with real-world anomalies. Instead, the coefﬁcients were determined early in experimentation
+with validationDval
+outdistributions described in Appendix A. In particular, we use = 0:5for vision
+experiments and = 1:0for NLP experiments. Like previous OOD detection methods involving
+network ﬁne-tuning, we chose so that impact on classiﬁcation accuracy is negligible.
+4
+Published as a conference paper at ICLR 2019
+For nearly all of the vision experiments, we train Wide Residual Networks (Zagoruyko & Ko-
+modakis, 2016) and then ﬁne-tune network copies with OE for 10 epochs. However we use a pre-
+trained ResNet-18 for Places365. For NLP experiments, we train 2-layer GRUs (Cho et al., 2014)
+for 5 epochs, then ﬁne-tune network copies with OE for 2 epochs. Networks trained on CIFAR-
+10 or CIFAR-100 are exposed to images from 80 Million Tiny Images, and the Tiny ImageNet
+and Places365 classiﬁers are exposed to ImageNet-22K. NLP classiﬁers are exposed to WikiText-2.
+Further architectural and training details are in Appendix B. For all tasks, OE improves average
+performance by a large margin. Averaged results are shown in Tables 1 and 2. Sample ROC curves
+are shown in Figures 1 and 4. Detailed results on individual Dtest
+outdatasets are in Table 7 and Table 8
+in Appendix A. Notice that the SVHN classiﬁer with OE can be used to detect new anomalies such
+as emojis and street view alphabet letters, even though Dtest
+OEis a dataset of natural images. Thus,
+Outlier Exposure helps models to generalize to unseen Dtest
+outdistributions far better than the baseline.
+FPR95# AUROC" AUPR"
+Din MSP +OE MSP +OE MSP +OE
+SVHN 6.3 0.1 98.0 100.0 91.1 99.9
+CIFAR-10 34.9 9.5 89.3 97.8 59.2 90.5
+CIFAR-100 62.7 38.5 73.1 87.9 30.1 58.2
+Tiny ImageNet 66.3 14.0 64.9 92.2 27.2 79.3
+Places365 63.5 28.2 66.5 90.6 33.1 71.0
+Table 1: Out-of-distribution image detection for the maximum softmax probability (MSP) baseline
+detector and the MSP detector after ﬁne-tuning with Outlier Exposure (OE). Results are percentages
+and also an average of 10 runs. Expanded results are in Appendix A.
+FPR90# AUROC" AUPR"
+Din MSP +OE MSP +OE MSP +OE
+20 Newsgroups 42.4 4.9 82.7 97.7 49.9 91.9
+TREC 43.5 0.8 82.1 99.3 52.2 97.6
+SST 74.9 27.3 61.6 89.3 22.9 59.4
+Table 2: Comparisons between the MSP baseline and the MSP of the natural language classiﬁer
+ﬁne-tuned with OE. Results are percentages and averaged over 10 runs.
+Conﬁdence Branch. A recently proposed OOD detection technique (DeVries & Taylor, 2018)
+involves appending an OOD scoring branch b:X ! [0;1]onto a deep network. Trained with
+samples from only Din, this branch estimates the network’s conﬁdence on any input. The creators
+of this technique made their code publicly available, so we use their code to train new 40-4 Wide
+Residual Network classiﬁers. We ﬁne-tune the conﬁdence branch with Outlier Exposure by adding
+0:5ExDOE
+out[logb(x)]to the network’s original optimization objective. In Table 3, the baseline values
+are derived from the maximum softmax probabilities produced by the classiﬁer trained with DeVries
+& Taylor (2018)’s publicly available training code. The conﬁdence branch improves over this MSP
+detector, and after OE, the conﬁdence branch detects anomalies more effectively.
+FPR95# AUROC" AUPR"
+Din MSP Branch +OE MSP Branch +OE MSP Branch +OE
+CIFAR-10 49.3 38.7 20.8 84.4 86.9 93.7 51.9 48.6 66.6
+CIFAR-100 55.6 47.9 42.0 77.6 81.2 85.5 36.5 44.4 54.7
+Tiny ImageNet 64.3 66.9 20.1 65.3 63.4 90.6 30.3 25.7 75.2
+Table 3: Comparison among the maximum softmax probability, Conﬁdence Branch, and Conﬁdence
+Branch + OE OOD detectors. The same network architecture is used for all three detectors. All
+results are percentages, and averaged across all Dtest
+outdatasets.
+Synthetic Outliers. Outlier Exposure leverages the simplicity of downloading real datasets, but it
+is possible to generate synthetic outliers. Note that we made an attempt to distort images with noise
+and use these as outliers for OE, but the classiﬁer quickly memorized this statistical pattern and did
+not detect new OOD examples any better than before (Hafner et al., 2018). A method with better
+5
+Published as a conference paper at ICLR 2019
+success is from Lee et al. (2018). They carefully train a GAN to generate synthetic examples near the
+classiﬁer’s decision boundary. The classiﬁer is encouraged to have a low maximum softmax proba-
+bility on these synthetic examples. For CIFAR classiﬁers, they mention that a GAN can be a better
+source of anomalies than datasets such as SVHN. In contrast, we ﬁnd that the simpler approach of
+drawing anomalies from a diverse dataset is sufﬁcient for marked improvements in OOD detection.
+We train a 40-4 Wide Residual Network using Lee et al. (2018)’s publicly available code, and use
+the network’s maximum softmax probabilities as our baseline. Another classiﬁer trains concurrently
+with a GAN so that the classiﬁer assigns GAN-generated examples a high OOD score. We want each
+Dtest
+outto be novel. Consequently we use their code’s default hyperparameters, and exactly one model
+encounters all tested Dtest
+outdistributions. This is unlike their work since, for each Dtest
+outdistribution,
+they train and tune a new network. We do not evaluate on Tiny ImageNet, Places365, nor text, since
+DCGANs cannot stably generate such images and text reliably. Lastly, we take the network trained
+in tandem with a GAN and ﬁne-tune it with OE. Table 4 shows the large gains from using OE with
+a real and diverse dataset over using synthetic samples from a GAN.
+FPR95# AUROC" AUPR"
+Din MSP +GAN +OE MSP +GAN +OE MSP +GAN +OE
+CIFAR-10 32.3 37.3 11.8 88.1 89.6 97.2 51.1 59.0 88.5
+CIFAR-100 66.6 66.2 49.0 67.2 69.3 77.9 27.4 33.0 44.7
+Table 4: Comparison among the maximum softmax probability (MSP), MSP + GAN, and MSP +
+GAN + OE OOD detectors. The same network architecture is used for all three detectors. All results
+are percentages and averaged across all Dtest
+outdatasets.
+4.4 D ENSITY ESTIMATION
+In-Distribution
++OE3.03.13.23.33.4
+Anomaly Score (BPP)3.06 3.08
+Out-of-Distribution
++OE3.03.13.23.33.4
+Anomaly Score (BPP)2.983.43
+Figure 2: OOD scores from
+PixelCNN++ on images from
+CIFAR-10 and SVHN.Density estimators learn a probability density function over the data
+distributionDin. Anomalous examples should have low probability
+density, as they are scarce in Dinby deﬁnition (Nalisnick et al.,
+2019). Consequently, density estimates are another means by which
+to score anomalies (Zong et al., 2018). We show the ability of OE
+to improve density estimates on low-probability, outlying data.
+PixelCNN++. Autoregressive neural density estimators provide a
+way to parametrize the probability density of image data. Although
+sampling from these architectures is slow, they allow for evaluating
+the probability density with a single forward pass through a CNN,
+making them promising candidates for OOD detection. We use Pix-
+elCNN++ (Salimans et al., 2017) as a baseline OOD detector, and
+we train it on CIFAR-10. The OOD score of example xis the bits
+per pixel (BPP), deﬁned as nll (x)=num_pixels , where nll is the
+negative log-likelihood. With this loss we ﬁne-tune for 2 epochs us-
+ing OE, which we ﬁnd is sufﬁcient for the training loss to converge.
+Here OE is implemented with a margin loss over the log-likelihood
+difference between in-distribution and anomalous examples, so that
+the loss for a sample xinfromDinand pointxoutfromDOE
+outis
+maxf0;num_pixels +nll(xin) nll(xout)g:
+Results are shown in Table 5. Notice that PixelCNN++ without OE unexpectedly assigns lower BPP
+from SVHN images than CIFAR-10 images. For all Dtest
+outdatasets, OE signiﬁcantly improves results.
+Language Modeling. We next explore using OE on language models. We use QRNN (Merity
+et al., 2018a;b) language models as baseline OOD detectors. For the OOD score, we use bits per
+character (BPC) or bits per word (BPW), deﬁned as nll (x)=sequence_length , where nll (x)is
+the negative log-likelihood of the sequence x. Outlier Exposure is implemented by adding the cross
+entropy to the uniform distribution on tokens from sequences in DOE
+outas an additional loss term.
+ForDin, we convert the language-modeling version of Penn Treebank, split into sequences of length
+70 for backpropagation for word-level models, and 150 for character-level models. We do not train
+or evaluate with preserved hidden states as in BPTT. This is because retaining hidden states would
+6
+Published as a conference paper at ICLR 2019
+FPR95# AUROC" AUPR"
+DinDtest
+out BPP +OE BPP +OE BPP +OE
+CIFAR-10Gaussian 0.0 0.0 100.0 100.0 100.0 99.6
+Rademacher 61.4 50.3 44.2 56.5 14.2 17.3
+Blobs 17.2 1.3 93.2 99.5 60.0 96.2
+Textures 96.8 48.9 69.4 88.8 40.9 70.0
+SVHN 98.8 86.9 15.8 75.8 9.7 60.0
+Places365 86.1 50.3 74.8 89.3 38.6 70.4
+LSUN 76.9 43.2 76.4 90.9 36.5 72.4
+CIFAR-100 96.1 89.8 52.4 68.5 19.0 41.9
+Mean 66.6 46.4 65.8 83.7 39.9 66.0
+Table 5: OOD detection results with a PixelCNN++ density estimator, and the same estimator after
+applying OE. The model’s bits per pixel (BPP) scores each sample. All results are percentages. Test
+distributionsDtest
+outare described in Appendix A.
+greatly simplify the task of OOD detection. Accordingly, the OOD detection task is to provide a
+score for 70- or 150-token sequences in the unseen Dtest
+outdatasets.
+We train word-level models for 300 epochs, and character-level models for 50 epochs. We then
+ﬁne-tune using OE on WikiText-2 for 5 epochs. For the character-level language model, we create
+a character-level version of WikiText-2 by converting words to lowercase and leaving out characters
+which do not appear in PTB. OOD detection results for the word-level and character-level language
+models are shown in Table 6; expanded results and Dtest
+outdescriptions are in Appendix F. In all cases,
+OE improves over the baseline, and the improvement is especially large for the word-level model.
+FPR90# AUROC" AUPR"
+Din BPC/BPW +OE BPC/BPW +OE BPC/BPW +OE
+PTB Characters 99.0 89.4 77.5 86.3 76.0 86.7
+PTB Words 48.5 0.98 81.2 99.2 44.0 97.8
+Table 6: OOD detection results on Penn Treebank language models. Results are percentages aver-
+aged over theDtest
+outdatasets. Expanded results are in Appendix F.
+5 D ISCUSSION
+Extensions to Multilabel Classiﬁers and the Reject Option. Outlier Exposure can work in more
+classiﬁcation regimes than just those considered above. For example, a multi label classiﬁer trained
+on CIFAR-10 obtains an 88.8% mean AUROC when using the maximum prediction probability
+as the OOD score. By training with OE to decrease the classiﬁer’s output probabilities on OOD
+samples, the mean AUROC increases to 97.1%. This is slightly less than the AUROC for a
+multiclass model tuned with OE. An alternative OOD detection formulation is to give classiﬁers
+a “reject class” (Bartlett & Wegkamp, 2008). Outlier Exposure is also ﬂexible enough to improve
+performance in this setting, but we ﬁnd that even with OE, classiﬁers with the reject option or
+multilabel outputs are not as competitive as OOD detectors with multiclass outputs.
+Flexibility in Choosing DOE
+out.Early in experimentation, we found that the choice of DOE
+outis impor-
+tant for generalization to unseen Dtest
+outdistributions. For example, adding Gaussian noise to samples
+fromDinto createDOE
+outdoes not teach the network to generalize to unseen anomaly distributions for
+complexDin. Similarly, we found in Section 4.3 that synthetic anomalies do not work as well as real
+data forDOE
+out. In contrast, our experiments demonstrate that the large datasets of realistic anomalies
+described in Section 4.2.2 do generalize to unseen Dtest
+outdistributions.
+In addition to size and realism, we found diversity of DOE
+outto be an important factor. Concretely, a
+CIFAR-100 classiﬁer with CIFAR-10 as DOE
+outhardly improves over the baseline. A CIFAR-10 clas-
+siﬁer exposed to ten CIFAR-100 outlier classes corresponds to an average AUPR of 78.5%. Exposed
+to 30 such classes, the classiﬁer’s average AUPR becomes 85.1%. Next, 50 classes corresponds to
+85.3%, and from thereon additional CIFAR-100 classes barely improve performance. This suggests
+that dataset diversity is important, not just size. In fact, experiments in this paper often used around
+7
+Published as a conference paper at ICLR 2019
+1% of the images in the 80 Million Tiny Images dataset since we only brieﬂy ﬁne-tuned the models.
+We also found that using only 50,000 examples from this dataset led to a negligible degradation in
+detection performance. Additionally, DOE
+outdatasets with signiﬁcantly different statistics can perform
+similarly. For instance, using the Project Gutenberg dataset in lieu of WikiText-2 for DOE
+outin the
+SST experiments gives an average AUROC of 90.1% instead of 89.3%.
+Closeness ofDtest
+out,DOE
+out, andDtest
+in.Our experiments show several interesting effects of the close-
+ness of the datasets involved. Firstly, we ﬁnd that Dtest
+outandDOE
+outneed not be close for training with
+OE to improve performance on Dtest
+out. In Appendix A, we observe that an OOD detector for SVHN
+has its performance improve with Outlier Exposure even though (1) DOE
+outsamples are images of nat-
+ural scenes rather than digits, and (2) Dtest
+outincludes unnatural examples such as emojis. We observed
+the same in our preliminary experiments with MNIST; using 80 Million Tiny Images as DOE
+out, OE
+increased the AUPR from 94.2% to 97.0%.
+Secondly, we ﬁnd that the closeness of DOE
+outtoDtest
+incan be an important factor in the success of
+OE. In the NLP experiments, preprocessing DOE
+outto be closer toDinimproves OOD detection per-
+formance signiﬁcantly. Without preprocessing, the network may discover easy-to-learn cues which
+reveal whether the input is in- or out-of-distribution, so the OE training objective can be optimized
+in unintended ways. That results in weaker detectors. In a separate experiment, we use Online Hard
+Example Mining so that difﬁcult outliers have more weight in Outlier Exposure. Although this im-
+proves performance on the hardest anomalies, anomalies without plausible local statistics like noise
+are detected slightly less effectively than before. Thus hard or close-to-distribution examples do
+not necessarily teach the detector all valuable heuristics for detecting various forms of anomalies.
+Real-world applications of OE could use the method of Sun et al. (2018) to reﬁne a scraped DOE
+out
+auxiliary dataset to be appropriately close to Dtest
+in.
+SVHNCIFAR-10 CIFAR-100Tiny ImageNet0510152025RMS Calibration Error (%)Calibration Error with Outlier Exposure
+Temperature Tuning
++OE
+Figure 3: Root Mean Square Calibration Error
+values with temperature tuning and temperature
+tuning + OE across various datasets.OE Improves Calibration. When using
+classiﬁers for prediction, it is important that
+conﬁdence estimates given for the predictions do
+not misrepresent empirical performance. A cal-
+ibrated classiﬁer gives conﬁdence probabilities
+that match the empirical frequency of correct-
+ness. That is, if a calibrated model predicts an
+event with 30% probability, then 30% of the time
+the event transpires.
+Existing conﬁdence calibration approaches con-
+sider the standard setting where data at test-time
+is always drawn from Din. We extend this set-
+ting to include examples from Dtest
+outat test-time
+since systems should provide calibrated probabil-
+ities on both in- and out-of-distribution samples.
+The classiﬁer should have low-conﬁdence predic-
+tions on these OOD examples, since they do not
+have a class. Building on the temperature tuning
+method of Guo et al. (2017), we demonstrate that
+OE can improve calibration performance in this realistic setting. Summary results are shown in
+Figure 3. Detailed results and a description of the metrics are in Appendix G.
+6 C ONCLUSION
+In this paper, we proposed Outlier Exposure, a simple technique that enhances many current OOD
+detectors across various settings. It uses out-of-distribution samples to teach a network heuristics
+to detect new, unmodeled, out-of-distribution examples. We showed that this method is broadly ap-
+plicable in vision and natural language settings, even for large-scale image tasks. OE can improve
+model calibration and several previous anomaly detection techniques. Further, OE can teach density
+estimation models to assign more plausible densities to out-of-distribution samples. Finally, Out-
+lier Exposure is computationally inexpensive, and it can be applied with low overhead to existing
+systems. In summary, Outlier Exposure is an effective and complementary approach for enhancing
+out-of-distribution detection systems.
+8
+Published as a conference paper at ICLR 2019
+ACKNOWLEDGMENTS
+We thank NVIDIA for donating GPUs used in this research. This research was supported by a grant
+from the Future of Life Institute.
+REFERENCES
+Vassileios Balntas, Edgar Riba, Daniel Ponsa, and Krystian Mikolajczyk. Learning local feature
+descriptors with triplets and shallow convolutional neural networks. British Machine Vision Con-
+ference , 2016.
+Peter L Bartlett and Marten H Wegkamp. Classiﬁcation with a reject option using a hinge loss.
+Journal of Machine Learning Research , 2008.
+Petra Bevandic, Sinisa Segvic, Ivan Kreso, and Marin Orsic. Discriminative out-of-distribution
+detection for semantic segmentation. arXiv preprint , 2018.
+Ann Bies, Justin Mott, Colin Warner, and Seth Kulick. English web treebank, 2012.
+Xinlei Chen and Abhinav Gupta. Webly supervised learning of convolutional networks. In Interna-
+tional Conference on Computer Vision , 2015.
+Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Dzmitry Bahdanau, Fethi Bougares, Hol-
+ger Schwenk, and Yoshua Bengio. Learning phrase representations using rnn encoder-decoder
+for statistical machine translation. Empirical Methods in Natural Language Processing , 2014.
+Patryk Chrabaszcz, Ilya Loshchilov, and Frank Hutter. A downsampled variant of imagenet as an
+alternative to the cifar datasets. arXiv preprint , 2017.
+Mircea Cimpoi, Subhransu Maji, Iasonas Kokkinos, Sammy Mohamed, and Andrea Vedaldi. De-
+scribing textures in the wild. Computer Vision and Pattern Recognition , 2014.
+Jesse Davis and Mark Goadrich. The relationship between precision-recall and ROC curves. In
+International Conference on Machine Learning , 2006.
+Harm de Vries, Roland Memisevic, and Aaron Courville. Deep learning vector quantization. In
+European Symposium on Artiﬁcial Neural Networks, Computational Intelligence and Machine
+Learning , 2016.
+Terrance DeVries and Graham W Taylor. Learning conﬁdence for out-of-distribution detection in
+neural networks. arXiv preprint arXiv:1802.04865 , 2018.
+Andrew F Emmott, Shubhomoy Das, Thomas Dietterich, Alan Fern, and Weng-Keen Wong. Sys-
+tematic construction of anomaly detection benchmarks from real data. In Proceedings of the ACM
+SIGKDD workshop on outlier detection and description . ACM, 2013.
+Ian Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair,
+Aaron Courville, and Yoshua Bengio. Generative adversarial networks. Neural Information Pro-
+cessing Systems , 2014.
+Ian J. Goodfellow, Jonathon Shlens, and Christian Szegedy. Explaining and harnessing adversarial
+examples. In International Conference on Machine Learning , 2015.
+Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger. On calibration of modern neural
+networks. International Conference on Machine Learning , 2017.
+Danijar Hafner, Dustin Tran, Alex Irpan, Timothy Lillicrap, and James Davidson. Reliable uncer-
+tainty estimates in deep neural networks using noise contrastive priors. International Conference
+on Machine Learning Workshop , 2018.
+Dan Hendrycks and Thomas Dietterich. Benchmarking neural network robustness to common cor-
+ruptions and surface variations. arXiv preprint , 2018.
+9
+Published as a conference paper at ICLR 2019
+Dan Hendrycks and Kevin Gimpel. A baseline for detecting misclassiﬁed and out-of-distribution
+examples in neural networks. International Conference on Learning Representations , 2017.
+Johnson et al. Tiny imagenet visual recognition challenge. URL https://tiny-imagenet.
+herokuapp.com .
+Alex Krizhevsky and Geoffrey Hinton. Learning multiple layers of features from tiny images. Tech-
+nical report, University of Toronto, 2009.
+Alex Krizhevsky, Ilya Sutskever, and Geoffrey E Hinton. Imagenet classiﬁcation with deep convo-
+lutional neural networks. Neural Information Processing Systems , 2012.
+V olodymyr Kuleshov and Percy Liang. Calibrated structured prediction. Neural Information Pro-
+cessing Systems , 2015.
+Vijay Kumar, Gustavo Carneiro, and Ian Reid. Learning local image descriptors with deep siamese
+and triplet convolutional networks by minimizing global loss functions. Computer Vision and
+Pattern Recognition , 2016.
+Kimin Lee, Honglak Lee, Kibok Lee, and Jinwoo Shin. Training conﬁdence-calibrated classiﬁers
+for detecting out-of-distribution samples. International Conference on Learning Representations ,
+2018.
+Shiyu Liang, Yixuan Li, and R. Srikant. Enhancing the reliability of out-of-distribution image
+detection in neural networks. International Conference on Learning Representations , 2018.
+Si Liu, Risheek Garrepalli, Thomas Dietterich, Alan Fern, and Dan Hendrycks. Open category
+detection with PAC guarantees. In Proceedings of International Conference on Machine Learning ,
+2018.
+Ilya Loshchilov and Frank Hutter. Sgdr: Stochastic gradient descent with warm restarts, 2017.
+Dhruv Mahajan, Ross Girshick, Vignesh Ramanathan, Kaiming He, Manohar Paluri, Yixuan Li,
+Ashwin Bharambe, and Laurens van der Maaten. Exploring the limits of weakly supervised
+pretraining. arXiv preprint , 2018.
+Andrey Malinin and Mark Gales. Predictive uncertainty estimation via prior networks. Neural
+Information Processing Systems , 2018.
+Chris Manning and Hinrich Sch ¨utze. Foundations of Statistical Natural Language Processing . MIT
+Press, 1999.
+Stephen Merity, Nitish Shirish Keskar, and Richard Socher. Regularizing and Optimizing LSTM
+Language Models. International Conference on Learning Representations , 2018a.
+Stephen Merity, Nitish Shirish Keskar, and Richard Socher. An Analysis of Neural Language Mod-
+eling at Multiple Scales. arXiv preprint , 2018b.
+Eric Nalisnick, Akihiro Matsukawa, Yee Whye Teh, Dilan Gorur, and Balaji Lakshminarayanan.
+Do deep generative models know what they don’t know? International Conference on Learning
+Representations , 2019.
+Yuval Netzer, Tao Wang, Adam Coates, Alessandro Bissacco, Bo Wu, and Andrew Y . Ng. Reading
+digits in natural images with unsupervised feature learning. In NIPS Workshop on Deep Learning
+and Unsupervised Feature Learning , 2011.
+Anh Nguyen, Jason Yosinski, and Jeff Clune. Deep neural networks are easily fooled: High conﬁ-
+dence predictions for unrecognizable images. In Computer Vision and Pattern Recognition , 2015.
+Khanh Nguyen and Brendan O’Connor. Posterior calibration and exploratory analysis for natural
+language processing models. Empirical Methods in Natural Language Processing , 2015.
+Joan Pastor-Pellicer, Francisco Zamora-Mart ´ınez, Salvador Espa ˜na-Boquera, and Mar ´ıa Jos ´e Castro-
+Bleda. F-measure as the error function to train neural networks. In International Work-Conference
+on Artiﬁcial Neural Networks (IWANN) , 2013.
+10
+Published as a conference paper at ICLR 2019
+Alec Radford, Luke Metz, and Soumith Chintala. Unsupervised representation learning with deep
+convolutional generative adversarial networks. International Conference on Machine Learning ,
+2016.
+Alec Radford, Rafal Jozefowicz, and Ilya Sutskever. Learning to generate reviews and discovering
+sentiment. arXiv preprint , 2017.
+Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, Sanjeev Satheesh, Sean Ma, Zhiheng
+Huang, Andrej Karpathy, Aditya Khosla, Michael Bernstein, et al. Imagenet large scale visual
+recognition challenge. International Journal of Computer Vision , 2015.
+Ruslan Salakhutdinov, Joshua Tenenbaum, and Antonio Torralba. Learning to learn with compound
+hd models. In Neural Information Processing Systems , 2011.
+Tim Salimans and Diederik Kingma. Weight normalization: A simple reparameterization to accel-
+erate training of deep neural networks. NIPS , 2016.
+Tim Salimans, Andrej Karpathy, Xi Chen, and Diederik P Kingma. PixelCNN++: Improving the
+PixelCNN with discretized logistic mixture likelihood and other modiﬁcations. International
+Conference on Learning Representations , 2017.
+Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher Manning, Andrew Ng, and
+Christopher Potts. Recursive deep models for semantic compositionality over a sentiment tree-
+bank. In Conference on Empirical Methods in Natural Language Processing , 2013.
+Akshayvarun Subramanya, Suraj Srinivas, and R.Venkatesh Babu. Conﬁdence estimation in deep
+neural networks via density modelling. arXiv preprint , 2017.
+Chen Sun, Abhinav Shrivastava, Saurabh Singh, and Abhinav Gupta. Large scale ﬁne-grained cate-
+gorization and the effectiveness of domain-speciﬁc transfer learning. Yin Cui and Yang Song and
+Chen Sun and Andrew Howard and Serge Belongie , 2018.
+Antonio Torralba, Rob Fergus, and William T Freeman. 80 million tiny images: A large data set for
+nonparametric object and scene recognition. Pattern Analysis and Machine Intelligence , 2008.
+Fisher Yu, Yinda Zhang, Shuran Song, Ari Seff, and Jianxiong Xiao. LSUN: construction of a
+large-scale image dataset using deep learning with humans in the loop. CoRR , 2015.
+Sergey Zagoruyko and Nikos Komodakis. Wide residual networks. British Machine Vision Confer-
+ence, 2016.
+Matthew D Zeiler and Rob Fergus. Visualizing and understanding convolutional networks. In
+European Conference on Computer Vision . Springer, 2014.
+Bolei Zhou, Agata Lapedriza, Aditya Khosla, Aude Oliva, and Antonio Torralba. Places: A 10
+million image database for scene recognition. Pattern Analysis and Machine Intelligence , 2017.
+Bo Zong, Qi Song, Martin Renqiang Min, Wei Cheng, Cristian Lumezanu, Daeki Cho, and Haifeng
+Chen. Deep autoencoding gaussian mixture model for unsupervised anomaly detection. Interna-
+tional Conference on Learning Representations , 2018.
+11
+Published as a conference paper at ICLR 2019
+A E XPANDED MULTICLASS RESULTS
+Expanded mutliclass out-of-distribution detection results are in Table 7 and Table 8.
+FPR95# AUROC" AUPR"
+DinDtest
+out MSP +OE MSP +OE MSP +OESVHNGaussian 5.4 0.0 98.2 100. 90.5 100.
+Bernoulli 4.4 0.0 98.6 100. 91.9 100.
+Blobs 3.7 0.0 98.9 100. 93.5 100.
+Icons-50 11.4 0.3 96.4 99.8 87.2 99.2
+Textures 7.2 0.2 97.5 100. 90.9 99.7
+Places365 5.6 0.1 98.1 100. 92.5 99.9
+LSUN 6.4 0.1 97.8 100. 91.0 99.9
+CIFAR-10 6.0 0.1 98.0 100. 91.2 99.9
+Chars74K 6.4 0.1 97.9 100. 91.5 99.9
+Mean 6.28 0.07 97.95 99.96 91.12 99.85CIFAR-10Gaussian 14.4 0.7 94.7 99.6 70.0 94.3
+Rademacher 47.6 0.5 79.9 99.8 32.3 97.4
+Blobs 16.2 0.6 94.5 99.8 73.7 98.9
+Textures 42.8 12.2 88.4 97.7 58.4 91.0
+SVHN 28.8 4.8 91.8 98.4 66.9 89.4
+Places365 47.5 17.3 87.8 96.2 57.5 87.3
+LSUN 38.7 12.1 89.1 97.6 58.6 89.4
+CIFAR-100 43.5 28.0 87.9 93.3 55.8 76.2
+Mean 34.94 9.50 89.27 97.81 59.16 90.48CIFAR-100Gaussian 54.3 12.1 64.7 95.7 19.7 71.1
+Rademacher 39.0 17.1 79.4 93.0 30.1 56.9
+Blobs 58.0 12.1 75.3 97.2 29.7 86.2
+Textures 71.5 54.4 73.8 84.8 33.3 56.3
+SVHN 69.3 42.9 71.4 86.9 30.7 52.9
+Places365 70.4 49.8 74.2 86.5 33.8 57.9
+LSUN 74.0 57.5 70.7 83.4 28.8 51.4
+CIFAR-10 64.9 62.1 75.4 75.7 34.3 32.6
+Mean 62.66 38.50 73.11 87.89 30.05 58.15Tiny ImageNetGaussian 72.6 45.4 33.7 76.5 12.3 28.6
+Rademacher 51.7 49.0 62.0 65.1 18.8 20.0
+Blobs 79.4 0.0 48.2 100. 14.4 99.9
+Textures 76.4 4.8 70.4 98.5 31.4 95.8
+SVHN 52.3 0.4 80.8 99.8 42.8 98.2
+Places365 63.6 0.4 76.9 99.8 36.3 99.3
+LSUN 67.0 0.4 74.2 99.9 31.2 99.5
+ImageNet 67.3 11.6 72.8 97.9 30.0 92.9
+Mean 66.27 13.99 64.86 92.18 27.15 79.26Places365Gaussian 37.1 9.4 72.2 93.5 23.5 54.1
+Rademacher 60.4 13.5 47.7 90.2 14.6 44.9
+Blobs 73.7 0.1 41.9 100.0 13.0 99.4
+Icons-50 59.1 0.0 82.7 99.9 49.9 99.7
+Textures 84.1 49.9 66.6 91.4 24.6 75.7
+SVHN 19.9 0.0 96.6 100.0 90.5 99.9
+ImageNet 86.3 65.3 63.0 86.5 25.1 69.7
+Places69 87.3 87.5 61.5 63.1 23.4 24.9
+Mean 63.46 28.21 66.51 90.57 33.08 71.04
+Table 7: Vision OOD example detection for the maximum softmax probability (MSP) baseline de-
+tector and the MSP detector after ﬁne-tuning with Outlier Exposure (OE). All results are percentages
+and the result of 10 runs. Values are rounded so that 99:95% rounds to 100% . More results are in
+Appendix E.
+12
+Published as a conference paper at ICLR 2019
+FPR90# AUROC" AUPR"
+DinDtest
+out MSP +OE MSP +OE MSP +OE20 NewsgroupsSNLI 38.2 12.5 87.7 95.1 71.3 86.3
+IMDB 45.0 18.6 79.9 93.5 42.6 74.5
+Multi30K 54.5 3.2 78.3 97.3 45.8 93.7
+WMT16 45.8 2.0 80.2 98.8 43.7 96.1
+Yelp 45.9 3.9 78.7 97.8 38.1 87.9
+EWT-A 36.1 1.2 86.2 99.2 58.2 97.3
+EWT-E 31.9 1.4 87.8 99.2 60.3 97.2
+EWT-N 41.7 1.8 83.1 98.7 46.2 95.7
+EWT-R 40.7 1.7 83.5 98.9 53.4 96.6
+EWT-W 44.5 2.4 81.1 98.5 39.0 93.8
+Mean 42.44 4.86 82.66 97.71 49.85 91.91TRECSNLI 18.2 4.2 94.0 98.1 81.9 91.6
+IMDB 49.6 0.6 78.0 99.4 44.2 97.8
+Multi30K 44.2 0.3 81.6 99.7 44.9 99.0
+WMT16 50.7 0.2 78.2 99.8 42.2 99.4
+Yelp 50.9 0.4 75.1 99.7 37.7 96.1
+EWT-A 45.7 0.9 82.4 97.7 53.1 96.1
+EWT-E 36.8 0.4 85.7 99.5 60.8 99.1
+EWT-N 44.3 0.3 84.2 99.6 58.8 99.2
+EWT-R 46.1 0.4 82.5 99.5 51.1 98.8
+EWT-W 50.1 0.2 79.8 99.7 47.8 99.4
+Mean 43.46 0.78 82.14 99.28 52.23 97.64SSTSNLI 57.3 33.4 75.7 86.8 36.2 52.0
+IMDB 83.1 32.6 54.3 85.9 19.0 51.5
+Multi30K 81.3 33.0 58.5 88.3 21.4 58.9
+WMT16 76.0 17.1 60.2 92.9 21.4 68.8
+Yelp 82.0 11.3 54.2 92.7 18.8 60.0
+EWT-A 72.6 33.6 62.7 87.2 21.4 53.8
+EWT-E 68.1 26.5 68.5 90.4 27.0 63.7
+EWT-N 73.8 27.2 63.8 90.1 22.6 62.0
+EWT-R 79.6 41.4 58.1 85.6 20.3 54.7
+EWT-W 74.8 17.2 60.3 92.8 21.2 66.9
+Mean 74.86 25.31 61.61 90.07 22.93 64.37
+Table 8: NLP OOD example detection for the maximum softmax probability (MSP) baseline detec-
+tor and the MSP detector after ﬁne-tuning with Outlier Exposure (OE). All results are percentages
+and the result of 10 runs. Values are rounded so that 99:95% rounds to 100% .
+Anomalous Data. For each in-distribution dataset Din, we comprehensively evaluate OOD detec-
+tors on artiﬁcial and real anomalous distributions Dtest
+outfollowing Hendrycks & Gimpel (2017). For
+each learned distribution Din, the number of test distributions that we compare against is approxi-
+mately double that of most previous works.
+Gaussian anomalies have each dimension i.i.d. sampled from an isotropic Gaussian distribution.
+Rademacher anomalies are images where each dimension is  1or1with equal probability, so each
+dimension is sampled from a symmetric Rademacher distribution. Bernoulli images have each pixel
+sampled from a Bernoulli distribution if the input range is [0;1].Blobs data consist in algorithmi-
+cally generated amorphous shapes with deﬁnite edges. Icons-50 is a dataset of icons and emojis
+(Hendrycks & Dietterich, 2018); icons from the “Number” class are removed. Textures is a dataset
+of describable textural images (Cimpoi et al., 2014). Places365 consists in images for scene recogni-
+tion rather than object recognition (Zhou et al., 2017). LSUN is another scene understanding dataset
+with fewer classes than Places365 (Yu et al., 2015). ImageNet anomalous examples are taken from
+the 800 ImageNet-1K classes disjoint from Tiny ImageNet’s 200 classes, and when possible each im-
+age is cropped with bounding box information as in Tiny ImageNet. For the Places365 experiment,
+ImageNet is ImageNet-1K with all 1000 classes. With CIFAR-10 asDin, we use also CIFAR-100 as
+Dtest
+outand vice versa; recall that the CIFAR-10 and CIFAR-100 classes do not overlap. Chars74K is
+13
+Published as a conference paper at ICLR 2019
+a dataset of photographed characters in various styles; digits and letters such as “O” and “l” were
+removed since they can look like numbers. Places69 has images from 69 scene categories not found
+in the Places365 dataset.
+SNLI is a dataset of predicates and hypotheses for natural language inference. We use the hypotheses
+forDOE
+out.IMDB is a sentiment classiﬁcation dataset of movie reviews, with similar statistics to
+those of SST. Multi30K is a dataset of English-German image descriptions, of which we use the
+English descriptions. WMT16 is the English portion of the test set from WMT16. Yelp is a dataset
+of restaurant reviews. English Web Treebank (EWT) consists of ﬁve individual datasets: Answers
+(A), Email (E), Newsgroups (N), Reviews (R), and Weblog (W). Each contains examples from the
+indicated domain.
+Validation Data. For each experiment, we create a set of validation distributions Dval
+out. The ﬁrst
+anomalies are uniform noise anomalies where each pixel is sampled from U[0;1]orU[ 1;1]de-
+pending on the input space of the classiﬁer. The remaining Dval
+outvalidation sources are generated
+by corrupting in-distribution data, so that the data becomes out-of-distribution. One such source of
+anomalies is created by taking the pixelwise arithmetic mean of a random pair of in-distribution im-
+ages. Other anomalies are created by taking the geometric mean of a random pair of in-distribution
+images. Jigsaw anomalies are created by taking an in-distribution example, partitioning the image
+into 16 equally sized patches, and permuting those patches. Speckle Noised anomalies are created
+by applying speckle noise to in-distribution images. RGB Ghosted anomalies involves shifting and
+reordering the color channels of in-distribution images. Inverted images are anomalies which have
+some or all of their color channels inverted.
+B A RCHITECTURES AND TRAINING DETAILS
+For CIFAR-10, CIFAR-100, and Tiny ImageNet classiﬁcation experiments, we use a 40-2 Wide
+Residual Network (Zagoruyko & Komodakis, 2016). The network trains for 100 epochs with a
+dropout rate of 0.3. The initial learning rate of 0.1 decays following a cosine learning rate sched-
+ule (Loshchilov & Hutter, 2017). During ﬁne-tuning of the entire network, we again use a cosine
+learning rate schedule but with an initial learning rate of 0.001. We use standard ﬂipping and data
+cropping augmentation, Nesterov momentum, and `2weight decay with a coefﬁcient of 510 4.
+SVHN architectures are 16-4 Wide ResNets trained for 20 epochs with an initial learning rate of
+0.01 and no data augmentation. For Places365, we use a ResNet-18 pre-trained on Places365. In
+this Places365 experiment, we tune with Outlier Exposure for 5 epochs, use 512 outlier samples per
+iteration, and start with a learning rate of 0.0001. Outlier Exposure ﬁne-tuning occurs with each
+epoch being the length of in-distribution dataset epoch, so that Outlier Exposure completes quickly
+and does involve reading the entire DOE
+outdataset.
+C T RAINING FROM SCRATCH WITH OUTLIER EXPOSURE USUALLY
+IMPROVES DETECTION PERFORMANCE
+Elsewhere we show results for pre-trained networks that are ﬁne-tuned with OE. However, a net-
+work trained from scratch which simultaneously trains with OE tends to give superior results. For
+example, a CIFAR-10 Wide ResNet trained normally obtains a classiﬁcation error rate of 5.16% and
+an FPR95 of 34.94%. Fine-tuned, this network has an error rate of 5.27% and an FPR95 of 9.50%.
+Yet if we instead train the network from scratch and expose it to outliers as it trains, then the error
+rate is 4.26% and the FPR95 is 6.15%. This architecture corresponds to a 9.50% RMS calibration
+error with OE ﬁne-tuning, but by training with OE from scratch the RMS calibration error is 6.15%.
+Compared to ﬁne-tuning, training a network in tandem with OE tends to produce a network with
+a better error rate, calibration, and OOD detection performance. The reason why we use OE for
+ﬁne-tuning is because training from scratch requires more time and sometimes more GPU memory
+than ﬁne-tuning.
+D OE W ORKS ON OTHER VISION ARCHITECTURES
+Outlier Exposure also improves vision OOD detection performance for more than just Wide
+ResNets. Table 9 shows that Outlier Exposure also improves vision OOD detection performance
+for “All Convolutional Networks” (Salimans & Kingma, 2016).
+14
+Published as a conference paper at ICLR 2019
+FPR95# AUROC" AUPR"
+Din MSP +OE MSP +OE MSP +OE
+SVHN 6.84 0.08 98.1 100.0 90.9 99.8
+CIFAR-10 28.4 14.0 90.1 96.7 58.9 87.3
+CIFAR-100 57.5 43.3 76.7 85.3 33.9 51.3
+Tiny ImageNet 75.5 25.0 55.4 82.9 25.6 75.3
+Table 9: Results using an All Convolutional Network architectures. Results are percentages and an
+average of 10 runs.
+E O UTLIER EXPOSURE WITH H(U;p)SCORES DOES BETTER THAN WITH
+MSP S CORES
+While max cfc(x)tends to be a discriminative OOD score for example x, models with OE can do
+better by using H(U;f(x))instead. This alternative accounts for classes with small probability
+mass rather than just the class with most mass. Additionally, the model with OE is trained to give
+anomalous examples a uniform posterior not just a lower MSP. This simple change roundly aids
+performance as shown in Table 10. This general performance improvement is most pronounced
+on datasets with many classes. For instance, when Dtest
+out=Tiny ImageNet and Dtest
+out=Gaussian,
+swapping the MSP score with the H(U;f(x))score increases the AUROC 76.5% to 97.1%.
+FPR95# AUROC" AUPR"
+Din MSPH(U;p) MSPH(U;p) MSPH(U;p)
+CIFAR-10 9.50 9.04 97.81 97.92 90.48 90.85
+CIFAR-100 38.50 33.31 87.89 88.46 58.15 58.30
+Tiny ImageNet 13.99 7.45 92.18 95.45 79.26 85.71
+Places365 28.21 19.58 90.57 92.53 71.04 74.39
+Table 10: Comparison between the maximum softmax probability (MSP) and H(U;p)OOD scoring
+methods on a network ﬁne-tuned with OE. Results are percentages and an average of 10 runs.
+For example, CIFAR-10 results are averaged over “Gaussian,” “Rademacher,” :::, or “CIFAR-100”
+measurements.
+F E XPANDED LANGUAGE MODELING RESULTS
+Detailed OOD detection results with language modeling datasets are shown in Table 11.
+FPR90# AUROC" AUPR"
+DinDtest
+out BPC +OE BPC +OE BPC +OE
+PTB CharAnswers 96.9 49.93 82.1 89.6 81.0 89.3
+Email 99.5 90.64 80.6 88.6 79.4 89.1
+Newsgroup 99.8 99.39 75.2 85.0 73.3 85.5
+Reviews 99.0 74.64 80.8 89.0 79.2 89.6
+Weblog 100.0 100.0 68.9 79.2 67.3 80.1
+Mean 99.0 89.4 77.5 86.3 76.0 86.7
+PTB WordAnswers 41.4 3.65 81.4 98.0 40.5 94.7
+Email 64.9 0.17 78.1 99.6 44.5 98.9
+Newsgroup 54.9 0.17 77.8 99.5 39.8 98.3
+Reviews 30.5 0.85 88.0 98.9 53.6 96.8
+Weblog 50.8 0.08 80.7 99.9 41.5 99.7
+Mean 48.5 0.98 81.2 99.2 44.0 97.8
+Table 11: OOD detection results on Penn Treebank examples and English Web Treebank outliers.
+All results are percentages.
+TheDtest
+outdatasets come from the English Web Treebank (Bies et al., 2012), which contains text from
+ﬁve different domains: Yahoo! Answers, emails, newsgroups, product reviews, and weblogs. Other
+15
+Published as a conference paper at ICLR 2019
+NLPDtest
+outdatasets we consider do not satisfy the language modeling assumption of continuity in the
+examples, so we do not evaluate on them.
+G C ONFIDENCE CALIBRATION
+Models integrated into a decision making process should indicate when they are trustworthy, and
+such models should not have inordinate conﬁdence in their predictions. In an effort to combat a
+false sense of certainty from overconﬁdent models, we aim to calibrate model conﬁdence. A model
+is calibrated if its predicted probabilities match empirical frequencies. Thus if a calibrated model
+predicts an event with 30% probability, then 30% of the time the event transpires. Prior research
+(Guo et al., 2017; Nguyen & O’Connor, 2015; Kuleshov & Liang, 2015) considers calibrating
+systems where test-time queries are samples from Din, but systems also encounter samples from
+Dtest
+outand should also ascribe low conﬁdence to these samples. Hence, we use OE to control the
+conﬁdence on these samples.
+G.1 M ETRICS
+In order to evaluate a multiclass classiﬁer’s calibration, we present three metrics. First we es-
+tablish context. For input example X2 X , letY2 Y =f1;2;:::;kgbe the ground truth
+class. LetbYbe the model’s class prediction, and let Cbe the corresponding model conﬁ-
+dence or prediction probability. Denote the set of prediction-label pairs made by the model with
+S=f(by1;c1);(by2;c2);:::; (byn;cn)g.
+RMS and MAD Calibration Error. The Root Mean Square Calibration Error measures the
+square root of the expected squared difference between conﬁdence and accuracy at a conﬁdence
+level. It has the formulaq
+EC[(P(Y=bYjC=c) c)2]. A similar formulation which less severely
+penalizes large conﬁdence-accuracy deviations is the Mean Absolute Value Calibration error, written
+EC[jP(Y=bYjC=c) cj]. The MAD Calibration Error is a lower bound of the RMS Calibration
+Error. To empirically estimate these miscalibration measures, we partition the nsamples ofSinto
+bbinsfB1;B2;:::;B bgwith approximately 100samples in each bin. Unlike Guo et al. (2017),
+bins are not equally spaced since the distribution of conﬁdence values is not uniform but dynamic.
+Concretely, the RMS Calibration Error is estimated with the numerically stable formulavuutbX
+i=1jBij
+n1
+jBijX
+k2Bi1(yk=byk) 1
+jBijX
+k2Bick2
+:
+Along similar lines, the MAD Calibration Error—which is an improper scoring rule due to its use
+of absolute differences rather than squared differences—is estimated with
+bX
+i=1jBij
+n1
+jBijX
+k2Bi1(yk=byk) 1
+jBijX
+k2Bick:
+Soft F1 Score. If a classiﬁer makes only a few mistakes, then most examples should have high
+conﬁdence. But if the classiﬁer gives all predictions high conﬁdence, including its mistakes, then the
+previous metrics will indicate that the model is calibrated on the vast majority of instances, despite
+having systematic miscalibration. The Soft F1 score (Pastor-Pellicer et al., 2013; Hendrycks &
+Gimpel, 2017) is suited for measuring the calibration of a system where there is an acute imbalance
+between mistaken and correct decisions. Since we treat mistakes a positive examples, we can write
+the model’s conﬁdence that the examples are anomalous with ca= (1 c1;1 c2;:::; 1 cn).
+To indicate that an example is positive (mistaken), we use the vector m2f0;1gnsuch thatmi=
+1(yi6=byi)for1in. Then the Soft F1 score is
+cT
+am
+1T(ca+m)=2:
+16
+Published as a conference paper at ICLR 2019
+RMS Calib. Error# MAD Calib. Error # Soft F1 Score"
+Din Temperature +OE Temperature +OE Temperature +OE
+SVHN 22.3 4.8 10.9 2.4 52.1 87.9
+CIFAR-10 19.4 9.3 12.6 5.6 39.9 69.7
+CIFAR-100 14.7 8.2 11.3 6.5 52.8 65.8
+Tiny ImageNet 12.0 6.9 9.0 4.8 62.9 72.2
+Table 12: Calibration results for the temperature tuned baseline and temperature tuning + OE.
+G.2 S ETUP AND RESULTS
+There are many ways to estimate a classiﬁer’s conﬁdence. One way is to bind a logistic regression
+branch onto the network, so that conﬁdence values are in [0;1]. Other conﬁdence estimates use the
+model’s logits l2Rk, such as the estimate (max ili)2[0;1], whereis the logistic sigmoid.
+Another common conﬁdence estimate is max i
+exp (li)=Pk
+j=1exp (lj)
+. A modiﬁcation of this
+estimate is our baseline.
+Softmax Temperature Tuning. Guo et al. (2017) show that good calibration can be ob-
+tained by including a tuned temperature parameter into the softmax: bp(y=ijx) =
+exp(li=T)=Pk
+j=1exp(lj=T). We tuneTto maximize log likelihood on a validation set after the
+network has been trained on the training set.
+Results. In this calibration experiment, the baseline is conﬁdence estimation with softmax
+temperature tuning. Therefore, we train SVHN, CIFAR-10, CIFAR-100, and Tiny ImageNet
+classiﬁers with 5000 ,5000 ,5000 , and 10000 training examples held out, respectively. A copy of
+this classiﬁer is ﬁne-tuned with Outlier Exposure. Then we determine the optimal temperatures
+of the original and OE-ﬁne-tuned classiﬁers on the held-out examples. To measure calibration,
+we take equally many examples from a given in-distribution dataset Dtest
+inand OOD datasetDtest
+out.
+Out-of-distribution points are understood to be incorrectly classiﬁed since their label is not in
+the model’s output space, so calibrated models should assign these out-of-distribution points low
+conﬁdence. Results are in Table 12. Outlier Exposure noticeably improves model calibration.
+G.3 P OSTERIOR RESCALING
+While temperature tuning improves calibration, the conﬁdence estimate bp(y=ijx)cannot be less
+than1=k,kthe number of classes. For an out-of-distribution example like Gaussian Noise, a good
+model should have no conﬁdence in its prediction over kclasses. One possibility is to add a reject
+option, or a (k+1)st class, which we cover in Section 5. A simpler option we found is to perform an
+afﬁne transformation of bp(y=ijx)2[1=k;1]with the formula (bp(y=ijx) 1=k)=(1 1=k)2
+[0;1]. This simple transformation makes it possible for a network to express no conﬁdence on an
+out-of-distribution input and improves calibration performance. As Table 13 shows, this simple 0-1
+posterior rescaling technique consistently improves calibration, and the model ﬁne-tuned with OE
+using temperature tuning and posterior rescaling achieved large calibration improvements.
+RMS Calib. Error# MAD Calib. Error # Soft F1 Score"
+Din Temp +Rescale +OE Temp +Rescale +OE Temp +Rescale +OE
+SVHN 22.3 20.8 3.0 10.9 10.1 1.0 52.1 56.1 92.7
+CIFAR-10 19.4 17.8 6.7 12.6 11.7 4.1 39.9 42.8 73.9
+CIFAR-100 14.7 14.4 8.1 11.3 11.1 6.4 52.8 53.1 66.1
+Tiny ImageNet 12.0 11.9 6.9 9.0 8.8 4.8 62.9 63.1 72.3
+Table 13: Calibration results for the softmax temperature tuning baseline, the same baseline after
+adding Posterior Rescaling, and temperature tuning + Posterior Rescaling + OE.
+17
+Published as a conference paper at ICLR 2019
+H A DDITIONAL ROC AND PR C URVES
+Recall0.00.20.40.60.81.0PrecisionTextures versus
+Tiny ImageNet
+RecallPrecisionPlaces365 versus
+Tiny ImageNet
+RecallPrecisionLSUN versus
+Tiny ImageNet
+RecallPrecisionImageNet versus
+Tiny ImageNet
+0.0 0.2 0.4 0.6 0.8 1.0
+False Positive Rate0.00.20.40.60.81.0True Positive Rate
+0.0 0.2 0.4 0.6 0.8 1.0
+False Positive RateTrue Positive Rate
+0.0 0.2 0.4 0.6 0.8 1.0
+False Positive RateTrue Positive Rate
+0.0 0.2 0.4 0.6 0.8 1.0
+False Positive RateTrue Positive Rate+OE
+MSP
+Figure 4: ROC curves with Tiny ImageNet as Dinand Textures, Places365, LSUN, and ImageNet as
+Dtest
+out. Figures show the curves corresponding to the maximum softmax probability (MSP) baseline
+detector and the MSP detector with Outlier Exposure (OE).
+In Figure 4, we show additional PR and ROC Curves using the Tiny ImageNet dataset and various
+anomalous distributions.
+18

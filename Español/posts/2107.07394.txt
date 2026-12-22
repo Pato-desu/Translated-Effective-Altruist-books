@@ -1,0 +1,952 @@
+EXPLORACIÓN Y CONTROL CON SORPRESA ADVERSARIAL
+SORPRESA
+Arnaud Fickinger1, Natasha Jaques12, Samyak Parajuli1, Michael Chang1,
+Nicholas Rhinehart1, Glen Berseth1, Stuart Russell1, Sergey Levine12
+1UC Berkeley
+2Google Research, Brain Team
+arnaud.fickinger@berkeley.edu, natashajaques@google.com
+RESUMEN
+El aprendizaje por refuerzo no supervisado estudia cómo aprovechar las estadísticas
+del entorno para aprender comportamientos útiles sin el costo del diseño de recompensas. Sin
+embargo, un desafío central en el aprendizaje por refuerzo no supervisado es extraer comportamientos que
+afecten significativamente al mundo y cubran el rango de resultados posibles, sin distraerse
+por elementos inherentemente impredecibles, incontrolables y estocásticos del
+entorno. Con este fin, proponemos un método de aprendizaje por refuerzo no supervisado diseñado
+para entornos estocásticos de alta dimensionalidad basado en un juego adversarial entre
+dos políticas (a las que llamamos Exploración y Control) que controlan un solo cuerpo
+y compiten por la cantidad de entropía de observación que experimenta el agente. El
+agente de exploración busca estados que sorprendan al máximo al agente de control, el cual a su vez
+tiene como objetivo minimizar la sorpresa y, por lo tanto, manipular el entorno para regresar
+a estados familiares y previsibles. La competencia entre estas dos políticas
+las impulsa a buscar partes cada vez más sorprendentes del entorno mientras
+aprenden a dominarlo. Demostramos formalmente que el algoritmo resultante
+maximiza la cobertura del estado subyacente en MDP de bloques con observaciones estocásticas,
+lo que proporciona un respaldo teórico a nuestra hipótesis de que este procedimiento
+evita distracciones estocásticas e incontrolables. Nuestros experimentos demuestran además
+demostrar que la Sorpresa Adversaria conduce al surgimiento de habilidades complejas y
+significativas, y supera a los métodos de aprendizaje por refuerzo no supervisado de vanguardia
+en términos tanto de exploración como de transferencia de aprendizaje de disparo cero a tareas posteriores.
+1 INTRODUCCIÓN
+Los métodos de aprendizaje por refuerzo han logrado resultados impresionantes en diversos dominios (por ejemplo,
+Berner et al. (2019); Kober et al. (2013); Levine et al. (2016); Vinyals et al. (2019)). Sin embargo,
+los métodos actuales de aprendizaje por refuerzo suelen requerir una gran cantidad de muestras para cada nueva tarea (Dann et al.,
+2018). En otras áreas del aprendizaje automático, una forma eficaz de mitigar los altos requisitos de datos ha
+sido el uso del aprendizaje no supervisado o auto-supervisado (Sutskever et al., 2014; Radford et al.,
+2019). De manera similar, los humanos y los animales parecen ser capaces de aprender conocimientos previos ricos a partir de su propia experiencia
+sin que se les diga qué hacer, y los niños participan en juegos estructurados pero no supervisados en parte
+como una forma de adquirir una comprensión funcional del mundo (Smith & Gasser, 2005). Basándose en
+esta intuición, los métodos de aprendizaje por refuerzo no supervisado se basan en la motivación intrínseca (MI): objetivos independientes de la tarea
+que incentivan al agente a explorar el mundo de forma autónoma y aprender comportamientos que pueden utilizarse
+para resolver una serie de tareas posteriores con poca supervisión. Una estrategia general consiste en expresar exacta o
+aproximadamente este objetivo independiente de la tarea en forma de una función de recompensa que utiliza únicamente
+estadísticas del entorno, y luego optimizarla utilizando algoritmos de aprendizaje por refuerzo estándar.
+Un objetivo razonable para un buen algoritmo de aprendizaje no supervisado es explorar completamente el espacio de estados de
+el entorno, ya que esto garantiza que el agente tendrá la experiencia con la cual aprender la política
+óptima para una tarea posterior. Por lo tanto, trabajos anteriores sobre MI se han centrado frecuentemente en agentes
+que buscan la novedad y maximizan la sorpresa o el error de predicción (Achiam & Sastry, 2017; Schmidhuber, 1991; Ya-
+mamoto & Ishikawa, 2010; Pathak et al., 2017; Burda et al., 2018). Sin embargo, estos métodos son
+Contribución igualitaria.
+1arXiv:2107.07394v2 [cs.LG] 28 dic 2021
+Figura 1: La Sorpresa Adversaria es una competición multiagente en la que dos políticas se turnan para con-
+trollear a un solo agente. La política de Exploración actúa primero e intenta poner al agente en estados sorprendentes
+y de alta entropía. En su turno, la política de Control intenta minimizar la sorpresa buscando estados familiares,
+de baja entropía y predecibles. A medida que continúa el entrenamiento, la competencia impulsa a los agentes a aprender
+comportamientos cada vez más complejos. En el ejemplo anterior, la política de Control finalmente aprende a recoger
+una llave y cerrar la puerta para evitar que el agente de Exploración la lleve a la habitación con objetos
+que se mueven aleatoriamente (un estado de televisión ruidosa).
+vulnerable a distraerse por elementos intrínsecamente estocásticos del entorno, como una
+“televisión ruidosa” (Schmidhuber, 2010). Por el contrario, los investigadores de inferencia activa inspirados en agentes
+biológicos se han centrado en desarrollar agentes que buscan controlar su entorno y minimizar la
+sorpresa (Friston, 2009; Friston et al., 2009; 2016; Berseth et al., 2021). Estos métodos sufren del
+problema opuesto, el “problema de la habitación oscura”, en el que un agente que minimiza la sorpresa en un entorno
+de baja entropía no necesita aprender ningún comportamiento en absoluto para cumplir su objetivo (Friston et al.,
+2012). Sin embargo, los humanos parecen mantener un equilibrio entre la optimización de la novedad y la familiaridad.
+Por ejemplo, un niño en una sala de juegos no solo intenta tirar sus juguetes al suelo en todos los
+patrones posibles, o guardarlos inmediatamente en la caja de juguetes, sino que intenta apilarlos, encontrar
+nuevos usos para las piezas o combinarlas de diversas formas estructuradas.
+Sostenemos que un método de aprendizaje por refuerzo no supervisado eficaz debería encontrar el equilibrio adecuado entre exploración
+y control. Con este objetivo en mente, introducimos un nuevo algoritmo basado en un juego
+adversario entre dos políticas, que se turnan secuencialmente para actuar en nombre del mismo agente de aprendizaje por refuerzo. El objetivo
+de la política de Control es minimizar la sorpresa, aprendiendo a manipular su entorno para
+regresar a estados seguros y predecibles. A su vez, la política de Exploración busca la novedad e intenta
+maximizar la sorpresa para la política de Control, poniéndola en una amplia gama de estados novedosos. Cuando
+se combinan, los dos adversarios participan en una carrera armamentista, colocando repetidamente al agente en situaciones
+nuevas y desafiantes, para luego intentar obtener el control de esas situaciones. La Figura 8 muestra una ilustración del
+método, incluida una interacción de muestra. En lugar de simplemente añadir ruido al entorno, el
+La política de exploración aprende a adaptarse a la política de control y a buscar situaciones cada vez más desafiantes
+de las cuales la política de control debe recuperarse. Por lo tanto, nuestro método, Sorpresa Adversaria (AS, por sus siglas en inglés),
+aprovecha el poder del entrenamiento multiagente para generar un plan de estudios de problemas de exploración y control
+cada vez más desafiantes, lo que conduce al surgimiento de comportamientos complejos y significativos.
+Las contribuciones de este artículo son: i) El algoritmo de Sorpresa Adversaria; ii) Resultados teóricos
+que demuestran que, cuando el entorno se formula como un MDP de bloques estocástico (Du et al., 2019),
+los métodos tradicionales de maximización de la sorpresa no lograrán explorar completamente el espacio de estados subyacente, pero
+la Sorpresa Adversaria tendrá éxito; iii) Evidencia empírica que respalda los resultados teóricos,
+y muestra que AS explora completamente el espacio de estados tanto de los MDP de bloques como de los entornos de evaluación
+tradicionales como VizDoom; iv) Experimentos que comparan AS con las líneas base de aprendizaje por refuerzo (RL) no supervisado
+de vanguardia: Random Network Distillation (RND) (Burda et al., 2018), Asymmetric Self-Play
+(ASP) (Sukhbaatar et al., 2017), Adversarially Guided Actor-Critic (AGAC) (Flet-Berliac et al.,
+2021) y Surprise Minimizing RL (SMiRL) (Berseth et al., 2021), y muestran que AS es capaz de
+explorar de manera más efectiva, aprender comportamientos más significativos y lograr una mayor recompensa de tarea cuando
+se transfiere mediante aprendizaje de disparo cero (zero-shot) a entornos de evaluación comunes como Atari y VizDoom. Los videos de nuestros
+agentes están disponibles en el sitio web del proyecto: https://sites.google.com/corp/view/
+adversarialsurprise/home, y muestran que AS es capaz de aprender comportamientos emergentes interesantes
+en Atari, VizDoom y MiniGrid, incluso sin haber entrenado nunca con la recompensa del juego.
+2 TRABAJOS RELACIONADOS
+Los métodos de búsqueda de novedad y exploración llevan al agente a aumentar la cobertura del entorno.
+Una forma sencilla de implementar la bósqueda de novedades es maximizar el error de predicción de un modelo del mundo
+2
+(Achiam y Sastry, 2017; Schmidhuber, 1991; Yamamoto y Ishikawa, 2010; Pathak et al., 2017;
+Burda et al., 2018; Raileanu y Rockt¨aschel, 2020; Zhang et al., 2020b). La destilación de red aleatoria
+(RND, por sus siglas en inglés) (Burda et al., 2018) es un ejemplo altamente eficaz de uno de estos métodos. Sin embargo, un problema
+importante de los métodos basados en el error de predicción es que la recompensa intrínseca no es ótil cuando el entorno
+contiene incertidumbre aleatoria, es decir, elementos intrínsecamente estocásticos. A este problema a menudo se le
+denomina el problema de la televisión ruidosa, después de que Schmidhuber (2010) utilizara el ejemplo de un agente que se
+queda atrapado mirando la estática en una pantalla de televisión. En este trabajo demostramos que la RND es, en efecto, vulnerable a
+este problema, y que su rendimiento es deficiente en entornos estocásticos.
+Varios trabajos han propuesto soluciones para lidiar con la incertidumbre aleatoria. Por ejemplo, algunos aproximan la
+ganancia de información sobre el modelo de dinámica del entorno del agente (Houthooft et al.,
+2016; Still y Precup, 2012; Bellemare et al., 2016; Pathak et al., 2017; Schmidhuber, 1991), utilizando
+procedimientos bayesianos variacionales o desacuerdo de conjuntos (Shyam et al., 2019; Pathak et al., 2019; Houthooft
+et al., 2016). Sin embargo, implementar tales procedimientos bayesianos es difícil, porque requiere un modelado
+escalable y eficaz de la incertidumbre epistémica, lo cual es en sí mismo un importante problema abierto con
+modelos de alta dimensionalidad como las redes neuronales (Bhattacharya y Maiti, 2020). Otro método
+basado en maximizar la ganancia de información entre las acciones del agente y el estado futuro se conoce como
+empoderamiento (Klyubin et al., 2005; Salge et al., 2014; Eysenbach et al., 2018; Sharma et al., 2019),
+pero también puede ser difícil de aproximar para estados de alta dimensionalidad (Karl et al., 2015; Zhao et al.,
+2020; de Abril y Kanai, 2018; Zhang et al., 2020a; Mohamed y Rezende, 2015; Gregor et al., 2016;
+Hansen et al., 2019). En lugar de intentar aproximar directamente la ganancia de información, nuestro enfoque
+maximiza la cobertura del estado mediante una competencia adversaria sobre la entropía de observación. Como mostraremos,
+esto recupera una estrategia de cobertura eficaz incluso en presencia de observaciones ricas y estocásticas, y
+funciona bien en la práctica.
+La política asintótica aprendida por los métodos estándar de bósqueda de novedades no es exploratoria. Trabajos recientes
+intentan aprender una política que maximice aproximadamente la entropía marginal del estado en la convergencia
+(Hazan et al., 2019; Lee et al., 2019). La entropía marginal del estado es difícil de calcular en general,
+y trabajos recientes han propuesto diversas aproximaciones (Seo et al., 2021; Liu y Abbeel, 2021; Mutti
+et al., 2021). Demostramos que, incluso con solo observaciones ruidosas del estado subyacente, nuestro método
+maximiza asintóticamente la entropía marginal del estado en la convergencia bajo ciertos supuestos.
+Minimización de la sorpresa e inferencia activa: El diseño del agente de control en nuestro método se basa
+en ideas de la minimización de la sorpresa y la inferencia activa (Friston, 2009; Friston et al., 2009; 2016).
+El principio de energía libre, originado en la comunidad de neurociencia, sostiene que los comportamientos complejos de
+bósqueda de nichos de los sistemas biológicos son el resultado de minimizar la sorpresa promedio a largo plazo
+en los sensores del sistema, lo que lleva a los agentes a permanecer en estados seguros y estables (Friston, 2009). SMiRL es un
+método de aprendizaje por refuerzo no supervisado que aprovecha la minimización de la sorpresa como un medio para descubrir habilidades que
+estabilizan un entorno que de otro modo sería caótico (Berseth et al., 2021). Sin embargo, tales enfoques requieren
+supuestos sólidos sobre la estocasticidad del entorno. En entornos de baja entropía, la minimización de la sorpresa
+no conducirá al aprendizaje de un comportamiento interesante debido al problema de la habitación oscura, en el cual
+el agente no está incentivado a explorar el entorno para encontrar un nicho mejor (Friston et al., 2012).
+Nuestro método no requiere que el entorno sea estocástico, ya que el propio agente de exploración impulsa
+al agente de control a situaciones desde las cuales la minimización de la sorpresa es un desafío.
+Se ha demostrado que la competencia multiagente impulsa la emergencia de comportamientos complejos (Baker et al.,
+2019; Dennis et al., 2020; Xu et al., 2020; Leibo et al., 2019; Schmidhuber, 1997; Campero et al.,
+2020). El juego asimétrico (ASP, por sus siglas en inglés) tiene como objetivo aprender habilidades cada vez más complejas mediante una competencia
+entre dos políticas, donde una política (Bob) intenta imitar o invertir la trayectoria de la otra
+política (Alice) (Sukhbaatar et al., 2017; OpenAI et al., 2021). Nuestros resultados empíricos se comparan con ASP,
+y demuestran que puede fallar en entornos estocásticos, porque Alice puede producir fácilmente trayectorias aleatorias
+que son muy difíciles de imitar para Bob. Similar a ASP, el actor-crítico guiado por adversarios
+(AGAC) (Flet-Berliac et al., 2021) introduce un agente adversario que intenta imitar la
+distribución de acciones del actor, mientras que el actor intenta diferenciarse del adversario. Al igual que
+estos métodos, la sorpresa adversaria utiliza un juego de dos jugadores para inducir la exploración y la
+complejidad emergente. Sin embargo, nuestro objetivo es general y teórico-informativo, centrándose en la minimización
+o maximización de la sorpresa en lugar de alcanzar estados específicos. A diferencia de estos métodos, proporcionamos
+resultados teóricos que muestran que la sorpresa adversaria proporciona un enfoque fundamentado para maximizar la cobertura del estado
+en entornos estocásticos. Finalmente, nuestro método recuerda a trabajos recientes que aprenden políticas separadas
+de exploración y explotación, pero sin competencia entre ellas (Badia et al., 2020b;a;
+Campos et al., 2021)
+3
+3 ANTECEDENTES
+Proceso de decisión de Markov (MDP): Un MDP es una tupla (S;A;T;r;
+), donde s2S son estados,
+a2A son acciones, r(a;s) es la función de recompensa, y 
+2[0;1) es un factor de descuento. En cada paso de tiempo
+t, un agente de aprendizaje por refuerzo selecciona una acción at segón su política (atjst), recibe la recompensa r(at;st), y
+el entorno transiciona al siguiente estado segón T(st+1jst;at). El agente utiliza el aprendizaje por refuerzo para
+maximizar su recompensa acumulada descontada durante el episodio: R=PT
+t=0
+tri(at;st).
+MDP de bloque (BMDP): Un BMDP (Du et al., 2019) extiende el formalismo del MDP al caso en el que
+el agente no puede observar el estado real s, sino que observa observaciones ricas op(Ojs). A diferencia de un
+MDP parcialmente observable (POMDP) tradicional, un BMDP tiene un supuesto de disjuntividad adicional:
+para cualquier s;s02S, s6=s0)supp(p(Ojs))\supp(p(Ojs)) =;. El mismo supuesto ha sido
+utilizado en varios trabajos anteriores (Azizzadenesheli et al., 2016; Dann et al., 2018; Krishnamurthy et al.,
+2016; Misra et al., 2020), y permite que el BMDP capture naturalmente una amplia gama de entornos
+que tienen observaciones ricas y de alta dimensionalidad. Estamos interesados en los BMDP estocásticos, en los cuales
+la distribución de observación es intrínsecamente entrópica para algunos estados, es decir, 9s:H(p(Ojs))>0, donde
+H es la entropía. Este es un modelo conceptual de entornos estocásticos con factores incontrolables.
+Maximizar la entropía marginal del estado: La distribución marginal del estado d(s) de una política  es la
+probabilidad de que la política visite el estado s: d(s) =Ea;sT[1
+TPT
+t=0
+t1(st=s)](Lee et al.,
+2019). La densidad marginal de observación se define de manera análoga:
+d(o) =Ea;sT;op(Ojs)"
+1
+TTX
+t=0
+t1(ot=o)#
+(1)
+Estamos interesados en agentes que sean capaces de explorar completamente el espacio de estados subyacente de un BMDP
+estocástico; es decir, agentes que puedan maximizar la entropía de la distribución marginal del estado: H(d(s)).
+Sin embargo, en el contexto de un BMDP, los agentes no pueden observar directamente el estado subyacente s y deben
+intentar maximizar H(d(s)) puramente a través de su capacidad para alterar d(o).
+4 SORPRESA ADVERSARIA
+El diseño de nuestro método se guía por los siguientes deseos: i) Debe ser capaz de aprender comportamientos
+significativos incluso si el entorno tiene observaciones estocásticas de alta dimensionalidad, y evitar
+el problema de la televisión ruidosa. Por lo tanto, nuestro método debe favorecer estados de baja entropía cuando sea posible, mientras sigue
+buscando novedades. ii) Debe permitir la emergencia de habilidades. Dado que el entrenamiento multiagente puede conducir a
+la emergencia de habilidades complejas, creamos un juego adversario multiagente entre dos políticas. iii)
+El objetivo optimizado debe ser teóricamente sólido, en el sentido de que podemos demostrar de manera comprobable que
+optimiza una métrica de exploración bien definida bajo ciertos supuestos. En nuestro caso, mostraremos
+que nuestro juego de dos jugadores maximiza la cobertura del espacio de estados subyacente de un BMDP estocástico.
+Para lograr estos objetivos, diseñamos un juego adversarial que enfrenta a dos políticas entre sí en una
+competencia sobre la cantidad de sorpresa encontrada a través de la exploración. Específicamente, aprendemos una
+política de Exploración, E, y una política de Control, C. El objetivo de la política de Control es minimizar su propia
+sorpresa, o entropía de observación, utilizando un modelo de densidad aprendido p(o). El objetivo de la política de Exploración es
+maximizar la sorpresa que experimenta la política de Control. Las políticas se turnan para realizar acciones para
+el agente, alternando a lo largo del episodio. Para simplificar la notación, suponga que la política
+que realiza las acciones cambia cada k pasos, de modo que durante los primeros k pasos, atE(atjot) (la política de
+Exploración actúa), luego para los pasos de tiempo k a 2k, atC(atjot) (la política de Control actúa). Las políticas
+continúan alternando hasta el final del episodio. A cada política se le dan k pasos para actuar, lo que le permite
+alcanzar estados de los que será difícil recuperarse para la otra política, facilitando así el aprendizaje de
+comportamientos de exploración y control más complejos y a largo plazo (véase la Figura 8).
+La sorpresa se calcula utilizando un modelo de densidad aprendido que estima la probabilidad de que el agente experimente
+la observación o, p(o). Siguiendo a Berseth et al. (2021), p(o) se reinicializa en cada episodio
+y se entrena utilizando la estimación de máxima verosimilitud (MLE) para ajustar las observaciones del agente dentro de
+un solo episodio, las cuales se almacenan en un búfer . El modelo de densidad se representa ya sea utilizando una
+distribución gaussiana multivariante ajustada a los píxeles dentro de o (como en Berseth et al. (2021)), o utilizando
+distribuciones categóricas independientes para cada píxel. Para más detalles, véase el Apéndice C.
+4
+Debido a que la política de Control minimiza la sorpresa, su recompensa es rC
+t= logp(ot), lo cual se asemeja a
+SMiRL (Berseth et al., 2021), excepto que utiliza la observación en lugar del estado. El objetivo de la
+política de Exploración es maximizar la sorpresa de observación durante el turno del agente de Control. Esto crea
+un juego adversarial, en el cual la política de Exploración intenta encontrar situaciones sorprendentes con las cuales
+exponer a la política de Control, y el objetivo de la política de Control es recuperarse de ellas. Por lo tanto,
+la recompensa de la política de Exploración se basa en la sorpresa para las observaciones de la política de Control.
+Suponga que el turno de la política de Control comienza en el paso de tiempo tC, y recibe una recompensa total de Ri=PtC+k
+t=tC
+klogp(ot) para ese turno. Entonces, la recompensa de la política de Exploración es  Ri, y se aplica al
+último paso de tiempo del turno de la política de Exploración (es decir, el paso de tiempo tC 1). Por lo tanto, la Sorpresa Adversarial define
+el siguiente juego adversarial entre las dos políticas:
+max
+Emin
+C E2
+4tC+kX
+t=tClogp(ot)3
+5; (2)
+donde la política de Exploración solo puede afectar p(ot) a través del estado final que produce al final de
+su turno, el cual es el estado inicial para la política de Control. El Algoritmo 1 (Apéndice D) proporciona el
+procedimiento de entrenamiento completo.
+Podemos demostrar que optimizar estas recompensas lleva a los dos jugadores a competir por la cantidad de
+entropía de observación, donde el objetivo de la política de Exploración es maximizar la entropía de observación:
+JE= E2
+4tC+kX
+t=tClogp(ot)3
+5H(dC(o)); (3)
+Y el objetivo de la política de Control es minimizar su entropía de observación:  H(dC(o)). Probamos la
+relación entre logp(o) y la entropía de observación en el Apéndice A.
+Detalles de implementación: Parametrizamos las políticas para la política de Exploración y de Control utilizando
+redes neuronales (NN) profundas con parámetros E y C, respectivamente. La política se basa en una
+NN convolucional, que toma los últimos 4 fotogramas de observación. Las redes se entrenan utilizando
+Optimización de Política Proximal (PPO) (Schulman et al., 2017); se proporcionan más detalles en el Apéndice
+C. Hemos encontrado útil calcular la recompensa de sorpresa solo utilizando observaciones de la segunda
+mitad del turno de la política de Control. Esto le da al agente una mayor capacidad para realizar acciones que pueden llevar
+a una sorpresa inicial, pero reducir la entropía a largo plazo. Finalmente, permitimos que las políticas de Exploración y Control
+actúen durante un número diferente de pasos de tiempo (es decir, tenemos kC y kE separados), lo que nos permite
+ajustar el énfasis en la exploración o el control dependiendo del entorno.
+4.1 LA SORPRESA ADVERSARIAL MAXIMIZA LA COBERTURA DE ESTADOS EN MDP DE BLOQUES
+Mostraremos que la AS cubre el espacio de estados subyacente de un MDP de Bloques, bajo ciertos supuestos
+sobre la densidad de estados con baja entropía de observación. Las pruebas completas se encuentran en el Apéndice A.
+Estamos interesados en maximizar la entropía de la distribución marginal de estados H(d(s)), utilizando un
+modelo de densidad de la observación, p(o). Con ese fin, probamos el siguiente lema en el Apéndice A:
+Lema 1. La sorpresa acumulada medida por el modelo de densidad de observación p(o) forma una cota
+superior de la entropía marginal de observación H(d(o)), la cual se vuelve ajustada cuando el modelo de
+densidad de observación se ajusta a la marginal de observación d(o): EP1
+t=0logp(ot)H(d(o)).
+Lema 2. Dado el supuesto de disyunción del BMDP establecido en la Sección 3, mostramos una relación útil
+entre la entropía marginal de observación y la entropía marginal de estado:
+H(d(o)) =Ed(s)H(p(OjS=s)) +H(d(s)): (4)
+Véase el Apéndice A para la prueba. La Ecuación 4 muestra que maximizar la entropía en la distribución marginal de
+observación d(o) equivale a maximizar dos términos: la entropía de emisión, H(p(OjS)), y
+la entropía marginal de estado, H(d(s)).
+Denotemos por 
+RND la distribución estacionaria de estado de un agente RND que intenta maximizar la
+distribución estacionaria de observación. Se sigue por el lema 2 que 
+RND es la solución al LP
+regularizado por entropía
+
+RND = arg max
+h;hi+H()
+5
+donde h es el vector indexado por S que da la entropía de emisión de todos los estados. Este programa tiene una
+solución de forma cerrada que viene dada por 
+RNDi=ehiP
+jehj: Por lo tanto, la distribución favorece exponencialmente
+a los estados con alta entropía de emisión. Esto explica por qué los algoritmos que maximizan la entropía de
+observación fallan al explorar entornos con estados de televisión ruidosos.
+En la Sorpresa Adversarial, la política del Controlador intenta activamente transformar la distribución de observación
+dada por la política del Explorador en una distribución de baja entropía después de T pasos. Por lo tanto, el
+objetivo puede escribirse como
+min
+Mmax
+hM;hi+H(M)
+donde M debe estar en fPT
+: es una política estacionaria g: Por lo tanto, la política del Explorador ahora está
+restringida a encontrar un máximo en la imagen de M. Proporcionamos ahora una condición suficiente sobre la
+estructura del BMDP tal que la política de Control pueda elegir una matriz M que induzca a la política de Exploración
+a maximizar la entropía de estado maximizando la entropía de observación después de T pasos.
+Primero definimos una (semicuasi)métrica en el espacio de estados latentes: ~d(s;s0) = minfk:9;P
+k(s0js) = 1g,
+donde por convención P
+0(sjs) = 1 para todo s. En otras palabras, ~d(s;s0) = k si existe una política que
+alcanza s0 desde s en k pasos con probabilidad 1. Simetrizamos esta métrica definiendo la siguiente
+semimétrica: d(s;s0) = maxf~d(s;s0);~d(s0;s)g
+Definición 1. Ahora damos una definición formal de "habitaciones oscuras". Decimos que un estado s es una habitación oscura
+si tiene una entropía de emisión mínima: H(p(OjS=s)) = mins2SH(p(OjS=s)).
+Supuesto 1. Suponemos que para cada estado s, hay una habitación oscura s0 tal que d(s;s0) = T.
+Es decir, el conjunto de habitaciones oscuras es una T-cobertura del espacio de estados con respecto a d, y desde cada estado
+se puede llegar a una habitación oscura en exactamente T pasos.
+Ahora podemos enunciar nuestro resultado principal:
+Teorema 1. Bajo el supuesto de BMDP y el Supuesto 1, la cadena de Markov inducida por el
+siguiente juego de AS:
+max
+dE(s0)min
+dC
+1:T(sjs0)H(dC
+T(o))
+T-cubre el espacio de estados latentes, es decir, para todos los estados s, hay un estado s0 tal que d(s0)>0 y
+d(s;s0)T, donde d es la distribución marginal de estado inducida por el juego entre las políticas de Exploración
+(E) y de Control (C).
+Prueba. (esbozo.) El Supuesto 1 garantiza que para cualquier estado que alcance la política de Exploración, la
+política de Control puede encontrar un estado de baja entropía de emisión dentro de su turno (T pasos de tiempo), de modo que H(p(Ojs))
+se minimiza. Por lo tanto, según el Lema 2, cuando se factoriza la política de Control, el objetivo de la
+La política de exploración pasa a ser:
+JE=H(d(o))H(d(s)): (5)
+Por lo tanto, el objetivo de la política de exploración es maximizar la cobertura del espacio de estados del BMDP.
+5 R ESULTADOS EXPERIMENTALES
+Ahora presentamos los resultados experimentales1 diseñados para evaluar las siguientes preguntas:
+Q1. Cobertura de estados: ¿Hasta qué punto explora AS el espacio de estados subyacente en un BMDP estocástico,
+en comparación con los métodos de referencia? Dados los resultados teóricos de la Sección 4.1, planteamos la hipótesis de que AS
+explorará por completo el entorno, mientras que otros métodos se verán distraídos por elementos estocásticos.
+Q2. Transferencia cero-shot: ¿Aprende AS comportamientos útiles para tareas posteriores? Para evaluar
+esto, entrenamos a AS y a los métodos de referencia usando únicamente recompensa intrínseca, y luego transferimos los agentes sin adaptación previa (zero-shot)
+a entornos de referencia estándar en Atari (Bellemare et al., 2013) y VizDoom (Kempka et al.,
+2016b), midiendo la cantidad de recompensa obtenida en el juego. Aunque no hay razones para esperar que AS
+correlacione siempre con los objetivos en MDP arbitrarios, esperamos que el doble objetivo de maximizar
+1El rendimiento de AS se mide a lo largo de todo el episodio, incluyendo tanto los turnos de exploración como los de control.
+6
+(a) Entorno
+(b) Exploración acumulativa
+ (c) Exploración dentro de un episodio
+Figura 2: Cobertura de estados en BMDP estocásticos: el número de habitaciones (de un total de 4) exploradas tanto (b)
+de forma acumulativa durante el entrenamiento como (c) dentro de un episodio. AS explora mejor que los métodos de exploración
+más avanzados RND y ASP, los cuales se distraen con elementos ruidosos. AS supera
+a SMiRL, que minimiza la sorpresa de las observaciones girándose hacia la pared o permanece en habitaciones oscuras.
+la cobertura mientras logra un alto control debería correlacionarse bien con los objetivos en muchos MDP
+razonables. Esto es particularmente cierto en los juegos, que tienen una noción de progreso que corresponde aproximadamente
+con la cobertura, pero que al mismo tiempo presentan muchos estados peligrosos que podrían resultar en «muerte», lo que
+conduce a un salto inesperado de regreso al estado inicial. Planteamos la hipótesis de que AS debería, incluso sin
+tener conocimiento de la recompensa de la tarea, rendir bien en estos entornos. Comparar con métodos previos
+en estos dominios resulta interesante, debido a que trabajos anteriores han argumentado de diversas maneras que tanto los métodos
+de exploración basados en la búsqueda de novedades (Burda et al., 2018) como los métodos de minimización de la sorpresa (Berseth et al., 2021)
+deberían alcanzar puntuaciones altas en estos juegos.
+Q3. Emergencia de complejidad: Si AS es capaz de lograr un alto rendimiento en la transferencia cero-shot, planteamos la
+hipótesis de que se deberá a que el juego adversarial impulsa la adquisición de comportamientos observables
+cada vez más complejos. Por lo tanto, realizamos un seguimiento de la aparición de habilidades específicas a lo largo del entrenamiento y
+examinamos cualitativamente el rendimiento final en los entornos de referencia para identificar habilidades significativas.
+Métodos de referencia: Comparamos AS con cuatro referencias competitivas de aprendizaje por refuerzo no supervisado: i) Asymmetric Self-
+Play (ASP) (Sukhbaatar et al., 2017), un método de currículo multiagente de vanguardia; ii) Random
+Network Distillation (RND) (Burda et al., 2018), un método de exploración de vanguardia; iii) Adversari-
+ally Guided Actor-Critic (AGAC) (Flet-Berliac et al., 2021), un método de exploración adversarial
+propuesto recientemente; y iv) Surprise Minimizing RL (SMiRL) (Berseth et al., 2021), una motivación
+intrínseca basada en inferencia activa propuesta recientemente. Todos los métodos usan la misma implementación de PPO,
+con los hiperparámetros especificados en el Apéndice C.
+Entornos: Para evaluar las hipótesis anteriores, utilizamos tres tipos de entornos. Para obtener
+entornos que coincidan con las especificaciones precisas del formalismo BMDP estocástico y que presenten
+un desafío de exploración, construimos una familia personalizada de tareas de navegación generadas proceduralmente
+basada en MiniGrid (Chevalier-Boisvert et al., 2018). Estos entornos contienen habitaciones que
+o bien están vacías (oscuras) o bien contienen elementos estocásticos como luces parpadeantes que cambian de color aleatoriamente.
+También contienen elementos como puertas que se pueden abrir con llaves e interruptores que, al
+ser accionados, detienen o ponen en marcha los elementos estocásticos. Al igual que en MiniGrid, el agente solo ve una ventana
+de 5x5 del estado real. Cada habitación de tamaño 12 representa una tarea de exploración difícil para el agente
+(véase la Figura 2a). Si bien los mundos en cuadrícula (gridworlds) nos permiten interpretar fácilmente los resultados y comportamientos del agente,
+y fueron utilizados por ASP, SMiRL y AGAC, también realizamos comparaciones con trabajos previos en dos pruebas de referencia
+estandarizadas con observaciones de alta dimensión. Específicamente, utilizamos Atari ALE (Bellemare et al.,
+2013), que fue utilizado tanto por SMiRL como por RND para establecer su eficacia, y el entorno ViZDoom
+(Kempka et al., 2016b), utilizado por AGAC y SMiRL. Debido a recursos computacionales limitados,
+no realizamos experimentos en todos los juegos posibles de Atari (lo cual es consistente
+con trabajos anteriores (Berseth et al., 2021; Burda et al., 2018)), pero tampoco seleccionamos los resultados de forma sesgada; mostramos
+los resultados de cada uno de los juegos que evaluamos.
+Q1: Cobertura de estados: Medimos la cobertura de estados en los BMDP generados proceduralmente utilizando el
+número de habitaciones que visita el agente (dado que se pueden generar muchas observaciones diferentes a partir de una única
+habitación). Los resultados para todos los algoritmos se muestran en la Figura 2. Medimos la cobertura de forma acumulativa,
+a lo largo del entrenamiento (Figura 2b), para evaluar si cada método conduce al agente a recopilar
+experiencia de todos los estados posibles. Esta medida es relevante para determinar si la técnica puede utilizarse
+7
+(a) Assault
+(b) Berzerk
+(c) Freeway
+ (d) Space Invaders
+Figura 4: Transferencia zero-shot en Atari: cada método se entrena en Atari usando solo recompensa intrínseca,
+y luego se transfiere sin adaptación previa para optimizar la recompensa del juego. Las gráficas muestran la recompensa del juego, donde las barras de error representan
+el intervalo de confianza (IC) del 95% de 5 semillas. Los juegos recompensan comportamientos como mantenerse con vida y
+disparar a los enemigos, por lo que obtener una mayor recompensa indica que el agente ha aprendido comportamientos significativos.
+En 3 de cada 4 entornos, AS supera a RND, ASP, AGAC y SMiRL, lo que demuestra que AS proporciona una
+forma general de aprender comportamientos útiles en ausencia de recompensa externa.
+como bonificación de exploración efectiva para facilitar el aprendizaje de una tarea posterior. También medimos el número
+de habitaciones exploradas dentro de cada episodio (Figura 2c). Esto nos permite evaluar si la política asintótica
+aprendida por los algoritmos continúa explorando una vez que ha convergido.
+(a) Entorno de Doom
+(b) AS (nuestro)
+(c) RND
+(d) SMiRL
+Figura 3: Cobertura de estados en Doom:
+los mapas de calor muestran logp(s) sobre los
+primeros 1000 pasos de entrenamiento, donde s es la
+posición del agente en el eje x en Doom. Las áreas negras
+indican p(s) = 0, lo que significa que el
+agente nunca ha visitado estas coordenadas.
+Estos resultados muestran que AS explora
+por completo el espacio de estados, mientras que RND
+no logra explorar los bordes y SMiRL
+no logra explorar el borde derecho. Tal como predijo nuestro análisis teórico, vemos que AS
+aprende a explorar los entornos de manera más completa que los trabajos
+anteriores, visitando todas las habitaciones posibles a lo largo de su vida (Figura
+2b) y significativamente más habitaciones por episodio (Figura 2c).
+Aprende más rápido y explora de forma más exhaustiva que
+RND, que se ve distanciado por elementos estocásticos
+que generan un alto error de predicción. La estocasticidad también dificulta
+el aprendizaje para ASP, ya que Alice puede producir fácilmente metas aleatorias
+que son difíciles de replicar para Bob. Por último,
+observamos que SMiRL, que está diseñado para entornos
+totalmente observables, no explora eficazmente porque sufre
+del problema de la habitación oscura: prefiere permanecer dentro
+de las habitaciones vacías y no aventurarse en habitaciones con elementos
+estocásticos de alta entropía.
+La Figura 3 muestra la cobertura del espacio de estados latentes en el
+entorno VizDoom Take Cover como posiciones a lo largo del
+eje x. En este entorno, los agentes navegan horizontalmente
+mientras observan una vista parcial del estado subyacente. La Figura
+3 revela que solo AS cubre todas las posiciones del mapa
+en los primeros 1000 pasos de entrenamiento, mientras que RND no logra explorar
+los bordes y SMiRL no logra explorar el borde derecho.
+Q2. Transferencia zero-shot: Las Figuras 4 y 5 muestran
+cómo se desempeña cada método al transferirse sin adaptación previa
+a la tarea de optimizar la recompensa del juego en
+varios entornos de Atari y VizDoom. Debido a que la
+recompensa del juego premia comportamientos complejos como disparar o evitar
+enemigos, una recompensa alta en el juego indica que el agente ha
+aprendido habilidades interesantes, puramente a partir de la optimización del objetivo
+intrínseco. En todos los entornos, AS tiene un desempeño
+mejor que RND, SMiRL, AGAC y ASP. Aunque RND a veces es eficaz, su rendimiento
+a menudo disminuye con el tiempo debido a que la bonificación por el error de predicción se reduce a medida que más estados se vuelven
+familiares. Además, maximizar la novedad en entornos como Freeway, Space Invaders y Doom
+puede llevar a que el agente muera, lo que corresponde a una recompensa baja. SMiRL tiene el mejor desempeño en Freeway, donde
+minimizar la entropía se corresponde estrechamente con mantenerse con vida y no ser golpeado por los autos. Sin embargo, SMiRL
+tiene un desempeño deficiente en los otros entornos porque evita la entropía escondiéndose de los enemigos (permaneciendo
+en habitaciones oscuras cuando están disponibles). ASP también tiene un desempeño deficiente porque es posible que Alice
+alcance rápidamente estados que Bob no puede replicar fácilmente, lo que impide que el algoritmo aprenda
+comportamientos significativos. En el caso de AGAC, el adversario no puede predecir con precisión las acciones del agente
+dada una observación cuando la observación tiene una alta probabilidad de emisión de entropía. Por el contrario, AS
+obtiene consistentemente altos rendimientos en todos los entornos, lo que indica que optimizar tanto para la exploración
+8
+como para el control proporciona un sesgo inductivo ampliamente útil para aprender comportamientos interesantes en
+ausencia de recompensa externa.
+Figura 5: Transferencia de aprendizaje de disparo cero (zero-shot) en Doom.
+En consonancia con los resultados de Atari, AS
+aprende comportamientos más significativos (es decir,
+moverse mientras evita las balas enemigas)
+que otras técnicas. Esto conduce a
+una mayor recompensa del entorno. Q3. Emergencia de complejidad: Debido a las limitaciones de espacio,
+mostramos los resultados de la emergencia de una serie de
+comportamientos interesantes en los entornos BMDP en el Apéndice B.
+La Figura 7 revela que el juego multiagente
+ducido por AS conduce a un plan de estudios con múltiples fases
+de entrenamiento: el agente de Control aprende primero a ir a una habitación oscura,
+el agente de Exploración aprende a volver a un televisor con ruido, y
+el agente de Control responde aprendiendo a cerrar una puerta para
+hacer más difícil que el agente de Exploración lo exponga
+a estados sorprendentes. Esto destaca el potencial de la Sorpresa
+Adversaria para aprender comportamientos a largo plazo que minimizan la sorpresa.
+La Figura 6 demuestra que RND y ASP no
+aprenden a intentar realizar ni siquiera acciones sencillas para controlar el
+entorno, como accionar un interruptor para detener elementos estocásticos
+que se mueven. En AGAC, el actor elige
+acciones que maximizan la discrepancia entre su política
+y la del Adversario. Aunque esto resulta ser eficaz
+para la exploración entre trayectorias subsiguientes, como se muestra
+en la Figura 5, la interacción entre las políticas de Control y Exploración en la Sorpresa Adversaria es capaz
+de facilitar comportamientos más complejos no solo encontrando estados novedosos que explorar, sino determinando
+cuándo exhibir control sobre estados seguros. El surgimiento de comportamientos interesantes tanto en Atari
+como en Vizdoom se evidencia en los videos disponibles en: https://sites.google.com/corp/
+view/adversarialsurprise/home. Puramente a través de la optimización del objetivo de Sorpresa
+Adversaria, los agentes de AS aprenden comportamientos complejos como esconderse de los enemigos detrás de muros o barreras,
+disparar a enemigos en Space Invaders, Berzerk, Assault y Doom, y cruzar la carretera a saltos en
+Freeway.
+6 DISCUSIÓN
+Propusimos la Sorpresa Adversaria como un enfoque general para el aprendizaje por refuerzo no supervisado. La Sorpresa Adversaria
+corresponde a un juego adversario de dos jugadores, en el que dos políticas compiten por la cantidad de
+sorpresa, o entropía de observación, que experimenta un agente. Reminiscente del Dr. Jekyll y el Sr.
+Hyde, la política de Exploración actúa para exponer a la política de Control a estados altamente entrópicos de los cuales
+debe recuperarse aprendiendo a manipular el entorno. Demostramos que AS produce estrategias de
+control y exploración cada vez más complejas, y es capaz de abordar la exploración en MDP de bloques
+estocásticos. En tales entornos, los métodos anteriores pueden distraerse con elementos ruidosos o sufrir
+el problema de la habitación oscura. Demostramos tanto teórica como empíricamente que AS es robusto frente a
+estos problemas, y aprende a explorar el entorno más a fondo, y a controlarlo de manera más efectiva,
+que los trabajos anteriores de vanguardia como RND, ASP, AGAC y SMiRL.
+Trabajo futuro: Nuestra evaluación de AS se centra en la cobertura y la exploración no supervisada, donde
+demostramos que AS mejora los métodos de búsqueda de novedad, minimización de la sorpresa, adversarios y
+establecimiento de objetivos en BMDP estocásticos y puntos de referencia estándar como Atari y Doom. Sin embargo,
+el valor potencial de los métodos de RL no supervisados se extiende más ampliamente: tales métodos podrían
+utilizarse para adquirir habilidades para el aprendizaje de tareas posteriores, controlando un entorno para alcanzar estados desde
+los cuales se podrían realizar más comportamientos con éxito. El trabajo futuro podría estudiar cómo AS y sus
+extensiones podrían mejorar aplicaciones como la robótica, por ejemplo, mediante la recopilación de datos para el aprendizaje
+posterior guiado por recompensas. Además, vemos un método potencialmente emocionante que combina AS con
+RL jerárquico, entrenando una metapolítica para seleccionar cuándo invocar las subpolíticas de Exploración y Control.
+De esta manera, la metapolítica podría decidir explícitamente cuándo explorar y cuándo explotar.
+9
+REFERENCIAS
+Joshua Achiam y Shankar Sastry. Surprise-based intrinsic motivation for deep reinforcement
+learning. arXiv preprint arXiv:1703.01732, 2017.
+Kamyar Azizzadenesheli, Alessandro Lazaric y Animashree Anandkumar. Reinforcement learn-
+ing of pomdps using spectral methods. En Conference on Learning Theory, pp. 193–256. PMLR,
+2016.
+Adrià Puigdomènech Badia, Bilal Piot, Steven Kapturowski, Pablo Sprechmann, Alex Vitvitskyi,
+Zhaohan Daniel Guo y Charles Blundell. Agent57: Outperforming the atari human benchmark.
+En International Conference on Machine Learning, pp. 507–517. PMLR, 2020a.
+Adri `a Puigdom `enech Badia, Pablo Sprechmann, Alex Vitvitskyi, Daniel Guo, Bilal Piot, Steven
+Kapturowski, Olivier Tieleman, Mart ´ın Arjovsky, Alexander Pritzel, Andew Bolt, et al. Never
+give up: Learning directed exploration strategies. arXiv preprint arXiv:2002.06038, 2020b.
+Bowen Baker, Ingmar Kanitscheider, Todor Markov, Yi Wu, Glenn Powell, Bob McGrew y Igor
+Mordatch. Emergent tool use from multi-agent autocurricula. arXiv preprint arXiv:1909.07528,
+2019.
+Marc G Bellemare, Yavar Naddaf, Joel Veness y Michael Bowling. The arcade learning environ-
+ment: An evaluation platform for general agents. Journal of Artiﬁcial Intelligence Research, 47:
+253–279, 2013.
+Marc G Bellemare, Sriram Srinivasan, Georg Ostrovski, Tom Schaul, David Saxton y
+Remi Munos. Unifying count-based exploration and intrinsic motivation. arXiv preprint
+arXiv:1606.01868, 2016.
+Christopher Berner, Greg Brockman, Brooke Chan, Vicki Cheung, Przemyslaw Debiak, Christy
+Dennison, David Farhi, Quirin Fischer, Shariq Hashme, Chris Hesse, et al. Dota 2 with large
+scale deep reinforcement learning. arXiv preprint arXiv:1912.06680, 2019.
+Glen Berseth, Daniel Geng, Coline Manon Devin, Nicholas Rhinehart, Chelsea Finn, Dinesh Ja-
+yaraman y Sergey Levine. Smirl: Surprise minimizing reinforcement learning in unstable
+environments. 2021. URL https://openreview.net/forum?id=cPZOyoDloxl.
+Shrijita Bhattacharya y Tapabrata Maiti. Statistical foundation of variational bayes neural net-
+works. arXiv preprint arXiv:2006.15786, 2020.
+Yuri Burda, Harrison Edwards, Amos Storkey y Oleg Klimov. Exploration by random network
+distillation. arXiv preprint arXiv:1810.12894, 2018.
+Andres Campero, Roberta Raileanu, Heinrich K ¨uttler, Joshua B Tenenbaum, Tim Rockt ¨aschel,
+y Edward Grefenstette. Learning with amigo: Adversarially motivated intrinsic goals. arXiv
+preprint arXiv:2006.12122, 2020.
+V´ıctor Campos, Pablo Sprechmann, Steven Stenberg Hansen, Andre Barreto, Steven Kapturowski,
+Alex Vitvitskyi, Adria Puigdomenech Badia y Charles Blundell. Beyond ﬁne-tuning: Transfer-
+ring behavior in reinforcement learning. En ICML 2021 Workshop on Unsupervised Reinforcement
+Learning, 2021.
+Maxime Chevalier-Boisvert, Lucas Willems y Suman Pal. Minimalistic gridworld environment
+for openai gym. https://github.com/maximecb/gym-minigrid, 2018.
+Christoph Dann, Nan Jiang, Akshay Krishnamurthy, Alekh Agarwal, John Langford y Robert E
+Schapire. On oracle-efficient pac rl with rich observations. arXiv preprint arXiv:1803.00606 ,
+2018.
+Ildefons Magrans de Abril y Ryota Kanai. A unified strategy for implementing curiosity and
+empowerment driven reinforcement learning. arXiv preprint arXiv:1806.06505 , 2018.
+Michael Dennis, Natasha Jaques, Eugene Vinitsky, Alexandre Bayen, Stuart Russell, Andrew Critch
+y Sergey Levine. Emergent complexity and zero-shot transfer via unsupervised environment
+design. arXiv preprint arXiv:2012.02096 , 2020.
+10
+Prafulla Dhariwal, Christopher Hesse, Oleg Klimov, Alex Nichol, Matthias Plappert, Alec Radford
+John Schulman, Szymon Sidor, Yuhuai Wu y Peter Zhokhov. Openai baselines. https:
+//github.com/openai/baselines , 2017.
+Simon Du, Akshay Krishnamurthy, Nan Jiang, Alekh Agarwal, Miroslav Dudik y John Langford.
+Provably efficient rl with rich observations via latent state decoding. In International Conference
+on Machine Learning , pp. 1665–1674. PMLR, 2019.
+Benjamin Eysenbach, Abhishek Gupta, Julian Ibarz y Sergey Levine. Diversity is all you need:
+Learning skills without a reward function. arXiv preprint arXiv:1802.06070 , 2018.
+Yannis Flet-Berliac, Johan Ferret, Olivier Pietquin, Philippe Preux y Matthieu Geist. Adversari-
+ally guided actor-critic. arXiv preprint arXiv:2102.04376 , 2021.
+Karl Friston. The free-energy principle: a rough guide to the brain? Trends in cognitive sciences ,
+13(7):293–301, 2009.
+Karl Friston, Christopher Thornton y Andy Clark. Free-energy minimization and the dark-room
+problem. Frontiers in psychology , 3:130, 2012.
+Karl Friston, Thomas FitzGerald, Francesco Rigoli, Philipp Schwartenbeck, Giovanni Pezzulo et al.
+Active inference and learning. Neuroscience & Biobehavioral Reviews , 68:862–879, 2016.
+Karl J Friston, Jean Daunizeau y Stefan J Kiebel. Reinforcement learning or active inference?
+PloS one , 4(7):e6421, 2009.
+Karol Gregor, Danilo Jimenez Rezende y Daan Wierstra. Variational intrinsic control. arXiv
+preprint arXiv:1611.07507 , 2016.
+Steven Hansen, Will Dabney, Andre Barreto, Tom Van de Wiele, David Warde-Farley y
+Volodymyr Mnih. Fast task inference with variational intrinsic successor features. arXiv preprint
+arXiv:1906.05030 , 2019.
+Elad Hazan, Sham Kakade, Karan Singh y Abby Van Soest. Provably efficient maximum entropy
+exploration. In International Conference on Machine Learning , pp. 2681–2691. PMLR, 2019.
+Rein Houthooft, Xi Chen, Yan Duan, John Schulman, Filip De Turck y Pieter Abbeel. Vime:
+Variational information maximizing exploration. arXiv preprint arXiv:1605.09674 , 2016.
+Maximilian Karl, Justin Bayer y Patrick van der Smagt. Efficient empowerment. arXiv preprint
+arXiv:1509.08455 , 2015.
+Michal Kempka, Marek Wydmuch, Grzegorz Runc, Jakub Toczek y Wojciech Jaskowski.
+Vizdoom: A doom-based AI research platform for visual reinforcement learning. CoRR ,
+abs/1605.02097, 2016a. URL http://arxiv.org/abs/1605.02097 .
+Michał Kempka, Marek Wydmuch, Grzegorz Runc, Jakub Toczek y Wojciech Ja ´skowski. ViZ-
+Doom: A Doom-based AI research platform for visual reinforcement learning. In IEEE Con-
+ference on Computational Intelligence and Games , pp. 341–348, Santorini, Greece, Sep 2016b.
+IEEE. URL http://arxiv.org/abs/1605.02097 . The best paper award.
+Alexander S Klyubin, Daniel Polani y Chrystopher L Nehaniv. All else being equal be empow-
+ered. In European Conference on Artificial Life , pp. 744–753. Springer, 2005.
+Jens Kober, J Andrew Bagnell y Jan Peters. Reinforcement learning in robotics: A survey. The
+International Journal of Robotics Research , 32(11):1238–1274, 2013.
+Akshay Krishnamurthy, Alekh Agarwal y John Langford. Pac reinforcement learning with rich
+observations. arXiv preprint arXiv:1602.02722 , 2016.
+Lisa Lee, Benjamin Eysenbach, Emilio Parisotto, Eric Xing, Sergey Levine y Ruslan Salakhutdi-
+nov. Efficient exploration via state marginal matching. arXiv preprint arXiv:1906.05274 , 2019.
+11
+Joel Z Leibo, Edward Hughes, Marc Lanctot y Thore Graepel. Autocurricula and the emergence
+of innovation from social interaction: A manifesto for multi-agent intelligence research. arXiv
+preprint arXiv:1903.00742 , 2019.
+Sergey Levine, Chelsea Finn, Trevor Darrell y Pieter Abbeel. End-to-end training of deep visuo-
+motor policies. The Journal of Machine Learning Research , 17(1):1334–1373, 2016.
+Hao Liu y Pieter Abbeel. Behavior from the void: Unsupervised active pre-training. arXiv preprint
+arXiv:2103.04551 , 2021.
+Dipendra Misra, Mikael Henaff, Akshay Krishnamurthy y John Langford. Kinematic state ab-
+straction and provably efficient rich-observation reinforcement learning. In International confer-
+ence on machine learning , pp. 6961–6971. PMLR, 2020.
+Shakir Mohamed y Danilo Jimenez Rezende. Variational information maximisation for intrinsi-
+cally motivated reinforcement learning. arXiv preprint arXiv:1509.08731 , 2015.
+Mirco Mutti, Lorenzo Pratissoli y Marcello Restelli. Task-agnostic exploration via policy gra-
+dient of a non-parametric state entropy estimate. In Proceedings of the AAAI Conference on
+Artificial Intelligence , volume 35, pp. 9028–9036, 2021.
+OpenAI OpenAI, Matthias Plappert, Raul Sampedro, Tao Xu, Ilge Akkaya, Vineet Kosaraju, Peter
+Welinder, Ruben D’Sa, Arthur Petron, Henrique Ponde de Oliveira Pinto et al. Asymmetric
+self-play for automatic goal discovery in robotic manipulation. arXiv preprint arXiv:2101.04882 ,
+2021.
+Deepak Pathak, Pulkit Agrawal, Alexei A Efros y Trevor Darrell. Curiosity-driven exploration
+by self-supervised prediction. In International Conference on Machine Learning , pp. 2778–2787.
+PMLR, 2017.
+Deepak Pathak, Dhiraj Gandhi y Abhinav Gupta. Self-supervised exploration via disagreement.
+In International Conference on Machine Learning , pp. 5062–5071. PMLR, 2019.
+Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever et al. Language
+models are unsupervised multitask learners. OpenAI blog , 1(8):9, 2019.
+Roberta Raileanu y Tim Rockt &aschel. Ride: Rewarding impact-driven exploration for
+procedurally-generated environments. arXiv preprint arXiv:2002.12292 , 2020.
+Christoph Salge, Cornelius Glackin y Daniel Polani. Empowerment–an introduction. In Guided
+Self-Organization: Inception , pp. 67–114. Springer, 2014.
+Jürgen Schmidhuber. A possibility for implementing curiosity and boredom in model-building neu-
+ral controllers. In Proc. of the international conference on simulation of adaptive behavior: From
+animals to animats , pp. 222–227, 1991.
+Jürgen Schmidhuber. What’s interesting? IDSIA Technical Report , 1997.
+Jürgen Schmidhuber. Formal theory of creativity, fun, and intrinsic motivation (1990–2010). IEEE
+Transactions on Autonomous Mental Development , 2(3):230–247, 2010.
+John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford y Oleg Klimov. Proximal policy
+optimization algorithms. arXiv preprint arXiv:1707.06347 , 2017.
+Younggyo Seo, Lili Chen, Jinwoo Shin, Honglak Lee, Pieter Abbeel y Kimin Lee. State entropy
+maximization with random encoders for efficient exploration. arXiv preprint arXiv:2102.09430 ,
+2021.
+Archit Sharma, Shixiang Gu, Sergey Levine, Vikash Kumar y Karol Hausman. Dynamics-aware
+unsupervised discovery of skills. arXiv preprint arXiv:1907.01657 , 2019.
+Pranav Shyam, Wojciech Ja ´skowski y Faustino Gomez. Model-based active exploration. In
+International Conference on Machine Learning , pp. 5779–5788. PMLR, 2019.
+12
+Linda Smith y Michael Gasser. The development of embodied cognition: Six lessons from babies.
+Artificial life , 11(1-2):13–29, 2005.
+Susanne Still y Doina Precup. An information-theoretic approach to curiosity-driven reinforce-
+ment learning. Theory in Biosciences , 131(3):139–148, 2012.
+Sainbayar Sukhbaatar, Zeming Lin, Ilya Kostrikov, Gabriel Synnaeve, Arthur Szlam y Rob
+Fergus. Intrinsic motivation and automatic curricula via asymmetric self-play. arXiv preprint
+arXiv:1703.05407 , 2017.
+Ilya Sutskever, Oriol Vinyals y Quoc V. Le. Sequence to sequence learning with neural networks.
+En Advances in Neural Information Processing Systems, págs. 3104-3112, 2014.
+Oriol Vinyals, Igor Babuschkin, Wojciech M. Czarnecki, Michaël Mathieu, Andrew Dudzik, Juny-
+oung Chung, David H. Choi, Richard Powell, Timo Ewalds, Petko Georgiev y otros. Grandmaster
+level in starcraft ii using multi-agent reinforcement learning. Nature, 575(7782):350-354, 2019.
+Kelvin Xu, Siddharth Verma, Chelsea Finn y Sergey Levine. Continual learning of control prim-
+itives: Skill discovery via reset-games. Preimpresión en arXiv arXiv:2011.05286, 2020.
+Naoyuki Yamamoto y Masumi Ishikawa. Curiosity and boredom based on prediction error as
+novel internal rewards. En Brain-Inspired Information Technology, págs. 51-55. Springer, 2010.
+Jin Zhang, Jianhao Wang, Hao Hu, Tong Chen, Yingfeng Chen, Changjie Fan y Chongjie Zhang.
+Metacure: Meta reinforcement learning with empowerment-driven exploration. Preimpresión en arXiv
+arXiv:2006.08170, 2020a.
+Tianjun Zhang, Huazhe Xu, Xiaolong Wang, Yi Wu, Kurt Keutzer, Joseph E. Gonzalez y Yuan-
+dong Tian. Bebold: Exploration beyond the boundary of explored regions. Preimpresión en arXiv
+arXiv:2012.08621, 2020b.
+Ruihan Zhao, Pieter Abbeel y Stas Tiomkin. Efﬁcient online estimation of empowerment for
+reinforcement learning. Preimpresión en arXiv arXiv:2007.07356, 2020.
+13
+A. DETALLES DE LAS DEMOSTRACIONES
+En primer lugar, observamos que tenemos una relación simple entre la entropía de observación marginal y la entropía
+de estado marginal debido a la estructura del POMDP:
+d(o) = (1 
+)X
+t
+tp(ot=o) (6)
+= (1 
+)X
+t
+tX
+sp(st=s)p(ojs) (7)
+= (1 
+)X
+sp(ojs)X
+t
+tp(st=s) (8)
+=X
+sp(ojs)d(s) (9)
+Podemos utilizar esta relación para demostrar el siguiente lema:
+Lema 3. La sorpresa acumulada medida por el modelo de densidad de observaciones p(o) forma un límite superior
+de la entropía marginal de las observaciones H(d(o)), el cual se vuelve ajustado cuando el modelo de densidad
+de observaciones se ajusta al margen de observación d(o).
+Demostración.
+ Elogp(o) = X
+sd(s)X
+op(ojs) logp(o) (10)
+= X
+od(o) logp(o) (11)
+H(d(o)) (12)
+donde la última desigualdad se debe a que  P
+od(o) logp(o) H(d(o)) =KL(d(o)jjp(o))
+0
+Suponemos que nos encontramos en el entorno de MDP de bloques:
+Suposición 2 (MDP de bloques). Suponemos que para cualquier s;s02S,s6=s0)supp(p(Ojs))\
+supp(p(Ojs)) =;
+En este caso, la entropía marginal de observación también se puede relacionar de manera simple con la entropía de estado marginal:
+Lema 4. En un MDP de bloques (BMDP) de Misra et al. (2020), al observar que H(SjO) = 0, podemos
+descomponer la entropía marginal de observación de la siguiente manera:
+H(d(o)) =Ed(s)H(OjS=s) +H(d(s)) (13)
+Demostración.
+H(d(o)) =X
+o;sp(ojs)d(s) log(X
+sp(ojs)d(s)) (14)
+=X
+sd(s)X
+o2Osp(ojs) log(p(ojs)d(s)) (15)
+=X
+sd(s)[X
+o2Osp(ojs) logp(ojs) + logd(s)] (16)
+=Ed(s)H(OjS=s) +H(d(s)) (17)
+lo cual también podemos obtener simplemente observando que H(SjO) = 0 en el entorno de MDP de bloques y escribiendo
+la información mutua entre S y O.
+14
+Supongamos que tenemos un número pequeño de estados latentes con observaciones ricas, es decir, existe s tal
+que H(OjS=s)logjSj. En este caso, si intentamos maximizar la entropía marginal
+de observación, tenemos:
+max
+d(s)H(d(o))max
+d(s)Ed(s)H(OjS=s) (18)
+El lado derecho (RHS) se maximiza tomando:
+d(s) =I(s= arg maxH(OjS=s)) (19)
+Es decir, nos quedamos atrapados en una televisión con ruido.
+Por el contrario, si intentamos minimizar la entropía marginal de observación, la ecuación Eq.17 nos
+da el minimizador exacto:
+d(s) =I(s= arg minH(OjS=s)) (20)
+Es decir, nos quedamos atrapados en una habitación oscura.
+Supongamos ahora que estamos optimizando el siguiente objetivo:
+max
+dA(s0)min
+dB
+1:T(sjs0)H(dB
+1:T(o)) (21)
+Definición 2. Definimos la siguiente semicuasimétrica en el espacio de estados:
+~d(s;s0) = minfk:9;P
+k(s0js) = 1g (22)
+donde por convención P
+0(sjs) = 1 para todo s. En otras palabras, d(s;s0) = k si hay una política
+que llega a s0 desde s en k pasos con probabilidad 1.
+Definición 3. Definimos la siguiente semimétrica:
+d(s;s0) = maxf~d(s;s0);~d(s0;s)g (23)
+Definición 4. Decimos que un estado s es una habitación oscura si tiene una entropía de emisión mínima:
+H(OjS=s) = min
+s2SH(OjS=s) (24)
+Suposición 3. Hacemos tres suposiciones relativas a la densidad de las habitaciones oscuras:
+(a) Suponemos que para cada estado s, hay una habitación oscura tal que d(s;s0)T. Es decir, el
+conjunto de habitaciones oscuras es una cobertura T del espacio de estados con respecto a d.
+(b) Suponemos que para cada estado s, hay una habitación oscura tal que P
+T(s0js) = 1, es decir, se puede
+llegar a una habitación oscura exactamente en T pasos.
+(c) Suponemos que para cualquier estado s y cualquier habitación oscura s0, si ~d(s;s0)T, entonces d(s;s0)T,
+es decir, si podemos llegar a una habitación oscura desde un estado s en menos de T pasos, entonces también podemos
+llegar a s desde esta habitación oscura en menos de T pasos.
+Teorema 2. Bajo las suposiciones 2 y 3, la cadena de Markov inducida por el siguiente juego AS:
+max
+dA(s0)min
+dB
+1:T(sjs0)H(dB
+T(o)) (25)
+cubre mediante una cobertura T el espacio de estados; es decir, para cada estado s, hay un estado s0 tal que d(s0)>0 y
+d(s;s0)T, donde d es el margen inducido por el juego entre A y B.
+Demostración. Dado un estado inicial s0, la ecuación Eq.17 muestra que el controlador siempre llegará al mismo estado de
+menor entropía de emisión en el paso T. Según la suposición 3(b), el controlador siempre puede llegar a una habitación oscura
+con probabilidad 1 exactamente en T pasos. Por lo tanto, el juego es equivalente al siguiente objetivo
+con restricciones:
+max
+d(s)Ed(s)H(OjS=s) +H(d(s)) (26)
+s.t.d(fs:H(OjS=s) = min
+sH(OjS=s)g) = 1 (27)
+15
+Para cualquier margen de estado que satisfaga la restricción, tenemos:
+Ed(s)H(OjS=s) =C (28)
+donde C es una constante. Por lo tanto, con probabilidad 1, maximizar este objetivo es equivalente a
+maximizar la entropía marginal de estado en el conjunto de habitaciones oscuras que forman una cobertura T del espacio de estados
+según la suposición 3(a). Por lo tanto, la cadena de Markov inducida por el juego cubre el espacio de estados.
+En efecto, supongamos por contraposición que este no es el caso. Es decir, existe s tal que para cualquier
+s0 tenemos:
+d(s0) = 0_d(s;s0)>T (29)
+Dado que el conjunto de habitaciones oscuras es una cobertura T según la suposición 3(a), sabemos que hay una habitación oscura s00
+tal que d(s;s00)T, lo que implica que d(s00) = 0. Por lo tanto, la entropía marginal de estado en el
+conjunto de habitaciones oscuras no se maximiza y el objetivo no se optimiza.
+B. RESULTADOS EXPERIMENTALES ADICIONALES
+B.1. EMERGENCIAS DE LA COMPLEJIDAD
+Figura 6: Q2. Emergencia de complejidad: el
+número promedio de veces que el agente acciona un interruptor para
+detener el parpadeo de las luces. ASP y RND no
+aprenden a presionar el interruptor, mientras que SMiRL y AS
+presionan el interruptor un número similar de veces.
+Reiniciar el búfer de AS con mayor frecuencia le permite
+superar incluso a SMiRL al realizar acciones para controlar
+el entorno. Para mostrar que la sorpresa adversarial conduce a
+la emergencia de complejidad por fases, graficamos
+la adquisición temporal de dos comportamientos en
+el entorno MiniGrid. Los resultados se
+muestran en la Figura 7. Este entorno incluye
+una habitación oscura y una habitación ruidosa separadas por una
+puerta. La posición de la puerta cambia en cada
+episodio. Inicialmente, el agente se encuentra dentro de la habitación
+ruidosa y la puerta está abierta. Un episodio con-
+siste en 96 pasos: la política de control toma el
+control del agente durante 32 pasos, luego la política de
+exploración toma el control del agente durante 32
+pasos y, finalmente, la política de control toma el
+control del agente durante 32 pasos. El primer comportamiento
+adquirido por la política de control es identificar
+dónde está la puerta e ir a la habitación oscura
+durante la primera ronda. Es un comportamiento
+minimizador de sorpresas a corto plazo y un agente entrenado con
+un objetivo SMiRL puede converger hacia él. Sin
+embargo, la política de exploración aprende a regresar a la
+habitación ruidosa y a alcanzar el punto más alejado de la puerta para que la política de control no tenga
+tiempo de alcanzar un estado de entropía mínima antes de que se calcule la sorpresa del agente en
+la recompensa. Esto a su vez incentiva la adquisición de un comportamiento más complejo por parte de la política de control:
+aprende a ir a la habitación oscura y a encerrarse dentro cerrando la puerta durante la primera ronda,
+lo que dificulta que la política de exploración aprenda a alcanzar un estado que sorprenda al agente durante
+la segunda ronda de la política de control. Este comportamiento que recuerda al Dr. Jekyll y Mr. Hyde destaca
+el potencial de la sorpresa adversarial para aprender comportamientos minimizadores de sorpresas a largo plazo.
+También investigamos los comportamientos aprendidos en un entorno similar, que contiene un interruptor que
+permite al agente evitar que los elementos estocásticos cambien de color. La figura 6 mide con qué frecuencia
+los agentes entrenados con diferentes técnicas aprenden a presionar el interruptor. Dado que RND no tiene incentivos para
+aprender a controlar el entorno, nunca aprende a presionar el interruptor. Se observa un resultado similar para
+ASP, ya que reducir la entropía facilitaría que el agente Bob replicara el estado final del agente Alice.
+Por lo tanto, ASP no siempre llevará al agente a aprender todos los comportamientos posibles relevantes para
+controlar el entorno. Tanto SMiRL como AS aprenden a realizar acciones para reducir la entropía. Sin embargo,
+cuando entrenamos AS restableciendo el búfer utilizado para ajustar el modelo de densidad p(o) después de cada ronda (es
+decir, después de que tanto la política de Exploración como la de Control hayan tomado un turno), en lugar de después de cada episodio, nosotros
+vemos que AS aumenta el número de acciones que realiza para reducir la entropía incluso por encima de SMiRL. Esto es probablemente
+porque restablecer el búfer elimina cualquier incentivo para regresar a estados que el agente ha visto previamente
+dentro de su vida útil, y en cambio da un incentivo más fuerte para reducir la entropía inmediatamente.
+16
+(a) La política de Control aprende a encerrar al agente en la
+habitación oscura para minimizar la sorpresa a largo plazo.
+(b) Adquisición de dos comportamientos por fases en orden
+de complejidad e impacto a largo plazo en la sorpresa.
+Figura 7: Q3. Emergencia de la complejidad: a) Un entorno de ejemplo que contiene una llave
+que se puede usar para cerrar una puerta que separa al agente de los elementos estocásticos. b) Observamos dos
+transiciones de fase relativamente cortas que separan tres fases de aprendizaje con tres comportamientos
+claramente distinguibles: explorar aleatoriamente, ir a la habitación oscura, encerrar al agente en la habitación oscura (izquierda).
+Esto es evidencia de un currículo emergente inducido por la competencia multiagente.
+B.2 ESTUDIO DE ABLACIÓN SOBRE EL HORIZONTE DEL EXPLORADOR Y EL CONTROLADOR
+Realizamos un estudio de ablación sobre la duración de cada ronda para la política de Exploración y Control en el
+entorno MiniGrid y observamos que el horizonte óptimo está entre 8 y 16.
+Figura 8: Estudio de ablación sobre el horizonte del explorador y el controlador.
+C DETALLES DE HIPERPARÁMETROS
+En cada experimento, las políticas tanto del explorador como del controlador reciben una pila de las 4 últimas observa-
+ciones, un estadístico suficiente del modelo de densidad de observación actual y el índice del paso de
+tiempo actual. Las 4 últimas observaciones se apilan con el estadístico suficiente antes de ser introducidas en una
+capa convolucional. Luego, la salida de la capa convolucional se apila con el índice del paso de tiempo
+actual antes de ser introducida en una capa de alimentación directa. En cada paso de la segunda mitad de las
+trayectorias del controlador, calculamos el error de la observación actual con respecto al modelo de densidad de
+observación actual y luego alimentamos el búfer de sorpresa adversaria con la observación actual
+para actualizar el modelo de densidad. El error negativo es la recompensa del controlador para el paso de tiempo
+actual. Por defecto, el búfer se restablece al comienzo de cada episodio. También experimentamos con cuándo
+restablecer el búfer ; encontramos que restablecer el búfer después de cada ronda (después de que la política de Exploración y la
+política de Control tomen cada una un turno) a veces puede mejorar el rendimiento. En nuestra variante de búfer de ronda,
+usada en 6, el búfer se restablece en cada ronda.
+17
+(a) Freeway
+ (b) Berzerk
+ (c) Assault
+ (d) Space Invaders
+Figura 9: Los cuatro entornos de Atari que usamos para probar cada método.
+C.1 MINIGRID
+Usamos 3 capas convolucionales con 16, 32 y 64 canales de salida y un paso de 2 para cada
+capa. Para los experimentos de MiniGrid usando 77observaciones, para nuestro modelo de densidad de
+observación usamos 77distribuciones categóricas independientes con 12 clases cada una en lugar
+de distribuciones gaussianas independientes, lo que mejora significativamente los resultados. El estadístico
+suficiente es el conjunto de probabilidades 7712. En un episodio, cada agente actúa durante 2
+rondas de 32 pasos por ronda (Explorador-Controlador-Explorador-Controlador), para un total de 128 pasos.
+Usamos 16 entornos paralelos para AS, RND, ASP y SMIRL. Para las líneas base, basamos
+nuestra implementación de RND en el repositorio de github de jcwleo, que es una implementación confiable de PyTorch
+(https://github.com/jcwleo/random-network-distillation-pytorch), nuestra implementación de ASP
+en el repositorio de github del autor (https://github.com/tesatory/hsp), nuestra implementación de SMIRL
+en el repositorio de github del autor (https://github.com/Neo-X/SMiRL Code), y nuestra
+implementación de AGAC se basa en la versión de Pytorch del repositorio de github del autor
+(https://github.com/yﬂetberliac/adversarially-guided-actor-critic/tree/main/agac torch.
+C.2 ATARI
+Usamos los envoltorios de preprocesamiento de Atari de Dhariwal et al. (2017) antes de introducir la entrada en
+una arquitectura de cinco capas con tres capas convolucionales con 4, 32 y 64 canales de salida, tamaños de núcleo
+de 8,4,3, y pasos de 4, 2 y 1 para el explorador. Reducimos las imágenes de entrada a 42020
+y para nuestro modelo de densidad de observación usamos 42020distribuciones gaussianas independientes. El
+estadístico suficiente es el conjunto de medias y desviaciones estándar de las 42020distribuciones gaussianas.
+Para los entornos de Atari, ejecutamos el explorador durante 64 pasos y el controlador durante 128 pasos y alternamos
+hasta el final de un episodio y restablecemos el búfer después de cada vida perdida. Los cuatro entornos de Atari usados
+para las pruebas se muestran en la Figura 9
+C.3 DOOM
+Usamos el escenario Take Cover en la plataforma ViZDoom Kempka et al. (2016a). Introducimos la
+entrada en una arquitectura de cinco capas con tres capas convolucionales con 32, 32 y 64 canales de salida,
+tamaños de núcleo de 4,4,3, y pasos de 2, 2 y 1 para el explorador. Reducimos las imágenes de entrada
+a 42020y para nuestro modelo de densidad de observación usamos 42020distribuciones gaussianas
+independientes. El estadístico suficiente es el conjunto de medias y desviaciones estándar de las 42020
+distribuciones gaussianas. De manera similar, ejecutamos el explorador durante 64 pasos y el controlador durante 128 pasos y
+alternamos hasta el final de un episodio y restablecemos el búfer después de perder una vida. El escenario usado
+para las pruebas se muestra en la Figura 5
+C.4 GRÁFICOS
+Para cada entorno y cada método, ejecutamos un total de seis semillas aleatorias y comparamos las tres
+mejores, como una medida del rendimiento en el mejor de los casos. Los gráficos se generan suavizando los rendimientos obtenidos
+18
+usando una ventana móvil de pasos correspondiente a 25, 15, 10, 30 para Freeway, 30, 40, 30, 20
+para Berzerk, 10,20,5,1 para Assault, y 10, 15, 10, 2 para Space Invaders. Luego, graficamos tanto la
+media como las barras de error que representan un intervalo de confianza del 95% sobre las semillas.
+Un sitio web con videos de los experimentos está disponible aquí: https://sites.google.com/
+view/adversarial-surprise/home .
+D ALGORITMO
+Algoritmo 1: Sorpresa Adversaria
+Inicializar aleatoriamente E y C;
+para episodio = 0;:::;M hacer
+Inicializar ;Ri= 0, fg ,turno de exploración = True,tC=k,s0p(s0);o0p(O0js0);
+para t 0 a T hacer
+si turno de exploración entonces
+atE(ot;hE
+t); // Explorar
+si no
+atC(ot;hC
+t); // Controlar
+fin
+st+1T(st+1jst;at),ot+1p(Ot+1jst+1); // Paso del entorno
+ri
+t= logp(ot+1); // Calcular recompensa intrínseca
+si no es turno de exploración y t tC>k= 2 entonces
+Ri=Ri+ri;
+fin
+=[fot;at;ot+1g; // Actualizar búfer
+si t==tC entonces
+turno de exploración = no turno de exploración ; // Cambiar turnos
+tC=tC+ 2k;
+fin
+t+1=Actualización MLE (;t); // Ajustar modelo de densidad
+fin
+E=Actualización RL (; Ri); // Entrenar política de Exploración E con recompensa  Ri
+C=Actualización RL (;Ri); // Entrenar política de Control C con recompensa Ri
+fin
+E IMPACTO MÁS AMPLIO :
+AS es un método de motivación intrínseca destinado a mejorar el aprendizaje en agentes inteligentes. Ha habido
+una rica historia de trabajos previos en esta área, donde el objetivo ha sido desarrollar algoritmos más generales
+para aprender en ausencia de recompensas específicas de la tarea. Este trabajo está en línea con trabajos previos
+y no debería causar directamente daños más amplios a la sociedad. No estamos utilizando ningún conjunto de datos o herramienta
+que perpetúe o refuerce el sesgo. Tampoco nuestro método toma juicios en nuestro nombre que podrían
+estar desalineados con nuestros valores. Un posible impacto positivo de este trabajo puede ser proporcionar una
+perspectiva interesante sobre la naturaleza de la inteligencia y el aprendizaje.
+19

@@ -1,0 +1,388 @@
+{
+ "book": "2107-07394",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "EXPLORE AND CONTROL WITH ADVERSARIAL"
+  },
+  {
+   "id": "c000u0002",
+   "text": "SURPRISE"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Arnaud Fickinger\u00031, Natasha Jaques\u000312, Samyak Parajuli1, Michael Chang1,"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Nicholas Rhinehart1, Glen Berseth1, Stuart Russell1, Sergey Levine12"
+  },
+  {
+   "id": "c000u0005",
+   "text": "1UC Berkeley"
+  },
+  {
+   "id": "c000u0006",
+   "text": "2Google Research, Brain Team"
+  },
+  {
+   "id": "c000u0007",
+   "text": "arnaud.fickinger@berkeley.edu, natashajaques@google.com"
+  },
+  {
+   "id": "c000u0008",
+   "text": "ABSTRACT"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Unsupervised reinforcement learning (RL) studies how to leverage environment"
+  },
+  {
+   "id": "c000u0010",
+   "text": "statistics to learn useful behaviors without the cost of reward engineering. How-"
+  },
+  {
+   "id": "c000u0011",
+   "text": "ever, a central challenge in unsupervised RL is to extract behaviors that meaning-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "fully affect the world and cover the range of possible outcomes, without getting"
+  },
+  {
+   "id": "c000u0013",
+   "text": "distracted by inherently unpredictable, uncontrollable, and stochastic elements in"
+  },
+  {
+   "id": "c000u0014",
+   "text": "the environment. To this end, we propose an unsupervised RL method designed"
+  },
+  {
+   "id": "c000u0015",
+   "text": "for high-dimensional, stochastic environments based on an adversarial game be-"
+  },
+  {
+   "id": "c000u0016",
+   "text": "tween two policies (which we call Explore and Control) controlling a single body"
+  },
+  {
+   "id": "c000u0017",
+   "text": "and competing over the amount of observation entropy the agent experiences. The"
+  },
+  {
+   "id": "c000u0018",
+   "text": "Explore agent seeks out states that maximally surprise the Control agent, which in"
+  },
+  {
+   "id": "c000u0019",
+   "text": "turn aims to minimize surprise, and thereby manipulate the environment to return"
+  },
+  {
+   "id": "c000u0020",
+   "text": "to familiar and predictable states. The competition between these two policies"
+  },
+  {
+   "id": "c000u0021",
+   "text": "drives them to seek out increasingly surprising parts of the environment while"
+  },
+  {
+   "id": "c000u0022",
+   "text": "learning to gain mastery over them. We show formally that the resulting algo-"
+  },
+  {
+   "id": "c000u0023",
+   "text": "rithm maximizes coverage of the underlying state in block MDPs with stochastic"
+  },
+  {
+   "id": "c000u0024",
+   "text": "observations, providing theoretical backing to our hypothesis that this procedure"
+  },
+  {
+   "id": "c000u0025",
+   "text": "avoids uncontrollable and stochastic distractions. Our experiments further demon-"
+  },
+  {
+   "id": "c000u0026",
+   "text": "strate that Adversarial Surprise leads to the emergence of complex and meaningful"
+  },
+  {
+   "id": "c000u0027",
+   "text": "skills, and outperforms state-of-the-art unsupervised reinforcement learning meth-"
+  },
+  {
+   "id": "c000u0028",
+   "text": "ods in terms of both exploration and zero-shot transfer to downstream tasks."
+  },
+  {
+   "id": "c000u0029",
+   "text": "1 I NTRODUCTION"
+  },
+  {
+   "id": "c000u0030",
+   "text": "Reinforcement learning methods have attained impressive results across a number of domains (e.g.,"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Berner et al. (2019); Kober et al. (2013); Levine et al. (2016); Vinyals et al. (2019)). However,"
+  },
+  {
+   "id": "c000u0032",
+   "text": "current RL methods typically require a large number of samples for each new task (Dann et al.,"
+  },
+  {
+   "id": "c000u0033",
+   "text": "2018). In other areas of machine learning, an effective way to mitigate high data requirements has"
+  },
+  {
+   "id": "c000u0034",
+   "text": "been the use of unsupervised or self-supervised learning (Sutskever et al., 2014; Radford et al.,"
+  },
+  {
+   "id": "c000u0035",
+   "text": "2019). Similarly, humans and animals seem to be able to learn rich priors from their own experience"
+  },
+  {
+   "id": "c000u0036",
+   "text": "without being told what to do, and children engage in structured but unsupervised play in part"
+  },
+  {
+   "id": "c000u0037",
+   "text": "as a way to acquire a functional understanding of the world (Smith & Gasser, 2005). Based on"
+  },
+  {
+   "id": "c000u0038",
+   "text": "this intuition, unsupervised RL methods rely on intrinsic motivation (IM): task-agnostic objectives"
+  },
+  {
+   "id": "c000u0039",
+   "text": "that incentivize the agent to autonomously explore the world and learn behaviors that can be used"
+  },
+  {
+   "id": "c000u0040",
+   "text": "to solve a range of downstream tasks with little supervision. A general strategy is to exactly or"
+  },
+  {
+   "id": "c000u0041",
+   "text": "approximately express this task-agnostic objective in the form of a reward function that uses only"
+  },
+  {
+   "id": "c000u0042",
+   "text": "environment statistics, and then optimize it using standard RL algorithms."
+  },
+  {
+   "id": "c000u0043",
+   "text": "A reasonable goal for a good unsupervised learning algorithm is to fully explore the state space of"
+  },
+  {
+   "id": "c000u0044",
+   "text": "the environment, since this ensures the agent will have the experience which with to learn the optimal"
+  },
+  {
+   "id": "c000u0045",
+   "text": "policy for a downstream task. Therefore, past work on IM has frequently focused on novelty-seeking"
+  },
+  {
+   "id": "c000u0046",
+   "text": "agents that maximize surprise or prediction error (Achiam & Sastry, 2017; Schmidhuber, 1991; Ya-"
+  },
+  {
+   "id": "c000u0047",
+   "text": "mamoto & Ishikawa, 2010; Pathak et al., 2017; Burda et al., 2018). However, these methods are"
+  },
+  {
+   "id": "c000u0048",
+   "text": "\u0003Equal contribution."
+  },
+  {
+   "id": "c000u0049",
+   "text": "1arXiv:2107.07394v2  [cs.LG]  28 Dec 2021"
+  },
+  {
+   "id": "c000u0050",
+   "text": "Figure 1: Adversarial Surprise is a multi-agent competition in which two policies take turns con-"
+  },
+  {
+   "id": "c000u0051",
+   "text": "trolling a single agent. The Explore policy acts ﬁrst, and tries to put the agent into surprising,"
+  },
+  {
+   "id": "c000u0052",
+   "text": "high entropy states. On its turn, the Control policy tries to minimize surprise by ﬁnding familiar,"
+  },
+  {
+   "id": "c000u0053",
+   "text": "low-entropy, predictable states. As training continues, the competition drives the agents to learn"
+  },
+  {
+   "id": "c000u0054",
+   "text": "increasingly complex behaviors. In the above example, the Control policy eventually learns to pick"
+  },
+  {
+   "id": "c000u0055",
+   "text": "up a key and lock the door to prevent the Explore agent from taking it into the room with randomly"
+  },
+  {
+   "id": "c000u0056",
+   "text": "moving objects (a noisy TV state)."
+  },
+  {
+   "id": "c000u0057",
+   "text": "vulnerable to becoming distracted by inherently stochastic elements of the environment, such as a"
+  },
+  {
+   "id": "c000u0058",
+   "text": "“noisy TV” (Schmidhuber, 2010). In contrast, active inference researchers inspired by biological"
+  },
+  {
+   "id": "c000u0059",
+   "text": "agents have focused on developing agents that seek to control their environment and minimize sur-"
+  },
+  {
+   "id": "c000u0060",
+   "text": "prise (Friston, 2009; Friston et al., 2009; 2016; Berseth et al., 2021). These methods suffer from the"
+  },
+  {
+   "id": "c000u0061",
+   "text": "opposite issue, the “dark room problem” , in which a surprise-minimizing agent in a low-entropy"
+  },
+  {
+   "id": "c000u0062",
+   "text": "environment does not need to learn any behaviors at all in order to satisfy its objective (Friston et al.,"
+  },
+  {
+   "id": "c000u0063",
+   "text": "2012). Yet humans seem to maintain a balance between optimizing for both novelty and familiarity."
+  },
+  {
+   "id": "c000u0064",
+   "text": "For example, a child in a play room does not just try to toss their toys on the ﬂoor in every possible"
+  },
+  {
+   "id": "c000u0065",
+   "text": "pattern, or immediately put them away in the toy box, but instead tries to stack them together, ﬁnd"
+  },
+  {
+   "id": "c000u0066",
+   "text": "new uses for parts, or combine them in various structured ways."
+  },
+  {
+   "id": "c000u0067",
+   "text": "We argue that an effective unsupervised RL method should ﬁnd the right balance between explo-"
+  },
+  {
+   "id": "c000u0068",
+   "text": "ration and control. With this goal in mind, we introduce a new algorithm based on an adversarial"
+  },
+  {
+   "id": "c000u0069",
+   "text": "game between two policies, which take turns sequentially acting for the same RL agent. The goal"
+  },
+  {
+   "id": "c000u0070",
+   "text": "of the Control policy is to minimize surprise, by learning to manipulate its environment in order to"
+  },
+  {
+   "id": "c000u0071",
+   "text": "return to safe and predictable states. In turn, the Explore policy is novelty-seeking, and attempts"
+  },
+  {
+   "id": "c000u0072",
+   "text": "to maximize surprise for the Control policy, putting it into a diverse range of novel states. When"
+  },
+  {
+   "id": "c000u0073",
+   "text": "combined, the two adversaries engage in an arms race, repeatedly putting the agent into challenging"
+  },
+  {
+   "id": "c000u0074",
+   "text": "new situations, then attempting to gain control of those situations. Figure 8 shows an illustration of"
+  },
+  {
+   "id": "c000u0075",
+   "text": "the method, including a sample interaction. Rather than simply adding noise to the environment, the"
+  },
+  {
+   "id": "c000u0076",
+   "text": "Explore policy learns to adapt to the Control policy, and to search for increasingly challenging sit-"
+  },
+  {
+   "id": "c000u0077",
+   "text": "uations from which the Control policy must recover. Thus our method, Adversarial Surprise (AS),"
+  },
+  {
+   "id": "c000u0078",
+   "text": "leverages the power of multi-agent training to generate a curriculum of increasingly challenging"
+  },
+  {
+   "id": "c000u0079",
+   "text": "exploration and control problems, leading to the emergence of complex, meaningful behaviours."
+  },
+  {
+   "id": "c000u0080",
+   "text": "The contributions of this paper are: i) The Adversarial Surprise algorithm; ii) Theoretical results"
+  },
+  {
+   "id": "c000u0081",
+   "text": "which prove that when the environment is formulated as a stochastic Block MDP (Du et al., 2019),"
+  },
+  {
+   "id": "c000u0082",
+   "text": "traditional surprise-maximizing methods will fail to fully explore the underlying state space, but"
+  },
+  {
+   "id": "c000u0083",
+   "text": "Adversarial Surprise will succeed; iii) Empirical evidence which supports the theoretical results,"
+  },
+  {
+   "id": "c000u0084",
+   "text": "and shows that AS fully explores the state space of both Block MDPs and traditional benchmark-"
+  },
+  {
+   "id": "c000u0085",
+   "text": "ing environments like VizDoom; iv) Experiments that compare AS to state-of-the-art unsupervised"
+  },
+  {
+   "id": "c000u0086",
+   "text": "RL baselines Random Network Distillation (RND) (Burda et al., 2018), Asymmetric Self-Play"
+  },
+  {
+   "id": "c000u0087",
+   "text": "(ASP) (Sukhbaatar et al., 2017), Adversarially Guided Actor-Critic (AGAC) (Flet-Berliac et al.,"
+  },
+  {
+   "id": "c000u0088",
+   "text": "2021), and Surprise Minimizing RL (SMiRL) (Berseth et al., 2021), and show that AS is able to"
+  },
+  {
+   "id": "c000u0089",
+   "text": "explore more effectively, learn more meaningful behaviors, and achieve higher task reward when"
+  },
+  {
+   "id": "c000u0090",
+   "text": "transferred zero-shot to common benchmarking environments Atari and VizDoom. Videos of our"
+  },
+  {
+   "id": "c000u0091",
+   "text": "agents are available on the project website: https://sites.google.com/corp/view/"
+  },
+  {
+   "id": "c000u0092",
+   "text": "adversarialsurprise/home , and show that AS is able to learn interesting, emergent be-"
+  },
+  {
+   "id": "c000u0093",
+   "text": "haviors in Atari, VizDoom, and MiniGrid, even without ever having trained with the game reward ."
+  },
+  {
+   "id": "c000u0094",
+   "text": "2 R ELATED WORK"
+  },
+  {
+   "id": "c000u0095",
+   "text": "Novelty-seeking and exploration methods lead the agent to increase coverage of the environment."
+  }
+ ]
+}

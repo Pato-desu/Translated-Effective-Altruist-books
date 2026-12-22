@@ -1,0 +1,488 @@
+{
+ "book": "2103-04551",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Behavior From the Void: Unsupervised Active"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Pre-Training"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Hao Liu"
+  },
+  {
+   "id": "c000u0004",
+   "text": "UC Berkeley"
+  },
+  {
+   "id": "c000u0005",
+   "text": "hao.liu@cs.berkeley.eduPieter Abbeel"
+  },
+  {
+   "id": "c000u0006",
+   "text": "UC Berkeley"
+  },
+  {
+   "id": "c000u0007",
+   "text": "pabbeel@cs.berkeley.edu"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0009",
+   "text": "We introduce a new unsupervised pre-training method for reinforcement learning"
+  },
+  {
+   "id": "c000u0010",
+   "text": "called APT, which stands for Active Pre-Training. APT learns behaviors and"
+  },
+  {
+   "id": "c000u0011",
+   "text": "representations by actively searching for novel states in reward-free environments."
+  },
+  {
+   "id": "c000u0012",
+   "text": "The key novel idea is to explore the environment by maximizing a non-parametric"
+  },
+  {
+   "id": "c000u0013",
+   "text": "entropy computed in an abstract representation space, which avoids challenging"
+  },
+  {
+   "id": "c000u0014",
+   "text": "density modeling and consequently allows our approach to scale much better in"
+  },
+  {
+   "id": "c000u0015",
+   "text": "environments that have high-dimensional observations (e.g., image observations)."
+  },
+  {
+   "id": "c000u0016",
+   "text": "We empirically evaluate APT by exposing task-speciﬁc reward after a long unsuper-"
+  },
+  {
+   "id": "c000u0017",
+   "text": "vised pre-training phase. In Atari games, APT achieves human-level performance"
+  },
+  {
+   "id": "c000u0018",
+   "text": "on 12 games and obtains highly competitive performance compared to canonical"
+  },
+  {
+   "id": "c000u0019",
+   "text": "fully supervised RL algorithms. On DMControl suite, APT beats all baselines in"
+  },
+  {
+   "id": "c000u0020",
+   "text": "terms of asymptotic performance and data efﬁciency and dramatically improves"
+  },
+  {
+   "id": "c000u0021",
+   "text": "performance on tasks that are extremely difﬁcult to train from scratch."
+  },
+  {
+   "id": "c000u0022",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0023",
+   "text": "Reinforcement learning (RL) provides a general framework for solving challenging sequential"
+  },
+  {
+   "id": "c000u0024",
+   "text": "decision-making problems. When combined with function approximation, it has achieved remarkable"
+  },
+  {
+   "id": "c000u0025",
+   "text": "success in advancing the frontier of AI technologies. These landmarks include outperforming humans"
+  },
+  {
+   "id": "c000u0026",
+   "text": "in computer games [ 40,51,64,5] and solving complex robotic control tasks [ 3,1]. Despite these"
+  },
+  {
+   "id": "c000u0027",
+   "text": "successes, they have to train from scratch to maximize extrinsic reward for every encountered task."
+  },
+  {
+   "id": "c000u0028",
+   "text": "This is in sharp contrast with how intelligent creatures quickly adapt to new tasks by leveraging"
+  },
+  {
+   "id": "c000u0029",
+   "text": "previously acquired behaviors. Unsupervised pre-training, a framework that trains models without"
+  },
+  {
+   "id": "c000u0030",
+   "text": "expert supervision, has obtained promising results in computer vision [ 43,23,14] and natural"
+  },
+  {
+   "id": "c000u0031",
+   "text": "language modeling [ 63,16,11]. The learned representation, when ﬁne-tuned on the downstream"
+  },
+  {
+   "id": "c000u0032",
+   "text": "tasks, can solve them efﬁciently in a few-shot manner. With the models and datasets growing,"
+  },
+  {
+   "id": "c000u0033",
+   "text": "performance continues to improve predictably according to scaling laws."
+  },
+  {
+   "id": "c000u0034",
+   "text": "Driven by the signiﬁcance of massive unlabeled data, we consider an analogy setting of unsupervised"
+  },
+  {
+   "id": "c000u0035",
+   "text": "pre-training in computer vision where labels are removed during training. The goal of pre-training"
+  },
+  {
+   "id": "c000u0036",
+   "text": "is to have data efﬁcient adaptation for some downstream task deﬁned in the form of rewards. In"
+  },
+  {
+   "id": "c000u0037",
+   "text": "RL with unsupervised pre-training, the agent is allowed to train for a long period without access"
+  },
+  {
+   "id": "c000u0038",
+   "text": "to environment reward, and then only gets exposed to the reward during testing. We ﬁrst test an"
+  },
+  {
+   "id": "c000u0039",
+   "text": "array of existing methods for unsupervised pre-training to identity which gaps and challenges exist,"
+  },
+  {
+   "id": "c000u0040",
+   "text": "we evaluate count-based bonus [ 10], which encourages the agent to visit novel states. We apply"
+  },
+  {
+   "id": "c000u0041",
+   "text": "count-based bonus to DrQ [ 33] which is current state-of-the-art RL for training from pixels. We"
+  },
+  {
+   "id": "c000u0042",
+   "text": "also evaluate ImageNet pre-trained representations. The results are shown in Figure 1. We can"
+  },
+  {
+   "id": "c000u0043",
+   "text": "see that count-based bonus fails to outperform train DrQ from scratch. We hypothesize that the"
+  },
+  {
+   "id": "c000u0044",
+   "text": "ineffectiveness stems from density modeling at the pixel level being difﬁcult. ImageNet pre-training"
+  },
+  {
+   "id": "c000u0045",
+   "text": "does not outperform training from scratch either, which has also been shown in previous research"
+  },
+  {
+   "id": "c000u0046",
+   "text": "35th Conference on Neural Information Processing Systems (NeurIPS 2021).arXiv:2103.04551v4  [cs.LG]  28 Oct 2021"
+  },
+  {
+   "id": "c000u0047",
+   "text": "in real world robotics [ 29]. We believe the reason is that neither of existing methods can provide"
+  },
+  {
+   "id": "c000u0048",
+   "text": "enough diverse data. Count-based exploration faces the difﬁcult of estimating high dimensional data"
+  },
+  {
+   "id": "c000u0049",
+   "text": "density while ImageNet dataset is out-of-distribution for DMControl."
+  },
+  {
+   "id": "c000u0050",
+   "text": "Supervised Environment Steps (×106)0100200300400Episode ReturnHopper Hop"
+  },
+  {
+   "id": "c000u0051",
+   "text": "Algo"
+  },
+  {
+   "id": "c000u0052",
+   "text": "DrQ from scratch"
+  },
+  {
+   "id": "c000u0053",
+   "text": "ImageNet pre-train"
+  },
+  {
+   "id": "c000u0054",
+   "text": "Count based bonus"
+  },
+  {
+   "id": "c000u0055",
+   "text": "APT (ours)"
+  },
+  {
+   "id": "c000u0056",
+   "text": "Figure 1: Comparison of state-of-the-art pixel-"
+  },
+  {
+   "id": "c000u0057",
+   "text": "based RL with unsupervised pre-training. APT"
+  },
+  {
+   "id": "c000u0058",
+   "text": "(ours) and count-based bonus (both based on"
+  },
+  {
+   "id": "c000u0059",
+   "text": "DrQ [ 33]) are trained for a long unsupervised pe-"
+  },
+  {
+   "id": "c000u0060",
+   "text": "riod (5M environment steps) without access to en-"
+  },
+  {
+   "id": "c000u0061",
+   "text": "vironment reward, and then gets exposure to the en-"
+  },
+  {
+   "id": "c000u0062",
+   "text": "vironment reward during testing. APT signiﬁcantly"
+  },
+  {
+   "id": "c000u0063",
+   "text": "outperform training DrQ from scratch, count-based"
+  },
+  {
+   "id": "c000u0064",
+   "text": "bonus, and ImageNet pre-trained model.To address the issue of obtaining diverse data for"
+  },
+  {
+   "id": "c000u0065",
+   "text": "RL with unsupervised pre-training, we propose to"
+  },
+  {
+   "id": "c000u0066",
+   "text": "actively collect novel data by exploring unknown ar-"
+  },
+  {
+   "id": "c000u0067",
+   "text": "eas in the task-agnostic environment. The underlying"
+  },
+  {
+   "id": "c000u0068",
+   "text": "intuition is that a general exploration strategy has"
+  },
+  {
+   "id": "c000u0069",
+   "text": "to visit, with high probability, any state where the"
+  },
+  {
+   "id": "c000u0070",
+   "text": "agent might be rewarded in a subsequent RL task."
+  },
+  {
+   "id": "c000u0071",
+   "text": "Concretely, our approach relies on the entropy maxi-"
+  },
+  {
+   "id": "c000u0072",
+   "text": "mization principle [ 27,53]. Our hope is that by doing"
+  },
+  {
+   "id": "c000u0073",
+   "text": "so, the learned behavior and representation can be"
+  },
+  {
+   "id": "c000u0074",
+   "text": "trained on the whole environment while being as task"
+  },
+  {
+   "id": "c000u0075",
+   "text": "agnostic as possible. Since entropy maximization"
+  },
+  {
+   "id": "c000u0076",
+   "text": "in high dimensional state space is intractable as an"
+  },
+  {
+   "id": "c000u0077",
+   "text": "oracle density model is not available, we resort to"
+  },
+  {
+   "id": "c000u0078",
+   "text": "the particle-based entropy estimator [ 55,8]. This"
+  },
+  {
+   "id": "c000u0079",
+   "text": "estimator is nonparametric and asymptotically un-"
+  },
+  {
+   "id": "c000u0080",
+   "text": "biased. The key idea is computing the average of"
+  },
+  {
+   "id": "c000u0081",
+   "text": "the Euclidean distance of each particle to its near-"
+  },
+  {
+   "id": "c000u0082",
+   "text": "est neighbors for a set of samples. We consider an"
+  },
+  {
+   "id": "c000u0083",
+   "text": "abstract representation space in order to make the"
+  },
+  {
+   "id": "c000u0084",
+   "text": "distance meaningful. To learn such a representation"
+  },
+  {
+   "id": "c000u0085",
+   "text": "space, we adapt the idea of contrastive representation learning [ 14] to encode image observations to a"
+  },
+  {
+   "id": "c000u0086",
+   "text": "lower dimensional space. Building upon this insight, we propose Unsupervised Active Pre-Training"
+  },
+  {
+   "id": "c000u0087",
+   "text": "(APT) since the agent is encouraged to actively explore and leverage the experience to learn behavior."
+  },
+  {
+   "id": "c000u0088",
+   "text": "Our approach can be applied to a wide-range of existing RL algorithms. In this paper we consider"
+  },
+  {
+   "id": "c000u0089",
+   "text": "applying our approach to DrQ [ 33] which is a state-of-the-art visual RL algorithm. On the Atari 26"
+  },
+  {
+   "id": "c000u0090",
+   "text": "games subset, APT signiﬁcantly improves DrQ’s data-efﬁciency, achieving 54% relative improvement."
+  },
+  {
+   "id": "c000u0091",
+   "text": "On the full suite of Atari 57 games [ 40], APT signiﬁcantly outperforms prior state-of-the-art, achieving"
+  },
+  {
+   "id": "c000u0092",
+   "text": "a median human-normalized score 3\u0002higher than the highest score achieved by prior unsupervised"
+  },
+  {
+   "id": "c000u0093",
+   "text": "RL methods and DQN. On DeepMind control suite, APT beats DrQ and unsupervised RL in terms"
+  },
+  {
+   "id": "c000u0094",
+   "text": "of asymptotic performance and data efﬁciency and solving tasks that are extremely difﬁcult to"
+  },
+  {
+   "id": "c000u0095",
+   "text": "train from scratch. The contributions of our paper can be summarized as: (i) We propose a new"
+  },
+  {
+   "id": "c000u0096",
+   "text": "approach for unsupervised pre-training for visual RL based a nonparametric particle-based entropy"
+  },
+  {
+   "id": "c000u0097",
+   "text": "maximization. (ii) We show that our pre-training method signiﬁcantly improves data efﬁciency of"
+  },
+  {
+   "id": "c000u0098",
+   "text": "solving downstream tasks on DMControl and Atari suite."
+  },
+  {
+   "id": "c000u0099",
+   "text": "2 Problem Setting"
+  },
+  {
+   "id": "c000u0100",
+   "text": "Reinforcement Learning (RL) An agent interacts with its uncertain environment over discrete"
+  },
+  {
+   "id": "c000u0101",
+   "text": "timesteps and collects reward per action, modeled as a Markov Decision Process (MDP) [ 48], deﬁned"
+  },
+  {
+   "id": "c000u0102",
+   "text": "byhS;A;T;\u001a 0;r;"
+  },
+  {
+   "id": "c000u0103",
+   "text": "iwhereS\u0012RnSis a set ofnS-dimensional states, A\u0012RnAis a set ofnA-"
+  },
+  {
+   "id": "c000u0104",
+   "text": "dimensional actions, T:S\u0002A\u0002S! [0;1]is the state transition probability distribution. \u001a0:S!"
+  },
+  {
+   "id": "c000u0105",
+   "text": "[0;1]is the distribution over initial states, r:S\u0002A! Ris the reward function, and"
+  },
+  {
+   "id": "c000u0106",
+   "text": "2[0;1)is"
+  },
+  {
+   "id": "c000u0107",
+   "text": "the discount factor. At environment state s2S, the agent take actions a2A, in the (unknown)"
+  },
+  {
+   "id": "c000u0108",
+   "text": "environment dynamics deﬁned by the transition probability T(s0js;a), and the reward function yields"
+  },
+  {
+   "id": "c000u0109",
+   "text": "a reward immediately following the action atperformed in state st. We deﬁne the discounted return"
+  },
+  {
+   "id": "c000u0110",
+   "text": "G(st;at) =P1"
+  },
+  {
+   "id": "c000u0111",
+   "text": "l=0"
+  },
+  {
+   "id": "c000u0112",
+   "text": "lr(st+l;at+l)as the discounted sum of future rewards collected by the agent. In"
+  },
+  {
+   "id": "c000u0113",
+   "text": "value-based reinforcement learning, the agent learns an estimate of the expected discounted return,"
+  },
+  {
+   "id": "c000u0114",
+   "text": "a.k.a, state-action value function Q\u0019(st;at) =Est+1;at+1;:::\u0002P1"
+  },
+  {
+   "id": "c000u0115",
+   "text": "l=0"
+  },
+  {
+   "id": "c000u0116",
+   "text": "lr(st+l;at+l)\u0003"
+  },
+  {
+   "id": "c000u0117",
+   "text": ". A common"
+  },
+  {
+   "id": "c000u0118",
+   "text": "way of deriving a new policy from a state-action value function is to act \u000f-greedily with respect to the"
+  },
+  {
+   "id": "c000u0119",
+   "text": "action values (discrete) or to use policy gradient to maximize the value function (continuous)."
+  },
+  {
+   "id": "c000u0120",
+   "text": "Unsupervised Pre-Training RL In pretrained RL, the agent is trained in a reward-free MDP"
+  }
+ ]
+}

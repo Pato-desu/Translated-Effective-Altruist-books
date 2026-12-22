@@ -1,0 +1,1001 @@
+Publicado como artículo de conferencia en ICLR 2019
+DETECCIÓN DE ANOMALÍAS PROFUNDAS CON
+EXPOSICIÓN A VALORES ATÍPICOS
+Dan Hendrycks
+Universidad de California, Berkeley
+hendrycks@berkeley.eduMantas Mazeika
+Universidad de Chicago
+mantas@ttic.eduThomas Dietterich
+Universidad Estatal de Oregón
+tgd@oregonstate.edu
+RESUMEN
+Es importante detectar entradas anómalas al implementar sistemas de aprendizaje automático.
+El uso de entradas más grandes y complejas en el aprendizaje profundo magnifica
+la dificultad de distinguir entre ejemplos anómalos y ejemplos dentro de la distribución.
+Al mismo tiempo, se dispone de enormes cantidades de diversos datos de imagen y texto.
+Proponemos aprovechar estos datos para mejorar la detección de anomalías profundas entrenando
+detectores de anomalías con un conjunto de datos auxiliar de valores atípicos, un enfoque que llamamos
+Exposición a Valores Atípicos (OE, por sus siglas en inglés). Esto permite que los detectores de anomalías se generalicen y detecten
+anomalías no vistas. En experimentos extensos sobre procesamiento de lenguaje natural y
+tareas de visión a pequeña y gran escala, encontramos que la Exposición a Valores Atípicos mejora significativamente
+el rendimiento de la detección. También observamos que los modelos generativos de vanguardia
+entrenados en CIFAR-10 pueden asignar mayores probabilidades a las imágenes de SVHN
+que a las imágenes de CIFAR-10; utilizamos OE para mitigar este problema. También analizamos la
+flexibilidad y robustez de la Exposición a Valores Atípicos, e identificamos características del
+conjunto de datos auxiliar que mejoran el rendimiento.
+1 INTRODUCCIÓN
+Los sistemas de aprendizaje automático en implementación a menudo encuentran datos que no se parecen a los datos de entrenamiento
+del modelo. Esto puede ocurrir al descubrir fenómenos astronómicos novedosos, encontrar enfermedades desconocidas o
+detectar fallos en los sensores. En estas situaciones, los modelos que pueden detectar anomalías (Liu et al., 2018;
+Emmott et al., 2013) son capaces de señalar correctamente ejemplos inusuales para la intervención humana, o
+proceder cuidadosamente con una política de respaldo más conservadora.
+Detrás de muchos sistemas de aprendizaje automático hay modelos de aprendizaje profundo (Krizhevsky et al., 2012) que
+pueden proporcionar un alto rendimiento en una variedad de aplicaciones, siempre que los datos vistos en el momento de la prueba sean
+similares a los datos de entrenamiento. Sin embargo, cuando hay un desajuste de distribución, los clasificadores de redes neuronales profundas
+tienden a dar predicciones con alta confianza en ejemplos de prueba anómalos (Nguyen et al.,
+2015). Esto puede invalidar el uso de probabilidades de predicción como estimaciones de confianza calibradas
+(Guo et al., 2017), y hace que la detección de ejemplos anómalos sea doblemente importante.
+Varios trabajos anteriores buscan abordar estos problemas dando a los clasificadores de redes neuronales profundas
+un medio para asignar puntuaciones de anomalía a las entradas. Estas puntuaciones pueden utilizarse entonces para detectar ejemplos
+fuera de la distribución (OOD) (Hendrycks & Gimpel, 2017; Lee et al., 2018; Liu et al., 2018).
+Se ha demostrado que estos enfoques funcionan sorprendentemente bien para espacios de entrada complejos, tales
+como imágenes, texto y voz. Además, no requieren modelar la distribución completa de los datos, sino que
+pueden utilizar heurísticas para detectar fenómenos no modelados. Varios de estos métodos detectan
+fenómenos no modelados utilizando representaciones solo de datos dentro de la distribución.
+En este artículo, investigamos un método complementario en el que entrenamos modelos para detectar datos
+no modelados aprendiendo señales sobre si una entrada no está modelada. Aunque es difícil modelar la distribución
+completa de los datos, podemos aprender heurísticas efectivas para detectar entradas fuera de la distribución exponiendo
+al modelo a ejemplos OOD, aprendiendo así un concepto más conservador de los valores internos y permitiendo
+la detección de formas novedosas de anomalías. Proponemos aprovechar conjuntos de datos diversos y realistas para este
+propósito, con un método que llamamos Exposición a Valores Atípicos (OE). La OE proporciona una forma sencilla y efectiva de
+mejorar consistentemente los métodos existentes para la detección OOD.
+A través de numerosos experimentos, evaluamos exhaustivamente la amplia aplicabilidad de la Exposición a Valores Atípicos.
+Para redes neuronales multiclase, proporcionamos resultados exhaustivos en Visión por Computadora y Procesamiento de Lenguaje
+1arXiv:1812.04606v3 [cs.LG] 28 ene 2019
+Publicado como artículo de conferencia en ICLR 2019
+Natural, que muestran que la Exposición a Valores Atípicos puede ayudar a los detectores de anomalías a generalizarse
+y funcionar bien en distribuciones de valores atípicos no vistas, incluso en imágenes a gran escala. También demostramos
+que la Exposición a Valores Atípicos proporciona ganancias sobre varios enfoques existentes para la detección
+fuera de la distribución. Nuestros resultados también muestran la flexibilidad de la Exposición a Valores Atípicos, ya que podemos entrenar varios modelos
+con diferentes fuentes de distribuciones de valores atípicos. Además, establecemos que la Exposición a Valores Atípicos
+puede hacer que las estimaciones de densidad de muestras OOD sean significativamente más útiles para la detección OOD. Finalmente,
+demostramos que la Exposición a Valores Atípicos mejora la calibración de los clasificadores de redes neuronales
+en el entorno realista donde una fracción de los datos es OOD. Nuestro código está disponible públicamente en
+https://github.com/hendrycks/outlier-exposure .
+2 TRABAJOS RELACIONADOS
+Detección fuera de la distribución con redes profundas. Hendrycks & Gimpel (2017) demuestran
+que un clasificador profundo preentrenado tiene una probabilidad softmax máxima más baja en ejemplos anómalos
+que en ejemplos dentro de la distribución, por lo que un clasificador puede servir convenientemente como un detector fuera de
+la distribución consistentemente útil. Basándose en este trabajo, DeVries & Taylor (2018) añaden una rama auxiliar
+a un clasificador preentrenado y derivan una nueva puntuación OOD de esta rama. Liang et al. (2018) presentan
+un método que puede mejorar el rendimiento de los detectores OOD que utilizan una distribución softmax. En
+particular, hacen que la probabilidad softmax máxima sea más discriminativa entre anomalías y
+ejemplos dentro de la distribución mediante el preprocesamiento de los datos de entrada con perturbaciones adversarias (Goodfellow
+et al., 2015). A diferencia de nuestro trabajo, sus parámetros se adaptan a cada fuente de anomalías.
+Lee et al. (2018) entrenan un clasificador simultáneamente con una GAN (Radford et al., 2016; Goodfellow et al.,
+2014), y el clasificador se entrena para tener una menor confianza en las muestras de la GAN. Para cada distribución
+de prueba de anomalías, ajustan el clasificador y la GAN utilizando muestras de esa distribución externa,
+como se discute en el Apéndice B de su trabajo. A diferencia de Liang et al. (2018); Lee et al. (2018), en este trabajo
+entrenamos nuestro método sin ajustar parámetros para adaptarlos a tipos específicos de distribuciones de prueba de anomalías, por lo que
+nuestros resultados no son directamente comparables con los suyos. Muchos otros trabajos (de Vries et al., 2016;
+Subramanya et al., 2017; Malinin & Gales, 2018; Bevandic et al., 2018) también alientan al modelo
+a tener una menor confianza en ejemplos anómalos. Recientemente, Liu et al. (2018) proporcionan garantías teóricas
+para detectar ejemplos fuera de la distribución bajo el supuesto de que un detector de anomalías
+suficientemente potente está disponible.
+Utilización de conjuntos de datos auxiliares. La Exposición a Valores Atípicos utiliza un conjunto de datos auxiliar totalmente disjunto de
+los datos en tiempo de prueba para enseñar a la red mejores representaciones para la detección de anomalías. Goodfellow
+et al. (2015) entrenan con ejemplos adversarios para aumentar la robustez. Salakhutdinov et al. (2011)
+preentrenan modelos profundos no supervisados en una base de datos de imágenes web para obtener características más fuertes. Radford
+et al. (2017) entrenan una red no supervisada en un corpus de reseñas de Amazon durante un mes para
+obtener representaciones de sentimiento de calidad. Zeiler & Fergus (2014) encuentran que preentrenar una red
+en la gran base de datos ImageNet (Russakovsky et al., 2015) dota a la red de representaciones
+generales que son útiles en muchas aplicaciones de ajuste fino. Chen & Gupta (2015); Mahajan
+et al. (2018) muestran que las representaciones aprendidas de imágenes extraídas de la fuente casi ilimitada
+de motores de búsqueda y sitios web para compartir fotos mejoran el rendimiento de la detección de objetos.
+3 EXPOSICIÓN A VALORES ATÍPICOS
+Consideramos la tarea de decidir si una muestra proviene o no de una distribución aprendida llamada Din.
+Las muestras de Din se denominan "dentro de la distribución", y de lo contrario se dice que están "fuera de la distribución"
+(OOD) o son muestras de Dout. En aplicaciones reales, puede ser difícil conocer la distribución
+de los valores atípicos que uno encontrará de antemano. Por lo tanto, consideramos el entorno realista donde Dout es
+desconocido. Dado un detector OOD parametrizado y un conjunto de datos de Exposición a Valores Atípicos (OE) DOE
+out, disjunto
+de Dtest
+fuera, entrenamos el modelo para descubrir señales y aprender heurísticas que permitan detectar si una consulta es
+muestreada a partir de Din o DOE
+out. Encontramos que estas heurísticas se generalizan a distribuciones no vistas Dout.
+Los detectores de anomalías parametrizados profundos aprovechan típicamente las representaciones aprendidas de una tarea
+auxiliar, como la clasificación o la estimación de densidad. Dado un modelo f y el objetivo de aprendizaje original
+L, podemos formalizar así la Exposición a Valores Atípicos como la minimización de la función objetivo
+E(x;y)D in[L(f(x);y) +Ex0DOE
+out[LOE(f(x0);f(x);y)]]
+sobre los parámetros de f. En los casos en que no se disponga de datos etiquetados, y puede ignorarse.
+2
+Publicado como artículo de conferencia en ICLR 2019
+La Exposición a Valores Atípicos se puede aplicar con muchos tipos de datos y tareas originales. Por lo tanto, la formulación específica
+de LOE es una elección de diseño y depende de la tarea en cuestión y del detector OOD
+utilizado. Por ejemplo, al utilizar el detector de línea base de probabilidad softmax máxima (Hendrycks &
+Gimpel, 2017), establecemos LOE como la entropía cruzada desde f(x0) hasta la distribución uniforme (Lee et al.,
+2018). Cuando el objetivo original L es la estimación de densidad y no se dispone de etiquetas, establecemos LOE
+como una pérdida de margen de clasificación por rangos sobre las probabilidades logarítmicas f(x0) y f(x).
+4 EXPERIMENTOS
+Evaluamos los detectores OOD con y sin OE en una amplia gama de conjuntos de datos. Cada evaluación consiste
+en un conjunto de datos dentro de la distribución Din utilizado para entrenar un modelo inicial, un conjunto de datos de ejemplos anómalos
+DOE
+out y un detector de referencia al que aplicamos OE. Describimos los conjuntos de datos en la Sección 4.2. Los
+detectores OOD y las pérdidas LOE se describen caso por caso.
+En el primer experimento, demostramos que la OE puede ayudar a los detectores a generalizar a nuevas anomalías de texto e imagen.
+Todo esto se logra sin asumir acceso a la distribución de prueba durante el entrenamiento
+o el ajuste, a diferencia de gran parte del trabajo previo. En el experimento de la rama de confianza, demostramos que la OE es
+flexible y complementa un detector de anomalías binario. Luego demostramos que el uso de valores atípicos sintéticos
+no funciona tan bien como el uso de datos reales y diversos; anteriormente se asumía que
+necesitábamos datos sintéticos o datos cuidadosamente seleccionados cercanos a la distribución, pero los datos reales y diversos son
+suficientes. Concluimos con experimentos de estimación de densidad. En estos experimentos encontramos que un
+estimador de densidad de vanguardia asigna inesperadamente una mayor densidad a muestras fuera de la distribución
+que a muestras dentro de la distribución, y solucionamos este comportamiento sorprendente con la Exposición a Valores Atípicos.
+4.1 EVALUACIÓN DE MÉTODOS DE DETECCIÓN FUERA DE LA DISTRIBUCIÓN
+0.0 0.2 0.4 0.6 0.8 1.0
+Tasa de Falsos Positivos 0.0 0.2 0.4 0.6 0.8 1.0 Tasa de Verdaderos Positivos Curva ROC de Texturas
+frente a Tiny ImageNet
++OE
+MSP
+Aleatorio
+Figura 1: Curva ROC con Tiny Im-
+ageNet (Din) y Textures (Dtest
+out). Evaluamos los métodos de detección fuera de la distribución según su
+capacidad para detectar puntos OOD. Para este propósito, tratamos los
+ejemplos OOD como la clase positiva y evaluamos tres
+métricas: área bajo la curva característica operativa del receptor
+(AUROC), área bajo la curva de precisión-exhaustividad (AUPR) y
+la tasa de falsos positivos en N% de tasa de verdaderos positivos (FPRN). El
+AUROC y el AUPR son métricas holísticas que resumen el
+rendimiento de un método de detección en múltiples umbrales.
+El AUROC puede considerarse como la probabilidad de que a un
+ejemplo anómalo se le otorgue una puntuación OOD más alta que a un
+ejemplo dentro de la distribución (Davis & Goadrich, 2006). Por lo tanto, un
+AUROC más alto es mejor, y un detector no informativo tiene
+un AUROC del 50%. El AUPR es útil cuando los ejemplos
+anómalos son infrecuentes (Manning & Schütze, 1999), ya que
+tiene en cuenta la tasa base de anomalías. Durante
+la evaluación con estas métricas, la tasa base de Dtest
+out a Dtest
+in
+de ejemplos de prueba en todos nuestros experimentos es 1:5.
+Mientras que las dos métricas anteriores representan el rendimiento de detección en varios umbrales, la
+métrica FPRN representa el rendimiento en un umbral estricto. Al observar el rendimiento en un umbral
+estricto, podemos hacer comparaciones claras entre detectores sólidos. La métrica FPR N (Liu et al.,
+2018; Kumar et al., 2016; Balntas et al., 2016) es la probabilidad de que un ejemplo dentro de la distribución
+(negativo) active una falsa alarma cuando se detecta el N% de los ejemplos anómalos (positivo), por lo que un FPRN
+más bajo es mejor. Capturar casi todas las anomalías con pocas falsas alarmas puede tener un gran valor práctico.
+4.2 CONJUNTOS DE DATOS
+4.2.1 CONJUNTOS DE DATOS DENTRO DE LA DISTRIBUCIÓN
+SVHN. El conjunto de datos SVHN (Netzer et al., 2011) contiene imágenes a color de 32×32 de números de casas.
+Hay diez clases compuestas por los dígitos 0-9. El conjunto de entrenamiento tiene 604,388 imágenes y el conjunto de prueba
+tiene 26,032 imágenes. Para el preprocesamiento, reescalamos los píxeles para que estén en el intervalo [0,1].
+CIFAR. Los dos conjuntos de datos CIFAR (Krizhevsky & Hinton, 2009) contienen imágenes a color naturales
+de 32×32. CIFAR-10 tiene diez clases mientras que CIFAR-100 tiene 100. Las clases de CIFAR-10 y CIFAR-100
+3
+Publicado como artículo de conferencia en ICLR 2019
+son disjuntas pero tienen similitudes. Por ejemplo, CIFAR-10 tiene "automóviles" y "camiones", pero no
+la clase "camioneta" de CIFAR-100. Ambos tienen 50,000 imágenes de entrenamiento y 10,000 imágenes de prueba. Para
+este y los demás conjuntos de datos de imágenes, cada imagen se estandariza por canal.
+Tiny ImageNet. El conjunto de datos Tiny ImageNet (Johnson et al.) es un subconjunto de 200 clases del conjunto de datos
+ImageNet (Russakovsky et al., 2015) donde las imágenes se redimensionan y recortan a una resolución de 64×64.
+Las imágenes del conjunto de datos se recortaron utilizando información de cuadro delimitador para que las imágenes recortadas contengan
+el objetivo, a diferencia de Downsampled ImageNet (Chrabaszcz et al., 2017). El conjunto de entrenamiento tiene 100,000
+imágenes y el conjunto de prueba tiene 10,000 imágenes.
+Places365. El conjunto de datos de entrenamiento Places365 (Zhou et al., 2017) consta de 1,803,460 fotografías a gran escala
+de escenas. Cada fotografía pertenece a una de 365 clases.
+20 Newsgroups. 20 Newsgroups es un conjunto de datos de clasificación de textos de documentos de grupos de noticias con 20
+clases y aproximadamente 20,000 ejemplos divididos equitativamente entre las clases. Utilizamos la división
+estándar de 60/40 para entrenamiento/prueba.
+TREC. TREC es un conjunto de datos de clasificación de preguntas con 50 clases de grano fino y 5,952
+preguntas individuales. Reservamos 500 ejemplos para el conjunto de prueba y usamos el resto para el entrenamiento.
+SST. El conjunto de datos Stanford Sentiment Treebank (Socher et al., 2013) consta de reseñas de películas
+que expresan un sentimiento positivo o negativo. SST tiene 8,544 reseñas para entrenamiento y 2,210 para pruebas.
+4.2.2 CONJUNTOS DE DATOS DE EXPOSICIÓN A VALORES ATÍPICOS
+80 Million Tiny Images. 80 Million Tiny Images (Torralba et al., 2008) es un conjunto de datos diverso y a gran escala
+de 32×32 imágenes naturales extraídas de la web. Utilizamos este conjunto de datos como DOE
+out para experimentos
+con SVHN, CIFAR-10 y CIFAR-100 como Din. Eliminamos todos los ejemplos de 80 Million Tiny Images
+que aparecen en los conjuntos de datos CIFAR, de modo que DOE
+out y Dtest
+out sean disjuntos. En la Sección 5 observamos que
+solo una pequeña fracción de este conjunto de datos es necesaria para una OE exitosa.
+ImageNet-22K. Utilizamos el conjunto de datos ImageNet con imágenes de aproximadamente 22 mil
+clases como DOE
+out para Tiny ImageNet y Places365, ya que las imágenes de 80 Million Tiny Images son
+de resolución demasiado baja. Para garantizar que DOE
+out y Dtest
+out sean disjuntos, se eliminan las imágenes de ImageNet-1K.
+WikiText-2. WikiText-2 es un corpus de artículos de Wikipedia utilizado típicamente para el modelado de lenguaje.
+Utilizamos WikiText-2 como DOE
+out para experimentos de modelado de lenguaje con Penn Treebank como Din. Para
+tareas de clasificación en 20 Newsgroups, TREC y SST, tratamos cada oración de WikiText-2 como un
+ejemplo individual y utilizamos filtros simples para eliminar oraciones de baja calidad.
+4.3 CLASIFICACIÓN MULTICLASE
+A continuación, utilizamos la Exposición a Valores Atípicos para mejorar el rendimiento de las técnicas de detección OOD existentes
+con la clasificación multiclase como tarea original. A lo largo de los siguientes experimentos,
+dejamos que x∈X sea la entrada de un clasificador e y∈Y = {1; 2; :::; k} sea una clase. También representamos el
+clasificador con la función f: X → Rk, tal que para cualquier x, 1Tf(x) = 1 y f(x) ≥ 0.
+Probabilidad Softmax Máxima (MSP). Considere la línea base de probabilidad softmax máxima
+(Hendrycks & Gimpel, 2017) que asigna a una entrada x la puntuación OOD − max c fc(x). Las muestras fuera de
+distribución se extraen de varias distribuciones no vistas (Apéndice A). Para cada tarea,
+probamos con aproximadamente el doble del número de distribuciones Dtest
+out en comparación con la mayoría de los demás artículos, y
+también realizamos pruebas en tareas de PNL. La calidad de las puntuaciones de los ejemplos OOD se evalúa con las métricas
+descritas en la Sección 4.1. Para este entorno multiclase, realizamos la Exposición a Valores Atípicos (Outlier Exposure) ajustando un
+clasificador preentrenado de modo que su posterior sea más uniforme en los ejemplos
+fuera de la distribución DOE. Específicamente, el objetivo de
+ajuste es E(x;y)D in[ logfy(x)] +ExDOE
+out[H(U;f(x))]; donde H es la entropía cruzada
+y U es la distribución uniforme sobre k clases. Cuando hay un desequilibrio de clases, podríamos alentar a
+f(x) a coincidir con (P(y= 1);:::;P (y=k)); sin embargo, para los conjuntos de datos que consideramos, hacer coincidir U funciona
+bastante bien. Además, tenga en cuenta que entrenar desde cero con OE puede resultar en un rendimiento incluso mejor que
+el ajuste (Apéndice C). Este enfoque también funciona en diferentes arquitecturas (Apéndice D).
+A diferencia de Liang et al. (2018); Lee et al. (2018) y al igual que Hendrycks & Gimpel (2017); DeVries & Taylor
+(2018), no ajustamos nuestros hiperparámetros para cada Dtest
+out de distribución, por lo que Dtest
+out se mantiene desconocido
+como ocurre con las anomalías del mundo real. En cambio, los coeficientes  se determinaron al principio de la experimentación
+con las distribuciones de validación Dval
+out descritas en el Apéndice A. En particular, usamos = 0:5 para experimentos
+de visión y = 1:0 para experimentos de PNL. Al igual que en métodos anteriores de detección OOD que implican
+ajuste de red, elegimos  de modo que el impacto en la precisión de la clasificación sea insignificante.
+4
+Publicado como artículo de conferencia en ICLR 2019
+Para casi todos los experimentos de visión, entrenamos Wide Residual Networks (Zagoruyko & Ko-
+modakis, 2016) y luego ajustamos copias de la red con OE durante 10 épocas. Sin embargo, usamos una ResNet-18
+preentrenada para Places365. Para los experimentos de PNL, entrenamos GRU de 2 capas (Cho et al., 2014)
+durante 5 épocas, luego ajustamos copias de la red con OE durante 2 épocas. Las redes entrenadas en CIFAR-
+10 o CIFAR-100 están expuestas a imágenes de 80 Million Tiny Images, y los clasificadores de Tiny ImageNet
+y Places365 están expuestos a ImageNet-22K. Los clasificadores de PNL están expuestos a WikiText-2.
+Más detalles sobre la arquitectura y el entrenamiento se encuentran en el Apéndice B. Para todas las tareas, OE mejora el rendimiento
+promedio por un amplio margen. Los resultados promediados se muestran en las Tablas 1 y 2. Las curvas ROC de muestra
+se muestran en las Figuras 1 y 4. Los resultados detallados sobre conjuntos de datos Dtest
+out individuales se encuentran en la Tabla 7 y la Tabla 8
+en el Apéndice A. Observe que el clasificador SVHN con OE se puede usar para detectar nuevas anomalías como
+emojis y letras del alfabeto de street view, a pesar de que Dtest
+OE es un conjunto de datos de imágenes naturales. Por lo tanto,
+la Exposición a Valores Atípicos ayuda a los modelos a generalizar a distribuciones Dtest
+out no vistas mucho mejor que la línea base.
+FPR95# AUROC" AUPR"
+Din MSP +OE MSP +OE MSP +OE
+SVHN 6.3 0.1 98.0 100.0 91.1 99.9
+CIFAR-10 34.9 9.5 89.3 97.8 59.2 90.5
+CIFAR-100 62.7 38.5 73.1 87.9 30.1 58.2
+Tiny ImageNet 66.3 14.0 64.9 92.2 27.2 79.3
+Places365 63.5 28.2 66.5 90.6 33.1 71.0
+Tabla 1: Detección de imágenes fuera de la distribución para la línea base de probabilidad máxima de softmax (MSP)
+y el detector MSP después del ajuste con Exposición a Valores Atípicos (OE). Los resultados son porcentajes
+y también un promedio de 10 ejecuciones. Los resultados ampliados se encuentran en el Apéndice A.
+FPR90# AUROC" AUPR"
+Din MSP +OE MSP +OE MSP +OE
+20 Newsgroups 42.4 4.9 82.7 97.7 49.9 91.9
+TREC 43.5 0.8 82.1 99.3 52.2 97.6
+SST 74.9 27.3 61.6 89.3 22.9 59.4
+Tabla 2: Comparaciones entre la línea base MSP y el MSP del clasificador de lenguaje natural
+ajustado con OE. Los resultados son porcentajes y promediados sobre 10 ejecuciones.
+Rama de confianza. Una técnica de detección OOD propuesta recientemente (DeVries & Taylor, 2018)
+implica añadir una rama de puntuación OOD b:X ! [0;1] a una red profunda. Entrenada con
+muestras solo de Din, esta rama estima la confianza de la red en cualquier entrada. Los creadores
+de esta técnica hicieron público su código, por lo que usamos su código para entrenar nuevos clasificadores
+Wide Residual Network 40-4. Ajustamos la rama de confianza con Exposición a Valores Atípicos añadiendo
+0:5ExDOE
+out[logb(x)] al objetivo de optimización original de la red. En la Tabla 3, los valores de la línea base
+se derivan de las probabilidades máximas de softmax producidas por el clasificador entrenado con el código
+de entrenamiento disponible públicamente de DeVries & Taylor (2018). La rama de confianza mejora respecto a este detector
+MSP, y después de OE, la rama de confianza detecta anomalías de manera más efectiva.
+FPR95# AUROC" AUPR"
+Din MSP Rama +OE MSP Rama +OE MSP Rama +OE
+CIFAR-10 49.3 38.7 20.8 84.4 86.9 93.7 51.9 48.6 66.6
+CIFAR-100 55.6 47.9 42.0 77.6 81.2 85.5 36.5 44.4 54.7
+Tiny ImageNet 64.3 66.9 20.1 65.3 63.4 90.6 30.3 25.7 75.2
+Tabla 3: Comparación entre la probabilidad máxima de softmax, la Rama de Confianza y la Rama de
+Confianza + OE como detectores OOD. Se utiliza la misma arquitectura de red para los tres detectores. Todos
+los resultados son porcentajes y promediados en todos los conjuntos de datos Dtest
+out.
+Valores atípicos sintéticos. La Exposición a Valores Atípicos aprovecha la simplicidad de descargar conjuntos de datos reales, pero
+es posible generar valores atípicos sintéticos. Tenga en cuenta que intentamos distorsionar imágenes con ruido
+y usarlas como valores atípicos para OE, pero el clasificador memorizó rápidamente este patrón estadístico y no
+detectó nuevos ejemplos OOD mejor que antes (Hafner et al., 2018). Un método con mejor
+5
+Publicado como artículo de conferencia en ICLR 2019
+éxito proviene de Lee et al. (2018). Ellos entrenan cuidadosamente una GAN para generar ejemplos sintéticos cerca del
+límite de decisión del clasificador. Se anima al clasificador a tener una probabilidad máxima de softmax baja
+en estos ejemplos sintéticos. Para los clasificadores CIFAR, mencionan que una GAN puede ser una mejor
+fuente de anomalías que conjuntos de datos como SVHN. Por el contrario, encontramos que el enfoque más simple de
+extraer anomalías de un conjunto de datos diverso es suficiente para lograr mejoras marcadas en la detección OOD.
+Entrenamos una Wide Residual Network 40-4 usando el código disponible públicamente de Lee et al. (2018), y usamos
+las probabilidades máximas de softmax de la red como nuestra línea base. Otro clasificador se entrena simultáneamente
+con una GAN para que el clasificador asigne a los ejemplos generados por la GAN una puntuación OOD alta. Queremos que cada
+Dtest
+out sea novedoso. En consecuencia, usamos los hiperparámetros predeterminados de su código, y exactamente un modelo
+encuentra todas las distribuciones Dtest
+out probadas. Esto es diferente a su trabajo ya que, para cada distribución Dtest
+out,
+entrenan y ajustan una nueva red. No evaluamos en Tiny ImageNet, Places365, ni texto, ya que
+las DCGAN no pueden generar de manera estable tales imágenes y texto de forma fiable. Por último, tomamos la red entrenada
+en conjunto con una GAN y la ajustamos con OE. La Tabla 4 muestra las grandes ganancias de usar OE con
+un conjunto de datos real y diverso frente al uso de muestras sintéticas de una GAN.
+FPR95# AUROC" AUPR"
+Din MSP +GAN +OE MSP +GAN +OE MSP +GAN +OE
+CIFAR-10 32.3 37.3 11.8 88.1 89.6 97.2 51.1 59.0 88.5
+CIFAR-100 66.6 66.2 49.0 67.2 69.3 77.9 27.4 33.0 44.7
+Tabla 4: Comparación entre los detectores OOD de probabilidad máxima de softmax (MSP), MSP + GAN y MSP +
+GAN + OE. Se utiliza la misma arquitectura de red para los tres detectores. Todos los resultados
+son porcentajes y promediados en todos los conjuntos de datos Dtest
+out.
+4.4 ESTIMACIÓN DE DENSIDAD
+En distribución
++OE3.03.13.23.33.4
+Puntuación de anomalía (BPP)3.06 3.08
+Fuera de distribución
++OE3.03.13.23.33.4
+Puntuación de anomalía (BPP)2.983.43
+Figura 2: Puntuaciones OOD de
+PixelCNN++ en imágenes de
+CIFAR-10 y SVHN. Los estimadores de densidad aprenden una función de densidad de probabilidad sobre la
+distribución Din. Los ejemplos anómalos deberían tener una densidad de probabilidad baja,
+ya que son escasos en Din por definición (Nalisnick et al.,
+2019). En consecuencia, las estimaciones de densidad son otro medio por el cual
+puntuar anomalías (Zong et al., 2018). Mostramos la capacidad de OE
+para mejorar las estimaciones de densidad en datos atípicos de baja probabilidad.
+PixelCNN++. Los estimadores de densidad neuronal autorregresivos proporcionan una
+forma de parametrizar la densidad de probabilidad de los datos de imagen. Aunque
+el muestreo de estas arquitecturas es lento, permiten evaluar
+la densidad de probabilidad con una sola pasada hacia adelante a través de una CNN,
+lo que los convierte en candidatos prometedores para la detección OOD. Usamos Pix-
+elCNN++ (Salimans et al., 2017) como detector OOD de línea base, y
+lo entrenamos en CIFAR-10. La puntuación OOD del ejemplo x son los bits
+por píxel (BPP), definidos como nll (x)=num_pixels, donde nll es la
+log-verosimilitud negativa. Con esta p©rdida, realizamos un ajuste fino durante 2 épocas utili-
+zando OE, lo cual consideramos suficiente para que la p©rdida de entrenamiento converja.
+Aquí, OE se implementa con una p©rdida de margen sobre la diferencia de log-verosimilitud
+entre los ejemplos dentro de la distribución y los anómalos, de modo que
+la p©rdida para una muestra xin de Din y un punto xout de DOE
+out es
+maxf0;num_pixels +nll(xin) nll(xout)g:
+Los resultados se muestran en la Tabla 5. Observe que PixelCNN++ sin OE asigna inesperadamente un BPP más bajo
+a las imágenes de SVHN que a las de CIFAR-10. Para todos los conjuntos de datos Dtest
+out, OE mejora significativamente los resultados.
+Modelado de lenguaje. A continuación, exploramos el uso de OE en modelos de lenguaje. Utilizamos modelos de lenguaje QRNN (Merity
+et al., 2018a;b) como detectores OOD de referencia. Para la puntuación OOD, utilizamos bits por
+carácter (BPC) o bits por palabra (BPW), definidos como nll (x)=longitud_de_secuencia, donde nll (x) es
+la log-verosimilitud negativa de la secuencia x. La exposición a valores atípicos (Outlier Exposure) se implementa añadiendo la entropía
+cruzada a la distribución uniforme sobre los tokens de las secuencias en DOE
+out como un término de p©rdida adicional.
+Para Din, convertimos la versión de modelado de lenguaje de Penn Treebank, dividida en secuencias de longitud
+70 para la retropropagación en modelos a nivel de palabra, y 150 para modelos a nivel de carácter. No entrenamos
+ni evaluamos con estados ocultos preservados como en BPTT. Esto se debe a que retener los estados ocultos
+6
+Publicado como artículo de conferencia en ICLR 2019
+FPR95# AUROC" AUPR"
+Din Dtest
+out BPP +OE BPP +OE BPP +OE
+CIFAR-10 Gaussiano 0.0 0.0 100.0 100.0 100.0 99.6
+Rademacher 61.4 50.3 44.2 56.5 14.2 17.3
+Blobs 17.2 1.3 93.2 99.5 60.0 96.2
+Texturas 96.8 48.9 69.4 88.8 40.9 70.0
+SVHN 98.8 86.9 15.8 75.8 9.7 60.0
+Places365 86.1 50.3 74.8 89.3 38.6 70.4
+LSUN 76.9 43.2 76.4 90.9 36.5 72.4
+CIFAR-100 96.1 89.8 52.4 68.5 19.0 41.9
+Media 66.6 46.4 65.8 83.7 39.9 66.0
+Tabla 5: Resultados de detección OOD con un estimador de densidad PixelCNN++, y el mismo estimador después de
+aplicar OE. Las puntuaciones de bits por píxel (BPP) del modelo para cada muestra. Todos los resultados son porcentajes. Los conjuntos de datos de prueba
+Dtest
+out se describen en el Apéndice A.
+simplificarían enormemente la tarea de detección OOD. En consecuencia, la tarea de detección OOD consiste en proporcionar una
+puntuación para secuencias de 70 o 150 tokens en los conjuntos de datos Dtest
+out no vistos.
+Entrenamos modelos a nivel de palabra durante 300 épocas, y modelos a nivel de carácter durante 50 épocas. Luego
+realizamos un ajuste fino utilizando OE en WikiText-2 durante 5 épocas. Para el modelo de lenguaje a nivel de carácter, creamos
+una versión a nivel de carácter de WikiText-2 convirtiendo las palabras a minúsculas y omitiendo los caracteres
+que no aparecen en PTB. Los resultados de detección OOD para los modelos de lenguaje a nivel de palabra y a nivel de carácter
+se muestran en la Tabla 6; los resultados ampliados y las descripciones de Dtest
+out se encuentran en el Apéndice F. En todos los casos,
+OE mejora respecto a la línea base, y la mejora es especialmente grande para el modelo a nivel de palabra.
+FPR90# AUROC" AUPR"
+Din BPC/BPW +OE BPC/BPW +OE BPC/BPW +OE
+PTB Caracteres 99.0 89.4 77.5 86.3 76.0 86.7
+PTB Palabras 48.5 0.98 81.2 99.2 44.0 97.8
+Tabla 6: Resultados de detección OOD en modelos de lenguaje Penn Treebank. Los resultados son porcentajes prome-
+diados sobre los conjuntos de datos Dtest
+out. Los resultados ampliados se encuentran en el Apéndice F.
+5 DISCUSIÓN
+Extensiones a clasificadores multietiqueta y la opción de rechazo. La exposición a valores atípicos puede funcionar en más
+regímenes de clasificación que solo los considerados anteriormente. Por ejemplo, un clasificador multietiqueta entrenado
+en CIFAR-10 obtiene un AUROC medio del 88.8% al utilizar la probabilidad de predicción máxima
+como puntuación OOD. Al entrenar con OE para disminuir las probabilidades de salida del clasificador en muestras OOD,
+el AUROC medio aumenta al 97.1%. Esto es ligeramente inferior al AUROC de un
+modelo multiclase ajustado con OE. Una formulación alternativa de detección OOD consiste en dar a los clasificadores
+una "clase de rechazo" (Bartlett & Wegkamp, 2008). La exposición a valores atípicos también es lo suficientemente flexible como para mejorar
+el rendimiento en este entorno, pero observamos que incluso con OE, los clasificadores con la opción de rechazo o
+salidas multietiqueta no son tan competitivos como los detectores OOD con salidas multiclase.
+Flexibilidad en la elección de DOE
+out. Al principio de la experimentación, descubrimos que la elección de DOE
+out es impor-
+tante para la generalización a distribuciones Dtest
+out no vistas. Por ejemplo, añadir ruido gaussiano a las muestras
+de Din para crear DOE
+out no enseña a la red a generalizar a distribuciones de anomalías no vistas para
+un Din complejo. De manera similar, descubrimos en la Sección 4.3 que las anomalías sintéticas no funcionan tan bien como los datos
+reales para DOE
+out. Por el contrario, nuestros experimentos demuestran que los grandes conjuntos de datos de anomalías realistas
+descritos en la Sección 4.2.2 sí se generalizan a distribuciones Dtest
+out no vistas.
+Además del tamaño y el realismo, descubrimos que la diversidad de DOE
+out es un factor importante. Concretamente, un
+clasificador de CIFAR-100 con CIFAR-10 como DOE
+out apenas mejora respecto a la línea base. Un clasificador de CIFAR-10
+expuesto a diez clases de valores atípicos de CIFAR-100 corresponde a un AUPR medio del 78.5%. Expuesto
+a 30 de estas clases, el AUPR medio del clasificador se convierte en el 85.1%. A continuación, 50 clases corresponden al
+85.3%, y a partir de ahí, clases adicionales de CIFAR-100 apenas mejoran el rendimiento. Esto sugiere
+que la diversidad del conjunto de datos es importante, no solo el tamaño. De hecho, los experimentos de este artículo a menudo utilizaron alrededor del
+7
+Publicado como artículo de conferencia en ICLR 2019
+1% de las imágenes del conjunto de datos de 80 millones de imágenes diminutas (80 Million Tiny Images), ya que solo ajustamos brevemente los modelos.
+También descubrimos que utilizar solo 50,000 ejemplos de este conjunto de datos condujo a una degradación insignificante en el
+rendimiento de detección. Además, los conjuntos de datos DOE
+out con estadísticas significativamente diferentes pueden funcionar
+de manera similar. Por ejemplo, utilizar el conjunto de datos del Proyecto Gutenberg en lugar de WikiText-2 para DOE
+out en los
+experimentos de SST da un AUROC medio del 90.1% en lugar del 89.3%.
+Cercanía de Dtest
+out, DOE
+out y Dtest
+in. Nuestros experimentos muestran varios efectos interesantes de la cercanía
+de los conjuntos de datos involucrados. En primer lugar, descubrimos que Dtest
+out y DOE
+out no necesitan estar cerca para que el entrenamiento con
+OE mejore el rendimiento en Dtest
+out. En el Apéndice A, observamos que un detector OOD para SVHN
+mejora su rendimiento con la exposición a valores atípicos, aunque (1) las muestras de DOE
+out sean imágenes de escenas naturales
+en lugar de dígitos, y (2) Dtest
+out incluya ejemplos no naturales como emojis. Observamos
+lo mismo en nuestros experimentos preliminares con MNIST; utilizando 80 millones de imágenes diminutas como DOE
+out, OE
+aumentó el AUPR del 94.2% al 97.0%.
+En segundo lugar, descubrimos que la cercanía de DOE
+out a Dtest
+in puede ser un factor importante en el éxito de
+OE. En los experimentos de PLN, preprocesar DOE
+out para que esté más cerca de Din mejora significativamente el rendimiento de la detección OOD.
+Sin preprocesamiento, la red puede descubrir pistas fáciles de aprender que
+revelan si la entrada está dentro o fuera de la distribución, por lo que el objetivo de entrenamiento de OE puede optimizarse
+de formas no deseadas. Eso resulta en detectores más débiles. En un experimento separado, utilizamos la minería de ejemplos difíciles en línea (Online Hard
+Example Mining) para que los valores atípicos difíciles tengan más peso en la exposición a valores atípicos. Aunque esto
+mejora el rendimiento en las anomalías más difíciles, las anomalías sin estadísticas locales plausibles como el ruido
+se detectan un poco menos eficazmente que antes. Por lo tanto, los ejemplos difíciles o cercanos a la distribución
+no necesariamente enseñan al detector todas las heurísticas valiosas para detectar diversas formas de anomalías.
+Las aplicaciones del mundo real de OE podrían utilizar el método de Sun et al. (2018) para refinar un DOE
+out
+conjunto de datos auxiliar para que esté adecuadamente cerca de Dtest
+in.
+SVHN CIFAR-10 CIFAR-100 Tiny ImageNet 0 5 10 15 20 25 Error de calibración RMS (%) Error de calibración con exposición a valores atípicos
+Ajuste de temperatura
++OE
+Figura 3: Valores del error de calibración de la raíz cuadrada media
+con ajuste de temperatura y ajuste de
+temperatura + OE en varios conjuntos de datos. OE mejora la calibración. Al utilizar
+clasificadores para la predicción, es importante que
+las estimaciones de confianza proporcionadas para las predicciones no
+tergiversen el rendimiento empírico. Un clasificador
+calibrado proporciona probabilidades de confianza
+que coinciden con la frecuencia empírica de
+corrección. Es decir, si un modelo calibrado predice un
+evento con un 30% de probabilidad, entonces el 30% de las veces
+el evento ocurre.
+Los enfoques existentes de calibración de confianza consi-
+deran el entorno estándar donde los datos en el momento de la prueba
+siempre se extraen de Din. Extendemos este entorno-
+ción de incluir ejemplos de Dtest
+en el momento de la prueba,
+ya que los sistemas deben proporcionar probabilida-
+des calibradas tanto en muestras dentro como fuera de la distribución.
+El clasificador debe tener predicciones de baja confianza
+en estos ejemplos fuera de la distribución, ya que no
+tienen una clase. A partir del método de ajuste de temperatura
+de Guo et al. (2017), demostramos que
+OE puede mejorar el rendimiento de calibración en este entorno realista. Los resultados resumidos se muestran en
+la Figura 3. Los resultados detallados y una descripción de las métricas se encuentran en el Apéndice G.
+6 CONCLUSIÓN
+En este artículo, propusimos la exposición a valores atípicos (Outlier Exposure), una técnica sencilla que mejora muchos detectores de
+fuera de la distribución actuales en diversos entornos. Utiliza muestras fuera de la distribución para enseñar heurísticas a una red
+con el fin de detectar ejemplos nuevos, no modelados y fuera de la distribución. Demostramos que este método es ampliamente aplicable
+en entornos de visión y lenguaje natural, incluso para tareas de imágenes a gran escala. OE puede mejorar
+la calibración de modelos y varias técnicas anteriores de detección de anomalías. Además, OE puede enseñar a los modelos de estimación
+de densidad a asignar densidades más plausibles a muestras fuera de la distribución. Por último, la exposición a valores
+atípicos es computacionalmente económica y se puede aplicar con un bajo coste computacional a los sistemas
+existentes. En resumen, la exposición a valores atípicos es un enfoque eficaz y complementario para mejorar
+los sistemas de detección fuera de la distribución.
+8
+Publicado como artículo de conferencia en ICLR 2019
+AGRADECIMIENTOS
+Agradecemos a NVIDIA por donar las GPU utilizadas en esta investigación. Esta investigación contó con el apoyo de una subvención
+del Future of Life Institute.
+REFERENCIAS
+Vassileios Balntas, Edgar Riba, Daniel Ponsa, and Krystian Mikolajczyk. Learning local feature
+descriptors with triplets and shallow convolutional neural networks. British Machine Vision Con-
+ference , 2016.
+Peter L Bartlett and Marten H Wegkamp. Classiﬁcation with a reject option using a hinge loss.
+Journal of Machine Learning Research , 2008.
+Petra Bevandic, Sinisa Segvic, Ivan Kreso, and Marin Orsic. Discriminative out-of-distribution
+detection for semantic segmentation. arXiv preprint , 2018.
+Ann Bies, Justin Mott, Colin Warner, and Seth Kulick. English web treebank, 2012.
+Xinlei Chen and Abhinav Gupta. Webly supervised learning of convolutional networks. In Interna-
+tional Conference on Computer Vision , 2015.
+Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Dzmitry Bahdanau, Fethi Bougares, Hol-
+ger Schwenk, and Yoshua Bengio. Learning phrase representations using rnn encoder-decoder
+for statistical machine translation. Empirical Methods in Natural Language Processing , 2014.
+Patryk Chrabaszcz, Ilya Loshchilov, and Frank Hutter. A downsampled variant of imagenet as an
+alternative to the cifar datasets. arXiv preprint , 2017.
+Mircea Cimpoi, Subhransu Maji, Iasonas Kokkinos, Sammy Mohamed, and Andrea Vedaldi. De-
+scribing textures in the wild. Computer Vision and Pattern Recognition , 2014.
+Jesse Davis and Mark Goadrich. The relationship between precision-recall and ROC curves. In
+International Conference on Machine Learning , 2006.
+Harm de Vries, Roland Memisevic, and Aaron Courville. Deep learning vector quantization. In
+European Symposium on Artiﬁcial Neural Networks, Computational Intelligence and Machine
+Learning , 2016.
+Terrance DeVries and Graham W Taylor. Learning conﬁdence for out-of-distribution detection in
+neural networks. arXiv preprint arXiv:1802.04865 , 2018.
+Andrew F Emmott, Shubhomoy Das, Thomas Dietterich, Alan Fern, and Weng-Keen Wong. Sys-
+tematic construction of anomaly detection benchmarks from real data. In Proceedings of the ACM
+SIGKDD workshop on outlier detection and description . ACM, 2013.
+Ian Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair,
+Aaron Courville, and Yoshua Bengio. Generative adversarial networks. Neural Information Pro-
+cessing Systems , 2014.
+Ian J. Goodfellow, Jonathon Shlens, and Christian Szegedy. Explaining and harnessing adversarial
+examples. In International Conference on Machine Learning , 2015.
+Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger. On calibration of modern neural
+networks. International Conference on Machine Learning , 2017.
+Danijar Hafner, Dustin Tran, Alex Irpan, Timothy Lillicrap, and James Davidson. Reliable uncer-
+tainty estimates in deep neural networks using noise contrastive priors. International Conference
+on Machine Learning Workshop , 2018.
+Dan Hendrycks and Thomas Dietterich. Benchmarking neural network robustness to common cor-
+ruptions and surface variations. arXiv preprint , 2018.
+9
+Published as a conference paper at ICLR 2019
+Dan Hendrycks and Kevin Gimpel. A baseline for detecting misclassiﬁed and out-of-distribution
+examples in neural networks. International Conference on Learning Representations , 2017.
+Johnson et al. Tiny imagenet visual recognition challenge. URL https://tiny-imagenet.
+herokuapp.com .
+Alex Krizhevsky and Geoffrey Hinton. Learning multiple layers of features from tiny images. Tech-
+nical report, University of Toronto, 2009.
+Alex Krizhevsky, Ilya Sutskever, and Geoffrey E Hinton. Imagenet classiﬁcation with deep convo-
+lutional neural networks. Neural Information Processing Systems , 2012.
+V olodymyr Kuleshov and Percy Liang. Calibrated structured prediction. Neural Information Pro-
+cessing Systems , 2015.
+Vijay Kumar, Gustavo Carneiro, and Ian Reid. Learning local image descriptors with deep siamese
+and triplet convolutional networks by minimizing global loss functions. Computer Vision and
+Pattern Recognition , 2016.
+Kimin Lee, Honglak Lee, Kibok Lee, and Jinwoo Shin. Training conﬁdence-calibrated classiﬁers
+for detecting out-of-distribution samples. International Conference on Learning Representations ,
+2018.
+Shiyu Liang, Yixuan Li, and R. Srikant. Enhancing the reliability of out-of-distribution image
+detection in neural networks. International Conference on Learning Representations , 2018.
+Si Liu, Risheek Garrepalli, Thomas Dietterich, Alan Fern, and Dan Hendrycks. Open category
+detection with PAC guarantees. In Proceedings of International Conference on Machine Learning ,
+2018.
+Ilya Loshchilov and Frank Hutter. Sgdr: Stochastic gradient descent with warm restarts, 2017.
+Dhruv Mahajan, Ross Girshick, Vignesh Ramanathan, Kaiming He, Manohar Paluri, Yixuan Li,
+Ashwin Bharambe, and Laurens van der Maaten. Exploring the limits of weakly supervised
+pretraining. arXiv preprint , 2018.
+Andrey Malinin and Mark Gales. Predictive uncertainty estimation via prior networks. Neural
+Information Processing Systems , 2018.
+Chris Manning and Hinrich Sch ¨utze. Foundations of Statistical Natural Language Processing . MIT
+Press, 1999.
+Stephen Merity, Nitish Shirish Keskar, and Richard Socher. Regularizing and Optimizing LSTM
+Language Models. International Conference on Learning Representations , 2018a.
+Stephen Merity, Nitish Shirish Keskar, and Richard Socher. An Analysis of Neural Language Mod-
+eling at Multiple Scales. arXiv preprint , 2018b.
+Eric Nalisnick, Akihiro Matsukawa, Yee Whye Teh, Dilan Gorur, and Balaji Lakshminarayanan.
+Do deep generative models know what they don’t know? International Conference on Learning
+Representations , 2019.
+Yuval Netzer, Tao Wang, Adam Coates, Alessandro Bissacco, Bo Wu, and Andrew Y . Ng. Reading
+digits in natural images with unsupervised feature learning. In NIPS Workshop on Deep Learning
+and Unsupervised Feature Learning , 2011.
+Anh Nguyen, Jason Yosinski, and Jeff Clune. Deep neural networks are easily fooled: High conﬁ-
+dence predictions for unrecognizable images. In Computer Vision and Pattern Recognition , 2015.
+Khanh Nguyen and Brendan O’Connor. Posterior calibration and exploratory analysis for natural
+language processing models. Empirical Methods in Natural Language Processing , 2015.
+Joan Pastor-Pellicer, Francisco Zamora-Mart ´ınez, Salvador Espa ˜na-Boquera, and Mar ´ıa Jos ´e Castro-
+Bleda. F-measure as the error function to train neural networks. In International Work-Conference
+on Artiﬁcial Neural Networks (IWANN) , 2013.
+10
+Published as a conference paper at ICLR 2019
+Alec Radford, Luke Metz y Soumith Chintala. Unsupervised representation learning with deep
+convolutional generative adversarial networks. International Conference on Machine Learning ,
+2016.
+Alec Radford, Rafal Jozefowicz e Ilya Sutskever. Learning to generate reviews and discovering
+sentiment. arXiv preprint , 2017.
+Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, Sanjeev Satheesh, Sean Ma, Zhiheng
+Huang, Andrej Karpathy, Aditya Khosla, Michael Bernstein, et al. Imagenet large scale visual
+recognition challenge. International Journal of Computer Vision , 2015.
+Ruslan Salakhutdinov, Joshua Tenenbaum y Antonio Torralba. Learning to learn with compound
+hd models. In Neural Information Processing Systems , 2011.
+Tim Salimans y Diederik Kingma. Weight normalization: A simple reparameterization to accel-
+erate training of deep neural networks. NIPS , 2016.
+Tim Salimans, Andrej Karpathy, Xi Chen y Diederik P. Kingma. PixelCNN++: Improving the
+PixelCNN with discretized logistic mixture likelihood and other modiﬁcations. International
+Conference on Learning Representations , 2017.
+Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher Manning, Andrew Ng y
+Christopher Potts. Recursive deep models for semantic compositionality over a sentiment tree-
+bank. In Conference on Empirical Methods in Natural Language Processing , 2013.
+Akshayvarun Subramanya, Suraj Srinivas y R. Venkatesh Babu. Conﬁdence estimation in deep
+neural networks via density modelling. arXiv preprint , 2017.
+Chen Sun, Abhinav Shrivastava, Saurabh Singh y Abhinav Gupta. Large scale ﬁne-grained cate-
+gorization and the effectiveness of domain-speciﬁc transfer learning. Yin Cui y Yang Song y
+Chen Sun y Andrew Howard y Serge Belongie , 2018.
+Antonio Torralba, Rob Fergus y William T. Freeman. 80 million tiny images: A large data set for
+nonparametric object and scene recognition. Pattern Analysis and Machine Intelligence , 2008.
+Fisher Yu, Yinda Zhang, Shuran Song, Ari Seff y Jianxiong Xiao. LSUN: construction of a
+large-scale image dataset using deep learning with humans in the loop. CoRR , 2015.
+Sergey Zagoruyko y Nikos Komodakis. Wide residual networks. British Machine Vision Confer-
+ence, 2016.
+Matthew D. Zeiler y Rob Fergus. Visualizing and understanding convolutional networks. In
+European Conference on Computer Vision . Springer, 2014.
+Bolei Zhou, Agata Lapedriza, Aditya Khosla, Aude Oliva y Antonio Torralba. Places: A 10
+million image database for scene recognition. Pattern Analysis and Machine Intelligence , 2017.
+Bo Zong, Qi Song, Martin Renqiang Min, Wei Cheng, Cristian Lumezanu, Daeki Cho y Haifeng
+Chen. Deep autoencoding gaussian mixture model for unsupervised anomaly detection. Interna-
+tional Conference on Learning Representations , 2018.
+11
+Publicado como artículo de conferencia en ICLR 2019
+A. R ESULTADOS MULTICLASE AMPLIADOS
+Los resultados ampliados de detección multiclase fuera de la distribución se encuentran en la Tabla 7 y la Tabla 8.
+FPR95# AUROC" AUPR"
+DinDtest
+out MSP +OE MSP +OE MSP +OESVHNGaussian 5.4 0.0 98.2 100. 90.5 100.
+Bernoulli 4.4 0.0 98.6 100. 91.9 100.
+Blobs 3.7 0.0 98.9 100. 93.5 100.
+Icons-50 11.4 0.3 96.4 99.8 87.2 99.2
+Textures 7.2 0.2 97.5 100. 90.9 99.7
+Places365 5.6 0.1 98.1 100. 92.5 99.9
+LSUN 6.4 0.1 97.8 100. 91.0 99.9
+CIFAR-10 6.0 0.1 98.0 100. 91.2 99.9
+Chars74K 6.4 0.1 97.9 100. 91.5 99.9
+Media 6.28 0.07 97.95 99.96 91.12 99.85CIFAR-10Gaussian 14.4 0.7 94.7 99.6 70.0 94.3
+Rademacher 47.6 0.5 79.9 99.8 32.3 97.4
+Blobs 16.2 0.6 94.5 99.8 73.7 98.9
+Textures 42.8 12.2 88.4 97.7 58.4 91.0
+SVHN 28.8 4.8 91.8 98.4 66.9 89.4
+Places365 47.5 17.3 87.8 96.2 57.5 87.3
+LSUN 38.7 12.1 89.1 97.6 58.6 89.4
+CIFAR-100 43.5 28.0 87.9 93.3 55.8 76.2
+Media 34.94 9.50 89.27 97.81 59.16 90.48CIFAR-100Gaussian 54.3 12.1 64.7 95.7 19.7 71.1
+Rademacher 39.0 17.1 79.4 93.0 30.1 56.9
+Blobs 58.0 12.1 75.3 97.2 29.7 86.2
+Textures 71.5 54.4 73.8 84.8 33.3 56.3
+SVHN 69.3 42.9 71.4 86.9 30.7 52.9
+Places365 70.4 49.8 74.2 86.5 33.8 57.9
+LSUN 74.0 57.5 70.7 83.4 28.8 51.4
+CIFAR-10 64.9 62.1 75.4 75.7 34.3 32.6
+Media 62.66 38.50 73.11 87.89 30.05 58.15Tiny ImageNetGaussian 72.6 45.4 33.7 76.5 12.3 28.6
+Rademacher 51.7 49.0 62.0 65.1 18.8 20.0
+Blobs 79.4 0.0 48.2 100. 14.4 99.9
+Textures 76.4 4.8 70.4 98.5 31.4 95.8
+SVHN 52.3 0.4 80.8 99.8 42.8 98.2
+Places365 63.6 0.4 76.9 99.8 36.3 99.3
+LSUN 67.0 0.4 74.2 99.9 31.2 99.5
+ImageNet 67.3 11.6 72.8 97.9 30.0 92.9
+Media 66.27 13.99 64.86 92.18 27.15 79.26Places365Gaussian 37.1 9.4 72.2 93.5 23.5 54.1
+Rademacher 60.4 13.5 47.7 90.2 14.6 44.9
+Blobs 73.7 0.1 41.9 100.0 13.0 99.4
+Icons-50 59.1 0.0 82.7 99.9 49.9 99.7
+Textures 84.1 49.9 66.6 91.4 24.6 75.7
+SVHN 19.9 0.0 96.6 100.0 90.5 99.9
+ImageNet 86.3 65.3 63.0 86.5 25.1 69.7
+Places69 87.3 87.5 61.5 63.1 23.4 24.9
+Media 63.46 28.21 66.51 90.57 33.08 71.04
+Tabla 7: Detección de ejemplos fuera de la distribución visual para el detector de referencia de probabilidad
+máxima de softmax (MSP) y el detector MSP después del ajuste fino con exposición a valores atípicos (OE). Todos los resultados son porcentajes
+y el resultado de 10 ejecuciones. Los valores están redondeados de modo que 99,95% se redondea a 100%. Hay más resultados en
+el Apéndice E.
+12
+Publicado como artículo de conferencia en ICLR 2019
+FPR90# AUROC" AUPR"
+DinDtest
+out MSP +OE MSP +OE MSP +OE20 NewsgroupsSNLI 38.2 12.5 87.7 95.1 71.3 86.3
+IMDB 45.0 18.6 79.9 93.5 42.6 74.5
+Multi30K 54.5 3.2 78.3 97.3 45.8 93.7
+WMT16 45.8 2.0 80.2 98.8 43.7 96.1
+Yelp 45.9 3.9 78.7 97.8 38.1 87.9
+EWT-A 36.1 1.2 86.2 99.2 58.2 97.3
+EWT-E 31.9 1.4 87.8 99.2 60.3 97.2
+EWT-N 41.7 1.8 83.1 98.7 46.2 95.7
+EWT-R 40.7 1.7 83.5 98.9 53.4 96.6
+EWT-W 44.5 2.4 81.1 98.5 39.0 93.8
+Media 42.44 4.86 82.66 97.71 49.85 91.91TRECSNLI 18.2 4.2 94.0 98.1 81.9 91.6
+IMDB 49.6 0.6 78.0 99.4 44.2 97.8
+Multi30K 44.2 0.3 81.6 99.7 44.9 99.0
+WMT16 50.7 0.2 78.2 99.8 42.2 99.4
+Yelp 50.9 0.4 75.1 99.7 37.7 96.1
+EWT-A 45.7 0.9 82.4 97.7 53.1 96.1
+EWT-E 36.8 0.4 85.7 99.5 60.8 99.1
+EWT-N 44.3 0.3 84.2 99.6 58.8 99.2
+EWT-R 46.1 0.4 82.5 99.5 51.1 98.8
+EWT-W 50.1 0.2 79.8 99.7 47.8 99.4
+Media 43.46 0.78 82.14 99.28 52.23 97.64SSTSNLI 57.3 33.4 75.7 86.8 36.2 52.0
+IMDB 83.1 32.6 54.3 85.9 19.0 51.5
+Multi30K 81.3 33.0 58.5 88.3 21.4 58.9
+WMT16 76.0 17.1 60.2 92.9 21.4 68.8
+Yelp 82.0 11.3 54.2 92.7 18.8 60.0
+EWT-A 72.6 33.6 62.7 87.2 21.4 53.8
+EWT-E 68.1 26.5 68.5 90.4 27.0 63.7
+EWT-N 73.8 27.2 63.8 90.1 22.6 62.0
+EWT-R 79.6 41.4 58.1 85.6 20.3 54.7
+EWT-W 74.8 17.2 60.3 92.8 21.2 66.9
+Media 74.86 25.31 61.61 90.07 22.93 64.37
+Tabla 8: Detección de ejemplos fuera de la distribución de PLN para el detector de referencia de probabilidad
+máxima de softmax (MSP) y el detector MSP después del ajuste fino con exposición a valores atípicos (OE). Todos los resultados son porcentajes
+y el resultado de 10 ejecuciones. Los valores están redondeados de modo que 99,95% se redondea a 100%.
+Datos anómalos. Para cada conjunto de datos dentro de la distribución Din, evaluamos de forma exhaustiva los detectores de OOD
+en distribuciones anómalas artificiales y reales Dtest
+outsiguiendo a Hendrycks & Gimpel (2017). Para
+cada distribución aprendida Din, el número de distribuciones de prueba con las que comparamos es aproximadamente
+el doble que el de la mayoría de los trabajos anteriores.
+Las anomalías gaussianas tienen cada dimensión muestreada de forma independiente e idéntica (i.i.d.) de una distribución gaussiana isotrópica.
+Las anomalías de Rademacher son imágenes en las que cada dimensión es  1 o 1 con la misma probabilidad, por lo que cada
+dimensión se muestrea de una distribución simétrica de Rademacher. Las imágenes de Bernoulli tienen cada píxel
+muestreado de una distribución de Bernoulli si el rango de entrada es [0;1]. Los datos de blobs consisten en formas amorfas generadas algorítmicamente
+con bordes definidos. Icons-50 es un conjunto de datos de iconos y emojis
+(Hendrycks & Dietterich, 2018); se eliminan los iconos de la clase “Number”. Textures es un conjunto de datos
+de imágenes de texturas descriptibles (Cimpoi et al., 2014). Places365 consiste en imágenes para el reconocimiento de escenas
+en lugar del reconocimiento de objetos (Zhou et al., 2017). LSUN es otro conjunto de datos de comprensión de escenas
+con menos clases que Places365 (Yu et al., 2015). Los ejemplos anómalos de ImageNet se toman de
+las 800 clases de ImageNet-1K disjuntas de las 200 clases de Tiny ImageNet, y cuando es posible cada imagen
+se recorta con información de cuadro delimitador como en Tiny ImageNet. Para el experimento de Places365,
+ImageNet es ImageNet-1K con las 1000 clases. Con CIFAR-10 como Din, utilizamos también CIFAR-100 como
+Dtest
+out y viceversa; cabe recordar que las clases de CIFAR-10 y CIFAR-100 no se solapan. Chars74K es
+13
+Publicado como artículo de conferencia en ICLR 2019
+un conjunto de datos de caracteres fotografiados en varios estilos; los dígitos y las letras como «O» e «l» fueron
+eliminados ya que pueden parecerse a números. Places69 contiene imágenes de 69 categorías de escenas que no se encuentran
+en el conjunto de datos Places365.
+SNLI es un conjunto de datos de predicados e hipótesis para la inferencia en lenguaje natural. Utilizamos las hipótesis
+para DOE
+out. IMDB es un conjunto de datos de clasificación de sentimientos de reseñas de películas, con estadísticas similares a
+las de SST. Multi30K es un conjunto de datos de descripciones de imágenes en inglés y alemán, de las cuales utilizamos las
+descripciones en inglés. WMT16 es la porción en inglés del conjunto de prueba de WMT16. Yelp es un conjunto de datos
+de reseñas de restaurantes. English Web Treebank (EWT) consta de cinco conjuntos de datos individuales: Respuestas
+(Answers [A]), Correo electrónico (Email [E]), Grupos de noticias (Newsgroups [N]), Reseñas (Reviews [R]) y Weblog (Weblog [W]). Cada uno contiene ejemplos del
+dominio indicado.
+Datos de validación. Para cada experimento, creamos un conjunto de distribuciones de validación Dval
+out. Las primeras
+anomalías son anomalías de ruido uniforme donde cada píxel se muestrea de U[0,1] o U[-1,1] según
+el espacio de entrada del clasificador. Las fuentes de validación Dval
+out restantes se generan
+corrompiendo los datos dentro de la distribución, de modo que los datos pasan a estar fuera de la distribución. Una de estas fuentes de
+anomalías se crea tomando la media aritmética por píxeles de un par aleatorio de imágenes dentro de la distribución.
+Otras anomalías se crean tomando la media geométrica de un par aleatorio de imágenes dentro de la distribución.
+Las anomalías de tipo rompecabezas (Jigsaw) se crean tomando un ejemplo dentro de la distribución, dividiendo la imagen
+en 16 parches de igual tamaño y permutando dichos parches. Las anomalías de ruido de moteado (Speckle Noise) se crean
+aplicando ruido de moteado a las imágenes dentro de la distribución. Las anomalías con efecto fantasma RGB (RGB Ghosted) implican desplazar y
+reordenar los canales de color de las imágenes dentro de la distribución. Las imágenes invertidas son anomalías que tienen
+alguno o todos sus canales de color invertidos.
+B ARQUITECTURAS Y DETALLES DE ENTRENAMIENTO
+Para los experimentos de clasificación en CIFAR-10, CIFAR-100 y Tiny ImageNet, utilizamos una Wide
+Residual Network 40-2 (Zagoruyko & Komodakis, 2016). La red se entrena durante 100 épocas con una
+tasa de deserción (dropout) de 0,3. La tasa de aprendizaje inicial de 0,1 decae siguiendo un programa de tasa de aprendizaje
+de coseno (Loshchilov & Hutter, 2017). Durante el ajuste fino de toda la red, volvemos a utilizar un programa de tasa de aprendizaje
+de coseno, pero con una tasa de aprendizaje inicial de 0,001. Utilizamos aumento de datos estándar mediante volteo y recorte,
+momento de Nesterov y decaimiento de peso l2 con un coeficiente de 5·10^-4.
+Las arquitecturas para SVHN son Wide ResNets 16-4 entrenadas durante 20 épocas con una tasa de aprendizaje inicial de
+0,01 y sin aumento de datos. Para Places365, utilizamos una ResNet-18 preentrenada en Places365. En
+este experimento de Places365, realizamos un ajuste fino con exposición a valores atípicos (Outlier Exposure) durante 5 épocas, utilizamos 512 muestras atípicas por
+iteración y comenzamos con una tasa de aprendizaje de 0,0001. El ajuste fino con exposición a valores atípicos ocurre haciendo que cada
+época tenga la longitud de una época del conjunto de datos dentro de la distribución, de modo que la exposición a valores atípicos se completa rápidamente
+y no implica leer todo el conjunto de datos DOE
+out.
+C EL ENTRENAMIENTO DESDE CERO CON EXPOSICIÓN A VALORES ATÍPICOS SUELE
+MEJORAR EL RENDIMIENTO DE DETECCIÓN
+En otra sección mostramos los resultados para redes preentrenadas que se ajustan con OE. Sin embargo, una red
+entrenada desde cero que se entrena simultáneamente con OE tiende a ofrecer resultados superiores. Por
+ejemplo, una Wide ResNet de CIFAR-10 entrenada normalmente obtiene una tasa de error de clasificación de 5,16% y
+un FPR95 de 34,94%. Al ser ajustada, esta red tiene una tasa de error de 5,27% y un FPR95 de 9,50%.
+Sin embargo, si en su lugar entrenamos la red desde cero y la exponemos a valores atípicos mientras se entrena, la tasa de error
+es de 4,26% y el FPR95 es de 6,15%. Esta arquitectura corresponde a un error de calibración RMS de 9,50%
+con el ajuste fino con OE, pero al entrenar con OE desde cero, el error de calibración RMS es de 6,15%.
+En comparación con el ajuste fino, entrenar una red junto con OE tiende a producir una red con
+una mejor tasa de error, calibración y rendimiento de detección fuera de la distribución. La razón por la cual utilizamos OE para
+el ajuste fino es que entrenar desde cero requiere más tiempo y, a veces, más memoria de GPU
+que el ajuste fino.
+D LA OE FUNCIONA EN OTRAS ARQUITECTURAS DE VISIÓN
+La exposición a valores atípicos también mejora el rendimiento de detección de fuera de la distribución para visión en algo más que solo Wide
+ResNets. La Tabla 9 muestra que la exposición a valores atípicos también mejora el rendimiento de detección de fuera de la distribución para visión
+en «redes totalmente convolucionales» («All Convolutional Networks», Salimans & Kingma, 2016).
+14
+Publicado como artículo de conferencia en ICLR 2019
+FPR95↓ AUROC↑ AUPR↑
+Din MSP +OE MSP +OE MSP +OE
+SVHN 6,84 0,08 98,1 100,0 90,9 99,8
+CIFAR-10 28,4 14,0 90,1 96,7 58,9 87,3
+CIFAR-100 57,5 43,3 76,7 85,3 33,9 51,3
+Tiny ImageNet 75,5 25,0 55,4 82,9 25,6 75,3
+Tabla 9: Resultados utilizando arquitecturas de redes totalmente convolucionales. Los resultados son porcentajes y corresponden al
+promedio de 10 ejecuciones.
+E LA EXPOSICIÓN A VALORES ATÍPICOS CON PUNTUACIONES H(U;p) FUNCIONA MEJOR QUE CON
+PUNTUACIONES MSP
+Si bien -max c fc(x) suele ser una puntuación discriminativa de fuera de la distribución para el ejemplo x, los modelos con OE pueden obtener
+mejores resultados utilizando -H(U;f(x)) en su lugar. Esta alternativa tiene en cuenta las clases con pequeña masa de probabilidad
+en lugar de centrarse únicamente en la clase con mayor masa. Además, el modelo con OE se entrena para asignar
+a los ejemplos anómalos una distribución a posteriori uniforme y no solo un MSP menor. Este simple cambio mejora rotundamente
+el rendimiento, tal como se muestra en la Tabla 10. Esta mejora general del rendimiento es más pronunciada
+en conjuntos de datos con muchas clases. Por ejemplo, cuando Dtest
+out = Tiny ImageNet y Dtest
+out = Gaussiano,
+intercambiar la puntuación MSP por la puntuación H(U;f(x)) aumenta el AUROC del 76,5% al 97,1%.
+FPR95↓ AUROC↑ AUPR↑
+Din MSP H(U;p) MSP H(U;p) MSP H(U;p)
+CIFAR-10 9,50 9,04 97,81 97,92 90,48 90,85
+CIFAR-100 38,50 33,31 87,89 88,46 58,15 58,30
+Tiny ImageNet 13,99 7,45 92,18 95,45 79,26 85,71
+Places365 28,21 19,58 90,57 92,53 71,04 74,39
+Tabla 10: Comparación entre los métodos de puntuación de fuera de la distribución de probabilidad máxima de softmax (MSP) y H(U;p)
+en una red ajustada con OE. Los resultados son porcentajes y corresponden al promedio de 10 ejecuciones.
+Por ejemplo, los resultados de CIFAR-10 se promedian sobre las mediciones «Gaussianas», «Rademacher», ..., o «CIFAR-100».
+mediciones.
+F RESULTADOS AMPLIADOS DE MODELADO DE LENGUAJE
+Los resultados detallados de detección de fuera de la distribución con conjuntos de datos de modelado de lenguaje se muestran en la Tabla 11.
+FPR90↓ AUROC↑ AUPR↑
+Din Dtest
+out BPC +OE BPC +OE BPC +OE
+PTB Char Answers 96,9 49,93 82,1 89,6 81,0 89,3
+Email 99,5 90,64 80,6 88,6 79,4 89,1
+Newsgroup 99,8 99,39 75,2 85,0 73,3 85,5
+Reviews 99,0 74,64 80,8 89,0 79,2 89,6
+Weblog 100,0 100,0 68,9 79,2 67,3 80,1
+Media 99,0 89,4 77,5 86,3 76,0 86,7
+PTB Word Answers 41,4 3,65 81,4 98,0 40,5 94,7
+Email 64,9 0,17 78,1 99,6 44,5 98,9
+Newsgroup 54,9 0,17 77,8 99,5 39,8 98,3
+Reviews 30,5 0,85 88,0 98,9 53,6 96,8
+Weblog 50,8 0,08 80,7 99,9 41,5 99,7
+Media 48,5 0,98 81,2 99,2 44,0 97,8
+Tabla 11: Resultados de detección de fuera de la distribución en ejemplos de Penn Treebank y valores atípicos de English Web Treebank.
+Todos los resultados son porcentajes.
+Los conjuntos de datos Dtest
+out provienen de English Web Treebank (Bies et al., 2012), que contiene texto de
+cinco dominios diferentes: Yahoo! Answers, correos electrónicos, grupos de noticias, reseñas de productos y registros web (weblogs). Otros
+15
+Publicado como artículo de conferencia en ICLR 2019
+conjuntos de datos Dtest
+out de PNL que consideramos no satisfacen la suposición de modelado de lenguaje de continuidad en los
+ejemplos, por lo que no realizamos evaluaciones en ellos.
+G CALIBRACIÓN DE LA CONFIANZA
+Los modelos integrados en un proceso de toma de decisiones deben indicar cuándo son confiables, y
+dichos modelos no deben tener una confianza desmedida en sus predicciones. En un esfuerzo por combatir una
+falsa sensación de certeza proveniente de modelos demasiado confiados, nuestro objetivo es calibrar la confianza del modelo. Un modelo
+está calibrado si sus probabilidades predichas coinciden con las frecuencias empíricas. Por lo tanto, si un modelo calibrado
+predice un evento con un 30% de probabilidad, entonces el evento ocurre el 30% de las veces. Investigaciones previas
+(Guo et al., 2017; Nguyen & O’Connor, 2015; Kuleshov & Liang, 2015) consideran la calibración de
+sistemas donde las consultas en el momento de la prueba son muestras de Din, pero los sistemas también encuentran muestras de
+Dtest
+y también debería asignar una baja confianza a estas muestras. Por lo tanto, utilizamos OE para controlar la
+confianza en estas muestras.
+G.1 MÉTRICAS
+Para evaluar la calibración de un clasificador multiclase, presentamos tres métricas. Primero establecemos
+el contexto. Para un ejemplo de entrada X ∈ X, sea Y ∈ Y = {1, 2, ..., k} la clase de verdad fundamental
+(ground truth). Sea Ŷ la predicción de clase del modelo, y sea C la confianza o probabilidad de predicción
+correspondiente del modelo. Denotemos el conjunto de pares predicción-etiqueta realizados por el modelo con
+S = {(Ŷ1, c1), (Ŷ2, c2), ..., (Ŷn, cn)}.
+Error de calibración RMS y MAD. El error de calibración cuadrático medio (RMS) mide la
+raíz cuadrada de la diferencia al cuadrado esperada entre la confianza y la precisión en un nivel
+de confianza. Tiene la fórmula √
+EC[(P(Y=Ŷ|C=c)−c)2]. Una formulación similar que penaliza menos severamente
+las grandes desviaciones entre confianza y precisión es el error de calibración del valor absoluto medio (MAD), escrito como
+EC[|P(Y=Ŷ|C=c)−c|]. El error de calibración MAD es un límite inferior del error de calibración
+RMS. Para estimar empíricamente estas medidas de descalibración, dividimos las n muestras de S en
+b contenedores {B1, B2, ..., Bb} con aproximadamente 100 muestras en cada contenedor. A diferencia de Guo et al. (2017),
+los contenedores no están igualmente espaciados ya que la distribución de los valores de confianza no es uniforme sino dinámica.
+Concretamente, el error de calibración RMS se estima con la fórmula numéricamente estable √
+∑i=1b |Bi|
+n−1
+∑k∈Bi (yk=Ŷk)−1
+|Bi|
+∑k∈Bi ck
+|Bi| )2
+:
+En una línea similar, el error de calibración MAD, que es una regla de puntuación impropia debido a su uso
+de diferencias absolutas en lugar de diferencias al cuadrado, se estima con
+bX
+i=1jBij
+n1
+jBijX
+k2Bi1(yk=byk) 1
+jBijX
+k2Bick:
+Puntuación F1 suave. Si un clasificador comete solo unos pocos errores, entonces la mayoría de los ejemplos deberían tener una
+confianza alta. Pero si el clasificador otorga una confianza alta a todas las predicciones, incluidos sus errores, entonces las
+métricas anteriores indicarán que el modelo está calibrado en la gran mayoría de las instancias, a pesar de
+tener una descalibración sistemática. La puntuación F1 suave (Pastor-Pellicer et al., 2013; Hendrycks &
+Gimpel, 2017) es adecuada para medir la calibración de un sistema donde existe un desequilibrio agudo
+entre decisiones erróneas y correctas. Dado que tratamos los errores como ejemplos positivos, podemos escribir
+la confianza del modelo de que los ejemplos son anómalos con ca= (1 c1;1 c2;:::; 1 cn).
+Para indicar que un ejemplo es positivo (erróneo), utilizamos el vector m2f0;1gn tal que mi=
+1(yi6=byi)para1in. Entonces, la puntuación F1 suave es
+cT
+am
+1T(ca+m)=2:
+16
+Publicado como artículo de conferencia en ICLR 2019
+Error de calib. RMS # Error de calib. MAD # Puntuación F1 suave"
+Din Temperatura +OE Temperatura +OE Temperatura +OE
+SVHN 22.3 4.8 10.9 2.4 52.1 87.9
+CIFAR-10 19.4 9.3 12.6 5.6 39.9 69.7
+CIFAR-100 14.7 8.2 11.3 6.5 52.8 65.8
+Tiny ImageNet 12.0 6.9 9.0 4.8 62.9 72.2
+Tabla 12: Resultados de calibración para la línea base ajustada por temperatura y el ajuste de temperatura + OE.
+G.2 CONFIGURACIÓN Y RESULTADOS
+Existen muchas formas de estimar la confianza de un clasificador. Una forma es vincular una regresión logística
+a la red, de modo que los valores de confianza estén en [0;1]. Otras estimaciones de confianza utilizan los
+logits l2Rk del modelo, como la estimación (max ili)2[0;1], donde  es la sigmoide logística.
+Otra estimación de confianza común es max i
+exp (li)=Pk
+j=1exp (lj)
+. Una modificación de esta
+estimación es nuestra línea base.
+Ajuste de temperatura de Softmax. Guo et al. (2017) demuestran que se puede obtener una buena calibración
+incluyendo un parámetro de temperatura ajustado en la softmax: bp(y=ijx) =
+exp(li=T)=Pk
+j=1exp(lj=T). Ajustamos T para maximizar la log-verosimilitud en un conjunto de validación después de que la
+red haya sido entrenada en el conjunto de entrenamiento.
+Resultados. En este experimento de calibración, la línea base es la estimación de confianza con ajuste de
+temperatura softmax. Por lo tanto, entrenamos clasificadores SVHN, CIFAR-10, CIFAR-100 y Tiny ImageNet
+con 5000, 5000, 5000 y 10000 ejemplos de entrenamiento reservados, respectivamente. Una copia de
+este clasificador se ajusta mediante el método de Exposición a Valores Atípicos (Outlier Exposure). Luego determinamos las temperaturas óptimas
+de los clasificadores originales y los ajustados con OE en los ejemplos reservados. Para medir la calibración,
+tomamos la misma cantidad de ejemplos de un conjunto de datos dado dentro de la distribución Dtest
+in y del conjunto de datos OOD Dtest
+out.
+Se entiende que los puntos fuera de distribución se clasifican incorrectamente, ya que su etiqueta no está en
+el espacio de salida del modelo, por lo que los modelos calibrados deberían asignar a estos puntos fuera de distribución una
+confianza baja. Los resultados se muestran en la Tabla 12. La exposición a valores atípicos (Outlier Exposure) mejora notablemente la calibración del modelo.
+G.3 RESCALADO POSTERIOR
+Si bien el ajuste de temperatura mejora la calibración, la estimación de confianza bp(y=ijx) no puede ser menor
+que 1=k, donde k es el número de clases. Para un ejemplo fuera de distribución como el ruido gaussiano, un buen
+modelo no debería tener confianza en su predicción sobre k clases. Una posibilidad es añadir una opción de rechazo
+o una (k+1)-ésima clase, lo cual tratamos en la Sección 5. Una opción más sencilla que encontramos es realizar una
+transformación afín de bp(y=ijx)2[1=k;1] con la fórmula (bp(y=ijx)-1=k)=(1-1=k)2
+[0;1]. Esta sencilla transformación permite que una red exprese falta de confianza en una
+entrada fuera de distribución y mejora el rendimiento de la calibración. Como muestra la Tabla 13, esta sencilla técnica de
+rescalado posterior de 0-1 mejora constantemente la calibración, y el modelo ajustado con OE
+mediante el ajuste de temperatura y el rescalado posterior logró grandes mejoras en la calibración.
+Error de calib. RMS# Error de calib. MAD # Puntuación F1 suave"
+Din Temp +Rescalado +OE Temp +Rescalado +OE Temp +Rescalado +OE
+SVHN 22.3 20.8 3.0 10.9 10.1 1.0 52.1 56.1 92.7
+CIFAR-10 19.4 17.8 6.7 12.6 11.7 4.1 39.9 42.8 73.9
+CIFAR-100 14.7 14.4 8.1 11.3 11.1 6.4 52.8 53.1 66.1
+Tiny ImageNet 12.0 11.9 6.9 9.0 8.8 4.8 62.9 63.1 72.3
+Tabla 13: Resultados de calibración para la línea base de ajuste de temperatura softmax, la misma línea base después de
+añadir el rescalado posterior, y ajuste de temperatura + rescalado posterior + OE.
+17
+Publicado como artículo de conferencia en ICLR 2019
+H CURVAS ROC Y PR ADICIONALES
+Recuperación 0.0 0.2 0.4 0.6 0.8 1.0 Precisión Texturas frente a
+Tiny ImageNet
+RecallPrecisionPlaces365 frente a
+Tiny ImageNet
+RecallPrecisionLSUN frente a
+Tiny ImageNet
+RecallPrecisionImageNet frente a
+Tiny ImageNet
+0.0 0.2 0.4 0.6 0.8 1.0
+Tasa de falsos positivos0.00.20.40.60.81.0Tasa de verdaderos positivos
+0.0 0.2 0.4 0.6 0.8 1.0
+Tasa de falsos positivosTasa de verdaderos positivos
+0.0 0.2 0.4 0.6 0.8 1.0
+Tasa de falsos positivosTasa de verdaderos positivos
+0.0 0.2 0.4 0.6 0.8 1.0
+Tasa de falsos positivosTasa de verdaderos positivos+OE
+MSP
+Figura 4: Curvas ROC con Tiny ImageNet como Dinand Textures, Places365, LSUN e ImageNet como
+Dtest
+out. Las figuras muestran las curvas correspondientes a la línea base de probabilidad softmax máxima (MSP)
+y al detector MSP con exposición a valores atípicos (OE).
+En la Figura 4, mostramos curvas PR y ROC adicionales utilizando el conjunto de datos Tiny ImageNet y varias
+distribuciones anómalas.
+18

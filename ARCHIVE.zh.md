@@ -2659,3 +2659,9 @@
 | **Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt) |
 | **alvarado2019_20Greenhouses_20ramp_20up.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/alvarado2019_20Greenhouses_20ramp_20up.pdf.txt) · [英语 TXT](English%2C%20Original/posts/alvarado2019_20Greenhouses_20ramp_20up.pdf.txt) |
 | **Classification_20of_20GCRs_20AI.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Classification_20of_20GCRs_20AI.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Classification_20of_20GCRs_20AI.pdf.txt) |
+| **Backyard_20food_20production_20in_20pandemics.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Backyard_20food_20production_20in_20pandemics.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Backyard_20food_20production_20in_20pandemics.pdf.txt) |
+| **H2_20SCP_20ASRS.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/H2_20SCP_20ASRS.pdf.txt) · [英语 TXT](English%2C%20Original/posts/H2_20SCP_20ASRS.pdf.txt) |
+| **1812.04606** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1812.04606.txt) · [英语 TXT](English%2C%20Original/posts/1812.04606.txt) |
+| **2006.16241** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2006.16241.txt) · [英语 TXT](English%2C%20Original/posts/2006.16241.txt) |
+| **2103.03386** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2103.03386.txt) · [英语 TXT](English%2C%20Original/posts/2103.03386.txt) |
+| **2107.07394** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2107.07394.txt) · [英语 TXT](English%2C%20Original/posts/2107.07394.txt) |

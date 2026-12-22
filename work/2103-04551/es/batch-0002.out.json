@@ -1,0 +1,584 @@
+{
+ "units": [
+  {
+   "id": "c000u0121",
+   "text": "hS;S0;A;T;Gifor a long period followed by a short testing period with environment rewards R"
+  },
+  {
+   "id": "c000u0122",
+   "text": "provided. The goal is to learn a pretrained agent that can quickly adapt to testing tasks deﬁned"
+  },
+  {
+   "id": "c000u0123",
+   "text": "by rewards to maximize the sum of expected future rewards in a zero-shot or few-shot manner."
+  },
+  {
+   "id": "c000u0124",
+   "text": "This is also known as the two phases learning in unsupervised pretraining RL [ 20]. The current"
+  },
+  {
+   "id": "c000u0125",
+   "text": "state-of-the-art methods maximize the mutual information ( I) between policy-conditioning variable"
+  },
+  {
+   "id": "c000u0126",
+   "text": "(w) and the behavior induced by the policy in terms of state visitation ( s)."
+  },
+  {
+   "id": "c000u0127",
+   "text": "maxI(s;w) = maxH(w)\u0000H(wjs);"
+  },
+  {
+   "id": "c000u0128",
+   "text": "wherewis sampled from a ﬁxed distribution in practice as in DIAYN [ 17] and VISR [ 20]. The"
+  },
+  {
+   "id": "c000u0129",
+   "text": "objective can then be simpliﬁed as max\u0000H(wjs). Due to it being intractable to directly maximize"
+  },
+  {
+   "id": "c000u0130",
+   "text": "this negative conditional entropy, prior work propose to maximize the variational lower bound of the"
+  },
+  {
+   "id": "c000u0131",
+   "text": "negative conditional entropy instead [ 7]. The training then amounts to learning a posterior of task"
+  },
+  {
+   "id": "c000u0132",
+   "text": "variable conditioning on states q(wjs)."
+  },
+  {
+   "id": "c000u0133",
+   "text": "\u0000H(wjs)\u0015Es;w[logq(wjs)]:"
+  },
+  {
+   "id": "c000u0134",
+   "text": "Despite successful results in learning meaningful behaviors from reward-free interactions [e.g."
+  },
+  {
+   "id": "c000u0135",
+   "text": "41,18,26,17,20], these methods suffer from insufﬁcient exploration because they contain no explicit"
+  },
+  {
+   "id": "c000u0136",
+   "text": "exploration."
+  },
+  {
+   "id": "c000u0137",
+   "text": "Another category considers the alternative direction of maximizing the mutual information [12]."
+  },
+  {
+   "id": "c000u0138",
+   "text": "maxI(s;w) = maxH(s)\u0000H(sjw):"
+  },
+  {
+   "id": "c000u0139",
+   "text": "This intractable quantity can be similarly lowered bound by a variational approximation [7]."
+  },
+  {
+   "id": "c000u0140",
+   "text": "I(s;w)\u0015Es;w[q\u0012(sjw)]\u0000Es[logp(s)];"
+  },
+  {
+   "id": "c000u0141",
+   "text": "where Es[logp(s)]can then be approximated by a posterior of state given task variables"
+  },
+  {
+   "id": "c000u0142",
+   "text": "Es[logp(s)]\u0019Es;w[logq(sjw)]. Despite their successes, this category of methods do not ex-"
+  },
+  {
+   "id": "c000u0143",
+   "text": "plore sufﬁciently since the agent receives larger rewards for visiting known states than discovering"
+  },
+  {
+   "id": "c000u0144",
+   "text": "new ones as theoretically and empirically evidenced by Campos et al. [12]. In addition, they have"
+  },
+  {
+   "id": "c000u0145",
+   "text": "only been shown to work from explicit state-representations and it remains unclear how to modify to"
+  },
+  {
+   "id": "c000u0146",
+   "text": "learning from pixels."
+  },
+  {
+   "id": "c000u0147",
+   "text": "In the next section, we introduce a new nonparametric unsupervised pre-training method for RL"
+  },
+  {
+   "id": "c000u0148",
+   "text": "which addresses these issues and outperforms prior state-of-the-arts on challenging visual-domain"
+  },
+  {
+   "id": "c000u0149",
+   "text": "RL benchmarks."
+  },
+  {
+   "id": "c000u0150",
+   "text": "3 Unsupervised Active Pre-Training for RL"
+  },
+  {
+   "id": "c000u0151",
+   "text": "We want to incentivize the agent with a reward rtto maximize entropy in an abstract representation"
+  },
+  {
+   "id": "c000u0152",
+   "text": "space. Prior work on maximizing entropy relies on estimating density of states which is challenging"
+  },
+  {
+   "id": "c000u0153",
+   "text": "and non-trivial, instead, we take a two-step approach. First, we learn a mapping f\u0012:RnS!RnZ"
+  },
+  {
+   "id": "c000u0154",
+   "text": "that maps state space to an abstract representation space ﬁrst. Then, we propose a particle-based"
+  },
+  {
+   "id": "c000u0155",
+   "text": "nonparametric approach to maximize the entropy by deploying state-of-the-art RL algorithms."
+  },
+  {
+   "id": "c000u0156",
+   "text": "We introduce how to maximize entropy via particle-based approximation in Section 3.1, and describe"
+  },
+  {
+   "id": "c000u0157",
+   "text": "how to learn representation from states in Section 3.2"
+  },
+  {
+   "id": "c000u0158",
+   "text": "3.1 Particle-Based Entropy Maximization"
+  },
+  {
+   "id": "c000u0159",
+   "text": "Our entropy maximization objective is built upon the nonparametric particle-based entropy estimator"
+  },
+  {
+   "id": "c000u0160",
+   "text": "proposed by Singh et al. [55] and Beirlant [8]and has has been widely studied in statistics [ 28]."
+  },
+  {
+   "id": "c000u0161",
+   "text": "Its key idea is to measure the sparsity of the distribution by considering the distance between each"
+  },
+  {
+   "id": "c000u0162",
+   "text": "sampled data point and its knearest neighbors. Concretely, assuming we have number of ndata"
+  },
+  {
+   "id": "c000u0163",
+   "text": "pointsfzign"
+  },
+  {
+   "id": "c000u0164",
+   "text": "i=1from some unknown distribution, the particle-based approximation can be written as"
+  },
+  {
+   "id": "c000u0165",
+   "text": "Hparticle (z) =\u00001"
+  },
+  {
+   "id": "c000u0166",
+   "text": "nnX"
+  },
+  {
+   "id": "c000u0167",
+   "text": "i=1logk"
+  },
+  {
+   "id": "c000u0168",
+   "text": "nvk"
+  },
+  {
+   "id": "c000u0169",
+   "text": "i+b(k)/nX"
+  },
+  {
+   "id": "c000u0170",
+   "text": "i=1log vk"
+  },
+  {
+   "id": "c000u0171",
+   "text": "i; (1)"
+  },
+  {
+   "id": "c000u0172",
+   "text": "whereb(k)is a bias correction term that only depends on the hyperparameter k, and vk"
+  },
+  {
+   "id": "c000u0173",
+   "text": "iis the volume"
+  },
+  {
+   "id": "c000u0174",
+   "text": "of the hypersphere of radius kzi\u0000z(k)"
+  },
+  {
+   "id": "c000u0175",
+   "text": "ikbetweenziand itsk-th nearest neighbor z(k)"
+  },
+  {
+   "id": "c000u0176",
+   "text": "i.k\u0001k is the"
+  },
+  {
+   "id": "c000u0177",
+   "text": "Euclidean distance."
+  },
+  {
+   "id": "c000u0178",
+   "text": "vk"
+  },
+  {
+   "id": "c000u0179",
+   "text": "i=kzi\u0000z(k)"
+  },
+  {
+   "id": "c000u0180",
+   "text": "iknZ\u0001\u0019nZ=2"
+  },
+  {
+   "id": "c000u0181",
+   "text": "\u0000 (nZ=2 + 1); (2)"
+  },
+  {
+   "id": "c000u0182",
+   "text": "EncoderParticle-based Entropy MaximationobservationsProjectionrepresentationExpected RewardNormalizationContrastive Loss"
+  },
+  {
+   "id": "c000u0183",
+   "text": "representationrepresentationMinibatch representations"
+  },
+  {
+   "id": "c000u0184",
+   "text": "K-nearest neighborsdistanceRewardFigure 2: Diagram of the proposed method APT. On the left shows the objective of APT, which is to maximize"
+  },
+  {
+   "id": "c000u0185",
+   "text": "the expected reward and minimize the contrastive loss. The contrastive loss learns an abstract representation"
+  },
+  {
+   "id": "c000u0186",
+   "text": "from observations induced by the policy. We propose a particle-based entropy maximization based reward"
+  },
+  {
+   "id": "c000u0187",
+   "text": "function such that we can deploy state-of-the-art RL methods to maximize entropy in an abstraction space of the"
+  },
+  {
+   "id": "c000u0188",
+   "text": "induced by the policy. On the right shows the idea of our particle-based entropy, which measures the distance"
+  },
+  {
+   "id": "c000u0189",
+   "text": "between each data point and its k nearest neighbors based on k nearest neighbors."
+  },
+  {
+   "id": "c000u0190",
+   "text": "where \u0000is the gamma function. Intuitively, vk"
+  },
+  {
+   "id": "c000u0191",
+   "text": "ireﬂects the sparsity around each particle and equa-"
+  },
+  {
+   "id": "c000u0192",
+   "text": "tion (1) is proportional to the average of the volumes around each particle."
+  },
+  {
+   "id": "c000u0193",
+   "text": "By substituting equation (2) into equation (1), we can simplify the particle-based entropy estimation"
+  },
+  {
+   "id": "c000u0194",
+   "text": "as a sum of the log of the distance between each particle and its k-th nearest neighbor."
+  },
+  {
+   "id": "c000u0195",
+   "text": "Hparticle (z)/nX"
+  },
+  {
+   "id": "c000u0196",
+   "text": "i=1logkzi\u0000z(k)"
+  },
+  {
+   "id": "c000u0197",
+   "text": "iknZ: (3)"
+  },
+  {
+   "id": "c000u0198",
+   "text": "Rather than using equation (3) as the entropy estimation, we ﬁnd averaging the distance over all k"
+  },
+  {
+   "id": "c000u0199",
+   "text": "nearest neighbors leads to a more robust and stable result, yielding our estimation of the entropy."
+  },
+  {
+   "id": "c000u0200",
+   "text": "Hparticle (z):=nX"
+  },
+  {
+   "id": "c000u0201",
+   "text": "i=1log0"
+  },
+  {
+   "id": "c000u0202",
+   "text": "B@c+1"
+  },
+  {
+   "id": "c000u0203",
+   "text": "kX"
+  },
+  {
+   "id": "c000u0204",
+   "text": "z(j)"
+  },
+  {
+   "id": "c000u0205",
+   "text": "i2Nk(zi)kzi\u0000z(j)"
+  },
+  {
+   "id": "c000u0206",
+   "text": "iknZ1"
+  },
+  {
+   "id": "c000u0207",
+   "text": "CA; (4)"
+  },
+  {
+   "id": "c000u0208",
+   "text": "where Nk(\u0001)denotes theknearest neighbors around a particle, cis a constant for numerical stability"
+  },
+  {
+   "id": "c000u0209",
+   "text": "(ﬁxed to 1 in all our experiments)."
+  },
+  {
+   "id": "c000u0210",
+   "text": "We can view the particle-based entropy in equation (4) as an expected reward with the reward function"
+  },
+  {
+   "id": "c000u0211",
+   "text": "beingr(zi) = log\u0010"
+  },
+  {
+   "id": "c000u0212",
+   "text": "c+1"
+  },
+  {
+   "id": "c000u0213",
+   "text": "kP"
+  },
+  {
+   "id": "c000u0214",
+   "text": "z(j)"
+  },
+  {
+   "id": "c000u0215",
+   "text": "i2Nk(zi)kzi\u0000z(j)"
+  },
+  {
+   "id": "c000u0216",
+   "text": "iknZ\u0011"
+  },
+  {
+   "id": "c000u0217",
+   "text": "for each particle zi. This makes it possible to"
+  },
+  {
+   "id": "c000u0218",
+   "text": "deploy RL algorithms to maximize entropy, concretely, for a batch of transitions f(s;a;s0)gsampled"
+  },
+  {
+   "id": "c000u0219",
+   "text": "from the replay buffer. We consider the representation of each s0as a particle in the representation"
+  },
+  {
+   "id": "c000u0220",
+   "text": "space and the reward function for each transition is given by"
+  },
+  {
+   "id": "c000u0221",
+   "text": "r(s;a;s0) = log0"
+  },
+  {
+   "id": "c000u0222",
+   "text": "@c+1"
+  },
+  {
+   "id": "c000u0223",
+   "text": "kX"
+  },
+  {
+   "id": "c000u0224",
+   "text": "z(j)2Nk(z=f\u0012(s))kf\u0012(s)\u0000z(j)knZ1"
+  },
+  {
+   "id": "c000u0225",
+   "text": "A (5)"
+  },
+  {
+   "id": "c000u0226",
+   "text": "In order to keep the rewards on a consistent scale, we normalize the intrinsic reward by dividing it by"
+  },
+  {
+   "id": "c000u0227",
+   "text": "a running estimate of the mean of the intrinsic reward. See Figure 2 for illustration of the formulation."
+  },
+  {
+   "id": "c000u0228",
+   "text": "3.2 Learning Contrastive Representations"
+  },
+  {
+   "id": "c000u0229",
+   "text": "Our aforementioned entropy maximization is modular of the representation learning method we"
+  },
+  {
+   "id": "c000u0230",
+   "text": "choose to use, the representation learning part can be swapped out for different methods if necessary."
+  },
+  {
+   "id": "c000u0231",
+   "text": "However, for entropy maximization to work, the representation needs to contain a compressed repre-"
+  },
+  {
+   "id": "c000u0232",
+   "text": "sentation of the state. Recent work, CURL [ 35], ATC [ 56] and SPR [ 52], show contrastive learning"
+  },
+  {
+   "id": "c000u0233",
+   "text": "(with data augmentation) helps learn meaningful representations in RL. We choose contrastive repre-"
+  },
+  {
+   "id": "c000u0234",
+   "text": "sentation learning since it maximally distinguishes an observation st1from alternative observations"
+  },
+  {
+   "id": "c000u0235",
+   "text": "st2according to certain distance metric in representation space, we hypothesize is helpful for learning"
+  },
+  {
+   "id": "c000u0236",
+   "text": "meaningful representations for our nearest neighbors based entropy maximization. Our contrastive"
+  },
+  {
+   "id": "c000u0237",
+   "text": "learning is based on the contrastive loss from SimCLR [ 14], chosen for its simplicity. We also use"
+  },
+  {
+   "id": "c000u0238",
+   "text": "the same set of image augmentations as in DrQ [ 33] consisting of small random shifts and color"
+  },
+  {
+   "id": "c000u0239",
+   "text": "jitter. Concretely, we randomly sample a batch of states (images) from the replay buffer fsign"
+  },
+  {
+   "id": "c000u0240",
+   "text": "i=1. For"
+  },
+  {
+   "id": "c000u0241",
+   "text": "each statesi, we apply random data augmentation and obtain two randomly augmented views of the"
+  },
+  {
+   "id": "c000u0242",
+   "text": "same state, denoted as key sk"
+  },
+  {
+   "id": "c000u0243",
+   "text": "i=aug(si)and querysv"
+  },
+  {
+   "id": "c000u0244",
+   "text": "i=aug(si). The augmented observations are"
+  },
+  {
+   "id": "c000u0245",
+   "text": "encoded into a small latent space using the encoder z=f\u0012(\u0001)followed by a deterministic projection"
+  },
+  {
+   "id": "c000u0246",
+   "text": "h\u0016(\u0001)where a contrastive loss is applied. The goal of contrastive learning is to ensure that after the"
+  },
+  {
+   "id": "c000u0247",
+   "text": "encoder and projection, sk"
+  },
+  {
+   "id": "c000u0248",
+   "text": "iis relatively more close to sv"
+  },
+  {
+   "id": "c000u0249",
+   "text": "ithan any of the data points fsk"
+  },
+  {
+   "id": "c000u0250",
+   "text": "j;sv"
+  },
+  {
+   "id": "c000u0251",
+   "text": "jgn"
+  },
+  {
+   "id": "c000u0252",
+   "text": "j=1;j6=i."
+  },
+  {
+   "id": "c000u0253",
+   "text": "min"
+  },
+  {
+   "id": "c000u0254",
+   "text": "2nnX"
+  },
+  {
+   "id": "c000u0255",
+   "text": "i=1\""
+  },
+  {
+   "id": "c000u0256",
+   "text": "logexp(h\u0016(f\u0012(sk"
+  },
+  {
+   "id": "c000u0257",
+   "text": "i))Th\u0016(f\u0012(sv"
+  },
+  {
+   "id": "c000u0258",
+   "text": "i)))Pn"
+  },
+  {
+   "id": "c000u0259",
+   "text": "i=1I[j6=i](exp(h\u0016(f\u0012(sk"
+  },
+  {
+   "id": "c000u0260",
+   "text": "i))Th\u0016(f\u0012(sk"
+  },
+  {
+   "id": "c000u0261",
+   "text": "j))) + exp(h\u0016(f\u0012(sk"
+  },
+  {
+   "id": "c000u0262",
+   "text": "i))Th\u0016(f\u0012(sv"
+  },
+  {
+   "id": "c000u0263",
+   "text": "j))))#"
+  },
+  {
+   "id": "c000u0264",
+   "text": "Following DrQ, the representation encoder f\u0012(\u0001)is implemented by the convolutional residual"
+  },
+  {
+   "id": "c000u0265",
+   "text": "network followed by a fully-connected layer, a LayerNorm and a Tanh non-linearity. We decrease"
+  }
+ ]
+}

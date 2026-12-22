@@ -1,0 +1,412 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Publicado como artículo de conferencia en ICLR 2019"
+  },
+  {
+   "id": "c000u0002",
+   "text": "DETECCIÓN DE ANOMALÍAS PROFUNDAS CON"
+  },
+  {
+   "id": "c000u0003",
+   "text": "EXPOSICIÓN A VALORES ATÍPICOS"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Dan Hendrycks"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Universidad de California, Berkeley"
+  },
+  {
+   "id": "c000u0006",
+   "text": "hendrycks@berkeley.eduMantas Mazeika"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Universidad de Chicago"
+  },
+  {
+   "id": "c000u0008",
+   "text": "mantas@ttic.eduThomas Dietterich"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Universidad Estatal de Oregón"
+  },
+  {
+   "id": "c000u0010",
+   "text": "tgd@oregonstate.edu"
+  },
+  {
+   "id": "c000u0011",
+   "text": "RESUMEN"
+  },
+  {
+   "id": "c000u0012",
+   "text": "Es importante detectar entradas anómalas al implementar sistemas de aprendizaje automático."
+  },
+  {
+   "id": "c000u0013",
+   "text": "El uso de entradas más grandes y complejas en el aprendizaje profundo magnifica"
+  },
+  {
+   "id": "c000u0014",
+   "text": "la dificultad de distinguir entre ejemplos anómalos y ejemplos dentro de la distribución."
+  },
+  {
+   "id": "c000u0015",
+   "text": "Al mismo tiempo, se dispone de enormes cantidades de diversos datos de imagen y texto."
+  },
+  {
+   "id": "c000u0016",
+   "text": "Proponemos aprovechar estos datos para mejorar la detección de anomalías profundas entrenando"
+  },
+  {
+   "id": "c000u0017",
+   "text": "detectores de anomalías con un conjunto de datos auxiliar de valores atípicos, un enfoque que llamamos"
+  },
+  {
+   "id": "c000u0018",
+   "text": "Exposición a Valores Atípicos (OE, por sus siglas en inglés). Esto permite que los detectores de anomalías se generalicen y detecten"
+  },
+  {
+   "id": "c000u0019",
+   "text": "anomalías no vistas. En experimentos extensos sobre procesamiento de lenguaje natural y"
+  },
+  {
+   "id": "c000u0020",
+   "text": "tareas de visión a pequeña y gran escala, encontramos que la Exposición a Valores Atípicos mejora significativamente"
+  },
+  {
+   "id": "c000u0021",
+   "text": "el rendimiento de la detección. También observamos que los modelos generativos de vanguardia"
+  },
+  {
+   "id": "c000u0022",
+   "text": "entrenados en CIFAR-10 pueden asignar mayores probabilidades a las imágenes de SVHN"
+  },
+  {
+   "id": "c000u0023",
+   "text": "que a las imágenes de CIFAR-10; utilizamos OE para mitigar este problema. También analizamos la"
+  },
+  {
+   "id": "c000u0024",
+   "text": "flexibilidad y robustez de la Exposición a Valores Atípicos, e identificamos características del"
+  },
+  {
+   "id": "c000u0025",
+   "text": "conjunto de datos auxiliar que mejoran el rendimiento."
+  },
+  {
+   "id": "c000u0026",
+   "text": "1 INTRODUCCIÓN"
+  },
+  {
+   "id": "c000u0027",
+   "text": "Los sistemas de aprendizaje automático en implementación a menudo encuentran datos que no se parecen a los datos de entrenamiento"
+  },
+  {
+   "id": "c000u0028",
+   "text": "del modelo. Esto puede ocurrir al descubrir fenómenos astronómicos novedosos, encontrar enfermedades desconocidas o"
+  },
+  {
+   "id": "c000u0029",
+   "text": "detectar fallos en los sensores. En estas situaciones, los modelos que pueden detectar anomalías (Liu et al., 2018;"
+  },
+  {
+   "id": "c000u0030",
+   "text": "Emmott et al., 2013) son capaces de señalar correctamente ejemplos inusuales para la intervención humana, o"
+  },
+  {
+   "id": "c000u0031",
+   "text": "proceder cuidadosamente con una política de respaldo más conservadora."
+  },
+  {
+   "id": "c000u0032",
+   "text": "Detrás de muchos sistemas de aprendizaje automático hay modelos de aprendizaje profundo (Krizhevsky et al., 2012) que"
+  },
+  {
+   "id": "c000u0033",
+   "text": "pueden proporcionar un alto rendimiento en una variedad de aplicaciones, siempre que los datos vistos en el momento de la prueba sean"
+  },
+  {
+   "id": "c000u0034",
+   "text": "similares a los datos de entrenamiento. Sin embargo, cuando hay un desajuste de distribución, los clasificadores de redes neuronales profundas"
+  },
+  {
+   "id": "c000u0035",
+   "text": "tienden a dar predicciones con alta confianza en ejemplos de prueba anómalos (Nguyen et al.,"
+  },
+  {
+   "id": "c000u0036",
+   "text": "2015). Esto puede invalidar el uso de probabilidades de predicción como estimaciones de confianza calibradas"
+  },
+  {
+   "id": "c000u0037",
+   "text": "(Guo et al., 2017), y hace que la detección de ejemplos anómalos sea doblemente importante."
+  },
+  {
+   "id": "c000u0038",
+   "text": "Varios trabajos anteriores buscan abordar estos problemas dando a los clasificadores de redes neuronales profundas"
+  },
+  {
+   "id": "c000u0039",
+   "text": "un medio para asignar puntuaciones de anomalía a las entradas. Estas puntuaciones pueden utilizarse entonces para detectar ejemplos"
+  },
+  {
+   "id": "c000u0040",
+   "text": "fuera de la distribución (OOD) (Hendrycks & Gimpel, 2017; Lee et al., 2018; Liu et al., 2018)."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Se ha demostrado que estos enfoques funcionan sorprendentemente bien para espacios de entrada complejos, tales"
+  },
+  {
+   "id": "c000u0042",
+   "text": "como imágenes, texto y voz. Además, no requieren modelar la distribución completa de los datos, sino que"
+  },
+  {
+   "id": "c000u0043",
+   "text": "pueden utilizar heurísticas para detectar fenómenos no modelados. Varios de estos métodos detectan"
+  },
+  {
+   "id": "c000u0044",
+   "text": "fenómenos no modelados utilizando representaciones solo de datos dentro de la distribución."
+  },
+  {
+   "id": "c000u0045",
+   "text": "En este artículo, investigamos un método complementario en el que entrenamos modelos para detectar datos"
+  },
+  {
+   "id": "c000u0046",
+   "text": "no modelados aprendiendo señales sobre si una entrada no está modelada. Aunque es difícil modelar la distribución"
+  },
+  {
+   "id": "c000u0047",
+   "text": "completa de los datos, podemos aprender heurísticas efectivas para detectar entradas fuera de la distribución exponiendo"
+  },
+  {
+   "id": "c000u0048",
+   "text": "al modelo a ejemplos OOD, aprendiendo así un concepto más conservador de los valores internos y permitiendo"
+  },
+  {
+   "id": "c000u0049",
+   "text": "la detección de formas novedosas de anomalías. Proponemos aprovechar conjuntos de datos diversos y realistas para este"
+  },
+  {
+   "id": "c000u0050",
+   "text": "propósito, con un método que llamamos Exposición a Valores Atípicos (OE). La OE proporciona una forma sencilla y efectiva de"
+  },
+  {
+   "id": "c000u0051",
+   "text": "mejorar consistentemente los métodos existentes para la detección OOD."
+  },
+  {
+   "id": "c000u0052",
+   "text": "A través de numerosos experimentos, evaluamos exhaustivamente la amplia aplicabilidad de la Exposición a Valores Atípicos."
+  },
+  {
+   "id": "c000u0053",
+   "text": "Para redes neuronales multiclase, proporcionamos resultados exhaustivos en Visión por Computadora y Procesamiento de Lenguaje"
+  },
+  {
+   "id": "c000u0054",
+   "text": "1arXiv:1812.04606v3 [cs.LG] 28 ene 2019"
+  },
+  {
+   "id": "c000u0055",
+   "text": "Publicado como artículo de conferencia en ICLR 2019"
+  },
+  {
+   "id": "c000u0056",
+   "text": "Natural, que muestran que la Exposición a Valores Atípicos puede ayudar a los detectores de anomalías a generalizarse"
+  },
+  {
+   "id": "c000u0057",
+   "text": "y funcionar bien en distribuciones de valores atípicos no vistas, incluso en imágenes a gran escala. También demostramos"
+  },
+  {
+   "id": "c000u0058",
+   "text": "que la Exposición a Valores Atípicos proporciona ganancias sobre varios enfoques existentes para la detección"
+  },
+  {
+   "id": "c000u0059",
+   "text": "fuera de la distribución. Nuestros resultados también muestran la flexibilidad de la Exposición a Valores Atípicos, ya que podemos entrenar varios modelos"
+  },
+  {
+   "id": "c000u0060",
+   "text": "con diferentes fuentes de distribuciones de valores atípicos. Además, establecemos que la Exposición a Valores Atípicos"
+  },
+  {
+   "id": "c000u0061",
+   "text": "puede hacer que las estimaciones de densidad de muestras OOD sean significativamente más útiles para la detección OOD. Finalmente,"
+  },
+  {
+   "id": "c000u0062",
+   "text": "demostramos que la Exposición a Valores Atípicos mejora la calibración de los clasificadores de redes neuronales"
+  },
+  {
+   "id": "c000u0063",
+   "text": "en el entorno realista donde una fracción de los datos es OOD. Nuestro código está disponible públicamente en"
+  },
+  {
+   "id": "c000u0064",
+   "text": "https://github.com/hendrycks/outlier-exposure ."
+  },
+  {
+   "id": "c000u0065",
+   "text": "2 TRABAJOS RELACIONADOS"
+  },
+  {
+   "id": "c000u0066",
+   "text": "Detección fuera de la distribución con redes profundas. Hendrycks & Gimpel (2017) demuestran"
+  },
+  {
+   "id": "c000u0067",
+   "text": "que un clasificador profundo preentrenado tiene una probabilidad softmax máxima más baja en ejemplos anómalos"
+  },
+  {
+   "id": "c000u0068",
+   "text": "que en ejemplos dentro de la distribución, por lo que un clasificador puede servir convenientemente como un detector fuera de"
+  },
+  {
+   "id": "c000u0069",
+   "text": "la distribución consistentemente útil. Basándose en este trabajo, DeVries & Taylor (2018) añaden una rama auxiliar"
+  },
+  {
+   "id": "c000u0070",
+   "text": "a un clasificador preentrenado y derivan una nueva puntuación OOD de esta rama. Liang et al. (2018) presentan"
+  },
+  {
+   "id": "c000u0071",
+   "text": "un método que puede mejorar el rendimiento de los detectores OOD que utilizan una distribución softmax. En"
+  },
+  {
+   "id": "c000u0072",
+   "text": "particular, hacen que la probabilidad softmax máxima sea más discriminativa entre anomalías y"
+  },
+  {
+   "id": "c000u0073",
+   "text": "ejemplos dentro de la distribución mediante el preprocesamiento de los datos de entrada con perturbaciones adversarias (Goodfellow"
+  },
+  {
+   "id": "c000u0074",
+   "text": "et al., 2015). A diferencia de nuestro trabajo, sus parámetros se adaptan a cada fuente de anomalías."
+  },
+  {
+   "id": "c000u0075",
+   "text": "Lee et al. (2018) entrenan un clasificador simultáneamente con una GAN (Radford et al., 2016; Goodfellow et al.,"
+  },
+  {
+   "id": "c000u0076",
+   "text": "2014), y el clasificador se entrena para tener una menor confianza en las muestras de la GAN. Para cada distribución"
+  },
+  {
+   "id": "c000u0077",
+   "text": "de prueba de anomalías, ajustan el clasificador y la GAN utilizando muestras de esa distribución externa,"
+  },
+  {
+   "id": "c000u0078",
+   "text": "como se discute en el Apéndice B de su trabajo. A diferencia de Liang et al. (2018); Lee et al. (2018), en este trabajo"
+  },
+  {
+   "id": "c000u0079",
+   "text": "entrenamos nuestro método sin ajustar parámetros para adaptarlos a tipos específicos de distribuciones de prueba de anomalías, por lo que"
+  },
+  {
+   "id": "c000u0080",
+   "text": "nuestros resultados no son directamente comparables con los suyos. Muchos otros trabajos (de Vries et al., 2016;"
+  },
+  {
+   "id": "c000u0081",
+   "text": "Subramanya et al., 2017; Malinin & Gales, 2018; Bevandic et al., 2018) también alientan al modelo"
+  },
+  {
+   "id": "c000u0082",
+   "text": "a tener una menor confianza en ejemplos anómalos. Recientemente, Liu et al. (2018) proporcionan garantías teóricas"
+  },
+  {
+   "id": "c000u0083",
+   "text": "para detectar ejemplos fuera de la distribución bajo el supuesto de que un detector de anomalías"
+  },
+  {
+   "id": "c000u0084",
+   "text": "suficientemente potente está disponible."
+  },
+  {
+   "id": "c000u0085",
+   "text": "Utilización de conjuntos de datos auxiliares. La Exposición a Valores Atípicos utiliza un conjunto de datos auxiliar totalmente disjunto de"
+  },
+  {
+   "id": "c000u0086",
+   "text": "los datos en tiempo de prueba para enseñar a la red mejores representaciones para la detección de anomalías. Goodfellow"
+  },
+  {
+   "id": "c000u0087",
+   "text": "et al. (2015) entrenan con ejemplos adversarios para aumentar la robustez. Salakhutdinov et al. (2011)"
+  },
+  {
+   "id": "c000u0088",
+   "text": "preentrenan modelos profundos no supervisados en una base de datos de imágenes web para obtener características más fuertes. Radford"
+  },
+  {
+   "id": "c000u0089",
+   "text": "et al. (2017) entrenan una red no supervisada en un corpus de reseñas de Amazon durante un mes para"
+  },
+  {
+   "id": "c000u0090",
+   "text": "obtener representaciones de sentimiento de calidad. Zeiler & Fergus (2014) encuentran que preentrenar una red"
+  },
+  {
+   "id": "c000u0091",
+   "text": "en la gran base de datos ImageNet (Russakovsky et al., 2015) dota a la red de representaciones"
+  },
+  {
+   "id": "c000u0092",
+   "text": "generales que son útiles en muchas aplicaciones de ajuste fino. Chen & Gupta (2015); Mahajan"
+  },
+  {
+   "id": "c000u0093",
+   "text": "et al. (2018) muestran que las representaciones aprendidas de imágenes extraídas de la fuente casi ilimitada"
+  },
+  {
+   "id": "c000u0094",
+   "text": "de motores de búsqueda y sitios web para compartir fotos mejoran el rendimiento de la detección de objetos."
+  },
+  {
+   "id": "c000u0095",
+   "text": "3 EXPOSICIÓN A VALORES ATÍPICOS"
+  },
+  {
+   "id": "c000u0096",
+   "text": "Consideramos la tarea de decidir si una muestra proviene o no de una distribución aprendida llamada Din."
+  },
+  {
+   "id": "c000u0097",
+   "text": "Las muestras de Din se denominan \"dentro de la distribución\", y de lo contrario se dice que están \"fuera de la distribución\""
+  },
+  {
+   "id": "c000u0098",
+   "text": "(OOD) o son muestras de Dout. En aplicaciones reales, puede ser difícil conocer la distribución"
+  },
+  {
+   "id": "c000u0099",
+   "text": "de los valores atípicos que uno encontrará de antemano. Por lo tanto, consideramos el entorno realista donde Dout es"
+  },
+  {
+   "id": "c000u0100",
+   "text": "desconocido. Dado un detector OOD parametrizado y un conjunto de datos de Exposición a Valores Atípicos (OE) DOE"
+  },
+  {
+   "id": "c000u0101",
+   "text": "out, disjunto"
+  },
+  {
+   "id": "c000u0102",
+   "text": "de Dtest"
+  }
+ ]
+}

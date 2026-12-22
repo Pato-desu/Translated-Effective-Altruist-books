@@ -1,0 +1,1295 @@
+Las muchas caras de la robustez: Un análisis crítico de
+la generalización fuera de la distribución
+Dan Hendrycks1Steven Basart2* Norman Mu1* Saurav Kadavath1Frank Wang3
+Evan Dorundo3Rahul Desai1Tyler Zhu1Samyak Parajuli1Mike Guo1
+Dawn Song1Jacob Steinhardt1Justin Gilmer3
+Resumen
+Presentamos cuatro nuevos conjuntos de datos de cambios
+de distribución del mundo real que consisten en cambios en el estilo de imagen, la falta de nitidez
+de la imagen, la ubicación geográfica, la operación de la cámara y más.
+Con nuestros nuevos conjuntos de datos, evaluamos los métodos propuestos anteriormente
+para mejorar la robustez fuera de la distribución y
+los ponemos a prueba. Encontramos que el uso de modelos más grandes y
+aumentos de datos artificiales puede mejorar la robustez ante los cambios de distribución
+del mundo real, contrariamente a lo que se afirma en trabajos anteriores.
+Encontramos que las mejoras en los puntos de referencia de robustez artificial
+pueden transferirse a los cambios de distribución del mundo real, contrariamente a
+lo afirmado en trabajos anteriores. Motivados por nuestra observación de que los aumentos
+de datos pueden ayudar con los cambios de distribución del mundo real,
+también presentamos un nuevo método de aumento de datos que
+avanza el estado del arte y supera a los modelos preentrenados
+con 1000más datos etiquetados. En general, encontramos que
+algunos métodos ayudan consistentemente con los cambios de distribución en la textura
+y las estadísticas de imagen locales, pero estos métodos no ayudan
+con otros cambios de distribución como los cambios geográficos.
+Nuestros resultados muestran que la investigación futura debe estudiar múltiples
+cambios de distribución simultáneamente, ya que demostramos que
+ningún método evaluado mejora consistentemente la robustez.
+1. Introducción
+Si bien la comunidad investigadora debe crear modelos robustos
+que se generalicen a nuevos escenarios, la literatura sobre robustez
+[7,12] carece de consenso sobre los puntos de referencia de evaluación y
+contiene muchas hipótesis discordantes. Hendrycks et al., 2020 [ 17]
+encuentran que muchos modelos de lenguaje recientes ya son robustos ante
+muchas formas de cambio de distribución, mientras que otros [ 42,13] encuentran
+que los modelos de visión son en gran medida frágiles y argumentan que el aumento de datos
+ofrece una solución. En contraste, otros investigadores
+[34] proporcionan resultados que sugieren que el uso del preentrenamiento y
+la mejora de la precisión del conjunto de prueba en la distribución mejora la robustez natural,
+mientras que otros métodos no lo hacen.
+*Contribución igualitaria. 1UC Berkeley, 2UChicago, 3Google. El código está
+disponible en https://github.com/hendrycks/imagenet-r . Trabajos anteriores también han ofrecido varias interpretaciones de
+resultados empíricos, como la hipótesis del sesgo de textura que
+afirma que las redes convolucionales están sesgadas hacia la textura, perjudicando
+la robustez [ 13]. Además, algunos autores postulan una distinción
+fundamental entre la robustez en puntos de referencia sintéticos frente a
+cambios de distribución del mundo real, lo que arroja dudas sobre la
+generalidad de las conclusiones extraídas de experimentos realizados
+en puntos de referencia sintéticos [34].
+Ha sido difícil arbitrar estas hipótesis porque
+los conjuntos de datos de robustez existentes varían múltiples factores (p. ej., tiempo,
+cámara, ubicación, etc.) simultáneamente de maneras no especificadas
+[30,19]. Los conjuntos de datos existentes también carecen de la diversidad necesaria para que sea
+difícil extrapolar qué métodos mejorarán la robustez
+de manera más amplia. Para abordar estos problemas y probar los métodos
+descritos anteriormente, presentamos cuatro nuevos conjuntos de datos de robustez
+y un nuevo método de aumento de datos.
+Primero presentamos ImageNet-Renditions (ImageNet-R),
+un conjunto de prueba de 30 000 imágenes que contiene varias interpretaciones (p. ej.,
+pinturas, bordados, etc.) de las clases de objetos de ImageNet.
+Estas interpretaciones ocurren naturalmente, con texturas y
+estadísticas de imagen locales distintas a las de las imágenes de ImageNet, lo que
+nos permite comparar con las ganancias en puntos de referencia de robustez
+sintéticos.
+A continuación, investigamos el efecto de los cambios en el proceso
+de captura de imágenes con StreetView StoreFronts (SVSF) y
+DeepFashion Remixed (DFR). SVSF contiene imágenes de escaparates
+de negocios recopiladas de Google StreetView, junto con
+metadatos que nos permiten variar la ubicación, el año e incluso el
+tipo de cámara. DFR aprovecha los metadatos de DeepFashion2
+[ 11] para cambiar sistemáticamente la oclusión, la orientación,
+el acercamiento y la escala de los objetos en el momento de la prueba. Tanto SVSF como DFR
+proporcionan controles de cambio de distribución y no alteran la textura,
+lo que elimina posibles variables de confusión que afectaban a los
+puntos de referencia anteriores.
+Además, recopilamos imágenes borrosas reales (Real Blurry Images), que consisten
+en 1 000 imágenes naturales borrosas de un subconjunto de 100 clases
+de las clases de ImageNet. Este punto de referencia sirve como
+análogo en el mundo real para las corrupciones de falta de nitidez sintéticas del
+punto de referencia ImageNet-C [15]. Con él encontramos que las corrupciones sintéticas
+se correlacionan con las corrupciones que aparecen en la naturaleza,
+1arXiv:2006.16241v3 [cs.CV] 24 de julio de 2021
+Figura 1: Imágenes de tres de nuestros cuatro nuevos conjuntos de datos: ImageNet-Renditions (ImageNet-R), DeepFashion Remixed (DFR)
+y StreetView StoreFronts (SVSF). Las imágenes de SVSF se recrean a partir del Google StreetView público. Nuestros conjuntos de datos evalúan
+la robustez ante varios cambios de distribución naturales que incluyen el estilo de interpretación, el punto de vista de la cámara y la geografía.
+lo que contradice las especulaciones de trabajos anteriores [34].
+Finalmente, contribuimos con DeepAugment para aumentar la robustez
+frente a algunos nuevos tipos de cambio de distribución. Esta técnica de aumento
+utiliza redes neuronales de imagen a imagen para el aumento de datos.
+DeepAugment mejora la robustez en nuestro
+nuevo punto de referencia ImageNet-R y también se puede
+combinar con otros métodos de aumento para superar a un
+modelo preentrenado con 1000más datos etiquetados.
+Utilizamos estos nuevos conjuntos de datos para probar cuatro clases generales
+de métodos para mejorar la robustez:
+• Modelos más grandes: aumentar el tamaño del modelo mejora la robustez
+frente al cambio de distribución [15, 40].
+• Autoatención: agregar capas de autoatención a los modelos
+mejora la robustez [19].
+• Aumento de datos diverso: la robustez puede aumentar
+mediante el aumento de datos [42].
+• Preentrenamiento: preentrenar en conjuntos de datos más grandes y diversos
+mejora la robustez [29, 16].
+Después de examinar nuestros resultados en estos cuatro nuevos conjuntos de datos así
+como en puntos de referencia anteriores, podemos descartar varias hipótesis previas
+a la vez que fortalecemos el respaldo a otras. Como un
+ejemplo, encontramos que las intervenciones de robustez con aumento de datos sintéticos
+mejoran la precisión en ImageNet-R y
+en los cambios de distribución de falta de nitidez de imágenes del mundo real, lo que da
+credibilidad al uso de puntos de referencia de robustez sintéticos y también
+refuerza la hipótesis del sesgo de textura. En la conclusión,
+resumimos los diversos hilos de evidencia a favor y en contra de
+cada hipótesis. A través de nuestros numerosos experimentos, no
+encontramos un método general que mejore consistentemente la robustez,
+y algunas hipótesis requieren cualificaciones adicionales.
+Si bien a menudo se habla de la robustez y se mide como una sola
+propiedad escalar como la precisión, nuestras investigaciones muestran que
+la robustez no es tan simple. Nuestros resultados muestran que la futura
+investigación sobre robustez requiere una evaluación más exhaustiva utilizando más conjuntos de datos de robustez.
+2. Trabajo relacionado
+Puntos de referencia de robustez. Trabajos recientes [ 15,30,17]
+han comenzado a caracterizar el rendimiento de los modelos en datos
+fuera de la distribución (OOD) con varios nuevos conjuntos de prueba, con
+hallazgos discordantes. Por ejemplo, trabajos anteriores [ 17] demuestran
+que los modelos modernos de procesamiento del lenguaje natural son moderadamente robustos
+a numerosos cambios de distribución naturales, y
+que la precisión IID no es un predictor directo de la precisión OOD
+para tareas de lenguaje natural. Para el reconocimiento de imágenes,
+otro trabajo [ 15] analiza los modelos de imagen y muestra que
+son sensibles a varias corrupciones de imagen simuladas (p. ej.,
+ruido, falta de nitidez, clima, compresión JPEG, etc.) de su
+punto de referencia ImageNet-C.
+Recht et al., 2019 [ 30] reproducen el conjunto de validación de ImageNet
+[ 32] para usarlo como punto de referencia de cambios de distribución naturales
+en visión por computadora. Sus evaluaciones muestran
+una caída del 11-14% en la precisión desde ImageNet hasta el nuevo conjunto
+de validación, llamado ImageNetV2, en una amplia gama de arquitecturas.
+[ 34] utilizan ImageNetV2 para medir la robustez natural
+y concluyen que métodos como el aumento de datos
+no mejoran significativamente la robustez. Recientemente, [ 8] identifican
+sesgos estadísticos en la construcción de ImageNetV2, y
+estiman que la reponderación de ImageNetV2 para corregir estos
+sesgos da como resultado una caída menos sustancial del 3.6%.
+Aumento de datos. Trabajos recientes [ 13,42,18] demuestran
+demostrar que el aumento de datos puede mejorar la robustez en
+ImageNet-C. El espacio de aumentos que ayudan a la robustez
+incluye varios tipos de ruido [26,31,25], transformaciones de
+imágenes altamente antinaturales [13,43,44] o composiciones
+de transformaciones de imagen simples como las operaciones
+de la Python Imaging Library [4,18]. Algunos de estos aumentos pueden
+Pintura
+ Escultura
+ Bordado
+Origami
+ Dibujo animado
+ Juguete Figura 2: ImageNet-Renditions (ImageNet-R) contiene 30.000 imágenes de objetos de ImageNet con diferentes texturas y estilos.
+Esta figura muestra solo una parte de los numerosos estilos de representación de ImageNet-R. Los estilos de representación (p. ej., "Juguete") son para mayor claridad
+y no son las clases de ImageNet-R; las clases de ImageNet-R son un subconjunto de 200 clases de ImageNet.
+mejorar la precisión en ejemplos dentro de la distribución, así como en
+ejemplos fuera de la distribución (OOD).
+3. Nuevos conjuntos de datos
+Para evaluar los cuatro métodos de robustez, introducimos
+cuatro nuevos puntos de referencia que capturan nuevos tipos de
+cambios de distribución que ocurren naturalmente. ImageNet-Renditions
+(ImageNet-R) y Real Blurry Images son conjuntos de prueba recién
+recopilados destinados a clasificadores de ImageNet, mientras que
+StreetView StoreFronts (SVSF) y DeepFashion Remixed
+(DFR) contienen cada uno sus propios conjuntos de entrenamiento y múltiples conjuntos de
+prueba. SVSF y DFR dividen los datos en conjuntos de entrenamiento y prueba
+basándose en varios atributos de imagen almacenados en los metadatos. Por
+ejemplo, podemos seleccionar un conjunto de prueba con imágenes producidas por
+una cámara diferente a la cámara del conjunto de entrenamiento. Ahora
+describimos la estructura y la recopilación de cada conjunto de datos.
+3.1. ImageNet-Renditions (ImageNet-R)
+Si bien los clasificadores actuales pueden aprender algunos aspectos de la
+forma de un objeto [28], no obstante, dependen en gran medida de las señales
+texturales naturales [13]. Por el contrario, la visión humana puede procesar
+representaciones visuales abstractas. Por ejemplo, los humanos pueden reconocer
+escenas visuales a partir de dibujos lineales con la misma rapidez y precisión con la que
+pueden hacerlo a partir de fotografías [3]. Incluso algunas especies de primates
+han demostrado la capacidad de reconocer formas a través de
+dibujos lineales [21, 33].
+Para medir la generalización a diversas representaciones visuales abstractas,
+creamos el conjunto de datos ImageNet-Rendition (ImageNet-R).
+ImageNet-R contiene varias representaciones artísticas de
+clases de objetos del conjunto de datos ImageNet original. Tenga en cuenta que el
+conjunto de datos ImageNet original desalentaba tales imágenes, ya que a los
+anotadores se les instruyó recopilar "solo fotos, sin pinturas, sin dibujos, etc." [5]. Nosotros hacemos lo contrario.
+Recopilación de datos. ImageNet-R contiene 30.000 representaciones de imágenes
+para 200 clases de ImageNet. Elegimos un subconjunto de las
+clases de ImageNet-1K, siguiendo [19], por varias razones.
+Un puñado de clases de ImageNet ya tiene muchas representaciones,
+como "triceratops". También elegimos un subconjunto para que las
+clasificaciones erróneas del modelo sean evidentes y para reducir el ruido en las etiquetas.
+El subconjunto de 200 clases también se eligió en función de la
+prevalencia de las representaciones, ya que las representaciones de "fresa" eran más fáciles de obtener
+que las de "radiador". Si utilizáramos las 1.000 clases de ImageNet,
+los anotadores tendrían dificultades para distinguir
+entre representaciones de terrier de Norwich y representaciones de terrier de Norfolk,
+lo cual es difícil. Recopilamos imágenes principalmente de
+Flickr y utilizamos consultas como "arte", "dibujo animado", "grafiti",
+"bordado", "gráficos", "origami", "pintura", "patrón",
+"objeto de plástico", "objeto de peluche", "escultura", "dibujo lineal",
+"tatuaje", "juguete", "videojuego", etcétera. Las imágenes son filtradas
+por anotadores de Amazon MTurk utilizando una interfaz de
+recopilación modificada de ImageNetV2 [30]. Por ejemplo, después de extraer
+imágenes de Flickr con la consulta "dibujo animado de faro",
+hacemos que los anotadores de MTurk seleccionen representaciones de faros que sean verdaderos positivos.
+Finalmente, como segunda ronda de control de calidad, estudiantes de posgrado
+filtran manualmente las imágenes resultantes y se aseguran de que
+las imágenes individuales tengan etiquetas correctas y no contengan múltiples
+etiquetas. Los ejemplos se representan en la Figura 2. ImageNet-R
+también incluye los dibujos lineales de [37], excluyendo
+imágenes duplicadas reflejadas horizontalmente, imágenes completamente negras y
+imágenes de la clase "barco pirata" recopilada incorrectamente.
+3.2. StreetView StoreFronts (SVSF)
+Las aplicaciones de visión artificial a menudo dependen de datos de
+tuberías complejas que abarcan diferentes hardware, tiempos y
+Figura 3: Ejemplos de imágenes de Real Blurry Images. Este conjunto de datos nos permite probar si el rendimiento del modelo en
+las corrupciones de desenfoque sintético de ImageNet-C sigue el rendimiento en corrupciones de desenfoque del mundo real.
+geografías. Las variaciones ambientales en esta tubería pueden
+resultar en una degradación inesperada del rendimiento, como las
+degradaciones experimentadas por los proveedores de atención médica en Tailandia
+que implementan clasificadores de retinopatía diabética ajustados en laboratorio
+en el campo [2]. Para estudiar los efectos de los cambios en
+el proceso de captura de imágenes, recopilamos el conjunto de datos StreetView Store-
+Fronts (SVSF), un nuevo conjunto de datos de clasificación de imágenes
+muestreado a partir de imágenes de Google StreetView [1] centrándose en
+tres fuentes de cambio de distribución: país, año y cámara.
+Recopilación de datos. SVSF consiste en imágenes recortadas de
+fachadas de negocios extraídas de imágenes de StreetView por un
+modelo de detección de objetos. A cada imagen de fachada de negocio se le asigna
+la etiqueta de clase del listado de negocios de Google Maps asociado
+a través de una combinación de modelos de aprendizaje automático y
+anotadores humanos. Combinamos varios tipos de negocios visualmente similares
+(p. ej., farmacias y droguerías) para un total de 20
+clases, enumeradas en los Materiales Suplementarios.
+Al dividir los datos según los tres atributos de metadatos de
+país, año y cámara, creamos un conjunto de entrenamiento y cinco
+conjuntos de prueba. Muestreamos un conjunto de entrenamiento y un conjunto de prueba dentro de la distribución
+(200K y 10K imágenes, respectivamente) a partir de imágenes tomadas
+en EE. UU./México/Canadá durante 2019 utilizando un sistema de cámara "nuevo"
+sistema. Luego muestreamos cuatro conjuntos de prueba OOD (10K imágenes
+cada uno) que alteran un atributo a la vez mientras mantienen los
+otros dos atributos consistentes con la distribución de entrenamiento.
+Nuestros conjuntos de prueba son año: 2017, 2018; país: Francia; y
+cámara: "antigua".
+3.3. DeepFashion Remixed
+Los cambios en la operación diaria de la cámara pueden causar cambios
+en atributos como el tamaño del objeto, la oclusión del objeto, el punto de vista de la
+cámara y el zoom de la cámara. Para medir esto, reutilizamos
+DeepFashion2 [11] para crear el conjunto de datos DeepFashion Remixed
+(DFR). Designamos un conjunto de entrenamiento con 48K imágenes
+y creamos ocho conjuntos de prueba fuera de la distribución para medir el
+rendimiento bajo cambios en el tamaño del objeto, la oclusión del objeto, el punto de vista de la
+cámara y el zoom de la cámara. DeepFashion Remixed es una tarea de clasificación multietiqueta ya que las imágenes pueden contener
+más de un artículo de ropa por imagen.
+Recopilación de datos. Similar a SVSF, fijamos un valor para
+cada uno de los cuatro atributos de metadatos en la distribución de entrenamiento.
+Específicamente, el conjunto de entrenamiento de DFR contiene imágenes con
+escala media, oclusión media, punto de vista lateral/trasero y
+sin zoom. Después de muestrear un conjunto de prueba IID, construimos
+ocho distribuciones de prueba OOD alterando un atributo a la
+vez, obteniendo conjuntos de prueba con oclusión mínima y pesada;
+escala pequeña y grande; puntos de vista frontales y no usados; y
+zoom medio y grande. Consulte los Materiales Suplementarios
+para obtener detalles sobre los tamaños de los conjuntos de prueba.
+3.4. Real Blurry Images
+Recopilamos un pequeño conjunto de datos de 1.000 imágenes borrosas del mundo real
+para capturar corrupciones del mundo real y validar puntos de referencia de
+corrupción de imágenes sintéticas como ImageNet-C. Recopilamos
+el conjunto de datos "Real Blurry Images" de Flickr y consultamos
+nombres de clases de objetos de ImageNet concatenados con la palabra
+"borroso". Los ejemplos están en la Figura 3. Cada imagen pertenece a
+una de las 100 clases de ImageNet.
+4. DeepAugment
+Para explorar más a fondo los efectos del aumento de datos,
+introducimos una nueva técnica de aumento de datos. Mientras que
+la mayoría de las técnicas de aumento de datos anteriores utilizan primitivas de
+aumento simples aplicadas a la imagen sin procesar, nosotros
+introducimos DeepAugment, que distorsiona las imágenes al perturbar
+las representaciones internas de las redes profundas.
+DeepAugment funciona pasando una imagen limpia a través de
+una red de imagen a imagen e introduciendo varias perturbaciones
+durante el paso hacia adelante. Estas perturbaciones son
+muestreadas aleatoriamente de un conjunto de funciones diseñadas manualmente
+y aplicadas a los pesos de la red y a la alimentación-
+señal de avance en capas aleatorias. Por ejemplo, nuestro conjunto de
+perturbaciones incluye poner a cero, negar, convolucionar, tras-
+poner, aplicar funciones de activación y más. Esta configuración
+Figura 4: Los ejemplos de DeepAugment preservan la semántica, dependen de los datos y son mucho más diversos visualmente que, por ejemplo, las rotaciones.
+genera imágenes semánticamente consistentes con distorsiones
+únicas y diversas, como se muestra en la Figura 4. Aunque nuestro conjunto
+de perturbaciones está diseñado con operaciones aleatorias,
+demostramos que DeepAugment sigue superando a otros métodos
+en puntos de referencia como ImageNet-C e ImageNet-R. Propor-
+cionamos el pseudocódigo en los materiales complementarios.
+Para nuestros experimentos, utilizamos específicamente las arquitecturas
+CAE [ 35] y EDSR [ 24] como base para DeepAugment.
+CAE es una arquitectura de autoencoder y EDSR es una arquitectura
+de superresolución. Estas dos arquitecturas demuestran que el
+enfoque DeepAugment funciona con diferentes arquitecturas.
+Cada imagen limpia del conjunto de datos original se pasa a través
+de la red y, por lo tanto, se distorsiona estocásticamente, lo que
+da como resultado dos versiones distorsionadas del conjunto de datos limpio (una para
+CAE y otra para EDSR). Luego entrenamos con los datos aumentados
+y limpios simultáneamente y llamamos a este enfoque Deep-
+Augment. Las arquitecturas EDSR y CAE son arbitrarias.
+Demostramos que el enfoque DeepAugment también funciona para
+arquitecturas no entrenadas y muestreadas aleatoriamente en los
+materiales complementarios.
+5. Experimentos
+5.1. Configuración
+En esta sección describimos brevemente los modelos evaluados,
+técnicas de preentrenamiento, mecanismos de autoatención, métodos de aumento de datos y señalamos varios detalles de implementación.
+Arquitecturas y tamaños de los modelos. La mayoría de los experimentos se
+evalúan en un modelo estándar ResNet-50 [ 14]. Las evaluaciones
+del tamaño del modelo utilizan ResNets o ResNeXts [41] de diversos tamaños.
+Preentrenamiento. Para el preentrenamiento utilizamos ImageNet-21K, que
+contiene aproximadamente 21.000 clases y aproximadamente 14
+millones de imágenes de entrenamiento etiquetadas, o alrededor de 10más datos de
+entrenamiento etiquetados que ImageNet-1K. También ajustamos un modelo
+ImageNet-21K [ 22]. También utilizamos un gran modelo preentrenado ResNeXt-
+101 [ 27]. Este fue preentrenado con aproximadamente 1
+mil millones de imágenes de Instagram con etiquetas de hashtag y ajustado
+en ImageNet-1K. Esta estrategia de preentrenamiento de aprendizaje débilmente supervisado (WSL)
+utiliza aproximadamente 1000más datos etiquetados.
+datos.
+Autoatención. Al estudiar la autoatención, empleamos
+módulos CBAM [ 39] y SE [ 20], dos formas de auto-
+atención que ayudan a los modelos a aprender dependencias
+espacialmente distantes.
+Aumento de datos. Utilizamos transferencia de estilo, AugMix y
+DeepAugment para evaluar los beneficios del aumento de datos,
+y contrastamos su rendimiento con aumentos de ruido más simples
+como el ruido de moteado (Speckle Noise) y el ruido adversarial.
+La transferencia de estilo [ 13] utiliza una red de transferencia de estilo para aplicar
+estilos artísticos a las imágenes de entrenamiento. Utilizamos AugMix [18], que
+compone aleatoriamente operaciones de aumento simples (p. ej.,
+traslación, posterización, solarización). DeepAugment, introducido
+ImageNet-200 (%) ImageNet-R (%) Brecha
+ResNet-50 7.9 63.9 56.0
++ Preentrenamiento ImageNet-21K (10datos etiquetados) 7.0 62.8 55.8
++ CBAM ( Autoatención ) 7.0 63.2 56.2
++`1Entrenamiento adversarial 25.1 68.6 43.5
++ Ruido de moteado 8.1 62.1 54.0
++ Aumento por transferencia de estilo 8.9 58.5 49.6
++ AugMix 7.1 58.9 51.8
++ DeepAugment 7.5 57.8 50.3
++ DeepAugment + AugMix 8.0 53.2 45.2
+ResNet-152 ( Modelos más grandes ) 6.8 58.7 51.9
+Tabla 1: Tasas de error top-1 de ImageNet-200 e ImageNet-R. ImageNet-200 utiliza las mismas 200 clases que ImageNet-R. DeepAug-
+ment+AugMix mejora la línea base en más de 10 puntos porcentuales. Tomamos el preentrenamiento de ImageNet-21K y CBAM como
+representantes del preentrenamiento y la autoatención, respectivamente. La transferencia de estilo, AugMix y DeepAugment son todas instancias de
+aumento de datos más complejo, en contraste con aumentos basados en ruido más simples como el `1ruido adversarial y el ruido de
+moteado. Si bien queda mucho margen de mejora, los resultados indican que el progreso en ImageNet-R es manejable.
+anterior, distorsiona los pesos y los pases de avance de los modelos de imagen-
+a-imagen para generar aumentos de imagen. El aumento de datos con ruido de
+moteado multiplica cada píxel por (1 +x)
+con x muestreado de una distribución normal [ 31,15]. También
+consideramos el entrenamiento adversarial como una forma de aumento de datos
+adaptativo y utilizamos el modelo de [ 38] entrenado contra
+`1perturbaciones de tamaño "= 4=255.
+5.2. Resultados
+Ahora realizamos experimentos en ImageNet-R, StreetView
+StoreFronts, DeepFashion Remixed y Real Blurry Images.
+También evaluamos en ImageNet-C y comparamos y contrastamos
+esto con cambios de distribución reales.
+ImageNet-R. La Tabla 1 muestra el rendimiento en ImageNet-R
+así como en ImageNet-200 (los datos originales de ImageNet
+restringidos a las 200 clases de ImageNet-R). Esto tiene varias
+implicaciones con respecto a las cuatro hipótesis específicas del método.
+El preentrenamiento con ImageNet-21K (aproximadamente 10
+datos etiquetados) apenas ayuda. Los materiales complementarios
+muestran que el preentrenamiento WSL puede ayudar, pero Instagram tiene rendi-
+ciones, mientras que ImageNet las excluye; por lo tanto, concluimos que
+el preentrenamiento comparable fue ineficaz. Observe que la autoatención
+aumenta la brecha IID/OOD. En comparación con técnicas de aumento de datos
+más simples como el ruido de moteado, las técnicas de aumento de datos de
+transferencia de estilo, AugMix y Deep-
+Augment mejoran la generalización. Tenga en cuenta que AugMix y Deep-
+Augment mejoran el rendimiento dentro de la distribución, mientras que la transferencia de
+estilo lo perjudica. Además, nuestra nueva técnica DeepAugment es
+el mejor método independiente con una tasa de error del 57,8%. Por último,
+los modelos más grandes reducen la brecha IID/OOD.
+En cuanto a la hipótesis previa en la literatura sobre la robustez del modelo,
+encontramos que sesgar las redes lejos de las texturas naturales
+mediante un aumento de datos diverso mejoró el rendimiento. La brecha de generalización IID/OOD varía mucho
+según el método, lo que demuestra que es posible superar significativamente
+la línea de tendencia de los modelos optimizados únicamente para el
+entorno IID. Finalmente, como ImageNet-R contiene ejemplos del mundo real,
+y dado que el aumento de datos ayuda en ImageNet-R,
+ahora tenemos pruebas claras contra la hipótesis de que las intervenciones de
+robustez no pueden ayudar con los cambios de distribución naturales
+[34].
+StreetView StoreFronts. En la Tabla 2, evaluamos los métodos de aumento de
+datos en SVSF y encontramos que todos los métodos probados
+tienen un rendimiento mayormente similar y que
+ningún método ayuda mucho con el cambio de país, donde las tasas de error
+se duplican aproximadamente en todos los ámbitos. Aquí la evaluación está lim-
+itada a los aumentos debido a una ventana de retención de 30 días para
+cada instanciación del conjunto de datos. Las imágenes capturadas en Francia
+contienen estilos arquitectónicos y diseños de escaparates notablemente diferentes
+a los capturados en EE. UU./México/Canadá;
+mientras tanto, no podemos encontrar indicadores conspicuos y consis-
+tentes de la cámara y el año. Esto puede explicar
+la relativa insensibilidad de los métodos evaluados a los cambios de
+cámara y año. En general, el aumento de datos aquí muestra
+un beneficio limitado, lo que sugiere que el aumento de datos pri-
+mordialmente ayuda a combatir el sesgo de textura como en ImageNet-R, o que
+los aumentos existentes no son lo suficientemente diversos para capturar
+cambios semánticos de alto nivel como la arquitectura de los edificios.
+DeepFashion Remixed. La Tabla 3 muestra nuestros hallazgos experimentales
+en DFR, en los que todos los métodos evaluados tienen una
+mAP OOD promedio cercana a la línea base. De hecho, la mayoría de los
+aumentos de mAP OOD siguen los aumentos de mAP IID. En general,
+los cambios de tamaño y oclusión de DFR son los que más perjudican el rendimiento.
+También evaluamos con el aumento de borrado aleatorio (Random Erasure), que
+elimina rectángulos dentro de la imagen, para simular la oclusión
+[46]. El borrado aleatorio mejoró el rendimiento de la oclusión,
+pero la transferencia de estilo ayudó aún más. Nada sustancialmente
+Hardware Año Ubicación
+Red IID Antiguo 2017 2018 Francia
+ResNet-50 27.2 28.6 27.7 28.3 56.7
++ Ruido de moteado 28.5 29.5 29.2 29.5 57.4
++ Transferencia de estilo 29.9 31.3 30.2 31.2 59.3
++ DeepAugment 30.5 31.2 30.2 31.3 59.1
++ AugMix 26.6 28.0 26.5 27.7 55.4
+Tabla 2: Tasas de error de clasificación de SVSF. Las redes son robustas a algunos cambios de distribución naturales pero son sustancialmente más
+sensibles que al cambio geográfico. Aquí el aumento de datos apenas ayuda.
+Tamaño Oclusión Punto de vista Zoom
+Red IID OOD Pequeño Grande Ligero/Ninguno Pesado Sin desgaste Lado/Atrás Mediano Grande
+ResNet-50 77.6 55.1 39.4 73.0 51.5 41.2 50.5 63.2 48.7 73.3
++ Preentrenamiento ImageNet-21K 80.8 58.3 40.0 73.6 55.2 43.0 63.0 67.3 50.5 73.9
++ SE (autoatención) 77.4 55.3 38.9 72.7 52.1 40.9 52.9 64.2 47.8 72.8
++ Borrado aleatorio 78.9 56.4 39.9 75.0 52.5 42.6 53.4 66.0 48.8 73.4
++ Ruido de moteado 78.9 55.8 38.4 74.0 52.6 40.8 55.7 63.8 47.8 73.6
++ Transferencia de estilo 80.2 57.1 37.6 76.5 54.6 43.2 58.4 65.1 49.2 72.5
++ DeepAugment 79.7 56.3 38.3 74.5 52.6 42.8 54.6 65.5 49.5 72.7
++ AugMix 80.4 57.3 39.4 74.8 55.3 42.8 57.3 66.6 49.0 73.1
+ResNet-152 (modelos más grandes) 80.0 57.1 40.0 75.6 52.3 42.0 57.7 65.6 48.9 74.4
+Tabla 3: Resultados de DeepFashion Remixed. A diferencia de las tablas anteriores, un valor más alto es mejor, ya que todos los valores son puntuaciones mAP para
+este punto de referencia de clasificación multietiqueta. La columna "OOD" es el promedio de los ocho valores OOD situados más a la derecha de la fila. Todas las
+técnicas hacen poco por cerrar la brecha de generalización IID/OOD.
+mejoró el rendimiento OOD más allá de lo explicado por
+el rendimiento IID, por lo que aquí parecería que, en este entorno,
+solo importa el rendimiento IID. Nuestros resultados sugieren que, si bien
+algunos métodos pueden mejorar la robustez ante ciertas formas de
+cambio de distribución, ningún método aumenta sustancialmente el rendimiento
+en todos los cambios.
+Imágenes reales borrosas e ImageNet-C. Ahora consideramos
+un punto de referencia de robustez anterior para evaluar los cuatro métodos
+principales. Utilizamos el conjunto de datos ImageNet-C [15], que aplica
+15 corrupciones de imagen comunes (p. ej., ruido gaussiano, desenfoque
+de enfoque, niebla simulada, compresión JPEG, etc.) en 5
+niveles de gravedad a las imágenes de validación de ImageNet-1K. Encontramos que
+DeepAugment mejora la robustez en ImageNet-C. La figura
+5 muestra que cuando los modelos se entrenan tanto con AugMix
+como con DeepAugment, establecen un nuevo estado del arte, rompiendo
+la línea de tendencia y superando la robustez ante la corrupción
+proporcionada por el entrenamiento con 1000más datos de entrenamiento etiquetados.
+Tenga en cuenta que las aumentaciones de AugMix y DeepAugment
+son disjuntas de las corrupciones de ImageNet-C. Los resultados completos se
+muestran en los materiales complementarios. La precisión IID por sí sola es
+claramente incapaz de captar la historia completa de la robustez del modelo.
+En cambio, los modelos más grandes, la autoatención, el aumento de datos
+y el preentrenamiento mejoran la robustez mucho más allá del grado
+predicho por su influencia en la precisión IID.
+Un trabajo reciente [34] nos recuerda que ImageNet-C utiliza
+diversas corrupciones sintéticas y sugiere que están desacopladas
+de la robustez en el mundo real. La robustez en el mundo real
+requiere generalizar a corrupciones que ocurren naturalmente, como nieve, niebla, desenfoque, ruido de baja iluminación, etcétera, pero es una
+cuestión abierta si las corrupciones simuladas de ImageNet-C
+aproximan de manera significativa las corrupciones del mundo real.
+Evaluamos varios modelos en imágenes reales borrosas y
+encontramos que todas las intervenciones de robustez que ayudan con
+ImageNet-C también ayudan con las imágenes reales borrosas. Por lo tanto,
+ImageNet-C puede rastrear el rendimiento en corrupciones
+del mundo real. Además, DeepAugment+AugMix tiene la tasa de error
+más baja en imágenes reales borrosas, lo que de nuevo contradice la
+dicotomía sintético frente a natural. El resultado es que ImageNet-
+C es un indicador controlado y sistemático de la robustez
+en el mundo real.
+Nuestros resultados, que se amplían en los materiales
+complementarios, muestran que los modelos más grandes, la autoatención, el aumento de datos
+y el preentrenamiento ayudan, al igual que en ImageNet-C.
+Aquí, DeepAugment+AugMix alcanza el estado del arte. Estos
+resultados sugieren que las corrupciones simuladas de ImageNet-C rastrean
+las corrupciones del mundo real. En retrospectiva, esto es de esperar, ya que
+diversos problemas de visión artificial han utilizado corrupciones sintéticas
+como indicadores de las corrupciones del mundo real durante décadas.
+En resumen, ImageNet-C es un punto de referencia diverso y sistemático
+que está correlacionado con mejoras en las corrupciones
+del mundo real.
+6. Conclusión
+En este artículo presentamos cuatro conjuntos de datos del mundo real
+para evaluar la robustez de los modelos de visión artificial:
+ImageNet-Renditions, DeepFashion Remixed, StreetView
+Método ImageNet-C Imágenes reales borrosas ImageNet-R DFR
+Modelos más grandes + + +  
+Autoatención + +    
+Aumento de datos diverso + + +  
+Preentrenamiento + +    
+Tabla 4: Un relato altamente simplificado de cada método cuando se prueba frente a diferentes conjuntos de datos. La evidencia a favor se denota con "+", y
+" " denota una ausencia de evidencia o evidencia en contra.
+68
+70
+72
+74
+76
+78
+80
+82
+Precisión de ImageNet (%)
+30
+40
+50
+60
+70 Precisión de ImageNet-C (%)
+Generalización IID frente a OOD
++1000x datos etiquetados (WSL)
++DeepAugment+AugMix
+ResNet ResNeXt
+Figura 5: Precisión de ImageNet y precisión de ImageNet-C. Los
+avances arquitectónicos previos se traducen lentamente en mejoras
+del rendimiento de ImageNet-C, pero DeepAugment+AugMix en
+una ResNet-50 produce un aumento de precisión de aproximadamente el 19%.
+Esto muestra que la precisión IID y la precisión OOD no están acopladas,
+contrariamente a [34].
+StoreFronts e imágenes reales borrosas. Con nuestros nuevos conjuntos de datos,
+reevaluamos las intervenciones de robustez anteriores y determinamos
+si varias hipótesis de robustez son correctas o
+incorrectas a la luz de nuestros nuevos hallazgos.
+Nuestros resultados principales para diferentes intervenciones de robustez
+son los siguientes. Los modelos más grandes mejoraron la robustez en imágenes
+reales borrosas, ImageNet-C e ImageNet-R, pero no con
+DFR. Si bien la autoatención ayudó notablemente con las imágenes reales borrosas
+e ImageNet-C, no ayudó con ImageNet-R
+y DFR. El aumento de datos diverso fue ineficaz para
+SVSF y DFR, pero mejoró enormemente la precisión en imágenes
+reales borrosas, ImageNet-C e ImageNet-R. El preentrenamiento
+ayudó enormemente con las imágenes reales borrosas e ImageNet-C, pero
+apenas ayudó con DFR e ImageNet-R. No era obvio
+a priori que el aumento de datos sintéticos pudiera mejorar
+la precisión en un cambio de distribución del mundo real como ImageNet-
+R, ni el preentrenamiento había dejado de mejorar el rendimiento
+en investigaciones anteriores [34]. La Tabla 4 muestra que muchos métodos mejoran la robustez en múltiples cambios de distribución. Si bien
+ningún método único ayudó consistentemente en todos los cambios
+de distribución, algunos ayudaron más que otros.
+Nuestro análisis también tiene implicaciones para las tres hipótesis de
+robustez. En apoyo de la hipótesis del sesgo de textura,
+ImageNet-R muestra que las redes estándar no generalizan
+bien a las interpretaciones (que tienen texturas diferentes), pero que
+el aumento de datos diverso (que a menudo distorsiona las texturas)
+puede recuperar la precisión. De manera más general, los modelos más grandes y el aumento
+de datos diverso ayudaron consistentemente en ImageNet-R,
+ImageNet-C e imágenes reales borrosas, lo que sugiere que estas
+dos intervenciones reducen el sesgo de textura. Sin embargo, estos métodos
+ayudaron poco en los cambios geográficos, lo que demuestra que hay
+más en la robustez que solo el sesgo de textura. Con respecto a
+las tendencias más generales a lo largo de los últimos años de progreso
+en el aprendizaje profundo, si bien la precisión IID es un fuerte predictor
+de la precisión OOD, no es decisiva, contrariamente a algunos trabajos
+anteriores [34]. Nuevamente, contrariamente a una hipótesis de un trabajo anterior
+[34], nuestros hallazgos muestran que las ganancias del aumento de datos
+en ImageNet-C se generalizan tanto a ImageNet-R como a
+las imágenes reales borrosas, lo que sirve como una validación rotunda del uso
+de puntos de referencia sintéticos para medir la robustez del modelo.
+La literatura existente presenta varios relatos contradictorios
+sobre la robustez. ¿Qué condujo a este conflicto? Sospechamos
+que esto se debe en gran parte a nociones inconsistentes sobre cómo
+evaluar mejor la robustez y, en particular, al deseo de simplificar
+el problema estableciendo la primacía de un único
+punto de referencia sobre otros. En respuesta, recopilamos varios
+conjuntos de datos adicionales que capturan nuevas dimensiones de
+cambio de distribución y degradaciones en el rendimiento del modelo
+que no se habían estudiado bien antes. Estos nuevos conjuntos de datos demuestran
+la importancia de realizar evaluaciones multifacéticas de
+la robustez, así como la complejidad general del panorama
+de la investigación sobre robustez, donde parece que hasta ahora nada
+ayuda consistentemente en todos los entornos. Por lo tanto, la comunidad
+investigadora puede considerar priorizar el estudio de nuevos métodos de
+robustez, y alentamos a la comunidad investigadora a
+evaluar futuros métodos en múltiples cambios de distribución. Por
+ejemplo, los modelos de ImageNet deberían al menos probarse frente a
+ImageNet-C e ImageNet-R. Al elevar los estándares experimentales
+para la investigación sobre robustez, facilitamos el trabajo futuro
+hacia el desarrollo de sistemas que puedan generalizar de manera robusta en
+entornos críticos para la seguridad.
+Referencias
+[1] Dragomir Anguelov, Carole Dulong, Daniel Filip, Christian
+Frueh, Stéphane Lafon, Richard Lyon, Abhijit Ogale, Luc
+Vincent y Josh Weaver. Google street view: Capturing the
+world at street level. Computer, 43(6):32–38, 2010.
+[2] Emma Beede, Elizabeth Baylor, Fred Hersch, Anna
+Iurchenko, Lauren Wilcox, Paisan Ruamviboonsuk y
+Laura M. Vardoulakis. A human-centered evaluation of a
+deep learning system deployed in clinics for the detection of
+diabetic retinopathy. En Proceedings of the 2020 CHI Confer-
+ence on Human Factors in Computing Systems, páginas 1–12,
+2020.
+[3] Irving Biederman y Ginny Ju. Surface versus edge-based
+determinants of visual recognition. Cognitive psychology,
+20(1):38–64, 1988.
+[4] Ekin Dogus Cubuk, Barret Zoph, Dandelion Mané, Vijay
+Vasudevan y Quoc V. Le. AutoAugment: Learning aug-
+mentation policies from data. CVPR, 2018.
+[5] Jia Deng. Large scale visual recognition. Informe técnico,
+Princeton, 2012.
+[6] Jia Deng, Wei Dong, Richard Socher, Li jia Li, Kai Li y Li
+Fei-Fei. ImageNet: A large-scale hierarchical image database.
+CVPR, 2009.
+[7] Samuel Dodge y Lina Karam. A study and comparison
+of human and deep learning recognition performance under
+visual distortions. En 2017 26th international conference on
+computer communication and networks (ICCCN), páginas 1–7.
+IEEE, 2017.
+[8] Logan Engstrom, Andrew Ilyas, Shibani Santurkar, Dimitris
+Tsipras, Jacob Steinhardt y Aleksander Madry. Identifying
+statistical bias in dataset replication. ICML, 2020.
+[9] Shanghua Gao, Ming-Ming Cheng, Kai Zhao, Xinyu Zhang,
+Ming-Hsuan Yang y Philip H. S. Torr. Res2net: A new
+multi-scale backbone architecture. IEEE transactions on
+pattern analysis and machine intelligence, 2019.
+[10] Shanghua Gao, Ming-Ming Cheng, Kai Zhao, Xin-Yu Zhang,
+Ming-Hsuan Yang y Philip H.S. Torr. Res2net: A new
+multi-scale backbone architecture. IEEE Transactions on
+Pattern Analysis and Machine Intelligence, 2019.
+[11] Yuying Ge, Ruimao Zhang, Xiaogang Wang, Xiaoou Tang
+y Ping Luo. Deepfashion2: A versatile benchmark for
+detection, pose estimation, segmentation and re-identification
+of clothing images. En Proceedings of the IEEE Conference on
+Computer Vision and Pattern Recognition, páginas 5337–5345,
+2019.
+[12] Robert Geirhos, Jörn-Henrik Jacobsen, Claudio Michaelis,
+Richard Zemel, Wieland Brendel, Matthias Bethge y Fe-
+lix A. Wichmann. Shortcut learning in deep neural networks.
+arXiv preprint arXiv:2004.07780, 2020.
+[13] Robert Geirhos, Patricia Rubisch, Claudio Michaelis,
+Matthias Bethge, Felix A. Wichmann y Wieland Brendel.
+Imagenet-trained CNNs are biased towards texture; increasing
+shape bias improves accuracy and robustness. ICLR, 2019.
+[14] Kaiming He, Xiangyu Zhang, Shaoqing Ren y Jian
+Sun. Deep residual learning for image recognition. corr
+abs/1512.03385 (2015), 2015.[15] Dan Hendrycks y Thomas Dietterich. Benchmarking neural
+network robustness to common corruptions and perturbations.
+ICLR, 2019.
+[16] Dan Hendrycks, Kimin Lee y Mantas Mazeika. Using
+pre-training can improve model robustness and uncertainty.
+En ICML, 2019.
+[17] Dan Hendrycks, Xiaoyuan Liu, Eric Wallace, Adam Dziedzic,
+Rishabh Krishnan y Dawn Song. Pretrained transformers
+improve out-of-distribution robustness. ACL, 2020.
+[18] Dan Hendrycks, Norman Mu, Ekin D. Cubuk, Barret Zoph,
+Justin Gilmer y Balaji Lakshminarayanan. Augmix: A
+simple data processing method to improve robustness and
+uncertainty. ICLR, 2020.
+[19] Dan Hendrycks, Kevin Zhao, Steven Basart, Jacob Stein-
+hardt y Dawn Song. Natural adversarial examples. ArXiv,
+abs/1907.07174, 2019.
+[20] Jie Hu, Li Shen y Gang Sun. Squeeze-and-excitation
+networks. 2018 IEEE/CVF Conference on Computer Vision
+and Pattern Recognition, 2018.
+[21] Shoji Itakura. Recognition of line-drawing representations
+by a chimpanzee (pan troglodytes). The Journal of General
+Psychology, 121(3):189–197, julio de 1994.
+[22] Alexander Kolesnikov, Lucas Beyer, Xiaohua Zhai, Joan
+Puigcerver, Jessica Yung, Sylvain Gelly y Neil Houlsby.
+Large scale learning of general visual representations for
+transfer. arXiv preprint arXiv:1912.11370, 2019.
+[23] Kimin Lee, Kibok Lee, Jinwoo Shin y Honglak Lee. Net-
+work randomization: A simple technique for generalization
+in deep reinforcement learning. En ICLR, 2020.
+[24] Bee Lim, Sanghyun Son, Heewon Kim, Seungjun Nah y
+Kyoung Mu Lee. Enhanced deep residual networks for single
+image super-resolution. En Proceedings of the IEEE confer-
+ence on computer vision and pattern recognition workshops,
+páginas 136–144, 2017.
+[25] Raphael Gontijo Lopes, Dong Yin, Ben Poole, Justin Gilmer
+y Ekin Dogus Cubuk. Improving robustness without sac-
+rificing accuracy with patch Gaussian augmentation. arXiv
+preprint arXiv:1906.02611, 2019.
+[26] Aleksander Madry, Aleksandar Makelov, Ludwig Schmidt,
+Dimitris Tsipras y Adrian Vladu. Towards deep learn-
+ing models resistant to adversarial attacks. arXiv preprint
+arXiv:1706.06083, 2017.
+[27] Dhruv Mahajan, Ross Girshick, Vignesh Ramanathan, Kaim-
+ing He, Manohar Paluri abd Yixuan Li, Ashwin Bharambe
+y Laurens van der Maaten. Exploring the limits of weakly
+supervised pretraining. ECCV, 2018.
+[28] Alexander Mordvintsev, Christopher Olah y Mike Tyka.
+Inceptionism: Going deeper into neural networks. arXiv,
+2015.
+[29] A. Emin Orhan. Robustness properties of facebook’s
+ResNeXt WSL models. ArXiv, abs/1907.07640, 2019.
+[30] Benjamin Recht, Rebecca Roelofs, Ludwig Schmidt y
+Vaishaal Shankar. Do ImageNet classifiers generalize to Ima-
+geNet? ArXiv, abs/1902.10811, 2019.
+[31] Evgenia Rusak, Lukas Schott, Roland Zimmermann, Julian
+Bitterwolf, Oliver Bringmann, Matthias Bethge y Wieland
+Brendel. Increasing the robustness of dnns against image
+corruptions by playing the game of noise. arXiv preprint
+arXiv:2001.06057, 2020.
+[32] Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, San-
+jeev Satheesh, Sean Ma, Zhiheng Huang, Andrej Karpathy,
+Aditya Khosla, Michael Bernstein, Alexander C. Berg y Li
+Fei-Fei. ImageNet Large Scale Visual Recognition Challenge.
+International Journal of Computer Vision (IJCV), 115(3):211–
+252, 2015.
+[33] Masayuki Tanaka. Recognition of pictorial representations by
+chimpanzees (pan troglodytes). Animal Cognition, 10(2):169–
+179, dic. de 2006.
+[34] Rohan Taori, Achal Dave, Vaishaal Shankar, Nicholas Carlini,
+Benjamin Recht y Ludwig Schmidt. When robustness
+doesn’t promote robustness: Synthetic vs. natural distribution
+shifts on imagenet, 2020.
+[35] Lucas Theis, Wenzhe Shi, Andrew Cunningham y Ferenc
+Huszár. Lossy image compression with compressive autoen-
+coders. arXiv preprint arXiv:1703.00395, 2017.
+[36] Haotao Wang, Tianlong Chen, Zhangyang Wang y Kede
+Ma. I am going mad: Maximum discrepancy competition for
+comparing classifiers adaptively. En International Conference
+on Learning Representations, 2020.
+[37] Haohan Wang, Songwei Ge, Eric P. Xing y Zachary C.
+Lipton. Learning robust global representations by penalizing
+local predictive power, 2019.
+[38] Eric Wong, Leslie Rice y J. Zico Kolter. Fast is better
+than free: Revisiting adversarial training. arXiv preprint
+arXiv:2001.03994, 2020.
+[39] Sanghyun Woo, Jongchan Park, Joon-Young Lee y In
+So Kweon. Cbam: Convolutional block attention module. En
+Proceedings of the European Conference on Computer Vision
+(ECCV), páginas 3–19, 2018.
+[40] Cihang Xie y Alan Yuille. Intriguing properties of adversar-
+ial training at scale. En International Conference on Learning
+Representations, 2020.
+[41] Saining Xie, Ross Girshick, Piotr Dollár, Zhuowen Tu y
+Kaiming He. Aggregated residual transformations for deep
+neural networks. 2016. arXiv preprint arXiv:1611.05431,
+2016.
+[42] Dong Yin, Raphael Gontijo Lopes, Jonathon Shlens, Ekin D.
+Cubuk y Justin Gilmer. A Fourier perspective on
+model robustness in computer vision. arXiv preprint
+arXiv:1906.08988, 2019.
+[43] Sangdoo Yun, Dongyoon Han, Seong Joon Oh, Sanghyuk
+Chun, Junsuk Choe y Youngjoon Yoo. Cutmix: Regu-
+larization strategy to train strong classifiers with localizable
+features. ICCV, 2019.
+[44] Hongyi Zhang, Moustapha Cisse, Yann N. Dauphin y David
+Lopez-Paz. mixup: Beyond empirical risk minimization.
+arXiv preprint arXiv:1710.09412, 2017.
+[45] Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shechtman,
+y Oliver Wang. The unreasonable effectiveness of deep
+features as a perceptual metric. En CVPR, 2018.
+[46] Zhun Zhong, Liang Zheng, Guoliang Kang, Shaozi Li y
+Yi Yang. Random erasing data augmentation. arXiv preprint
+arXiv:1708.04896, 2017.
+ResNet DPN ResNeXt556065ImageNet-R Error (%)El efecto del tamaño del modelo en
+las tasas de error de ImageNet-R
+Modelo base
+Modelo más grandeFigura 6: Los modelos más grandes mejoran la robustez en ImageNet-R.
+Los modelos base son ResNet-50, DPN-68 y ResNeXt-
+50 (324d). Los modelos más grandes son ResNet-152, DPN-98
+y ResNeXt-101 (328d). El ResNeXt base tiene una
+tasa de error en ImageNet del 7.1%, mientras que el modelo grande tiene una tasa de error
+del 6.2%.
+A. Resultados adicionales
+ImageNet-R. Los resultados ampliados de ImageNet-R se encuentran en la Tabla 8.
+El entrenamiento previo WSL en imágenes de Instagram parece producir mejoras
+dramáticas en ImageNet-R, pero los autores señalan la
+prevalencia de representaciones artísticas de clases de objetos en la plataforma
+Instagram. Si bien el proceso de recopilación de datos de ImageNet excluyó
+activamente las representaciones, no tenemos razones para creer
+que el conjunto de datos de Instagram las haya excluido. En un modelo ResNeXt-
+101 328d, el entrenamiento previo WSL mejora el rendimiento
+en ImageNet-R en un enorme 37.5%, pasando del 57.5% de error top-1 al
+24.2%. En última instancia, sin examinar las imágenes de entrenamiento,
+no podemos determinar si ImageNet-R representa
+un cambio de distribución real para los modelos WSL de Instagram.
+Sin embargo, también observamos que con mayores controles, es decir,
+con el entrenamiento previo en ImageNet-21K, este apenas ayudó
+al rendimiento en ImageNet-R, por lo que no está claro que más datos de
+entrenamiento previo mejoren el rendimiento en ImageNet-R.
+Aumentar el tamaño del modelo parece mejorar automáticamente
+el rendimiento en ImageNet-R, como se muestra en la Figura 6. Una ResNet-
+50 (25.5M de parámetros) tiene un 63.9% de error, mientras que una ResNet-152
+(60M) tiene un 58.7% de error. ResNeXt-50 32 4d (25.0M) alcanza
+un 62.3% de error y ResNeXt-101 32 8d (88M) alcanza un 57.5%
+de error.
+ImageNet-C. Los resultados ampliados de ImageNet-C se encuentran en la Tabla 7.
+También probamos si el tamaño del modelo mejora el rendimiento en
+ImageNet-C para modelos aún más grandes. Con una base de código
+diferente, entrenamos modelos ResNet-50, ResNet-152 y ResNet-500
+que lograron 80.6, 74.0 y 68.5 mCE, respectivamente.
+Las comparaciones ampliadas entre ImageNet-C y
+Real Blurry Images se encuentran en la Tabla 5.
+ImageNet-A. ImageNet-A [19] es un conjunto de pruebas filtrado
+de forma adversarial y se construye basándose en las debilidades de los modelos existentes
+(véase [36] para otro conjunto de datos de robustez determinado algorítmicamente
+por las debilidades de los modelos). Este conjunto de datos con-
+tiene ejemplos que son difíciles de clasificar para una ResNet-50,
+por lo que los ejemplos que se pueden resolver mediante indicios espurios simples son
+especialmente infrecuentes en este conjunto de datos. Los resultados se encuentran en la Tabla 9.
+Nótese que las arquitecturas Res2Net [9] pueden mejorar enormemente la precisión.
+Los resultados también muestran que los modelos más grandes, la autoatención y
+el entrenamiento previo ayudan, mientras que el aumento de datos diverso
+por lo general no ayuda de manera sustancial.
+Implicaciones para los cuatro métodos.
+Los modelos más grandes ayudan con ImageNet-C (+), ImageNet-A (+),
+ImageNet-R (+), pero no mejoran notablemente el rendimiento de DFR ( )
+.
+La autoatención ayuda con ImageNet-C (+), ImageNet-A (+),
+pero no ayuda con el rendimiento de ImageNet-R ( ) y DFR ( )
+.
+El aumento de datos diverso ayuda con ImageNet-C (+),
+ImageNet-R (+), pero no mejora notablemente el rendimiento de ImageNet-
+A ( ), DFR ( ) ni SVSF ( ).
+El entrenamiento previo ayuda con ImageNet-C (+), ImageNet-A (+),
+pero no mejora notablemente el rendimiento de DFR ( ) ni de ImageNet-R
+( ).
+B. Detalles de DeepAugment
+Pseudocódigo. A continuación se presenta el pseudocódigo en Python para DeepAug-
+ment. La estructura básica de DeepAugment es agnóstica respecto a la
+red vertebral utilizada, pero los detalles específicos como qué capas
+se eligen para varias transformaciones pueden variar según la arquitectura
+de la red vertebral. No necesitamos entrenar muchos modelos diferentes
+de imagen a imagen para obtener distorsiones diversas [45, 23].
+Solo utilizamos dos modelos existentes, el modelo de superresolución EDSR
+[24] y el modelo de compresión de imágenes CAE [35]. Véase
+el código completo para dichos detalles.
+A un alto nivel, DeepAugment procesa cada imagen con
+una red de imagen a imagen. Los pesos y las activaciones de propagación
+hacia adelante de la red de imagen a imagen se distorsionan en cada
+pasa. La distorsión es posible, por ejemplo, negando
+los pesos de la red y aplicando deserción (dropout) a las activaciones de propagación
+hacia adelante. Estas modificaciones no se eligieron cuidadosamente
+y demuestran la utilidad de mezclar diversas
+operaciones sin ajuste. La imagen resultante se distorsiona
+y se guarda. Este proceso genera un conjunto de datos aumentado.
+Ablaciones. Realizamos ablaciones en DeepAugment para comprender
+las contribuciones de los modelos EDSR y CAE
+de forma independiente. La Tabla 11 contiene los resultados de estos experi-
+mentos en ImageNet-R y la Tabla 10 contiene los resultados de estos
+experimentos en ImageNet-C. En ambas tablas, “DeepAugment
+(EDSR)” y “DeepAugment (CAE)” se refieren a experimentos en los que solo utilizamos un conjunto de datos de entrenamiento aumentado extra adicional (+
+el conjunto de datos de entrenamiento estándar) y entrenamos con esas imágenes.
+Noise2Net. Mostramos que las redes neuronales no entrenadas y muestreadas
+al azar pueden proporcionar aumentos profundos útiles,
+lo que destaca la eficacia del enfoque de DeepAugment.
+Mientras que en el artículo principal utilizamos EDSR y CAE para cre-
+ar aumentos de DeepAugment, en esta sección exploramos
+el uso de redes de imagen a imagen inicializadas aleatoriamente
+para generar diversos aumentos de imágenes. Proponemos un
+método de DeepAugment, Noise2Net.
+En Noise2Net, la arquitectura y los pesos se muestrean aleatoriamente.
+Noise2Net es la composición de varios bloques resid-
+uales: Block (x) = x+"f(x), donde  se inicializa de forma ale-
+atoria y " es un parámetro que controla la
+fuerza del aumento. Para todos nuestros experimentos,
+utilizamos 4 bloques Res2Net [10] y "U(0:375;0:75). Los
+pesos de Noise2Net se vuelven a muestrear en cada mini-lote, y
+los tamaños de dilatación y de los núcleos de todas las convoluciones utilizadas
+en Noise2Net se muestrean aleatoriamente en cada época. Por lo tanto,
+Noise2Net aumenta una imagen convirtiéndola en una imagen aumentada al
+procesarla a través de una red muestreada aleatoriamente
+con pesos aleatorios.
+Recordemos que en el caso de EDSR y CAE, utilizamos redes
+para generar un conjunto de datos estático y luego entrenamos de manera
+normal en ese conjunto de datos estático. Esta configuración no se podía hacer
+al vuelo (on-the-fly). Esto se debe a que introducíamos un ejemplo a la vez
+con EDSR y CAE. Si pasamos todo el mini-lote a través de
+EDSR o CAE, terminaremos aplicando el mismo aumen-
+to a todas las imágenes del mini-lote, lo que reduce la estocasticidad
+y la diversidad del aumento. En contraste, Noise2Net nos permite
+procesar lotes de imágenes al vuelo y elimina
+la necesidad de crear un conjunto de datos aumentado estático.
+En Noise2Net, cada ejemplo se procesa de manera diferente en
+paralelo, por lo que generamos aumentos más diversos en tiempo
+real. Para hacer esto posible, utilizamos convoluciones agrupadas. Una
+convolución agrupada con número de grupos = N tomará
+un conjunto de kN canales como entrada y aplicará N convoluciones
+independientes en los canales f1; : : : ; kg;fk+1; : : : ; 2kg; : : : ;f(N 
+1)k+ 1; : : : ; Nkg. Dado un mini-lote de tamaño B, podemos ap-
+licar una convolución agrupada inicializada aleatoriamente con N=B
+grupos para aplicar un filtro convolucional aleatorio diferente
+a cada elemento del lote en una sola pasada hacia adelante. Al
+reemplazar todas las convoluciones en cada bloque Res2Net con
+una convolución agrupada e inicializar aleatoriamente los pesos de la red,
+llegamos a Noise2Net, una variante de DeepAugment.
+Véase la Figura 7 para obtener una visión general de alto nivel de Noise2Net y
+la Figura 8 para ver ejemplos de salidas.
+Evaluamos la variante Noise2Net de DeepAugment en
+ImageNet-R. La Tabla 11 muestra que supera a las variantes EDSR
+y CAE de DeepAugment, a pesar de que la arquitectura de la red
+se muestrea aleatoriamente, sus pesos son aleatorios
+y la red no está entrenada. Esto demuestra la flexibilidad
+Desenfoque de red
+Desenfoque por vidrio
+Desenfoque por movimiento
+Desenfoque por zoom
+Desenfoque en ImageNet-C
+Promedio de desenfoque en imágenes
+borrosas reales
+ResNet-50 61 73 61 64 65 58.7
++ Entrenamiento previo en ImageNet-21K 56 69 53 59 59 54.8
++ CBAM (Autoatención) 60 69 56 61 62 56.5
++`1 Entrenamiento adversarial 80 71 72 71 74 71.6
++ Ruido de moteado (Speckle Noise) 57 68 60 64 62 56.9
++ Transferencia de estilo 57 68 55 64 61 56.7
++ AugMix 52 65 46 51 54 54.4
++ DeepAugment 48 60 51 61 55 54.2
++ DeepAugment+AugMix 41 53 39 48 45 51.7
+ResNet-152 (Modelos más grandes) 67 81 66 74 58 54.3
+Tabla 5: Desenfoques de ImageNet-C (desenfoque, vidrio, movimiento, zoom) frente a imágenes reales borrosas. Todos los valores son tasas de error y porcentajes.
+Los órdenes de clasificación de los modelos en imágenes reales borrosas son similares a los órdenes de clasificación para la "media de desenfoque de ImageNet-C", por lo que
+los desenfoques simulados de ImageNet-C siguen el rendimiento del desenfoque en el mundo real.
+Hipótesis ImageNet-C Imágenes reales borrosas ImageNet-A ImageNet-R DFR SVSF
+Modelos más grandes + + + +  
+Autoatención + + +    
+Aumento de datos diverso + +   +   
+Preentrenamiento + + +    
+Tabla 6: Una descripción altamente simplificada de cada método cuando se prueba frente a diferentes conjuntos de datos. Esta tabla incluye resultados de ImageNet-A.
+resultados.
+bilidad del enfoque DeepAugment. A continuación se muestra el pseudocódigo
+en Python para entrenar un clasificador utilizando la variante
+Noise2Net de DeepAugment.
+1def main ():
+2 net . apply_weights (
+deepAugment_getNetwork ()) # EDSR , CAE
+, ...
+3 for image in dataset : # Puede ser el
+conjunto de entrenamiento de ImageNet
+4 if np. random . uniform () < 0.05: #
+Probabilidad de actualización arbitraria
+5 net. apply_weights (
+deepAugment_getNetwork ())
+6 new_image = net.
+deepAugment_forwardPass ( image )
+7
+8def deepAugment_getNetwork ():
+9 weights = load_clean_weights ()
+10 weight_distortions =
+sample_weight_distortions ()
+11 for d in weight_distortions :
+12 weights = apply_distortion (d,
+weights )
+13 return weights
+14
+15def sample_weight_distortions ():
+16 distortions = [
+17 negate_weights ,
+18 zero_weights ,
+19 flip_transpose_weights ,
+20 ...
+21 ]
+2223 return random_subset ( distortions )
+24
+25def sample_signal_distortions ():
+26 distortions = [
+27 gelu ,
+28 negate_signal_random_mask ,
+29 flip_signal ,
+30 ...
+31 ]
+32
+33 return random_subset ( distortions )
+34
+35
+36 class Network ():
+37 def apply_weights ( weights ):
+38 ... # Aplicar tensores de peso dados
+a la red
+39
+40 # Pase hacia adelante limpio . Comparar con
+deepAugment_forwardPass ()
+41 def clean_forwardPass (X):
+42 X = network . block1 (X)
+43 X = network . block2 (X)
+44 ...
+45 X = network . blockN (X)
+46 return X
+47
+48 # Nuestro pase hacia adelante . Comparar con
+clean_forwardPass ()
+49 def deepAugment_forwardPass (X):
+50 # Devuelve una lista de distorsiones ,
+cada una de las cuales
+51 # se aplicará en una capa diferente
+capa .
+Ruido Desenfoque Clima Digital
+Limpio mCE Gauss. Disparo Impulso Desenfoque Vidrio Movimiento Zoom Nieve Escarcha Niebla Brillo Contraste Elástico Píxel JPEG
+ResNet-50 23.9 76.7 80 82 83 75 89 78 80 78 75 66 57 71 85 77 77
++ Preentrenamiento ImageNet-21K 22.4 65.8 61 64 63 69 84 68 74 69 71 61 53 53 81 54 63
++ SE (Autoatención) 22.4 68.2 63 66 66 71 82 67 74 74 72 64 55 71 73 60 67
++ CBAM (Autoatención) 22.4 70.0 67 68 68 74 83 71 76 73 72 65 54 70 79 62 67
++`1Entrenamiento adversario 46.2 94.0 91 92 95 97 86 92 88 93 99 118 104 111 90 72 81
++ Ruido de moteado 24.2 68.3 51 47 55 70 83 77 80 76 71 66 57 70 82 72 69
++ Transferencia de estilo 25.4 69.3 66 67 68 70 82 69 80 68 71 65 58 66 78 62 70
++ AugMix 22.5 65.3 67 66 68 64 79 59 64 69 68 65 54 57 74 60 66
++ DeepAugment 23.3 60.4 49 50 47 59 73 65 76 64 60 58 51 61 76 48 67
++ DeepAugment + AugMix 24.2 53.6 46 45 44 50 64 50 61 58 57 54 52 48 71 43 61
+ResNet-152 (Modelos más grandes) 21.7 69.3 73 73 76 67 81 66 74 71 68 62 51 67 76 69 65
+ResNeXt-101 328d (Modelos más grandes) 20.7 66.7 68 69 71 65 79 66 71 69 66 60 50 66 74 61 64
++ Preentrenamiento WSL (1000datos) 17.8 51.7 49 50 51 53 72 55 63 53 51 42 37 41 67 40 51
++ DeepAugment + AugMix 20.1 44.5 36 35 34 43 55 42 55 48 48 47 43 39 59 34 50
+Tabla 7: Error limpio, error de corrupción (CE) y valores medios de CE (mCE) para varios modelos y métodos de entrenamiento en
+ImageNet-C. El valor mCE se calcula promediando los 15 valores de CE. Un valor de CE superior a 100 (por ejemplo, entrenamiento
+adversario en contraste) denota un rendimiento peor que AlexNet. DeepAugment+AugMix mejora la robustez en más de 23 mCE.
+ImageNet-200 (%) ImageNet-R (%) Brecha
+ResNet-50 [14] 7.9 63.9 56.0
++ Preentrenamiento ImageNet-21K (10datos) 7.0 62.8 55.8
++ CBAM (Autoatención) 7.0 63.2 56.2
++`1Entrenamiento adversario 25.1 68.6 43.5
++ Ruido de moteado 8.1 62.1 54.0
++ Transferencia de estilo 8.9 58.5 49.6
++ AugMix 7.1 58.9 51.8
++ DeepAugment 7.5 57.8 50.3
++ DeepAugment + AugMix 8.0 53.2 45.2
+ResNet-101 (Modelos más grandes) 7.1 60.7 53.6
++ SE (Autoatención) 6.7 61.0 54.3
+ResNet-152 (Modelos más grandes) 6.8 58.7 51.9
++ SE (Autoatención) 6.6 60.0 53.4
+ResNeXt-101 324d (Modelos más grandes) 6.8 58.0 51.2
++ SE (Autoatención) 5.9 59.6 53.7
+ResNeXt-101 328d (Modelos más grandes) 6.2 57.5 51.3
++ Preentrenamiento WSL (1000datos) 4.1 24.2 20.1
++ DeepAugment + AugMix 6.1 47.9 41.8
+Tabla 8: Tasas de error de ImageNet-200 e ImageNet-Renditions. El preentrenamiento de ImageNet-21K y WSL son métodos de preentrenamiento,
+y el preentrenamiento ofrece beneficios mixtos. CBAM y SE son formas de autoatención, y estas perjudican la robustez. ResNet-152 y
+ResNeXt-101 328d prueban el impacto de usar modelos más grandes, y estos ayudan. Otros métodos aumentan los datos, y la transferencia de estilo,
+AugMix y DeepAugment brindan soporte para el aumento de datos diverso.
+52 signal_distortions =
+sample_signal_distortions ()
+53
+54 X = network . block1 (X)
+55 apply_layer_1_distortions (X,
+signal_distortions )
+56 X = network . block2 (X)
+57 apply_layer_2_distortions (X,
+signal_distortions )58 ...
+59 apply_layer_N −1 _distortions (X,
+signal_distortions )
+60 X = network . blockN (X)
+61 apply_layer_N_distortions (X,
+signal_distortions )
+62
+63 return X
+ImageNet-A (%)
+ResNet-50 2.2
++ Preentrenamiento ImageNet-21K (10datos) 11.4
++ Squeeze-and-Excitation (Autoatención) 6.2
++ CBAM (Autoatención) 6.9
++`1Entrenamiento adversario 1.7
++ Transferencia de estilo 2.0
++ AugMix 3.8
++ DeepAugment 3.5
++ DeepAugment + AugMix 3.9
+ResNet-152 (Modelos más grandes) 6.1
+ResNet-152+Squeeze-and-Excitation (Autoatención) 9.4
+Res2Net-50 v1b 14.6
+Res2Net-152 v1b (Modelos más grandes) 22.4
+ResNeXt-101 (328d) (Modelos más grandes) 10.2
++ Preentrenamiento WSL (1000datos) 45.4
++ DeepAugment + AugMix 11.5
+Tabla 9: Precisión top-1 de ImageNet-A.
+1def train_one_epoch ( classifier ,
+batch_size , dataloader ):
+2 noise2net = Noise2Net ( batch_size =
+batch_size )
+3 for batch , target in dataloader :
+4 noise2net . reload_weights ()
+5 noise2net . set_epsilon ( random .
+uniform (0.375 , 0.75) )
+6 logits = model ( noise2net . forward (
+batch ))
+7 ... # Calcular pérdida y retropropagación
+8
+9def train ():
+10 for epoch in range ( epochs ):
+11 train_one_epoch ( classifier ,
+batch_size , dataloader )
+12
+13 class DeepAugment_Noise2Net :
+14 def __init__ (self , batch_size =5):
+15 self . block1 = Res2NetBlock (
+batch_size = batch_size )
+16 self . block2 = Res2NetBlock (
+batch_size = batch_size )
+17 self . block3 = Res2NetBlock (
+batch_size = batch_size )
+18 self . block4 = Res2NetBlock (
+batch_size = batch_size )
+19
+20 def reload_weights ( self ):
+21 ... # Recargar parámetros de red
+22
+23 def set_epsilon (self , new_eps ):
+24 self . epsilon = new_eps
+25
+26 def forward (self , x):
+27 x = x + self . block1 (x) ∗self .
+epsilon
+28 x = x + self . block2 (x) ∗self .
+epsilon29 x = x + self . block3 (x) ∗self .
+epsilon
+30 x = x + self . block4 (x) ∗self .
+epsilon
+31 return x
+Ruido Desenfoque Clima Digital
+Limpio mCE Gauss. Disparo Impulso Desenfoque Vidrio Movimiento Zoom Nieve Escarcha Niebla Brillo Contraste Elástico Píxel JPEG
+ResNet-50 23.9 76.7 80 82 83 75 89 78 80 78 75 66 57 71 85 77 77
++ DeepAugment (EDSR) 23.5 64.0 56 57 54 64 77 71 78 68 64 64 55 64 78 46 67
++ DeepAugment (CAE) 23.2 67.0 58 60 62 62 75 73 77 68 66 60 52 66 80 63 78
++ DeepAugment (Ambos) 23.3 60.4 49 50 47 59 73 65 76 64 60 58 51 61 76 48 67
+Tabla 10: Error limpio, error de corrupción (CE) y valores medios de CE (mCE) para ablaciones de DeepAugment en ImageNet-C. El
+valor mCE se calcula promediando los 15 valores de CE.
+C. Descripciones adicionales del conjunto de datos
+Clases de ImageNet-R. Las 200 clases de ImageNet y sus
+identificadores de WordNet en ImageNet-R son los siguientes.
+Pez dorado, gran tiburón blanco, tiburón martillo,
+raya, gallina, avestruz, jilguero, junco, águila
+calva, buitre, tritón, ajolote, rana arbórea, iguana,
+camaleón africano, cobra, escorpión, tarántula,
+ciempiés, pavo real, lori, colibrí, tucán,
+pato, ganso, cisne negro, koala, medusa,
+caracol, langosta, cangrejo ermitaño, flamenco, garceta
+americana, pelícano, pingüino rey, ballena gris, orca,
+león marino, chihuahua, shih tzu, afgano
+sabueso, basset hound, beagle, bloodhound, italiano
+galgo, whippet, braco de Weimar, yorkshire terrier,
+boston terrier, scottish terrier, west highland white
+terrier, golden retriever, labrador retriever, cocker
+spaniel, collie, border collie, rottweiler, pastor
+alemán, bóxer, bulldog francés, san bernardo,
+husky, dálmata, pug, pomerania, chow chow,
+pembroke welsh corgi, caniche toy, caniche estándar,
+lobo gris, hiena, zorro rojo, gato atigrado, leopardo,
+leopardo de las nieves, león, tigre, guepardo, oso polar,
+suricata, mariquita, mosca, abeja, hormiga, saltamontes,
+cucaracha, mantis, libélula, mariposa monarca,
+estrella de mar, conejo de bosque, puercoespín, ardilla roja,
+castor, cobaya, cebra, cerdo, hipopótamo,
+bisonte, gacela, llama, mofeta, tejón, orangután,
+gorila, chimpancé, gibón, babuino, panda,
+anguila, pez payaso, pez globo, acordeón, ambulancia,
+fusil de asalto, mochila, granero, carretilla, cesta-
+pelota, bañera, faro, vaso de cerveza, binoculares,
+casa para pájaros, pajarita, escoba, cubo, caldero,
+vela, cañón, canoa, tiovivo, castillo, teléfono
+móvil, sombrero de vaquero, guitarra eléctrica, camión de bomberos,
+flauta, máscara antigás, piano de cola, guillotina, martillo,
+armónica, arpa, hacha, jeep, joystick, bata
+de laboratorio, cortacésped, pintalabios, buzón, misil,
+manopla, paracaídas, camioneta, barco pirata, revól-
+ver, balón de rugby, sandalia, saxofón, autobús
+escolar, goleta, escudo, balón de fútbol, transbordador espacial,
+telaraña, locomotora de vapor, bufanda, submarino,
+tanque, pelota de tenis, tractor, trombón, jarrón, violín,
+aeronave militar, botella de vino, helado, bagel, pretzel, hamburguesa con queso, perrito caliente, repollo, bró-
+coli, pepino, pimiento, champiñón, manzana Granny
+Smith, fresa, limón, piña, plátano,
+granada, pizza, burrito, espresso, volcán,
+jugador de béisbol, buceador, bellota.
+n01443537, n01484850, n01494475, n01498041,
+n01514859, n01518878, n01531178, n01534433,
+n01614925, n01616318, n01630670, n01632777,
+n01644373, n01677366, n01694178, n01748264,
+n01770393, n01774750, n01784675, n01806143,
+n01820546, n01833805, n01843383, n01847000,
+n01855672, n01860187, n01882714, n01910747,
+n01944390, n01983481, n01986214, n02007558,
+n02009912, n02051845, n02056570, n02066245,
+n02071294, n02077923, n02085620, n02086240,
+n02088094, n02088238, n02088364, n02088466,
+n02091032, n02091134, n02092339, n02094433,
+n02096585, n02097298, n02098286, n02099601,
+n02099712, n02102318, n02106030, n02106166,
+n02106550, n02106662, n02108089, n02108915,
+n02109525, n02110185, n02110341, n02110958,
+n02112018, n02112137, n02113023, n02113624,
+n02113799, n02114367, n02117135, n02119022,
+n02123045, n02128385, n02128757, n02129165,
+n02129604, n02130308, n02134084, n02138441,
+n02165456, n02190166, n02206856, n02219486,
+n02226429, n02233338, n02236044, n02268443,
+n02279972, n02317335, n02325366, n02346627,
+n02356798, n02363005, n02364673, n02391049,
+n02395406, n02398521, n02410509, n02423022,
+n02437616, n02445715, n02447366, n02480495,
+n02480855, n02481823, n02483362, n02486410,
+n02510455, n02526121, n02607072, n02655020,
+n02672831, n02701002, n02749479, n02769748,
+n02793495, n02797295, n02802426, n02808440,
+n02814860, n02823750, n02841315, n02843684,
+n02883205, n02906734, n02909870, n02939185,
+n02948072, n02950826, n02951358, n02966193,
+n02980441, n02992529, n03124170, n03272010,
+n03345487, n03372029, n03424325, n03452741,
+n03467068, n03481172, n03494278, n03495258,
+n03498962, n03594945, n03602883, n03630383,
+n03649909, n03676483, n03710193, n03773504,
+n03775071, n03888257, n03930630, n03947888,
+ImageNet-200 (%) ImageNet-R (%) Diferencia
+ResNet-50 7.9 63.9 56.0
++ DeepAugment (EDSR) 7.9 60.3 55.1
++ DeepAugment (CAE) 7.6 58.5 50.9
++ DeepAugment (EDSR + CAE) 7.5 57.8 50.3
++ DeepAugment (Noise2Net) 7.2 57.6 50.4
++ DeepAugment (Los 3) 7.4 56.0 48.6
+Tabla 11: Ablaciones de DeepAugment en ImageNet-200 e ImageNet-Renditions.
+n04086273, n04118538, n04133789, n04141076,
+n04146614, n04147183, n04192698, n04254680,
+n04266014, n04275548, n04310018, n04325704,
+n04347754, n04389033, n04409515, n04465501,
+n04487394, n04522168, n04536866, n04552348,
+n04591713, n07614500, n07693725, n07695742,
+n07697313, n07697537, n07714571, n07714990,
+n07718472, n07720875, n07734744, n07742313,
+n07745940, n07749582, n07753275, n07753592,
+n07768694, n07873807, n07880968, n07920052,
+n09472597, n09835506, n10565667, n12267677.
+Street View StoreFronts. Las clases son
+• taller mecánico
+• panadería
+• banco
+• salón de
+belleza
+• concesionario de coches
+• túnel de lavado
+• tienda de
+teléfonos móviles • dentista
+• tienda de
+descuentos
+• tintorería
+• tienda de
+muebles
+• gasolinera
+• gimnasio
+• ferretería
+• hotel
+• tienda de
+licores
+• farmacia
+• institución
+religiosa
+• almacén de
+trasteros
+• atención
+veterinaria.
+DeepFashion Remixed. Las clases son
+• top de
+manga corta
+• top de
+manga larga
+• prenda exterior
+de manga
+corta
+• prenda exterior de manga larga
+• chaleco
+• tirantes
+• pantalones cortos
+• pantalones
+• falda • vestido de
+manga
+corta
+• vestido de
+manga larga
+• vestido chaleco
+• vestido de tirantes. El tamaño (pequeño, moderado o grande) define qué parte de la
+imagen ocupa la prenda de vestir. La oclusión (leve,
+media o fuerte) define el grado en que el objeto está
+oculto ante la cámara. El punto de vista (frontal, lateral/trasero o
+no puesto) define la posición de la cámara en relación con la prenda
+de vestir. El zoom (sin zoom, medio o grande) define cuánto
+zoom de cámara se utilizó para tomar la fotografía.
+Desplazamientos de distribución representados
+ImageNet-Renditions representaciones artísticas (dibujos animados, grafiti, bordados, gráficos, origami,
+pinturas, esculturas, bocetos, tatuajes, juguetes, ...)
+DeepFashion Remixed oclusión, tamaño, punto de vista, zoom
+StreetView StoreFronts cámara, año de captura, país
+Tabla 12: Varios desplazamientos de distribución representados en nuestros tres nuevos puntos de referencia. ImageNet-Renditions es un nuevo conjunto de prueba para
+modelos entrenados en ImageNet que mide la robustez ante diversas representaciones de objetos. DeepFashion Remixed y StreetView StoreFronts
+contienen cada uno un conjunto de entrenamiento y múltiples conjuntos de prueba que capturan una variedad de desplazamientos de distribución.
+Conjunto de entrenamiento Imágenes de prueba
+ImageNet-R 1281167 30000
+DFR 48000 42640, 7440, 28160, 10360, 480, 11040, 10520, 10640
+SVSF 200000 10000, 10000, 10000, 8195, 9788
+Tabla 13: Número de imágenes en cada conjunto de entrenamiento y de prueba. El conjunto de entrenamiento de ImageNet-R se refiere al entrenamiento de ILSVRC 2012
+conjunto [6]. Los conjuntos de prueba de DeepFashion Remixed son: en distribución, oclusión - ninguna/leve, oclusión - fuerte, tamaño - pequeño, tamaño -
+grande, punto de vista - frontal, punto de vista - no puesto, zoom - medio, zoom - grande. Los conjuntos de prueba de StreetView StoreFronts son:
+en distribución, año de captura - 2018, año de captura - 2017, sistema de cámara - nuevo, país - Francia.
+Figura 7: Aumentación paralela con Noise2Net. Colapsamos los lotes en la dimensión del canal para asegurar que se apliquen diferentes
+transformaciones a cada imagen del lote. Introducir imágenes en la red de la forma estándar daría como resultado
+que se aplicara la misma aumentación a cada imagen, lo cual no es deseable. La función f(x) es un bloque Res2Net con todas
+las convoluciones reemplazadas por convoluciones agrupadas.
+Figura 8: Ejemplos de salidas de Noise2Net para diferentes valores de ". Tenga en cuenta que " = 0 es la imagen original.

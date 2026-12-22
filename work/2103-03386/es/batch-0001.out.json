@@ -1,0 +1,640 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Capacidad de agrupamiento en redes neuronales"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Daniel Filan1, *, Stephen Casper2, *, Shlomi Hod3, *,"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Cody Wild1, Andrew Critch1, Stuart Russell1"
+  },
+  {
+   "id": "c000u0004",
+   "text": "1UC Berkeley, 2Harvard, 3Boston University"
+  },
+  {
+   "id": "c000u0005",
+   "text": "fdaniel filan, codywild, critch, russell g@berkeley.edu, scasper@college.harvard.edu, shlomi@bu.edu"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0007",
+   "text": "A menudo se ha considerado que los pesos aprendidos de una red neuronal"
+  },
+  {
+   "id": "c000u0008",
+   "text": "carecen de una estructura interna escrutable. En este artículo,"
+  },
+  {
+   "id": "c000u0009",
+   "text": "sin embargo, buscamos estructura en forma de capacidad de agrupamiento:"
+  },
+  {
+   "id": "c000u0010",
+   "text": "qué tan bien puede dividirse una red en grupos de neuronas"
+  },
+  {
+   "id": "c000u0011",
+   "text": "con una fuerte conectividad interna pero una conectividad externa débil."
+  },
+  {
+   "id": "c000u0012",
+   "text": "Descubrimos que una red neuronal entrenada suele ser"
+  },
+  {
+   "id": "c000u0013",
+   "text": "más agrupable que las redes inicializadas aleatoriamente, y a"
+  },
+  {
+   "id": "c000u0014",
+   "text": "menudo agrupable en relación con redes aleatorias con la misma"
+  },
+  {
+   "id": "c000u0015",
+   "text": "distribución de pesos. También presentamos métodos novedosos para"
+  },
+  {
+   "id": "c000u0016",
+   "text": "promover la capacidad de agrupamiento en el entrenamiento de redes neuronales, y descubrimos que"
+  },
+  {
+   "id": "c000u0017",
+   "text": "en los perceptrones multicapa conducen a redes más agrupables"
+  },
+  {
+   "id": "c000u0018",
+   "text": "con poca reducción en la precisión. Comprender y"
+  },
+  {
+   "id": "c000u0019",
+   "text": "controlar la capacidad de agrupamiento de las redes neuronales"
+  },
+  {
+   "id": "c000u0020",
+   "text": "con suerte hará que su funcionamiento interno sea más interpretable para los ingenieros"
+  },
+  {
+   "id": "c000u0021",
+   "text": "al facilitar la partición en grupos significativos."
+  },
+  {
+   "id": "c000u0022",
+   "text": "La modularidad es una propiedad común de los sistemas biológicos y"
+  },
+  {
+   "id": "c000u0023",
+   "text": "diseñados (Clune, Mouret y Lipson 2013; Baldwin"
+  },
+  {
+   "id": "c000u0024",
+   "text": "y Clark 2000; Booch et al. 2007). Las razones de la modularidad"
+  },
+  {
+   "id": "c000u0025",
+   "text": "incluyen la adaptabilidad y la capacidad de manejar diferentes situaciones"
+  },
+  {
+   "id": "c000u0026",
+   "text": "con subproblemas comunes. También es deseable desde"
+  },
+  {
+   "id": "c000u0027",
+   "text": "una perspectiva de transparencia: los sistemas modulares permiten a quienes"
+  },
+  {
+   "id": "c000u0028",
+   "text": "analizan el sistema inspeccionar la función de los módulos"
+  },
+  {
+   "id": "c000u0029",
+   "text": "individuales y combinar su comprensión de cada uno en una"
+  },
+  {
+   "id": "c000u0030",
+   "text": "comprensión de todo el sistema."
+  },
+  {
+   "id": "c000u0031",
+   "text": "En este trabajo, estudiamos un análogo teórico de grafos a la"
+  },
+  {
+   "id": "c000u0032",
+   "text": "modularidad: el grado en que una red puede particionarse en"
+  },
+  {
+   "id": "c000u0033",
+   "text": "conjuntos de neuronas donde cada conjunto está fuertemente conectado internamente,"
+  },
+  {
+   "id": "c000u0034",
+   "text": "pero solo débilmente conectado a otros conjuntos. Esta definición"
+  },
+  {
+   "id": "c000u0035",
+   "text": "se refiere solo a los pesos aprendidos de la red, no"
+  },
+  {
+   "id": "c000u0036",
+   "text": "a la distribución de datos, ni a las distribuciones de salidas o"
+  },
+  {
+   "id": "c000u0037",
+   "text": "activaciones del modelo. Más específicamente, utilizamos un algoritmo de"
+  },
+  {
+   "id": "c000u0038",
+   "text": "agrupamiento espectral (Shi y Malik 2000) para descomponer"
+  },
+  {
+   "id": "c000u0039",
+   "text": "redes entrenadas en grupos, y medimos la bondad de"
+  },
+  {
+   "id": "c000u0040",
+   "text": "esta descomposición. Dado que cualquier grado de no uniformidad de"
+  },
+  {
+   "id": "c000u0041",
+   "text": "pesos puede inducir capacidad de agrupamiento, también medimos la"
+  },
+  {
+   "id": "c000u0042",
+   "text": "capacidad de agrupamiento relativa de una red en comparación con redes con"
+  },
+  {
+   "id": "c000u0043",
+   "text": "el mismo conjunto de pesos en cada capa pero mezclados aleatoriamente,"
+  },
+  {
+   "id": "c000u0044",
+   "text": "para determinar si cualquier capacidad de agrupamiento se debe simplemente"
+  },
+  {
+   "id": "c000u0045",
+   "text": "a la distribución de pesos de cada capa."
+  },
+  {
+   "id": "c000u0046",
+   "text": "Llevamos a cabo una investigación empírica sobre la"
+  },
+  {
+   "id": "c000u0047",
+   "text": "capacidad de agrupamiento de perceptrones multicapa (MLP) y redes neuronales"
+  },
+  {
+   "id": "c000u0048",
+   "text": "convolucionales (CNN) entrenadas en MNIST, Fashion-"
+  },
+  {
+   "id": "c000u0049",
+   "text": "* Autores principales."
+  },
+  {
+   "id": "c000u0050",
+   "text": "Figura 1: Una red neuronal podada, dividida en grupos."
+  },
+  {
+   "id": "c000u0051",
+   "text": "MNIST y CIFAR-10 (LeCun et al. 1998; Xiao, Rasul,"
+  },
+  {
+   "id": "c000u0052",
+   "text": "y Vollgraf 2017; Krizhevsky 2009), utilizando poda de pesos"
+  },
+  {
+   "id": "c000u0053",
+   "text": "y otros métodos de regularización. También probamos si la capacidad de"
+  },
+  {
+   "id": "c000u0054",
+   "text": "agrupamiento puede inducirse mediante el entrenamiento en conjuntos de datos que se benefician"
+  },
+  {
+   "id": "c000u0055",
+   "text": "de cierto grado de paralelismo para clasificar. Además,"
+  },
+  {
+   "id": "c000u0056",
+   "text": "probamos la capacidad de agrupamiento de redes neuronales entrenadas por otros"
+  },
+  {
+   "id": "c000u0057",
+   "text": "investigadores en las familias VGG, ResNet e Inception (Si-"
+  },
+  {
+   "id": "c000u0058",
+   "text": "monyan y Zisserman 2015; He et al. 2016a; Szegedy et al."
+  },
+  {
+   "id": "c000u0059",
+   "text": "2016) para la clasificación de ImageNet (Deng et al. 2009). Fi-"
+  },
+  {
+   "id": "c000u0060",
+   "text": "nalmente, investigamos dos formas de entrenar redes neuronales"
+  },
+  {
+   "id": "c000u0061",
+   "text": "específicamente para promover la capacidad de agrupamiento: regularización para la"
+  },
+  {
+   "id": "c000u0062",
+   "text": "capacidad de agrupamiento e inicialización agrupable."
+  },
+  {
+   "id": "c000u0063",
+   "text": "Nuestras principales contribuciones son:"
+  },
+  {
+   "id": "c000u0064",
+   "text": "• Presentar una definición de capacidad de agrupamiento absoluta y relativa"
+  },
+  {
+   "id": "c000u0065",
+   "text": "de una red neuronal (sección 1)."
+  },
+  {
+   "id": "c000u0066",
+   "text": "• Mostrar que las redes neuronales entrenadas suelen ser más absolutamente"
+  },
+  {
+   "id": "c000u0067",
+   "text": "agrupables que las redes inicializadas aleatoriamente"
+  },
+  {
+   "id": "c000u0068",
+   "text": "(secciones 2 y 3)."
+  },
+  {
+   "id": "c000u0069",
+   "text": "• Mostrar que las redes neuronales entrenadas con dropout y/o"
+  },
+  {
+   "id": "c000u0070",
+   "text": "poda de pesos suelen ser relativamente agrupables, y"
+  },
+  {
+   "id": "c000u0071",
+   "text": "a menudo más agrupables que todas las 50 redes mezcladas con"
+  },
+  {
+   "id": "c000u0072",
+   "text": "las que las comparamos (secciones 2 y 3)."
+  },
+  {
+   "id": "c000u0073",
+   "text": "• Mostrar que las grandes redes neuronales entrenadas para la clasificación"
+  },
+  {
+   "id": "c000u0074",
+   "text": "de vanguardia en ImageNet son confiablemente más agrupables"
+  },
+  {
+   "id": "c000u0075",
+   "text": "que 99 de cada 100 redes mezcladas, y que una VGG de tamaño"
+  },
+  {
+   "id": "c000u0076",
+   "text": "mediano entrenada con dropout y poda de pesos en"
+  },
+  {
+   "id": "c000u0077",
+   "text": "la clasificación de CIFAR-10 produce de manera confiable redes más"
+  },
+  {
+   "id": "c000u0078",
+   "text": "agrupables que todas las 50 de sus mezclas (sección 3). arXiv:2103.03386v1 [cs.NE] 4 Mar 2021"
+  },
+  {
+   "id": "c000u0079",
+   "text": "• Demostrar métodos novedosos para promover la capacidad de agrupamiento"
+  },
+  {
+   "id": "c000u0080",
+   "text": "en MLP de una manera que sea compatible con las arquitecturas de redes"
+  },
+  {
+   "id": "c000u0081",
+   "text": "neuronales estándar y los procedimientos de entrenamiento, con poca"
+  },
+  {
+   "id": "c000u0082",
+   "text": "pérdida de precisión (sección 4)."
+  },
+  {
+   "id": "c000u0083",
+   "text": "El código está disponible en https://github.com/dfilan/"
+  },
+  {
+   "id": "c000u0084",
+   "text": "clusterability inneural networks."
+  },
+  {
+   "id": "c000u0085",
+   "text": "1 Agrupamiento de redes neuronales"
+  },
+  {
+   "id": "c000u0086",
+   "text": "1.1 Definiciones"
+  },
+  {
+   "id": "c000u0087",
+   "text": "Representamos una red neuronal como un grafo G ponderado y no dirigido."
+  },
+  {
+   "id": "c000u0088",
+   "text": "Para hacer esto para un MLP, identificamos cada neurona"
+  },
+  {
+   "id": "c000u0089",
+   "text": "con cualquier peso distinto de cero entrante o saliente1, incluyendo"
+  },
+  {
+   "id": "c000u0090",
+   "text": "las entradas de píxeles y las salidas logit, con un número entero entre 1"
+  },
+  {
+   "id": "c000u0091",
+   "text": "y N, donde N es el número total de neuronas, y tomamos"
+  },
+  {
+   "id": "c000u0092",
+   "text": "el conjunto de neuronas como el conjunto V de vértices en G. Dos neu-"
+  },
+  {
+   "id": "c000u0093",
+   "text": "ronas tienen una arista no dirigida entre ellas si están en"
+  },
+  {
+   "id": "c000u0094",
+   "text": "capas adyacentes, y el peso de la arista es igual al"
+  },
+  {
+   "id": "c000u0095",
+   "text": "valor absoluto del peso de la conexión entre las"
+  },
+  {
+   "id": "c000u0096",
+   "text": "dos neuronas. Representamos el conjunto de pesos mediante la matriz de adya-"
+  },
+  {
+   "id": "c000u0097",
+   "text": "cencia A definida por Aij=Aji:= el peso de la arista"
+  },
+  {
+   "id": "c000u0098",
+   "text": "entre las neuronas i y j. Si no hay arista entre i y"
+  },
+  {
+   "id": "c000u0099",
+   "text": "j, entonces Aij=Aji:= 0. Como tal, A codifica todas las matrices de pesos"
+  },
+  {
+   "id": "c000u0100",
+   "text": "de la red neuronal, pero no los sesgos."
+  },
+  {
+   "id": "c000u0101",
+   "text": "Para una CNN, las 'neuronas' que usamos son canales de las capas"
+  },
+  {
+   "id": "c000u0102",
+   "text": "ocultas; omitimos la capa de entrada y las capas totalmente conectadas"
+  },
+  {
+   "id": "c000u0103",
+   "text": "al final de la red. En este caso, el peso de"
+  },
+  {
+   "id": "c000u0104",
+   "text": "la arista entre dos canales es la norma L1 del corte"
+  },
+  {
+   "id": "c000u0105",
+   "text": "bidimensional del filtro convolucional mediante el cual el"
+  },
+  {
+   "id": "c000u0106",
+   "text": "canal de entrada se mapea al canal de salida.2 Cuando se utiliza la normalización"
+  },
+  {
+   "id": "c000u0107",
+   "text": "por lotes entre dos capas convolucionales, dividimos los pesos"
+  },
+  {
+   "id": "c000u0108",
+   "text": "por la desviación estándar móvil y los multiplicamos"
+  },
+  {
+   "id": "c000u0109",
+   "text": "por el factor de escala"
+  },
+  {
+   "id": "c000u0110",
+   "text": "El grado de una neurona i se define por di:=P"
+  },
+  {
+   "id": "c000u0111",
+   "text": "jAij. La"
+  },
+  {
+   "id": "c000u0112",
+   "text": "matriz de grado D es una matriz diagonal donde los elementos"
+  },
+  {
+   "id": "c000u0113",
+   "text": "diagonales son los grados: Dii:=di. Definimos el volumen"
+  },
+  {
+   "id": "c000u0114",
+   "text": "de un conjunto de neuronas X⊆V como vol (X) :=P"
+  },
+  {
+   "id": "c000u0115",
+   "text": "i∈Xdi, y el"
+  },
+  {
+   "id": "c000u0116",
+   "text": "peso entre dos conjuntos disjuntos de neuronas X;Y⊆V como"
+  },
+  {
+   "id": "c000u0117",
+   "text": "W(X;Y ) :=P"
+  },
+  {
+   "id": "c000u0118",
+   "text": "i∈X;j∈YAij. Si X⊆V es un conjunto de neuronas,"
+  },
+  {
+   "id": "c000u0119",
+   "text": "entonces denotamos su complemento como \u0016X:=VnX."
+  },
+  {
+   "id": "c000u0120",
+   "text": "Una partición de la red es una colección de subconjuntos"
+  },
+  {
+   "id": "c000u0121",
+   "text": "disjuntos X1;:::;X k⊆V cuya unión forma todo el"
+  },
+  {
+   "id": "c000u0122",
+   "text": "conjunto de vértices. Nuestra 'medida de bondad' de una partición es la"
+  },
+  {
+   "id": "c000u0123",
+   "text": "métrica de corte normalizado (Shi y Malik 2000) definida como"
+  },
+  {
+   "id": "c000u0124",
+   "text": "n-cut(X1;:::;X k) :=Pk"
+  },
+  {
+   "id": "c000u0125",
+   "text": "i=1W(Xi;\u0016Xi)=vol(Xi), que"
+  },
+  {
+   "id": "c000u0126",
+   "text": "llamamos 'n-cut' en el texto. El n-cut será bajo si las neuronas en"
+  },
+  {
+   "id": "c000u0127",
+   "text": "el mismo elemento de partición tienden a compartir aristas de alto peso"
+  },
+  {
+   "id": "c000u0128",
+   "text": "y aquellas en diferentes elementos de partición comparten aristas de bajo peso"
+  },
+  {
+   "id": "c000u0129",
+   "text": "o ninguna arista, siempre que las sumas de los grados de"
+  },
+  {
+   "id": "c000u0130",
+   "text": "las neuronas en cada elemento de partición estén aproximadamente equilibradas.3"
+  },
+  {
+   "id": "c000u0131",
+   "text": "1Cuando las redes se podan, a menudo algunas neuronas tienen todos los pesos"
+  },
+  {
+   "id": "c000u0132",
+   "text": "incidentes podados, dejándolas sin un papel funcional"
+  },
+  {
+   "id": "c000u0133",
+   "text": "en la red. Ignoramos estas neuronas para ejecutar el agrupamiento"
+  },
+  {
+   "id": "c000u0134",
+   "text": "espectral."
+  },
+  {
+   "id": "c000u0135",
+   "text": "2También intentamos construir el grafo con la norma L2, y"
+  },
+  {
+   "id": "c000u0136",
+   "text": "encontramos resultados esencialmente similares."
+  },
+  {
+   "id": "c000u0137",
+   "text": "3Para una interpretación probabilística del n-cut que da un significado más"
+  },
+  {
+   "id": "c000u0138",
+   "text": "intuitivo a la cantidad, ver el apéndice A.1. Algoritmo 1 Agrupamiento espectral normalizado"
+  },
+  {
+   "id": "c000u0139",
+   "text": "Entrada: Matriz de adyacencia A, número k de grupos"
+  },
+  {
+   "id": "c000u0140",
+   "text": "Calcular el Laplaciano normalizado Lnorm"
+  },
+  {
+   "id": "c000u0141",
+   "text": "Calcular los primeros k autovectores u1;:::;u k∈RN de"
+  },
+  {
+   "id": "c000u0142",
+   "text": "Lnorm"
+  },
+  {
+   "id": "c000u0143",
+   "text": "Formar la matriz U∈Rk×N cuya j-ésima fila es u&gt;"
+  },
+  {
+   "id": "c000u0144",
+   "text": "j"
+  },
+  {
+   "id": "c000u0145",
+   "text": "Para n∈{1;:::;N}, sea yn∈Rk la n-ésima columna de U"
+  },
+  {
+   "id": "c000u0146",
+   "text": "Agrupar los puntos (yn)N"
+  },
+  {
+   "id": "c000u0147",
+   "text": "n=1 con el algoritmo k-means"
+  },
+  {
+   "id": "c000u0148",
+   "text": "en grupos C1;:::;C k"
+  },
+  {
+   "id": "c000u0149",
+   "text": "Retorno: Grupos X1;:::;X k con Xi={n∈"
+  },
+  {
+   "id": "c000u0150",
+   "text": "{1;:::;N}|yn∈Ci}"
+  },
+  {
+   "id": "c000u0151",
+   "text": "Finalmente, el Laplaciano del grafo se define como L:=D−A,4"
+  },
+  {
+   "id": "c000u0152",
+   "text": "y el Laplaciano normalizado como Lnorm :=D−1L. Lnorm"
+  },
+  {
+   "id": "c000u0153",
+   "text": "es una matriz semidefinida positiva con N autovalores reales"
+  },
+  {
+   "id": "c000u0154",
+   "text": "no negativos (von Luxburg 2007). Los autovectores"
+  },
+  {
+   "id": "c000u0155",
+   "text": "y autovalores de Lnorm son los autovectores generalizados"
+  },
+  {
+   "id": "c000u0156",
+   "text": "y autovalores del problema de autovalores generalizado"
+  },
+  {
+   "id": "c000u0157",
+   "text": "Lu=λDu ."
+  },
+  {
+   "id": "c000u0158",
+   "text": "1.2 Agrupamiento espectral"
+  },
+  {
+   "id": "c000u0159",
+   "text": "Para medir la capacidad de agrupamiento de un grafo, utilizamos un espec-"
+  }
+ ]
+}

@@ -1,0 +1,580 @@
+{
+ "book": "2006-16241",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "The Many Faces of Robustness: A Critical Analysis of"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Out-of-Distribution Generalization"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Dan Hendrycks1Steven Basart2* Norman Mu1* Saurav Kadavath1Frank Wang3"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Evan Dorundo3Rahul Desai1Tyler Zhu1Samyak Parajuli1Mike Guo1"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Dawn Song1Jacob Steinhardt1Justin Gilmer3"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0007",
+   "text": "We introduce four new real-world distribution shift"
+  },
+  {
+   "id": "c000u0008",
+   "text": "datasets consisting of changes in image style, image blur-"
+  },
+  {
+   "id": "c000u0009",
+   "text": "riness, geographic location, camera operation, and more."
+  },
+  {
+   "id": "c000u0010",
+   "text": "With our new datasets, we take stock of previously proposed"
+  },
+  {
+   "id": "c000u0011",
+   "text": "methods for improving out-of-distribution robustness and"
+  },
+  {
+   "id": "c000u0012",
+   "text": "put them to the test. We ﬁnd that using larger models and"
+  },
+  {
+   "id": "c000u0013",
+   "text": "artiﬁcial data augmentations can improve robustness on real-"
+  },
+  {
+   "id": "c000u0014",
+   "text": "world distribution shifts, contrary to claims in prior work."
+  },
+  {
+   "id": "c000u0015",
+   "text": "We ﬁnd improvements in artiﬁcial robustness benchmarks"
+  },
+  {
+   "id": "c000u0016",
+   "text": "can transfer to real-world distribution shifts, contrary to"
+  },
+  {
+   "id": "c000u0017",
+   "text": "claims in prior work. Motivated by our observation that data"
+  },
+  {
+   "id": "c000u0018",
+   "text": "augmentations can help with real-world distribution shifts,"
+  },
+  {
+   "id": "c000u0019",
+   "text": "we also introduce a new data augmentation method which"
+  },
+  {
+   "id": "c000u0020",
+   "text": "advances the state-of-the-art and outperforms models pre-"
+  },
+  {
+   "id": "c000u0021",
+   "text": "trained with 1000\u0002more labeled data. Overall we ﬁnd that"
+  },
+  {
+   "id": "c000u0022",
+   "text": "some methods consistently help with distribution shifts in tex-"
+  },
+  {
+   "id": "c000u0023",
+   "text": "ture and local image statistics, but these methods do not help"
+  },
+  {
+   "id": "c000u0024",
+   "text": "with some other distribution shifts like geographic changes."
+  },
+  {
+   "id": "c000u0025",
+   "text": "Our results show that future research must study multiple"
+  },
+  {
+   "id": "c000u0026",
+   "text": "distribution shifts simultaneously, as we demonstrate that"
+  },
+  {
+   "id": "c000u0027",
+   "text": "no evaluated method consistently improves robustness."
+  },
+  {
+   "id": "c000u0028",
+   "text": "1. Introduction"
+  },
+  {
+   "id": "c000u0029",
+   "text": "While the research community must create robust models"
+  },
+  {
+   "id": "c000u0030",
+   "text": "that generalize to new scenarios, the robustness literature"
+  },
+  {
+   "id": "c000u0031",
+   "text": "[7,12] lacks consensus on evaluation benchmarks and con-"
+  },
+  {
+   "id": "c000u0032",
+   "text": "tains many dissonant hypotheses. Hendrycks et al., 2020 [ 17]"
+  },
+  {
+   "id": "c000u0033",
+   "text": "ﬁnd that many recent language models are already robust to"
+  },
+  {
+   "id": "c000u0034",
+   "text": "many forms of distribution shift, while others [ 42,13] ﬁnd"
+  },
+  {
+   "id": "c000u0035",
+   "text": "that vision models are largely fragile and argue that data aug-"
+  },
+  {
+   "id": "c000u0036",
+   "text": "mentation offers one solution. In contrast, other researchers"
+  },
+  {
+   "id": "c000u0037",
+   "text": "[34] provide results suggesting that using pretraining and"
+  },
+  {
+   "id": "c000u0038",
+   "text": "improving in-distribution test set accuracy improves natural"
+  },
+  {
+   "id": "c000u0039",
+   "text": "robustness, whereas other methods do not."
+  },
+  {
+   "id": "c000u0040",
+   "text": "*Equal contribution.1UC Berkeley,2UChicago,3Google. Code is"
+  },
+  {
+   "id": "c000u0041",
+   "text": "available at https://github.com/hendrycks/imagenet-r .Prior works have also offered various interpretations of"
+  },
+  {
+   "id": "c000u0042",
+   "text": "empirical results, such as the Texture Bias hypothesis that"
+  },
+  {
+   "id": "c000u0043",
+   "text": "convolutional networks are biased towards texture, harming"
+  },
+  {
+   "id": "c000u0044",
+   "text": "robustness [ 13]. Additionally, some authors posit a funda-"
+  },
+  {
+   "id": "c000u0045",
+   "text": "mental distinction between robustness on synthetic bench-"
+  },
+  {
+   "id": "c000u0046",
+   "text": "marks vs. real-world distribution shifts, casting doubt on the"
+  },
+  {
+   "id": "c000u0047",
+   "text": "generality of conclusions drawn from experiments conducted"
+  },
+  {
+   "id": "c000u0048",
+   "text": "on synthetic benchmarks [34]."
+  },
+  {
+   "id": "c000u0049",
+   "text": "It has been difﬁcult to arbitrate these hypotheses because"
+  },
+  {
+   "id": "c000u0050",
+   "text": "existing robustness datasets vary multiple factors (e.g., time,"
+  },
+  {
+   "id": "c000u0051",
+   "text": "camera, location, etc.) simultaneously in unspeciﬁed ways"
+  },
+  {
+   "id": "c000u0052",
+   "text": "[30,19]. Existing datasets also lack diversity such that it is"
+  },
+  {
+   "id": "c000u0053",
+   "text": "hard to extrapolate which methods will improve robustness"
+  },
+  {
+   "id": "c000u0054",
+   "text": "more broadly. To address these issues and test the methods"
+  },
+  {
+   "id": "c000u0055",
+   "text": "outlined above, we introduce four new robustness datasets"
+  },
+  {
+   "id": "c000u0056",
+   "text": "and a new data augmentation method."
+  },
+  {
+   "id": "c000u0057",
+   "text": "First we introduce ImageNet-Renditions (ImageNet-R),"
+  },
+  {
+   "id": "c000u0058",
+   "text": "a 30,000 image test set containing various renditions (e.g.,"
+  },
+  {
+   "id": "c000u0059",
+   "text": "paintings, embroidery, etc.) of ImageNet object classes."
+  },
+  {
+   "id": "c000u0060",
+   "text": "These renditions are naturally occurring, with textures and"
+  },
+  {
+   "id": "c000u0061",
+   "text": "local image statistics unlike those of ImageNet images, al-"
+  },
+  {
+   "id": "c000u0062",
+   "text": "lowing us to compare against gains on synthetic robustness"
+  },
+  {
+   "id": "c000u0063",
+   "text": "benchmarks."
+  },
+  {
+   "id": "c000u0064",
+   "text": "Next, we investigate the effect of changes in the image"
+  },
+  {
+   "id": "c000u0065",
+   "text": "capture process with StreetView StoreFronts (SVSF) and"
+  },
+  {
+   "id": "c000u0066",
+   "text": "DeepFashion Remixed (DFR). SVSF contains business store-"
+  },
+  {
+   "id": "c000u0067",
+   "text": "front images collected from Google StreetView, along with"
+  },
+  {
+   "id": "c000u0068",
+   "text": "metadata allowing us to vary location, year, and even the"
+  },
+  {
+   "id": "c000u0069",
+   "text": "camera type. DFR leverages the metadata from DeepFash-"
+  },
+  {
+   "id": "c000u0070",
+   "text": "ion2 [ 11] to systematically shift object occlusion, orienta-"
+  },
+  {
+   "id": "c000u0071",
+   "text": "tion, zoom, and scale at test time. Both SVSF and DFR"
+  },
+  {
+   "id": "c000u0072",
+   "text": "provide distribution shift controls and do not alter texture,"
+  },
+  {
+   "id": "c000u0073",
+   "text": "which remove possible confounding variables affecting prior"
+  },
+  {
+   "id": "c000u0074",
+   "text": "benchmarks."
+  },
+  {
+   "id": "c000u0075",
+   "text": "Additionally, we collect Real Blurry Images, which con-"
+  },
+  {
+   "id": "c000u0076",
+   "text": "sists of 1;000blurry natural images from a 100-class sub-"
+  },
+  {
+   "id": "c000u0077",
+   "text": "set of the ImageNet classes. This benchmark serves as a"
+  },
+  {
+   "id": "c000u0078",
+   "text": "real-world analog for the synthetic blur corruptions of the"
+  },
+  {
+   "id": "c000u0079",
+   "text": "ImageNet-C benchmark [15]. With it we ﬁnd that synthetic"
+  },
+  {
+   "id": "c000u0080",
+   "text": "corruptions correlate with corruptions that appear in the wild,"
+  },
+  {
+   "id": "c000u0081",
+   "text": "1arXiv:2006.16241v3  [cs.CV]  24 Jul 2021"
+  },
+  {
+   "id": "c000u0082",
+   "text": "Figure 1: Images from three of our four new datasets ImageNet-Renditions (ImageNet-R), DeepFashion Remixed (DFR),"
+  },
+  {
+   "id": "c000u0083",
+   "text": "and StreetView StoreFronts (SVSF). The SVSF images are recreated from the public Google StreetView. Our datasets test"
+  },
+  {
+   "id": "c000u0084",
+   "text": "robustness to various naturally occurring distribution shifts including rendition style, camera viewpoint, and geography."
+  },
+  {
+   "id": "c000u0085",
+   "text": "contradicting speculations from previous work [34]."
+  },
+  {
+   "id": "c000u0086",
+   "text": "Finally, we contribute DeepAugment to increase robust-"
+  },
+  {
+   "id": "c000u0087",
+   "text": "ness to some new types of distribution shift. This augmenta-"
+  },
+  {
+   "id": "c000u0088",
+   "text": "tion technique uses image-to-image neural networks for data"
+  },
+  {
+   "id": "c000u0089",
+   "text": "augmentation. DeepAugment improves robustness on our"
+  },
+  {
+   "id": "c000u0090",
+   "text": "newly introduced ImageNet-R benchmark and can also be"
+  },
+  {
+   "id": "c000u0091",
+   "text": "combined with other augmentation methods to outperform a"
+  },
+  {
+   "id": "c000u0092",
+   "text": "model pretrained on 1000\u0002more labeled data."
+  },
+  {
+   "id": "c000u0093",
+   "text": "We use these new datasets to test four overarching classes"
+  },
+  {
+   "id": "c000u0094",
+   "text": "of methods for improving robustness:"
+  },
+  {
+   "id": "c000u0095",
+   "text": "•Larger Models : increasing model size improves robust-"
+  },
+  {
+   "id": "c000u0096",
+   "text": "ness to distribution shift [15, 40]."
+  },
+  {
+   "id": "c000u0097",
+   "text": "•Self-Attention : adding self-attention layers to models"
+  },
+  {
+   "id": "c000u0098",
+   "text": "improves robustness [19]."
+  },
+  {
+   "id": "c000u0099",
+   "text": "•Diverse Data Augmentation : robustness can increase"
+  },
+  {
+   "id": "c000u0100",
+   "text": "through data augmentation [42]."
+  },
+  {
+   "id": "c000u0101",
+   "text": "•Pretraining : pretraining on larger and more diverse"
+  },
+  {
+   "id": "c000u0102",
+   "text": "datasets improves robustness [29, 16]."
+  },
+  {
+   "id": "c000u0103",
+   "text": "After examining our results on these four new datasets as"
+  },
+  {
+   "id": "c000u0104",
+   "text": "well as prior benchmarks, we can rule out several previous"
+  },
+  {
+   "id": "c000u0105",
+   "text": "hypotheses while strengthening support for others. As one"
+  },
+  {
+   "id": "c000u0106",
+   "text": "example, we ﬁnd that synthetic data augmentation robust-"
+  },
+  {
+   "id": "c000u0107",
+   "text": "ness interventions improve accuracy on ImageNet-R and"
+  },
+  {
+   "id": "c000u0108",
+   "text": "real-world image blur distribution shifts, which lends cre-"
+  },
+  {
+   "id": "c000u0109",
+   "text": "dence to the use of synthetic robustness benchmarks and also"
+  },
+  {
+   "id": "c000u0110",
+   "text": "reinforces the Texture Bias hypothesis. In the conclusion, we"
+  },
+  {
+   "id": "c000u0111",
+   "text": "summarize the various strands of evidence for and against"
+  },
+  {
+   "id": "c000u0112",
+   "text": "each hypothesis. Across our many experiments, we do not"
+  },
+  {
+   "id": "c000u0113",
+   "text": "ﬁnd a general method that consistently improves robust-"
+  },
+  {
+   "id": "c000u0114",
+   "text": "ness, and some hypotheses require additional qualiﬁcations."
+  },
+  {
+   "id": "c000u0115",
+   "text": "While robustness is often spoken of and measured as a single"
+  },
+  {
+   "id": "c000u0116",
+   "text": "scalar property like accuracy, our investigations show that"
+  },
+  {
+   "id": "c000u0117",
+   "text": "robustness is not so simple. Our results show that future"
+  },
+  {
+   "id": "c000u0118",
+   "text": "robustness research requires more thorough evaluation usingmore robustness datasets."
+  },
+  {
+   "id": "c000u0119",
+   "text": "2. Related Work"
+  },
+  {
+   "id": "c000u0120",
+   "text": "Robustness Benchmarks. Recent works [ 15,30,17]"
+  },
+  {
+   "id": "c000u0121",
+   "text": "have begun to characterize model performance on out-of-"
+  },
+  {
+   "id": "c000u0122",
+   "text": "distribution (OOD) data with various new test sets, with dis-"
+  },
+  {
+   "id": "c000u0123",
+   "text": "sonant ﬁndings. For instance, prior work [ 17] demonstrates"
+  },
+  {
+   "id": "c000u0124",
+   "text": "that modern language processing models are moderately ro-"
+  },
+  {
+   "id": "c000u0125",
+   "text": "bust to numerous naturally occurring distribution shifts, and"
+  },
+  {
+   "id": "c000u0126",
+   "text": "that IID accuracy is not straightforwardly predictive of OOD"
+  },
+  {
+   "id": "c000u0127",
+   "text": "accuracy for natural language tasks. For image recognition,"
+  },
+  {
+   "id": "c000u0128",
+   "text": "other work [ 15] analyzes image models and shows that they"
+  },
+  {
+   "id": "c000u0129",
+   "text": "are sensitive to various simulated image corruptions (e.g.,"
+  },
+  {
+   "id": "c000u0130",
+   "text": "noise, blur, weather, JPEG compression, etc.) from their"
+  },
+  {
+   "id": "c000u0131",
+   "text": "ImageNet-C benchmark."
+  },
+  {
+   "id": "c000u0132",
+   "text": "Recht et al., 2019 [ 30] reproduce the ImageNet [ 32] val-"
+  },
+  {
+   "id": "c000u0133",
+   "text": "idation set for use as a benchmark of naturally occurring"
+  },
+  {
+   "id": "c000u0134",
+   "text": "distribution shift in computer vision. Their evaluations show"
+  },
+  {
+   "id": "c000u0135",
+   "text": "a 11-14% drop in accuracy from ImageNet to the new valida-"
+  },
+  {
+   "id": "c000u0136",
+   "text": "tion set, named ImageNetV2, across a wide range of architec-"
+  },
+  {
+   "id": "c000u0137",
+   "text": "tures. [ 34] use ImageNetV2 to measure natural robustness"
+  },
+  {
+   "id": "c000u0138",
+   "text": "and conclude that methods such as data augmentation do"
+  },
+  {
+   "id": "c000u0139",
+   "text": "not signiﬁcantly improve robustness. Recently, [ 8] identify"
+  },
+  {
+   "id": "c000u0140",
+   "text": "statistical biases in ImageNetV2’s construction, and they"
+  },
+  {
+   "id": "c000u0141",
+   "text": "estimate that re-weighting ImageNetV2 to correct for these"
+  },
+  {
+   "id": "c000u0142",
+   "text": "biases results in a less substantial 3.6% drop."
+  },
+  {
+   "id": "c000u0143",
+   "text": "Data Augmentation. Recent works [ 13,42,18] demon-"
+  }
+ ]
+}

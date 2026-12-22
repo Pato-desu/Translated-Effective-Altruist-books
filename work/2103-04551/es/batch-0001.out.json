@@ -1,0 +1,484 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Comportamiento desde el vacío: preentrenamiento"
+  },
+  {
+   "id": "c000u0002",
+   "text": "activo no supervisado"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Hao Liu"
+  },
+  {
+   "id": "c000u0004",
+   "text": "UC Berkeley"
+  },
+  {
+   "id": "c000u0005",
+   "text": "hao.liu@cs.berkeley.eduPieter Abbeel"
+  },
+  {
+   "id": "c000u0006",
+   "text": "UC Berkeley"
+  },
+  {
+   "id": "c000u0007",
+   "text": "pabbeel@cs.berkeley.edu"
+  },
+  {
+   "id": "c000u0008",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Presentamos un nuevo método de preentrenamiento no supervisado para el aprendizaje por refuerzo"
+  },
+  {
+   "id": "c000u0010",
+   "text": "llamado APT, que significa Preentrenamiento Activo (Active Pre-Training). APT aprende comportamientos y"
+  },
+  {
+   "id": "c000u0011",
+   "text": "representaciones buscando activamente estados novedosos en entornos sin recompensa."
+  },
+  {
+   "id": "c000u0012",
+   "text": "La idea novedosa clave es explorar el entorno maximizando una entropía no paramétrica"
+  },
+  {
+   "id": "c000u0013",
+   "text": "calculada en un espacio de representación abstracto, lo que evita el desafiante"
+  },
+  {
+   "id": "c000u0014",
+   "text": "modelado de densidad y, en consecuencia, permite que nuestro enfoque escale mucho mejor en"
+  },
+  {
+   "id": "c000u0015",
+   "text": "entornos que tienen observaciones de alta dimensionalidad (por ejemplo, observaciones de imágenes)."
+  },
+  {
+   "id": "c000u0016",
+   "text": "Evaluamos empíricamente APT exponiéndolo a recompensas específicas de la tarea después de una larga fase"
+  },
+  {
+   "id": "c000u0017",
+   "text": "de preentrenamiento no supervisado. En los juegos de Atari, APT logra un rendimiento de nivel humano"
+  },
+  {
+   "id": "c000u0018",
+   "text": "en 12 juegos y obtiene un rendimiento altamente competitivo en comparación con los algoritmos"
+  },
+  {
+   "id": "c000u0019",
+   "text": "canónicos de aprendizaje por refuerzo totalmente supervisado. En la suite DMControl, APT supera a todas las líneas base"
+  },
+  {
+   "id": "c000u0020",
+   "text": "en términos de rendimiento asintótico y eficiencia de datos, y mejora drásticamente el"
+  },
+  {
+   "id": "c000u0021",
+   "text": "rendimiento en tareas que son extremadamente difíciles de entrenar desde cero."
+  },
+  {
+   "id": "c000u0022",
+   "text": "1 Introducción"
+  },
+  {
+   "id": "c000u0023",
+   "text": "El aprendizaje por refuerzo (RL, por sus siglas en inglés) proporciona un marco general para resolver desafiantes problemas"
+  },
+  {
+   "id": "c000u0024",
+   "text": "de toma de decisiones secuenciales. Cuando se combina con la aproximación de funciones, ha logrado un notable"
+  },
+  {
+   "id": "c000u0025",
+   "text": "éxito en el avance de la frontera de las tecnologías de IA. Estos hitos incluyen superar a los humanos"
+  },
+  {
+   "id": "c000u0026",
+   "text": "en juegos de computadora [ 40,51,64,5] y resolver tareas complejas de control robótico [ 3,1]. A pesar de estos"
+  },
+  {
+   "id": "c000u0027",
+   "text": "éxitos, deben entrenarse desde cero para maximizar la recompensa extrínseca para cada tarea encontrada."
+  },
+  {
+   "id": "c000u0028",
+   "text": "Esto contrasta marcadamente con cómo las criaturas inteligentes se adaptan rápidamente a nuevas tareas aprovechando"
+  },
+  {
+   "id": "c000u0029",
+   "text": "comportamientos adquiridos previamente. El preentrenamiento no supervisado, un marco que entrena modelos sin"
+  },
+  {
+   "id": "c000u0030",
+   "text": "supervisión experta, ha obtenido resultados prometedores en visión artificial [ 43,23,14] y modelado de lenguaje"
+  },
+  {
+   "id": "c000u0031",
+   "text": "natural [ 63,16,11]. La representación aprendida, cuando se ajusta en las tareas posteriores,"
+  },
+  {
+   "id": "c000u0032",
+   "text": "puede resolverlas eficientemente de manera de pocos disparos (few-shot). Con el crecimiento de los modelos y conjuntos de datos,"
+  },
+  {
+   "id": "c000u0033",
+   "text": "el rendimiento sigue mejorando de forma predecible segón las leyes de escala."
+  },
+  {
+   "id": "c000u0034",
+   "text": "Impulsados por la importancia de los datos masivos sin etiquetar, consideramos un escenario análogo de preentrenamiento"
+  },
+  {
+   "id": "c000u0035",
+   "text": "no supervisado en visión artificial donde las etiquetas se eliminan durante el entrenamiento. El objetivo del preentrenamiento"
+  },
+  {
+   "id": "c000u0036",
+   "text": "es lograr una adaptación eficiente a los datos para alguna tarea posterior definida en forma de recompensas. En"
+  },
+  {
+   "id": "c000u0037",
+   "text": "RL con preentrenamiento no supervisado, se permite que el agente entrene durante un largo período sin acceso"
+  },
+  {
+   "id": "c000u0038",
+   "text": "a la recompensa del entorno, y luego solo se expone a la recompensa durante la prueba. Primero probamos una"
+  },
+  {
+   "id": "c000u0039",
+   "text": "serie de métodos existentes para el preentrenamiento no supervisado para identificar qué brechas y desafíos existen,"
+  },
+  {
+   "id": "c000u0040",
+   "text": "evaluamos la bonificación basada en conteo [ 10], que anima al agente a visitar estados novedosos. Aplicamos"
+  },
+  {
+   "id": "c000u0041",
+   "text": "la bonificación basada en conteo a DrQ [ 33], que es el estado del arte actual en RL para entrenar a partir de píxeles. También"
+  },
+  {
+   "id": "c000u0042",
+   "text": "evaluamos representaciones preentrenadas en ImageNet. Los resultados se muestran en la Figura 1. Podemos"
+  },
+  {
+   "id": "c000u0043",
+   "text": "ver que la bonificación basada en conteo no logra superar el entrenamiento de DrQ desde cero. Hipotetizamos que la"
+  },
+  {
+   "id": "c000u0044",
+   "text": "ineficacia proviene de que el modelado de densidad a nivel de píxel es difícil. El preentrenamiento en ImageNet"
+  },
+  {
+   "id": "c000u0045",
+   "text": "tampoco supera el entrenamiento desde cero, lo cual también se ha demostrado en investigaciones previas"
+  },
+  {
+   "id": "c000u0046",
+   "text": "35ª Conferencia sobre Sistemas de Procesamiento de Información Neuronal (NeurIPS 2021).arXiv:2103.04551v4 [cs.LG] 28 oct 2021"
+  },
+  {
+   "id": "c000u0047",
+   "text": "en robótica del mundo real [ 29]. Creemos que la razón es que ninguno de los métodos existentes puede proporcionar"
+  },
+  {
+   "id": "c000u0048",
+   "text": "suficientes datos diversos. La exploración basada en conteo enfrenta la dificultad de estimar la densidad de datos"
+  },
+  {
+   "id": "c000u0049",
+   "text": "de alta dimensionalidad, mientras que el conjunto de datos ImageNet está fuera de distribución para DMControl."
+  },
+  {
+   "id": "c000u0050",
+   "text": "Pasos del entorno supervisado (×106)0100200300400Retorno del episodioHopper Hop"
+  },
+  {
+   "id": "c000u0051",
+   "text": "Algoritmo"
+  },
+  {
+   "id": "c000u0052",
+   "text": "DrQ desde cero"
+  },
+  {
+   "id": "c000u0053",
+   "text": "Preentrenamiento ImageNet"
+  },
+  {
+   "id": "c000u0054",
+   "text": "Bonificación basada en conteo"
+  },
+  {
+   "id": "c000u0055",
+   "text": "APT (nuestro)"
+  },
+  {
+   "id": "c000u0056",
+   "text": "Figura 1: Comparación del estado del arte en RL"
+  },
+  {
+   "id": "c000u0057",
+   "text": "basado en píxeles con preentrenamiento no supervisado. APT"
+  },
+  {
+   "id": "c000u0058",
+   "text": "(nuestro) y la bonificación basada en conteo (ambos basados en"
+  },
+  {
+   "id": "c000u0059",
+   "text": "DrQ [ 33]) se entrenan durante un largo período no supervisado"
+  },
+  {
+   "id": "c000u0060",
+   "text": "(5M de pasos en el entorno) sin acceso a la recompensa del"
+  },
+  {
+   "id": "c000u0061",
+   "text": "entorno, y luego se exponen a la recompensa del entorno"
+  },
+  {
+   "id": "c000u0062",
+   "text": "durante la prueba. APT supera significativamente al"
+  },
+  {
+   "id": "c000u0063",
+   "text": "entrenamiento de DrQ desde cero, a la bonificación basada en"
+  },
+  {
+   "id": "c000u0064",
+   "text": "conteo y al modelo preentrenado en ImageNet. Para abordar el problema de obtener datos diversos para"
+  },
+  {
+   "id": "c000u0065",
+   "text": "RL con preentrenamiento no supervisado, proponemos"
+  },
+  {
+   "id": "c000u0066",
+   "text": "recopilar activamente datos novedosos explorando áreas desconocidas"
+  },
+  {
+   "id": "c000u0067",
+   "text": "en el entorno agnóstico a la tarea. La intuición subyacente"
+  },
+  {
+   "id": "c000u0068",
+   "text": "es que una estrategia de exploración general tiene"
+  },
+  {
+   "id": "c000u0069",
+   "text": "que visitar, con alta probabilidad, cualquier estado donde"
+  },
+  {
+   "id": "c000u0070",
+   "text": "el agente pueda ser recompensado en una tarea de RL posterior."
+  },
+  {
+   "id": "c000u0071",
+   "text": "Concretamente, nuestro enfoque se basa en el principio de maximización"
+  },
+  {
+   "id": "c000u0072",
+   "text": "de la entropía [ 27,53]. Nuestra esperanza es que, al hacerlo,"
+  },
+  {
+   "id": "c000u0073",
+   "text": "el comportamiento y la representación aprendidos puedan ser"
+  },
+  {
+   "id": "c000u0074",
+   "text": "entrenados en todo el entorno siendo lo más agnósticos posible"
+  },
+  {
+   "id": "c000u0075",
+   "text": "a la tarea. Dado que la maximización de la entropía"
+  },
+  {
+   "id": "c000u0076",
+   "text": "en un espacio de estados de alta dimensionalidad es intratable, ya que"
+  },
+  {
+   "id": "c000u0077",
+   "text": "no se dispone de un modelo de densidad oráculo, recurrimos"
+  },
+  {
+   "id": "c000u0078",
+   "text": "al estimador de entropía basado en partículas [ 55,8]. Este"
+  },
+  {
+   "id": "c000u0079",
+   "text": "estimador es no paramétrico y asintóticamente no"
+  },
+  {
+   "id": "c000u0080",
+   "text": "sesgado. La idea clave es calcular el promedio de"
+  },
+  {
+   "id": "c000u0081",
+   "text": "la distancia euclidiana de cada partícula a sus vecinos más"
+  },
+  {
+   "id": "c000u0082",
+   "text": "cercanos para un conjunto de muestras. Consideramos un"
+  },
+  {
+   "id": "c000u0083",
+   "text": "espacio de representación abstracto para hacer que la"
+  },
+  {
+   "id": "c000u0084",
+   "text": "distancia sea significativa. Para aprender dicho espacio de"
+  },
+  {
+   "id": "c000u0085",
+   "text": "representación, adaptamos la idea del aprendizaje de representación contrastiva [ 14] para codificar observaciones de imágenes en un"
+  },
+  {
+   "id": "c000u0086",
+   "text": "espacio de menor dimensionalidad. Basándonos en esta idea, proponemos el Preentrenamiento Activo No Supervisado"
+  },
+  {
+   "id": "c000u0087",
+   "text": "(APT), ya que se anima al agente a explorar activamente y aprovechar la experiencia para aprender el comportamiento."
+  },
+  {
+   "id": "c000u0088",
+   "text": "Nuestro enfoque puede aplicarse a una amplia gama de algoritmos de RL existentes. En este artículo consideramos"
+  },
+  {
+   "id": "c000u0089",
+   "text": "aplicar nuestro enfoque a DrQ [ 33], que es un algoritmo de RL visual de vanguardia. En el subconjunto de 26 juegos de Atari,"
+  },
+  {
+   "id": "c000u0090",
+   "text": "APT mejora significativamente la eficiencia de datos de DrQ, logrando una mejora relativa del 54%."
+  },
+  {
+   "id": "c000u0091",
+   "text": "En la suite completa de 57 juegos de Atari [ 40], APT supera significativamente al estado del arte anterior, logrando"
+  },
+  {
+   "id": "c000u0092",
+   "text": "una puntuación mediana normalizada por humanos 3\u0002más alta que la puntuación más alta lograda por métodos previos de"
+  },
+  {
+   "id": "c000u0093",
+   "text": "RL no supervisado y DQN. En la suite de control de DeepMind, APT supera a DrQ y al RL no supervisado en términos"
+  },
+  {
+   "id": "c000u0094",
+   "text": "de rendimiento asintótico y eficiencia de datos, y resuelve tareas que son extremadamente difíciles de"
+  },
+  {
+   "id": "c000u0095",
+   "text": "entrenar desde cero. Las contribuciones de nuestro artículo se pueden resumir como: (i) Proponemos un nuevo"
+  },
+  {
+   "id": "c000u0096",
+   "text": "enfoque para el preentrenamiento no supervisado para RL visual basado en una maximización de la entropía"
+  },
+  {
+   "id": "c000u0097",
+   "text": "basada en partículas no paramétrica. (ii) Demostramos que nuestro método de preentrenamiento mejora significativamente la eficiencia de datos"
+  },
+  {
+   "id": "c000u0098",
+   "text": "para resolver tareas posteriores en DMControl y la suite de Atari."
+  },
+  {
+   "id": "c000u0099",
+   "text": "2 Marco del problema"
+  },
+  {
+   "id": "c000u0100",
+   "text": "Aprendizaje por refuerzo (RL) Un agente interactúa con su entorno incierto a lo largo de pasos de tiempo"
+  },
+  {
+   "id": "c000u0101",
+   "text": "discretos y recopila recompensas por acción, modelado como un Proceso de Decisión de Markov (MDP) [ 48], definido"
+  },
+  {
+   "id": "c000u0102",
+   "text": "por hS;A;T;\u001a 0;r;"
+  },
+  {
+   "id": "c000u0103",
+   "text": "i donde S\u0012RnS es un conjunto de estados de nS dimensiones, A\u0012RnA es un conjunto de acciones de nA-"
+  },
+  {
+   "id": "c000u0104",
+   "text": "dimensiones, T:S\u0002A\u0002S! [0;1] es la distribución de probabilidad de transición de estado. \u001a0:S!"
+  },
+  {
+   "id": "c000u0105",
+   "text": "[0;1] es la distribución sobre los estados iniciales, r:S\u0002A! R es la función de recompensa, y"
+  },
+  {
+   "id": "c000u0106",
+   "text": "2[0;1) es"
+  },
+  {
+   "id": "c000u0107",
+   "text": "el factor de descuento. En el estado del entorno s2S, el agente toma acciones a2A, en la dinámica (desconocida)"
+  },
+  {
+   "id": "c000u0108",
+   "text": "del entorno definida por la probabilidad de transición T(s0js;a), y la función de recompensa produce"
+  },
+  {
+   "id": "c000u0109",
+   "text": "una recompensa inmediatamente después de la acción at realizada en el estado st. Definimos el retorno descontado"
+  },
+  {
+   "id": "c000u0110",
+   "text": "G(st;at) =P1"
+  },
+  {
+   "id": "c000u0111",
+   "text": "l=0"
+  },
+  {
+   "id": "c000u0112",
+   "text": "lr(st+l;at+l) como la suma descontada de recompensas futuras recopiladas por el agente. En"
+  },
+  {
+   "id": "c000u0113",
+   "text": "el aprendizaje por refuerzo basado en valores, el agente aprende una estimación del retorno descontado esperado,"
+  },
+  {
+   "id": "c000u0114",
+   "text": "también conocido como función de valor estado-acción Q\u0019(st;at) =Est+1;at+1;:::\u0002P1"
+  },
+  {
+   "id": "c000u0115",
+   "text": "l=0"
+  },
+  {
+   "id": "c000u0116",
+   "text": "lr(st+l;at+l)\u0003"
+  },
+  {
+   "id": "c000u0117",
+   "text": ". Una forma comón"
+  },
+  {
+   "id": "c000u0118",
+   "text": "de derivar una nueva política a partir de una función de valor estado-acción es actuar de forma \u000f-voraz con respecto a los"
+  },
+  {
+   "id": "c000u0119",
+   "text": "valores de acción (discretos) o utilizar el gradiente de política para maximizar la función de valor (continuo)."
+  },
+  {
+   "id": "c000u0120",
+   "text": "RL de preentrenamiento no supervisado En el RL preentrenado, el agente se entrena en un MDP sin recompensa"
+  }
+ ]
+}

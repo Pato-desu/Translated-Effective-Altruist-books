@@ -2314,8 +2314,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · allfed / Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt · 1AsWHefwd9bvf4Rq7xM6YWK4J3K5RVs3F · 79 KB · txt · es done 2026-12-22 (10/10 batches, `Español/posts/Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt`)
 - [x] es · allfed / alvarado2019_20Greenhouses_20ramp_20up.pdf.txt · 1Rub9VVJqe6cvNTpi5s8nwVQAfhRjivtx · 79 KB · txt · es done 2026-12-22 (10/10 batches, `Español/posts/alvarado2019_20Greenhouses_20ramp_20up.pdf.txt`)
 - [x] es · allfed / Classification_20of_20GCRs_20AI.pdf.txt · 1mDI1EtIOglBkL7UpBjPsnAi_sh_7IY1P · 88 KB · txt · es done 2026-12-22 (11/11 batches, `Español/posts/Classification_20of_20GCRs_20AI.pdf.txt`)
-- [ ] es · allfed / Backyard_20food_20production_20in_20pandemics.pdf.txt · 1KAq-B8X5mO6q9Hfk0mN1ZLQELZf9BgHn · 91 KB · txt
-- [ ] es · allfed / H2_20SCP_20ASRS.pdf.txt · 1C3WVNIgH1lOwESoNLg-qQuTLwjT8IrCg · 94 KB · txt
+- [x] es · allfed / Backyard_20food_20production_20in_20pandemics.pdf.txt · 1KAq-B8X5mO6q9Hfk0mN1ZLQELZf9BgHn · 91 KB · txt · es done 2026-12-22 (12/12 batches, `Español/posts/Backyard_20food_20production_20in_20pandemics.pdf.txt`)
+- [x] es · allfed / H2_20SCP_20ASRS.pdf.txt · 1C3WVNIgH1lOwESoNLg-qQuTLwjT8IrCg · 94 KB · txt · es done 2026-12-22 (12/12 batches, `Español/posts/H2_20SCP_20ASRS.pdf.txt`)
 - [x] synthetic.pdf.txt · 1dGAKyRQa9uJ-zo_YCCUlwx0U9EQFOvQh · 99 KB · txt · allfed · es done 2026-10-28 (13/13 batches, `Español/posts/synthetic.pdf.txt`; the file was a PDF dump with one word per line, reflowed into paragraphs before splitting; the connector cut the last ~0.9 KB of the references)
 - [ ] es · allfed / rapid_repurposing.pdf.txt · 1fScUeNzq9zVptqKIZmX_1iABW4tSTkWA · 102 KB · txt
 - [ ] es · allfed / Methane_20SCP.pdf.txt · 1Np9xEFyeZeiHV8b5kPerlE-JuFPNBJpO · 103 KB · txt
@@ -2490,10 +2490,10 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · chai / 2012.10800.txt · 1AtrOHZJFfVzcS-RGYd8ys4Ondize2Rfm · 58 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/2012.10800.txt`)
 - [x] es · chai / 94130ea17023c4837f0dcdda95034b65-Paper.txt · 1bpyYaJL3AsePA_8URn5WYXEkkAfD8vHP · 60 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/94130ea17023c4837f0dcdda95034b65-Paper.txt`)
 - [x] es · chai / 2003.06417.txt · 1j9s3itDN22nF-jiubrwRA9BcBWWKrPhO · 60 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/2003.06417.txt`)
-- [ ] es · chai / 1812.04606.txt · 1rNVfjiQbVluSaLtmygfeYUTtNFZ7An4r · 64 KB · txt
-- [ ] es · chai / 2006.16241.txt · 1HnLj0IxQuJDO_QNUcs0Ex1BU4982Le7A · 64 KB · txt
-- [ ] es · chai / 2103.03386.txt · 1o1DhgJiMIFcj3WUscoYJx9jtesMLg3WA · 65 KB · txt
-- [ ] es · chai / 2107.07394.txt · 17kyK-B11vqozH4x7e3DzMbmUEvXPKZPB · 65 KB · txt
+- [x] es · chai / 1812.04606.txt · 1rNVfjiQbVluSaLtmygfeYUTtNFZ7An4r · 64 KB · txt · es done 2026-12-22 (8/8 batches, `Español/posts/1812.04606.txt`)
+- [x] es · chai / 2006.16241.txt · 1HnLj0IxQuJDO_QNUcs0Ex1BU4982Le7A · 64 KB · txt · es done 2026-12-22 (8/8 batches, `Español/posts/2006.16241.txt`)
+- [x] es · chai / 2103.03386.txt · 1o1DhgJiMIFcj3WUscoYJx9jtesMLg3WA · 65 KB · txt · es done 2026-12-22 (8/8 batches, `Español/posts/2103.03386.txt`)
+- [x] es · chai / 2107.07394.txt · 17kyK-B11vqozH4x7e3DzMbmUEvXPKZPB · 65 KB · txt · es done 2026-12-22 (8/8 batches, `Español/posts/2107.07394.txt`)
 - [ ] es · chai / 2103.04551.txt · 1_ZI7r0DTWFAmYg2Ef5kdsoakeUbc7ALm · 67 KB · txt
 - [ ] es · chai / 2205.10816.txt · 1BAqv3BQM0VlPIwW4sBP_L3VEQrLtwjjo · 70 KB · txt
 - [ ] es · chai / s41598-022-05729-3.txt · 10tYUEy4zqXnfdlF0TvrMq36C6E4GpIg9 · 70 KB · txt

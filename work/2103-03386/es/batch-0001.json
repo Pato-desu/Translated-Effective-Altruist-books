@@ -1,0 +1,644 @@
+{
+ "book": "2103-03386",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Clusterability in Neural Networks"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Daniel Filan1, *, Stephen Casper2, *, Shlomi Hod3, *,"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Cody Wild1, Andrew Critch1, Stuart Russell1"
+  },
+  {
+   "id": "c000u0004",
+   "text": "1UC Berkeley,2Harvard,3Boston University"
+  },
+  {
+   "id": "c000u0005",
+   "text": "fdaniel ﬁlan, codywild, critch, russell g@berkeley.edu, scasper@college.harvard.edu, shlomi@bu.edu"
+  },
+  {
+   "id": "c000u0006",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0007",
+   "text": "The learned weights of a neural network have often been con-"
+  },
+  {
+   "id": "c000u0008",
+   "text": "sidered devoid of scrutable internal structure. In this paper,"
+  },
+  {
+   "id": "c000u0009",
+   "text": "however, we look for structure in the form of clusterabil-"
+  },
+  {
+   "id": "c000u0010",
+   "text": "ity: how well a network can be divided into groups of neu-"
+  },
+  {
+   "id": "c000u0011",
+   "text": "rons with strong internal connectivity but weak external con-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "nectivity. We ﬁnd that a trained neural network is typically"
+  },
+  {
+   "id": "c000u0013",
+   "text": "more clusterable than randomly initialized networks, and of-"
+  },
+  {
+   "id": "c000u0014",
+   "text": "ten clusterable relative to random networks with the same dis-"
+  },
+  {
+   "id": "c000u0015",
+   "text": "tribution of weights. We also exhibit novel methods to pro-"
+  },
+  {
+   "id": "c000u0016",
+   "text": "mote clusterability in neural network training, and ﬁnd that"
+  },
+  {
+   "id": "c000u0017",
+   "text": "in multi-layer perceptrons they lead to more clusterable net-"
+  },
+  {
+   "id": "c000u0018",
+   "text": "works with little reduction in accuracy. Understanding and"
+  },
+  {
+   "id": "c000u0019",
+   "text": "controlling the clusterability of neural networks will hope-"
+  },
+  {
+   "id": "c000u0020",
+   "text": "fully render their inner workings more interpretable to engi-"
+  },
+  {
+   "id": "c000u0021",
+   "text": "neers by facilitating partitioning into meaningful clusters."
+  },
+  {
+   "id": "c000u0022",
+   "text": "Modularity is a common property of biological and engi-"
+  },
+  {
+   "id": "c000u0023",
+   "text": "neered systems (Clune, Mouret, and Lipson 2013; Baldwin"
+  },
+  {
+   "id": "c000u0024",
+   "text": "and Clark 2000; Booch et al. 2007). Reasons for modularity"
+  },
+  {
+   "id": "c000u0025",
+   "text": "include adaptability and the ability to handle different situ-"
+  },
+  {
+   "id": "c000u0026",
+   "text": "ations with common sub-problems. It is also desirable from"
+  },
+  {
+   "id": "c000u0027",
+   "text": "a perspective of transparency: modular systems allow those"
+  },
+  {
+   "id": "c000u0028",
+   "text": "analyzing the system to inspect the function of individual"
+  },
+  {
+   "id": "c000u0029",
+   "text": "modules and combine their understanding of each into an"
+  },
+  {
+   "id": "c000u0030",
+   "text": "understanding of the entire system."
+  },
+  {
+   "id": "c000u0031",
+   "text": "In this work, we study a graph-theoretic analog to modu-"
+  },
+  {
+   "id": "c000u0032",
+   "text": "larity: the extent to which a network can be partitioned into"
+  },
+  {
+   "id": "c000u0033",
+   "text": "sets of neurons where each set is strongly internally con-"
+  },
+  {
+   "id": "c000u0034",
+   "text": "nected, but only weakly connected to other sets. This deﬁ-"
+  },
+  {
+   "id": "c000u0035",
+   "text": "nition refers only to the learned weights of the network, not"
+  },
+  {
+   "id": "c000u0036",
+   "text": "to the data distribution, nor to the distributions of outputs or"
+  },
+  {
+   "id": "c000u0037",
+   "text": "activations of the model. More speciﬁcally, we use a spec-"
+  },
+  {
+   "id": "c000u0038",
+   "text": "tral clustering algorithm (Shi and Malik 2000) to decompose"
+  },
+  {
+   "id": "c000u0039",
+   "text": "trained networks into clusters, and measure the goodness of"
+  },
+  {
+   "id": "c000u0040",
+   "text": "this decomposition. Since any degree of non-uniformity of"
+  },
+  {
+   "id": "c000u0041",
+   "text": "weights can induce clusterability, we also measure the rela-"
+  },
+  {
+   "id": "c000u0042",
+   "text": "tive clusterability of a network compared to networks with"
+  },
+  {
+   "id": "c000u0043",
+   "text": "the same set of weights in each layer but shufﬂed randomly,"
+  },
+  {
+   "id": "c000u0044",
+   "text": "in order to determine whether any clusterability is simply"
+  },
+  {
+   "id": "c000u0045",
+   "text": "due to each layer’s distribution of weights."
+  },
+  {
+   "id": "c000u0046",
+   "text": "We conduct an empirical investigation into the clus-"
+  },
+  {
+   "id": "c000u0047",
+   "text": "terability of multi-layer perceptrons (MLPs) and convolu-"
+  },
+  {
+   "id": "c000u0048",
+   "text": "tional neural networks (CNNs) trained on MNIST, Fashion-"
+  },
+  {
+   "id": "c000u0049",
+   "text": "* Primary authors."
+  },
+  {
+   "id": "c000u0050",
+   "text": "Figure 1: A pruned neural network, split into clusters."
+  },
+  {
+   "id": "c000u0051",
+   "text": "MNIST, and CIFAR-10 (LeCun et al. 1998; Xiao, Rasul,"
+  },
+  {
+   "id": "c000u0052",
+   "text": "and V ollgraf 2017; Krizhevsky 2009), using weight prun-"
+  },
+  {
+   "id": "c000u0053",
+   "text": "ing and other regularization methods. We also test if clus-"
+  },
+  {
+   "id": "c000u0054",
+   "text": "terability can be induced by training on datasets that bene-"
+  },
+  {
+   "id": "c000u0055",
+   "text": "ﬁt from some degree of parallelism to classify. In addition,"
+  },
+  {
+   "id": "c000u0056",
+   "text": "we test the clusterability of neural networks trained by other"
+  },
+  {
+   "id": "c000u0057",
+   "text": "researchers in the VGG, ResNet, and Inception families (Si-"
+  },
+  {
+   "id": "c000u0058",
+   "text": "monyan and Zisserman 2015; He et al. 2016a; Szegedy et al."
+  },
+  {
+   "id": "c000u0059",
+   "text": "2016) for ImageNet classiﬁcation (Deng et al. 2009). Fi-"
+  },
+  {
+   "id": "c000u0060",
+   "text": "nally, we investigate two ways of training neural networks"
+  },
+  {
+   "id": "c000u0061",
+   "text": "speciﬁcally to promote clusterability: regularizing for clus-"
+  },
+  {
+   "id": "c000u0062",
+   "text": "terability and clusterable initialization."
+  },
+  {
+   "id": "c000u0063",
+   "text": "Our main contributions are:"
+  },
+  {
+   "id": "c000u0064",
+   "text": "• Presenting a deﬁnition of absolute and relative clusterabil-"
+  },
+  {
+   "id": "c000u0065",
+   "text": "ity of a neural network (section 1)."
+  },
+  {
+   "id": "c000u0066",
+   "text": "• Showing that trained neural networks are often more ab-"
+  },
+  {
+   "id": "c000u0067",
+   "text": "solutely clusterable than randomly initialized networks"
+  },
+  {
+   "id": "c000u0068",
+   "text": "(sections 2 and 3)."
+  },
+  {
+   "id": "c000u0069",
+   "text": "• Showing that neural networks trained with dropout and/or"
+  },
+  {
+   "id": "c000u0070",
+   "text": "weight pruning are typically relatively clusterable, and"
+  },
+  {
+   "id": "c000u0071",
+   "text": "often more clusterable than all 50 shufﬂed networks to"
+  },
+  {
+   "id": "c000u0072",
+   "text": "which we compare them (sections 2 and 3)."
+  },
+  {
+   "id": "c000u0073",
+   "text": "• Showing that large neural networks trained for state-of-"
+  },
+  {
+   "id": "c000u0074",
+   "text": "the-art ImageNet classiﬁcation are reliably more cluster-"
+  },
+  {
+   "id": "c000u0075",
+   "text": "able than 99 out of 100 shufﬂed networks, and that a mid-"
+  },
+  {
+   "id": "c000u0076",
+   "text": "sized VGG trained with dropout and weight pruning on"
+  },
+  {
+   "id": "c000u0077",
+   "text": "CIFAR-10 classiﬁcation reliably produces networks more"
+  },
+  {
+   "id": "c000u0078",
+   "text": "clusterable than all 50 of their shufﬂes (section 3).arXiv:2103.03386v1  [cs.NE]  4 Mar 2021"
+  },
+  {
+   "id": "c000u0079",
+   "text": "• Demonstrating novel methods of promoting clusterability"
+  },
+  {
+   "id": "c000u0080",
+   "text": "in MLPs in a way that is compatible with standard neural"
+  },
+  {
+   "id": "c000u0081",
+   "text": "network architectures and training procedures, with little"
+  },
+  {
+   "id": "c000u0082",
+   "text": "loss in accuracy (section 4)."
+  },
+  {
+   "id": "c000u0083",
+   "text": "Code is available at https://github.com/dﬁlan/"
+  },
+  {
+   "id": "c000u0084",
+   "text": "clusterability inneural networks."
+  },
+  {
+   "id": "c000u0085",
+   "text": "1 Clustering Neural Networks"
+  },
+  {
+   "id": "c000u0086",
+   "text": "1.1 Deﬁnitions"
+  },
+  {
+   "id": "c000u0087",
+   "text": "We represent a neural network as a weighted, undirected"
+  },
+  {
+   "id": "c000u0088",
+   "text": "graphG. To do this for an MLP, we identify each neuron"
+  },
+  {
+   "id": "c000u0089",
+   "text": "with any incoming or outgoing non-zero weights1, including"
+  },
+  {
+   "id": "c000u0090",
+   "text": "the pixel inputs and logit outputs, with an integer between 1"
+  },
+  {
+   "id": "c000u0091",
+   "text": "andN, whereNis the total number of neurons, and take"
+  },
+  {
+   "id": "c000u0092",
+   "text": "the set of neurons to be the set Vof vertices in G. Two neu-"
+  },
+  {
+   "id": "c000u0093",
+   "text": "rons have an undirected edge between them if they are in"
+  },
+  {
+   "id": "c000u0094",
+   "text": "adjacent layers, and the weight of the edge is equal to the"
+  },
+  {
+   "id": "c000u0095",
+   "text": "absolute value of the weight of the connection between the"
+  },
+  {
+   "id": "c000u0096",
+   "text": "two neurons. We represent the set of weights by the adja-"
+  },
+  {
+   "id": "c000u0097",
+   "text": "cency matrix Adeﬁned byAij=Aji:=the edge weight"
+  },
+  {
+   "id": "c000u0098",
+   "text": "between neurons iandj. If there is no edge between iand"
+  },
+  {
+   "id": "c000u0099",
+   "text": "j, thenAij=Aji:= 0 . As such,Aencodes all the weight"
+  },
+  {
+   "id": "c000u0100",
+   "text": "matrices of the neural network, but not the biases."
+  },
+  {
+   "id": "c000u0101",
+   "text": "For a CNN, the ‘neurons’ we use are channels of the hid-"
+  },
+  {
+   "id": "c000u0102",
+   "text": "den layers—we omit the input layer and fully-connected lay-"
+  },
+  {
+   "id": "c000u0103",
+   "text": "ers at the end of the network. In this case, the weight of"
+  },
+  {
+   "id": "c000u0104",
+   "text": "the edge between two channels is the L1norm of the two-"
+  },
+  {
+   "id": "c000u0105",
+   "text": "dimensional slice of the convolutional ﬁlter by which the"
+  },
+  {
+   "id": "c000u0106",
+   "text": "input channel maps to the output channel.2When batch nor-"
+  },
+  {
+   "id": "c000u0107",
+   "text": "malization is used between two convolutional layers, we di-"
+  },
+  {
+   "id": "c000u0108",
+   "text": "vide weights by the moving standard deviation and multiply"
+  },
+  {
+   "id": "c000u0109",
+   "text": "them by the scaling factor"
+  },
+  {
+   "id": "c000u0110",
+   "text": "The degree of a neuron iis deﬁned by di:=P"
+  },
+  {
+   "id": "c000u0111",
+   "text": "jAij. The"
+  },
+  {
+   "id": "c000u0112",
+   "text": "degree matrix Dis a diagonal matrix where the diagonal"
+  },
+  {
+   "id": "c000u0113",
+   "text": "elements are the degrees: Dii:=di. We deﬁne the volume"
+  },
+  {
+   "id": "c000u0114",
+   "text": "of a set of neurons X\u0012Vas vol (X) :=P"
+  },
+  {
+   "id": "c000u0115",
+   "text": "i2Xdi, and the"
+  },
+  {
+   "id": "c000u0116",
+   "text": "weight between two disjoint sets of neurons X;Y\u0012Vas"
+  },
+  {
+   "id": "c000u0117",
+   "text": "W(X;Y ) :=P"
+  },
+  {
+   "id": "c000u0118",
+   "text": "i2X;j2YAij. IfX\u0012Vis a set of neurons,"
+  },
+  {
+   "id": "c000u0119",
+   "text": "then we denote its complement as \u0016X:=VnX."
+  },
+  {
+   "id": "c000u0120",
+   "text": "A partition of the network is a collection of disjoint"
+  },
+  {
+   "id": "c000u0121",
+   "text": "subsetsX1;:::;X k\u0012Vwhose union forms the whole"
+  },
+  {
+   "id": "c000u0122",
+   "text": "vertex set. Our ‘goodness measure’ of a partition is the"
+  },
+  {
+   "id": "c000u0123",
+   "text": "normalized cut metric (Shi and Malik 2000) deﬁned as"
+  },
+  {
+   "id": "c000u0124",
+   "text": "n-cut(X1;:::;X k) :=Pk"
+  },
+  {
+   "id": "c000u0125",
+   "text": "i=1W(Xi;\u0016Xi)=vol(Xi), which"
+  },
+  {
+   "id": "c000u0126",
+   "text": "we call ‘n-cut’ in text. The n-cut will be low if neurons in"
+  },
+  {
+   "id": "c000u0127",
+   "text": "the same partition element tend to share high-weight edges"
+  },
+  {
+   "id": "c000u0128",
+   "text": "and those in different partition elements share low-weight"
+  },
+  {
+   "id": "c000u0129",
+   "text": "edges or no edges at all, as long as the sums of degrees of"
+  },
+  {
+   "id": "c000u0130",
+   "text": "neurons in each partition element are roughly balanced.3"
+  },
+  {
+   "id": "c000u0131",
+   "text": "1When networks are pruned, often some neurons have all in-"
+  },
+  {
+   "id": "c000u0132",
+   "text": "cident weights pruned away, leaving them with no functional role"
+  },
+  {
+   "id": "c000u0133",
+   "text": "in the network. We ignore these neurons in order to run spectral"
+  },
+  {
+   "id": "c000u0134",
+   "text": "clustering."
+  },
+  {
+   "id": "c000u0135",
+   "text": "2We also tried constructing the graph with the L2norm, and"
+  },
+  {
+   "id": "c000u0136",
+   "text": "found essentially similar results."
+  },
+  {
+   "id": "c000u0137",
+   "text": "3For a probabilistic interpretation of n-cut that gives more intu-"
+  },
+  {
+   "id": "c000u0138",
+   "text": "itive meaning to the quantity, see appendix A.1.Algorithm 1 Normalized Spectral Clustering"
+  },
+  {
+   "id": "c000u0139",
+   "text": "Input: Adjacency matrix A, numberkof clusters"
+  },
+  {
+   "id": "c000u0140",
+   "text": "Compute the normalized Laplacian Lnorm"
+  },
+  {
+   "id": "c000u0141",
+   "text": "Compute the ﬁrst keigenvectors u1;:::;u k2RNof"
+  },
+  {
+   "id": "c000u0142",
+   "text": "Lnorm"
+  },
+  {
+   "id": "c000u0143",
+   "text": "Form the matrix U2Rk\u0002Nwhosejthrow isu&gt;"
+  },
+  {
+   "id": "c000u0144",
+   "text": "j"
+  },
+  {
+   "id": "c000u0145",
+   "text": "Forn2f1;:::;Ng, letyn2Rkbe thenthcolumn ofU"
+  },
+  {
+   "id": "c000u0146",
+   "text": "Cluster the points (yn)N"
+  },
+  {
+   "id": "c000u0147",
+   "text": "n=1with thek-means algorithm"
+  },
+  {
+   "id": "c000u0148",
+   "text": "into clusters C1;:::;C k"
+  },
+  {
+   "id": "c000u0149",
+   "text": "Return: ClustersX1;:::;X kwithXi=fn2"
+  },
+  {
+   "id": "c000u0150",
+   "text": "f1;:::;Ngjyn2Cig"
+  },
+  {
+   "id": "c000u0151",
+   "text": "Finally, the graph Laplacian is deﬁned as L:=D\u0000A,4"
+  },
+  {
+   "id": "c000u0152",
+   "text": "and the normalized Laplacian as Lnorm :=D\u00001L.Lnorm"
+  },
+  {
+   "id": "c000u0153",
+   "text": "is a positive semi-deﬁnite matrix with Nreal-valued non-"
+  },
+  {
+   "id": "c000u0154",
+   "text": "negative eigenvalues (von Luxburg 2007). The eigenvec-"
+  },
+  {
+   "id": "c000u0155",
+   "text": "tors and eigenvalues of Lnormare the generalized eigenvec-"
+  },
+  {
+   "id": "c000u0156",
+   "text": "tors and eigenvalues of the generalized eigenvalue problem"
+  },
+  {
+   "id": "c000u0157",
+   "text": "Lu=\u0015Du ."
+  },
+  {
+   "id": "c000u0158",
+   "text": "1.2 Spectral Clustering"
+  },
+  {
+   "id": "c000u0159",
+   "text": "To measure the clusterability of a graph, we use a spec-"
+  }
+ ]
+}
