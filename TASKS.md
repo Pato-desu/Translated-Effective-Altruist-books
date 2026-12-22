@@ -147,7 +147,7 @@
 
 - [ ] **M4.10 Repair published Gemini digit-accent leaks (`investigaci3n`)** · 1.5h
   - **Done:** Report: `reports/digit-accent-leaks.md` lists no file left to repair; `python scripts/fix_accents.py` dry run over the papers in the table shows 0 changes; repaired batches re-collected and passing.
-  - Why (2026-12-22): Gemini wrote accented letters as `3` in some batches and QA let them through; about 11 published papers are affected. `qa.py` now rejects new ones.
+  - Why (2026-12-22): Gemini wrote accented letters as `3` in some batches and QA let them through; about 13 published papers were affected (10 repaired 2026-12-22). `qa.py` now rejects new ones.
 
 ## Blocked (owner)
 ## Stuck
