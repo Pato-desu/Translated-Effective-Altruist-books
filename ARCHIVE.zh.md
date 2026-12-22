@@ -2669,3 +2669,5 @@
 | **2205.10816** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2205.10816.txt) · [英语 TXT](English%2C%20Original/posts/2205.10816.txt) |
 | **s41598-022-05729-3** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/s41598-022-05729-3.txt) · [英语 TXT](English%2C%20Original/posts/s41598-022-05729-3.txt) |
 | **morgan2022experimental** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/morgan2022experimental.txt) · [英语 TXT](English%2C%20Original/posts/morgan2022experimental.txt) |
+| **2110.08058** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2110.08058.txt) · [英语 TXT](English%2C%20Original/posts/2110.08058.txt) |
+| **2012.02096** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2012.02096.txt) · [英语 TXT](English%2C%20Original/posts/2012.02096.txt) |

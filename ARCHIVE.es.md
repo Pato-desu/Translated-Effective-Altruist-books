@@ -2669,3 +2669,5 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **2205.10816** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/2205.10816.txt) · [Inglés TXT](English%2C%20Original/posts/2205.10816.txt) |
 | **s41598-022-05729-3** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/s41598-022-05729-3.txt) · [Inglés TXT](English%2C%20Original/posts/s41598-022-05729-3.txt) |
 | **morgan2022experimental** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/morgan2022experimental.txt) · [Inglés TXT](English%2C%20Original/posts/morgan2022experimental.txt) |
+| **2110.08058** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/2110.08058.txt) · [Inglés TXT](English%2C%20Original/posts/2110.08058.txt) |
+| **2012.02096** | chai | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/2012.02096.txt) · [Inglés TXT](English%2C%20Original/posts/2012.02096.txt) |

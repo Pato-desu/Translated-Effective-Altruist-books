@@ -1,0 +1,947 @@
+arXiv
+CUANTIFICACIÓN DE LA ESPECIALIZACIÓN LOCAL EN REDES NEURONALES
+PROFUNDAS
+Shlomi Hod,1;3 Daniel Filan,1;2 Stephen Casper,1;4
+Andrew Critch,1;2 Stuart Russell1;2
+1Centro de Inteligencia Compatible con Humanos (CHAI)
+2Universidad de California en Berkeley
+3Universidad de Boston
+4Laboratorio de Ciencias de la Computación e Inteligencia Artificial del MIT (CSAIL)
+Contribución igualitaria
+shlomi@bu.edu daniel filan@berkeley.edu scasper@csail.mit.edu
+RESUMEN
+Una red neuronal está localizada y especializada en la medida en que partes de su grafo
+computacional (es decir, su estructura) pueden representarse de forma abstracta como si realizaran alguna subtarea
+comprensible relevante para la tarea general (es decir, la funcionalidad). ¿Están las redes neuronales profundas
+modernas especializadas localmente? ¿Cómo se puede cuantificar esto? En este artículo, consideramos
+el problema de tomar una red neuronal cuyos neuronas están divididas en
+clústeres, y cuantificar cuán funcionalmente especializadas son dichos clústeres. Proponemos
+dos indicadores indirectos para esto: la importancia, que refleja cuán cruciales son los conjuntos de neuronas para
+el rendimiento de la red; y la coherencia, que refleja cuán consistentemente se asocian sus neuronas
+con las características de las entradas. Para medir estos indicadores, desarrollamos un conjunto de
+métodos estadísticos basados en técnicas utilizadas tradicionalmente para interpretar neuronas
+individuales. Aplicamos los indicadores a particiones generadas mediante agrupamiento espectral de una
+representación en grafo de las neuronas de la red, con aristas determinadas ya sea por los pesos de la
+red o por las correlaciones de las activaciones. Demostramos que estas particiones, incluso
+aquellas basadas únicamente en los pesos (es decir, estrictamente a partir de un análisis sin ejecución en tiempo de ejecución), revelan grupos
+de neuronas que son importantes y coherentes. Estos resultados sugieren que la partición basada en
+grafos puede revelar especialización local y que se pueden utilizar métodos estadísticos
+para filtrar automáticamente conjuntos de neuronas que puedan entenderse de manera abstracta. El código
+está disponible en https://github.com/thestephencasper/local specialization.
+1 INTRODUCCIÓN
+La modularidad es una propiedad común de los sistemas complejos, tanto naturales como artificiales (Clune et al., 2013;
+Baldwin & Clark, 2000; Booch et al., 2007). La capacidad de un sistema para separar diferentes subtareas
+en componentes arquitectónicos distintos tiene beneficios como la inteligibilidad y la adaptabilidad. Por lo tanto,
+sería valioso determinar hasta qué punto las redes neuronales están especializadas localmente: es
+decir, cuánto se puede abstraer su funcionalidad en subtareas comprensibles, cada una localizada en
+diferentes grupos de neuronas. Trabajos anteriores (Filan et al., 2021) han producido métodos para particionar una
+red en grupos conectados de neuronas. En este artículo, nos centramos en desarrollar indicadores cuantificables
+de la especialización local. Luego los aplicamos, junto con variantes de estos métodos de partición, a
+una variedad de redes de clasificación de imágenes.
+Existe un conjunto de investigaciones dedicadas a desarrollar redes que o bien tienen bloques de construcción
+arquitectónicos distintos (Alet et al., 2018; Parascandolo et al., 2018; Goyal et al., 2019) o bien se entrenan de
+una manera que promueve la modularidad mediante regularización o aislamiento de parámetros (Kirsch et al., 2018; De Lange
+et al., 2019; Filan et al., 2021). Sin embargo, en el aprendizaje automático, es más común encontrar redes
+cuya arquitectura y entrenamiento no están diseñados para separar el cálculo de subtareas. Por
+ejemplo, en visión por computador, las redes generalmente se entrenan de extremo a extremo con todos los filtros de una
+capa conectados a todos los filtros de la siguiente. ¿Aun así muestran tales redes especialización local?
+Existen ciertas evidencias de esto. Por ejemplo, mediante una investigación manual metódica, Cammarata
+et al. (2020) descubrieron subredes que realizan subtareas explicables por humanos, como la
+1arXiv:2110.08058v2 [cs.LG] 7 feb 2022
+arXiv
+detección de automóviles a través de neuronas que detectan diferentes partes del automóvil. Detectar la especialización local en redes
+de una manera más escalable nos ayudaría a ampliar nuestra comprensión de su dinámica de aprendizaje y a expandir
+nuestra caja de herramientas de interpretabilidad al sugerir un nivel adicional de abstracción más allá de los métodos
+de una sola neurona.
+En este artículo, analizamos sistemáticamente hasta qué punto las redes que no se entrenan explícitamente
+para ser modulares muestran de todos modos especialización local. Primero, esto requiere un método para descomponer
+el grafo computacional de una red en grupos de neuronas. Para ello, utilizamos el agrupamiento espectral
+en una representación en grafo de la red, utilizando una extensión de los métodos de Filan et al. (2021).
+Segundo, esto requiere un método escalable para aproximar el grado en que una partición muestra
+especialización local. Hacemos esto aplicando herramientas de interpretabilidad a clústeres de neuronas como una forma de
+cuantificar indicadores de la especialización local.
+Indicadores de la especialización local: Nuestra definición de especialización local requiere que subtareas
+comprensibles para los humanos y relevantes para la tarea general estén localizadas en subconjuntos particulares de neuronas.
+Sin embargo, determinar esto directamente requeriría un humano en el ciclo, lo que dificulta escalar
+dicho método. Por lo tanto: ¿cómo se podría automatizar la medición de la especialización local? Considere un prototipo
+idealizado de una red altamente modular que tiene subconjuntos de neuronas que realizan subtareas en las cuales (1)
+cada subtarea es necesaria para un alto rendimiento en la tarea general, (2) cada subtarea está implementada
+por un solo subconjunto, y (3) cada subconjunto ejecuta una única subtarea. La combinación de (1)
+y (2) sugiere que la eliminación de uno de los subconjuntos de la red perjudicaría el rendimiento
+porque a la red le falta la implementación de una subtarea necesaria que está localizada en dicho subconjunto.
+Decimos que tal subconjunto es importante. A continuación, dado que las neuronas se entienden con frecuencia como detectores
+de características, (3) sugiere que las neuronas de un subconjunto deben tender a ser fuertemente activadas por entradas que
+contienen características relevantes para la subtarea del subconjunto. Decimos que tal subconjunto es coherente. La figura 4 del
+apéndice A.5 proporciona un ejemplo ilustrativo de coherencia en redes entrenadas en una tarea que se presta
+al procesamiento en paralelo de subtareas (aunque este no es uno de nuestros experimentos clave presentados
+en la sección 4). Medir la importancia y la coherencia ofrece así una idea del grado en que una
+partición de las neuronas de una red contiene subconjuntos que cumplen estas condiciones prototípicas, a pesar
+de no satisfacerlas perfectamente.
+Resultados y contribuciones: Para medir estos indicadores, tomamos particiones de neuronas en una red
+generadas mediante agrupamiento espectral, y las analizamos utilizando métodos de la literatura de interpretabilidad
+que se han aplicado tradicionalmente a neuronas individuales. Nuestros resultados clave se muestran en las tablas 1 y 2.
+Encontramos que estas particiones tienen grupos de neuronas que tienen una probabilidad desproporcionadamente alta de ser importantes
+en comparación con grupos aleatorios de neuronas, pero que no siempre son más importantes que grupos aleatorios
+de neuronas en promedio. También encontramos que los grupos de neuronas en las particiones son consistentemente más
+coherentes que los aleatorios, aunque solo con respecto a características distintas de la etiqueta de clase.
+Al mostrar que nuestros métodos de partición son capaces de revelar la especialización local, estos resultados sugieren
+que pueden utilizarse para filtrar subconjuntos de unidades interesantes y abstractas, y para comprender mejor
+las redes profundas. Nuestras contribuciones principales son triple:
+1. Introducir dos indicadores, importancia y coherencia, para evaluar si una partición de
+una red muestra especialización local e identificar qué subconjuntos de neuronas son los más
+responsables.
+2. Cuantificar estos indicadores aplicando métodos de interpretabilidad de una sola neurona en subconjuntos de
+neuronas de manera automatizada.
+3. Aplicar nuestros métodos en las particiones producidas por agrupamiento espectral en una variedad de redes
+neuronales y encontrar evidencia de especialización local capturada por estas particiones.
+El código está disponible en https://github.com/thestephencasper/local specialization.
+2 TRABAJO RELACIONADO
+El trabajo más estrechamente relacionado con el nuestro es el de Filan et al. (2021), quienes también utilizan agrupamiento espectral para establecer
+que las redes profundas suelen ser agrupables e investigan qué factores influyen en dicha capacidad de agrupamiento. Ellos
+también presentamos dos métodos de regularización para la agrupabilidad entre grupos de neuronas. Extendemos
+su trabajo al tender un puente entre la agrupabilidad gráfica y la especialización local. Esta línea de trabajo hereda
+2
+arXiv
+Figura 1: Nuestro proceso procedimental. Los tres primeros pasos generan una partición de la red en
+“subgrupos” que analizamos utilizando métodos de (4a) lesión y (4b) visualización de características para medir
+la importancia y la coherencia en comparación con subgrupos aleatorios. Finalmente, (no se muestra en el proceso),
+agregamos los resultados para producir estadísticas de Fisher, valores p y medidas de efecto. Estos pasos finales se
+muestran en la Figura 3.
+ideas de la ciencia de redes que involucran la agrupación en general (Girvan & Newman, 2002; Newman &
+Girvan, 2004), y la agrupación espectral (Shi & Malik, 2000; von Luxburg, 2007) en particular.
+En nuestros experimentos combinamos la agrupación con herramientas de interpretabilidad para medir la importancia y
+la coherencia. Utilizamos lesiones neuronales (Zhou et al., 2018) y visualización de características (Olah et al., 2017;
+Watanabe, 2019), pero de manera similar, otras técnicas de interpretabilidad, incluido el análisis de selectividad
+(Morcos et al., 2018; Madan et al., 2020), la “disección” de redes (Bau et al., 2017; Mu & Andreas,
+2020), la distancia de transporte (Testolin et al., 2020) o la información de intersección (Panzeri et al., 2017)
+también podrían combinarse con particiones basadas en la agrupación bajo un marco similar. Relacionado con esto,
+Cammarata et al. (2020) demuestran que la visualización de características y el análisis de pesos pueden utilizarse para
+identificar grupos de neuronas cuya funcionalidad es interpretable por humanos.
+Este trabajo se suma a un conjunto de investigaciones centradas en la modularidad y la composicionalidad en sistemas neuronales
+ya sea a nivel de neurona (You et al., 2020; Mu & Andreas, 2020; Voss et al., 2021) o a nivel de
+subred (Lake et al., 2015; 2017; Csordás et al., 2021; Udrescu et al., 2020). También existen
+técnicas para desarrollar redes más modulares que tienen una arquitectura explícitamente modular
+(Alet et al., 2018; Parascandolo et al., 2018; Goyal et al., 2019) o que se entrenan de una manera
+que promueve la modularidad mediante la regularización o el aislamiento de parámetros (Kirsch et al., 2018; De Lange
+et al., 2019).
+3 MÉTODOS
+Para evaluar la especialización local, nuestro proceso procedimental es el siguiente. (1) Comenzamos con una red
+neuronal entrenada; (2) construimos un grafo a partir de ella, tratando a cada neurona como un nodo; (3) realizamos una agrupación
+espectral en el grafo para obtener una partición o “agrupación” de neuronas que luego dividimos
+por capa para obtener un “subagrupamiento”; (4) utilizamos nuestros indicadores de especialización local para analizar
+los subgrupos, operacionalizados mediante la lesión de neuronas o la visualización de características y comparándolos con
+subgrupos aleatorios; y (5) agregamos los resultados en toda la red para obtener un valor p, una medida de efecto,
+y una cantidad a la que nos referimos como la estadística de Fisher. Este proceso se describe en la Figura 1 y
+la Figura 3, y cada paso se explica en detalle a continuación.
+3
+arXiv
+3.1 GENERACIÓN DE PARTICIONES CON AGRUPACIÓN ESPECTRAL
+Para dividir una red en grupos, utilizamos un enfoque basado en Filan et al. (2021) que consistía
+en dos pasos: “graficación” - transformar la red en un grafo no dirigido con pesos en las aristas;
+y agrupación - obtener una partición mediante la agrupación espectral.
+Graficación: Para realizar la agrupación espectral, una red debe representarse como un grafo
+no dirigido con aristas no negativas. Para los MLP (perceptrones multicapa), cada nodo del grafo corresponde a una
+neurona en la red, incluidas las neuronas de entrada y salida. Para las CNN (redes neuronales convolucionales),
+un nodo corresponde a un solo canal (al que también nos referimos como “neurona”) en una capa
+convolucional.1 Para las CNN, ignoramos las capas de entrada, salida y totalmente conectadas al realizar la agrupación.
+Para la graficación, probamos dos formas de asignar aristas de adyacencia entre neuronas: con pesos
+y con correlaciones. Para la agrupación basada en pesos con capas densas, si dos neuronas tienen un peso
+que las conecta en la red, sus vértices correspondientes se conectan mediante una arista con un peso
+igual al valor absoluto del peso de la red entre las neuronas. Para los canales convolucionales,
+los conectamos mediante una arista con un peso igual a la norma L1 para el corte del núcleo 2D
+correspondiente. Si las capas están conectadas pero con una capa de normalización por lotes en medio, imitamos la escala
+realizada por la operación de normalización por lotes multiplicando los pesos por 
+=p
+2+"donde
+es el factor
+de escala,  es la desviación estándar móvil, y " es una constante pequeña. Cabe destacar que este método de
+construcción del grafo no requiere ningún conjunto de datos ni análisis en tiempo de ejecución de la red.
+Si bien la graficación mediante pesos solo da como resultado conexiones entre neuronas en capas adyacentes,
+hacerlo con correlaciones crea grafos más densos. Con este método, conectamos los nodos de
+dos neuronas con su correlación de Spearman al cuadrado en un conjunto de validación. La correlación de Spearman
+proporciona la correlación (lineal) de Pearson entre rangos y refleja qué tan bien pueden relacionarse dos conjuntos de datos
+mediante una función monótona creciente.2 En lugar de utilizar las salidas post-ReLU de las neuronas para
+calcular estas correlaciones, utilizamos sus activaciones pre-ReLU con el objetivo de extraer datos más ricos
+de ellas.3 Nuevamente, para los canales convolucionales, tomamos la norma L1 de las activaciones antes de calcular
+las correlaciones de Spearman. El hecho de que tomemos pesos con valor absoluto o correlaciones al cuadrado para
+construir aristas entre neuronas en la graficación significa que nuestro análisis no discrimina
+entre asociaciones positivas y negativas entre neuronas.
+Además de la graficación mediante pesos frente a activaciones, también probamos dos alcances con los que
+realizar la agrupación: a nivel de toda la red y a nivel de capa. Para la agrupación a nivel de toda la red, agrupamos en un
+grafo para la red en su conjunto. Para la agrupación a nivel de capa, producimos una partición para cada
+capa l individualmente agrupando en el grafo de conexiones entre l y las capas adyacentes a
+l. En última instancia, ejecutamos 4 conjuntos de experimentos en cada red agrupando {pesos, activaciones} y
+{a nivel de red, a nivel de capa}.
+Agrupación (sub)espectral: Realizamos una agrupación espectral normalizada (Shi & Malik, 2000) en los
+grafos resultantes para obtener una partición de las neuronas en grupos. Para todos los experimentos sub-ImageNet,
+establecemos el número de grupos en k= 16, mientras que para las redes a escala de ImageNet, utilizamos k= 32. En
+el Apéndice A.7, reproducimos un subconjunto de experimentos sub-ImageNet con k2f8;12g mostrando que
+los resultados son robustos ante elecciones alternativas de k. Consulte el Apéndice A.1 para obtener una descripción completa del
+algoritmo de agrupación espectral.
+Las capas a diferentes profundidades de una red tienden a desarrollar diferentes representaciones. Por lo tanto, para
+la agrupación a nivel de toda la red en la que los grupos de neuronas abarcan más de una capa, analizamos los grupos
+una capa a la vez. Llamamos a estos conjuntos de neuronas dentro del mismo grupo y capa subgrupos. Para
+garantizar la comparabilidad entre estas agrupaciones al realizar la agrupación a nivel de capa, establecemos el
+número de grupos por capa para que sea el mismo que el número producido en esa capa con la agrupación
+a nivel de toda la red. En nuestros experimentos, comparamos estos subgrupos con otros conjuntos aleatorios de neuronas del
+mismo tamaño en la misma capa. Nos referimos a los subgrupos identificados por el algoritmo de agrupación como “subgrupos
+1Si una unidad se utiliza como entrada para múltiples capas, como sucede en las ResNets con conexiones residuales, consideramos estas
+entradas como neuronas separadas.
+2Utilizamos la correlación de Spearman en lugar de la de Pearson porque las redes no son lineales y no hay ninguna razón
+en particular para esperar que las asociaciones entre neuronas arbitrarias sean lineales.
+3Aunque todos los valores negativos son mapeados a cero por una ReLU, esperamos que el grado de negatividad aporte
+información sobre la posible presencia (o falta de ella) de características que la neurona estaba destinada a detectar,
+especialmente para redes entrenadas con abandono (dropout).
+4
+arXiv
+verdaderos” y a los conjuntos de neuronas aleatorias como “subgrupos aleatorios”. Los subgrupos aleatorios forman la
+condición de control natural para probar si la partición específica de neuronas exhibe importancia o
+coherencia en comparación con particiones alternativas, teniendo en cuenta la capa y el tamaño.
+3.2 CANALIZACIÓN DE ANÁLISIS
+Descripción general: En nuestros experimentos, medimos el grado en el que los subgrupos reales identiﬁcados mediante
+agrupamiento espectral son más importantes y coherentes que los subgrupos aleatorios del mismo tamaño y
+capa. Las operacionalizaciones se dan en las subsecciones 4.1 y 4.2, pero en resumen, la medida de importancia
+de un subgrupo cuantiﬁca la reducción del rendimiento al eliminar las neuronas de ese subgrupo,
+y las medidas de coherencia cuantiﬁcan el grado en que las neuronas de un subgrupo están mutuamente
+asociadas con alguna característica de una entrada. Para cada subgrupo con más de una neurona y que
+no incluye todas las neuronas de la capa, calculamos una medida de importancia o coherencia y
+la comparamos con la de 19 subgrupos aleatorios. Estos experimentos y medidas se discuten en detalle
+en la Sección 4. Presentamos dos medidas de cómo se comparan los subgrupos reales y aleatorios bajo estos
+indicadores. Primero, calculamos una medida de si los subgrupos reales son desproporcionadamente más
+importantes o coherentes que los subgrupos aleatorios, llamada estadístico de Fisher. Este valor es nuestro
+enfoque principal. Sin embargo, para obtener una resolución adicional, también calculamos una medida de efecto utilizada para evaluar la
+importancia y la coherencia del subgrupo "típico". Es importante destacar que el estadístico de Fisher y la medida de
+efecto cuantiﬁcan cosas diferentes.
+Estadísticos de Fisher: Deseamos probar si los métodos de agrupamiento espectral encuentran subconjuntos de neuronas que
+satisfacen nuestros indicadores de especialización local más que si simplemente hubiéramos elegido subconjuntos aleatorios. Para
+hacer esto, para cada medición de subgrupo tomamos el percentil de cada subgrupo real en relación con
+la distribución de las mediciones de los subgrupos aleatorios.4 A continuación, utilizamos el método de Fisher para probar
+si los subgrupos en una sola red satisfacen nuestros indicadores más que los subconjuntos aleatorios de neuronas.
+Para ello, primero centramos los percentiles de los subgrupos alrededor de 0.5, lo que bajo la hipótesis nula
+daría una aproximación granular e insesgada de la distribución uniforme. Luego combinamos los
+percentiles centrados {p1;:::;pn} en el estadístico de Fisher (-1=n)Pn
+i=1logpi. Como referencia, el
+estadístico de Fisher de una distribución uniforme de percentiles en nuestro entorno es 0.98. La Figura 2 muestra ejemplos
+de distribuciones de percentiles y sus estadísticos de Fisher. Tenga en cuenta también que, dado que la función logarítmica tiene una
+derivada mayor cerca de 0 que cerca de 1, los percentiles bajos tienen mayor inﬂuencia en el estadístico de Fisher, por lo que las distribuciones en forma de J
+o U también pueden tener estadísticos de Fisher mayores que 1, incluso si hay más percentiles altos
+que percentiles bajos. Para todas las arquitecturas que no son ImageNet, entrenamos y analizamos 5 redes
+diferentes por condición e informamos el estadístico de Fisher medio.
+El estadístico de Fisher de percentiles aleatorios distribuidos uniformemente multiplicado por 2n sigue una distribución
+chi-cuadrado con 2n grados de libertad. Esto nos permite producir un valor p para cada red,
+probando si este estadístico es mayor de lo que produciría la hipótesis nula, lo que signiﬁcaría
+que hubo más percentiles bajos que si los subgrupos estuvieran distribuidos uniformemente.5 Este procedimiento
+se ilustra en la Figura 3. Para las arquitecturas que no son ImageNet, necesitamos agregar los cinco valores p
+que obtenemos por condición, uno para cada red. Para hacerlo, en cada condición, tomamos la media de los valores p
+y la corregimos utilizando el cuantil correspondiente de una distribución de Bates (n= 5)6, lo que da
+la distribución de la media de 5 variables aleatorias independientes distribuidas uniformemente en [0;1].7
+Esto produce un valor p para cada arquitectura de red, método de partición e indicador de especialización local.
+A continuación, corregimos las pruebas múltiples utilizando el método de Benjamini-Hochberg (Benjamini &
+Hochberg, 1995), controlando la tasa de falsos descubrimientos en el nivel = 0:05. Véase el Apéndice A.8 para
+detalles. La Tabla 1 muestra en negrita los estadísticos de Fisher (o sus medias) que son estadísticamente signiﬁcativamente
+mayores que 0.98.
+En resumen, (1) agregamos los percentiles de subgrupos de cada red utilizando el método de Fisher, obteniendo
+un estadístico de Fisher y un valor p, (2) agregamos los estadísticos de Fisher y los valores p a través de réplicas con
+4Para las métricas donde los valores altos indican especialización local, tomamos el percentil de la métrica negativa, de modo
+que los percentiles bajos indiquen consistentemente especialización local.
+5El hecho de que midamos los percentiles de forma tosca y luego los centremos hace que esta prueba sea conservadora porque nuestro
+estadístico es más sensible a los percentiles bajos que a los altos.
+6La función cuantil de Bates (n) es Fn(x) = 1
+n!Pbnxc
+k=0(-1)k n
+k
+(nx-k)n-1 (Marengo et al., 2017).
+7Utilizamos el método de Bates para la agregación aquí en lugar de utilizar el método de Fisher porque, en este caso, todos
+los cinco valores p provienen de experimentos con la misma conﬁguración, y la prueba de Bates es menos sensible a los valores atípicos bajos.
+5
+arXiv
+Figura 2: Ilustración de los estadísticos de Fisher de varias distribuciones de percentiles. Una red VGG
+entrenada en CIFAR-10 se particiona utilizando cuatro métodos ({pesos, activaciones}  {en toda la red,
+por capa}) y se analiza para determinar su coherencia (véase la discusión sobre las puntuaciones de visualización en la Sección 4.2)
+para producir la colección de percentiles para cada subgrupo. Esta ﬁgura muestra histogramas de la
+distribución de percentiles para cada agrupamiento y sus estadísticos de Fisher asociados. Recuerde que un percentil más bajo
+signiﬁca que un subgrupo real es más coherente que los subgrupos aleatorios mientras se controla
+por capa y tamaño. Los agrupamientos basados en activaciones tienen una cantidad desproporcionada de percentiles bajos,
+y estadísticos de Fisher superiores a 2. La Tabla 1 muestra que estas tendencias son estadísticamente signiﬁcativas cuando
+se agregan sobre cinco modelos.
+conﬁguración idéntica del mismo experimento tomando la media y utilizando el método de Bates,
+respectivamente, y (3) corregimos las comparaciones múltiples utilizando el procedimiento de Benjamini-Hochberg.
+Medidas de efecto: Además de los valores p, también calculamos medidas de efecto que dan una idea de
+cuán diferentes son los resultados para los subgrupos reales y aleatorios en promedio. La medida de efecto es la
+media sobre los subgrupos de 2x=(x+), donde x es una medida de importancia/coherencia del subgrupo real
+y  es la media sobre la de los subgrupos aleatorios.8 Hacemos esto en lugar de simplemente tomar x=
+para evitar la división por cero. Esto da como resultado medidas de efecto en el intervalo [0;2], y qué lado de 1
+indica si los subgrupos reales son más importantes/coherentes que los aleatorios.
+Para facilitar la interpretación, tenga en cuenta que si 2x=(x+) = 1 +y, entonces x=  1 + 2y para y  1, por lo que una
+medida de efecto de 1.05 signiﬁcaría que la medida de un subgrupo real fue  10% mayor que la
+medida esperada de un subgrupo aleatorio. Junto con estas medidas de efecto, también informamos sus
+errores estándar.
+Diferencias entre los estadísticos de Fisher y las medidas de efecto: En algunos de nuestros experimentos, los estadísticos de Fisher
+y las medidas de efecto parecen "estar en desacuerdo", con uno sugiriendo que la red estaba localmente
+especializada y el otro sugiriendo que no lo estaba. Este potencial de desacuerdo se debe al hecho de que
+los estadísticos de Fisher se basan en los percentiles de las mediciones de los subgrupos en relación con la distribución de
+las de los subgrupos aleatorios, mientras que las medidas de efecto comparan el valor de las mediciones de los subgrupos
+con el valor medio de las mediciones de los subgrupos aleatorios. Cuando el estadístico de Fisher parece indicar
+especialización local pero la medida de efecto no, esto signiﬁca que, en la métrica relevante, hay
+más subgrupos de los que se esperarían bajo la hipótesis nula cuyo valor métrico es mayor que
+8Si x es menor que 0 para un subgrupo, lo reemplazamos conservadoramente por 0.
+6
+arXiv
+el de los subgrupos aleatorios, pero el subgrupo "típico" tiene un valor métrico similar o menor que un
+subgrupo aleatorio promedio. En otras palabras, el método de partición ha detectado algunos subgrupos
+que satisfacen nuestros indicadores de especialización local, pero el subgrupo típico encontrado no lo hace. Esto es
+compatible con una distribución de percentiles de subgrupos en forma de J o U. Consideramos esto un resultado positivo
+resultado, lo que indica que nuestro método de partición está detectando cierta especialización local.
+4 EXPERIMENTOS
+Para mostrar la aplicabilidad de nuestros métodos a diferentes escalas, experimentamos con una variedad de redes.
+Para los experimentos a pequeña escala, entrenamos MLP con 4 capas ocultas de 256 neuronas cada una y pequeñas
+redes convolucionales con 3 capas de 64 neuronas cada una, seguidas de una capa densa de 128 neuronas
+entrenadas en el conjunto de datos MNIST (LeCun et al., 1998). A una escala media, entrenamos CNN de estilo VGG
+que contienen 13 capas convolucionales utilizando las arquitecturas de Simonyan & Zisserman (2014) entrenadas
+en CIFAR-10 (Krizhevsky & Hinton, 2009) utilizando el procedimiento de Liu & Deng (2015), que
+incluye decaimiento de peso y abandono (dropout) para la regularización. Finalmente, para la escala de ImageNet
+(Krizhevsky & Hinton, 2009), analizamos modelos ResNet18 (He et al., 2016), VGG-16 y VGG-19 (Simonyan &
+Zisserman, 2014) preentrenados. Detalles adicionales, incluidos los hiperparámetros y los rendimientos en las pruebas, se encuentran en
+el Apéndice A.2.
+Tabla 1: Estadísticas de Fisher (o medias de 5 ejecuciones) para (1) experimentos basados en lesiones que miden la importancia
+a través de caídas en la precisión general (Acc. Drop) y la coherencia a través del rango de caídas de precisión por clase
+(Class Range); y (2) experimentos basados en la visualización de características en redes que miden la coherencia
+a través de la puntuación de optimización (Vis Score) y la entropía de las salidas de la red (Softmax H). Cada fila
+corresponde a una red emparejada con un método de partición. Las estadísticas de Fisher superiores a 0,98 indican que
+los subgrupos satisfacen nuestros indicadores de especialización local de forma desproporcionadamente mayor que los subgrupos aleatorios.
+Los valores estadísticamente significativamente mayores que 0,98 están en negrita. La sección 3.2 detalla el cálculo
+de estas estadísticas y sus valores p.
+Lesión Visualización de características
+Red Partición Acc. Drop Class Range Vis Score Softmax H
+MLP, MNIST Peso/Red 2:13 0:91 1:32 0:92
+Peso/Capa 2:05 0:91 1:21 1:23
+Act./Red 1:46 1:00 1:34 1:15
+Act./Capa 1:69 1:03 1:36 1:12
+CNN, MNIST Peso/Red 1:29 0:84 1:10 0:93
+Peso/Capa 1:10 0:94 1:02 0:99
+Act./Red 1:73 0:70 1:09 0:90
+Act./Capa 1:46 0:92 1:05 0:98
+VGG, CIFAR-10 Peso/Red 1:50 2:12 1:46 0:99
+Peso/Capa 1:15 1:27 1:00 0:97
+Act./Red 1:40 0:97 2:34 1:08
+Act./Capa 1:56 1:03 2:67 1:12
+VGG-16, ImageNet Peso/Red 2:54 0:49 1:72 1:19
+Peso/Capa 2:15 0:56 1:90 1:06
+Act./Red 1:89 0:63 1:82 1:07
+Act./Capa 1:66 0:70 1:85 0:98
+VGG-19, ImageNet Peso/Red 1:91 1:03
+Peso/Capa 2:23 1:00
+Act./Red 1:87 1:10
+Act./Capa 2:01 0:98
+ResNet18, ImageNet Peso/Red 1:42 1:13
+Peso/Capa 1:29 0:99
+Act./Red 1:30 0:92
+Act./Capa 1:31 0:96
+4.1 EXPERIMENTOS DE LESIÓN
+Un enfoque que se ha utilizado para comprender tanto los sistemas neuronales biológicos (Gazzaniga & Ivry, 2013) como
+los artificiales (Zhou et al., 2018; Casper et al., 2020) implica interrumpir las neuronas durante
+7
+arXiv
+la inferencia. Experimentamos con pruebas de "lesión" en las que analizamos el rendimiento de la red en el conjunto de prueba
+cuando se elimina un subgrupo. Luego analizamos el daño al rendimiento de la red. Primero,
+medimos la importancia tomando la caída en la precisión. Específicamente, sea Θ el vector de parámetros de
+la red neuronal, c un conjunto de neuronas, M(Θ;c) una versión enmascarada de Θ donde los pesos hacia o
+desde los nodos en c se han establecido en 0, y Acc(Θ;D) la precisión de la red parametrizada por
+Θ en el conjunto de datos D. Entonces, nuestra medida de importancia es Acc(Θ;test) - Acc(M(Θ;c);test), donde
+test es un conjunto de datos de prueba que no se utilizó para construir las particiones basadas en la activación.
+En segundo lugar, medimos la coherencia en un subgrupo con respecto a la clase tomando el rango de
+caídas de precisión específicas de la clase. Específicamente, sea testi el subconjunto del conjunto de prueba con la etiqueta i, y sea
+Δ(Θ;c;i) := Acc(Θ;testi) - Acc(M(Θ;c);testi) la caída en la precisión para ejemplos con la etiqueta
+i al lesionar c. Entonces, esta medida de coherencia es el rango (maxiΔ(Θ;c;i) - miniΔ(Θ;c;i)),
+de las caídas de precisión entre clases. Usamos esto para detectar si los grupos son más cruciales para algunas
+clases que para otras, lo que sugeriría que actúan de manera coherente para etiquetar correctamente esas clases.
+Utilizamos el proceso de análisis de la Sección 3.2 para probar la importancia y la coherencia utilizando estas
+diferencias de precisión general y rangos por clase. En este entorno, las medidas de efecto >1 indican mayor
+importancia/coherencia entre los subgrupos reales en promedio en comparación con los aleatorios. La Tabla 1 muestra
+las estadísticas de Fisher y la Tabla 2 muestra los datos de la medida de efecto. Los resultados se resumen en la Sección 4.3.
+Tabla 2: Medidas de efecto para (1) experimentos basados en lesiones que miden la importancia a través de la precisión general
+caídas (Acc. Drop) y la coherencia a través del rango de caídas de precisión por clase (Class Range); y (2)
+experimentos basados en la visualización de características en redes que miden la coherencia a través de la puntuación de optimización
+(Vis Score) y la entropía de las salidas de la red (Softmax H). Cada fila corresponde a una red
+emparejada con un método de partición. Los resultados se calculan como se explica en la Sección 3.2. Para la precisión
+caída, rango por clase y experimentos de puntuación de visualización, una medida de efecto >1 corresponde a
+más importancia/coherencia entre los subgrupos reales que los aleatorios, mientras que uno de <1 lo hace para
+experimentos de entropía softmax. Las entradas donde la medida de efecto es más de dos errores estándar
+lejos de 1 en la dirección de la especialización local están en negrita.
+Lesión Visualización de características
+Red Partición Acc. Drop Class Range Vis Score Softmax H
+¡Imp. Alta! ¡Coh. Alta! ¡Coh. Alta! ¡Coh. Baja!
+MLP, MNIST Peso/Red 1:123±0:058 0:701±0:036 1:003±0:004 1:105±0:021
+Peso/Capa 1:061±0:048 0:676±0:029 1:024±0:004 0:931±0:016
+Act./Red 0:883±0:038 0:646±0:024 1:02±0:003 0:997±0:013
+Act./Capa 0:929±0:040 0:687±0:025 1:026±0:003 1:011±0:012
+CNN, MNIST Peso/Red 0:837±0:048 0:527±0:031 0:998±0:004 1:026±0:008
+Peso/Capa 0:814±0:046 0:635±0:033 1:004±0:003 1:007±0:007
+Act./Red 1:078±0:061 0:543±0:039 0:933±0:006 1:025±0:011
+Act./Capa 0:939±0:060 0:625±0:043 0:925±0:005 0:970±0:010
+VGG, CIFAR-10 Peso/Red 0:682±0:066 0:407±0:042 0:871±0:011 1:124±0:012
+Peso/Capa 0:808±0:041 0:692±0:033 1:013±0:006 0:992±0:012
+Act./Red 0:926±0:032 0:679±0:023 1:327±0:005 0:950±0:009
+Act./Capa 0:956±0:030 0:695±0:021 1:379±0:004 0:930±0:008
+VGG-16, ImageNet Peso/Red 1:205±0:050 0:790±0:010 1:043±0:005 0:998±0:001
+Peso/Capa 1:168±0:019 0:825±0:005 1:076±0:003 0:991±0:001
+Act./Red 1:129±0:026 0:859±0:006 1:066±0:003 1:000±0:001
+Act./Capa 1:063±0:021 0:876±0:005 1:056±0:003 1:001±0:001
+VGG-19, ImageNet Peso/Red 1:061±0:004 1:003±0:001
+Peso/Capa 1:099±0:003 1:001±0:001
+Act./Red 1:046±0:003 0:996±0:001
+Act./Capa 1:081±0:002 1:004±0:001
+ResNet18, ImageNet Peso/Red 0:926±0:045 0:957±0:011
+Peso/Capa 0:971±0:016 0:971±0:004
+Act./Red 0:979±0:017 0:977±0:004
+Act./Capa 0:983±0:014 0:967±0:004
+8
+arXiv
+4.2 EXPERIMENTOS DE VISUALIZACIÓN DE CARACTERÍSTICAS
+Para analizar más a fondo la coherencia, aprovechamos otro conjunto de técnicas de interpretabilidad basadas en la visualización
+de características. Utilizamos la optimización basada en gradientes para crear una imagen de entrada que maximice la norma L1
+de las activaciones pre-ReLU de las neuronas en un subgrupo. Siendo Θ el vector de parámetros
+y c el subgrupo, escribimos Act(x;Θ;c) para el vector de activaciones pre-ReLU de las neuronas en
+c en la red Θ para la entrada x, y denotamos esta imagen de entrada optimizada como x(Θ;c), que aproximadamente
+maximiza ||Act(x;Θ;c)||1. La idea clave es que las propiedades de estas visualizaciones x(Θ;c) pueden
+sugerir qué roles desempeñan los subgrupos en la red. Los detalles de implementación se encuentran en el Apéndice A.6,
+y la Figura 6 muestra ejemplos de visualizaciones.
+Utilizamos dos técnicas para analizar la coherencia mediante estas visualizaciones de subgrupos. Primero,
+analizamos el valor del objetivo de maximización para cada imagen que produjimos, ||Act(x(Θ;c);Θ;c)||1,
+a lo que llamamos la "puntuación" de la visualización. Esto da una noción de cuán coherente puede ser un subgrupo
+con respecto a las características de entrada, porque si una sola imagen puede excitar fuertemente a todo un subgrupo,
+esto sugiere que las neuronas que lo componen están involucradas en la detección/procesamiento de características relacionadas.
+Segundo, obtenemos una medida de coherencia analizando la entropía H(labeljx(;c);) de las
+salidas softmax de la red cuando se procesan estas imágenes. Si la entropía es baja, esto
+sugiere que un grupo es coherente con respecto a las etiquetas de clase.
+Al igual que con los experimentos de lesiones, realizamos el análisis con estos dos métodos utilizando la ruta de
+la Sección 3.2 para medir cuán coherentes son los subgrupos verdaderos en comparación con los aleatorios.
+Para los experimentos de puntuación de visualización, las medidas de efecto >1 indican coherencia, mientras que para los experimentos
+de softmax H, las medidas de efecto <1 indican coherencia. La Tabla 1 muestra las estadísticas de Fisher y la Tabla 2
+muestra los datos de las medidas de efecto.
+4.3 H ALLAZGOS
+Nuestras particiones identifican subgrupos importantes. Las estadísticas de Fisher para las caídas de precisión por lesiones son
+altas y significativas, como se muestra en la Tabla 1, lo que indica que es más probable que los subgrupos sean altamente
+importantes en relación con los grupos aleatorios de neuronas. Sin embargo, como se muestra en la Tabla 2, no todas las
+medidas de efecto correspondientes están por debajo de uno, incluso cuando la estadística de Fisher es significativamente mayor
+que 0.98. Esto indica que cuando detectamos que un número inusual de subgrupos son importantes,
+esto no se corresponde necesariamente con la importancia en promedio.
+Nuestras particiones identifican subgrupos que son coherentes con respecto a las características de entrada, pero no a la etiqueta de clase.
+Las medidas de coherencia específicas de clase, el rango de caída de precisión por clase y la entropía de salida,
+no mostraron coherencia significativa en casi ninguna condición. La medida de rango por clase incluso tendía
+a mostrar que los subgrupos eran menos coherentes con respecto a la clase que los grupos aleatorios de neuronas. Sin embargo,
+los subgrupos fueron consistentemente coherentes medidos por la puntuación de visualización, tanto según lo cuantificado por las estadísticas de Fisher
+como por las medidas de efecto. En conjunto, estos resultados ofrecen evidencia de que los subgrupos tendían a realizar
+subtareas coherentes, pero no de una manera específica de clase.
+Todos los métodos de partición producen resultados similares. En la Tabla 1, no encontramos ninguna diferencia clara entre
+las estadísticas de Fisher de las agrupaciones basadas en activaciones y en pesos, ni entre las agrupaciones por capas y
+las agrupaciones de toda la red. Esto es algo inesperado: uno podría haber predicho que la falta de información en tiempo de ejecución
+de los métodos basados en pesos o la falta de información global de los métodos por capas llevarían
+a agrupaciones de menor calidad, pero este no fue el caso.
+5 D ISCUSIÓN
+Contribuciones: En este trabajo, introducimos varios métodos para particionar redes en grupos
+de neuronas y analizar las particiones resultantes en busca de especialización local. Un aspecto clave para esto es medir
+indicadores indirectos: la importancia como medio para comprender qué partes de una red son cruciales para el rendimiento,
+y la coherencia como medida de cuánto colaboran las neuronas de una parte. Evaluamos rigurosamente
+estos indicadores utilizando métodos estadísticos, y descubrimos que incluso los métodos de agrupación basados únicamente en pesos son
+capaces de revelar grupos con un grado significativo de importancia y coherencia en comparación con los
+aleatorios. En cada red, encontramos evidencia de que nuestros métodos de partición fueron capaces de identificar
+subconjuntos especializados de neuronas mediante la medición de las caídas de precisión bajo lesiones (importancia) y puntuaciones
+9
+arXiv
+de visualización de características (coherencia). Hasta donde sabemos, el nuestro es el primer método capaz
+de evaluar cuantitativamente la especialización local de las redes neuronales de una manera que no requiere un
+humano en el circuito.
+Relación con otras investigaciones: Disponer de herramientas eficaces para interpretar redes es importante para comprender
+los sistemas de IA, en particular al ayudar a diagnosticar modos de fallo (por ejemplo, Carter et al. (2019); Mu
+& Andreas (2020); Casper et al. (2021)). Nuestro trabajo se relaciona con este objetivo, aunque de forma indirecta. Las pruebas que
+realizamos se basan en datos de lesiones y visualizaciones de características, los cuales son herramientas
+de interpretabilidad. Pero en lugar de utilizar directamente estos datos para interpretar subgrupos, nuestro enfoque está un nivel más arriba:
+probar de manera automatizada si estos subgrupos merecen ser analizados y encontrar formas de filtrar
+aquellos subgrupos que deban ser objeto de una investigación más profunda. Al demostrar que los métodos de partición
+que utilizamos generan divisiones que se alinean con la especialización local, estos resultados sugieren que
+agrupar neuronas ofrece un nivel de abstracción útil a través del cual estudiar las redes.
+Limitaciones: Una limitación de nuestro trabajo es la falta de garantía de que la importancia y la coherencia sean
+indicadores indirectos lo suficientemente sólidos de formas de especialización local comprensibles para los humanos. Aunque son
+suficientes para implicar cierto grado de capacidad de abstracción con respecto a la tarea en cuestión, es posible que no
+siempre resulten especialmente útiles para comprender la red. Del mismo modo, nuestro enfoque tampoco
+está diseñado para identificar la subtarea realizada por un grupo de neuronas, ni identifica relaciones
+entre grupos. Dadas estas limitaciones, las herramientas que introducimos deben considerarse como métodos para
+examinar una red en busca de indicios de especialización local general y de conjuntos particulares de neuronas
+donde se localice la funcionalidad de las subtareas. Una última limitación notable es que estos métodos no
+ofrecen herramientas para construir redes más modulares más allá de las técnicas para medir la especialización local.
+El trabajo futuro en esta dirección podría beneficiarse de nuestras técnicas, pero también debería basarse en métodos arquitectónicos o
+basados en regularización para promover el funcionamiento independiente de los grupos de neuronas.
+Conclusión: Si bien avanzamos aquí hacia una mejor comprensión de cómo se pueden entender las redes,
+los sistemas neuronales siguen siendo complejos y se necesitan más conocimientos para desarrollar una comprensión útil
+de ellos. El objetivo final debe ser desarrollar métodos fiables para construir modelos que funcionen
+bien y que además se prestaren a interpretaciones abstractas fieles. Creemos que estos métodos
+deben implicar la prueba de redes en busca de especialización local y la investigación de las funciones en las que
+se especializan las partes importantes o coherentes de la red.
+AGRADECIMIENTOS
+Los autores desean agradecer a Open Philanthropy por los fondos para apoyar este proyecto, a los investigadores
+del Center for Human-Compatible AI de UC Berkeley por sus consejos y a los revisores anónimos por
+sus contribuciones para mejorar el artículo.
+REFERENCIAS
+Mart ´ın Abadi, Ashish Agarwal, Paul Barham, Eugene Brevdo, Zhifeng Chen, Craig Citro, Greg S. Corrado, Andy
+Davis, Jeffrey Dean, Matthieu Devin, Sanjay Ghemawat, Ian Goodfellow, Andrew Harp, Geoffrey Irving,
+Michael Isard, Yangqing Jia, Rafal Jozefowicz, Lukasz Kaiser, Manjunath Kudlur, Josh Levenberg, Dandelion
+Man ´e, Rajat Monga, Sherry Moore, Derek Murray, Chris Olah, Mike Schuster, Jonathon Shlens, Benoit
+Steiner, Ilya Sutskever, Kunal Talwar, Paul Tucker, Vincent Vanhoucke, Vijay Vasudevan, Fernanda Vi ´egas,
+Oriol Vinyals, Pete Warden, Martin Wattenberg, Martin Wicke, Yuan Yu, y Xiaoqiang Zheng. TensorFlow:
+Large-scale machine learning on heterogeneous systems, 2015. URL https://www.tensorflow.
+org/ . Software disponible en tensorﬂow.org.
+Ferran Alet, Tom ´as Lozano-P ´erez, y Leslie P Kaelbling. Modular meta-learning. arXiv preprint
+arXiv:1806.10166 , 2018.
+Carliss Young Baldwin y Kim B Clark. Design rules: The power of modularity , volumen 1. MIT press, 2000.
+David Bau, Bolei Zhou, Aditya Khosla, Aude Oliva, y Antonio Torralba. Network dissection: Quantifying
+interpretability of deep visual representations. En Proceedings of the IEEE conference on computer vision and
+pattern recognition , pp. 6541–6549, 2017.
+Yoav Benjamini y Yosef Hochberg. Controlling the false discovery rate: a practical and powerful approach to
+multiple testing. Journal of the Royal statistical society: series B (Methodological) , 57(1):289–300, 1995.
+10
+arXiv
+Grady Booch, Robert A Maksimchuk, Michael W Engle, Bobbi Young, Jim Conallen, y Kelli A Houston.
+Object-Oriented Analysis and Design with Applications . Addison-Wesley Professional, tercera edición, 2007.
+Alﬁo Borz `ı y Giuseppe Borz `ı. Algebraic multigrid methods for solving generalized eigenvalue problems.
+International journal for numerical methods in engineering , 65(8):1186–1196, 2006.
+Nick Cammarata, Shan Carter, Gabriel Goh, Chris Olah, Michael Petrov y Ludwig Schubert. Thread: Circuits.
+Distill, 2020. doi: 10.23915/distill.00024. https://distill.pub/2020/circuits.
+Shan Carter, Zan Armstrong, Ludwig Schubert, Ian Johnson y Chris Olah. Activation atlas. Distill, 4(3):e15,
+2019.
+Stephen Casper, Xavier Boix, Vanessa D’Amario, Ling Guo, Kasper Vinken y Gabriel Kreiman. Frivolous
+units: Wider networks are not really that wide. arXiv preprint arXiv:1912.04783, 2020.
+Stephen Casper, Max Nadeau y Gabriel Kreiman. One thing to fool them all: Generating interpretable,
+universal, and physically-realizable adversarial features. arXiv preprint arXiv:2110.03605, 2021.
+François Chollet et al. Keras. https://keras.io, 2015.
+Jeff Clune, Jean-Baptiste Mouret y Hod Lipson. The evolutionary origins of modularity. Proceedings of the
+Royal Society B: Biological sciences, 280(1755), 2013.
+R'obert Csord'as, Sjoerd van Steenkiste y Jürgen Schmidhuber. Are neural nets modular? inspecting their
+functionality through differentiable weight masks. In International Conference on Learning Representations,
+2021.
+Matthias De Lange, Rahaf Aljundi, Marc Masana, Sarah Parisot, Xu Jia, Aleš Leonardis, Gregory Slabaugh
+y Tinne Tuytelaars. A continual learning survey: Defying forgetting in classiﬁcation tasks. arXiv preprint
+arXiv:1909.08383, 2019.
+Daniel Filan, Stephen Casper, Shlomi Hod, Cody Wild, Andrew Critch y Stuart Russell. Clusterability in
+neural networks. arXiv preprint arXiv:2103.03386, 2021.
+Michael Gazzaniga y Richard B Ivry. Cognitive Neuroscience: The Biology of the Mind: Fourth International
+Student Edition. WW Norton, 2013.
+Michelle Girvan y Mark EJ Newman. Community structure in social and biological networks. Proceedings of
+the national academy of sciences, 99(12):7821–7826, 2002.
+Anirudh Goyal, Alex Lamb, Jordan Hoffmann, Shagun Sodhani, Sergey Levine, Yoshua Bengio y Bernhard
+Schölkopf. Recurrent independent mechanisms. arXiv preprint arXiv:1909.10893, 2019.
+Kaiming He, Xiangyu Zhang, Shaoqing Ren y Jian Sun. Deep residual learning for image recognition. In
+Proceedings of the IEEE conference on computer vision and pattern recognition, pp. 770–778, 2016.
+Diederik P Kingma y Jimmy Ba. Adam: A method for stochastic optimization. arXiv preprint arXiv:1412.6980,
+2014.
+Louis Kirsch, Julius Kunze y David Barber. Modular networks: Learning to decompose neural computation.
+In Advances in Neural Information Processing Systems, pp. 2408–2418, 2018.
+Alex Krizhevsky y Geoffrey Hinton. Learning multiple layers of features from tiny images. Technical report,
+University of Toronto, 2009.
+Brenden M Lake, Ruslan Salakhutdinov y Joshua B Tenenbaum. Human-level concept learning through
+probabilistic program induction. Science, 350(6266):1332–1338, 2015.
+Brenden M Lake, Tomer D Ullman, Joshua B Tenenbaum y Samuel J Gershman. Building machines that
+learn and think like people. Behavioral and brain sciences, 40, 2017.
+Yann LeCun, L´eon Bottou, Yoshua Bengio y Patrick Haffner. Gradient-based learning applied to document
+recognition. Proceedings of the IEEE, 86(11):2278–2324, 1998.
+Shuying Liu y Weihong Deng. Very deep convolutional neural network based image classiﬁcation using
+small training sample size. In 3rd IAPR Asian Conference on Pattern Recognition, ACPR 2015, Kuala
+Lumpur, Malaysia, November 3-6, 2015, pp. 730–734. IEEE, 2015. doi: 10.1109/ACPR.2015.7486599. URL
+https://doi.org/10.1109/ACPR.2015.7486599.
+11
+arXiv
+Spandan Madan, Timothy Henry, Jamell Dozier, Helen Ho, Nishchal Bhandari, Tomotake Sasaki, Fr´edo Durand,
+Hanspeter Pfister y Xavier Boix. On the capability of neural networks to generalize to unseen category-pose
+combinations. arXiv preprint arXiv:2007.08032, 2020.
+James E Marengo, David L Farnsworth y Lucas Stefanic. A geometric derivation of the irwin-hall distribution.
+International Journal of Mathematics and Mathematical Sciences, 2017, 2017.
+Ari S Morcos, David GT Barrett, Neil C Rabinowitz y Matthew Botvinick. On the importance of single
+directions for generalization. arXiv preprint arXiv:1803.06959, 2018.
+Jesse Mu y Jacob Andreas. Compositional explanations of neurons. arXiv preprint arXiv:2006.14032, 2020.
+Mark EJ Newman y Michelle Girvan. Finding and evaluating community structure in networks. Physical
+review E, 69(2):026113, 2004.
+Chris Olah, Alexander Mordvintsev y Ludwig Schubert. Feature visualization. Distill, 2(11):e7, 2017.
+Stefano Panzeri, Christopher D Harvey, Eugenio Piasini, Peter E Latham y Tommaso Fellin. Cracking
+the neural code for sensory perception by combining statistics, intervention, and behavior. Neuron, 93(3):
+491–507, 2017.
+Giambattista Parascandolo, Niki Kilbertus, Mateo Rojas-Carulla y Bernhard Schölkopf. Learning independent
+causal mechanisms. In International Conference on Machine Learning, pp. 4036–4044. PMLR, 2018.
+Fabian Pedregosa, Gaël Varoquaux, Alexandre Gramfort, Vincent Michel, Bertrand Thirion, Olivier Grisel,
+Mathieu Blondel, Peter Prettenhofer, Ron Weiss, Vincent Dubourg, et al. Scikit-learn: Machine learning in
+python. the Journal of machine Learning research, 12:2825–2830, 2011.
+Jianbo Shi y Jitendra Malik. Normalized cuts and image segmentation. IEEE Transactions on pattern analysis
+and machine intelligence, 22(8):888–905, 2000.
+Karen Simonyan y Andrew Zisserman. Very deep convolutional networks for large-scale image recognition.
+arXiv preprint arXiv:1409.1556, 2014.
+Alberto Testolin, Michele Piccolini y Samir Suweis. Deep learning systems as complex networks. Journal of
+Complex Networks, 8(1):cnz018, 2020.
+Silviu-Marian Udrescu, Andrew Tan, Jiahai Feng, Orisvaldo Neto, Tailin Wu y Max Tegmark. Ai feynman
+2.0: Pareto-optimal symbolic regression exploiting graph modularity. arXiv preprint arXiv:2006.10782, 2020.
+Ulrike von Luxburg. A tutorial on spectral clustering. Statistics and computing, 17(4):395–416, 2007.
+Chelsea Voss, Gabriel Goh, Nick Cammarata, Michael Petrov, Ludwig Schubert y Chris Olah. Branch
+specialization. Distill, 6(4):e00024–008, 2021.
+Chihiro Watanabe. Interpreting layered neural networks via hierarchical modular representation. In International
+Conference on Neural Information Processing, pp. 376–388. Springer, 2019.
+Jiaxuan You, Jure Leskovec, Kaiming He y Saining Xie. Graph structure of neural networks. arXiv preprint
+arXiv:2007.06559, 2020.
+Bolei Zhou, Yiyou Sun, David Bau y Antonio Torralba. Revisiting the importance of individual units in
+CNNs via ablation. arXiv preprint arXiv:1806.02891, 2018.
+12
+arXiv
+A APÉNDICE
+A.1 ALGORITMO DE CLUSTERING ESPECTRAL
+El algoritmo de clustering espectral en el grafo G= (V;E) produce una partición de sus vértices en
+la que hay conexiones más fuertes dentro de los conjuntos de vértices que entre ellos (Shi & Malik, 2000).
+Lo hace resolviendo una relajación del problema NP-hard de minimizar el corte n (normalized cut)
+para una partición. Para conjuntos disjuntos y no vacíos X1;:::Xk donde [k
+i=1Xi=V, esto es definido por von
+Luxburg (2007) como:
+n-cut(X1;:::;Xk):=1
+2kX
+i=1W(Xi;Xi)
+vol(Xi)
+para dos conjuntos de vértices X;YV, definimos W(X;Y ):=P
+vi2X;v j2Ywij; el grado de un vértice
+vi2Visdi=Pn
+j=1wij; y el volumen de un subconjunto XVisvol(X):=P
+i2Xdi.
+Utilizamos la implementación de scikit-learn (Pedregosa et al., 2011) con el solucionador de valores propios ARPACK
+(Borz`ı & Borz`ı, 2006).
+Algoritmo 1: Clustering espectral normalizado según Shi & Malik (2000), implementado
+en scikit-learn (Pedregosa et al., 2011), descripción extraída de von Luxburg (2007).
+Entrada : Matriz de adyacencia ponderada W2Rnn, número k de clústeres a construir
+1Calcular el Laplaciano no normalizado L.
+2Calcular los primeros k vectores propios generalizados u1;:::;uk del problema de valores propios generalizado
+Lu=Du .
+3Sea U2Rnk la matriz que contiene los vectores u1;:::;uk como columnas.
+4Para i= 1;::;n , sea yi2Rk el vector correspondiente a la i-ésima fila de U.
+5Agrupar los puntos (yi)i=1;:::;n en Rk con el algoritmo de k-medias en clústeres C1;:::;Ck,
+Salida : Clústeres A1;:::;Ak con Ai=fjjyj2Cig.
+A.2 DETALLES DE ENTRENAMIENTO DE REDES
+Utilizamos la implementaci3n de la API Keras de Tensorflow (Abadi et al., 2015; Chollet et al., 2015).
+Al entrenar todas las redes, utilizamos el algoritmo Adam (Kingma & Ba, 2014) con los est3ndares
+hiperpar3metros de Keras: tasa de aprendizaje 0,001, 11= 0,9, 12= 0,999, sin amsgrad. La funci3n de p3rdida
+fue la entrop3a cruzada categ3rica. Para todas las redes que no son ImageNet, entrenamos 5 r3plicas
+configuradas de forma id3ntica.
+MLP peque3as (MNIST): Entrenamos MLP con 4 capas ocultas, cada una con un ancho de 256, durante 20 3pocas
+con un tama3o de lote de 128. Todas las MLP lograron una precisi3n de prueba en MNIST de entre el 97,6% y el 98,2%. En
+Fashion-MNIST, lograron precisiones de prueba de entre el 88,4% y el 89,4%.
+CNN peque3as (MNIST): Estas redes ten3an 3 capas convolucionales con 64 canales de 323 cada una,
+seguidas la segunda y la tercera capa oculta por una agrupaci3n m3xima (max pooling) con una ventana de 2 por 2. Hab3a
+una capa oculta final totalmente conectada con 128 neuronas. Las entrenamos con un tama3o de lote de 64
+durante 10 3pocas. Todas las CNN peque3as lograron una precisi3n de prueba en MNIST de entre el 99,1% y el 99,4%. En
+Fashion-MNIST, lograron precisiones de prueba de entre el 91,8% y el 92,4%.
+CNN VGG de tama3o medio (CIFAR-10): Implementamos una versi3n de VGG-16 descrita por Simonyan
+& Zisserman (2014); Liu & Deng (2015). Las entrenamos con Adam, durante 200 3pocas con un tama3o
+de lote de 128. Se entrenan utilizando regularizaci3n L2 con un coeficiente de 521004 y dropout
+con una tasa ajustada por capa, como se hizo en Simonyan & Zisserman (2014); Liu & Deng (2015). El entrenamiento
+se realiz3 con aumento de datos que consisti3 en rotaciones aleatorias de entre 0 y 15 grados,
+desplazamientos aleatorios tanto verticales como horizontales de hasta el 10% de la longitud del lado, y volteo
+horizontal aleatorio. Las precisiones de prueba estuvieron entre el 82,8% y el 86,6%.
+CNN grandes (ImageNet): Experimentamos con VGG-16 y 19 (Simonyan & Zisserman, 2014)
+y redes ResNet-18 y 50 (He et al., 2016). Los pesos se obtuvieron del paquete de Python
+image-classifiers, versi3n 1.0.0.
+13
+arXiv
+A.3 FLUJO DE TRABAJO - SEGUNDA PARTE
+Figura 3: Nuestro flujo de trabajo procedimental extendido. Esta figura ampl3a la Figura 1 y muestra los pasos
+sucesivos despu3s de generar una partici3n de subgrupos (paso 3 en la Figura 1). Despu3s de realizar un an3lisis
+de lesi3n o de visualizaci3n de caracter3sticas, los resultados de cada subgrupo real y sus subgrupos aleatorios se
+agregan para producir valores p y medidas de efecto. Por simplicidad, solo se presenta el an3lisis para el experimento
+de lesi3n, pero se utiliza el mismo flujo de trabajo para los experimentos de visualizaci3n de caracter3sticas.
+Para cada subgrupo real i de la partici3n generada: 32. Subgrupo aleatorio
+4a2. An3lisis: Lesi3n 3. Subgrupo real
+4a. An3lisis: Lesi3n
+Calcular la ca3da en la precisi3n 3true Calcular la ca3da en la precisi3n 3rand Generar m subgrupos aleatorios dentro de la misma capa y con el mismo n3mero de neuronas que el subgrupo real:
+Valor de la ca3da en la precisi3n Combinar m muestras de 3rand para formar la distribuci3n del subgrupo aleatorio 5b. Calcular el percentil del subgrupo i: pi 5a. Calcular la medida de efecto del subgrupo i: di = 2 3true / (3true + 3rand) Media: 3rand
+6b. Combinar los percentiles de los subgrupos {pi} calculando el estad3stico de Fisher 6a. Combinar las medidas de efecto de los subgrupos {di} tomando su media y calculando la medida de efecto promedio
+14
+arXiv
+A.4 SOBRE LA REDUNDANCIA
+Si varias neuronas en una red son redundantes, al tener pesos y activaciones similares, nuestros m3todos
+de agrupamiento probablemente las agrupar3n. Estos grupos de neuronas redundantes ser3an coherentes y quiz3
+importantes, demostrando as3 una localidad funcional de una manera que es posiblemente menos interesante que para
+una subtarea no at3mica. Sin embargo, dos piezas de evidencia sugieren que la redundancia no es el 3nico motor
+de nuestros resultados.
+En primer lugar, los agrupamientos basados en la activaci3n que agrupan neuronas con actividad correlacionada tienen m3s probabilidades de
+detectar redundancia que los agrupamientos basados en los pesos. Sin embargo, la Tabla 1 muestra que los agrupamientos basados en la
+activaci3n no son necesariamente m3s importantes o coherentes que los agrupamientos basados en los pesos, lo que sugiere que
+la importancia y la coherencia no se deben solo a la redundancia.
+En segundo lugar, adem3s de las VGG entrenadas en CIFAR-10 con regularizaci3n L2 y dropout que
+analizamos en la Tabla 1, tambi3n entrenamos y analizamos versiones sin regularizar. Dado que el dropout fomenta
+que la informaci3n redundante se codifique en varias neuronas, y la regularizaci3n L2 fomenta que cada
+neurona dependa de muchas neuronas de la capa anterior, estas redes sin regularizar deber3an tener menos
+redundancia que las analizadas en el art3culo principal. Nuestros resultados en la Tabla 3 muestran que las redes
+sin regularizar tienen m3s importancia y coherencia para muchas redes y m3tricas, lo que sugiere que
+nuestras medidas no solo est3n detectando redundancia.
+Tabla 3: Comparaci3n para redes CNN-VGG regularizadas y sin regularizar para experimentos basados en
+lesiones. Los resultados se muestran para k2f8; 12; 16g. Los estad3sticos de Fisher son medias de 5 ejecuciones. Cada estad3stico
+de Fisher que es significativo al nivel 3= 0,05 despu3s de la correcci3n de Benjamini-Hochberg est3 en negrita. Una medida de efecto
+3 1 corresponde a m3s importancia/coherencia entre los subgrupos reales que entre los aleatorios.
+Todos los valores superiores a 1 est3n en negrita.
+Importancia: Ca3da en prec. Coherencia: Rango de clase
+Red Partici3n Estad. Fisher Medida efecto Estad. Fisher Medida efecto
+stat. 3Alta!Imp. stat. 3Alta!Coh.
+Peso/Red 1,50 0,68230,066 2,12 0,40730,042
+VGG, CIFAR-10 Peso/Capa 1,15 0,80830,041 1,27 0,69230,033
+Regularizada Act./Red 1,40 0,92630,032 0,97 0,67930,023
+Act./Capa 1,56 0,95630,030 1,03 0,69530,021
+Peso/Red 1,27 1,03330,007 1,13 0,99530,015
+VGG, CIFAR-10 Peso/Capa 0,94 0,99430,004 0,92 1,04230,011
+Sin regularizar Act./Red 1,48 1,03230,003 1,25 1,02230,011
+Act./Capa 1,76 1,04930,003 1,17 1,07730,010
+Tabla 4: Comparaci3n para redes CNN-VGG regularizadas y sin regularizar para experimentos basados en
+visualizaci3n de caracter3sticas. Los resultados se muestran para k2f8; 12; 16g. Los estad3sticos de Fisher son medias de 5 ejecuciones.
+Cada estad3stico de Fisher medio que es significativo al nivel 3= 0,05 despu3s de la correcci3n
+de Benjamini-Hochberg est3 en negrita. Para las pruebas de puntuaci3n de visualizaci3n, una medida de efecto 3 1 corresponde a m3s coherencia, y para
+las pruebas de softmax H, una de 3 1 corresponde a m3s coherencia. Todas las medidas de efecto del lado de 1
+que indican m3s coherencia est3n en negrita.
+Coherencia: Puntuaci3n visual Coherencia: Softmax H
+Red Partici3n Estad. Fisher Medida efecto Estad. Fisher Medida efecto
+stat. 3Alta!Coh. stat. 3Baja!Coh.
+Peso/Red 1,46 0,87130,011 0,99 1,12430,012
+VGG, CIFAR-10 Peso/Capa 1,00 1,01330,006 0,97 0,99230,012
+Regularizada Act./Red 2,34 1,32730,005 1,08 0,95030,009
+Act./Capa 2,67 1,37930,004 1,12 0,93030,008
+Peso/Red 1,27 1,03330,007 1,13 0,99530,015
+VGG, CIFAR-10 Peso/Capa 0,94 0,99430,004 0,92 1,042430,011
+Sin regularizar Act./Red 1,48 1,03230,003 1,25 1,02230,011
+Act./Capa 1,76 1,04930,003 1,17 1,07730,010
+15
+arXiv
+Figura 4: Un ejemplo ilustrativo de coherencia. Ejemplos seleccionados al azar de la clase "3" de
+nuestro conjunto de datos "halves-MNIST" (arriba) y visualizaciones de grupos de neuronas en la primera capa de redes
+entrenadas para generar la suma modular de los d3gitos en las im3genes (abajo).
+A.5 VISUALIZACI3N BASADA EN CORRELACI3N
+La Figura 4 muestra un ejemplo ilustrativo de coherencia. Entrenamos perceptrones multicapa en una versi3n
+del conjunto de datos MNIST (LeCun et al., 1998) en el que las im3genes eran dos d3gitos de medio ancho lado a
+lado y las etiquetas eran su suma m3dulo 10. Agrupamos sus neuronas de la primera capa utilizando enfoques
+presentados en la Secci3n 3.1. Luego utilizamos un m3todo basado en la correlaci3n de Watanabe (2019) para crear
+visualizaciones de los grupos. Casi todos muestran selectividad hacia una mitad de la entrada. Aqu3, detallamos nuestro
+enfoque y comparamos con visualizaciones de conjuntos aleatorios de unidades.
+Conjunto de datos Halves-MNIST: La Figura 5 muestra ejemplos de nuestro conjunto de datos halves-MNIST. Para crear
+cada ejemplo, se seleccionaron dos im3genes al azar, se redimensionaron para tener la mitad de su ancho original y
+se concatenaron. Cada imagen se etiquet3 con la suma de los dos d3gitos m3dulo 10. Los ejemplos
+se muestran en la Figura 4.
+Visualizaci3n: Para crear las im3genes de la Figura 4 que muestran grupos de neuronas en la primera
+capa de un MLP entrenado en halves-MNIST, utilizamos un algoritmo de visualizaci3n basado en la correlaci3n de
+Watanabe (2019). Construimos visualizaciones de neuronas utilizando sus correlaciones con las actividades
+previas a ReLU de los píxeles a través del conjunto de datos de prueba. En lugar de la correlación de Pearson (lineal), utilizamos la
+correlación de Spearman (que es la correlación de Pearson de los rangos) porque indica qué tan bien una relación
+aumenta de forma monótona, incluso si es no lineal.
+Después de obtener las visualizaciones para cada neurona en un subgrupo, no tomamos directamente su promedio
+para visualizar todo el subgrupo. Para ver por qué, considere dos neuronas que están altamente anticorrelacionadas
+en el conjunto de prueba. Estas neuronas son altamente coherentes, pero promediar sus visualizaciones
+ocultaría esto debido a la cancelación. Para solucionar este problema, alineamos los signos de las visualizaciones para
+las neuronas individuales utilizando una variante de un algoritmo de alineación estocástica de Watanabe (2019). Para
+visualizar un subgrupo, durante un número de iteraciones (usamos 20), iteramos sobre sus neuronas y calculamos
+para cada una la suma de los cosenos entre su visualización y cada una de las visualizaciones de las otras neuronas
+en forma de vector. Si esta suma es negativa, invertimos el signo de la visualización de esta neurona. Después de este
+procedimiento, tomamos la media de las visualizaciones dentro de un subgrupo. Este proceso se detalla en
+el Algoritmo 2.
+Comparación con subgrupos aleatorios: Para confirmar que la visualización en la Figura 4 muestra que nuestros
+algoritmos de agrupamiento están capturando la especialización local en la primera capa de los MLP, comparamos
+dichas visualizaciones con las mismas pero para subgrupos aleatorios en la Figura 5. Las visualizaciones que fueron
+utilizadas para producir la Figura 4 están cada una en la parte superior de una columna de uno de los paneles en la Figura 5 y están
+por encima de las visualizaciones para subgrupos aleatorios del mismo tamaño y capa. Cada columna en cada panel
+16
+arXiv
+Algoritmo 2: Algoritmo de alineación de signos (similar a Watanabe (2019))
+Resultado: Conjunto de visualizaciones de neuronas con signos alineados.
+Entrada: Visualizaciones de neuronas V1:nforiter en num iters do
+forviinVdo
+Calcular suma de cosenos, c=P
+j6=ivivjpvivipvjvj
+ifc<0then
+vi  vi
+end
+end
+end
+se escaló de forma independiente para tener valores en el intervalo [0,1]. En cada uno de los cuatro paneles, las visualizaciones
+en la primera fila reflejan la mayor selectividad hacia un lado o el otro, lo que significa que en comparación con los subgrupos
+aleatorios, los encontrados mediante estos métodos de agrupamiento tienden a ser significativamente más coherentes.
+(a)
+(b)
+(c)
+(d)
+Figura 5: Comparación de visualizaciones de subgrupos reales y aleatorios para la primera capa de MLP
+entrenados en el conjunto de datos halves-MNIST. Las primeras filas muestran visualizaciones para subgrupos reales, y
+las cuatro inferiores muestran visualizaciones para subgrupos aleatorios del mismo tamaño. Cada panel presenta resultados para un
+enfoque de agrupamiento diferente: (a) pesos/red, (b) pesos/capa, (c) activaciones/red, y
+(d) activaciones/capa.
+Los MLP pueden calcular sumas modulares: Una red puede hacer esto para valores M utilizando una capa
+intermedia de M2 neuronas, cada una de las cuales sirve como detector de una de las posibles combinaciones de entradas.
+Considere un MLP con ReLU con 2M entradas, una única capa oculta con M2 neuronas y luego M salidas.
+Suponga que se le asigna la tarea de mapear puntos de datos en los que los nodos de entrada numerados i y
+M+j se activan con el valor 1 a una salida en la que el nodo (i+j)-ésimo módulo M está activo con
+17
+arXiv
+el valor 1. Podría hacerlo si cada neurona oculta con una activación ReLU detectara una de las M2 posibles
+combinaciones de entrada mediante un sesgo de -1 y dos pesos de 1 que la conectan a cada uno de los nodos de entrada en
+la combinación que detecta. Un único peso desde cada neurona oculta hasta su punto de salida correspondiente
+permitiría a la red calcular la suma modular. En nuestros MLP, tenemos M= 10 clases,
+y los MLP tienen una capa densa con >102 neuronas que precede a la capa de salida. Por lo tanto, son
+capaces de calcular una suma modular en las tareas de halves y stack-diff que les asignamos.
+A.6 V ISUALIZACIÓN DE CARACTERÍSTICAS
+Todas las visualizaciones se crearon utilizando el paquete Lucid9. El objetivo de optimización para visualizar
+subgrupos fue la norma L1 de las entradas pre-ReLU para todas las neuronas dentro del subgrupo (era una
+norma L1 de normas L1 para mapas de características convolucionales). Para MLP pequeños, CNN pequeñas y
+CNN de tamaño mediano, generamos imágenes utilizando jittering y escalado aleatorios, y para los modelos de ImageNet, utilizamos
+las transformaciones predeterminadas de Lucid que consisten en relleno, jittering, rotación y escalado con los
+hiperparámetros predeterminados. Para todas las redes, utilizamos la parametrización estándar basada en píxeles de la imagen
+y sin regularización en el optimizador Adam durante 100 pasos. Para las visualizaciones en MLP y
+CNN pequeños, utilizamos versiones de estas redes entrenadas en versiones de 3 canales de sus conjuntos de datos en las que las
+mismas entradas se apilaron tres veces porque Lucid requiere que las redes tengan entradas de 3 canales. Sin embargo,
+mostramos versiones en escala de grises de estas en la figura 6. Consulte la Sección 4 del artículo principal para obtener un análisis
+cuantitativo de los valores del objetivo de optimización.
+(a)
+(b)
+(c)
+(d)
+(e)
+Figura 6: Ejemplo de visualizaciones de características para subgrupos reales y aleatorios: En la columna izquierda
+se muestran visualizaciones de subgrupos reales, y en la columna derecha hay visualizaciones de subgrupos
+de neuronas aleatorias del mismo tamaño en la misma capa. (a) MLP, MNIST; (b) CNN, MNIST; (c)
+CNN-VGG, CIFAR-10; (d) VGG-16, ImageNet; (e) VGG-19, ImageNet.
+A.7 R OBUSTEZ ANTE LA ELECCIÓN DEL NÚMERO DE CLÚSTERES
+En el artículo principal, solo presentamos resultados de experimentos en los que el número de clústeres, k, se
+estableció en 16 para redes sub-ImageNet y 32 para las de ImageNet. El hecho de que encontremos evidencia de especialización
+local en redes de diversos tamaños utilizando k= 16 sugiere que su detección es robusta ante
+k. Sin embargo, aquí también presentamos una comparación directa entre los resultados para CNN-VGG de CIFAR para
+k2f8;12;16g. Las Tablas 5 y 6 muestran estos resultados para experimentos de lesión y visualización de características
+respectivamente. En general, el hecho de que un experimento resultara en una estadística de Fisher o una medida de efecto
+que sugiriera especialización local es consistente a través de estos valores de k.
+9https://github.com/tensorflow/lucid
+18
+arXiv
+Tabla 5: Comparación para diferentes valores de número de clústeres en redes CNN-VGG para experimentos
+basados en lesiones. Los resultados se muestran para k2f8;12;16g. Las estadísticas de Fisher son medias sobre 5 ejecuciones. Cada
+estadística de Fisher que es significativa al nivel  = 0:05 después de la corrección de Benjamini-Hochberg está en negrita. Una
+medida de efecto >1 corresponde a una mayor importancia/coherencia entre los subgrupos reales que en los
+aleatorios. Todos los valores superiores a 1 están en negrita.
+Importancia: Caída de precisión Coherencia: Rango de clase
+Partición de red Estadística de Fisher Medida de efecto Estadística de Fisher Medida de efecto
+Número de clústeres (k) Alta!Imp. Alta!Coh.
+Peso/Red 1:85 0:9100:102 1:94 0:2700:045
+VGG, CIFAR-10 Peso/Capa 1:03 0 :8540:047 1:17 0:8280:039
+k= 8 Act./Red 1:49 0:9660:038 0 :98 0 :7480:030
+Act./Capa 1:77 1:0510:035 0 :93 0 :7520:027
+Peso/Red 1:63 0:7370:078 2:01 0:3880:045
+VGG, CIFAR-10 Peso/Capa 1:05 0 :8670:042 1 :09 0 :7360:035
+k= 12 Act./Red 1:44 0:9010:035 1 :04 0 :7210:028
+Act./Capa 1:57 0:9940:032 0 :96 0 :6940:023
+Peso/Red 1:50 0:6820:066 2:12 0:4070:042
+VGG, CIFAR-10 Peso/Capa 1:15 0:8080:041 1:27 0:6920:033
+k= 16 Act./Red 1:40 0:9260:032 0 :97 0 :6790:023
+Act./Capa 1:56 0:9560:030 1 :03 0 :6950:021
+Tabla 6: Comparación para diferentes valores de clústeres en redes CNN-VGG para experimentos basados en
+visualización de características. Los resultados se muestran para k2f8;12;16g. Las estadísticas de Fisher son medias sobre 5 ejecuciones.
+Cada estadística de Fisher media que es significativa al nivel  = 0:05 después de la corrección
+de Benjamini-Hochberg está en negrita. Para las pruebas de puntuación de visualización, una medida de efecto >1 corresponde a una mayor coherencia, y para
+las pruebas de softmaxH, una de <1 corresponde a una mayor coherencia. Todas las medidas de efecto en el lado de 1
+que indican una mayor coherencia están en negrita.
+Coherencia: Puntuación de visualización Coherencia: Softmax H
+Partición de red Estadística de Fisher Medida de efecto Estadística de Fisher Medida de efecto
+Número de clústeres (k) Alta!Coh. Baja!Coh.
+Peso/Red 1:87 1:0110:016 1 :18 1 :0280:017
+VGG, CIFAR-10 Peso/Capa 0:83 0 :9740:005 0 :90 1 :0590:015
+k= 8 Act./Red 2:61 1 :3450:006 1:020:9400:010
+Act./Capa 2:72 1 :3580:005 1:060:9460:009
+Peso/Red 1:59 0:9590:013 0 :89 1 :1060:013
+VGG, CIFAR-10 Peso/Capa 0:96 0 :9930:005 1 :120:9450:012
+k= 12 Act./Red 2:60 1 :3630:005 1:120:9170:009
+Act./Capa 2:73 1 :3640:004 1:070:9280:008
+Peso/Red 1:46 0:8710:011 0 :99 1 :1240:012
+VGG, CIFAR-10 Peso/Capa 1:001:0130:006 0:97 0 :9920:012
+k= 16 Act./Red 2:34 1 :3270:005 1:080:9500:009
+Act./Capa 2:67 1 :3790:004 1 :12 0 :9300:008
+A.8 CORRECCIÓN POR PRUEBAS MÚLTIPLES
+En las tablas 7 y 8, presentamos varios valores p que resumen el grado en que las estadísticas de los sub-
+grupos varían respecto a las de grupos aleatorios de neuronas dentro de una red. Para cada red, los valores
+p prueban de forma unilateral si las medidas reales de los subgrupos reflejan más importancia o coherencia
+que las de los subgrupos aleatorios. Sin embargo, al probar môltiples redes, es posible que se desee reducir
+la probabilidad de falsos positivos debido al gran número de pruebas realizadas. Para incorporar este análisis
+en nuestros resultados, realizamos una corrección por pruebas môltiples en las tablas 7 y 8 utilizando el procedimiento
+de Benjamini-Hochberg (Benjamini & Hochberg, 1995). Este procedimiento controla la tasa de falsos descubrimientos:
+es decir, la proporción esperada de rechazos de la hipótesis nula que son falsos positivos,
+donde la esperanza se toma bajo la distribución generadora de datos. Se basa en que todos los experimentos
+sean independientes. Para una tasa de falsos descubrimientos  y valores p ordenados fp1;:::;pmg, este procedimiento
+19
+arXiv
+elige un valor p crítico como pk donde k= arg maxj21:mI(pjj
+m) donde I es un indicador. Todos los valores p
+mayores que pk se consideran no significativos a este nivel. En la tabla 1 ponemos en negrita las estadísticas de Fisher
+significativas al nivel  = 0:05 bajo esta corrección. En nuestro caso, el valor crítico fue pk= 0:025.
+A.9 DATOS TABULARES COMPLETOS
+Las tablas 7 (datos de experimentos de lesión) y 8 (datos de experimentos de visualización de características) muestran la media de las estadísticas
+de Fisher de la tabla 1, sus valores p y los resultados de la medida del efecto de la tabla 2, pero lo hacen de una forma
+que coloca la media de la estadística de Fisher, el valor p y los datos de la medida del efecto de cada red en la misma
+fila. Todas las estadísticas de Fisher significativas segón el método de Benjamini-Hochberg están en negrita, y todas las
+medidas del efecto que indican una mayor importancia/coherencia promedio entre los subgrupos reales en comparación con
+los subgrupos aleatorios están en negrita.
+Tabla 7: Resultados de los experimentos basados en lesiones en redes que involucran la importancia medida a través de
+caídas en la precisión general y la coherencia medida por el rango por clase de las caídas en la precisión. Cada
+fila corresponde a una red emparejada con un método de partición. Los resultados se calculan como se explica
+en la sección 3.2; en particular, las estadísticas de Fisher son medias de 5 ejecuciones. Cada estadística de Fisher que es
+significativa a un nivel  = 0:05 bajo la corrección môltiple de Benjamini-Hochberg está en negrita. En este
+caso, significancia significa p0:025. Tanto para los experimentos de caída de precisión como para los de rango por clase, una
+medida del efecto >1 corresponde a una mayor importancia/coherencia entre los subgrupos reales que entre los
+aleatorios. Todas las medidas del efecto que están a más de dos errores estándar por encima de 1 están en negrita.
+Importancia: Caída Prec. Coherencia: Rango Clase
+Red Partición Estad. Fisher Medida Efecto Estad. Fisher Medida Efecto
+(valor p) ¡Alto!Imp. (valor p) ¡Alto!Coh.
+MLP, MNIST Peso/Red 2:13(110 17)1:1230:058 0:91 (0:82) 0 :7010:036
+Peso/Capa 2:05(510 27) 1 :0610:048 0 :91 (0:91) 0 :6760:029
+Act./Red 1:46(210 11) 0 :8830:038 1 :00 (0:56) 0 :6460:024
+Act./Capa 1:69(610 22) 0 :9290:040 1 :03 (0:32) 0 :6870:025
+CNN, MNIST Peso/Red 1:29(210 5) 0 :8370:048 0 :84 (0:98) 0 :5270:031
+Peso/Capa 1:10 (0:063) 0 :8140:046 0 :94 (0:82) 0 :6350:033
+Act./Red 1:73(410 10) 1 :0780:061 0 :70 (1:00) 0 :5430:039
+Act./Capa 1:46(210 7) 0 :9390:060 0 :92 (0:84) 0 :6250:043
+VGG, CIFAR-10 Peso/Red 1:50(410 8) 0 :6820:066 2:12(210 29) 0:4070:042
+Peso/Capa 1:15(0:021) 0 :8080:041 1:27(210 4) 0:6920:033
+Act./Red 1:40(210 11) 0 :9260:032 0 :97 (0:85) 0 :6790:023
+Act./Capa 1:56(210 23) 0 :9560:030 1 :03 (0:27) 0 :6950:021
+VGG16, ImageNet Peso/Red 2:54(310 23)1:2050:050 0:49 (1:00) 0 :7900:010
+Peso/Capa 2:15(210 57)1:1680:019 0:56 (1:00) 0 :8250:005
+Act./Red 1:89(110 19)1:1290:026 0:63 (1:00) 0 :8590:006
+Act./Capa 1:66(210 24)1:0630:021 0:70 (1:00) 0 :8760:005
+ResNet18, ImageNet Peso/Red 1:42(310 4) 0 :9260:045 1 :13 (0:13) 0 :9570:011
+Peso/Capa 1:29(410 9) 0 :9710:015 0 :99 (0:55) 0 :9710:004
+Act./Red 1:30(610 7) 0 :9790:017 0 :92 (0:92) 0 :9770:004
+Act./Capa 1:31(510 10) 0 :9710:015 0 :96 (0:794) 0 :9670:004
+20
+arXiv
+Tabla 8: Resultados de los experimentos basados en la visualización de características en redes que involucran la coherencia
+medida por la puntuación de optimización de las visualizaciones de características y la entropía de las salidas de la red.
+Cada fila corresponde a una red emparejada con un método de partición. Los resultados se calculan como
+se explica en la sección 3.2; en particular, las estadísticas de Fisher son medias de 5 ejecuciones. Cada estadística de Fisher
+que es significativa a un nivel  = 0:05 después de la corrección môltiple de Benjamini-Hochberg está en negrita. En
+este caso, significancia significa p0:025. Para los experimentos de puntuación de visualización, una medida del efecto >1
+corresponde a una mayor coherencia entre los subgrupos reales que entre los aleatorios, mientras que una de <1 lo hace
+para los experimentos de entropía softmax. Todas las medidas del efecto que están a más de dos errores estándar de distancia
+de 1 en el lado que refleja una mayor coherencia entre los subgrupos reales están en negrita
+Coherencia: Puntuación Vis. Coherencia: H Softmax
+Red Partición Estad. Fisher Medida Efecto Estad. Fisher Medida Efecto
+(valor p) ¡Alto!Coh. (valor p) ¡Bajo!Coh.
+MLP, MNIST Peso/Red 1:32(0:001) 1 :0030:004 0 :92 (0:71) 1 :1050:021
+Peso/Capa 1:21(0:002) 1:0240:004 1 :23(0:023) 0 :9310:016
+Act./Red 1:34(410 5)1:0200:003 1 :15(0:025) 0 :9970:013
+Act./Capa 1:36(910 7)1:0260:003 1 :12(0:013) 1 :0110:012
+CNN, MNIST Peso/Red 1:10 (0:082) 0 :9980:004 0 :93 (0:86) 1 :0260:008
+Peso/Capa 1:02 (0:34) 1 :0040:003 0 :99 (0:52) 1 :0070:007
+Act./Red 1:09 (0:27) 0 :9330:006 0 :90 (0:83) 1 :0250:011
+Act./Capa 1:05 (0:22) 0 :9250:005 0 :98 (0:67) 0:9700:010
+VGG, CIFAR-10 Peso/Red 1:46(710 8) 0 :8710:011 0 :99 (0:61) 1 :1240:012
+Peso/Capa 1:00 (0:44) 1:0130:006 0:97 (0:62) 0 :9920:012
+Act./Red 2:34(610 64)1:3270:005 1:08 (0:045) 0:9500:009
+Act./Capa 2:67(810 121)1:3790:004 1 :12(0:013) 0:9300:008
+VGG-16, ImageNet Peso/Red 1:72(610 8)1:0430:005 1:19 (0:052) 0 :9980:001
+Peso/Capa 1:90(310 39)1:0760:003 1:06 (0:16) 0:9910:001
+Act./Red 1:83(310 15)1:0660:003 1:07 (0:21) 1 :0000:001
+Act./Capa 1:85(110 34)1:0560:003 0:98 (0:63) 1 :0010:001
+VGG-19, ImageNet Peso/Red 1:91(210 10)1:0610:004 1:03 (0:40) 1 :0030:001
+Peso/Capa 2:23(410 81)1:0990:003 1:00 (0:46) 1 :0010:001
+Act./Red 1:87(610 22)1:0460:003 1:10 (0:089) 0:9960:001
+Act./Capa 2:01(310 27)1:0810:002 0:98 (0:65) 1 :0040:001
+21

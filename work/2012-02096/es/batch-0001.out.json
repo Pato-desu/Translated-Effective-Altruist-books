@@ -1,0 +1,388 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Complejidad emergente y transferencia de cero disparos mediante"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Diseño de Entornos No Supervisados"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Michael Dennis\u0003, Natasha Jaques\u00032, Eugene Vinitsky, Alexandre Bayen,"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Stuart Russell, Andrew Critch, Sergey Levine"
+  },
+  {
+   "id": "c000u0005",
+   "text": "University of California Berkeley AI Research (BAIR), Berkeley, CA, 94704"
+  },
+  {
+   "id": "c000u0006",
+   "text": "2Google Research, Brain team, Mountain View, CA, 94043"
+  },
+  {
+   "id": "c000u0007",
+   "text": "michael_dennis@berkeley.edu, natashajaques@google.com,"
+  },
+  {
+   "id": "c000u0008",
+   "text": "&lt;evinitsky, bayen, russell, critch, svlevine &gt;@berkeley.edu"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Resumen"
+  },
+  {
+   "id": "c000u0010",
+   "text": "Una amplia gama de problemas de aprendizaje por refuerzo (RL) —incluyendo la robustez,"
+  },
+  {
+   "id": "c000u0011",
+   "text": "el aprendizaje por transferencia, el RL no supervisado y la complejidad emergente— requiere especificar"
+  },
+  {
+   "id": "c000u0012",
+   "text": "una distribución de tareas o entornos en los cuales se entrenará una política."
+  },
+  {
+   "id": "c000u0013",
+   "text": "Sin embargo, crear una distribución útil de entornos es propenso a errores y demanda"
+  },
+  {
+   "id": "c000u0014",
+   "text": "una cantidad significativa de tiempo y esfuerzo por parte de los desarrolladores. Proponemos el"
+  },
+  {
+   "id": "c000u0015",
+   "text": "Diseño de Entornos No Supervisados (UED) como un paradigma alternativo, donde los desarrolladores"
+  },
+  {
+   "id": "c000u0016",
+   "text": "proporcionan entornos con parámetros desconocidos, y estos parámetros se utilizan para"
+  },
+  {
+   "id": "c000u0017",
+   "text": "producir automáticamente una distribución sobre entornos válidos y resolubles. Los enfoques"
+  },
+  {
+   "id": "c000u0018",
+   "text": "existentes para generar entornos automáticamente sufren de modos de fallo comunes:"
+  },
+  {
+   "id": "c000u0019",
+   "text": "la aleatorización de dominios no puede generar estructura ni adaptar la dificultad del"
+  },
+  {
+   "id": "c000u0020",
+   "text": "entorno al progreso de aprendizaje del agente, y el entrenamiento adversarial minimax"
+  },
+  {
+   "id": "c000u0021",
+   "text": "conduce a entornos en el peor de los casos que a menudo son insolubles. Para generar"
+  },
+  {
+   "id": "c000u0022",
+   "text": "entornos estructurados y resolubles para nuestro agente protagonista, introducimos un segundo"
+  },
+  {
+   "id": "c000u0023",
+   "text": "agente antagonista que está aliado con el adversario generador de entornos. El"
+  },
+  {
+   "id": "c000u0024",
+   "text": "adversario está motivado para generar entornos que maximicen el arrepentimiento, definido como"
+  },
+  {
+   "id": "c000u0025",
+   "text": "la diferencia entre la recompensa del agente protagonista y la del antagonista. Llamamos a nuestra"
+  },
+  {
+   "id": "c000u0026",
+   "text": "técnica Diseño de Entornos Inducidos por Arrepentimiento entre Protagonista y Antagonista (PAIRED)."
+  },
+  {
+   "id": "c000u0027",
+   "text": "Nuestros experimentos demuestran que PAIRED produce un currículo natural de"
+  },
+  {
+   "id": "c000u0028",
+   "text": "entornos cada vez más complejos, y los agentes entrenados con PAIRED logran un mayor rendimiento"
+  },
+  {
+   "id": "c000u0029",
+   "text": "de transferencia de cero disparos al ser evaluados en entornos altamente novedosos."
+  },
+  {
+   "id": "c000u0030",
+   "text": "1 Introducción"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Muchos problemas de aprendizaje por refuerzo requieren diseñar una distribución de tareas y entornos"
+  },
+  {
+   "id": "c000u0032",
+   "text": "que se pueda utilizar para evaluar y entrenar políticas eficaces. Esto es cierto para una amplia gama de métodos"
+  },
+  {
+   "id": "c000u0033",
+   "text": "que incluyen el aprendizaje por transferencia (p. ej., [ 2,50,34,43]), el RL robusto (p. ej., [ 4,16,30]), el RL no supervisado (p. ej.,"
+  },
+  {
+   "id": "c000u0034",
+   "text": "[15]) y la complejidad emergente (p. ej., [ 40,47,48]). Por ejemplo, supongamos que deseamos entrenar un robot"
+  },
+  {
+   "id": "c000u0035",
+   "text": "en simulación para recoger objetos de un contenedor en un almacén del mundo real. Existen muchas configuraciones"
+  },
+  {
+   "id": "c000u0036",
+   "text": "posibles de objetos, incluyendo objetos apilados unos sobre otros. Es posible que no conozcamos a"
+  },
+  {
+   "id": "c000u0037",
+   "text": "priori la disposición típica de los objetos, pero podemos describir de manera natural el entorno simulado como"
+  },
+  {
+   "id": "c000u0038",
+   "text": "si tuviera una distribución sobre las posiciones de los objetos."
+  },
+  {
+   "id": "c000u0039",
+   "text": "Sin embargo, diseñar una distribución adecuada de entornos es un desafío. El mundo real es"
+  },
+  {
+   "id": "c000u0040",
+   "text": "complicado, y enumerar correctamente todos los casos límite relevantes para una aplicación podría ser"
+  },
+  {
+   "id": "c000u0041",
+   "text": "poco práctico o imposible. Incluso si el desarrollador del método de RL conociera cada caso límite, especificar"
+  },
+  {
+   "id": "c000u0042",
+   "text": "esta distribución podría requerir una cantidad significativa de tiempo y esfuerzo. Queremos automatizar este proceso."
+  },
+  {
+   "id": "c000u0043",
+   "text": "\u0003Contribución igualitaria"
+  },
+  {
+   "id": "c000u0044",
+   "text": "34th Conference on Neural Information Processing Systems (NeurIPS 2020), Vancouver, Canadá. arXiv:2012.02096v2 [cs.LG] 4 de feb. de 2021"
+  },
+  {
+   "id": "c000u0045",
+   "text": "(a) Aleatorización de dominios"
+  },
+  {
+   "id": "c000u0046",
+   "text": "(b) Adversarial minimax"
+  },
+  {
+   "id": "c000u0047",
+   "text": "(c) PAIRED (nuestro)"
+  },
+  {
+   "id": "c000u0048",
+   "text": "(d) Tarea de transferencia"
+  },
+  {
+   "id": "c000u0049",
+   "text": "Figura 1: Un agente aprende a navegar en un entorno donde la posición de la meta y los obstáculos es"
+  },
+  {
+   "id": "c000u0050",
+   "text": "un parámetro subespecificado. Si se entrena utilizando la aleatorización de dominios para elegir aleatoriamente las ubicaciones de los obstáculos"
+  },
+  {
+   "id": "c000u0051",
+   "text": "(a), el agente no logrará generalizar a una configuración específica o compleja de obstáculos,"
+  },
+  {
+   "id": "c000u0052",
+   "text": "como un laberinto (d). El entrenamiento adversarial minimax alienta al adversario a crear entornos imposibles,"
+  },
+  {
+   "id": "c000u0053",
+   "text": "como se muestra en (b). En contraste, el Diseño de Entornos Inducidos por Arrepentimiento entre Protagonista y Antagonista"
+  },
+  {
+   "id": "c000u0054",
+   "text": "(PAIRED), entrena al adversario basándose en la diferencia entre la recompensa del agente"
+  },
+  {
+   "id": "c000u0055",
+   "text": "(protagonista) y la recompensa de un segundo agente antagonista. Debido a que los dos agentes están aprendiendo"
+  },
+  {
+   "id": "c000u0056",
+   "text": "juntos, el adversario está motivado para crear un currículo de entornos difíciles pero alcanzables,"
+  },
+  {
+   "id": "c000u0057",
+   "text": "adaptados al nivel actual de rendimiento de los agentes (c). PAIRED facilita el aprendizaje de comportamientos complejos"
+  },
+  {
+   "id": "c000u0058",
+   "text": "y políticas que funcionan bien bajo transferencia de cero disparos hacia nuevos entornos desafiantes en el momento de la prueba."
+  },
+  {
+   "id": "c000u0059",
+   "text": "Para que esta automatización sea útil, debe haber una manera de especificar el dominio de entornos"
+  },
+  {
+   "id": "c000u0060",
+   "text": "en los que se debe entrenar la política, sin necesidad de especificar completamente la distribución. En nuestro"
+  },
+  {
+   "id": "c000u0061",
+   "text": "enfoque, los desarrolladores solo necesitan proporcionar un entorno subespecificado: un entorno que"
+  },
+  {
+   "id": "c000u0062",
+   "text": "posee parámetros libres que controlan sus características y comportamiento. Por ejemplo, el desarrollador podría"
+  },
+  {
+   "id": "c000u0063",
+   "text": "proporcionar un entorno de navegación en el que el objetivo del agente sea navegar hacia la meta y los"
+  },
+  {
+   "id": "c000u0064",
+   "text": "parámetros libres sean las posiciones de los obstáculos. Nuestro método construirá entonces distribuciones de"
+  },
+  {
+   "id": "c000u0065",
+   "text": "entornos proporcionando una distribución de configuraciones para estos parámetros libres; en este caso, las posiciones"
+  },
+  {
+   "id": "c000u0066",
+   "text": "para dichos bloques. Llamamos a este problema de tomar el entorno subespecificado y una política, y"
+  },
+  {
+   "id": "c000u0067",
+   "text": "producir una distribución interesante de entornos completamente especificados en los cuales esa política pueda ser"
+  },
+  {
+   "id": "c000u0068",
+   "text": "entrenada adicionalmente, Diseño de Entornos No Supervisados (UED). Formalizamos el diseño de entornos"
+  },
+  {
+   "id": "c000u0069",
+   "text": "no supervisados en la Sección 3, proporcionando una caracterización del espacio de enfoques posibles que engloba"
+  },
+  {
+   "id": "c000u0070",
+   "text": "el trabajo previo. Después de entrenar una política en una distribución de entornos generada por UED, obtenemos"
+  },
+  {
+   "id": "c000u0071",
+   "text": "una política actualizada y podemos usar UED para generar más entornos en los cuales dicha política actualizada pueda"
+  },
+  {
+   "id": "c000u0072",
+   "text": "ser entrenada. De esta manera, un enfoque para UED da lugar de forma natural a un enfoque para el Diseño de Currículos"
+  },
+  {
+   "id": "c000u0073",
+   "text": "No Supervisados (UCD). Este método se puede utilizar para generar políticas capaces a través de entornos cada vez más"
+  },
+  {
+   "id": "c000u0074",
+   "text": "complexos orientados a las habilidades actuales de la política."
+  },
+  {
+   "id": "c000u0075",
+   "text": "Dos enfoques previos para UED son la aleatorización de dominios, que genera entornos completamente especificados"
+  },
+  {
+   "id": "c000u0076",
+   "text": "de manera uniforme y aleatoria sin importar la política actual (p. ej., [ 17,34,43]), y la generación adversarial"
+  },
+  {
+   "id": "c000u0077",
+   "text": "de entornos para minimizar la recompensa de la política actual; es decir, el entrenamiento minimax (p. ej., [ 30,27,45,20])."
+  },
+  {
+   "id": "c000u0078",
+   "text": "Si bien cada uno de estos enfoques tiene su lugar, cada uno puede fallar al generar"
+  },
+  {
+   "id": "c000u0079",
+   "text": "cualquier entorno interesante. En la Figura 1 mostramos ejemplos de entornos de navegación en laberintos generados"
+  },
+  {
+   "id": "c000u0080",
+   "text": "por cada una de estas técnicas. Los entornos aleatorios uniformes a menudo no logran generar estructuras interesantes;"
+  },
+  {
+   "id": "c000u0081",
+   "text": "en el ejemplo del laberinto, será poco probable que generen paredes (Figura 1a). En el otro extremo,"
+  },
+  {
+   "id": "c000u0082",
+   "text": "un adversario minimax es incentivado para hacer que los entornos sean completamente insolubles, generando"
+  },
+  {
+   "id": "c000u0083",
+   "text": "laberintos con metas inalcanzables (Figura 1b). En muchos entornos, ambos métodos fallan en"
+  },
+  {
+   "id": "c000u0084",
+   "text": "generar entornos estructurados y resolubles. Presentamos un punto medio, generando entornos"
+  },
+  {
+   "id": "c000u0085",
+   "text": "que maximizan el arrepentimiento, lo cual produce tareas difíciles pero resolubles (Figura 1c). Nuestros resultados muestran que"
+  },
+  {
+   "id": "c000u0086",
+   "text": "optimizar el arrepentimiento da como resultado agentes capaces de realizar tareas de transferencia difíciles (Figura 1d), las cuales"
+  },
+  {
+   "id": "c000u0087",
+   "text": "no son posibles utilizando las otras dos técnicas."
+  },
+  {
+   "id": "c000u0088",
+   "text": "Proponemos una nueva técnica de entrenamiento adversarial que resuelve de manera natural el problema de que el adversario"
+  },
+  {
+   "id": "c000u0089",
+   "text": "genere entornos insolubles al introducir un antagonista que está aliado con el adversario generador"
+  },
+  {
+   "id": "c000u0090",
+   "text": "de entornos. Por motivos de claridad, nos referimos al agente principal que estamos intentando entrenar como"
+  },
+  {
+   "id": "c000u0091",
+   "text": "el protagonista. El objetivo del adversario del entorno es diseñar entornos en los cuales el antagonista"
+  },
+  {
+   "id": "c000u0092",
+   "text": "obtenga una alta recompensa y el protagonista reciba una baja recompensa. Si el adversario genera entornos"
+  },
+  {
+   "id": "c000u0093",
+   "text": "insolubles, el antagonista y el protagonista se rendirían igual y el adversario obtendría una"
+  },
+  {
+   "id": "c000u0094",
+   "text": "puntuación de cero; pero si el adversario encuentra entornos que el antagonista resuelve y el protagonista"
+  },
+  {
+   "id": "c000u0095",
+   "text": "no resuelve, el adversario logra una puntuación positiva. Por lo tanto, el adversario del entorno es incentivado a"
+  },
+  {
+   "id": "c000u0096",
+   "text": "crear entornos desafiantes pero factibles, en los cuales el antagonista pueda superar al protagonista."
+  }
+ ]
+}

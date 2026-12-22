@@ -1,0 +1,312 @@
+{
+ "units": [
+  {
+   "id": "c000u0960",
+   "text": "LSTM, un LSTM de tamaño 256 y dos capas totalmente conectadas de tamaño 32 que se conectan ya sea a las"
+  },
+  {
+   "id": "c000u0961",
+   "text": "salidas de la política o a la estimación del valor. Se determinó que el mejor coeficiente de regularización de entropía es"
+  },
+  {
+   "id": "c000u0962",
+   "text": "0,0. Todos los agentes (incluidos los adversarios del entorno) se entrenan con PPO con un factor de descuento de"
+  },
+  {
+   "id": "c000u0963",
+   "text": "0,995, una tasa de aprendizaje de 0,0001 y 30 trabajadores de entorno que operan en paralelo para recopilar un lote"
+  },
+  {
+   "id": "c000u0964",
+   "text": "de episodios, el cual se utiliza para completar una actualización de entrenamiento."
+  },
+  {
+   "id": "c000u0965",
+   "text": "F.1.2 Parametrización del adversario"
+  },
+  {
+   "id": "c000u0966",
+   "text": "Los entornos explorados en este documento son una cuadrícula discreta de 15×15 baldosas, con un borde de muros alrededor"
+  },
+  {
+   "id": "c000u0967",
+   "text": "del contorno. Esto significa que hay 13×13 = 169 baldosas libres para que el adversario las use para colocar obstáculos."
+  },
+  {
+   "id": "c000u0968",
+   "text": "Parametrizamos al adversario dándole un espacio de acción de 169 dimensiones, y cada acción discreta"
+  },
+  {
+   "id": "c000u0969",
+   "text": "indica la ubicación del siguiente objeto que se colocará. Este realiza una secuencia de acciones, de tal manera que"
+  },
+  {
+   "id": "c000u0970",
+   "text": "en el primer paso coloca al agente, en el segundo coloca la meta y durante los 50 pasos siguientes"
+  },
+  {
+   "id": "c000u0971",
+   "text": "coloca un muro (obstáculo). Si el adversario coloca un objeto encima de uno que ya existía, su"
+  },
+  {
+   "id": "c000u0972",
+   "text": "acción no hace nada; esto le permite colocar menos de 50 obstáculos. Si intenta colocar la meta encima"
+  },
+  {
+   "id": "c000u0973",
+   "text": "del agente, la meta se colocará de forma aleatoria."
+  },
+  {
+   "id": "c000u0974",
+   "text": "También exploramos una parametrización alternativa, en la que el adversario solo tenía 4 acciones, las cuales"
+  },
+  {
+   "id": "c000u0975",
+   "text": "correspondían a colocar al agente, la meta, un obstáculo o nada. Luego, realizaba una secuencia de 169 pasos"
+  },
+  {
+   "id": "c000u0976",
+   "text": "para colocar todos los objetos, moviéndose a través de la cuadrícula de arriba a abajo y de izquierda a derecha. Si elegía colocar"
+  },
+  {
+   "id": "c000u0977",
+   "text": "al agente o la meta cuando ya habían sido colocados en otra parte del mapa, estos se moverían a"
+  },
+  {
+   "id": "c000u0978",
+   "text": "la ubicación actual. Esta parametrización permite al adversario colocar tantos bloques como cuadrados haya"
+  },
+  {
+   "id": "c000u0979",
+   "text": "en el mapa. Sin embargo, descubrimos que los adversarios entrenados con esta parametrización tuvieron un rendimiento drásticamente"
+  },
+  {
+   "id": "c000u0980",
+   "text": "inferior a la versión alternativa utilizada en el documento, obteniendo una longitud de ruta resuelta promedio de"
+  },
+  {
+   "id": "c000u0981",
+   "text": "192, en lugar de 15. Planteamos la hipótesis de que esto se debe a que, cuando el adversario se inicializa aleatoriamente,"
+  },
+  {
+   "id": "c000u0982",
+   "text": "el muestreo de su política aleatoria tiene más probabilidades de producir entornos imposibles. Esto hace"
+  },
+  {
+   "id": "c000u0983",
+   "text": "que sea imposible para los agentes aprender y no puede proporcionar una señal de arrepentimiento al adversario para permitirle"
+  },
+  {
+   "id": "c000u0984",
+   "text": "mejorar. Sugerimos que, al diseñar una parametrización de adversario, puede ser importante"
+  },
+  {
+   "id": "c000u0985",
+   "text": "asegurarse de que el muestreo de una política de adversario aleatoria pueda producir entornos viables."
+  },
+  {
+   "id": "c000u0986",
+   "text": "Las observaciones del adversario que construye el entorno consisten en una imagen de 15×15×3 del"
+  },
+  {
+   "id": "c000u0987",
+   "text": "estado del entorno, un número entero t que representa el paso de tiempo actual y un vector aleatorio z ∼"
+  },
+  {
+   "id": "c000u0988",
+   "text": "N(0;I); z ∈ R50 para permitirle generar laberintos aleatorios. Debido a que la secuenciación de acciones es"
+  },
+  {
+   "id": "c000u0989",
+   "text": "importante, también experimentamos con el uso de una RNN para parametrizar al adversario, aunque"
+  },
+  {
+   "id": "c000u0990",
+   "text": "descubrimos que no siempre es necesario. La arquitectura del adversario es similar a la de los agentes; consiste"
+  },
+  {
+   "id": "c000u0991",
+   "text": "en una sola capa convolucional que se conecta a un LSTM y luego a dos capas totalmente conectadas"
+  },
+  {
+   "id": "c000u0992",
+   "text": "que se conectan a las salidas de la política. Las entradas adicionales como t y z se conectan directamente a"
+  },
+  {
+   "id": "c000u0993",
+   "text": "la capa LSTM. Utilizamos una segunda red idéntica para estimar la función de valor. Para encontrar los"
+  },
+  {
+   "id": "c000u0994",
+   "text": "mejores hiperparámetros para PAIRED y las líneas base, realizamos una bósqueda en cuadrícula sobre el número de"
+  },
+  {
+   "id": "c000u0995",
+   "text": "filtros de convolución utilizados por el adversario, el grado de regularización de entropía, cuál de las dos"
+  },
+  {
+   "id": "c000u0996",
+   "text": "parametrizaciones usar, si usar o no una RNN y, finalmente, el número de pasos que se le dan al"
+  },
+  {
+   "id": "c000u0997",
+   "text": "protagonista para encontrar la meta (razonamos que reducir la longitud del episodio del protagonista en relación"
+  },
+  {
+   "id": "c000u0998",
+   "text": "con la longitud del antagonista haría que el arrepentimiento fuera una señal menos ruidosa). Estos parámetros se comparten"
+  },
+  {
+   "id": "c000u0999",
+   "text": "entre PAIRED y el adversario Minimax de referencia, y analizamos todos estos parámetros por igual"
+  },
+  {
+   "id": "c000u1000",
+   "text": "para ambos. Para PAIRED, también experimentamos con si el protagonista y el antagonista optimizan"
+  },
+  {
+   "id": "c000u1001",
+   "text": "el arrepentimiento, y con el uso de una señal de arrepentimiento no negativa, es decir, ARREPENTIMIENTO = max(0; ARREPENTIMIENTO), razonando que esto"
+  },
+  {
+   "id": "c000u1002",
+   "text": "también podría conducir a una señal de recompensa menos ruidosa."
+  },
+  {
+   "id": "c000u1003",
+   "text": "Para los experimentos de complejidad, elegimos los parámetros que dieron como resultado la mayor longitud de ruta resuelta"
+  },
+  {
+   "id": "c000u1004",
+   "text": "en el óltimo 20% de los pasos de entrenamiento. Los mejores parámetros para PAIRED fueron un adversario con"
+  },
+  {
+   "id": "c000u1005",
+   "text": "128 filtros de convolución, un coeficiente de regularización de entropía de 0,0, una longitud de episodio del protagonista de 250,"
+  },
+  {
+   "id": "c000u1006",
+   "text": "arrepentimiento no negativo, y los agentes no optimizaron el arrepentimiento. Los mejores parámetros para el adversario minimax"
+  },
+  {
+   "id": "c000u1007",
+   "text": "fueron 256 filtros de convolución, regularización de entropía de 0,0 y una longitud de episodio de 250. Para"
+  },
+  {
+   "id": "c000u1008",
+   "text": "el experimento Minimax de entrenamiento basado en la población (PBT), los mejores parámetros fueron una población de adversarios"
+  },
+  {
+   "id": "c000u1009",
+   "text": "de tamaño 3 y una población de agentes de tamaño 3. Todos los adversarios utilizaron un tamaño de núcleo de convolución"
+  },
+  {
+   "id": "c000u1010",
+   "text": "de 3, un tamaño de LSTM de 256, dos capas totalmente conectadas de tamaño 32 cada una y una capa totalmente conectada de"
+  },
+  {
+   "id": "c000u1011",
+   "text": "tamaño 10 que ingresa el paso de tiempo y se conecta al LSTM."
+  },
+  {
+   "id": "c000u1012",
+   "text": "Para los experimentos de transferencia, primero limitamos los hiperparámetros que buscamos en función de aquellos"
+  },
+  {
+   "id": "c000u1013",
+   "text": "que produjeron la mayor recompensa del adversario, razonando que estos eran experimentos en los que el"
+  },
+  {
+   "id": "c000u1014",
+   "text": "objetivo de optimización se logró de manera más efectiva. Probamos un número limitado de configuraciones de hiperparámetros"
+  },
+  {
+   "id": "c000u1015",
+   "text": "en un conjunto de entornos de validación, que consistían en un laberinto y un laberinto diferentes, laberintos con"
+  },
+  {
+   "id": "c000u1016",
+   "text": "5 bloques y 40 bloques, y un entorno de nueve habitaciones. Luego probamos estos parámetros en entornos de prueba novedosos"
+  },
+  {
+   "id": "c000u1017",
+   "text": "para producir las puntuaciones en el documento. Se determinó que los mejores parámetros para el adversario PAIRED"
+  },
+  {
+   "id": "c000u1018",
+   "text": "fueron 64 filtros de convolución, regularización de entropía de 0,1, sin RNN, arrepentimiento no negativo y"
+  },
+  {
+   "id": "c000u1019",
+   "text": "hacer que los propios agentes optimizaran el arrepentimiento. Se determinó que los mejores parámetros para el adversario minimax en este"
+  },
+  {
+   "id": "c000u1020",
+   "text": "experimento eran los mismos: 64 filtros de convolución, regularización de entropía de 0,1 y sin"
+  },
+  {
+   "id": "c000u1021",
+   "text": "RNN."
+  },
+  {
+   "id": "c000u1022",
+   "text": "F.2 Experimentos con Hopper"
+  },
+  {
+   "id": "c000u1023",
+   "text": "Los experimentos con hopper en este documento se realizan en el simulador estándar MuJoCo [44]. Al adversario se le"
+  },
+  {
+   "id": "c000u1024",
+   "text": "permite aplicar pares de torsión adicionales a las articulaciones del agente en cierta proporción de la fuerza original"
+  },
+  {
+   "id": "c000u1025",
+   "text": "del agente β. Los pares de torsión que se aplican en cada paso de tiempo son elegidos por el adversario"
+  },
+  {
+   "id": "c000u1026",
+   "text": "independientemente del estado del entorno, y en los experimentos de PAIRED, tanto al protagonista"
+  },
+  {
+   "id": "c000u1027",
+   "text": "como al antagonista se les dan los mismos pares de torsión."
+  },
+  {
+   "id": "c000u1028",
+   "text": "La observación del adversario consiste ónicamente en el paso de tiempo. Cada política es una DNN con dos"
+  },
+  {
+   "id": "c000u1029",
+   "text": "capas ocultas, cada una con un ancho de 32, activación tanh internamente y una activación lineal en la capa"
+  },
+  {
+   "id": "c000u1030",
+   "text": "de salida. Se entrenaron simultáneamente utilizando PPO [37] y un programa en el parámetro de fuerza del adversario"
+  },
+  {
+   "id": "c000u1031",
+   "text": "β, que se escala de 0,1 a 1,0 a lo largo de 300 iteraciones, después de lo cual el entrenamiento continúa"
+  },
+  {
+   "id": "c000u1032",
+   "text": "a plena fuerza. Preentrenamos a los agentes sin ningón adversario durante 100 iteraciones."
+  },
+  {
+   "id": "c000u1033",
+   "text": "El ajuste de hiperparámetros se realizó sobre los valores de tasa de aprendizaje [5e-3, 5e-4, 5e-5] y los valores lambda de GAE"
+  },
+  {
+   "id": "c000u1034",
+   "text": "[0,5; 0,9]. El adversario minimax funcionó mejor con una tasa de aprendizaje de 5e-4 y un"
+  },
+  {
+   "id": "c000u1035",
+   "text": "valor lambda de 0,5; PAIRED funcionó mejor con una tasa de aprendizaje de 5e-3 y un valor lambda de 0,09."
+  },
+  {
+   "id": "c000u1036",
+   "text": "Por lo demás, utilizamos los hiperparámetros estándar en Ray 0.8."
+  }
+ ]
+}

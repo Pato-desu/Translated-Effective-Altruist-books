@@ -1,0 +1,1063 @@
+Complejidad emergente y transferencia de cero disparos mediante
+Diseño de Entornos No Supervisados
+Michael Dennis, Natasha Jaques2, Eugene Vinitsky, Alexandre Bayen,
+Stuart Russell, Andrew Critch, Sergey Levine
+University of California Berkeley AI Research (BAIR), Berkeley, CA, 94704
+2Google Research, Brain team, Mountain View, CA, 94043
+michael_dennis@berkeley.edu, natashajaques@google.com,
+<evinitsky, bayen, russell, critch, svlevine >@berkeley.edu
+Resumen
+Una amplia gama de problemas de aprendizaje por refuerzo (RL) —incluyendo la robustez,
+el aprendizaje por transferencia, el RL no supervisado y la complejidad emergente— requiere especificar
+una distribución de tareas o entornos en los cuales se entrenará una política.
+Sin embargo, crear una distribución útil de entornos es propenso a errores y demanda
+una cantidad significativa de tiempo y esfuerzo por parte de los desarrolladores. Proponemos el
+Diseño de Entornos No Supervisados (UED) como un paradigma alternativo, donde los desarrolladores
+proporcionan entornos con parámetros desconocidos, y estos parámetros se utilizan para
+producir automáticamente una distribución sobre entornos válidos y resolubles. Los enfoques
+existentes para generar entornos automáticamente sufren de modos de fallo comunes:
+la aleatorización de dominios no puede generar estructura ni adaptar la dificultad del
+entorno al progreso de aprendizaje del agente, y el entrenamiento adversarial minimax
+conduce a entornos en el peor de los casos que a menudo son insolubles. Para generar
+entornos estructurados y resolubles para nuestro agente protagonista, introducimos un segundo
+agente antagonista que está aliado con el adversario generador de entornos. El
+adversario está motivado para generar entornos que maximicen el arrepentimiento, definido como
+la diferencia entre la recompensa del agente protagonista y la del antagonista. Llamamos a nuestra
+técnica Diseño de Entornos Inducidos por Arrepentimiento entre Protagonista y Antagonista (PAIRED).
+Nuestros experimentos demuestran que PAIRED produce un currículo natural de
+entornos cada vez más complejos, y los agentes entrenados con PAIRED logran un mayor rendimiento
+de transferencia de cero disparos al ser evaluados en entornos altamente novedosos.
+1 Introducción
+Muchos problemas de aprendizaje por refuerzo requieren diseñar una distribución de tareas y entornos
+que se pueda utilizar para evaluar y entrenar políticas eficaces. Esto es cierto para una amplia gama de métodos
+que incluyen el aprendizaje por transferencia (p. ej., [ 2,50,34,43]), el RL robusto (p. ej., [ 4,16,30]), el RL no supervisado (p. ej.,
+[15]) y la complejidad emergente (p. ej., [ 40,47,48]). Por ejemplo, supongamos que deseamos entrenar un robot
+en simulación para recoger objetos de un contenedor en un almacén del mundo real. Existen muchas configuraciones
+posibles de objetos, incluyendo objetos apilados unos sobre otros. Es posible que no conozcamos a
+priori la disposición típica de los objetos, pero podemos describir de manera natural el entorno simulado como
+si tuviera una distribución sobre las posiciones de los objetos.
+Sin embargo, diseñar una distribución adecuada de entornos es un desafío. El mundo real es
+complicado, y enumerar correctamente todos los casos límite relevantes para una aplicación podría ser
+poco práctico o imposible. Incluso si el desarrollador del método de RL conociera cada caso límite, especificar
+esta distribución podría requerir una cantidad significativa de tiempo y esfuerzo. Queremos automatizar este proceso.
+Contribución igualitaria
+34th Conference on Neural Information Processing Systems (NeurIPS 2020), Vancouver, Canadá. arXiv:2012.02096v2 [cs.LG] 4 de feb. de 2021
+(a) Aleatorización de dominios
+ (b) Adversarial minimax
+ (c) PAIRED (nuestro)
+ (d) Tarea de transferencia
+Figura 1: Un agente aprende a navegar en un entorno donde la posición de la meta y los obstáculos es
+un parámetro subespecificado. Si se entrena utilizando la aleatorización de dominios para elegir aleatoriamente las ubicaciones de los obstáculos
+(a), el agente no logrará generalizar a una configuración específica o compleja de obstáculos,
+como un laberinto (d). El entrenamiento adversarial minimax alienta al adversario a crear entornos imposibles,
+como se muestra en (b). En contraste, el Diseño de Entornos Inducidos por Arrepentimiento entre Protagonista y Antagonista
+(PAIRED), entrena al adversario basándose en la diferencia entre la recompensa del agente
+(protagonista) y la recompensa de un segundo agente antagonista. Debido a que los dos agentes están aprendiendo
+juntos, el adversario está motivado para crear un currículo de entornos difíciles pero alcanzables,
+adaptados al nivel actual de rendimiento de los agentes (c). PAIRED facilita el aprendizaje de comportamientos complejos
+y políticas que funcionan bien bajo transferencia de cero disparos hacia nuevos entornos desafiantes en el momento de la prueba.
+Para que esta automatización sea útil, debe haber una manera de especificar el dominio de entornos
+en los que se debe entrenar la política, sin necesidad de especificar completamente la distribución. En nuestro
+enfoque, los desarrolladores solo necesitan proporcionar un entorno subespecificado: un entorno que
+posee parámetros libres que controlan sus características y comportamiento. Por ejemplo, el desarrollador podría
+proporcionar un entorno de navegación en el que el objetivo del agente sea navegar hacia la meta y los
+parámetros libres sean las posiciones de los obstáculos. Nuestro método construirá entonces distribuciones de
+entornos proporcionando una distribución de configuraciones para estos parámetros libres; en este caso, las posiciones
+para dichos bloques. Llamamos a este problema de tomar el entorno subespecificado y una política, y
+producir una distribución interesante de entornos completamente especificados en los cuales esa política pueda ser
+entrenada adicionalmente, Diseño de Entornos No Supervisados (UED). Formalizamos el diseño de entornos
+no supervisados en la Sección 3, proporcionando una caracterización del espacio de enfoques posibles que engloba
+el trabajo previo. Después de entrenar una política en una distribución de entornos generada por UED, obtenemos
+una política actualizada y podemos usar UED para generar más entornos en los cuales dicha política actualizada pueda
+ser entrenada. De esta manera, un enfoque para UED da lugar de forma natural a un enfoque para el Diseño de Currículos
+No Supervisados (UCD). Este método se puede utilizar para generar políticas capaces a través de entornos cada vez más
+complexos orientados a las habilidades actuales de la política.
+Dos enfoques previos para UED son la aleatorización de dominios, que genera entornos completamente especificados
+de manera uniforme y aleatoria sin importar la política actual (p. ej., [ 17,34,43]), y la generación adversarial
+de entornos para minimizar la recompensa de la política actual; es decir, el entrenamiento minimax (p. ej., [ 30,27,45,20]).
+Si bien cada uno de estos enfoques tiene su lugar, cada uno puede fallar al generar
+cualquier entorno interesante. En la Figura 1 mostramos ejemplos de entornos de navegación en laberintos generados
+por cada una de estas técnicas. Los entornos aleatorios uniformes a menudo no logran generar estructuras interesantes;
+en el ejemplo del laberinto, será poco probable que generen paredes (Figura 1a). En el otro extremo,
+un adversario minimax es incentivado para hacer que los entornos sean completamente insolubles, generando
+laberintos con metas inalcanzables (Figura 1b). En muchos entornos, ambos métodos fallan en
+generar entornos estructurados y resolubles. Presentamos un punto medio, generando entornos
+que maximizan el arrepentimiento, lo cual produce tareas difíciles pero resolubles (Figura 1c). Nuestros resultados muestran que
+optimizar el arrepentimiento da como resultado agentes capaces de realizar tareas de transferencia difíciles (Figura 1d), las cuales
+no son posibles utilizando las otras dos técnicas.
+Proponemos una nueva técnica de entrenamiento adversarial que resuelve de manera natural el problema de que el adversario
+genere entornos insolubles al introducir un antagonista que está aliado con el adversario generador
+de entornos. Por motivos de claridad, nos referimos al agente principal que estamos intentando entrenar como
+el protagonista. El objetivo del adversario del entorno es diseñar entornos en los cuales el antagonista
+obtenga una alta recompensa y el protagonista reciba una baja recompensa. Si el adversario genera entornos
+insolubles, el antagonista y el protagonista se rendirían igual y el adversario obtendría una
+puntuación de cero; pero si el adversario encuentra entornos que el antagonista resuelve y el protagonista
+no resuelve, el adversario logra una puntuación positiva. Por lo tanto, el adversario del entorno es incentivado a
+2
+crear entornos desafiantes pero factibles, en los cuales el antagonista pueda superar al protagonista.
+Además, a medida que el protagonista aprende a resolver los entornos sencillos, el antagonista debe generar
+entornos más complejos para hacer que el protagonista falle, aumentando la complejidad de las tareas
+generadas y conduciendo a la generación automática de planes de estudio.
+Demostramos que cuando ambos equipos alcanzan un equilibrio de Nash, los entornos generados tienen el mayor
+arrepentimiento, en el cual el rendimiento de la política del protagonista difiere más del de la política
+óptima. Por lo tanto, llamamos a nuestro enfoque Diseño de Entorno Inducido por Arrepentimiento de Protagonista y Antagonista
+(PAIRED, por sus siglas en inglés). Nuestros resultados demuestran que, en comparación con la aleatorización de dominio, el entrenamiento
+adversario minimax y el entrenamiento minimax basado en población (como en Wang et al. [47]), los agentes PAIRED aprenden
+comportamientos más complejos y tienen un mayor rendimiento de transferencia de disparo cero en entornos
+desafiantes y novedosos.
+En resumen, nuestras principales contribuciones son: a) formalizar el problema del Diseño de Entorno
+No Supervisado (UED) (Sección 3), b) introducir el algoritmo PAIRED (Sección 4), c) demostrar que
+PAIRED conduce a un comportamiento más complejo y a una transferencia de disparo cero más efectiva a nuevos entornos
+que los enfoques existentes para el diseño de entornos (Sección 5), y d) caracterizar las soluciones al UED
+y conectar el marco con la teoría de la decisión clásica (Sección 3).
+2 Trabajo relacionado
+Al proponer un enfoque para el UED, esencialmente estamos tomando una decisión sobre qué entornos
+priorizar durante el entrenamiento, basándonos en un conjunto de entornos subespecificado proporcionado por el diseñador.
+La toma de decisiones en situaciones de incertidumbre extrema ha sido estudiada en la teoría de la decisión bajo el
+nombre de "decisiones bajo ignorancia" [29] y, de hecho, está profundamente conectada con nuestro trabajo, como detallamos en la
+Sección 3. Milnor [26] caracteriza varios de estos enfoques; utilizando la terminología de Milnor, vemos
+la aleatorización de dominio [17] como "el principio de razón insuficiente" propuesto por Laplace, el entrenamiento
+adversario minimax [20] como el "principio maximin" propuesto por Wald [46], y nuestro enfoque,
+PAIRED, como el "arrepentimiento minimax" propuesto por Savage [35]. El enfoque de Savage se integró en una teoría de
+toma de decisiones secuenciales que minimizan el arrepentimiento en el peor de los casos [33,21], lo que finalmente se desarrolló
+en la literatura moderna sobre la minimización del arrepentimiento en el peor de los casos en entornos de bandidos [6].
+El entrenamiento multiagente se ha propuesto como una forma de generar planes de estudio automáticamente en el aprendizaje por refuerzo [22,23,14].
+La competencia puede impulsar el surgimiento de habilidades complejas, incluso algunas que el desarrollador no
+anticipó [5,13]. El Juego Asimétrico (ASP) [40] entrena a un agente demostrador para completar la
+tarea más sencilla posible que un aprendiz aún no puede completar, asegurando que la tarea sea, en principio,
+resoluble. Por el contrario, PAIRED es significativamente más general porque genera nuevos entornos complejos,
+en lugar de trayectorias dentro de un entorno existente y limitado. Campero et al. [7]
+estudian el aprendizaje de planes de estudio en un entorno similar al que se investiga en este artículo. Ellos
+utilizan un profesor para proponer ubicaciones objetivo a las que el agente debe navegar, y la recompensa del profesor
+se calcula en función de si el agente da más o menos pasos que un valor umbral. Para crear
+un plan de estudio, el umbral aumenta linealmente a lo largo del entrenamiento. POET [47,48] utiliza
+una población de adversarios minimax (en lugar de arrepentimiento minimax) para generar el terreno para un caminante
+2D. Sin embargo, POET [47] requiere generar muchos entornos nuevos, probar todos los agentes dentro
+de cada uno y descartar entornos basados en un umbral de recompensa elegido manualmente, lo que desperdicia una
+cantidad significativa de computación. Por el contrario, nuestro enfoque de arrepentimiento minimax aprende automáticamente
+a ajustar la dificultad del entorno comparando las puntuaciones del protagonista y del antagonista. Además,
+estos trabajos no investigan si la generación adversaria de entornos puede proporcionar
+una mejor generalización cuando los agentes se transfieren a nuevos entornos, como hacemos en este artículo.
+El diseño de entornos también ha sido investigado dentro de la comunidad de IA simbólica. El problema de
+modificar un entorno para influir en las decisiones de un agente se analiza en Zhang et al. [52], y fue
+posteriormente extendido a través del concepto de Enseñanza de Políticas basada en Valores [51]. Keren et al. [18,19] utilizan una
+búsqueda heurística de primero el mejor para rediseñar un MDP para maximizar el valor esperado.
+Evaluamos PAIRED en términos de su capacidad para aprender políticas que se transfieren a entornos de prueba
+inéditos y diseñados manualmente. Un enfoque para producir políticas que puedan transferirse entre entornos es
+el aprendizaje por refuerzo no supervisado (por ejemplo, [36,38]). Gupta et al. [15] proponen una técnica de meta-aprendizaje por refuerzo no supervisada
+que calcula el arrepentimiento minimax contra una distribución de tareas diversa aprendida con el algoritmo DIAYN
+[10]. Sin embargo, este algoritmo no aprende a modificar el entorno y no adapta la
+distribución de tareas basada en el progreso de aprendizaje del agente. PAIRED proporciona un plan de estudio de
+3
+entornos cada vez más difíciles y nos permite proporcionar una caracterización teórica de cuándo
+el arrepentimiento minimax debería preferirse sobre otros enfoques.
+La literatura sobre control robusto ha hecho uso de objetivos tanto minimax como de arrepentimiento. El entrenamiento minimax
+se ha utilizado en la literatura de controles [39,3,53], la literatura de MDP robustos [4,16,28,41], y
+más recientemente, a través del uso de entrenamiento de aprendizaje por refuerzo adversario [30,45,27]. A diferencia de nuestro algoritmo, los adversarios minimax
+no tienen incentivos para guiar el progreso de aprendizaje del agente y pueden hacer que los entornos sean
+arbitrariamente difíciles o irresolubles. Ghavamzadeh et al. [12] minimizan el arrepentimiento de una política basada en modelos
+contra una línea base segura para garantizar una mejora segura de la política. Regan y Boutilier [31,32] estudian los Procesos de Decisión
+de Markov (MDP) en los que la función de recompensa no está completamente especificada, y utilizan el arrepentimiento minimax
+como un objetivo para guiar la obtención de las preferencias del usuario. Si bien estos enfoques utilizan técnicas
+teóricas similares a las nuestras, utilizan métodos de solución analíticos que no escalan al tipo de
+enfoque de aprendizaje profundo utilizado en este artículo, no intentan aprender a generar entornos y no
+consideran la generación automática de planes de estudio.
+La aleatorización de dominio (DR) [17] es un enfoque alternativo en el que un diseñador especifica un conjunto de
+parámetros a los que la política debe ser robusta [34,43,42]. Estos parámetros se muestrean luego aleatoriamente
+para cada episodio, y se entrena una política que funciona bien en promedio a través de los valores
+de los parámetros. Sin embargo, esto no garantiza un buen rendimiento en una configuración específica y desafiante
+de parámetros. Si bien la DR ha tenido éxito empírico [1], requiere una parametrización cuidadosa y
+no adapta automáticamente los entornos generados a la competencia actual del agente de aprendizaje.
+Mehta et al. [25] proponen mejorar la DR aprendiendo qué valores de parámetros conducen a la mayor
+disminución en el rendimiento en comparación con un entorno de referencia.
+3 Diseño de Entorno No Supervisado
+El objetivo de este trabajo es construir una política que funcione bien en un gran conjunto de entornos.
+Entrenamos políticas comenzando con una política inicialmente aleatoria, generando entornos basados en
+esa política para adaptarse mejor a su aprendizaje continuo, entrenamos esa política en los entornos generados y
+repetimos hasta que la política converja o nos quedemos sin recursos. Luego probamos las políticas entrenadas en
+un conjunto de tareas de transferencia desafiantes no proporcionadas durante el entrenamiento. En esta sección, nos centraremos en
+el paso de generación de entornos, al que llamamos diseño de entorno no supervisado (UED). Definiremos
+formalmente el UED como el problema de utilizar un entorno subespecificado para producir una distribución
+sobre entornos completamente especificados, lo que apoya el aprendizaje continuo de una política particular. Para hacer
+esto, debemos definir formalmente los entornos completamente especificados y subespecificados, y describir cómo
+crear una distribución de entornos utilizando el UED. Terminaremos esta sección proponiendo el arrepentimiento minimax
+como un enfoque novedoso para el UED.
+Modelaremos nuestros entornos completamente especificados con un Proceso de Decisión de Markov
+Parcialmente Observable (POMDP), que es una tupla hA;O;S;T;I;R;
+i donde A es un conjunto de acciones, O es un conjunto de
+observaciones, S es un conjunto de estados, T:SA!(S) es una funci3n de transici3n, I:S!O es una
+funci3n de observaci3n (o inspecci3n), R:S!R, y
+es un factor de descuento. Definiremos la utilidad
+como U() =PT
+i=0rt
+t, donde T es un horizonte.
+Para modelar un entorno subespecificado, proponemos el Proceso de Decisi3n de Markov
+Parcialmente Observable Subespecificado (UPOMDP, por sus siglas en ingl3s) como una tupla M=hA;O; ;SM;TM;IM;RM;
+i. La 3nica
+diferencia entre un POMDP y un UPOMDP es que un UPOMDP tiene un conjunto  que representa los
+par3metros libres del entorno, los cuales pueden elegirse para ser distintos en cada paso de tiempo y est3n
+incorporados en la funci3n de transici3n como TM:SA!(S). Por lo tanto, una configuraci3n posible de
+el entorno viene dada por alguna trayectoria de los par3metros del entorno ~. Como ejemplo de UPOMDP,
+considere una simulaci3n de un robot en la que ~ son fuerzas adicionales que pueden aplicarse en cada paso
+de tiempo. Una configuraci3n del entorno ~ puede combinarse naturalmente con el entorno subespecificado
+M para obtener un POMDP espec3fico, que denotaremos como M~.
+En UED, queremos generar una distribuci3n de entornos en los cuales continuar el entrenamiento de una pol3tica.
+Nos gustar3a curar esta distribuci3n de entornos para apoyar mejor el aprendizaje continuo de una
+pol3tica de agente particular. Como tal, podemos proponer una soluci3n a UED especificando alguna pol3tica
+de entorno  : !(T) donde  es el conjunto de pol3ticas posibles y T es el conjunto de posibles
+secuencias de par3metros de entorno. En la Tabla 2, vemos algunos ejemplos de posibles elecciones para
+pol3ticas de entorno, as3 como c3mo corresponden a la literatura previa. Cada una de estas elecciones tambi3n
+4
+Tabla 1: Ejemplo de pol3ticas de entorno
+T3cnica UED Pol3tica de entorno Regla de decisi3n
+Aleatorizaci3n de dominio [17, 34, 43] DR() =U(T) Raz3n insuficiente
+Adversario minimax [30, 45, 27] M() = argmin
+~2TfU~()g Maximin
+PAIRED (nuestro) MR() =f:c
+v;~D:de lo contrario g Arrepentimiento minimax
+Tabla 2: Las pol3ticas de entorno correspondientes a las tres t3cnicas para UED que estudiamos,
+junto con su regla de decisi3n correspondiente. Donde U(X) es una distribuci3n uniforme sobre X, ~D es
+una distribuci3n de referencia,  es la trayectoria que maximiza el arrepentimiento de , v es el valor por encima de la
+distribuci3n de referencia que  logra en esa trayectoria, y c es el negativo del arrepentimiento en el peor de los casos
+de , normalizado de modo que c
+v est3 entre 0 y 1. Esto se describe completamente en el ap3ndice.
+tiene una regla de decisi3n correspondiente utilizada para tomar decisiones bajo ignorancia [29]. Cada regla
+de decisi3n puede entenderse como un m3todo para elegir una pol3tica dado un entorno subespecificado. Esta
+conexi3n entre UED y las decisiones bajo ignorancia se extiende m3s all3 de estas pocas reglas de decisi3n.
+En el Ap3ndice haremos esta conexi3n concreta y mostraremos que, bajo suposiciones razonables,
+UED y las decisiones bajo ignorancia est3n resolviendo el mismo problema.
+PAIRED puede verse como un enfoque para aproximar la pol3tica de entorno, MR, que
+corresponde a la regla de decisi3n de arrepentimiento minimax. Una propiedad 3til del arrepentimiento minimax, que
+no es cierta para la aleatorizaci3n de dominio o el entrenamiento adversarial minimax, es que siempre que una tarea tiene
+una noci3n suficientemente bien definida de 3xito y fracaso, elige pol3ticas que tienen 3xito. Al
+minimizar la diferencia en el peor de los casos entre lo que es alcanzable y lo que logra, siempre que
+exista una pol3tica que garantice el 3xito, no fallar3 donde otros podr3an tener 3xito.
+Teorema 1. Suponga que todas las recompensas alcanzables caen en una de dos clases de resultados etiquetadas
+3XITO, que otorga recompensas en [Smin;Smax], y FRACASO, que otorga recompensas en [Fmin;Fmax], tales
+que FminFmax<SminSmax. Adem3s, suponga que el rango de posibles recompensas en cualquiera de las
+clases es menor que la diferencia entre las clases, por lo que tenemos Smax Smin<Smin Fmax
+y Fmax Fmin<Smin Fmax. Suponga adem3s que existe una pol3tica  que tiene 3xito en cualquier
+~ siempre que el 3xito sea posible. Entonces, el arrepentimiento minimax elegir3 una pol3tica que tenga esa propiedad.
+La prueba de esta propiedad, y los ejemplos que muestran c3mo el minimax y la aleatorizaci3n de dominio fallan al
+tener esta propiedad, est3n en el Ap3ndice. En la siguiente secci3n introduciremos formalmente PAIRED como un
+m3todo para aproximar la pol3tica de entorno de arrepentimiento minimax, MR.
+4 Dise3o de entorno inducido por arrepentimiento de protagonista y antagonista (PAIRED)
+Aqu3, describimos c3mo aproximar el arrepentimiento minimax e introducimos nuestro algoritmo propuesto,
+Dise3o de entorno inducido por arrepentimiento de protagonista y antagonista (PAIRED). El arrepentimiento se define como la
+diferencia entre la recompensa obtenida por una decisi3n y la recompensa 3ptima que podr3a haberse
+obtenido en el mismo entorno con una decisi3n diferente. Para aproximar el arrepentimiento, utilizamos la
+diferencia entre las recompensas de dos agentes que act3an bajo las mismas condiciones de entorno. Suponga
+que tenemos un entorno fijo con par3metros ~, una pol3tica fija para el agente protagonista, P, y
+entonces entrenamos a un segundo agente antagonista, A, hasta la optimizaci3n en este entorno. Entonces, la diferencia
+entre la recompensa obtenida por el antagonista, U~(A), y el protagonista, U~(P), es el arrepentimiento:
+ARREPENTIMIENTO~ 
+P;A
+=U~ 
+A
+ U~ 
+P
+(1)
+En PAIRED, introducimos un adversario de entorno que aprende a controlar los par3metros del
+entorno, ~, para maximizar el arrepentimiento del protagonista frente al antagonista. Para cada lote de
+entrenamiento, el adversario genera los par3metros del entorno, ~~, que ambos agentes jugar3n.
+El adversario y el antagonista son entrenados para maximizar el arrepentimiento tal como se calcula en la Ec. 1, mientras que el
+protagonista aprende a minimizar el arrepentimiento. Este procedimiento se muestra en el Algoritmo 1. El c3digo para PAIRED
+y nuestros experimentos est3 disponible en c3digo abierto en https://github.com/google-research/
+5
+google-research/tree/master/social_rl/ . Observamos que nuestro enfoque es agn3stico a la
+elecci3n de la t3cnica de RL utilizada para optimizar el arrepentimiento.
+Para mejorar la se3al de aprendizaje para el adversario, una vez que el adversario crea un entorno, ambos
+el protagonista y el antagonista generan varias trayectorias dentro de ese mismo entorno. Esto
+permite una aproximaci3n m3s precisa del arrepentimiento minimax como la diferencia entre la recompensa
+m3xima del antagonista y la recompensa promedio del protagonista en todas las trayectorias: ARREPENTIMIENTO
+maxAU~(A) EP[U~(P)]. Hemos descubierto que esto reduce el ruido en la recompensa y premia m3s precisamente
+al adversario por construir entornos dif3ciles pero resolubles.
+Algoritmo 1: PAIRED.
+Inicializar aleatoriamente al Protagonista P, al Antagonista A y al Adversario ~;
+mientras no haya convergencia hacer
+Usar al adversario para generar par3metros de entorno: ~~. Usar para crear el POMDP M~.
+Recopilar trayectoria del Protagonista P en M~. Calcular: U~(P) =PT
+i=0rt
+t
+Recopilar trayectoria del Antagonista A en M~. Calcular: U~(A) =PT
+i=0rt
+t
+Calcular: ARREPENTIMIENTO~(P;A) =U~(A) U~(P)
+Entrenar la pol3tica del Protagonista P con actualizaci3n de RL y recompensa R(P) = ARREPENTIMIENTO
+Entrenar la pol3tica del Antagonista A con actualizaci3n de RL y recompensa R(A) =ARREPENTIMIENTO
+Entrenar la pol3tica del Adversario ~ con actualizaci3n de RL y recompensa R(~) =ARREPENTIMIENTO
+fin
+En cada paso de entrenamiento, el adversario de entorno puede verse como si resolviera un problema de UED para el
+protagonista actual, generando un conjunto curado de entornos en los que puede aprender. Mientras que el adversario
+est3 motivado a generar tareas que superen las habilidades del protagonista, el arrepentimiento puede incentivar
+la creaci3n de la tarea m3s f3cil en la que el protagonista falla pero el antagonista tiene 3xito. Esto se debe a que si
+la funci3n de recompensa contiene alguna bonificaci3n por resolver la tarea de manera m3s eficiente (por ejemplo, en menos pasos de tiempo),
+el antagonista obtendr3 m3s recompensa si la tarea es m3s f3cil. Por lo tanto, el adversario obtiene el mayor arrepentimiento por
+proponer la tarea m3s f3cil que est3 fuera del rango de habilidades del protagonista. As3, el arrepentimiento incentiva al
+adversario a proponer tareas dentro de la "zona de desarrollo pr3ximo" del agente [8]. A medida que el protagonista
+aprende a resolver las tareas simples, el adversario se ve obligado a encontrar tareas m3s dif3ciles para lograr una recompensa positiva,
+aumentando la complejidad de las tareas generadas y conduciendo a la generaci3n autom3tica de curr3culo.
+Aunque el aprendizaje multiagente puede no converger siempre [24], podemos mostrar que, si cada equipo en este
+el juego encuentra una solución óptima, el protagonista estaría utilizando una política de minimax regret.
+Teorema 2. Sea (πP; πA; π̃Δ) un equilibrio de Nash y el par (πA; π̃Δ) conjuntamente una mejor respuesta
+a πP. Entonces πP ∈ argmin
+πP ∈ ΠP fargmax
+πA; π̃Δ ∈ ΠA × ΠΔ TfREGRETπ̃Δ (πP; πA) gg.
+Prueba. Sea (πP; πA; π̃Δ) un equilibrio de Nash y el par (πA; π̃Δ) conjuntamente una mejor respuesta a πP.
+Entonces podemos considerar (πA; π̃Δ) como un solo jugador con una política que escribiremos como πA+π̃Δ ∈ ΠA × ΠΔ.
+Entonces πA+π̃Δ está en un juego de suma cero con πP, y la condición de que el par (πA; π̃Δ) sea conjuntamente una mejor
+respuesta a πP es equivalente a decir que πA+π̃Δ es una mejor respuesta a πP. Por lo tanto, πP y πA+π̃Δ forman un
+equilibrio de Nash de un juego de suma cero, y se aplica el teorema minimax. Dado que la recompensa en este juego
+se define mediante REGRET, tenemos:
+πP ∈ argmin
+πP ∈ ΠP fargmax
+πA+π̃Δ ∈ ΠA × ΠΔ TfREGRETπ̃Δ (πP; πA) gg
+Por la definición de πA+π̃Δ, esto demuestra que el protagonista aprende la política de minimax regret.
+La prueba nos da motivos para creer que el proceso de entrenamiento iterativo PAIRED en el Algoritmo 1 puede
+producir políticas de minimax regret. En el Apéndice D mostramos que si los agentes están en equilibrio de Nash,
+sin el supuesto de coordinación, el protagonista tendrá un rendimiento al menos tan bueno como el antagonista
+en cada parametrización, y el Apéndice E.1 proporciona resultados empíricos para métodos alternativos para
+aproximar el regret que rompen el supuesto de coordinación. En las siguientes secciones, mostraremos
+6
+que, empíricamente, las políticas entrenadas con el Algoritmo 1 exhiben un buen rendimiento y transferencia,
+tanto en la generación de complejidad emergente como en el entrenamiento de políticas robustas.
+5 Experimentos
+Los experimentos en esta sección se centran en evaluar si el entrenamiento con PAIRED puede aumentar la
+complejidad del comportamiento aprendido de los agentes, y si los agentes PAIRED pueden lograr un rendimiento mejor o más
+robusto cuando se transfieren a entornos novedosos. Para estudiar estas preguntas, primero nos centramos
+en las tareas de navegación mostradas en la Figura 1. La Sección 5.2 presenta resultados en dominios continuos.
+5.1 Tareas de navegación parcialmente observables
+Aquí investigamos tareas de navegación (basadas en [9]), en las que un agente debe explorar para encontrar un
+objetivo (cuadrado verde en la Figura 1) mientras navega alrededor de obstáculos. Los entornos son parcialmente
+observables; el campo de visión del agente se muestra como un área sombreada en azul en la figura. Para lidiar con la
+observabilidad parcial, parametrizamos las políticas del protagonista y del antagonista utilizando redes neuronales
+recurrentes (RNN). Todos los agentes se entrenan con PPO [37]. Se proporcionan más detalles sobre la arquitectura de la red
+y los hiperparámetros en el Apéndice F.
+Entrenamos adversarios que aprenden a construir estos entornos eligiendo la ubicación de los obstáculos,
+el objetivo y la ubicación inicial del agente. Las observaciones del adversario consisten en una vista totalmente observada
+del estado del entorno, el paso de tiempo actual t y un vector aleatorio z ∼ N (0; I); z ∈ RD
+muestreado para cada episodio. En cada paso de tiempo, el adversario genera la ubicación donde se colocará el siguiente
+objeto; en el paso de tiempo 0 coloca al agente, en el 1 el objetivo, y en cada paso posterior un
+obstáculo. Los videos de los entornos siendo construidos y el rendimiento de transferencia están disponibles en
+https://www.youtube.com/channel/UCI6dkF8eNrCz6XiBJlV9fmw/videos .
+5.1.1 Comparación con métodos anteriores
+Para comparar con trabajos anteriores que utilizan entrenamiento minimax puro [30, 45, 27] (en lugar de minimax regret),
+utilizamos la misma parametrización del adversario del entorno y del protagonista, pero simplemente eliminamos
+al agente antagonista. La recompensa del adversario es R(π) = −EP[U(πP)]. Aunque una comparación directa
+con POET [47] es desafiante ya que muchos elementos del algoritmo POET son específicos para un caminante 2D,
+la principal distinción algorítmica entre POET y el diseño de entorno minimax es mantener
+una población de adversarios del entorno y agentes que se intercambian periódicamente entre sí.
+Por lo tanto, también empleamos una técnica minimax de Entrenamiento Basado en Población (PBT) en la que el
+agente y el adversario se muestrean de sus respectivas poblaciones para cada episodio. Esta línea base es nuestra
+aproximación más cercana a POET [47]. Para aplicar la aleatorización de dominio, simplemente muestreamos las posiciones (x; y)
+del agente, el objetivo y los bloques de forma aleatoria y uniforme. Realizamos un barrido de hiperparámetros compartidos para
+todos los métodos por igual. Los parámetros para la tarea de complejidad emergente se seleccionan para maximizar la longitud
+del camino resuelto, y los parámetros para la tarea de transferencia se seleccionan utilizando un conjunto de entornos de validación.
+Los detalles se dan en el apéndice.
+5.1.2 Complejidad emergente
+Trabajos anteriores [47, 48] se centraron en demostrar la complejidad emergente como objetivo principal, argumentando que
+aprender automáticamente comportamientos complejos es clave para mejorar la sofisticación de los agentes de IA. Aquí,
+rastreamos la complejidad de los entornos generados y los comportamientos aprendidos a lo largo del entrenamiento.
+La Figura 2 muestra el número de bloques (a), la distancia al objetivo (b) y la longitud del camino más corto
+al objetivo (c) en los entornos generados. La longitud del camino resuelto (d) rastrea la longitud del camino más corto
+de un laberinto que el agente ha completado con éxito, y puede considerarse una medida de la
+complejidad del comportamiento aprendido del agente.
+La aleatorización de dominio (DR) simplemente mantiene los parámetros del entorno dentro de un rango fijo, y
+no puede seguir proponiendo tareas cada vez más difíciles. Las técnicas basadas en el entrenamiento minimax están
+motivadas puramente por disminuir la puntuación del protagonista y, como tal, no permiten que el agente continúe
+aprendiendo; tanto minimax como PBT obtienen un rendimiento similar al de DR. Por el contrario, PAIRED crea un
+currículo de entornos que comienzan con caminos más cortos y menos bloques, pero que aumentan gradualmente en
+complejidad segón el nivel de rendimiento actual de ambos agentes. Como se muestra en la Figura 2 (d), esto permite
+que los protagonistas de PAIRED aprendan a resolver entornos más complejos que las otras dos técnicas.
+7
+(a) Número de bloques
+ (b) Distancia al objetivo
+ (c) Longitud del camino transitable
+ (d) Longitud del camino resuelto
+Figura 2: Estadísticas de los entornos generados en términos del número de bloques (a), la distancia desde la
+posición inicial hasta el objetivo (b), y la longitud del camino más corto entre el inicio y el objetivo, que es cero
+si no hay un camino posible (c). El gráfico final muestra el aprendizaje del agente en términos de la longitud del camino más corto
+de un laberinto resuelto con éxito por los agentes. Cada gráfico se mide sobre cinco semillas aleatorias; las barras de error
+son un IC del 95%. La aleatorización de dominio (DR) no puede adaptar el diseño del entorno al progreso del agente,
+por lo que las métricas permanecen fijas o varían aleatoriamente. El entrenamiento minimax (incluso con poblaciones de adversarios
+y agentes) no tiene incentivos para mejorar el rendimiento del agente, por lo que la longitud de los laberintos que los agentes son
+capaces de resolver sigue siendo similar a la de DR (d). Por el contrario, PAIRED es el ónico método que continúa
+aumentando la longitud del camino transitable para crear laberintos más desafiantes (c), produciendo agentes que resuelven
+laberintos más complejos que las otras técnicas (d).
+(a) Vacío
+ (b) 50 bloques
+ (c) 4 habitaciones
+ (d) 16 habitaciones
+ (e) Laberinto
+ (f) Laberinto
+Figura 3: Porcentaje de ensayos exitosos en entornos utilizados para probar la transferencia de disparo cero (zero-shot), de 10 ensayos
+cada uno para 5 semillas aleatorias. Los dos primeros (a, b) simplemente prueban la generalización fuera de la distribución a un ajuste
+del parámetro de número de bloques. Cuatro habitaciones (c) prueba la generalización dentro de la distribución a una
+configuración específica que es poco probable que se genere mediante muestreo aleatorio. Los entornos de 16 habitaciones (d),
+Laberinto (e) y Laberinto (f) fueron diseñados por un humano para ser tareas de navegación
+desafiantes. Los gráficos de barras muestran el rendimiento de transferencia de disparo cero de los modelos entrenados con
+aleatorización de dominio (DR), minimax o PAIRED en cada uno de los entornos. Las barras de error muestran un
+intervalo de confianza del 95%. A medida que aumenta la dificultad de la tarea, solo PAIRED conserva su capacidad de generalizar a
+las tareas de transferencia.
+5.1.3 Transferencia de disparo cero (Zero-Shot)
+Para que los algoritmos de RL sean ótiles en el mundo real, necesitarán generalizar a condiciones de entorno
+novedosas que su desarrollador no pudo prever. Aquí, probamos el rendimiento de transferencia de disparo cero
+en una serie de tareas de navegación novedosas mostradas en la Figura 3. Los dos primeros de transferencia
+las tareas simplemente usan un parámetro para la cantidad de bloques que está fuera de la distribución (OOD,
+por sus siglas en inglés) de los entornos de entrenamiento experimentados por los agentes (de manera análoga a la evaluación de [ 30 ]). Esperamos
+que estos escenarios de transferencia sean fáciles para todos los métodos. También incluimos un entorno Cuatro Habitaciones más estructurado pero
+aún muy simple, donde la cantidad de bloques se encuentra dentro de la distribución, pero en una
+configuración poco probable (aunque simple). Como se ve en la figura, esto por lo general se puede completar con
+trayectorias casi en línea recta hacia la meta. Para evaluar configuraciones de transferencia difíciles, incluimos los entornos de 16 habitaciones,
+Laberinto y Laberinto Grande, que requieren recorrer una ruta mucho más larga y desafiante
+hacia la meta. Esto presenta un escenario de transferencia mucho más complejo, ya que el agente debe aprender
+habilidades de navegación significativas para tener éxito en estas tareas.
+La Figura 3 muestra el rendimiento de transferencia de cero disparos. Como se esperaba, todos los métodos se transfieren bien a los primeros
+dos entornos, aunque el adversario minimax es significativamente peor en 50 Bloques. Variar la
+cantidad de bloques puede ser una tarea de transferencia relativamente fácil, ya que se ha demostrado que la observabilidad parcial
+8
+(a) Recompensa
+ (b) Adversario minimax
+ (c) PAIRED
+Figura 4: Curvas de entrenamiento para PAIRED y adversarios minimax en el saltador de MuJoCo, donde
+la fuerza del adversario aumenta a lo largo de las primeras 300 iteraciones (a). Si bien ambos adversarios reducen la
+recompensa del agente al hacer la tarea más difícil, el adversario minimax tiene el incentivo de reducir
+la recompensa del agente tanto como sea posible. En contraste, el adversario de PAIRED debe mantener parámetros
+factibles. Cuando se aplican fuerza y masa variables en el momento de la prueba, la política minimax
+tiene un desempeño pobre en la recompensa acumulada (b), mientras que PAIRED es más robusto (c).
+mejora el rendimiento de generalización en mundos de cuadrícula [ 49 ]. A medida que los entornos aumentan en dificultad,
+también lo hace la brecha de rendimiento entre PAIRED y los métodos anteriores. En 16 Habitaciones, Laberinto
+y Laberinto Grande, PAIRED muestra una gran ventaja sobre los otros dos métodos. En el entorno de Laberinto (Laberinto Grande)
+, los agentes de PAIRED pueden resolver la tarea en el 40% (18%) de las pruebas. En contraste, los agentes minimax
+resuelven el 10% (0.0%) de las pruebas, y los agentes de DR resuelven el 0.0%. El rendimiento de PAIRED en estas
+tareas se puede explicar por la complejidad de los entornos generados; como se muestra en la Figura 1c, el
+campo de visión del agente (sombreado en azul) se parece a lo que podría encontrar en un laberinto, aunque
+la idea de un laberinto nunca se especificó explícitamente al agente, y es muy poco probable que esta configuración de bloques
+se genere al azar. Estos resultados sugieren que el entrenamiento con PAIRED puede ser más capaz de
+preparar a los agentes para entornos de prueba desafiantes y desconocidos.
+5.2 Tareas de control continuo
+Para comparar más de cerca con el trabajo previo sobre RL adversarial minimax [ 30,45 ], construimos un
+experimento adicional en una versión modificada del dominio del saltador de MuJoCo [ 44 ]. Aquí, el adversario
+genera pares de torsión adicionales para aplicarlos a cada articulación en cada paso de tiempo, ~. Comparamos el rendimiento de PAIRED
+con el entrenamiento minimax sin restricciones. Para hacer viable el entrenamiento minimax, el par de torsión que el adversario
+puede aplicar se limita a ser una proporción de la fuerza del agente, y se escala de 0.1 a 1.0 a lo
+largo de 300 iteraciones. Después de este punto, continuamos el entrenamiento sin mecanismos adicionales para
+restringir al adversario. Preentrenamos a los agentes durante 100 iteraciones y luego evaluamos el rendimiento de transferencia
+a un conjunto de coeficientes de masa y fricción. Todos los agentes se entrenan con PPO [ 37 ] y políticas
+redireccionadas hacia adelante.
+La Figura 4a muestra las recompensas a lo largo del entrenamiento. Observamos que, después de que se eliminan las restricciones a los
+adversarios tras 300 iteraciones, el adversario minimax de fuerza completa tiene la capacidad de
+hacer que la tarea sea insoluble, por lo que la recompensa del agente se reduce a cero durante el resto del entrenamiento. En contraste,
+PAIRED puede ajustar automáticamente la dificultad del adversario para garantizar que la tarea siga siendo
+soluble. Como se esperaba, la Figura 4 muestra que cuando las restricciones sobre el adversario no se ajustan cuidadosamente,
+las políticas entrenadas con minimax no logran aprender y generalizar a parámetros de entorno no vistos. En
+contraste, los agentes de PAIRED son más robustos a parámetros de entorno no vistos, incluso sin un ajuste cuidadoso
+de las fuerzas que el adversario puede aplicar.
+6 Conclusiones
+Desarrollamos el marco de diseño de entornos no supervisados (UED, por sus siglas en inglés) y mostramos su relevancia para una
+gama de tareas de RL, desde el aprendizaje de comportamientos cada vez más complejos o políticas más robustas hasta la mejora de la
+generalización a entornos novedosos. En entornos como los juegos, para los cuales el diseñador tiene un
+modelo preciso del entorno de prueba o puede enumerar fácilmente todos los casos importantes, el uso de
+UED puede ser innecesario. Sin embargo, UED podría proporcionar un enfoque para construir sistemas de IA en muchos
+de los usos ambiciosos de la IA en entornos del mundo real que son difíciles de modelar con precisión.
+9
+Hemos demostrado que las herramientas de la literatura sobre teoría de decisiones se pueden utilizar para caracterizar enfoques existentes
+para el diseño de entornos y motivar un enfoque novedoso basado en el arrepentimiento minimax. Nuestro
+algoritmo, al que llamamos Diseño de Entornos Inducidos por Arrepentimiento entre Protagonista y Antagonista (PAIRED),
+evita los modos de fallo comunes de los enfoques de UED existentes y es capaz de generar un currículo de
+entornos cada vez más complejos. Nuestros resultados demuestran que los agentes de PAIRED aprenden comportamientos más complejos
+y logran un mayor rendimiento de transferencia de cero disparos en entornos nuevos y desafiantes.
+Impacto más amplio
+El diseño de entornos no supervisados es una técnica con una amplia gama de aplicaciones, que incluyen RL no
+supervisado, aprendizaje por transferencia y RL robusto. Cada una de estas aplicaciones tiene la posibilidad de
+mejorar drásticamente la viabilidad de los sistemas de IA en el mundo real. Los sistemas de IA del mundo real podrían tener
+una variedad de impactos positivos, como reducir la posibilidad de errores humanos costosos, aumentar la eficiencia
+y realizar tareas que son peligrosas o difíciles para los humanos. Sin embargo, existen varios impactos
+negativos posibles: el aumento del desempleo al automatizar trabajos [ 11 ] y la mejora de las capacidades
+de las armas automatizadas. Estos aspectos positivos y negativos se ven potencialmente exacerbados por la complejidad
+emergente que describimos en la Sección 5.1.2, lo que podría conducir a una mayor eficiencia y generalidad
+que permitiría aplicar los sistemas de robótica de manera más amplia.
+Sin embargo, si queremos recibir alguno de los beneficios de los sistemas impulsados por IA desplegados en entornos
+del mundo real, es fundamental que sepamos cómo hacer que estos sistemas sean robustos y que sepan cómo
+tomar buenas decisiones en entornos inciertos. En la Sección 3 analizamos las profundas conexiones
+entre UED y las decisiones bajo ignorancia, lo que muestra que las técnicas razonables para tomar
+decisiones en entornos inciertos corresponden a técnicas para UED, lo que demuestra que el estudio de las técnicas de UED
+puede considerarse como otro ángulo de ataque al problema de entender cómo construir sistemas robustos.
+Además, demostramos en la Sección 5.2 que estas conexiones no son solo teóricas,
+sino que pueden conducir a formas más efectivas de construir sistemas robustos. El trabajo continuo en esta área puede ayudar
+a garantizar que el impacto predominante de nuestros sistemas de IA sea el impacto que pretendíamos.
+Además, muchos de los riesgos de los sistemas de IA provienen de que el sistema actúa de manera inesperada en una situación que el
+diseñador no había considerado. Los enfoques para el diseño de entornos no supervisados podrían avanzar hacia
+una solución a este problema mediante la generación automática de entornos interesantes y desafiantes,
+con la esperanza de detectar casos problemáticos antes de que aparezcan en los entornos de despliegue.
+Agradecimientos y divulgación de financiación
+Nos gustaría agradecer a Michael Chang, Marvin Zhang, Dale Schuurmans, Aleksandra Faust, Chase
+Kew, Jie Tan, Dennis Lee, Kelvin Xu, Abhishek Gupta, Adam Gleave, Rohin Shah, Daniel Filan,
+Lawrence Chan, Sam Toyer, Tyler Westenbroek, Igor Mordatch, Shane Gu, DJ Strouse y Max
+Kleiman-Weiner por las discusiones que contribuyeron a este trabajo. Agradecemos la financiación de este
+trabajo como una donación del Berkeley Existential Risk Initiative. También agradecemos a Google Research
+por financiar los gastos de computación asociados con este trabajo.
+Referencias
+[1]OpenAI: Marcin Andrychowicz, Bowen Baker, Maciek Chociej, Rafal Jozefowicz, Bob Mc-
+Grew, Jakub Pachocki, Arthur Petron, Matthias Plappert, Glenn Powell, Alex Ray, et al. Learning
+dexterous in-hand manipulation. The International Journal of Robotics Research , 39(1):3–20,
+2020.
+[2]Rika Antonova, Silvia Cruciani, Christian Smith, and Danica Kragic. Reinforcement learning
+for pivoting task. arXiv preprint arXiv:1703.00472 , 2017.
+[3]Karl Johan Åström. Theory and applications of adaptive control—a survey. Automatica , 19(5):
+471–486, 1983.
+[4]J Andrew Bagnell, Andrew Y Ng, and Jeff G Schneider. Solving uncertain markov decision
+processes. 2001.
+10
+[5]Bowen Baker, Ingmar Kanitscheider, Todor Markov, Yi Wu, Glenn Powell, Bob McGrew,
+and Igor Mordatch. Emergent tool use from multi-agent autocurricula. arXiv preprint
+arXiv:1909.07528 , 2019.
+[6]Sébastien Bubeck and Nicolo Cesa-Bianchi. Regret analysis of stochastic and nonstochastic
+multi-armed bandit problems. arXiv preprint arXiv:1204.5721 , 2012.
+[7]Andres Campero, Roberta Raileanu, Heinrich Küttler, Joshua B Tenenbaum, Tim Rocktäschel,
+and Edward Grefenstette. Learning with amigo: Adversarially motivated intrinsic goals. arXiv
+preprint arXiv:2006.12122 , 2020.
+[8]Seth Chaiklin et al. The zone of proximal development in vygotsky’s analysis of learning and
+instruction. Vygotsky’s educational theory in cultural context , 1(2):39–64, 2003.
+[9]Maxime Chevalier-Boisvert, Lucas Willems, and Suman Pal. Minimalistic gridworld environ-
+ment for openai gym. https://github.com/maximecb/gym-minigrid , 2018.
+[10] Benjamin Eysenbach, Abhishek Gupta, Julian Ibarz, and Sergey Levine. Diversity is all you
+need: Learning skills without a reward function. arXiv preprint arXiv:1802.06070 , 2018.
+[11] Carl Benedikt Frey and Michael A Osborne. The future of employment: How susceptible are
+jobs to computerisation? Technological forecasting and social change , 114:254–280, 2017.
+[12] Mohammad Ghavamzadeh, Marek Petrik, and Yinlam Chow. Safe policy improvement by
+minimizing robust baseline regret. In Advances in Neural Information Processing Systems ,
+pages 2298–2306, 2016.
+[13] Adam Gleave, Michael Dennis, Cody Wild, Neel Kant, Sergey Levine, and Stuart Russell.
+Adversarial policies: Attacking deep reinforcement learning. In International Conference on
+Learning Representations , 2020.
+[14] Alex Graves, Marc G Bellemare, Jacob Menick, Remi Munos, and Koray Kavukcuoglu. Auto-
+mated curriculum learning for neural networks. arXiv preprint arXiv:1704.03003 , 2017.
+[15] Abhishek Gupta, Benjamin Eysenbach, Chelsea Finn, and Sergey Levine. Unsupervised
+meta-learning for reinforcement learning. arXiv preprint arXiv:1806.04640 , 2018.
+[16] Garud N Iyengar. Robust dynamic programming. Mathematics of Operations Research , 30(2):
+257–280, 2005.
+[17] Nick Jakobi. Evolutionary robotics and the radical envelope-of-noise hypothesis. Adaptive
+behavior , 6(2):325–368, 1997.
+[18] Sarah Keren, Luis Pineda, Avigdor Gal, Erez Karpas, and Shlomo Zilberstein. Equi-reward
+utility maximizing design in stochastic environments. HSDIP 2017 , page 19, 2017.
+[19] Sarah Keren, Luis Pineda, Avigdor Gal, Erez Karpas, and Shlomo Zilberstein. Efﬁcient heuristic
+search for optimal environment redesign. In Proceedings of the International Conference on
+Automated Planning and Scheduling , volume 29, pages 246–254, 2019.
+[20] Rawal Khirodkar, Donghyun Yoo, and Kris M Kitani. Vadra: Visual adversarial domain
+randomization and augmentation. arXiv preprint arXiv:1812.00491 , 2018.
+[21] Tze Leung Lai and Herbert Robbins. Asymptotically efﬁcient adaptive allocation rules. Ad-
+vances in applied mathematics , 6(1):4–22, 1985.
+[22] Joel Z Leibo, Edward Hughes, Marc Lanctot, and Thore Graepel. Autocurricula and the
+emergence of innovation from social interaction: A manifesto for multi-agent intelligence
+research. arXiv preprint arXiv:1903.00742 , 2019.
+[23] Tambet Matiisen, Avital Oliver, Taco Cohen, and John Schulman. Teacher-student curriculum
+learning. IEEE transactions on neural networks and learning systems , 2019.
+[24] Eric Mazumdar, Lillian J Ratliff, and S Shankar Sastry. On gradient-based learning in continuous
+games. SIAM Journal on Mathematics of Data Science , 2(1):103–131, 2020.
+11
+[25] Bhairav Mehta, Manfred Diaz, Florian Golemo, Christopher J Pal, and Liam Paull. Active
+domain randomization. In Conference on Robot Learning , pages 1162–1176. PMLR, 2020.
+[26] John Milnor. Games against nature. Decision Processes , pages 49–59, 1954.
+[27] Jun Morimoto and Kenji Doya. Robust reinforcement learning. In Advances in neural informa-
+tion processing systems , pages 1061–1067, 2001.
+[28] Arnab Nilim and Laurent El Ghaoui. Robust control of markov decision processes with uncertain
+transition matrices. Operations Research , 53(5):780–798, 2005.
+[29] Martin Peterson. An introduction to decision theory . Cambridge University Press, 2017.
+[30] Lerrel Pinto, James Davidson, and Abhinav Gupta. Supervision via competition: Robot adver-
+saries for learning tasks. In 2017 IEEE International Conference on Robotics and Automation
+(ICRA) , pages 1601–1608. IEEE, 2017.
+[31] Kevin Regan and Craig Boutilier. Robust online optimization of reward-uncertain mdps. In
+Twenty-Second International Joint Conference on Artiﬁcial Intelligence . Citeseer, 2011.
+[32] Kevin Regan and Craig Boutilier. Regret-based reward elicitation for markov decision processes.
+arXiv preprint arXiv:1205.2619 , 2012.
+[33] Herbert Robbins. Some aspects of the sequential design of experiments. Bulletin of the American
+Mathematical Society , 58(5):527–535, 1952.
+[34] Fereshteh Sadeghi and Sergey Levine. Cad2rl: Real single-image ﬂight without a single real
+image. arXiv preprint arXiv:1611.04201 , 2016.
+[35] Leonard J Savage. The theory of statistical decision. Journal of the American Statistical
+association , 46(253):55–67, 1951.
+[36] Jürgen Schmidhuber. Formal theory of creativity, fun, and intrinsic motivation (1990–2010).
+IEEE Transactions on Autonomous Mental Development , 2(3):230–247, 2010.
+[37] John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. Proximal
+policy optimization algorithms. arXiv preprint arXiv:1707.06347 , 2017.
+[38] Pierre Sermanet, Corey Lynch, Yevgen Chebotar, Jasmine Hsu, Eric Jang, Stefan Schaal, Sergey
+Levine, and Google Brain. Time-contrastive networks: Self-supervised learning from video. In
+2018 IEEE International Conference on Robotics and Automation (ICRA) , pages 1134–1141.
+IEEE, 2018.
+[39] Jean-Jacques E Slotine and Weiping Li. On the adaptive control of robot manipulators. The
+international journal of robotics research , 6(3):49–59, 1987.
+[40] Sainbayar Sukhbaatar, Zeming Lin, Ilya Kostrikov, Gabriel Synnaeve, Arthur Szlam, and Rob
+Fergus. Intrinsic motivation and automatic curricula via asymmetric self-play. arXiv preprint
+arXiv:1703.05407 , 2017.
+[41] Aviv Tamar, Shie Mannor, and Huan Xu. Scaling up robust mdps using function approximation.
+InInternational Conference on Machine Learning , pages 181–189, 2014.
+[42] Jie Tan, Tingnan Zhang, Erwin Coumans, Atil Iscen, Yunfei Bai, Danijar Hafner, Steven Bohez,
+and Vincent Vanhoucke. Sim-to-real: Learning agile locomotion for quadruped robots. arXiv
+preprint arXiv:1804.10332 , 2018.
+[43] Josh Tobin, Rachel Fong, Alex Ray, Jonas Schneider, Wojciech Zaremba, and Pieter Abbeel.
+Domain randomization for transferring deep neural networks from simulation to the real world.
+In2017 IEEE/RSJ international conference on intelligent robots and systems (IROS) , pages
+23–30. IEEE, 2017.
+[44] Emanuel Todorov, Tom Erez, and Yuval Tassa. Mujoco: A physics engine for model-based
+control. In 2012 IEEE/RSJ International Conference on Intelligent Robots and Systems , pages
+5026–5033. IEEE, 2012.
+12
+[45] Eugene Vinitsky, Kanaad Parvate, Yuqing Du, Pieter Abbeel, and Alexandre Bayen. D-malt:
+Diverse multi-adversarial learning for transfer 003. In Submission to ICML 2020) .
+[46] Abraham Wald. Statistical decision functions. 1950.
+[47] Rui Wang, Joel Lehman, Jeff Clune, and Kenneth O Stanley. Paired open-ended trailblazer
+(poet): Generación incesante de entornos de aprendizaje cada vez más complejos y diversos y sus
+soluciones. Preimpresión de arXiv arXiv:1901.01753, 2019.
+[48] Rui Wang, Joel Lehman, Aditya Rawal, Jiale Zhi, Yulun Li, Jeff Clune y Kenneth O Stanley.
+Enhanced poet: Aprendizaje por refuerzo de final abierto mediante la invención ilimitada de desafíos
+de aprendizaje y sus soluciones. Preimpresión de arXiv arXiv:2003.08536, 2020.
+[49] Chang Ye, Ahmed Khalifa, Philip Bontrager y Julian Togelius. Rotación, traslación y
+recorte para la generalización de disparo cero (zero-shot). Preimpresión de arXiv arXiv:2001.09908, 2020.
+[50] Wenhao Yu, Jie Tan, C Karen Liu y Greg Turk. Preparación para lo desconocido: Aprendizaje de
+una política universal con identificación de sistemas en línea. Preimpresión de arXiv arXiv:1702.02453, 2017.
+[51] Haoqi Zhang y David C Parkes. Enseñanza de políticas basada en valores con obtención indirecta activa.
+En AAAI, volumen 8, páginas 208–214, 2008.
+[52] Haoqi Zhang, Yiling Chen y David C Parkes. Un enfoque general para el diseño de entornos
+con un agente. 2009.
+[53] Kemin Zhou, John Comstock Doyle, Keith Glover, et al. Control robusto y óptimo, volumen 40.
+Prentice hall Nueva Jersey, 1996.
+Una generalidad de UED
+En la Sección 3 definimos UPODMPS y UED y mostramos una selección de enfoques naturales para
+UED y las reglas de decisión correspondientes. Sin embargo, la conexión entre UED y las decisiones bajo
+ignorancia es mucho más amplia que estas pocas reglas de decisión. De hecho, pueden verse como problemas
+casi idénticos.
+Para ver la conexión con las decisiones bajo ignorancia, es importante notar que cualquier regla de decisión
+puede considerarse como un ordenamiento sobre políticas, clasificando las políticas que elige por encima de otras
+políticas. Queremos definir una condición en este ordenamiento; para ello, primero definiremos lo que
+significa que una política domine totalmente a otra.
+Definición 3. Una política, A, está totalmente dominada por alguna política, B, si para cada par de
+parametrizaciones ~A;~BUM~A(A)<UM~B(B).
+Por lo tanto, si A domina totalmente a B, es razonable asumir que A es mejor, dado que el mejor resultado
+que podríamos esperar de la política B sigue siendo peor que el peor resultado que tememos de la política A.
+Así, esperaríamos que nuestra regla de decisión no prefiriera B a A. Si una regla de decisión respeta esta
+propiedad, diremos que respeta la dominación total o, formalmente:
+Definición 4. Diremos que un ordenamiento  respeta la dominación total si y solo si AB siempre que B
+domine totalmente a A.
+Esta es una condición muy débil, pero ya es suficiente para permitirnos proporcionar una caracterización de todos
+estos ordenamientos sobre políticas en términos de distribuciones sobre parámetros ~ condicionadas por la política,
+que notaremos  como en la Sección 3. Específicamente, cualquier ordenamiento que respete la dominación total puede
+escribirse como la maximización del valor esperado con respecto a una función de valor condicionada por la política; por tanto,
+toda forma razonable de clasificar políticas puede describirse en el marco de UED. Por ejemplo,
+esto implica que existe una política de entorno que representa la estrategia de arrepentimiento minimax. Nosotros
+construimos explícitamente una de estas políticas de entorno en el Apéndice B.
+Para formalizar esto, la función de valor condicionada por la política, VM(), se define como el valor esperado
+que recibirá una política en la distribución de entornos condicionada por la política M(), o formalmente:
+VM() = E
+~()[U~()] (2)
+13
+.
+La función de valor condicionada por la política es como la función de valor normal, pero calculada sobre la
+distribución de entornos definida por el UPOMDP y la política de entorno. Esto, por supuesto, implica
+un ordenamiento sobre las políticas, definido de la manera natural.
+Definición 5. Diremos que  prefiere B a A, denotado AB, si VM(A)<VM(B)
+Finalmente, esto nos permite enunciar el teorema principal de esta Sección.
+Teorema 6. Dado un orden sobre políticas deterministas en un UPOMDP finito, , existe una
+política de entorno  : !(T) tal que  es equivalente a  si y solo si respeta la dominación total
+y clasifica como iguales a las políticas con un resultado igual y determinista.
+Prueba. Suponga que tiene algún orden de políticas en un UPOMDP finito, , que respeta la dominación
+total y clasifica a las políticas como iguales si tienen un resultado igual y determinista. Nuestro objetivo es
+construir una función  tal que AB si y solo si AB.
+Al construir , note que podemos elegir () independientemente para cada política  y
+que podemos elegir el valor resultante para VM() para que se encuentre en cualquier lugar dentro del rango
+[ min
+~2TfU~()g; max
+~2TfU~()g]. Dado que el número de políticas deterministas en un POMDP finito
+es finito, podemos construir  inductivamente tomando la política  de menor rango en términos de  para la cual 
+aún no se ha definido y eligiendo el valor para VM() apropiadamente.
+Para la política B de menor rango para la cual (B) aún no se ha definido, establecemos (B) de tal manera que
+VM(B) sea mayor que (A) para toda AB y sea menor que el valor mínimo posible de
+cualquier C tal que BC, si tal configuración es posible. Es decir, elegimos (B) para satisfacer para toda
+ABC:
+(A)<VM(B)<max
+~2TfU~(C)g (3)
+Intuitivamente, esto asegura que VM(B) sea lo suficientemente alto como para estar por encima de todas las A inferiores a B y lo suficientemente bajo
+como para que a todas las C futuras aún se les pueda asignar un valor apropiado.
+Finalmente, mostraremos que es posible establecer (B) para satisfacer estas condiciones en la Ecuación 3. Por nuestra
+hipótesis inductiva, sabemos que (A)<max
+~2TfU~(B)g y (A)<max
+~2TfU~(C)g. Dado que
+respeta la dominación total, sabemos que min
+~2TfU~(B)g max
+~2TfU~(C)g para toda BC.
+Dado que hay un número finito de C, podemos establecer VM(B) como el promedio del valor más pequeño
+para max
+~2TfU~(C)g y el valor más grande para (A) para cualesquiera C y A que satisfagan ABC.
+La otra dirección puede comprobarse directamente. Si A está totalmente dominada por B, entonces:
+VM(A) = E
+~(A)[U~(A)]<E
+~(B)[U~(B)] =VM(B)
+Por lo tanto, si  puede representarse con una elección apropiada de , entonces respeta la dominación total y
+clasifica como iguales a las políticas con un resultado igual y determinista.
+Así, el conjunto de reglas de decisión que respetan la dominación total son exactamente aquellas que pueden escribirse
+mediante alguna política de entorno concreta, y por tanto cualquier enfoque para tomar decisiones bajo incertidumbre
+que tenga esta propiedad puede considerarse como un problema de diseño de entorno no supervisado y
+viceversa. Hasta donde sabemos, no existe ningún enfoque seriamente considerado para tomar
+decisiones bajo incertidumbre que no satisfaga esta propiedad.
+B Definición de una política de entorno correspondiente al arrepentimiento minimax
+En esta sección derivaremos una función () que corresponde a la minimización del arrepentimiento. Nosotros
+asumiremos un MDP finito con una función de recompensa acotada. Explícitamente, derivaremos una 
+14
+tal que el arrepentimiento minimax sea la regla de decisión que maximiza la función de valor condicionada por la política
+correspondiente definida en el Apéndice A:
+VM() = E
+~()[U~()]
+En este contexto, definiremos el arrepentimiento como:
+REGRET (;~) = max
+B2fUM~(B) UM~()g
+Por lo tanto, el conjunto de estrategias de ARREPENTIMIENTO MINIMAX puede definirse naturalmente como aquellas que logran el
+mínimo arrepentimiento en el peor de los casos:
+ARREPENTIMIENTO MINIMAX = argmin
+2fmax
+~2TfREGRET (;~)gg
+Queremos encontrar una función  para la cual el conjunto de políticas óptimas que maximizan el valor con respecto
+a  sea el mismo que el conjunto de estrategias de ARREPENTIMIENTO MINIMAX. Es decir, queremos encontrar  tal que:
+ARREPENTIMIENTO MINIMAX = argmax
+2fVM()g
+Para hacer esto, es útil introducir primero el concepto de dominación total débil, que es la debilitación natural
+del concepto de dominación total introducido en el Apéndice A. Se dice que una política está débilmente
+totalmente dominada por una política B si el resultado máximo que puede lograr A es igual al
+resultado mínimo que puede lograr B, o formalmente:
+Definición 7. Una política, A, está débilmente totalmente dominada por alguna política, B, si para cada par de
+parametrizaciones ~A;~BUM~A(A)UM~B(B).
+El concepto de dominación total débil solo es necesario aquí para aclarar qué sucede en el caso especial
+de que existan políticas que estén débilmente totalmente dominadas pero no totalmente dominadas. Estas políticas
+pueden ser o no políticas óptimas de arrepentimiento minimax, y por lo tanto deben tratarse con más cuidado. Para
+obtener una idea general de cómo funciona la demostración, puede suponer que no hay políticas que estén
+de forma débil totalmente dominadas pero no totalmente dominadas, y omitir las secciones de la demostración marcadas como un
+caso especial: el segundo párrafo de la demostración del Lema 8 y el segundo párrafo de la demostración
+del Teorema 9.
+Podemos usar este concepto para ayudar a definir una función de normalización D: !(T) que tiene la
+propiedad de que si hay dos políticas A; B tales que ninguna está totalmente dominada por la otra,
+entonces evalúan el mismo valor en la distribución de entornos. Usaremos D como base para
+crear  desplazando la masa de probabilidad hacia o desde esta distribución en la proporción correcta.
+En general, existen muchas funciones de normalización de este tipo, pero simplemente mostraremos que una de ellas
+existe.
+Lema 8. Existe una función D: !(T) tal que () tiene soporte de al menos s>0 en
+la parametrización maximizadora de arrepentimiento de mayor valor  para todo ; que para todo A; B tal que
+ninguna está débilmente totalmente dominada por cualquier otra política, VMD(A) = VMD(B) y VMD(A) >
+VMD(B) cuando B está totalmente dominada y A no lo está. Si la política  está débilmente dominada pero
+no totalmente dominada, elegimos D para poner soporte completo en la parametrización maximizadora de arrepentimiento
+de mayor valor, D() = .
+Demostración. Primero definiremos D para el conjunto de políticas que no están totalmente dominadas, al cual
+llamaremos X. Observe que por la definición de no estar totalmente dominado, existe una constante C que está
+entre los valores del peor caso y del mejor caso de todas las políticas en X.
+Caso Especial: Si hay una sola opción para C y si esta tiene soporte sobre  para cada 
+que no está totalmente dominada, entonces sabemos que hay una política débilmente totalmente dominada que
+no está totalmente dominada. En este caso elegimos una C que está entre el mejor caso y el peor caso
+para las políticas que no están débilmente totalmente dominadas. Por lo tanto, para cada  que no está débilmente dominada podemos
+15
+encontrar una distribución ~ tal que U~() = C. Si C no es el valor máximo o mínimo alcanzable para
+, entonces elegiremos que D() tenga el valor esperado C y tenga soporte sobre todo T.
+De lo contrario, podemos elegir D() = . Para otro  =2 X, podemos dejar que D() = U(T), lo cual alcanza
+un valor menor que C ya que todos los resultados para  tienen una utilidad menor que C. Por lo tanto, por construcción D satisface
+las condiciones deseadas.
+Dada una función D de este tipo, construiremos un  que funciona desplazando la probabilidad hacia o desde
+los parámetros del entorno que maximizan el arrepentimiento para el agente dado, en las proporciones correctas
+para lograr el resultado deseado. Afirmamos que la siguiente definición funciona:
+() = f: c
+v; ~D: otroscaso g
+Donde la notación de corchetes define una distribución de mezcla f x:P; y:Q g() = x P() + y Q()
+y donde ~D = D() es una distribución de referencia que satisface las condiciones del Lema 8,  es la
+trayectoria que maximiza el arrepentimiento de , y v es el valor por encima de la distribución de referencia que 
+alcanza en esa trayectoria, y c es el negativo del arrepentimiento del peor caso de , normalizado para que
+c
+v esté entre  s y 1. Si c
+v es negativo, entonces interpretaremos que la masa de probabilidad de c
+v en  en
+~D se redistribuye proporcionalmente en ~D como lo implica la ecuación. Observe que si v = 0 entonces
+~D =  por nuestra construcción, por lo que c
+v puede interpretarse como cualquier valor en [0; 1] sin afectar la
+distribución ().
+Teorema 9. Para  tal como se define arriba:
+argmax
+ 2  f E
+~  ()[U~()] g = ARREPENTIMIENTO MINIMAX
+Demostración. Por la construcción de D() según el Lema 8, haremos C = E
+~  ~D[U~()], que es una constante
+independiente de  por construcción para todas las políticas que no están débilmente totalmente dominadas. Si
+no hay políticas que estén débilmente totalmente dominadas pero no totalmente dominadas, el siguiente párrafo
+se puede omitir; de lo contrario, maneja el caso especial mostrando que las condiciones que aseguramos para
+las políticas no totalmente dominadas se cumplen para estas políticas débilmente totalmente dominadas si y solo si
+son políticas óptimas de arrepentimiento minimax.
+Caso Especial: Para las  que están débilmente totalmente dominadas, pero no totalmente dominadas, mostraremos
+que E
+~  ~D[U~()] = C si  2 ARREPENTIMIENTO MINIMAX y E
+~  ~D[U~()] < C si  =2 ARREPENTIMIENTO MINIMAX.
+Sea M el valor máximo alcanzado por cualquier política. Entonces, si  2 ARREPENTIMIENTO MINIMAX y el
+valor máximo que alcanza es C0, observe que cualquier política que domine débilmente a , digamos 0, puede
+alcanzar un arrepentimiento de no más de M   C0. Por lo tanto, si  es una estrategia óptima minimax, debe alcanzar
+exactamente M   C0 de arrepentimiento y tanto  como 0 deben tener un resultado maximizador de arrepentimiento en el mismo valor
+M   C0, que es el resultado de valor máximo para  y el resultado de valor mínimo para 0. Por lo tanto,
+C = C0 ya que tanto  como 0 deben tener soporte en un resultado de valor C0 y E
+~  ~D[U~()] = C.
+De lo contrario  =2 ARREPENTIMIENTO MINIMAX, por lo que alcanza más de M   C0 de arrepentimiento y E
+~  ~D[U~()] < C.
+16
+Una vez descartado este caso, podemos usar la definición de  y simplificar para mostrar el resultado deseado.
+argmax
+ 2  f E
+~  ()[U~()] g = argmax
+ 2  f U() c
+v + C(1   c
+v) g (4)
+= argmax
+ 2  f v c + C c
+v + (C v   C c
+v) g (5)
+= argmax
+ 2  f v c + C v
+v g (6)
+= argmax
+ 2  f c + C g (7)
+= argmax
+ 2  f c g (8)
+= argmax
+ 2  f min
+~ 2 T f  ARREPENTIMIENTO (; ~) g g (9)
+= argmin
+ 2  f max
+~ 2 T f ARREPENTIMIENTO (; ~) g g (10)
+C El arrepentimiento minimax siempre tiene éxito cuando hay una noción clara de
+éxito
+En esta sección mostraremos que cuando hay una noción suficientemente fuerte de éxito y fracaso,
+y hay una política que puede garantizar el éxito, el arrepentimiento minimax elegirá una estrategia exitosa.
+Además, mostraremos que ni la aleatoriedad pura ni el maximin tienen esta propiedad.
+Teorema 1. Suponga que todas las recompensas alcanzables caen en una de dos clases de resultados etiquetadas
+como ÉXITO, que otorga recompensas en [Smin; Smax], y FRACASO, que otorga recompensas en [Fmin; Fmax],
+de tal manera que Fmin  Fmax < Smin  Smax. Además, asuma que el rango de recompensas posibles en cualquiera
+de las clases es menor que la diferencia entre las clases, por lo que tenemos Smax   Smin < Smin   Fmax
+y Fmax   Fmin < Smin   Fmax. Suponga además que hay una política  que tiene éxito en cualquier
+~ siempre que el éxito sea posible. Entonces el arrepentimiento minimax elegirá una política que tenga esa propiedad.
+Suponga además que hay una política  que tiene éxito en cualquier ~ siempre que cualquier política tenga éxito en ~.
+Entonces el arrepentimiento minimax elegirá una política que tenga esa propiedad.
+Demostración. Sea C = Smin   Fmax y sea  una de las políticas que tiene éxito en cualquier ~ siempre que
+el éxito sea posible. Por suposición, Smax   Smin < C y Fmax   Fmin < C. Dado que  tiene éxito
+siempre que el éxito sea posible, tenemos:
+max
+~ 2 T f ARREPENTIMIENTO (; ~) g < C
+Por lo tanto, cualquier estrategia que logre el arrepentimiento minimax debe tener un arrepentimiento menor que C, ya que debe hacerlo
+al menos tan bien como . Suponga que  2 ARREPENTIMIENTO MINIMAX; entonces, si  no resuelve algún ~ resoluble, entonces
+ARREPENTIMIENTO (; ~) > C. Por lo tanto, cada política de arrepentimiento minimax tiene éxito siempre que eso sea posible.
+Aunque el arrepentimiento minimax tiene esta propiedad, las otras reglas de decisión consideradas no la tienen. Por ejemplo,
+considere la tarea descrita por la Tabla 3a, donde una entrada en la posición (i; j) muestra el pago Uj(i)
+obtenido para la política i en la fila i, en el entorno parametrizado por j en la columna j. Si usted
+elige B, puede garantizar el éxito siempre que cualquier política pueda garantizar el éxito, pero el maximin elegirá
+A, ya que solo le importa el resultado del peor caso.
+Elegir la política que maximiza el rendimiento esperado falla en el juego descrito por la Tabla 3b.
+Bajo una distribución uniforme, todas las políticas B; C; D; E; F otorgan un valor esperado de 80, mientras que A otorga
+un valor esperado de 75. Aquí, maximizar el valor esperado en una distribución uniforme elegirá
+una de B; C; D; E; F mientras que A garantiza el éxito. Además, esto se cumple para cada posible
+distribución sobre los parámetros, ya que A siempre dará un valor esperado de 75 y, en promedio,
+B; C; D; E; F darán un valor esperado de 80, por lo que al menos una de ellas da más de 80.
+17
+12
+A 0 0
+B 100 -1
+(a) 1 2 3 4 5
+A 75 75 75 75 75
+B 0 100 100 100 100
+C 100 0 100 100 100
+D 100 100 0 100 100
+E 100 100 100 0 100
+F 100 100 100 100 0
+(b)
+Tabla 3: En estos escenarios, ÉXITO es obtener una puntuación en el rango [75; 100] y FRACASO es obtener una puntuación en el
+rango [ 1; 0]
+D Soluciones de Nash para PAIRED
+En esta sección mostramos cómo funciona PAIRED cuando no se logra la coordinación. La siguiente demostración
+muestra que si el antagonista, el protagonista y el adversario encuentran un equilibrio de Nash, entonces el protagonista
+tiene un rendimiento igual o superior al del antagonista en cada parametrización.
+Teorema 10. Sea (πP; πA; ~π) un equilibrio de Nash. Entonces, para todo ~π': U~π'(πP) ≥ U~π'(πA).
+Demostración. Sea (πP; πA; ~π) un equilibrio de Nash. Entonces, independientemente de πA; ~π, el protagonista siempre tiene
+la opción de jugar πP = πA, por lo que REGRET (πP; πA; ~π) ≤ 0. Dado que el adversario elige ~π sobre cualquier
+otro ~π', sabemos que REGRET (πP; πA; ~π') ≤ 0 debe cumplirse para todo ~π'. Por tanto, segón la definición de arrepentimiento (regret),
+U~π'(πP) ≥ U~π'(πA).
+Esto demuestra que, con un antagonista capaz, el protagonista aprendería la política de arrepentimiento minimax, incluso
+sin que el adversario y el antagonista se coordinen, y sugiere que los métodos que fortalecen
+al antagonista podrían servir para mejorar al protagonista.
+E Experimentos adicionales
+E.1 Métodos alternativos para calcular el arrepentimiento
+Dados los argumentos del Apéndice D, experimentamos con métodos adicionales para aproximar
+el arrepentimiento, los cuales intentan mejorar al antagonista. Planteamos la hipótesis de que utilizar un agente fijo como
+antagonista podría llevar potencialmente a problemas de optimización en la práctica; si el antagonista se quedara
+atascado en un mínimo local y dejara de aprender, podría limitar la complejidad de los entornos que
+el adversario podría generar. Por lo tanto, desarrollamos un enfoque alternativo utilizando entrenamiento
+basado en poblaciones (PBT), donde para cada entorno diseñado por el adversario, cada agente de la población
+recopila una ónica trayectoria en el entorno. Luego, el arrepentimiento se calcula utilizando la diferencia
+entre el agente con mejor rendimiento de la población y la media de la población. Supongamos
+que hay una población de K agentes, y que i y j son índices de agentes dentro de la población. Entonces:
+REGRETpop = max
+i U(πi) - 1
+K Σ
+j=1 [U(πj)] (11)
+También utilizamos una población de adversarios, donde para cada episodio seleccionamos aleatoriamente un adversario para
+generar el entorno y luego probamos a todos los agentes dentro de ese entorno. Llamamos a este enfoque PAIRED
+Combined PBT.
+Dado que utilizar PBT puede ser costoso, también investigamos el uso de un enfoque similar en el caso de una
+población de K = 2 agentes y un ónico adversario. Esto es análogo a una versión de PAIRED donde
+no hay un antagonista fijo, sino que el antagonista se elige de forma flexible como el agente con mejor rendimiento
+actual. Llamamos a este enfoque Flexible PAIRED.
+18
+(a) Número de bloques
+ (b) Distancia a la meta
+ (c) Longitud del camino transitable
+ (d) Longitud del camino resuelto
+Figura 5: Comparación de métodos alternativos para calcular el arrepentimiento en términos de las estadísticas de
+los entornos generados (a-c) y la longitud de los laberintos que los agentes son capaces de resolver (d). Ninguno de los
+enfoques de población combinada o flexible (que rompen la suposición de coordinación en el Teorema
+2) muestra una complejidad mejorada. Estadísticas de los entornos generados y resueltos medidas durante cinco
+semillas aleatorias; las barras de error representan un IC del 95%.
+(a) Vacío
+ (b) 50 bloques
+ (c) 4 habitaciones
+ (d) 16 habitaciones
+ (e) Laberinto
+ (f) Laberinto (maze)
+Figura 6: Comparación del rendimiento de transferencia para métodos alternativos de cálculo del arrepentimiento.
+Aunque ambas alternativas conservan la capacidad de resolver tareas complejas, logrando un rendimiento superior
+al minimax y a la aleatorización de dominio, su rendimiento no es tan bueno como el del método propuesto para
+calcular el arrepentimiento.
+La Figura 5 grafica los resultados de complejidad de estos dos enfoques. Encontramos que ambos funcionan peor
+que la versión propuesta de PAIRED. La Figura 6 muestra el rendimiento de transferencia de ambos métodos
+frente al PAIRED original. Ambos métodos logran un rendimiento de transferencia razonable, conservando la
+capacidad de resolver tareas de prueba complejas como el laberinto (cuando la aleatorización de dominio y
+el entrenamiento minimax no pueden). Sin embargo, encontramos que el método original para calcular el arrepentimiento
+supera a ambos enfoques. Observamos que tanto el enfoque de población combinada como el PAIRED flexible
+no permiten que el adversario y el antagonista se coordinen (ya que el antagonista no
+permanece fijo). La coordinación entre el antagonista y el adversario es una suposición en el Teorema 2 de la
+Sección 4, que muestra que si los agentes alcanzan un equilibrio de Nash, el protagonista estará siguiendo la
+política de arrepentimiento mínimo. Estos resultados empíricos parecen indicar que cuando la coordinación entre el
+adversario y el antagonista ya no es posible, el rendimiento se degrada. El trabajo futuro debería investigar
+si estos resultados se mantienen en más dominios.
+E.2 ¿Deberían los agentes optimizar el arrepentimiento por sí mismos?
+Experimentamos con si el protagonista y el antagonista deberían optimizar el arrepentimiento, o la
+recompensa normal proporcionada por el entorno (nótese que el adversario que genera el entorno siempre
+optimiza el arrepentimiento). Tanto para el protagonista como para el antagonista, el arrepentimiento se basa en la diferencia
+entre su recompensa por la trayectoria actual y la recompensa máxima del otro agente obtenida durante
+varias trayectorias jugadas en el entorno actual. Sea A el agente actual y O el otro agente.
+Entonces, el agente A debería recibir la recompensa RA = U(πA) - maxπO U(πO) para el episodio πA. Sin embargo,
+es probable que esta recompensa sea negativa. Si se diera al final de la trayectoria, esencialmente castigaría al
+agente por alcanzar la meta, dificultando el aprendizaje. Por lo tanto, calculamos una penalización por paso de tiempo
+de maxπO U(πO)
+/ T, donde T es la longitud máxima de un episodio. Esto se resta post-hoc
+de la recompensa de cada agente en cada paso durante cada episodio, después de que el episodio haya sido recopilado pero
+19
+(a) Número de bloques
+ (b) Distancia a la meta
+ (c) Longitud del camino transitable
+ (d) Longitud del camino resuelto
+Figura 7: Comparación de métodos alternativos para calcular el arrepentimiento en términos de las estadísticas de
+los entornos generados (a-c) y la longitud de los laberintos que los agentes son capaces de resolver. Ninguno de los
+enfoques de población combinada o flexible muestra una complejidad mejorada. Estadísticas de los entornos generados y
+resueltos medidas durante cinco semillas aleatorias; las barras de error representan un IC del 95%.
+antes de que el agente sea entrenado en él. Cuando el agente alcanza la meta, recibe la recompensa normal de Minigrid
+por navegar con éxito hasta la meta, que es R = 1 - 0,9 * (M / T), donde M es el
+paso de tiempo en el que el agente encontró la meta.
+La Figura 7 muestra los resultados de complejidad para los hiperparámetros de mejor rendimiento en los que el protagonista
+y el antagonista optimizaron el arrepentimiento segón la fórmula anterior, o si simplemente
+aprendieron segón la recompensa del entorno. Nótese que en ambos casos, el adversario que genera el entorno
+optimiza el arrepentimiento del protagonista con respecto al antagonista. Como es evidente en
+la Figura 7, entrenar a los agentes con la recompensa del entorno en sí, en lugar de con el arrepentimiento, parece ser más
+efectivo para aprender comportamientos complejos. Planteamos la hipótesis de que esto se debe a que el arrepentimiento es muy ruidoso. El
+rendimiento del otro agente es estocástico, y las variaciones en la recompensa del otro agente están fuera
+del control del agente. Además, los agentes no reciben observaciones sobre el otro agente y no pueden
+utilizarlas para determinar qué está causando que la recompensa varíe. Sin embargo, observamos que optimizar el
+arrepentimiento puede proporcionar un buen rendimiento de transferencia. Los gráficos de transferencia en la Figura 3 se crearon con un
+agente que optimizaba el arrepentimiento, como describimos a continuación. Es posible que a medida que el otro agente converge,
+el arrepentimiento proporcione una señal más fiable que indique cuándo el rendimiento del agente es subóptimo.
+F Detalles de los experimentos e hiperparámetros
+F.1 Experimentos de navegación
+F.1.1 Parametrización del agente
+Los agentes protagonista y antagonista tanto para PAIRED como para las líneas base recibieron una vista
+parcialmente observada de 5x5x3 del entorno, así como un número entero que va de 0 a 3, representando
+la dirección hacia la que mira el agente actualmente. Los agentes utilizan una arquitectura de red que consiste en una
+capa convolucional ónica que se conecta a una LSTM, y luego a dos capas totalmente conectadas que
+se conectan a las salidas de la política. Se utiliza una segunda red con parámetros idénticos para estimar la
+función de valor. Los agentes utilizan núcleos convolucionales de tamaño 3 con 16 filtros para introducir la vista del
+entorno, una capa totalmente conectada adicional de tamaño 5 para procesar la dirección e introducirla en la
+LSTM, un LSTM de tamaño 256 y dos capas totalmente conectadas de tamaño 32 que se conectan ya sea a las
+salidas de la política o a la estimación del valor. Se determinó que el mejor coeficiente de regularización de entropía es
+0,0. Todos los agentes (incluidos los adversarios del entorno) se entrenan con PPO con un factor de descuento de
+0,995, una tasa de aprendizaje de 0,0001 y 30 trabajadores de entorno que operan en paralelo para recopilar un lote
+de episodios, el cual se utiliza para completar una actualización de entrenamiento.
+F.1.2 Parametrización del adversario
+Los entornos explorados en este documento son una cuadrícula discreta de 15×15 baldosas, con un borde de muros alrededor
+del contorno. Esto significa que hay 13×13 = 169 baldosas libres para que el adversario las use para colocar obstáculos.
+Parametrizamos al adversario dándole un espacio de acción de 169 dimensiones, y cada acción discreta
+indica la ubicación del siguiente objeto que se colocará. Este realiza una secuencia de acciones, de tal manera que
+en el primer paso coloca al agente, en el segundo coloca la meta y durante los 50 pasos siguientes
+coloca un muro (obstáculo). Si el adversario coloca un objeto encima de uno que ya existía, su
+20
+acción no hace nada; esto le permite colocar menos de 50 obstáculos. Si intenta colocar la meta encima
+del agente, la meta se colocará de forma aleatoria.
+También exploramos una parametrización alternativa, en la que el adversario solo tenía 4 acciones, las cuales
+correspondían a colocar al agente, la meta, un obstáculo o nada. Luego, realizaba una secuencia de 169 pasos
+para colocar todos los objetos, moviéndose a través de la cuadrícula de arriba a abajo y de izquierda a derecha. Si elegía colocar
+al agente o la meta cuando ya habían sido colocados en otra parte del mapa, estos se moverían a
+la ubicación actual. Esta parametrización permite al adversario colocar tantos bloques como cuadrados haya
+en el mapa. Sin embargo, descubrimos que los adversarios entrenados con esta parametrización tuvieron un rendimiento drásticamente
+inferior a la versión alternativa utilizada en el documento, obteniendo una longitud de ruta resuelta promedio de
+192, en lugar de 15. Planteamos la hipótesis de que esto se debe a que, cuando el adversario se inicializa aleatoriamente,
+el muestreo de su política aleatoria tiene más probabilidades de producir entornos imposibles. Esto hace
+que sea imposible para los agentes aprender y no puede proporcionar una señal de arrepentimiento al adversario para permitirle
+mejorar. Sugerimos que, al diseñar una parametrización de adversario, puede ser importante
+asegurarse de que el muestreo de una política de adversario aleatoria pueda producir entornos viables.
+Las observaciones del adversario que construye el entorno consisten en una imagen de 15×15×3 del
+estado del entorno, un número entero t que representa el paso de tiempo actual y un vector aleatorio z ∼
+N(0;I); z ∈ R50 para permitirle generar laberintos aleatorios. Debido a que la secuenciación de acciones es
+importante, también experimentamos con el uso de una RNN para parametrizar al adversario, aunque
+descubrimos que no siempre es necesario. La arquitectura del adversario es similar a la de los agentes; consiste
+en una sola capa convolucional que se conecta a un LSTM y luego a dos capas totalmente conectadas
+que se conectan a las salidas de la política. Las entradas adicionales como t y z se conectan directamente a
+la capa LSTM. Utilizamos una segunda red idéntica para estimar la función de valor. Para encontrar los
+mejores hiperparámetros para PAIRED y las líneas base, realizamos una bósqueda en cuadrícula sobre el número de
+filtros de convolución utilizados por el adversario, el grado de regularización de entropía, cuál de las dos
+parametrizaciones usar, si usar o no una RNN y, finalmente, el número de pasos que se le dan al
+protagonista para encontrar la meta (razonamos que reducir la longitud del episodio del protagonista en relación
+con la longitud del antagonista haría que el arrepentimiento fuera una señal menos ruidosa). Estos parámetros se comparten
+entre PAIRED y el adversario Minimax de referencia, y analizamos todos estos parámetros por igual
+para ambos. Para PAIRED, también experimentamos con si el protagonista y el antagonista optimizan
+el arrepentimiento, y con el uso de una señal de arrepentimiento no negativa, es decir, ARREPENTIMIENTO = max(0; ARREPENTIMIENTO), razonando que esto
+también podría conducir a una señal de recompensa menos ruidosa.
+Para los experimentos de complejidad, elegimos los parámetros que dieron como resultado la mayor longitud de ruta resuelta
+en el óltimo 20% de los pasos de entrenamiento. Los mejores parámetros para PAIRED fueron un adversario con
+128 filtros de convolución, un coeficiente de regularización de entropía de 0,0, una longitud de episodio del protagonista de 250,
+arrepentimiento no negativo, y los agentes no optimizaron el arrepentimiento. Los mejores parámetros para el adversario minimax
+fueron 256 filtros de convolución, regularización de entropía de 0,0 y una longitud de episodio de 250. Para
+el experimento Minimax de entrenamiento basado en la población (PBT), los mejores parámetros fueron una población de adversarios
+de tamaño 3 y una población de agentes de tamaño 3. Todos los adversarios utilizaron un tamaño de núcleo de convolución
+de 3, un tamaño de LSTM de 256, dos capas totalmente conectadas de tamaño 32 cada una y una capa totalmente conectada de
+tamaño 10 que ingresa el paso de tiempo y se conecta al LSTM.
+Para los experimentos de transferencia, primero limitamos los hiperparámetros que buscamos en función de aquellos
+que produjeron la mayor recompensa del adversario, razonando que estos eran experimentos en los que el
+objetivo de optimización se logró de manera más efectiva. Probamos un número limitado de configuraciones de hiperparámetros
+en un conjunto de entornos de validación, que consistían en un laberinto y un laberinto diferentes, laberintos con
+5 bloques y 40 bloques, y un entorno de nueve habitaciones. Luego probamos estos parámetros en entornos de prueba novedosos
+para producir las puntuaciones en el documento. Se determinó que los mejores parámetros para el adversario PAIRED
+fueron 64 filtros de convolución, regularización de entropía de 0,1, sin RNN, arrepentimiento no negativo y
+hacer que los propios agentes optimizaran el arrepentimiento. Se determinó que los mejores parámetros para el adversario minimax en este
+experimento eran los mismos: 64 filtros de convolución, regularización de entropía de 0,1 y sin
+RNN.
+F.2 Experimentos con Hopper
+Los experimentos con hopper en este documento se realizan en el simulador estándar MuJoCo [44]. Al adversario se le
+permite aplicar pares de torsión adicionales a las articulaciones del agente en cierta proporción de la fuerza original
+del agente β. Los pares de torsión que se aplican en cada paso de tiempo son elegidos por el adversario
+21
+independientemente del estado del entorno, y en los experimentos de PAIRED, tanto al protagonista
+como al antagonista se les dan los mismos pares de torsión.
+La observación del adversario consiste ónicamente en el paso de tiempo. Cada política es una DNN con dos
+capas ocultas, cada una con un ancho de 32, activación tanh internamente y una activación lineal en la capa
+de salida. Se entrenaron simultáneamente utilizando PPO [37] y un programa en el parámetro de fuerza del adversario
+β, que se escala de 0,1 a 1,0 a lo largo de 300 iteraciones, después de lo cual el entrenamiento continúa
+a plena fuerza. Preentrenamos a los agentes sin ningón adversario durante 100 iteraciones.
+El ajuste de hiperparámetros se realizó sobre los valores de tasa de aprendizaje [5e-3, 5e-4, 5e-5] y los valores lambda de GAE
+[0,5; 0,9]. El adversario minimax funcionó mejor con una tasa de aprendizaje de 5e-4 y un
+valor lambda de 0,5; PAIRED funcionó mejor con una tasa de aprendizaje de 5e-3 y un valor lambda de 0,09.
+Por lo demás, utilizamos los hiperparámetros estándar en Ray 0.8.
+22

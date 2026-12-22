@@ -1,0 +1,364 @@
+{
+ "book": "2012-02096",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 2,
+ "units": [
+  {
+   "id": "c000u0097",
+   "text": "Moreover, as the protagonist learns to solves the simple environments, the antagonist must generate"
+  },
+  {
+   "id": "c000u0098",
+   "text": "more complex environments to make the protagonist fail, increasing the complexity of the generated"
+  },
+  {
+   "id": "c000u0099",
+   "text": "tasks and leading to automatic curriculum generation."
+  },
+  {
+   "id": "c000u0100",
+   "text": "We show that when both teams reach a Nash equilibrium, the generated environments have the highest"
+  },
+  {
+   "id": "c000u0101",
+   "text": "regret, in which the performance of the protagonist’s policy most differs from that of the optimal"
+  },
+  {
+   "id": "c000u0102",
+   "text": "policy. Thus, we call our approach Protagonist Antagonist Induced Regret Environment Design"
+  },
+  {
+   "id": "c000u0103",
+   "text": "(PAIRED) . Our results demonstrate that compared to domain randomization, minimax adversarial"
+  },
+  {
+   "id": "c000u0104",
+   "text": "training, and population-based minimax training (as in Wang et al. [47]), PAIRED agents learn"
+  },
+  {
+   "id": "c000u0105",
+   "text": "more complex behaviors, and have higher zero-shot transfer performance in challenging, novel"
+  },
+  {
+   "id": "c000u0106",
+   "text": "environments."
+  },
+  {
+   "id": "c000u0107",
+   "text": "In summary, our main contributions are: a) formalizing the problem of Unsupervised Environment"
+  },
+  {
+   "id": "c000u0108",
+   "text": "Design (UED) (Section 3), b) introducing the PAIRED Algorithm (Section 4), c) demonstrating"
+  },
+  {
+   "id": "c000u0109",
+   "text": "PAIRED leads to more complex behavior and more effective zero-shot transfer to new environments"
+  },
+  {
+   "id": "c000u0110",
+   "text": "than existing approaches to environment design (Section 5), and d) characterizing solutions to UED"
+  },
+  {
+   "id": "c000u0111",
+   "text": "and connecting the framework to classical decision theory (Section 3)."
+  },
+  {
+   "id": "c000u0112",
+   "text": "2 Related Work"
+  },
+  {
+   "id": "c000u0113",
+   "text": "When proposing an approach to UED we are essentially making a decision about which environments"
+  },
+  {
+   "id": "c000u0114",
+   "text": "to prioritize during training, based on an underspeciﬁed environment set provided by the designer."
+  },
+  {
+   "id": "c000u0115",
+   "text": "Making decisions in situations of extreme uncertainty has been studied in decision theory under the"
+  },
+  {
+   "id": "c000u0116",
+   "text": "name “decisions under ignorance” [ 29] and is in fact deeply connected to our work, as we detail in"
+  },
+  {
+   "id": "c000u0117",
+   "text": "Section 3. Milnor [26] characterize several of these approaches; using Milnor’s terminology, we see"
+  },
+  {
+   "id": "c000u0118",
+   "text": "domain randomization [ 17] as “the principle of insufﬁcient reason” proposed by Laplace, minimax"
+  },
+  {
+   "id": "c000u0119",
+   "text": "adversarial training [ 20] as the “maximin principle” proposed by Wald [ 46], and our approach,"
+  },
+  {
+   "id": "c000u0120",
+   "text": "PAIRED, as “minimax regret” proposed by Savage [ 35]. Savage’s approach was built into a theory of"
+  },
+  {
+   "id": "c000u0121",
+   "text": "making sequential decisions which minimize worst case regret [ 33,21], which eventually developed"
+  },
+  {
+   "id": "c000u0122",
+   "text": "into modern literature on minimizing worst case regret in bandit settings [6]."
+  },
+  {
+   "id": "c000u0123",
+   "text": "Multi-agent training has been proposed as a way to automatically generate curricula in RL [ 22,23,14]."
+  },
+  {
+   "id": "c000u0124",
+   "text": "Competition can drive the emergence of complex skills, even some that the developer did not"
+  },
+  {
+   "id": "c000u0125",
+   "text": "anticipate [ 5,13]. Asymmetric Self Play (ASP) [ 40] trains a demonstrator agent to complete the"
+  },
+  {
+   "id": "c000u0126",
+   "text": "simplest possible task that a learner cannot yet complete, ensuring that the task is, in principle,"
+  },
+  {
+   "id": "c000u0127",
+   "text": "solvable. In contrast, PAIRED is signiﬁcantly more general because it generates complex new"
+  },
+  {
+   "id": "c000u0128",
+   "text": "environments, rather than trajectories within an existing, limited environment. Campero et al. [7]"
+  },
+  {
+   "id": "c000u0129",
+   "text": "study curriculum learning in a similar environment to the one under investigation in this paper. They"
+  },
+  {
+   "id": "c000u0130",
+   "text": "use a teacher to propose goal locations to which the agent must navigate, and the teacher’s reward"
+  },
+  {
+   "id": "c000u0131",
+   "text": "is computed based on whether the agent takes more or less steps than a threshold value. To create"
+  },
+  {
+   "id": "c000u0132",
+   "text": "a curriculum, the threshold is linearly increased over the course of training. POET [ 47,48] uses"
+  },
+  {
+   "id": "c000u0133",
+   "text": "a population of minimax (rather than minimax regret ) adversaries to generate the terrain for a 2D"
+  },
+  {
+   "id": "c000u0134",
+   "text": "walker. However, POET [ 47] requires generating many new environments, testing all agents within"
+  },
+  {
+   "id": "c000u0135",
+   "text": "each one, and discarding environments based on a manually chosen reward threshold, which wastes a"
+  },
+  {
+   "id": "c000u0136",
+   "text": "signiﬁcant amount of computation. In contrast, our minimax regret approach automatically learns"
+  },
+  {
+   "id": "c000u0137",
+   "text": "to tune the difﬁculty of the environment by comparing the protagonist and antagonist’s scores. In"
+  },
+  {
+   "id": "c000u0138",
+   "text": "addition, these works do not investigate whether adversarial environment generation can provide"
+  },
+  {
+   "id": "c000u0139",
+   "text": "enhanced generalization when agents are transferred to new environments, as we do in this paper."
+  },
+  {
+   "id": "c000u0140",
+   "text": "Environment design has also been investigated within the symbolic AI community. The problem of"
+  },
+  {
+   "id": "c000u0141",
+   "text": "modifying an environment to inﬂuence an agent’s decisions is analyzed in Zhang et al. [52], and was"
+  },
+  {
+   "id": "c000u0142",
+   "text": "later extended through the concept of Value-based Policy Teaching [ 51]. Keren et al. [18,19]use a"
+  },
+  {
+   "id": "c000u0143",
+   "text": "heuristic best-ﬁrst search to redesign an MDP to maximize expected value."
+  },
+  {
+   "id": "c000u0144",
+   "text": "We evaluated PAIRED in terms of its ability to learn policies that transfer to unseen, hand-designed"
+  },
+  {
+   "id": "c000u0145",
+   "text": "test environments. One approach to produce policies which can transfer between environments is"
+  },
+  {
+   "id": "c000u0146",
+   "text": "unsupervised RL (e.g., [ 36,38]). Gupta et al. [15] propose an unsupervised meta-RL technique"
+  },
+  {
+   "id": "c000u0147",
+   "text": "that computes minimax regret against a diverse task distribution learned with the DIAYN algorithm"
+  },
+  {
+   "id": "c000u0148",
+   "text": "[10]. However, this algorithm does not learn to modify the environment and does not adapt the"
+  },
+  {
+   "id": "c000u0149",
+   "text": "task distribution based on the learning progress of the agent. PAIRED provides a curriculum of"
+  },
+  {
+   "id": "c000u0150",
+   "text": "increasingly difﬁcult environments and allows us to provide a theoretical characterization of when"
+  },
+  {
+   "id": "c000u0151",
+   "text": "minimax regret should be preferred over other approaches."
+  },
+  {
+   "id": "c000u0152",
+   "text": "The robust control literature has made use of both minimax and regret objectives. Minimax training"
+  },
+  {
+   "id": "c000u0153",
+   "text": "has been used in the controls literature [ 39,3,53], the Robust MDP literature [ 4,16,28,41], and"
+  },
+  {
+   "id": "c000u0154",
+   "text": "more recently, through the use of adversarial RL training [ 30,45,27]. Unlike our algorithm, minimax"
+  },
+  {
+   "id": "c000u0155",
+   "text": "adversaries have no incentive to guide the learning progress of the agent and can make environments"
+  },
+  {
+   "id": "c000u0156",
+   "text": "arbitrarily hard or unsolvable. Ghavamzadeh et al. [12] minimize the regret of a model-based policy"
+  },
+  {
+   "id": "c000u0157",
+   "text": "against a safe baseline to ensure safe policy improvement. Regan and Boutilier [31,32]study Markov"
+  },
+  {
+   "id": "c000u0158",
+   "text": "Decision Processes (MDPs) in which the reward function is not fully speciﬁed, and use minimax"
+  },
+  {
+   "id": "c000u0159",
+   "text": "regret as an objective to guide the elicitation of user preferences. While these approaches use similar"
+  },
+  {
+   "id": "c000u0160",
+   "text": "theoretical techniques to ours, they use analytical solution methods that do not scale to the type of"
+  },
+  {
+   "id": "c000u0161",
+   "text": "deep learning approach used in this paper, do not attempt to learn to generate environments, and do"
+  },
+  {
+   "id": "c000u0162",
+   "text": "not consider automatic curriculum generation."
+  },
+  {
+   "id": "c000u0163",
+   "text": "Domain randomization (DR) [ 17] is an alternative approach in which a designer speciﬁes a set of"
+  },
+  {
+   "id": "c000u0164",
+   "text": "parameters to which the policy should be robust [ 34,43,42]. These parameters are then randomly"
+  },
+  {
+   "id": "c000u0165",
+   "text": "sampled for each episode, and a policy is trained that performs well on average across parameter"
+  },
+  {
+   "id": "c000u0166",
+   "text": "values. However, this does not guarantee good performance on a speciﬁc, challenging conﬁguration"
+  },
+  {
+   "id": "c000u0167",
+   "text": "of parameters. While DR has had empirical success [ 1], it requires careful parameterization and"
+  },
+  {
+   "id": "c000u0168",
+   "text": "does not automatically tailor generated environments to the current proﬁciency of the learning agent."
+  },
+  {
+   "id": "c000u0169",
+   "text": "Mehta et al. [25] propose to enhance DR by learning which parameter values lead to the biggest"
+  },
+  {
+   "id": "c000u0170",
+   "text": "decrease in performance compared to a reference environment."
+  },
+  {
+   "id": "c000u0171",
+   "text": "3 Unsupervised Environment Design"
+  },
+  {
+   "id": "c000u0172",
+   "text": "The goal of this work is to construct a policy that performs well across a large set of environments."
+  },
+  {
+   "id": "c000u0173",
+   "text": "We train policies by starting with an initially random policy, generating environments based on"
+  },
+  {
+   "id": "c000u0174",
+   "text": "that policy to best suit its continued learning, train that policy in the generated environments, and"
+  },
+  {
+   "id": "c000u0175",
+   "text": "repeat until the policy converges or we run out of resources. We then test the trained policies in"
+  },
+  {
+   "id": "c000u0176",
+   "text": "a set of challenging transfer tasks not provided during training. In this section, we will focus on"
+  },
+  {
+   "id": "c000u0177",
+   "text": "the environment generation step, which we call unsupervised environment design (UED). We will"
+  },
+  {
+   "id": "c000u0178",
+   "text": "formally deﬁne UED as the problem of using an underspeciﬁed environment to produce a distribution"
+  },
+  {
+   "id": "c000u0179",
+   "text": "over fully speciﬁed environments, which supports the continued learning of a particular policy. To do"
+  },
+  {
+   "id": "c000u0180",
+   "text": "this, we must formally deﬁne fully speciﬁed and underspeciﬁed environments, and describe how to"
+  },
+  {
+   "id": "c000u0181",
+   "text": "create a distribution of environments using UED. We will end this section by proposing minimax"
+  },
+  {
+   "id": "c000u0182",
+   "text": "regret as a novel approach to UED."
+  },
+  {
+   "id": "c000u0183",
+   "text": "We will model our fully speciﬁed environments with a Partially Observable Markov Decision"
+  },
+  {
+   "id": "c000u0184",
+   "text": "Process (POMDP), which is a tuple hA;O;S;T;I;R;"
+  },
+  {
+   "id": "c000u0185",
+   "text": "iwhereAis a set of actions, Ois a set of"
+  }
+ ]
+}

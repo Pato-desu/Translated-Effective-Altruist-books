@@ -1,0 +1,404 @@
+{
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "arXiv"
+  },
+  {
+   "id": "c000u0002",
+   "text": "CUANTIFICACIÓN DE LA ESPECIALIZACIÓN LOCAL EN REDES NEURONALES"
+  },
+  {
+   "id": "c000u0003",
+   "text": "PROFUNDAS"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Shlomi Hod,\u00031;3 Daniel Filan,\u00031;2 Stephen Casper,\u00031;4"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Andrew Critch,1;2 Stuart Russell1;2"
+  },
+  {
+   "id": "c000u0006",
+   "text": "1Centro de Inteligencia Compatible con Humanos (CHAI)"
+  },
+  {
+   "id": "c000u0007",
+   "text": "2Universidad de California en Berkeley"
+  },
+  {
+   "id": "c000u0008",
+   "text": "3Universidad de Boston"
+  },
+  {
+   "id": "c000u0009",
+   "text": "4Laboratorio de Ciencias de la Computación e Inteligencia Artificial del MIT (CSAIL)"
+  },
+  {
+   "id": "c000u0010",
+   "text": "\u0003Contribución igualitaria"
+  },
+  {
+   "id": "c000u0011",
+   "text": "shlomi@bu.edu daniel filan@berkeley.edu scasper@csail.mit.edu"
+  },
+  {
+   "id": "c000u0012",
+   "text": "RESUMEN"
+  },
+  {
+   "id": "c000u0013",
+   "text": "Una red neuronal está localizada y especializada en la medida en que partes de su grafo"
+  },
+  {
+   "id": "c000u0014",
+   "text": "computacional (es decir, su estructura) pueden representarse de forma abstracta como si realizaran alguna subtarea"
+  },
+  {
+   "id": "c000u0015",
+   "text": "comprensible relevante para la tarea general (es decir, la funcionalidad). ¿Están las redes neuronales profundas"
+  },
+  {
+   "id": "c000u0016",
+   "text": "modernas especializadas localmente? ¿Cómo se puede cuantificar esto? En este artículo, consideramos"
+  },
+  {
+   "id": "c000u0017",
+   "text": "el problema de tomar una red neuronal cuyos neuronas están divididas en"
+  },
+  {
+   "id": "c000u0018",
+   "text": "clústeres, y cuantificar cuán funcionalmente especializadas son dichos clústeres. Proponemos"
+  },
+  {
+   "id": "c000u0019",
+   "text": "dos indicadores indirectos para esto: la importancia, que refleja cuán cruciales son los conjuntos de neuronas para"
+  },
+  {
+   "id": "c000u0020",
+   "text": "el rendimiento de la red; y la coherencia, que refleja cuán consistentemente se asocian sus neuronas"
+  },
+  {
+   "id": "c000u0021",
+   "text": "con las características de las entradas. Para medir estos indicadores, desarrollamos un conjunto de"
+  },
+  {
+   "id": "c000u0022",
+   "text": "métodos estadísticos basados en técnicas utilizadas tradicionalmente para interpretar neuronas"
+  },
+  {
+   "id": "c000u0023",
+   "text": "individuales. Aplicamos los indicadores a particiones generadas mediante agrupamiento espectral de una"
+  },
+  {
+   "id": "c000u0024",
+   "text": "representación en grafo de las neuronas de la red, con aristas determinadas ya sea por los pesos de la"
+  },
+  {
+   "id": "c000u0025",
+   "text": "red o por las correlaciones de las activaciones. Demostramos que estas particiones, incluso"
+  },
+  {
+   "id": "c000u0026",
+   "text": "aquellas basadas únicamente en los pesos (es decir, estrictamente a partir de un análisis sin ejecución en tiempo de ejecución), revelan grupos"
+  },
+  {
+   "id": "c000u0027",
+   "text": "de neuronas que son importantes y coherentes. Estos resultados sugieren que la partición basada en"
+  },
+  {
+   "id": "c000u0028",
+   "text": "grafos puede revelar especialización local y que se pueden utilizar métodos estadísticos"
+  },
+  {
+   "id": "c000u0029",
+   "text": "para filtrar automáticamente conjuntos de neuronas que puedan entenderse de manera abstracta. El código"
+  },
+  {
+   "id": "c000u0030",
+   "text": "está disponible en https://github.com/thestephencasper/local specialization."
+  },
+  {
+   "id": "c000u0031",
+   "text": "1 INTRODUCCIÓN"
+  },
+  {
+   "id": "c000u0032",
+   "text": "La modularidad es una propiedad común de los sistemas complejos, tanto naturales como artificiales (Clune et al., 2013;"
+  },
+  {
+   "id": "c000u0033",
+   "text": "Baldwin & Clark, 2000; Booch et al., 2007). La capacidad de un sistema para separar diferentes subtareas"
+  },
+  {
+   "id": "c000u0034",
+   "text": "en componentes arquitectónicos distintos tiene beneficios como la inteligibilidad y la adaptabilidad. Por lo tanto,"
+  },
+  {
+   "id": "c000u0035",
+   "text": "sería valioso determinar hasta qué punto las redes neuronales están especializadas localmente: es"
+  },
+  {
+   "id": "c000u0036",
+   "text": "decir, cuánto se puede abstraer su funcionalidad en subtareas comprensibles, cada una localizada en"
+  },
+  {
+   "id": "c000u0037",
+   "text": "diferentes grupos de neuronas. Trabajos anteriores (Filan et al., 2021) han producido métodos para particionar una"
+  },
+  {
+   "id": "c000u0038",
+   "text": "red en grupos conectados de neuronas. En este artículo, nos centramos en desarrollar indicadores cuantificables"
+  },
+  {
+   "id": "c000u0039",
+   "text": "de la especialización local. Luego los aplicamos, junto con variantes de estos métodos de partición, a"
+  },
+  {
+   "id": "c000u0040",
+   "text": "una variedad de redes de clasificación de imágenes."
+  },
+  {
+   "id": "c000u0041",
+   "text": "Existe un conjunto de investigaciones dedicadas a desarrollar redes que o bien tienen bloques de construcción"
+  },
+  {
+   "id": "c000u0042",
+   "text": "arquitectónicos distintos (Alet et al., 2018; Parascandolo et al., 2018; Goyal et al., 2019) o bien se entrenan de"
+  },
+  {
+   "id": "c000u0043",
+   "text": "una manera que promueve la modularidad mediante regularización o aislamiento de parámetros (Kirsch et al., 2018; De Lange"
+  },
+  {
+   "id": "c000u0044",
+   "text": "et al., 2019; Filan et al., 2021). Sin embargo, en el aprendizaje automático, es más común encontrar redes"
+  },
+  {
+   "id": "c000u0045",
+   "text": "cuya arquitectura y entrenamiento no están diseñados para separar el cálculo de subtareas. Por"
+  },
+  {
+   "id": "c000u0046",
+   "text": "ejemplo, en visión por computador, las redes generalmente se entrenan de extremo a extremo con todos los filtros de una"
+  },
+  {
+   "id": "c000u0047",
+   "text": "capa conectados a todos los filtros de la siguiente. ¿Aun así muestran tales redes especialización local?"
+  },
+  {
+   "id": "c000u0048",
+   "text": "Existen ciertas evidencias de esto. Por ejemplo, mediante una investigación manual metódica, Cammarata"
+  },
+  {
+   "id": "c000u0049",
+   "text": "et al. (2020) descubrieron subredes que realizan subtareas explicables por humanos, como la"
+  },
+  {
+   "id": "c000u0050",
+   "text": "1arXiv:2110.08058v2 [cs.LG] 7 feb 2022"
+  },
+  {
+   "id": "c000u0051",
+   "text": "arXiv"
+  },
+  {
+   "id": "c000u0052",
+   "text": "detección de automóviles a través de neuronas que detectan diferentes partes del automóvil. Detectar la especialización local en redes"
+  },
+  {
+   "id": "c000u0053",
+   "text": "de una manera más escalable nos ayudaría a ampliar nuestra comprensión de su dinámica de aprendizaje y a expandir"
+  },
+  {
+   "id": "c000u0054",
+   "text": "nuestra caja de herramientas de interpretabilidad al sugerir un nivel adicional de abstracción más allá de los métodos"
+  },
+  {
+   "id": "c000u0055",
+   "text": "de una sola neurona."
+  },
+  {
+   "id": "c000u0056",
+   "text": "En este artículo, analizamos sistemáticamente hasta qué punto las redes que no se entrenan explícitamente"
+  },
+  {
+   "id": "c000u0057",
+   "text": "para ser modulares muestran de todos modos especialización local. Primero, esto requiere un método para descomponer"
+  },
+  {
+   "id": "c000u0058",
+   "text": "el grafo computacional de una red en grupos de neuronas. Para ello, utilizamos el agrupamiento espectral"
+  },
+  {
+   "id": "c000u0059",
+   "text": "en una representación en grafo de la red, utilizando una extensión de los métodos de Filan et al. (2021)."
+  },
+  {
+   "id": "c000u0060",
+   "text": "Segundo, esto requiere un método escalable para aproximar el grado en que una partición muestra"
+  },
+  {
+   "id": "c000u0061",
+   "text": "especialización local. Hacemos esto aplicando herramientas de interpretabilidad a clústeres de neuronas como una forma de"
+  },
+  {
+   "id": "c000u0062",
+   "text": "cuantificar indicadores de la especialización local."
+  },
+  {
+   "id": "c000u0063",
+   "text": "Indicadores de la especialización local: Nuestra definición de especialización local requiere que subtareas"
+  },
+  {
+   "id": "c000u0064",
+   "text": "comprensibles para los humanos y relevantes para la tarea general estén localizadas en subconjuntos particulares de neuronas."
+  },
+  {
+   "id": "c000u0065",
+   "text": "Sin embargo, determinar esto directamente requeriría un humano en el ciclo, lo que dificulta escalar"
+  },
+  {
+   "id": "c000u0066",
+   "text": "dicho método. Por lo tanto: ¿cómo se podría automatizar la medición de la especialización local? Considere un prototipo"
+  },
+  {
+   "id": "c000u0067",
+   "text": "idealizado de una red altamente modular que tiene subconjuntos de neuronas que realizan subtareas en las cuales (1)"
+  },
+  {
+   "id": "c000u0068",
+   "text": "cada subtarea es necesaria para un alto rendimiento en la tarea general, (2) cada subtarea está implementada"
+  },
+  {
+   "id": "c000u0069",
+   "text": "por un solo subconjunto, y (3) cada subconjunto ejecuta una única subtarea. La combinación de (1)"
+  },
+  {
+   "id": "c000u0070",
+   "text": "y (2) sugiere que la eliminación de uno de los subconjuntos de la red perjudicaría el rendimiento"
+  },
+  {
+   "id": "c000u0071",
+   "text": "porque a la red le falta la implementación de una subtarea necesaria que está localizada en dicho subconjunto."
+  },
+  {
+   "id": "c000u0072",
+   "text": "Decimos que tal subconjunto es importante. A continuación, dado que las neuronas se entienden con frecuencia como detectores"
+  },
+  {
+   "id": "c000u0073",
+   "text": "de características, (3) sugiere que las neuronas de un subconjunto deben tender a ser fuertemente activadas por entradas que"
+  },
+  {
+   "id": "c000u0074",
+   "text": "contienen características relevantes para la subtarea del subconjunto. Decimos que tal subconjunto es coherente. La figura 4 del"
+  },
+  {
+   "id": "c000u0075",
+   "text": "apéndice A.5 proporciona un ejemplo ilustrativo de coherencia en redes entrenadas en una tarea que se presta"
+  },
+  {
+   "id": "c000u0076",
+   "text": "al procesamiento en paralelo de subtareas (aunque este no es uno de nuestros experimentos clave presentados"
+  },
+  {
+   "id": "c000u0077",
+   "text": "en la sección 4). Medir la importancia y la coherencia ofrece así una idea del grado en que una"
+  },
+  {
+   "id": "c000u0078",
+   "text": "partición de las neuronas de una red contiene subconjuntos que cumplen estas condiciones prototípicas, a pesar"
+  },
+  {
+   "id": "c000u0079",
+   "text": "de no satisfacerlas perfectamente."
+  },
+  {
+   "id": "c000u0080",
+   "text": "Resultados y contribuciones: Para medir estos indicadores, tomamos particiones de neuronas en una red"
+  },
+  {
+   "id": "c000u0081",
+   "text": "generadas mediante agrupamiento espectral, y las analizamos utilizando métodos de la literatura de interpretabilidad"
+  },
+  {
+   "id": "c000u0082",
+   "text": "que se han aplicado tradicionalmente a neuronas individuales. Nuestros resultados clave se muestran en las tablas 1 y 2."
+  },
+  {
+   "id": "c000u0083",
+   "text": "Encontramos que estas particiones tienen grupos de neuronas que tienen una probabilidad desproporcionadamente alta de ser importantes"
+  },
+  {
+   "id": "c000u0084",
+   "text": "en comparación con grupos aleatorios de neuronas, pero que no siempre son más importantes que grupos aleatorios"
+  },
+  {
+   "id": "c000u0085",
+   "text": "de neuronas en promedio. También encontramos que los grupos de neuronas en las particiones son consistentemente más"
+  },
+  {
+   "id": "c000u0086",
+   "text": "coherentes que los aleatorios, aunque solo con respecto a características distintas de la etiqueta de clase."
+  },
+  {
+   "id": "c000u0087",
+   "text": "Al mostrar que nuestros métodos de partición son capaces de revelar la especialización local, estos resultados sugieren"
+  },
+  {
+   "id": "c000u0088",
+   "text": "que pueden utilizarse para filtrar subconjuntos de unidades interesantes y abstractas, y para comprender mejor"
+  },
+  {
+   "id": "c000u0089",
+   "text": "las redes profundas. Nuestras contribuciones principales son triple:"
+  },
+  {
+   "id": "c000u0090",
+   "text": "1. Introducir dos indicadores, importancia y coherencia, para evaluar si una partición de"
+  },
+  {
+   "id": "c000u0091",
+   "text": "una red muestra especialización local e identificar qué subconjuntos de neuronas son los más"
+  },
+  {
+   "id": "c000u0092",
+   "text": "responsables."
+  },
+  {
+   "id": "c000u0093",
+   "text": "2. Cuantificar estos indicadores aplicando métodos de interpretabilidad de una sola neurona en subconjuntos de"
+  },
+  {
+   "id": "c000u0094",
+   "text": "neuronas de manera automatizada."
+  },
+  {
+   "id": "c000u0095",
+   "text": "3. Aplicar nuestros métodos en las particiones producidas por agrupamiento espectral en una variedad de redes"
+  },
+  {
+   "id": "c000u0096",
+   "text": "neuronales y encontrar evidencia de especialización local capturada por estas particiones."
+  },
+  {
+   "id": "c000u0097",
+   "text": "El código está disponible en https://github.com/thestephencasper/local specialization."
+  },
+  {
+   "id": "c000u0098",
+   "text": "2 TRABAJO RELACIONADO"
+  },
+  {
+   "id": "c000u0099",
+   "text": "El trabajo más estrechamente relacionado con el nuestro es el de Filan et al. (2021), quienes también utilizan agrupamiento espectral para establecer"
+  },
+  {
+   "id": "c000u0100",
+   "text": "que las redes profundas suelen ser agrupables e investigan qué factores influyen en dicha capacidad de agrupamiento. Ellos"
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+{
+ "book": "2012-02096",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Emergent Complexity and Zero-shot Transfer via"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Unsupervised Environment Design"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Michael Dennis\u0003, Natasha Jaques\u00032, Eugene Vinitsky, Alexandre Bayen,"
+  },
+  {
+   "id": "c000u0004",
+   "text": "Stuart Russell, Andrew Critch, Sergey Levine"
+  },
+  {
+   "id": "c000u0005",
+   "text": "University of California Berkeley AI Research (BAIR), Berkeley, CA, 94704"
+  },
+  {
+   "id": "c000u0006",
+   "text": "2Google Research, Brain team, Mountain View, CA, 94043"
+  },
+  {
+   "id": "c000u0007",
+   "text": "michael_dennis@berkeley.edu, natashajaques@google.com,"
+  },
+  {
+   "id": "c000u0008",
+   "text": "&lt;evinitsky, bayen, russell, critch, svlevine &gt;@berkeley.edu"
+  },
+  {
+   "id": "c000u0009",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0010",
+   "text": "A wide range of reinforcement learning (RL) problems — including robustness,"
+  },
+  {
+   "id": "c000u0011",
+   "text": "transfer learning, unsupervised RL, and emergent complexity — require speci-"
+  },
+  {
+   "id": "c000u0012",
+   "text": "fying a distribution of tasks or environments in which a policy will be trained."
+  },
+  {
+   "id": "c000u0013",
+   "text": "However, creating a useful distribution of environments is error prone, and takes"
+  },
+  {
+   "id": "c000u0014",
+   "text": "a signiﬁcant amount of developer time and effort. We propose Unsupervised"
+  },
+  {
+   "id": "c000u0015",
+   "text": "Environment Design (UED) as an alternative paradigm, where developers pro-"
+  },
+  {
+   "id": "c000u0016",
+   "text": "vide environments with unknown parameters, and these parameters are used to"
+  },
+  {
+   "id": "c000u0017",
+   "text": "automatically produce a distribution over valid, solvable environments. Existing"
+  },
+  {
+   "id": "c000u0018",
+   "text": "approaches to automatically generating environments suffer from common failure"
+  },
+  {
+   "id": "c000u0019",
+   "text": "modes: domain randomization cannot generate structure or adapt the difﬁculty of"
+  },
+  {
+   "id": "c000u0020",
+   "text": "the environment to the agent’s learning progress, and minimax adversarial training"
+  },
+  {
+   "id": "c000u0021",
+   "text": "leads to worst-case environments that are often unsolvable. To generate struc-"
+  },
+  {
+   "id": "c000u0022",
+   "text": "tured, solvable environments for our protagonist agent, we introduce a second,"
+  },
+  {
+   "id": "c000u0023",
+   "text": "antagonist agent that is allied with the environment-generating adversary . The"
+  },
+  {
+   "id": "c000u0024",
+   "text": "adversary is motivated to generate environments which maximize regret, deﬁned as"
+  },
+  {
+   "id": "c000u0025",
+   "text": "the difference between the protagonist and antagonist agent’s return. We call our"
+  },
+  {
+   "id": "c000u0026",
+   "text": "technique Protagonist Antagonist Induced Regret Environment Design (PAIRED)."
+  },
+  {
+   "id": "c000u0027",
+   "text": "Our experiments demonstrate that PAIRED produces a natural curriculum of in-"
+  },
+  {
+   "id": "c000u0028",
+   "text": "creasingly complex environments, and PAIRED agents achieve higher zero-shot"
+  },
+  {
+   "id": "c000u0029",
+   "text": "transfer performance when tested in highly novel environments."
+  },
+  {
+   "id": "c000u0030",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0031",
+   "text": "Many reinforcement learning problems require designing a distribution of tasks and environments"
+  },
+  {
+   "id": "c000u0032",
+   "text": "that can be used to evaluate and train effective policies. This is true for a diverse array of methods"
+  },
+  {
+   "id": "c000u0033",
+   "text": "including transfer learning (e.g., [ 2,50,34,43]), robust RL (e.g., [ 4,16,30]), unsupervised RL (e.g.,"
+  },
+  {
+   "id": "c000u0034",
+   "text": "[15]), and emergent complexity (e.g., [ 40,47,48]). For example, suppose we wish to train a robot"
+  },
+  {
+   "id": "c000u0035",
+   "text": "in simulation to pick up objects from a bin in a real-world warehouse. There are many possible"
+  },
+  {
+   "id": "c000u0036",
+   "text": "conﬁgurations of objects, including objects being stacked on top of each other. We may not know a"
+  },
+  {
+   "id": "c000u0037",
+   "text": "priori the typical arrangement of the objects, but can naturally describe the simulated environment as"
+  },
+  {
+   "id": "c000u0038",
+   "text": "having a distribution over the object positions."
+  },
+  {
+   "id": "c000u0039",
+   "text": "However, designing an appropriate distribution of environments is challenging. The real world is"
+  },
+  {
+   "id": "c000u0040",
+   "text": "complicated, and correctly enumerating all of the edge cases relevant to an application could be"
+  },
+  {
+   "id": "c000u0041",
+   "text": "impractical or impossible. Even if the developer of the RL method knew every edge case, specifying"
+  },
+  {
+   "id": "c000u0042",
+   "text": "this distribution could take a signiﬁcant amount of time and effort. We want to automate this process."
+  },
+  {
+   "id": "c000u0043",
+   "text": "\u0003Equal contribution"
+  },
+  {
+   "id": "c000u0044",
+   "text": "34th Conference on Neural Information Processing Systems (NeurIPS 2020), Vancouver, Canada.arXiv:2012.02096v2  [cs.LG]  4 Feb 2021"
+  },
+  {
+   "id": "c000u0045",
+   "text": "(a) Domain Randomization"
+  },
+  {
+   "id": "c000u0046",
+   "text": "(b) Minimax Adversarial"
+  },
+  {
+   "id": "c000u0047",
+   "text": "(c) PAIRED (ours)"
+  },
+  {
+   "id": "c000u0048",
+   "text": "(d) Transfer task"
+  },
+  {
+   "id": "c000u0049",
+   "text": "Figure 1: An agent learns to navigate an environment where the position of the goal and obstacles is"
+  },
+  {
+   "id": "c000u0050",
+   "text": "an underspeciﬁed parameter. If trained using domain randomization to randomly choose the obstacle"
+  },
+  {
+   "id": "c000u0051",
+   "text": "locations (a), the agent will fail to generalize to a speciﬁc or complex conﬁguration of obstacles,"
+  },
+  {
+   "id": "c000u0052",
+   "text": "such as a maze (d). Minimax adversarial training encourages the adversary to create impossible"
+  },
+  {
+   "id": "c000u0053",
+   "text": "environments, as shown in (b). In contrast, Protagonist Antagonist Induced Regret Environment"
+  },
+  {
+   "id": "c000u0054",
+   "text": "Design (PAIRED), trains the adversary based on the difference between the reward of the agent"
+  },
+  {
+   "id": "c000u0055",
+   "text": "(protagonist) and the reward of a second, antagonist agent. Because the two agents are learning"
+  },
+  {
+   "id": "c000u0056",
+   "text": "together, the adversary is motivated to create a curriculum of difﬁcult but achievable environments"
+  },
+  {
+   "id": "c000u0057",
+   "text": "tailored to the agents’ current level of performance (c). PAIRED facilitates learning complex behaviors"
+  },
+  {
+   "id": "c000u0058",
+   "text": "and policies that perform well under zero-shot transfer to challenging new environments at test time."
+  },
+  {
+   "id": "c000u0059",
+   "text": "In order for this automation to be useful, there must be a way of specifying the domain of environments"
+  },
+  {
+   "id": "c000u0060",
+   "text": "in which the policy should be trained, without needing to fully specify the distribution. In our"
+  },
+  {
+   "id": "c000u0061",
+   "text": "approach, developers only need to supply an underspeciﬁed environment : an environment which"
+  },
+  {
+   "id": "c000u0062",
+   "text": "has free parameters which control its features and behavior. For instance, the developer could"
+  },
+  {
+   "id": "c000u0063",
+   "text": "give a navigation environment in which the agent’s objective is to navigate to the goal and the"
+  },
+  {
+   "id": "c000u0064",
+   "text": "free parameters are the positions of obstacles. Our method will then construct distributions of"
+  },
+  {
+   "id": "c000u0065",
+   "text": "environments by providing a distribution of settings of these free parameters; in this case, positions"
+  },
+  {
+   "id": "c000u0066",
+   "text": "for those blocks. We call this problem of taking the underspeciﬁed environment and a policy, and"
+  },
+  {
+   "id": "c000u0067",
+   "text": "producing an interesting distribution of fully speciﬁed environments in which that policy can be"
+  },
+  {
+   "id": "c000u0068",
+   "text": "further trained Unsupervised Environment Design (UED). We formalize unsupervised environment"
+  },
+  {
+   "id": "c000u0069",
+   "text": "design in Section 3, providing a characterization of the space of possible approaches which subsumes"
+  },
+  {
+   "id": "c000u0070",
+   "text": "prior work. After training a policy in a distribution of environments generated by UED, we arrive at"
+  },
+  {
+   "id": "c000u0071",
+   "text": "an updated policy and can use UED to generate more environments in which the updated policy can"
+  },
+  {
+   "id": "c000u0072",
+   "text": "be trained. In this way, an approach for UED naturally gives rise to an approach for Unsupervised"
+  },
+  {
+   "id": "c000u0073",
+   "text": "Curriculum Design (UCD). This method can be used to generate capable policies through increasingly"
+  },
+  {
+   "id": "c000u0074",
+   "text": "complex environments targeted at the policy’s current abilities."
+  },
+  {
+   "id": "c000u0075",
+   "text": "Two prior approaches to UED are domain randomization, which generates fully speciﬁed environ-"
+  },
+  {
+   "id": "c000u0076",
+   "text": "ments uniformly randomly regardless of the current policy (e.g., [ 17,34,43]), and adversarially"
+  },
+  {
+   "id": "c000u0077",
+   "text": "generating environments to minimize the reward of the current policy; i.e.minimax training (e.g.,"
+  },
+  {
+   "id": "c000u0078",
+   "text": "[30,27,45,20]). While each of these approaches have their place, they can each fail to generate any"
+  },
+  {
+   "id": "c000u0079",
+   "text": "interesting environments. In Figure 1 we show examples of maze navigation environments generated"
+  },
+  {
+   "id": "c000u0080",
+   "text": "by each of these techniques. Uniformly random environments will often fail to generate interesting"
+  },
+  {
+   "id": "c000u0081",
+   "text": "structures; in the maze example, it will be unlikely to generate walls (Figure 1a). On the other extreme,"
+  },
+  {
+   "id": "c000u0082",
+   "text": "a minimax adversary is incentivized to make the environments completely unsolvable, generating"
+  },
+  {
+   "id": "c000u0083",
+   "text": "mazes with unreachable goals (Figure 1b). In many environments, both of these methods fail to"
+  },
+  {
+   "id": "c000u0084",
+   "text": "generate structured and solvable environments. We present a middle ground, generating environments"
+  },
+  {
+   "id": "c000u0085",
+   "text": "which maximize regret, which produces difﬁcult but solvable tasks (Figure 1c). Our results show that"
+  },
+  {
+   "id": "c000u0086",
+   "text": "optimizing regret results in agents that are able to perform difﬁcult transfer task (Figure 1d), which"
+  },
+  {
+   "id": "c000u0087",
+   "text": "are not possible using the other two techniques."
+  },
+  {
+   "id": "c000u0088",
+   "text": "We propose a novel adversarial training technique which naturally solves the problem of the adversary"
+  },
+  {
+   "id": "c000u0089",
+   "text": "generating unsolvable environments by introducing an antagonist which is allied with the environment-"
+  },
+  {
+   "id": "c000u0090",
+   "text": "generating adversary . For the sake of clarity, we refer to the primary agent we are trying to train as"
+  },
+  {
+   "id": "c000u0091",
+   "text": "theprotagonist . The environment adversary’s goal is to design environments in which the antagonist"
+  },
+  {
+   "id": "c000u0092",
+   "text": "achieves high reward and the protagonist receives low reward. If the adversary generates unsolvable"
+  },
+  {
+   "id": "c000u0093",
+   "text": "environments, the antagonist and protagonist would perform the same and the adversary would get a"
+  },
+  {
+   "id": "c000u0094",
+   "text": "score of zero, but if the adversary ﬁnds environments the antagonist solves and the protagonist does"
+  },
+  {
+   "id": "c000u0095",
+   "text": "not solve, the adversary achieves a positive score. Thus, the environment adversary is incentivized to"
+  },
+  {
+   "id": "c000u0096",
+   "text": "create challenging but feasible environments, in which the antagonist can outperform the protagonist."
+  }
+ ]
+}
