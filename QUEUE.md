@@ -2127,8 +2127,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · wild animal initiative / jane-capozzelli-interview.txt · 13EGRfwZpDbMDBVv7b1SJ9WJX0LeaKe4S · 317 KB · txt · es done 2026-12-22 (3/3 batches, `Español/posts/jane-capozzelli-interview.txt`)
 - [x] es · wild animal initiative / biomarkers-cumulative-welfare.txt · 1UyPw6xBCIXXztMDTwAG0TweXJ6iC7D8Q · 339 KB · txt · es done 2026-12-22 (6/6 batches, `Español/posts/biomarkers-cumulative-welfare.txt`)
 - [x] es · wild animal initiative / grantee-sirens.txt · 1dxb-zTrj5psleGSIlx_mLBRUXfj6U-tx · 339 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/grantee-sirens.txt`)
-- [ ] es · wild animal initiative / grantee-caterpillars.txt · 1MLOd8PNRoZ88n7gFmSIXEQupLEpAUFvb · 343 KB · txt
-- [ ] es · wild animal initiative / small-grants-2023.txt · 13_dE87sihK5OYryc8HxTYlEaqDk0AUDf · 455 KB · txt
+- [x] es · wild animal initiative / grantee-caterpillars.txt · 1MLOd8PNRoZ88n7gFmSIXEQupLEpAUFvb · 343 KB · txt · es done 2026-12-22 (2/2 batches, `Español/posts/grantee-caterpillars.txt`)
+- [x] es · wild animal initiative / small-grants-2023.txt · 13_dE87sihK5OYryc8HxTYlEaqDk0AUDf · 455 KB · txt · es done 2026-12-22 (4/4 batches, `Español/posts/small-grants-2023.txt`)
 - [-] es · good food institute research library / www.ncbi.nlm.nih.gov.txt · 1aZcWbyp9ZoodRmSbUFJXzUcNSXKpwYFP · 1 KB · txt · under 2 KB: empty page or stub
 - [x] es · good food institute research library / pnf_2013_v18n1_80.txt · 1HyixUe678Lmbzj2bHIk4DF_qq5sQROmD · 23 KB · txt · es done 2026-10-30 (3/3 batches, `Español/posts/pnf_2013_v18n1_80.txt`)
 - [x] es · good food institute research library / 13197_2019_Article_4148.txt · 1LR4IWY2mVap812huxvUlvhP_nEkO2gq0 · 28 KB · txt · es done 2026-10-30 (4/4 batches, `Español/posts/13197_2019_Article_4148.txt`)
@@ -2192,7 +2192,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · good food institute research library / foods-10-02040.txt · 1rrXDPOul98LpscOSNKTyav9ITNJKRyew · 104 KB · txt · es done 2026-12-20 (13/13 batches, `Español/posts/foods-10-02040.txt`)
 - [x] es · good food institute research library / fpls-12-630396.txt · 1pk9prxNdfSl4Gr9ycuPlvNaqEZDdEAEP · 112 KB · txt · es done 2026-12-20 (14/14 batches, `Español/posts/fpls-12-630396.txt`)
 - [x] es · good food institute research library / nihms-1570273.txt · 16XbppIIJMs0Fp2kAY4zhKGYDfyl5VcIr · 119 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/nihms-1570273.txt`)
-- [ ] es · good food institute research library / foods-10-00260.txt · 1-Nq_nueBhHNMjEcwzPQsM4B3Nezybf1r · 138 KB · txt
+- [x] es · good food institute research library / foods-10-00260.txt · 1-Nq_nueBhHNMjEcwzPQsM4B3Nezybf1r · 138 KB · txt · es done 2026-12-22 (17/17 batches, `Español/posts/foods-10-00260.txt`)
 - [ ] es · good food institute research library / foods-10-00600.txt · 156cZ789RBPOxMxxF2sl1oL6zn7Lds6ph · 144 KB · txt
 - [x] es · malaria consortium / 1688272541_sumrespeformanceinfographics.txt · 17B0ySrqKuN6WZVsjfjW_eA7xMQ5lmxqL · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/1688272541_sumrespeformanceinfographics.txt`)
 - [x] es · malaria consortium / 1688272538_mapdpresentationeffectivemalariaprevention.txt · 1bsXsKZSU-eeTt_VG-NrmknQoy-DAL5mi · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/1688272538_mapdpresentationeffectivemalariaprevention.txt`)
@@ -2311,9 +2311,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · allfed / Cost-effectiveness_20national_20US.pdf.txt · 12D6NKoph_3igMhodGWZsWYHq-mtnzDmO · 68 KB · txt · es done 2026-12-19 (9/9 batches, `Español/posts/Cost-effectiveness_20national_20US.pdf.txt`)
 - [x] es · allfed / A_National_Pragmatic_Safety_Limit_for_Nuclear_Weapns-Safety-2018.pdf.txt · 1gY3AQZ1hyaMJWpYC1ZO_oWaUwY9KnDo7 · 72 KB · txt · es done 2026-12-19 (9/9 batches, `Español/posts/A_National_Pragmatic_Safety_Limit_for_Nuclear_Weapns-Safety-2018.pdf.txt`)
 - [x] es · allfed / Preprint_20V2.0_20Integrated_20assessment_20ALLFED.docx.pdf.txt · 1oyHAaQ0GzYs2I1LsSowNynmFep-PKvn9 · 75 KB · txt · es done 2026-12-20 (10/10 batches, `Español/posts/Preprint_20V2.0_20Integrated_20assessment_20ALLFED.docx.pdf.txt`)
-- [ ] es · allfed / Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt · 1AsWHefwd9bvf4Rq7xM6YWK4J3K5RVs3F · 79 KB · txt
-- [ ] es · allfed / alvarado2019_20Greenhouses_20ramp_20up.pdf.txt · 1Rub9VVJqe6cvNTpi5s8nwVQAfhRjivtx · 79 KB · txt
-- [ ] es · allfed / Classification_20of_20GCRs_20AI.pdf.txt · 1mDI1EtIOglBkL7UpBjPsnAi_sh_7IY1P · 88 KB · txt
+- [x] es · allfed / Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt · 1AsWHefwd9bvf4Rq7xM6YWK4J3K5RVs3F · 79 KB · txt · es done 2026-12-22 (10/10 batches, `Español/posts/Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt`)
+- [x] es · allfed / alvarado2019_20Greenhouses_20ramp_20up.pdf.txt · 1Rub9VVJqe6cvNTpi5s8nwVQAfhRjivtx · 79 KB · txt · es done 2026-12-22 (10/10 batches, `Español/posts/alvarado2019_20Greenhouses_20ramp_20up.pdf.txt`)
+- [x] es · allfed / Classification_20of_20GCRs_20AI.pdf.txt · 1mDI1EtIOglBkL7UpBjPsnAi_sh_7IY1P · 88 KB · txt · es done 2026-12-22 (11/11 batches, `Español/posts/Classification_20of_20GCRs_20AI.pdf.txt`)
 - [ ] es · allfed / Backyard_20food_20production_20in_20pandemics.pdf.txt · 1KAq-B8X5mO6q9Hfk0mN1ZLQELZf9BgHn · 91 KB · txt
 - [ ] es · allfed / H2_20SCP_20ASRS.pdf.txt · 1C3WVNIgH1lOwESoNLg-qQuTLwjT8IrCg · 94 KB · txt
 - [x] synthetic.pdf.txt · 1dGAKyRQa9uJ-zo_YCCUlwx0U9EQFOvQh · 99 KB · txt · allfed · es done 2026-10-28 (13/13 batches, `Español/posts/synthetic.pdf.txt`; the file was a PDF dump with one word per line, reflowed into paragraphs before splitting; the connector cut the last ~0.9 KB of the references)

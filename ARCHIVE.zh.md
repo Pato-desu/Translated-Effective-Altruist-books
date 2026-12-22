@@ -2653,3 +2653,9 @@
 | **jane-capozzelli-interview** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/jane-capozzelli-interview.txt) · [英语 TXT](English%2C%20Original/posts/jane-capozzelli-interview.txt) |
 | **biomarkers-cumulative-welfare** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/biomarkers-cumulative-welfare.txt) · [英语 TXT](English%2C%20Original/posts/biomarkers-cumulative-welfare.txt) |
 | **grantee-sirens** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/grantee-sirens.txt) · [英语 TXT](English%2C%20Original/posts/grantee-sirens.txt) |
+| **grantee-caterpillars** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/grantee-caterpillars.txt) · [英语 TXT](English%2C%20Original/posts/grantee-caterpillars.txt) |
+| **small-grants-2023** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/small-grants-2023.txt) · [英语 TXT](English%2C%20Original/posts/small-grants-2023.txt) |
+| **foods-10-00260** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/foods-10-00260.txt) · [英语 TXT](English%2C%20Original/posts/foods-10-00260.txt) |
+| **Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Agricultural_20Residue_20in_20Rural_20Communities_20of_20Sub-Saharan_20Africa.pdf.txt) |
+| **alvarado2019_20Greenhouses_20ramp_20up.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/alvarado2019_20Greenhouses_20ramp_20up.pdf.txt) · [英语 TXT](English%2C%20Original/posts/alvarado2019_20Greenhouses_20ramp_20up.pdf.txt) |
+| **Classification_20of_20GCRs_20AI.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Classification_20of_20GCRs_20AI.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Classification_20of_20GCRs_20AI.pdf.txt) |
