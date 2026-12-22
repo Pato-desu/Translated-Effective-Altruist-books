@@ -145,9 +145,10 @@
   - Why (2026-11-15, wave 50): the "kelsey piper" folder holds full Vox HTML pages saved as .txt (155-200 KB each, about 23 batches, nearly all scripts, SVG and nav markup; the article itself is 2-3 batches). Plain-text splitting sends that markup to the translators, which copied it by hand. HTML segmentation should cut these to a few batches each and remove the risk of broken markup. Do this before claiming the next wave of 60-200 KB files.
   - Evidence 2026-11-15: `segment.looks_like_html`, `open_document(..., html_txt=True)`, `split_source` records `"mode": "html"` in index.json and `merge_source` reads it (older splits have no mode and stay plain text); `tests/test_html_txt.py`, 149 tests pass. A real Vox page (publication-bias, 162 KB) now splits into 3 batches instead of 23.
 
-- [ ] **M4.10 Repair published Gemini digit-accent leaks (`investigaci3n`)** · 1.5h
+- [x] **M4.10 Repair published Gemini digit-accent leaks (`investigaci3n`)** · 1.5h
   - **Done:** Report: `reports/digit-accent-leaks.md` lists no file left to repair; `python scripts/fix_accents.py` dry run over the papers in the table shows 0 changes; repaired batches re-collected and passing.
   - Why (2026-12-22): Gemini wrote accented letters as `3` in some batches and QA let them through; about 13 published papers were affected (10 repaired 2026-12-22). `qa.py` now rejects new ones.
+  - Evidence 2026-12-22 (fourth slice): foods-10-02040, nihms-1570273 re-translated batch by batch, summer-interns was a false positive, a `%%` variant found and fixed in Tarsney batch 18 (QA extended), Trammell & Korinek batch 18 passes; `reports/digit-accent-leaks.md` lists nothing left; scan of `Español/posts/` clean.
 
 ## Blocked (owner)
 ## Stuck
