@@ -242,3 +242,10 @@ def test_mangled_accent_escapes_rejected():
     assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " Un mill%%%n.")), "mangled letters")
     assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " Un mill%00f3n.")), "mangled letters")
     assert not has(errors("es", out_of("es")), "mangled letters")
+
+
+def test_digit_accent_leaks_rejected():
+    assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " La investigaci3n es m3s.")), "mangled into '3'")
+    assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " La investigaciu00f3n.")), "mangled into '3'")
+    assert not has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " El virus H3N2 y mp3.")), "mangled into '3'")
+    assert not has(errors("es", out_of("es")), "mangled into '3'")

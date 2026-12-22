@@ -120,6 +120,8 @@ _CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 _ENTITY = re.compile(r"&(?!(?:lt|gt|amp|quot|apos);)(?:[A-Za-z]+|#\d+|#x[0-9A-Fa-f]+);")
 # accents mangled into placeholders or URL escapes (a Gemini batch wrote "mill%%%n" / "mill%00f3n")
 _MANGLED = re.compile(r"%%%|%00[0-9A-Fa-f]{2}")
+# accents mangled into the digit 3 or a bare escape (Gemini 2026-12: "investigaci3n", "m3s", "f3n", "u00f3n")
+_DIGIT_ACCENT = re.compile(r"[a-záéíóúñ]3[a-záéíóúñ]|(?<![\\\w])u00[ef][0-9a-f]")
 # scripts that never belong in Spanish output (a Gemini slip once put Arabic words into a sentence)
 _FOREIGN_ES = re.compile(r"[\u0400-\u04ff\u0590-\u06ff\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
 
@@ -189,6 +191,8 @@ def check_batch(batch: dict, out, lang: str, glossary=None, accept_ids=()) -> Re
             res.errors.append(f"{uid}: HTML entities not in the source (write the characters themselves)")
         if len(_MANGLED.findall(t)) > len(_MANGLED.findall(s)):
             res.errors.append(f"{uid}: mangled letters ('%%%' or '%00xx') not in the source")
+        if lang == "es" and len(_DIGIT_ACCENT.findall(t)) > len(_DIGIT_ACCENT.findall(s)):
+            res.errors.append(f"{uid}: letters mangled into '3' or 'u00xx' (\"investigaci3n\") not in the source")
         if lang == "es" and len(_FOREIGN_ES.findall(t)) > len(_FOREIGN_ES.findall(s)):
             res.errors.append(f"{uid}: characters of another script not in the source")
         ls, lt = _vlen(unspace(s), lang), _vlen(t, lang)
