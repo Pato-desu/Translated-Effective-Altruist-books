@@ -2600,3 +2600,12 @@
 | **Mehmood-Naseer-Chen-Training-effective-altruism** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Mehmood-Naseer-Chen-Training-effective-altruism.txt) · [英语 TXT](English%2C%20Original/posts/Mehmood-Naseer-Chen-Training-effective-altruism.txt) |
 | **Leopold-Aschenbrenner_Existential-risk-and-growth_** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Leopold-Aschenbrenner_Existential-risk-and-growth_.txt) · [英语 TXT](English%2C%20Original/posts/Leopold-Aschenbrenner_Existential-risk-and-growth_.txt) |
 | **Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt) · [英语 TXT](English%2C%20Original/posts/Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt) |
+| **GPI-research-agenda-version-2.1** | gpi | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/GPI-research-agenda-version-2.1.txt) · [英语 TXT](English%2C%20Original/posts/GPI-research-agenda-version-2.1.txt) |
+| **hiring** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/hiring.txt) · [英语 TXT](English%2C%20Original/posts/hiring.txt) |
+| **hiring-executive-director** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/hiring-executive-director.txt) · [英语 TXT](English%2C%20Original/posts/hiring-executive-director.txt) |
+| **invasive-species** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/invasive-species.txt) · [英语 TXT](English%2C%20Original/posts/invasive-species.txt) |
+| **board-president** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/board-president.txt) · [英语 TXT](English%2C%20Original/posts/board-president.txt) |
+| **what-is-fitness** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/what-is-fitness.txt) · [英语 TXT](English%2C%20Original/posts/what-is-fitness.txt) |
+| **director-scientific-affairs** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/director-scientific-affairs.txt) · [英语 TXT](English%2C%20Original/posts/director-scientific-affairs.txt) |
+| **summer-interns** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/summer-interns.txt) · [英语 TXT](English%2C%20Original/posts/summer-interns.txt) |
+| **vox-article** | wild animal initiative | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/vox-article.txt) · [英语 TXT](English%2C%20Original/posts/vox-article.txt) |

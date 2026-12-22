@@ -1853,7 +1853,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · gpi / Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt · 1TiqEKUz-3oVaPy4Tux7-hvLxL83cdUvA · 150 KB · txt · es done 2026-12-21 (19/19 batches, `Español/posts/Christian-Tarsney_Exceeding-expectations-stochastic-dominance-as-a-general-decision-theory.txt`)
 - [-] es · gpi / gpi-research-agenda-201902.txt · 13E6NYPnxuh-2IwaPaEmA8n_n2zoYsNVl · 151 KB · txt · skipped 2026-12-21: February 2019 version of the GPI research agenda (97.5% the same words as the July 2019 revision already translated as `Español/posts/gpi-research-agenda.txt`)
 - [ ] es · gpi / Trammell-Dynamic-Public-Good-Provision-under-Time-Preference-Heterogeneity.txt · 1-F7YH8YeBbkgFcXZVcLlMz41csvGWihw · 159 KB · txt
-- [ ] es · gpi / GPI-research-agenda-version-2.1.txt · 1sJELjPhWvO_wSWS1rGsjhrj3RZ-rwYyr · 236 KB · txt
+- [x] es · gpi / GPI-research-agenda-version-2.1.txt · 1sJELjPhWvO_wSWS1rGsjhrj3RZ-rwYyr · 236 KB · txt · es done 2026-12-22 (21/21 batches, `Español/posts/GPI-research-agenda-version-2.1.txt`)
 - [x] es · animal charity evaluators / 2014-year-in-review.txt · 1ygN8PLecGvIG4TG2bo1NUEf3A_mtpDjZ · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/2014-year-in-review.txt`)
 - [x] es · animal charity evaluators / new-video-efficacy-comparison-study.txt · 1Qxt6n2ISsrh8T4xqW8SdkmuiQRLmgnB1 · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/new-video-efficacy-comparison-study.txt`)
 - [x] es · animal charity evaluators / ace-highlight-categories.txt · 1OYaONPrnfbSd5cFDBmMHP3YfRkQ3Lz8v · 6 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/ace-highlight-categories.txt`)
@@ -2076,14 +2076,14 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · wild animal initiative / 819565v1.full.txt · 1oMHtIMCPb0CCDBJjn8pRVO3MuK13fRdA · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/819565v1.full.txt`)
 - [x] es · wild animal initiative / Improving+Pest+Management+for+Wild+Insect+Welfare.txt · 1chyXsQVLzTexQmnngnXiOWqyUsyxh_5a · 82 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/Improving+Pest+Management+for+Wild+Insect+Welfare.txt`)
 - [x] es · wild animal initiative / WAI_PersistenceAndReversibility_Dec2019.txt · 1D8B_VkSdD0SCetRm_ZDm6aXDKeu5bdre · 83 KB · txt · es done 2026-12-18 (10/10 batches, `Español/posts/WAI_PersistenceAndReversibility_Dec2019.txt`)
-- [ ] es · wild animal initiative / hiring.txt · 1FDI5WD-Zf58Lb0TkIb7I7u_N5d2c6N_Q · 277 KB · txt
-- [ ] es · wild animal initiative / hiring-executive-director.txt · 1IUXhkKjiJO2P0BFsW3ScRw52kU53aIzP · 280 KB · txt
-- [ ] es · wild animal initiative / invasive-species.txt · 18ZVG08RnOnZ80BijjZiwJpRATZsTqlbI · 280 KB · txt
-- [ ] es · wild animal initiative / board-president.txt · 1rRnVRDrNt0SvWJmn-NT96sRkLaIDxOOB · 280 KB · txt
-- [ ] es · wild animal initiative / what-is-fitness.txt · 1SoQTbyCK8LFYrsMJ_lsduKqK28Xo9y7V · 280 KB · txt
-- [ ] es · wild animal initiative / director-scientific-affairs.txt · 1cTXJyU--kZvCp3dyGPqIidS4cZMTPpU2 · 281 KB · txt
-- [ ] es · wild animal initiative / summer-interns.txt · 1laz9NiLtKHycMetu4LOSZXWsy65vTdn1 · 282 KB · txt
-- [ ] es · wild animal initiative / vox-article.txt · 1QLKIHdmHBEPYosPb9-4PhpF7RvI6R3BZ · 283 KB · txt
+- [x] es · wild animal initiative / hiring.txt · 1FDI5WD-Zf58Lb0TkIb7I7u_N5d2c6N_Q · 277 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/hiring.txt`)
+- [x] es · wild animal initiative / hiring-executive-director.txt · 1IUXhkKjiJO2P0BFsW3ScRw52kU53aIzP · 280 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/hiring-executive-director.txt`)
+- [x] es · wild animal initiative / invasive-species.txt · 18ZVG08RnOnZ80BijjZiwJpRATZsTqlbI · 280 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/invasive-species.txt`)
+- [x] es · wild animal initiative / board-president.txt · 1rRnVRDrNt0SvWJmn-NT96sRkLaIDxOOB · 280 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/board-president.txt`)
+- [x] es · wild animal initiative / what-is-fitness.txt · 1SoQTbyCK8LFYrsMJ_lsduKqK28Xo9y7V · 280 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/what-is-fitness.txt`)
+- [x] es · wild animal initiative / director-scientific-affairs.txt · 1cTXJyU--kZvCp3dyGPqIidS4cZMTPpU2 · 281 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/director-scientific-affairs.txt`)
+- [x] es · wild animal initiative / summer-interns.txt · 1laz9NiLtKHycMetu4LOSZXWsy65vTdn1 · 282 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/summer-interns.txt`)
+- [x] es · wild animal initiative / vox-article.txt · 1QLKIHdmHBEPYosPb9-4PhpF7RvI6R3BZ · 283 KB · txt · es done 2026-12-22 (1/1 batches, `Español/posts/vox-article.txt`)
 - [ ] es · wild animal initiative / top-charity-2022.txt · 18smYuIoN3zdGy6Z_DeNL0jCCKpaMFAb5 · 283 KB · txt
 - [ ] es · wild animal initiative / humane-insecticides.txt · 19sAoFpLI7NApLQDllPKtv2mIc8WVgpbX · 283 KB · txt
 - [ ] es · wild animal initiative / core-concepts-wild-animal-welfare-science.txt · 1OQiv6xy9Zb3pJRm2lCB_pEA5GHDBhjlS · 283 KB · txt
