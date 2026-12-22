@@ -1,0 +1,1663 @@
+Testing Robustness Against Unforeseen Adversaries
+Daniel Kang
+Stanford University
+ddkang@cs.stanford.eduYi Sun
+Columbia University
+yisun@math.columbia.edu
+Dan Hendrycks
+UC Berkeley
+hendrycks@berkeley.eduTom Brown
+OpenAI
+tom@openai.comJacob Steinhardt
+OpenAI, UC Berkeley
+jsteinhardt@berkeley.edu
+Abstract
+Most existing adversarial defenses only measure robustness to Lpadversarial
+attacks. Not only are adversaries unlikely to exclusively create small Lp
+perturbations, adversaries are unlikely to remain ﬁxed. Adversaries adapt and
+evolve their attacks; hence adversarial defenses must be robust to a broad range
+ofunforeseen attacks . We address this discrepancy between research and reality
+by proposing a new evaluation framework called ImageNet -UA. Our framework
+enables the research community to test ImageNet model robustness against attacks
+not encountered during training. To create ImageNet -UA’s diverse attack suite,
+we introduce a total of four novel adversarial attacks. We also demonstrate that,
+in comparison to ImageNet -UA, prevailing L1robustness assessments give a
+narrow account of adversarial robustness. By evaluating current defenses with
+ImageNet -UA, we ﬁnd they provide little robustness to unforeseen attacks. We
+hope the greater variety and realism of ImageNet -UAenables development of
+more robust defenses which can generalize beyond attacks seen during training.
+1 Introduction
+Neural networks perform well on many datasets [ 24] yet can be consistently fooled by minor
+adversarial distortions [ 22]. The research community has responded by quantifying and developing
+adversarial defenses against such attacks [ 33], yet these defenses and metrics have two key limitations.
+First, the vast majority of existing defenses exclusively defend against and quantify robustness
+toLp-constrained attacks [ 33,11,43,58]. Though real-world adversaries are not Lpconstrained
+[19] and can attack with diverse distortions [ 5,49], the literature largely ignores this and evaluates
+against theLpadversaries already seen during training [ 33,58], resulting in optimistic robustness
+assessments. The attacks outside the Lpthreat model that have been proposed [ 51,42,14,61,15,48]
+are not intended for general defense evaluation and suffer from narrow dataset applicability, difﬁculty
+of optimization, or fragility of auxiliary generative models.
+Second, existing defenses assume that attacks are known in advance [ 21] and use knowledge of their
+explicit form during training [ 33]. In practice, adversaries can deploy unforeseen attacks not known
+to the defense creator. For example, online advertisers use attacks such as perturbed pixels in ads to
+defeat ad blockers trained only on the previous generation of ads in an ever-escalating arms race [ 54].
+However, current evaluation setups implicitly assume that attacks encountered at test-time are the
+same as those seen at train-time, which is unrealistic. The reality that future attacks are unlike those
+encountered during training is akin to a train-test distribution mismatch—a problem studied outside
+of adversarial robustness [45, 25]—but we now bring this idea to the adversarial setting.
+Equal contribution
+Preprint. Under review.arXiv:1908.08016v2  [cs.LG]  9 Jun 2020
+Previous Attacks
+L1 L2 L1 ElasticOur New Attacks
+JPEG Fog Snow Gabor
+Figure 1: Adversarially distorted chow chow dog images created with old attacks and our new attacks.
+The JPEG, Fog, Snow, and Gabor adversarial attacks are visually distinct from previous attacks and
+serve as unforeseen attacks in the ImageNet -UAattack suite.
+The present work addresses these limitations by proposing an evaluation framework ImageNet -UA
+to measure robustness against unforeseen attacks. ImageNet -UAassesses a defense which may have
+been created with knowledge of the commonly used L1orL2attacks with six diverse attacks (four
+of which are novel) distinct from L1orL2. We intend these attacks to be used at test-time only
+and not during training. Performing well on ImageNet -UAthus demonstrates generalization to a
+diverse set of distortions not seen during defense creation. While ImageNet -UAdoes not provide
+an exhaustive guarantee over all conceivable attacks, it evaluates over a diverse unforeseen test
+distribution similar to those used successfully in other studies of distributional shift [ 44,25,45].
+ImageNet -UAworks for ImageNet models and can be easily used with our code available at https:
+//github.com/ddkang/advex-uar .
+Designing ImageNet -UArequires new attacks that are strong and varied, since real-world attacks are
+diverse in structure. To meet this challenge, we contribute four novel and diverse adversarial attacks,
+in contrast to prior papers offering only one [ 4,1,14,57]. Our new attacks produce distortions with
+occlusions, spatial similarity, and simulated weather, all of which are absent in previous attacks.
+Performing well on ImageNet -UAthus demonstrates that a defense generalizes to a diverse set of
+distortions distinct from the commonly used L1orL2.
+With ImageNet -UA, we show marked weaknesses in existing evaluation practices and defenses
+through a study of 8attacks against 48models adversarially trained on ImageNet-100, a 100-class
+subset of ImageNet [ 46]. While most adversarial robustness evaluations use only L1attacks,
+ImageNet -UAreveals that models with high L1attack robustness can remain susceptible to other
+attacks. This implies that L1evaluations are a narrow measure of robustness, even though much of
+the literature treats this evaluation as comprehensive [ 33,40,47,60]. We address this deﬁciency by
+using the novel attacks in ImageNet -UAto evaluate robustness to a more diverse set of unforeseen
+attacks. Moreover, our results demonstrate that L1adversarial training, the current state-of-the-art
+defense, has limited generalization to unforeseen adversaries, and is not easily improved by training
+against more attacks. This adds to the evidence that achieving robustness against a few train-time
+attacks is insufﬁcient to impart robustness to unforeseen test-time attacks [29, 30, 53].
+In summary, we propose the framework ImageNet -UAto measure robustness to a diverse set of
+attacks, made possible by our four new adversarial attacks. Since existing defenses scale poorly to
+multiple attacks [ 30,53], ﬁnding defense techniques which generalize to unforeseen attacks is crucial
+to create robust models. We suggest ImageNet -UAas a way to measure progress towards this goal.
+2 Related Work
+Adversarial robustness is notoriously difﬁcult to correctly evaluate [ 39,2]. To that end, Carlini
+et al. [7]provide extensive guidance for sound adversarial robustness evaluation. By measuring
+attack success rates across several distortion sizes and using a broader threat model with diverse
+differentiable attacks, ImageNet -UAhas several of their recommendations built-in. Previous work on
+2
+Randomly Initialized
+JPEGAdversarially
+Optimized JPEGRandomly Initialized
+FogAdversarially
+Optimized Fog
+Otter (100.0%) Basketball (100.0%) Otter (100.0%) Titi Monkey (100.0%)
+Randomly Initialized
+SnowAdversarially
+Optimized SnowRandomly Initialized
+GaborAdversarially
+Optimized Gabor
+Otter (100.0%) Loafer (98.0%) Otter (100.0%) Zebra (100.0%)
+Figure 2: Randomly sampled distortions and adversarially optimized distortions from our new attacks.
+Attacks are targeted to the target class in red. Stochastic average-case versions of our attacks affect
+classiﬁers minimally, while adversarial versions are optimized to reveal high-conﬁdence errors. The
+snowﬂakes in Snow decrease in intensity after optimization, demonstrating that lighter adversarial
+snowﬂakes are more effective than heavy random snowfall at uncovering model weaknesses.
+evaluation considers small sets of ﬁxed attacks. DeepFool [ 35] and CLEVER [ 55] estimate empirical
+robustness, the expected minimum "needed to successfully attack an image. They apply only to
+attacks optimizing over an Lp-ball of radius ", and CLEVER is susceptible to gradient masking [ 20].
+Wu et al. [56] evaluate against physically-realizable attacks from Evtimov et al. [15] and Sharif et al.
+[48], thus using a threat model restricted to occlusion attacks on narrow datasets.
+Prior attacks outside the Lpthreat model exist, but lack the general applicability and fast optimization
+of ours. Song et al. [51] attack using variational autoencoders, yet the attacks are weak and require
+simple image distributions suitable for V AEs. Qiu et al. [42] create adversarial images with a
+StarGAN, which is subject to GAN instabilities. Engstrom et al. [14] apply Euclidean transformations
+determined by brute-force search. Zhao et al. [61] use perceptual color distances to align human
+perception and L2perturbations. Evtimov et al. [15] and Sharif et al. [48] attack stop signs and face-
+recognition systems with carefully placed patches or modiﬁed eyeglass frames, requiring physical
+object creation and applying only to speciﬁc image types. In contrast, our attacks are fast by virtue of
+differentiability, broadly applicable, and independent of auxiliary generative models.
+3 New Attacks for a Broader Threat Model
+There are few diverse, easily optimizable, plug-and-play adversarial attacks in the current literature;
+outside of Elastic [ 57], most areLpattacks such as L1[22],L2[52,6],L1[9]. We rectify this
+deﬁciency with four novel adversarial attacks: JPEG, Fog, Snow, and Gabor. Our attacks are
+differentiable and fast, while optimizing over enough parameters to be strong. We show example
+adversarial images in Figure 1 and compare stochastic and adversarial distortions in Figure 2.
+Our novel attacks provide a broad range of test-time adversaries distinct from L1orL2attacks. They
+are intended as unforeseen attacks not used during training, allowing them to evaluate whether a de-
+fense can generalize from L1orL2to a much more varied set of distortions than current evaluations.
+Though our attacks are not exhaustive, performing well against them already demonstrates robustness
+to occlusion, spatial similarity, and simulated weather, all of which are absent from previous attacks.
+Our attacks create an adversarial image x0from a clean image xwith true label y. Let modelfmap
+images to a softmax distribution, and let `(f(x);y)be the cross-entropy loss. Given a target class
+y06=y, our attacks attempt to ﬁnd a valid image x0such that (1) the attacked image x0is obtained
+3
+by applying a distortion (of size controlled by a parameter ") tox, and (2) the loss `(f(x0);y0)is
+minimized. An unforeseen adversarial attack is a white- or black-box adversarial attack unknown to
+the defense designer which does not change the true label of xaccording to an oracle or human.
+3.1 Four New Unforeseen Attacks
+JPEG. JPEG applies perturbations in a JPEG-encoded space of compressed images rather than
+raw pixel space. After color-space conversion, JPEG encodes small image patches using the discrete
+cosine transform. It then uses projected gradient descent to ﬁnd an L1-constrained adversarial
+perturbation in the resulting frequency space. The perturbed frequency coefﬁcients are quantized and
+reverse-transformed to obtain the image in pixel space. We use ideas from Shin and Song [50] to
+make this differentiable. The resulting attack is conspicuously distinct from Lpattacks.
+Fog. Fog simulates worst-case weather conditions. Robustness to adverse weather is a safety
+critical priority for autonomous vehicles, and Figure 2 shows Fog provides a more rigorous stress-test
+than stochastic fog [ 25]. Fog creates adversarial fog-like occlusions by adversarially optimizing
+parameters in the diamond-square algorithm [16] typically used to render stochastic fog effects.
+Snow. Snow simulates snowfall with occlusions of randomly located small image regions rep-
+resenting snowﬂakes. It adversarially optimizes their intensity and direction. Making Snow fast
+and differentiable is non-trivial and hinges on the use of an exponential distribution for snowﬂake
+intensities. Compared to synthetic stochastic snow [ 25], our adversarial snow is faster and includes
+snowﬂakes at differing angles instead of one ﬁxed angle. Figure 2 shows adversarial snow exposes
+model weaknesses more effectively than the easier stochastic, average-case snow.
+Gabor. Gabor spatially occludes the image with visually diverse Gabor noise [ 31]. Gabor
+adversarially optimizes semantically meaningful parameters (orientation, bandwidth, etc.) to create
+different Gabor kernels used in Gabor noise. While rendering Gabor noise, we use spectral variance
+normalization [10] and initialize our optimization parameters with a sparse random matrix.
+3.2 Improving Existing Attacks
+Elastic modiﬁes the attack of Xiao et al. [57]; it warps the image by distortions x0=Flow(x;V),
+whereV:f1;:::; 224g2!R2is a vector ﬁeld on pixel space, and Flow sets the value of pixel (i;j)
+to the bilinearly interpolated original value at (i;j) +V(i;j). We construct Vby smoothing a vector
+ﬁeldWby a Gaussian kernel (size 2525,3for a 224224image) and optimize Wunder
+kW(i;j)k1"for alli;j. The resulting attack is suitable for large-scale images.
+The other three attacks are L1;L2;L1attacks, but we improve the L1attack. For L1andL2
+constraints, we use randomly-initialized projected gradient descent (PGD), which applies gradient
+descent and projection to the L1andL2balls [ 33]. Projection is difﬁcult for L1, and previous L1
+attacks resort to heuristics [ 9,53]. We replace PGD with the Frank-Wolfe algorithm [ 17], which
+optimizes a linear function instead of projecting at each step (pseudocode in Appendix D). This
+makes ourL1attack more principled than previous implementations.
+4ImageNet -UA: Measuring Robustness to Unforeseen Attacks
+We propose the framework ImageNet -UAand its CIFAR-10 analogue CIFAR -10-UAto measure and
+summarize model robustness while fulﬁlling the following desiderata:
+Defenses should be evaluated against a broad threat model through a diverse set of attacks.
+Defenses should exhibit generalization to attacks not exactly identical to train-time attacks.
+The range of distortion sizes used for an attack must be wide enough to avoid misleading
+conclusions caused by overly weak or strong versions of that attack (Figure 3).
+TheImageNet -UAevaluation framework aggregates robustness information into a single measure,
+the mean Unforeseen Adversarial Robustness ( mUAR ). The mUAR is an average over six different
+attacks of the Unforeseen Adversarial Robustness ( UAR ), a metric which assesses the robustness of a
+defense against a speciﬁc attack by using a wide range of distortion sizes. UAR is normalized using a
+measure of attack strength, the ATA, which we now deﬁne.
+4
+Measuring Robustness Requires a Range of Distortion Sizes
+0 2000 4000
+L2distortion size2550Accuracy
+(a)L2vs.L2-training
+0 5 10 15
+Elastic distortion size050Accuracy
+ (b) Elastic vs. L2-training
+Figure 3: Accuracies of L2and Elastic attacks at different distortion sizes against a ResNet-50
+model adversarially trained against L2at"= 9600 on ImageNet-100. At small distortion sizes, the
+model appears to defend well against Elastic, but large distortion sizes reveal that robustness does not
+transfer from L2to Elastic.
+Adversarial Training Accuracy ( ATA).The Adversarial Training Accuracy ATA(A;")estimates
+the strength of an attack Aagainst adversarial training [ 33], one of the strongest currently known
+defense methods. For a distortion size ", it is the best adversarial test accuracy against Aachieved by
+adversarial training against A. We allow a possibly different distortion size "0during training, since
+this sometimes improves accuracy, and we choose a ﬁxed architecture for each dataset.
+For ImageNet-100, we choose ResNet-50 for the architecture, and for CIFAR-10 we choose ResNet-
+56. When evaluating a defense with architecture other than ResNet-50 or ResNet-56, we recommend
+using ATA values computed with these architectures to enable consistent comparison. To estimate
+ATA(A;")in practice, we evaluate models adversarially trained against distortion size "0for"0in a
+large range (we describe this range at this section’s end).
+UAR: Robustness Against a Single Attack. TheUAR , a building block for the mUAR , averages a
+model’s robustness to a single attack over six distortion sizes "1;:::;" 6chosen for each attack (we
+describe the selection procedure at the end of this section). It is deﬁned as
+UAR(A) := 100P6
+k=1Acc(A;"k;M)P6
+k=1ATA(A;"k); (1)
+where Acc(A;"k;M)is the accuracy Acc(A;"k;M)of a modelMafter attackAat distortion size
+"k. The normalization in (1) makes attacks of different strengths more commensurable in a stable way.
+We give values of ATA(A;"k)and"kfor our attacks on ImageNet-100 and CIFAR-10 in Tables 4
+and 5 (Appendix B), allowing computation of UAR of a defense against a single attack with six
+adversarial evaluations and no adversarial training.
+mUAR : Mean Unforeseen Attack Robustness. We summarize a defense’s performance on
+ImageNet -UAwith the mean Unforeseen Attack Robustness ( mUAR ), an average of UAR scores for
+theL1, Elastic, JPEG, Fog, Snow, and Gabor attacks:
+mUAR :=1
+6h
+UAR(L1)+UAR(Elastic )+UAR(JPEG )+UAR(Fog)+UAR(Snow )+UAR(Gabor )i
+:
+Our measure mUAR estimates robustness to a broad threat model containing six unforeseen attacks
+at six distortion sizes each, meaning high mUAR requires generalization to several held-out attacks.
+In particular, it cannot be achieved by the common practice of engineering defenses to a single attack,
+which Figure 4 shows does not necessarily provide robustness to different attacks.
+Our four novel attacks play a crucial role in mUAR by allowing us to estimate robustness to a
+sufﬁciently large set of adversarial attacks. As is customary when studying train-test mismatches and
+distributional shift, we advise against adversarially training with these six attacks when evaluating
+ImageNet -UAto preserve the validity of mUAR , though we encourage training with other attacks.
+Distortion Size Choices. We explain the "0values used to estimate ATA and the choice of "1;:::;" 6
+used to deﬁne UAR . This calibration of distortion sizes adjusts for the fact (Figure 3) that adversarial
+robustness against an attack may vary drastically with distortion size. Further, the relation between
+5
+L∞L2L1
+JPEGElasticFogSnowGabor
+Adversarial AttackNone
+L∞
+L2
+L1
+JPEG
+Elastic
+Fog
+Snow
+GaborAdversarially Trained Defense717 22 031 16 10 5
+88 42 15 14 49 20 37 55
+80 88 79 67 48 18 38 53
+62 71 89 56 43 18 31 47
+65 70 54 92 40 19 31 52
+23 25 11 191 25 40 41
+1 3 8 028 91 43 54
+13 15 9 139 37 93 60
+12 19 14 039 29 40 82Defense Robustness Under Diﬀerent AttacksFigure 4: UAR for adversarially trained
+defenses (row) against attacks (col) on
+ImageNet-100. Defenses from L1to Ga-
+bor were trained with "= 32 ,4800 ,612000 ,
+2,16,8192 ,8, and 1600 , respectively.
+Standard
+Trainingε= 1ε= 2ε= 4ε= 8ε= 16ε= 32020406080Performance of Defenses Adversarially Trained Against L∞
+UAR(L∞)
+mUARFigure 5: UAR(L1)andmUAR forL1-trained models
+at different distortion sizes. Increasing distortion size in
+L1-training improves UAR(L1)but hurts the mUAR ,
+suggesting models heavily ﬁt L1at the cost of general-
+ization.
+distortion size and attack strength varies between attacks, so too many or too few "kvalues in a
+certain range may cause an attack to appear artiﬁcially strong or weak according to UAR .
+We choose distortion sizes between minimum and maximum values "minand"maxdeﬁned as follows:
+1.The minimum distortion size "minis the largest "for which the adversarial accuracy of an
+adversarially trained model at distortion size "is comparable to that of a model trained and
+evaluated on unattacked data (for ImageNet-100, within 3 of 87).
+2.The maximum distortion size "maxis the smallest "which either reduces the adversarial
+accuracy of an adversarially trained model at distortion size "below 25or yields images
+which confuse humans (adversarial accuracy can remain non-zero in this case).
+As is typical in recent work on adversarial examples [ 3,15,13,41], our attacks are perceptible at
+large distortion sizes, reﬂecting the perceptibility of attacks in real world threat models suggested by
+Gilmer et al. [19].
+ForATA, we evaluate against models adversarially trained with "0increasing geometrically from
+"minto"maxby factors of 2. We then choose "kas follows: We compute ATA at"increasing
+geometrically from "minto"maxby factors of 2and take the size- 6subset whose ATA values have
+minimum`1-distance to the ATA values of the L1attack in Table 4 (Appendix B.1). For example,
+for Gabor, ("min;"max) = (6:25;3200) , so we compute ATAs at the 10values"= 6:25;:::; 3200 .
+Viewing size- 6subsets of the ATAs as vectors with decreasing coordinates, we select "kfor Gabor
+corresponding to the vector with minimum `1-distance to the ATA vector for L1.
+5 New Insights From ImageNet -UA
+We use ImageNet -UAto assess existing methods for adversarial defense and evaluation. First,
+ImageNet -UAreveals that L1trained defenses fail to generalize to different attacks, indicating
+substantial weakness in current L1adversarial robustness evaluation. We establish a baseline
+forImageNet -UAusingL2adversarial training which is difﬁcult to improve upon by adversarial
+training alone. Finally, we show non-adversarially trained models can still improve robustness on
+ImageNet -UAover standard models and suggest this as a direction for further inquiry.
+5.1 Experimental Setup
+We adversarially train 48models against the 8attacks from Section 3 and evaluate against targeted
+attacks. We use the CIFAR-10 and ImageNet-100 datasets for ImageNet -UAandCIFAR -10-UA.
+ImageNet-100 is a 100-class subset of ImageNet-1K [ 12] containing every tenth class by WordNet
+ID order; we use a subset of ImageNet-1K due to the high compute cost of adversarial training
+6
+Table 1: Clean Accuracy, UAR , and mUAR scores for models adversarially trained against L1andL2
+attacks.L1training, the most popular defense, provides less robustness than L2training. Comparing
+the highest mUAR achieved to individual UAR values in Figure 4 indicates a large robustness gap.
+Clean Acc. L1L2mUAR Clean Acc. L1L2mUAR
+Normal Training 86.7 7.3 17.2 14.0 Normal Training 86.7 7.3 17.2 14.0
+L1"= 1 86.2 46.4 54.2 30.7 L2"= 150 86.6 38.0 49.4 27.1
+L1"= 2 85.5 59.8 64.4 36.9 L2"= 300 85.9 49.7 60.1 33.3
+L1"= 4 83.9 72.1 73.6 42.3 L2"= 600 84.7 61.9 71.6 40.0
+L1"= 8 79.8 82.6 72.0 42.2 L2"= 1200 82.3 72.9 82.0 46.8
+L1"= 16 74.5 89.1 60.0 37.5 L2"= 2400 76.8 79.6 88.5 50.7
+L1"= 32 70.8 88.1 41.9 31.8 L2"= 4800 68.3 80.4 87.7 50.5
+Table 2: Clean Accuracy, UAR , and mUAR scores for models jointly trained against (L1;L2). Joint
+training does not provide much additional robustness.
+Clean Acc. L1L2mUAR
+L1"= 1,L2"= 300 86.1 50.3 60.2 33.6
+L1"= 2,L2"= 600 85.1 62.8 72.5 41.0
+L1"= 4,L2"= 1200 81.3 72.9 81.2 46.9
+L1"= 8,L2"= 2400 76.5 80.0 87.3 50.8
+L1"= 16 ,L2"= 4800 68.4 81.5 87.9 50.9
+on large-scale images. We use ResNet-56 for CIFAR-10 and ResNet-50 from torchvision for
+ImageNet-100 [24]. We provide training hyperparameters in Appendix A.
+To adversarially train [ 33] against attack A, at each mini-batch we select a uniform random (incorrect)
+target class for each training image. For maximum distortion size ", we apply targeted attack Ato the
+current model with distortion size "0Uniform(0;")and take a SGD step using only the attacked
+images. Randomly scaling "0improves performance against smaller distortions.
+We train on 10-step attacks for attacks other than Elastic, where we use 30steps due to a harder
+optimization. For Lp, JPEG, and Elastic, we use step size "=psteps ; for Fog, Gabor, and Snow, we
+use step sizep
+0:001=steps because the latent space is independent of ". These choices have optimal
+rates for non-smooth convex functions [ 36,37]. We evaluate on 200-step targeted attacks with
+uniform random (incorrect) target, using more steps for evaluation than training per best practices [ 8].
+Figure 4 summarizes ImageNet-100 results. Full results for ImageNet-100 and CIFAR-10 are in
+Appendix E and robustness checks to random seed and attack iterations are in Appendix F.
+5.2 ImageNet -UAReveals Weaknessess in L1Training and Testing
+We use ImageNet -UAto reveal weaknesses in the common practices of L1robustness evaluation
+andL1adversarial training. We compute the mUAR andUAR(L1)for models trained against the
+L1attack with distortion size "and show results in Figure 5. For small "4,mUAR andUAR(L1)
+increase together with ". For larger"8,UAR(L1)continues to increase with ", but the mUAR
+decreases, a fact which is not apparent from L1evaluation.
+The decrease in mUAR while UAR(L1)increases suggests that L1adversarial training begins to
+heavily ﬁtL1distortions at the expense of generalization at larger distortion sizes. Thus, while it is
+the most commonly used defense procedure, L1training may not lead to improvements on other
+attacks or to real-world robustness.
+Worse,L1evaluation against L1adversarial training at higher distortions indicates higher robustness.
+In contrast, mUAR reveals thatL1adversarial training at higher distortions in fact hurts robustness
+against a more diverse set of attacks. Thus, L1evaluation gives a misleading picture of robustness.
+This is particularly important because L1evaluation is the most ubiquitous measure of robustness in
+deep learning [22, 33, 58].
+7
+Table 3: Non-adversarial defenses can noticeably improve ImageNet -UAperformance. ResNeXt-
+101 (328d) + WSL is a ResNeXt-101 trained on approximately 1 billion images [ 34]. Stylized
+ImageNet is trained on a modiﬁcation of ImageNet using style transfer [ 18]. Patch Gaussian
+augments using Gaussian distortions on small portions of the image [ 32]. AugMix mixes simple
+random augmentations of the image [ 27]. These results suggest a complementary avenue toward
+ImageNet -UAperformance may be through non-adversarial defenses.
+Clean Acc.L1L2L1Elastic JPEG Fog Snow Gabor mUAR
+SqueezeNet 84.1 5.2 11.2 14.9 25.9 1.9 20.1 9.8 4.4 12.8
+ResNeXt-101 (328d) 95.9 2.5 5.5 20.7 26.5 1.8 14.1 12.4 5.3 13.4
+ResNeXt-101 (328d) + WSL 97.1 3.0 5.7 28.3 29.4 1.9 26.2 20.3 8.0 19.0
+ResNet-18 91.6 2.7 8.2 13.5 22.6 1.8 20.3 9.5 4.2 12.0
+ResNet-50 94.2 2.7 6.6 20.1 24.9 1.8 15.8 11.9 4.9 13.2
+ResNet-50 + Stylized ImageNet 94.6 2.9 7.4 22.8 26.0 1.8 16.2 12.5 8.1 14.6
+ResNet-50 + Patch Gaussian 93.6 4.5 10.9 27.4 28.2 1.8 23.9 10.5 5.2 16.2
+ResNet-50 + AugMix 95.1 6.1 13.4 34.3 38.8 1.828.6 24.7 11.1 23.2
+5.3 Limits of Adversarial Training for ImageNet -UA
+We establish a baseline on ImageNet -UAusingL2adversarial training but show a signiﬁcant perfor-
+mance gap even for more sophisticated existing adversarial training methods. To do so, we evaluate
+several adversarial training methods on ImageNet -UAand show results in Table 1.
+Our results show that L2trained models outperform L1trained models and have signiﬁcantly
+improved absolute performance, increasing mUAR from 14:0to50:7compared to an undefended
+model. The individual UAR values in Figure 7 (Appendix E.1) improve substantially against all
+attacks other than Fog, including several (Elastic, Gabor, Snow) of extremely different nature to L2.
+This result suggests pushing adversarial training further by training against multiple attacks simulta-
+neously via joint adversarial training [30,53] detailed in Appendix C. Table 2 shows that, despite
+using twice the compute of L2training, (L1;L2)joint training only improves the mUAR from 50:7
+to50:9. We thus recommend L2training as a baseline for ImageNet -UA, though there is substantial
+room for improvement compared to the highest UAR s against individual attacks in Figure 4, which
+are all above 80and often above 90.
+5.4 ImageNet -UARobustness through Non-Adversarial Defenses
+We ﬁnd that methods can improve robustness to unforeseen attacks without adversarial training. Table
+3 shows mUAR for diverse architectures including SqueezeNet [ 28], ResNeXts [ 59], and ResNets.
+For ImageNet-1K models, we predict ImageNet-100 classes by masking 900logits.
+A popular defense against average case distortions [ 25] is Stylized ImageNet [ 18], which modiﬁes
+training images using image style transfer in hopes of making networks rely less on textural features.
+Table 3 shows it provides some improvement on ImageNet -UA. More recently, Lopes et al. [32]
+propose to train against Gaussian noise applied to small image patches, improving the mUAR by
+3% over the ResNet-50 baseline. The second largest mUAR improvement comes from training a
+ResNeXt on approximately 1 billion images [ 34]. This three orders of magnitude increase in training
+data yields a 5.4% mUAR increase over a vanilla ResNeXt baseline. Finally, Hendrycks et al. [27]
+create AugMix, which randomly mixes stochastically generated augmentations. Although AugMix
+did not use random nor adversarial noise, it improves robustness to unforeseen attacks by 10%.
+These results imply that defenses not relying on adversarial examples can improve ImageNet -UA
+performance. They indicate that training on more data only somewhat increases robustness on
+ImageNet -UA, quite unlike many other robustness benchmarks [ 25,26] where more data helps
+tremendously [ 38]. While models with lower clean accuracy including SqueezeNet and ResNet-18
+oddly have higher UAR(L1)andUAR(L2)than many other models, there is no clear difference
+inmUAR . Last, these non-adversarial defenses do not come at a large cost to accuracy on clean
+examples, unlike adversarial defenses. Much remains to explore, and we hope non-adversarial
+defenses will be a promising avenue toward adversarial robustness.
+8
+6 Conclusion
+This work proposes a framework ImageNet -UAto evaluate robustness of a defense against unforeseen
+attacks . Because existing adversarial defense techniques do not scale to multiple attacks, developing
+models which can defend against attacks not seen at train-time is essential for robustness. Our results
+using ImageNet -UAshow that the common practice of L1training and evaluation fails to achieve or
+measure this broader form of robustness. As a result, it can provide a misleading sense of robustness.
+By incorporating our 4novel and strong adversarial attacks, ImageNet -UAenables evaluation on
+the diverse held-out attacks necessary to measure progress towards robustness more broadly.
+Acknowledgements
+D. K., Y . S., and J. S. were supported by a grant from the Open Philanthropy Project. D. K. was
+supported by NSF Grant DGE-1656518. Y . S. was supported by a Junior Fellow award from the
+Simons Foundation and NSF Grant DMS-1701654. D. H. was supported by NSF Frontier Award
+1804794. Work by D. K. and Y . S. was partially done at OpenAI.
+References
+[1]A. Athalye, L. Engstrom, A. Ilyas, and K. Kwok. Synthesizing robust adversarial examples. CoRR ,
+abs/1707.07397, 2017. URL http://arxiv.org/abs/1707.07397 .
+[2]A. Athalye, N. Carlini, and D. Wagner. Obfuscated gradients give a false sense of security: Circumventing
+defenses to adversarial examples. arXiv preprint arXiv:1802.00420 , 2018.
+[3]A. Athalye, L. Engstrom, A. Ilyas, and K. Kwok. Synthesizing robust adversarial examples. In J. Dy and
+A. Krause, editors, Proceedings of the 35th International Conference on Machine Learning , volume 80
+ofProceedings of Machine Learning Research , pages 284–293, Stockholmsmässan, Stockholm Sweden,
+10–15 Jul 2018. PMLR. URL http://proceedings.mlr.press/v80/athalye18b.html .
+[4]W. Brendel, J. Rauber, and M. Bethge. Decision-based adversarial attacks: Reliable attacks against
+black-box machine learning models. arXiv preprint arXiv:1712.04248 , 2017.
+[5]T. B. Brown, D. Mané, A. Roy, M. Abadi, and J. Gilmer. Adversarial patch. CoRR , abs/1712.09665, 2017.
+URL http://arxiv.org/abs/1712.09665 .
+[6]N. Carlini and D. Wagner. Towards evaluating the robustness of neural networks. In 2017 IEEE Symposium
+on Security and Privacy (SP) , pages 39–57. IEEE, 2017.
+[7]N. Carlini, A. Athalye, N. Papernot, W. Brendel, J. Rauber, D. Tsipras, I. G. Goodfellow, and A. Madry.
+On evaluating adversarial robustness: Principles of rigorous evaluations. 2019.
+[8]N. Carlini, A. Athalye, N. Papernot, W. Brendel, J. Rauber, D. Tsipras, I. J. Goodfellow, A. Madry,
+and A. Kurakin. On evaluating adversarial robustness. CoRR , abs/1902.06705, 2019. URL http:
+//arxiv.org/abs/1902.06705 .
+[9]P.-Y . Chen, Y . Sharma, H. Zhang, J. Yi, and C.-J. Hsieh. EAD: Elastic-net attacks to deep neural networks
+via adversarial examples. In Thirty-second AAAI conference on artiﬁcial intelligence , 2018.
+[10] K. T. Co, L. Muñoz-González, and E. C. Lupu. Sensitivity of deep convolutional networks to Gabor noise.
+CoRR , abs/1906.03455, 2019. URL http://arxiv.org/abs/1906.03455 .
+[11] J. M. Cohen, E. Rosenfeld, and J. Z. Kolter. Certiﬁed adversarial robustness via randomized smoothing.
+CoRR , abs/1902.02918, 2019. URL http://arxiv.org/abs/1902.02918 .
+[12] J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei. ImageNet: A large-scale hierarchical image
+database. In 2009 IEEE conference on computer vision and pattern recognition , pages 248–255. IEEE,
+2009.
+[13] Y . Dong, T. Pang, H. Su, and J. Zhu. Evading defenses to transferable adversarial examples by translation-
+invariant attacks. In Proceedings of the IEEE Computer Society Conference on Computer Vision and
+Pattern Recognition , 2019.
+[14] L. Engstrom, B. Tran, D. Tsipras, L. Schmidt, and A. Madry. A rotation and a translation sufﬁce: Fooling
+CNNs with simple transformations. arXiv preprint arXiv:1712.02779 , 2017.
+9
+[15] I. Evtimov, K. Eykholt, E. Fernandes, T. Kohno, B. Li, A. Prakash, A. Rahmati, and D. X. Song. Robust
+physical-world attacks on deep learning models. 2017.
+[16] A. Fournier, D. Fussell, and L. Carpenter. Computer rendering of stochastic models. Commun. ACM , 25
+(6):371–384, June 1982. ISSN 0001-0782. doi: 10.1145/358523.358553. URL http://doi.acm.org/
+10.1145/358523.358553 .
+[17] M. Frank and P. Wolfe. An algorithm for quadratic programming. Naval research logistics quarterly , 3
+(1-2):95–110, 1956.
+[18] R. Geirhos, P. Rubisch, C. Michaelis, M. Bethge, F. A. Wichmann, and W. Brendel. Imagenet-trained CNNs
+are biased towards texture; increasing shape bias improves accuracy and robustness. In International Con-
+ference on Learning Representations , 2019. URL https://openreview.net/forum?id=Bygh9j09KX .
+[19] J. Gilmer, R. P. Adams, I. J. Goodfellow, D. Andersen, and G. E. Dahl. Motivating the rules of the game
+for adversarial example research. ArXiv , abs/1807.06732, 2018.
+[20] I. Goodfellow. Gradient masking causes CLEVER to overestimate adversarial perturbation size. arXiv
+preprint arXiv:1804.07870 , 2018.
+[21] I. J. Goodfellow. A research agenda: Dynamic models to defend against correlated attacks. ArXiv ,
+abs/1903.06293, 2019.
+[22] I. J. Goodfellow, J. Shlens, and C. Szegedy. Explaining and harnessing adversarial examples. arXiv
+preprint arXiv:1412.6572 , 2014.
+[23] P. Goyal, P. Dollár, R. Girshick, P. Noordhuis, L. Wesolowski, A. Kyrola, A. Tulloch, Y . Jia, and K. He.
+Accurate, large minibatch SGD: Training ImageNet in 1 hour. arXiv preprint arXiv:1706.02677 , 2017.
+[24] K. He, X. Zhang, S. Ren, and J. Sun. Identity mappings in deep residual networks. In European conference
+on computer vision , pages 630–645. Springer, 2016.
+[25] D. Hendrycks and T. Dietterich. Benchmarking neural network robustness to common corruptions and
+perturbations. In International Conference on Learning Representations , 2019.
+[26] D. Hendrycks, K. Zhao, S. Basart, J. Steinhardt, and D. Song. Natural adversarial examples. arXiv preprint
+arXiv:1907.07174 , 2019.
+[27] D. Hendrycks, N. Mu, E. D. Cubuk, B. Zoph, J. Gilmer, and B. Lakshminarayanan. AugMix: A simple data
+processing method to improve robustness and uncertainty. Proceedings of the International Conference on
+Learning Representations (ICLR) , 2020.
+[28] F. N. Iandola, M. W. Moskewicz, K. Ashraf, S. Han, W. J. Dally, and K. Keutzer. Squeezenet: AlexNet-level
+accuracy with 50x fewer parameters and <1mb model size. ArXiv , abs/1602.07360, 2017.
+[29] J.-H. Jacobsen, J. Behrmannn, N. Carlini, F. Tramèr, and N. Papernot. Exploiting excessive invariance
+caused by norm-bounded adversarial robustness, 2019.
+[30] M. Jordan, N. Manoj, S. Goel, and A. G. Dimakis. Quantifying perceptual distortion of adversarial
+examples. arXiv e-prints , art. arXiv:1902.08265, Feb 2019.
+[31] A. Lagae, S. Lefebvre, G. Drettakis, and P. Dutré. Procedural noise using sparse Gabor convolution. ACM
+Trans. Graph. , 28(3):54:1–54:10, July 2009. ISSN 0730-0301. doi: 10.1145/1531326.1531360. URL
+http://doi.acm.org/10.1145/1531326.1531360 .
+[32] R. G. Lopes, D. Yin, B. Poole, J. Gilmer, and E. D. Cubuk. Improving robustness without sacriﬁcing
+accuracy with patch gaussian augmentation. ArXiv , abs/1906.02611, 2019.
+[33] A. Madry, A. Makelov, L. Schmidt, D. Tsipras, and A. Vladu. Towards deep learning models resistant to
+adversarial attacks. arXiv preprint arXiv:1706.06083 , 2017.
+[34] D. Mahajan, R. Girshick, V . Ramanathan, K. He, M. Paluri, Y . Li, A. Bharambe, and L. van der Maaten.
+Exploring the limits of weakly supervised pretraining. In V . Ferrari, M. Hebert, C. Sminchisescu, and
+Y . Weiss, editors, Computer Vision – ECCV 2018 , pages 185–201, Cham, 2018. Springer International
+Publishing. ISBN 978-3-030-01216-8.
+[35] S.-M. Moosavi-Dezfooli, A. Fawzi, and P. Frossard. DeepFool: a simple and accurate method to fool deep
+neural networks. arXiv preprint arXiv:1511.04599 , 2015.
+10
+[36] A. Nemirovski and D. Yudin. On Cezari’s convergence of the steepest descent method for approximating
+saddle point of convex-concave functions. In Soviet Math. Dokl , volume 19, pages 258–269, 1978.
+[37] A. Nemirovski and D. Yudin. Problem Complexity and Method Efﬁciency in Optimization . Intersci. Ser.
+Discrete Math. Wiley, New York, 1983.
+[38] A. E. Orhan. Robustness properties of Facebook’s ResNeXt WSL models. ArXiv , abs/1907.07640, 2019.
+[39] N. Papernot, P. McDaniel, I. Goodfellow, S. Jha, Z. B. Celik, and A. Swami. Practical black-box
+attacks against machine learning. In Proceedings of the 2017 ACM on Asia conference on computer and
+communications security , pages 506–519. ACM, 2017.
+[40] H. Qian and M. N. Wegman. L2-nonexpansive neural networks. In International Conference on Learning
+Representations (ICLR) , 2019. URL https://openreview.net/forum?id=ByxGSsR9FQ .
+[41] C. Qin, J. Martens, S. Gowal, D. Krishnan, K. Dvijotham, A. Fawzi, S. De, R. Stanforth, and P. Kohli.
+Adversarial robustness through local linearization, 2019.
+[42] H. Qiu, C. Xiao, L. Yang, X. Yan, H. Lee, and B. Li. Semanticadv: Generating adversarial examples via
+attribute-conditional image editing. ArXiv , abs/1906.07927, 2019.
+[43] E. Raff, J. Sylvester, S. Forsyth, and M. McLean. Barrage of random transforms for adversarially robust
+defense. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition , pages
+6528–6537, 2019.
+[44] P. Rajpurkar, R. Jia, and P. Liang. Know what you don’t know: Unanswerable questions for SQuAD. In
+Association for Computational Linguistics (ACL) , 2018.
+[45] B. Recht, R. Roelofs, L. Schmidt, and V . Shankar. Do imagenet classiﬁers generalize to imagenet? In
+ICML , 2019.
+[46] O. Russakovsky, J. Deng, H. Su, J. Krause, S. Satheesh, S. Ma, Z. Huang, A. Karpathy, A. Khosla, M. S.
+Bernstein, A. C. Berg, and F.-F. Li. ImageNet large scale visual recognition challenge. International
+Journal of Computer Vision , 115:211–252, 2014.
+[47] L. Schott, J. Rauber, W. Brendel, and M. Bethge. Towards the ﬁrst adversarially robust neural network
+model on MNIST. May 2019. URL https://arxiv.org/pdf/1805.09190.pdf .
+[48] M. Sharif, S. Bhagavatula, L. Bauer, and M. K. Reiter. Accessorize to a crime: Real and stealthy attacks
+on state-of-the-art face recognition. In Proceedings of the 23rd ACM SIGSAC Conference on Computer
+and Communications Security , 2016.
+[49] M. Sharif, S. Bhagavatula, L. Bauer, and M. K. Reiter. A general framework for adversarial examples with
+objectives. ACM Transactions on Privacy and Security (TOPS) , 22(3):1–30, 2019.
+[50] R. Shin and D. Song. JPEG-resistant adversarial images. In NIPS 2017 Workshop on Machine Learning
+and Computer Security , 2017.
+[51] Y . Song, R. Shu, N. Kushman, and S. Ermon. Constructing unrestricted adversarial examples with
+generative models. In NeurIPS , 2018.
+[52] C. Szegedy, W. Zaremba, I. Sutskever, J. Bruna, D. Erhan, I. Goodfellow, and R. Fergus. Intriguing
+properties of neural networks. arXiv preprint arXiv:1312.6199 , 2013.
+[53] F. Tramèr and D. Boneh. Adversarial training and robustness for multiple perturbations. arXiv e-prints , art.
+arXiv:1904.13000, Apr 2019.
+[54] F. Tramèr, P. Dupré, G. Rusak, G. Pellegrino, and D. Boneh. Ad-versarial: Defeating perceptual ad-blocking.
+CoRR , abs/1811.03194, 2018. URL http://arxiv.org/abs/1811.03194 .
+[55] T.-W. Weng, H. Zhang, P.-Y . Chen, J. Yi, D. Su, Y . Gao, C.-J. Hsieh, and L. Daniel. Evaluating the
+robustness of neural networks: An extreme value theory approach. arXiv preprint arXiv:1801.10578 , 2018.
+[56] T. Wu, L. Tong, and Y . V orobeychik. Defending against physically realizable attacks on image classiﬁcation.
+InInternational Conference on Learning Representations , 2020. URL https://openreview.net/
+forum?id=H1xscnEKDr .
+[57] C. Xiao, J.-Y . Zhu, B. Li, W. He, M. Liu, and D. Song. Spatially transformed adversarial examples. arXiv
+preprint arXiv:1801.02612 , 2018.
+11
+[58] C. Xie, Y . Wu, L. v. d. Maaten, A. Yuille, and K. He. Feature denoising for improving adversarial
+robustness. arXiv preprint arXiv:1812.03411 , 2018.
+[59] S. Xie, R. B. Girshick, P. Dollár, Z. Tu, and K. He. Aggregated residual transformations for deep neural
+networks. 2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR) , pages 5987–5995,
+2016.
+[60] H. Zhang, Y . Yu, J. Jiao, E. Xing, L. E. Ghaoui, and M. Jordan. Theoretically principled trade-off
+between robustness and accuracy. In K. Chaudhuri and R. Salakhutdinov, editors, Proceedings of the 36th
+International Conference on Machine Learning , volume 97 of Proceedings of Machine Learning Research ,
+pages 7472–7482, Long Beach, California, USA, 09–15 Jun 2019. PMLR. URL http://proceedings.
+mlr.press/v97/zhang19p.html .
+[61] Z. Zhao, Z. Liu, and M. Larson. Towards large yet imperceptible adversarial image perturbations with
+perceptual color distance. ArXiv , abs/1911.02466, 2019.
+12
+A Training hyperparameters
+For ImageNet-100, we trained on machines with 8 NVIDIA V100 GPUs using standard data aug-
+mentation [ 24]. Following best practices for multi-GPU training [ 23], we ran synchronized SGD for
+90epochs with batch size 32 8 and a learning rate schedule with 5 “warm-up” epochs and a decay
+at epochs 30, 60, and 80 by a factor of 10. Initial learning rate after warm-up was 0:1, momentum
+was0:9, and weight decay was 10 4. For CIFAR-10, we trained on a single NVIDIA V100 GPU for
+200 epochs with batch size 32, initial learning rate 0:1, momentum 0:9, and weight decay 10 4. We
+decayed the learning rate at epochs 100 and 150.
+B Calibration of ImageNet -UAandCIFAR -10-UA
+B.1 Calibration for ImageNet -UA
+Calibrated distortion sizes and ATA values are in Table 4.
+B.2 Calibration for CIFAR -10-UA
+The"calibration procedure for CIFAR-10 was similar to that used for ImageNet-100. We started
+with small"minvalues and increased "geometrically with ratio 2until adversarial accuracy of an
+adversarially trained model dropped below 40. Note that this threshold is higher for CIFAR-10 than
+ImageNet-100 because there are fewer classes. The resulting ATA values for CIFAR-10 are shown in
+Table 5.
+C Joint adversarial training
+Our joint adversarial training procedure for two attacks AandA0is as follows. At each training step,
+we compute the attacked image under both AandA0and backpropagate with respect to gradients
+induced by the image with greater loss. This corresponds to the “max” loss of [ 53]. We train
+ResNet-50 models for (L1;L2),(L1;L1), and (L1;Elastic )on ImageNet-100.
+Table 6 shows training against (L1;L1)is worse than training against L1at the same distortion
+size and performs particularly poorly at large distortion sizes. Table 7 shows joint training against
+(L1;Elastic )also performs poorly, never matching the UAR score of training against Elastic at
+moderate distortion size ( "= 2).
+Table 4: Calibrated distortion sizes and ATA values for different distortion types on ImageNet-100.
+Attack"1"2"3"4"5"6 ATA 1ATA 2ATA 3ATA 4ATA 5ATA 6
+L1 1 2 4 8 16 32 84.6 82.1 76.2 66.9 40.1 12.9
+L2 150 300 600 1200 2400 4800 85.0 83.5 79.6 72.6 59.1 19.9
+L1 9562.5 19125 76500 153000 306000 612000 84.4 82.7 76.3 68.9 56.4 36.1
+Elastic 0.25 0.5 2 4 8 16 85.9 83.2 78.1 75.6 57.0 22.5
+JPEG 0.062 0.125 0.250 0.500 1 2 85.0 83.2 79.3 72.8 34.8 1.1
+Fog 128 256 512 2048 4096 8192 85.8 83.8 79.0 68.4 67.9 64.7
+Snow 0.0625 0.125 0.25 2 4 8 84.0 81.1 77.7 65.6 59.5 41.2
+Gabor 6.25 12.5 25 400 800 1600 84.0 79.8 79.8 66.2 44.7 14.6
+Table 5: Calibrated distortion sizes and ATA values for ResNet-56 on CIFAR-10
+Attack"1"2"3"4"5"6 ATA 1ATA 2ATA 3ATA 4ATA 5ATA 6
+L1 1 2 4 8 16 32 91.0 87.8 81.6 71.3 46.5 23.1
+L2 40 80 160 320 640 2560 90.1 86.4 79.6 67.3 49.9 17.3
+L1 195 390 780 1560 6240 24960 92.2 90.0 83.2 73.8 47.4 35.3
+JPEG 0.03125 0.0625 0.125 0.25 0.5 1 89.7 87.0 83.1 78.6 69.7 35.4
+Elastic 0.125 0.25 0.5 1 2 8 87.4 81.3 72.1 58.2 45.4 27.8
+13
+Table 6: UAR scores forL1-trained models and (L1;L1)-jointly trained models. At each distortion
+size,L1-training performs better than joint training.
+UAR L1UAR L1
+L1"= 2,L1"= 76500 48 66
+L1"= 4,L1"= 153000 51 72
+L1"= 8,L1"= 306000 44 62
+L1"= 76500 50 70
+L1"= 153000 54 81
+L1"= 306000 59 87
+Table 7: UAR scores forL1- and Elastic-trained models and ( L1, Elastic)-jointly trained models.
+No jointly trained model matches a Elastic-trained model on UAR vs. Elastic.
+UAR L1UAR Elastic
+L1"= 4, Elastic"= 2 68 63
+L1"= 8, Elastic"= 4 35 65
+L1"= 16 , Elastic"= 8 69 43
+Elastic"= 2 37 68
+Elastic"= 4 36 81
+Elastic"= 8 31 91
+D The Frank-Wolfe Algorithm
+We chose to use the Frank-Wolfe algorithm for optimizing the L1attack, as Projected Gradient
+Descent would require projecting onto a truncated L1ball, which is a complicated operation. In
+contrast, Frank-Wolfe only requires optimizing linear functions g>xover a truncated L1ball; this
+can be done by sorting coordinates by the magnitude of gand moving the top kcoordinates to the
+boundary of their range (with kchosen by binary search). This is detailed in Algorithm 1.
+E Full evaluation results
+E.1 Full evaluation results and analysis for ImageNet-100
+We show the full results of all adversarial attacks against all adversarial defenses for ImageNet-100
+in Figure 6. These results also include L1-JPEG andL2-JPEG attacks, which are modiﬁcations of
+the JPEG attack applying Lp-constraints in the compressed JPEG space instead of L1constraints.
+FullUAR scores are provided for ImageNet-100 in Figure 7.
+E.2 Full evaluation results and analysis for CIFAR-10
+We show the results of adversarial attacks and defenses for CIFAR-10 in Figure 8. We experienced
+difﬁculty training the L2andL1attacks at distortion sizes greater than those shown and have omitted
+those runs, which we believe may be related to the small size of CIFAR-10 images. Full UAR values
+for CIFAR-10 are shown in Figure 9.
+F Robustness of our results
+F.1 Replication
+We replicated our results for the ﬁrst three rows of Figure 6 with different random seeds to see the
+variation in our results. As shown in Figure 10, deviations in results are minor.
+F.2 Convergence
+We replicated the results in Figure 6 with 50 instead of 200 steps to see how the results changed
+based on the number of steps in the attack. As shown in Figure 11, the deviations are minor.
+14
+No attackL =1
+L =2
+L =4
+L =8
+L =16
+L =32
+L2 =150
+L2 =300
+L2 =600
+L2 =1200
+L2 =2400
+L2 =4800
+L1 =9562.44
+L1 =19125
+L1 =38250.1
+L1 =76500
+L1 =153000
+L1 =306000
+L1 =612000
+L-JPEG =0.03125
+L-JPEG =0.0625
+L-JPEG =0.125
+L-JPEG =0.25
+L-JPEG =0.5
+L-JPEG =1
+L-JPEG =2
+L2-JPEG =2
+L2-JPEG =4
+L2-JPEG =8
+L2-JPEG =16
+L2-JPEG =32
+L2-JPEG =64
+L2-JPEG =128
+L2-JPEG =256
+L1-JPEG =128
+L1-JPEG =256
+L1-JPEG =512
+L1-JPEG =1024
+L1-JPEG =2048
+L1-JPEG =4096
+L1-JPEG =8192
+L1-JPEG =16384
+L1-JPEG =32768
+L1-JPEG =65536
+L1-JPEG =131072
+Elastic =0.25
+Elastic =0.5
+Elastic =1
+Elastic =2
+Elastic =4
+Elastic =8
+Elastic =16
+Fog =128
+Fog =256
+Fog =512
+Fog =1024
+Fog =2048
+Fog =4096
+Fog =8192
+Fog =16384
+Fog =32768
+Fog =65536
+Gabor =6.25
+Gabor =12.5
+Gabor =25
+Gabor =50
+Gabor =100
+Gabor =200
+Gabor =400
+Gabor =800
+Gabor =1600
+Gabor =3200
+Snow =0.03125
+Snow =0.0625
+Snow =0.125
+Snow =0.25
+Snow =0.5
+Snow =1
+Snow =2
+Snow =4
+Snow =8
+Snow =16
+Normal training
+L =1
+L =2
+L =4
+L =8
+L =16
+L =32
+L2 =150
+L2 =300
+L2 =600
+L2 =1200
+L2 =2400
+L2 =4800
+L1 =9562.44
+L1 =19125
+L1 =38250.1
+L1 =76500
+L1 =153000
+L1 =306000
+L1 =612000
+L-JPEG =0.03125
+L-JPEG =0.0625
+L-JPEG =0.125
+L-JPEG =0.25
+L-JPEG =0.5
+L-JPEG =1
+L-JPEG =2
+L2-JPEG =2
+L2-JPEG =4
+L2-JPEG =8
+L2-JPEG =16
+L2-JPEG =32
+L2-JPEG =64
+L2-JPEG =128
+L2-JPEG =256
+L1-JPEG =128
+L1-JPEG =256
+L1-JPEG =512
+L1-JPEG =1024
+L1-JPEG =2048
+L1-JPEG =4096
+L1-JPEG =8192
+L1-JPEG =16384
+L1-JPEG =32768
+L1-JPEG =65536
+L1-JPEG =131072
+Elastic =0.25
+Elastic =0.5
+Elastic =1
+Elastic =2
+Elastic =4
+Elastic =8
+Elastic =16
+Fog =128
+Fog =256
+Fog =512
+Fog =1024
+Fog =2048
+Fog =4096
+Fog =8192
+Fog =16384
+Fog =32768
+Fog =65536
+Gabor =6.25
+Gabor =12.5
+Gabor =25
+Gabor =50
+Gabor =100
+Gabor =200
+Gabor =400
+Gabor =800
+Gabor =1600
+Gabor =3200
+Snow =0.03125
+Snow =0.0625
+Snow =0.125
+Snow =0.25
+Snow =0.5
+Snow =1
+Snow =2
+Snow =4
+Snow =8
+Snow =16
+87 25 1 0 0 0 0 5711 0 0 0 0 6129 5 0 0 0 0 20 1 0 0 0 0 0 7025 1 0 0 0 0 0 5020 3 0 0 0 0 0 0 0 0 7947 6 0 0 0 0 5415 1 0 0 0 0 0 0 0 12 3 1 0 0 0 0 0 0 0 6432 7 1 0 0 0 0 0 0
+86 847014 0 0 0 868148 2 0 0 806635 5 0 0 0 847113 0 0 0 0 86846610 0 0 0 0 766028 5 0 0 0 0 0 0 0 847536 3 0 0 0 7447 9 0 0 0 0 0 0 0 7428 4 1 0 0 0 0 0 0 806829 4 0 0 0 0 0 0
+85 858150 2 0 0 85837118 0 0 81725218 1 0 0 848148 1 0 0 0 85847734 1 0 0 0 79694616 2 0 0 0 0 0 0 847852 7 0 0 0 734710 0 0 0 0 0 0 0 815912 1 0 0 0 0 0 0 797344 9 1 0 0 0 0 0
+84 83827422 0 0 84837948 2 0 80756132 6 0 0 84826910 0 0 0 84837954 5 0 0 0 79735831 7 1 0 0 0 0 0 83796215 1 0 0 7043 9 1 0 0 0 0 0 0 827537 3 0 0 0 0 0 0 79745618 3 1 0 0 0 0
+80 79797659 6 0 79787350 7 0 72644927 6 1 0 79775912 0 0 0 79787043 6 0 0 0 7467543311 2 0 0 0 0 0 79766631 2 0 0 6333 6 1 1 0 0 0 1 0 79776417 1 0 0 0 0 0 74726231 9 2 0 0 0 0
+75 7474736734 1 73716330 3 0 584324 8 1 0 0 736737 3 0 0 0 73705926 3 0 0 0 6456422511 3 0 0 0 0 0 7371664211 1 0 5525 4 1 1 0 0 0 0 0 74736844 4 0 0 0 0 0 6866594017 6 1 0 0 0
+71 7170696240 8 696033 5 0 0 3721 8 2 0 0 0 6542 8 0 0 0 0 686134 7 1 0 0 0 5647362311 4 1 0 0 0 0 7068624415 2 0 5529 5 1 0 0 0 0 0 0 7069634916 2 2 1 0 0 6360543717 5 1 0 0 0
+87 8253 3 0 0 0 857834 1 0 0 806936 5 0 0 0 8151 2 0 0 0 0 858148 2 0 0 0 0 734815 2 0 0 0 0 0 0 0 837128 1 0 0 0 734610 0 0 0 0 0 0 0 6215 3 0 0 0 0 0 0 0 786020 3 0 0 0 0 0 0
+85 847422 0 0 0 858265 8 0 0 82765718 1 0 0 847522 0 0 0 0 85837317 0 0 0 0 786635 7 0 0 0 0 0 0 0 837643 3 0 0 0 744711 0 0 0 0 0 0 0 7739 6 1 0 0 0 0 0 0 796733 5 0 0 0 0 0 0
+84 848156 4 0 0 84837740 1 0 83807144 9 0 0 848160 3 0 0 0 85848049 2 0 0 0 82755924 3 0 0 0 0 0 0 837956 9 0 0 0 724511 1 0 0 0 0 0 0 816517 2 0 0 0 0 0 0 78724611 1 0 0 0 0 0
+82 82817428 0 0 8282806915 0 8280776532 4 0 82817634 0 0 0 8282817425 0 0 0 8180735624 4 0 0 0 0 0 81786623 1 0 0 6740 8 1 0 0 0 0 0 0 817542 5 0 0 0 0 0 0 76725722 3 1 0 0 0 0
+77 77767456 6 0 7777767350 2 777675715723 1 77767563 9 0 0 7776767457 7 0 0 777673685225 5 1 0 0 0 76746838 4 0 0 5930 6 1 1 1 0 1 0 0 76746116 1 0 0 0 0 0 7068583510 2 0 0 0 0
+68 6868676128 1 686868675920 69686866614413 6868676437 2 0 686868676233 1 0 6868686661493012 4 2 3 6866634711 1 0 4923 5 1 1 1 0 1 0 0 68676130 3 1 1 0 0 0 6058544017 5 2 1 0 0
+86 7124 1 0 0 0 826414 0 0 0 83775313 0 0 0 6718 0 0 0 0 0 847122 1 0 0 0 0 714411 1 0 0 0 0 0 0 0 826619 1 0 0 0 6833 3 0 0 0 0 0 0 0 41 9 2 0 0 0 0 0 0 0 735014 2 0 0 0 0 0 0
+86 7841 3 0 0 0 847432 1 0 0 84816832 3 0 0 7641 2 0 0 0 0 847948 3 0 0 0 0 786328 5 0 0 0 0 0 0 0 837128 1 0 0 0 6936 4 0 0 0 0 0 0 0 5617 3 0 0 0 0 0 0 0 755922 2 0 0 0 0 0 0
+85 816211 0 0 0 848055 6 0 0 8482775412 0 0 816414 0 0 0 0 84826820 0 0 0 0 81755118 3 0 0 0 0 0 0 827541 3 0 0 0 7039 6 0 0 0 0 0 0 0 7132 5 1 0 0 0 0 0 0 776430 4 0 0 0 0 0 0
+84 827128 1 0 0 83816720 0 0 8483817240 4 0 827545 3 0 0 0 84827648 4 0 0 0 8380724714 2 0 0 0 0 0 827752 6 0 0 0 6837 5 0 0 0 0 0 0 0 775012 1 0 0 0 0 0 0 766734 8 1 0 0 0 0 0
+81 797243 3 0 0 80786935 2 0 818079766426 1 79746017 0 0 0 8079766216 0 0 0 808078714512 1 0 0 0 0 79755712 0 0 0 6536 5 0 0 0 0 0 0 0 776123 3 0 0 0 0 0 0 73664412 1 0 0 0 0 0
+79 77725310 0 0 78777146 6 0 797878756945 7 77746640 3 0 0 7877756841 2 0 0 787877746436 7 1 0 0 0 77736221 1 0 0 6132 4 0 0 0 0 0 0 0 766535 6 0 0 0 0 0 0 70654920 4 1 0 0 0 0
+72 71695924 1 0 7271695518 0 72727170675524 7169655115 0 0 717170675313 0 0 71717069645224 6 1 0 0 70686133 3 0 0 5024 5 0 0 0 0 0 0 0 69624212 1 0 0 0 0 0 60564624 8 2 0 0 0 1
+87 7528 1 0 0 0 8358 7 0 0 0 755014 1 0 0 0 868354 2 0 0 0 86868255 3 0 0 0 83806736 7 0 0 0 0 0 0 836514 0 0 0 0 6728 2 0 0 0 0 0 0 0 34 6 1 0 0 0 0 0 0 0 724411 1 0 0 0 0 0 0
+87 8047 3 0 0 0 847119 0 0 0 776024 2 0 0 0 86847517 0 0 0 8786847418 0 0 0 8582765721 2 0 0 0 0 0 837020 1 0 0 0 6933 3 0 0 0 0 0 0 0 5111 2 0 0 0 0 0 0 0 755113 1 0 0 0 0 0 0
+86 836814 0 0 0 847943 2 0 0 806737 7 0 0 0 85858357 1 0 0 8686858151 1 0 0 858381724714 1 0 0 0 0 837328 1 0 0 0 6630 3 0 0 0 0 0 0 0 6927 4 1 0 0 0 0 0 0 775920 3 0 0 0 0 0 0
+84 837742 3 0 0 83816613 0 0 80735318 2 0 0 8484837714 0 0 848484827317 0 0 84838278684313 2 0 0 0 827540 3 0 0 0 6530 3 0 0 0 0 0 0 0 785213 1 0 0 0 0 0 0 766429 5 1 0 0 0 0 0
+81 80786617 1 0 80797441 3 0 78746235 7 0 0 8181807964 0 0 818181807757 2 0 8080807976695228 9 2 1 807652 7 0 0 0 6330 3 0 0 0 0 0 0 0 796935 6 1 0 0 0 0 0 74674611 2 0 0 0 0 0
+79 79776827 1 0 79787450 7 0 7775685021 3 0 807979777334 0 80797979766832 0 8079797978767368614848 78755812 0 0 0 6129 3 0 0 0 0 0 0 0 78714712 1 0 0 0 0 0 71674817 4 1 0 0 0 0
+78 77766319 1 0 78777347 5 0 7775684817 2 0 787877756235 1 7878787876674517 7878787777757369655547 77745711 0 0 0 6029 4 0 0 0 0 0 0 0 77704414 2 0 0 0 0 0 70654516 4 1 0 0 0 1
+87 6412 0 0 0 0 8044 2 0 0 0 724310 1 0 0 0 857115 0 0 0 0 86857423 0 0 0 0 83765417 1 0 0 0 0 0 0 825910 0 0 0 0 6424 2 0 0 0 0 0 0 0 22 4 1 0 0 0 0 0 0 0 7040 9 1 0 0 0 0 0 0
+87 7526 1 0 0 0 8359 8 0 0 0 755216 1 0 0 0 868249 1 0 0 0 86868256 3 0 0 0 84817041 8 0 0 0 0 0 0 826515 0 0 0 0 6727 2 0 0 0 0 0 0 0 33 6 1 0 0 0 0 0 0 0 744410 1 0 0 0 0 0 0
+86 8150 4 0 0 0 847424 1 0 0 796428 3 0 0 0 86857415 0 0 0 8686847624 0 0 0 8583796428 3 0 0 0 0 0 836919 1 0 0 0 6833 3 0 0 0 0 0 0 0 5011 2 0 0 0 0 0 0 0 755214 1 0 0 0 0 0 0
+85 837015 0 0 0 848050 3 0 0 81734610 0 0 0 86858256 1 0 0 8685858261 3 0 0 858483786024 2 0 0 0 0 837330 1 0 0 0 6935 4 0 0 0 0 0 0 0 6825 4 0 0 0 0 0 0 0 775920 3 0 0 0 0 0 0
+84 837844 3 0 0 83827018 0 0 81776225 2 0 0 8484837514 0 0 848484827629 0 0 84838381755722 3 0 0 0 827642 3 0 0 0 6835 4 0 0 0 0 0 0 0 774710 1 0 0 0 0 0 0 776732 5 1 0 0 0 0 0
+81 81796717 0 0 81807649 4 0 8077704511 1 0 8181817958 0 0 818181807965 4 0 818181807873603410 2 1 807654 9 0 0 0 6634 5 0 0 0 0 0 0 0 796831 4 0 0 0 0 0 0 75694513 2 0 0 0 0 0
+77 78767240 3 0 7877756316 0 7775715726 3 0 787777767119 0 78787777767239 0 7777777776757267553832 77756219 1 0 0 6129 4 0 0 0 0 0 0 0 76724811 1 0 0 0 0 0 71685523 6 1 0 0 0 1
+77 77767136 2 0 7777756215 0 7776715930 5 0 787777767140 0 78787877767247 3 7878777777757470635657 77756419 1 0 0 6029 4 0 0 0 0 0 0 0 76714713 1 0 0 0 0 0 69665325 7 1 0 0 0 1
+87 6615 0 0 0 0 8151 5 0 0 0 775517 1 0 0 0 836916 0 0 0 0 86857940 1 0 0 0 8583754812 0 0 0 0 0 0 815810 0 0 0 0 6424 1 0 0 0 0 0 0 0 24 4 1 0 0 0 0 0 0 0 7140 8 1 0 0 0 0 0 0
+86 7427 1 0 0 0 836311 0 0 0 796326 2 0 0 0 857838 1 0 0 0 86868261 6 0 0 0 8584806326 2 0 0 0 0 0 816313 0 0 0 0 6830 2 0 0 0 0 0 0 0 34 7 1 0 0 0 0 0 0 0 744310 1 0 0 0 0 0 0
+86 7947 3 0 0 0 847426 1 0 0 817138 5 0 0 0 858264 8 0 0 0 8685847527 0 0 0 858482754910 0 0 0 0 0 826718 0 0 0 0 6830 3 0 0 0 0 0 0 0 4811 2 0 0 0 0 0 0 0 765214 2 0 0 0 0 0 0
+86 836612 0 0 0 848051 3 0 0 82755313 1 0 0 85847736 0 0 0 8686858157 3 0 0 868584806634 4 0 0 0 0 837329 2 0 0 0 6934 4 0 0 0 0 0 0 0 6321 3 0 0 0 0 0 0 0 786119 2 0 0 0 0 0 0
+84 827534 1 0 0 84816713 0 0 82786327 2 0 0 84848166 6 0 0 858484827322 0 0 84848381755722 2 0 0 0 827539 3 0 0 0 6935 5 0 0 0 0 0 0 0 7439 7 1 0 0 0 0 0 0 786631 4 0 0 0 0 0 0
+83 827955 5 0 0 83817534 1 0 81786939 6 0 0 8383827632 0 0 838383827850 1 0 8383838279714918 3 0 0 817650 6 0 0 0 6634 5 0 0 0 0 0 0 0 795616 2 0 0 0 0 0 0 766838 7 1 0 0 0 0 0
+81 80786414 0 0 80807648 3 0 8077704812 1 0 8180807754 1 0 818180807964 6 0 808180807975674517 4 4 797555 9 0 0 0 6533 4 0 0 0 0 0 0 0 786726 3 0 0 0 0 0 0 74694712 2 0 0 0 0 0
+80 79787026 1 0 79797658 8 0 7876715318 1 0 8079797766 3 0 80797979787017 0 7979797978767362411917 79765812 0 0 0 6228 3 0 0 0 0 0 0 0 787139 6 0 0 0 0 0 0 73695017 3 1 0 0 0 0
+77 77777133 1 0 7877756011 0 7775705622 2 0 7878777768 6 0 78787877767022 0 7877777777757365513126 77746015 1 0 0 5927 3 0 0 0 0 0 0 0 777244 9 1 0 0 0 0 0 71675021 4 1 0 0 0 0
+76 75746937 2 0 7575735913 0 7472685422 2 0 7575757468 9 0 75757574746824 0 7575747574737267594642 74715716 1 0 0 5222 2 0 0 0 0 0 0 0 75705214 1 0 0 0 0 0 66634921 5 1 0 0 0 1
+72 73716529 2 0 7372695410 0 7270655019 2 0 7373727264 5 0 73737372716418 0 7373737272716964554137 72695413 1 0 0 4717 2 0 0 0 0 0 0 0 72674411 1 0 0 0 0 0 63594316 3 1 0 0 0 1
+87 6314 0 0 0 0 7944 4 0 0 0 724814 2 0 0 0 6414 0 0 0 0 0 825811 0 0 0 0 0 6233 9 1 0 0 0 0 0 0 0 857845 2 0 0 0 7035 4 0 0 0 0 0 0 0 3910 2 1 0 0 0 0 0 0 755220 3 0 0 0 0 0 0
+87 7325 1 0 0 0 825810 0 0 0 765825 4 0 0 0 7634 1 0 0 0 0 847125 1 0 0 0 0 674317 3 0 0 0 0 0 0 0 86836915 0 0 0 7242 8 0 0 0 0 0 0 0 5621 5 1 0 0 0 0 0 0 766130 8 1 0 0 0 0 0
+85 7740 3 0 0 0 826721 1 0 0 776335 9 1 0 0 8054 9 0 0 0 0 837641 4 0 0 0 0 674722 6 1 0 0 0 0 0 0 84837851 3 0 0 724711 0 0 0 0 0 0 0 714214 3 0 0 0 0 0 0 76684316 4 1 0 0 0 0
+84 7849 7 0 0 0 817130 2 0 0 75623711 1 0 0 795611 0 0 0 0 827645 8 0 0 0 0 685229 9 2 0 0 0 0 0 0 8483817332 1 0 735015 1 0 0 0 0 0 0 765522 5 1 0 0 0 0 0 76695126 9 2 1 1 0 0
+81 7447 8 0 0 0 786727 2 0 0 664925 7 1 0 0 7036 4 0 0 0 0 786831 4 0 0 0 0 614221 7 1 0 0 0 0 0 0 818079787117 0 684613 1 0 0 0 0 0 0 755932 9 2 1 1 1 0 0 7268553415 5 3 1 1 1
+78 6939 5 0 0 0 735415 1 0 0 472810 2 0 0 0 5313 1 0 0 0 0 704612 1 0 0 0 0 452711 3 0 0 0 0 0 0 0 787676757657 4 634213 1 0 0 0 0 0 0 71593512 3 1 1 1 0 0 6663543619 9 5 2 1 1
+74 5822 2 0 0 0 6332 5 0 0 0 3114 4 1 0 0 0 27 3 0 0 0 0 0 5522 2 0 0 0 0 0 3216 4 1 0 0 0 0 0 0 0 74737271705721 603812 1 0 0 0 0 0 0 68522910 3 1 1 1 0 0 636052382414 9 4 1 1
+87 40 2 0 0 0 0 6916 0 0 0 0 6226 4 0 0 0 0 23 1 0 0 0 0 0 7427 1 0 0 0 0 0 4918 2 0 0 0 0 0 0 0 0 8154 9 0 0 0 0 836933 3 0 0 0 0 0 0 19 3 1 0 0 0 0 0 0 0 774712 1 0 0 0 0 0 0
+88 40 2 0 0 0 0 6817 0 0 0 0 6024 3 0 0 0 0 17 1 0 0 0 0 0 7122 1 0 0 0 0 0 4515 2 0 0 0 0 0 0 0 0 825812 0 0 0 0 85785921 2 0 0 0 0 0 25 5 1 0 0 0 0 0 0 0 805719 2 0 0 0 0 0 0
+87 29 1 0 0 0 0 5912 0 0 0 0 5419 2 0 0 0 0  9 0 0 0 0 0 0 5711 0 0 0 0 0 0 30 6 0 0 0 0 0 0 0 0 0 826114 1 0 0 0 8682745116 2 1 1 1 1 31 6 1 0 0 0 0 0 0 0 816527 4 0 0 0 0 0 0
+86 23 1 0 0 0 0 50 9 0 0 0 0 4916 2 0 0 0 0  6 0 0 0 0 0 0 45 8 0 0 0 0 0 0 29 7 1 0 0 0 0 0 0 0 0 826316 1 0 0 0 868478674316 5 2 1 1 40 9 2 0 0 0 0 0 0 0 826839 8 1 0 0 0 0 0
+85 17 1 0 0 0 0 42 6 0 0 0 0 4616 2 0 0 0 0  4 0 0 0 0 0 0 35 5 0 0 0 0 0 0 27 7 1 0 0 0 0 0 0 0 0 816319 1 0 0 0 84837971563416 7 3 1 5216 3 1 0 0 0 0 0 0 80724411 2 0 0 0 0 0
+78  8 0 0 0 0 0 24 2 0 0 0 0 26 5 0 0 0 0 0  2 0 0 0 0 0 0 23 2 0 0 0 0 0 0 15 3 0 0 0 0 0 0 0 0 0 746019 1 0 0 0 797876726758462910 3 6234 9 2 0 0 0 0 0 0 75695019 4 1 0 0 0 0
+69  4 0 0 0 0 0 12 1 0 0 0 0 25 8 2 0 0 0 0  4 0 0 0 0 0 0 12 2 0 0 0 0 0 0  5 1 0 0 0 0 0 0 0 0 0 654911 0 0 0 0 70707068686865573917 6866634815 2 3 1 0 0 676560493012 2 0 0 0
+62  3 0 0 0 0 0  9 1 0 0 0 0 18 6 1 0 0 0 0  3 0 0 0 0 0 0  8 1 0 0 0 0 0 0  4 1 0 0 0 0 0 0 0 0 0 5638 6 0 0 0 0 64656565646464625333 6261595227 6342210 2 615956483619 6 1 0 0
+51  3 0 0 0 0 0  8 1 0 0 0 0 22 9 2 0 0 0 0  4 0 0 0 0 0 0  8 1 0 0 0 0 0 0  5 2 0 0 0 0 0 0 0 0 0 4726 3 0 0 0 0 56575757575755514123 5454524521 4271910 3 535146392814 3 1 0 0
+42  5 1 0 0 0 0 10 2 0 0 0 0 20 9 3 1 0 0 0  6 1 0 0 0 0 0 12 3 0 0 0 0 0 0  7 3 1 0 0 0 0 0 0 0 0 4126 5 0 0 0 0 51505150504948453928 4646453819 42618 8 2 474440342211 3 0 0 0
+86 55 9 0 0 0 0 7533 2 0 0 0 663911 1 0 0 0 35 2 0 0 0 0 0 6416 1 0 0 0 0 0 30 8 1 0 0 0 0 0 0 0 0 837334 2 0 0 0 744912 0 0 0 0 0 0 0 826622 4 0 0 0 0 0 0 807141 9 1 0 0 0 0 0
+85 37 3 0 0 0 0 6417 1 0 0 0 6029 6 1 0 0 0 16 1 0 0 0 0 0 42 5 0 0 0 0 0 0 15 3 0 0 0 0 0 0 0 0 0 837438 2 0 0 0 755217 1 0 0 0 0 0 0 84795614 1 0 0 0 0 0 80755418 3 1 0 0 0 0
+85 24 2 0 0 0 0 5110 0 0 0 0 5022 5 1 0 0 0  8 0 0 0 0 0 0 32 3 0 0 0 0 0 0 12 3 0 0 0 0 0 0 0 0 0 827337 3 0 0 0 724912 0 0 0 0 0 0 0 83807241 7 0 0 0 0 0 79745729 6 1 0 0 0 0
+84 21 2 0 0 0 0 48 9 0 0 0 0 4919 4 1 0 0 0  8 0 0 0 0 0 0 31 3 0 0 0 0 0 0 12 3 0 0 0 0 0 0 0 0 0 817440 3 0 0 0 7144 9 0 0 0 0 0 0 0 8280806423 2 1 1 0 0 7871573011 2 1 0 0 0
+83 23 2 0 0 0 0 50 9 0 0 0 0 4518 3 0 0 0 0  9 0 0 0 0 0 0 38 5 0 0 0 0 0 0 17 4 1 0 0 0 0 0 0 0 0 807239 4 0 0 0 7043 6 0 0 0 0 0 0 0 817773696112 9 2 0 0 7670522710 2 0 0 0 0
+83 33 3 0 0 0 0 5713 1 0 0 0 4517 3 0 0 0 0 14 1 0 0 0 0 0 5112 1 0 0 0 0 0 27 9 2 0 0 0 0 0 0 0 0 807238 4 0 0 0 6839 5 0 0 0 0 0 0 0 80767066625321 2 0 0 76705225 6 1 0 0 0 0
+82 34 4 0 0 0 0 5815 1 0 0 0 4115 2 0 0 0 0 16 1 0 0 0 0 0 5816 1 0 0 0 0 0 29 8 1 0 0 0 0 0 0 0 0 797142 6 0 0 0 6840 6 0 0 0 0 0 0 0 77736761574729 3 0 0 75695125 7 1 0 0 0 0
+81 37 4 0 0 0 0 5915 1 0 0 0 4015 2 0 0 0 0 17 1 0 0 0 0 0 5916 1 0 0 0 0 0 3210 2 0 0 0 0 0 0 0 0 787043 9 0 0 0 6943 9 0 0 0 0 0 0 0 78726457525046 9 0 0 75715525 7 2 0 0 0 0
+79 38 5 0 0 0 0 6016 1 0 0 0 4114 2 0 0 0 0 22 1 0 0 0 0 0 6321 1 0 0 0 0 0 3110 2 0 0 0 0 0 0 0 0 77694510 0 0 0 694713 1 0 0 0 0 0 0 7671625447496128 3 0 7471603210 3 0 0 0 0
+77 35 5 0 0 0 0 5615 1 0 0 0 3612 2 0 0 0 0 21 1 0 0 0 0 0 5920 1 0 0 0 0 0 3110 2 0 0 0 0 0 0 0 0 75684713 1 0 0 695021 4 1 0 0 0 0 0 746961534651664515 1 7473675023 8 2 0 0 0
+82 46 5 0 0 0 0 6824 1 0 0 0 5829 7 1 0 0 0 27 1 0 0 0 0 0 6827 1 0 0 0 0 0 4115 2 0 0 0 0 0 0 0 0 755213 1 0 0 0 745113 0 0 0 0 0 0 0 32 7 2 0 0 0 0 0 0 0 857633 4 0 0 0 0 0 0
+81 47 6 0 0 0 0 6726 1 0 0 0 5830 7 0 0 0 0 26 1 0 0 0 0 0 6524 1 0 0 0 0 0 4618 3 0 0 0 0 0 0 0 0 745516 1 0 0 0 765922 2 0 0 0 0 0 0 5114 3 1 0 0 0 0 0 0 86836316 1 0 0 0 0 0
+79 43 7 0 0 0 0 6223 2 0 0 0 5326 6 0 0 0 0 20 1 0 0 0 0 0 5416 1 0 0 0 0 0 3311 1 0 0 0 0 0 0 0 0 735723 2 0 0 0 756028 4 0 0 0 0 0 0 6530 6 1 0 0 0 0 0 0 8584795110 1 0 0 0 0
+78 31 4 0 0 0 0 5114 1 0 0 0 4418 4 1 0 0 0 14 1 0 0 0 0 0 39 8 1 0 0 0 0 0 22 6 1 0 0 0 0 0 0 0 0 746128 3 0 0 0 75633610 1 0 0 0 0 0 735317 3 0 0 0 0 0 0 8584817440 9 1 0 0 0
+76 27 4 0 0 0 0 4311 1 0 0 0 3615 4 1 0 0 0 13 1 0 0 0 0 0 36 8 1 0 0 0 0 0 19 6 1 0 0 0 0 0 0 0 0 726332 4 0 0 0 74644014 2 0 0 0 0 0 746535 8 2 0 0 0 0 0 82828178693913 2 0 0
+74 22 3 0 0 0 0 34 7 1 0 0 0 26 9 2 0 0 0 0  7 0 0 0 0 0 0 25 5 0 0 0 0 0 0 19 6 1 0 0 0 0 0 0 0 0 695831 4 0 0 0 726035 8 1 0 0 0 0 0 695829 6 1 0 0 0 0 0 80807769492610 2 0 0
+71 25 4 0 0 0 0 28 6 0 0 0 0 12 3 1 0 0 0 0  9 1 0 0 0 0 0 24 4 0 0 0 0 0 0 16 5 1 0 0 0 0 0 0 0 0 686038 9 1 0 0 70603612 2 0 0 0 0 0 70675324 5 1 1 1 0 0 7978767465514020 4 0
+67 24 5 1 0 0 0 25 6 1 0 0 0 11 4 1 0 0 0 0  7 1 0 0 0 0 0 20 4 1 0 0 0 0 0 15 6 1 0 0 0 0 0 0 0 0 63594214 1 0 0 66553413 4 1 0 0 0 0 64625329 9 2 2 2 1 0 757574726761483416 3
+66 3410 2 0 0 0 4114 2 0 0 0 2511 3 1 0 0 0 15 3 0 0 0 0 0 29 8 2 0 0 0 0 0 20 8 3 1 0 0 0 0 0 0 0 64625327 3 0 0 65563717 7 2 1 0 1 0 65656355351413 9 6 2 727271717069666041 8
+61 3413 3 0 0 0 4219 4 1 0 0 3016 6 2 0 0 0 27 8 1 0 0 0 0 4017 4 1 0 0 0 0 2211 4 1 0 0 0 0 0 0 0 60585231 6 1 0 61533519 7 3 1 1 1 1 6161595442211914 8 3 656564646362595436 9
+0.00.20.40.60.81.0Adversarial accuracy
+Figure 6: Accuracy of adversarial attack (column) against adversarially trained model (row) on ImageNet-100.
+15
+Algorithm 1 Pseudocode for the Frank-Wolfe algorithm for the L1attack.
+1:Input: functionf, initial input x2[0;1]d,L1radius, number of steps T.
+2:Output: approximate maximizer xoffover the truncated L1ballB1(;x)\[0;1]dcentered at
+x.
+3:
+4:x(0) RandomInit( x){Random initialization}
+5:fort= 1;:::;T do
+6:g rf(x(t 1)){Obtain gradient}
+7: fork= 1;:::;d do
+8:sk index of the coordinate of gby withkthlargest norm
+9: end for
+10:Sk fs1;:::;s kg.
+11:
+12: {Compute move to boundary of [0;1]for each coordinate.}
+13: fori= 1;:::;d do
+14: ifgi>0then
+15:bi 1 xi
+16: else
+17:bi  xi
+18: end if
+19: end for
+20:Mk P
+i2Skjbij{ComputeL1-perturbation of moving klargest coordinates.}
+21:k maxfkjMkg{Choose largest ksatisfyingL1constraint.}
+22:
+23: {Compute ^xmaximizing g>xover theL1ball.}
+24: fori= 1;:::;d do
+25: ifi2Skthen
+26: ^xi xi+bi
+27: else ifi=sk+1then
+28: ^xi xi+ ( Mk) sign(gi)
+29: else
+30: ^xi xi
+31: end if
+32: end for
+33:x(t) (1 1
+t)x(t 1)+1
+t^x{Average ^xwith previous iterates}
+34:end for
+35:x x(T)
+16
+L∞L2L1
+L∞-JPEG
+L2-JPEG ElasticFog
+Gabor SnowNormal Training
+L∞ε= 1
+L∞ε= 2
+L∞ε= 4
+L∞ε= 8
+L∞ε= 16
+L∞ε= 32
+L∞-JPEGε= 0.0625
+L∞-JPEGε= 0.125
+L∞-JPEGε= 0.25
+L∞-JPEGε= 0.5
+L∞-JPEGε= 1
+L∞-JPEGε= 2
+Fogε= 128
+Fogε= 256
+Fogε= 512
+Fogε= 2048
+Fogε= 4096
+Fogε= 81927 17 22 0 0 31 16 5 10
+110 110 110 110 110 110 110 110 110
+46 54 37 24 21 40 29 29 25
+60 64 42 36 30 42 29 41 31
+72 74 48 45 37 44 27 53 37
+83 72 42 42 32 47 23 60 41
+89 60 27 30 24 49 19 58 41
+88 42 15 14 11 49 20 55 37
+110 110 110 110 110 110 110 110 110
+36 44 34 49 48 38 23 17 16
+46 52 38 63 59 39 22 27 20
+56 61 43 73 69 40 22 39 24
+67 69 48 85 80 41 21 50 30
+69 72 56 96 91 41 21 53 32
+65 70 54 92 98 40 19 52 31
+110 110 110 110 110 110 110 110 110
+12 21 22 0 0 34 41 6 15
+11 22 21 0 0 35 50 8 19
+8 18 18 0 0 36 58 10 23
+5 12 15 0 0 36 78 20 31
+2 7 8 0 0 34 90 29 34
+1 3 8 0 0 28 91 54 43
+L∞L2L1
+L∞-JPEG
+L2-JPEG ElasticFog
+Gabor SnowNormal Training
+L2ε= 150
+L2ε= 300
+L2ε= 600
+L2ε= 1200
+L2ε= 2400
+L2ε= 4800
+L2-JPEGε= 8
+L2-JPEGε= 16
+L2-JPEGε= 32
+L2-JPEGε= 64
+L2-JPEGε= 128
+L2-JPEGε= 256
+Gaborε= 6.25
+Gaborε= 12.5
+Gaborε= 25
+Gaborε= 400
+Gaborε= 800
+Gaborε= 16007 17 22 0 0 31 16 5 10
+110 110 110 110 110 110 110 110 110
+38 49 38 15 13 39 29 22 20
+50 60 44 27 24 40 29 33 26
+62 72 53 40 36 42 28 44 31
+73 82 65 54 49 46 26 54 37
+80 88 75 63 58 48 22 57 40
+80 88 79 67 63 48 18 53 38
+110 110 110 110 110 110 110 110 110
+37 46 36 49 50 38 23 17 17
+47 55 41 63 62 39 24 26 20
+57 63 46 72 74 40 24 36 25
+67 73 53 84 84 41 23 48 31
+74 77 59 90 93 43 21 53 36
+72 76 61 96 96 43 21 53 36
+110 110 110 110 110 110 110 110 110
+17 28 26 1 0 39 30 46 30
+11 20 22 0 0 40 32 59 36
+7 15 18 0 0 39 29 64 39
+10 18 14 0 0 39 25 68 36
+11 19 14 0 0 39 27 73 37
+12 19 14 0 0 39 29 82 40
+L∞L2L1
+L∞-JPEG
+L2-JPEG ElasticFog
+Gabor SnowNormal Training
+L1ε= 9562
+L1ε= 19125
+L1ε= 76500
+L1ε= 153000
+L1ε= 306000
+L1ε= 612000
+Elasticε= 0.25
+Elasticε= 0.5
+Elasticε= 2
+Elasticε= 4
+Elasticε= 8
+Elasticε= 16
+Snowε= 0.0625
+Snowε= 0.125
+Snowε= 0.25
+Snowε= 2
+Snowε= 4
+Snowε= 87 17 22 0 0 31 16 5 10
+110 110 110 110 110 110 110 110 110
+26 40 43 5 6 37 22 14 16
+33 47 49 12 14 39 23 21 20
+50 63 70 34 35 41 24 38 27
+54 66 81 42 42 41 24 44 30
+59 70 87 51 50 43 21 48 33
+62 71 89 56 55 43 18 47 31
+110 110 110 110 110 110 110 110 110
+21 32 30 4 3 41 24 14 18
+27 38 34 10 7 46 27 22 24
+37 46 37 19 15 68 30 42 36
+36 44 30 11 9 81 29 46 40
+31 36 19 4 3 91 26 45 39
+23 25 11 1 1 91 25 41 40
+110 110 110 110 110 110 110 110 110
+15 24 22 0 0 32 35 18 39
+14 22 20 0 0 33 36 28 52
+10 16 16 0 0 34 39 39 59
+8 9 4 0 0 34 38 52 71
+8 8 4 0 0 34 36 50 78
+13 15 9 1 0 39 37 60 93Figure 7: UAR scores for adv. trained defenses (rows) against distortion types (columns) for
+ImageNet-100.
+17
+No attackL =1
+L =2
+L =4
+L =8
+L =16
+L =32
+L2 =10
+L2 =20
+L2 =40
+L2 =80
+L2 =160
+L2 =320
+L2 =640
+L2 =1280
+L2 =2560
+L2 =5120
+L1 =195
+L1 =390
+L1 =780
+L1 =1560
+L1 =3120
+L1 =6240
+L1 =12480
+L1 =24960
+L1 =49920
+L-JPEG =0.03125
+L-JPEG =0.0625
+L-JPEG =0.125
+L-JPEG =0.25
+L-JPEG =0.5
+L-JPEG =1
+L2-JPEG =0.0625
+L2-JPEG =0.125
+L2-JPEG =0.25
+L2-JPEG =0.5
+L2-JPEG =1
+L2-JPEG =2
+L2-JPEG =4
+L2-JPEG =8
+L1-JPEG =1
+L1-JPEG =2
+L1-JPEG =4
+L1-JPEG =8
+L1-JPEG =16
+L1-JPEG =32
+L1-JPEG =64
+L1-JPEG =128
+L1-JPEG =256
+L1-JPEG =512
+L1-JPEG =1024
+Elastic =0.125
+Elastic =0.25
+Elastic =0.5
+Elastic =1
+Elastic =2
+Elastic =4
+Elastic =8
+Elastic =16
+Normal training
+L =1
+L =2
+L =4
+L =8
+L =16
+L =32
+L2 =10
+L2 =20
+L2 =40
+L2 =80
+L2 =160
+L2 =320
+L2 =640
+L2 =1280
+L2 =2560
+L2 =5120
+L1 =195
+L1 =390
+L1 =780
+L1 =1560
+L1 =3120
+L1 =6240
+L1 =12480
+L1 =24960
+L1 =49920
+L-JPEG =0.03125
+L-JPEG =0.0625
+L-JPEG =0.125
+L-JPEG =0.25
+L-JPEG =0.5
+L-JPEG =1
+L2-JPEG =0.0625
+L2-JPEG =0.125
+L2-JPEG =0.25
+L2-JPEG =0.5
+L2-JPEG =1
+L2-JPEG =2
+L2-JPEG =4
+L2-JPEG =8
+L1-JPEG =1
+L1-JPEG =2
+L1-JPEG =4
+L1-JPEG =8
+L1-JPEG =16
+L1-JPEG =32
+L1-JPEG =64
+L1-JPEG =128
+L1-JPEG =256
+L1-JPEG =512
+L1-JPEG =1024
+Elastic =0.125
+Elastic =0.25
+Elastic =0.5
+Elastic =1
+Elastic =2
+Elastic =4
+Elastic =8
+Elastic =16
+93 59 9 0 0 0 0 918349 5 1 3 4 3 3 1 857139 9 0 0 0 0 0 21 0 0 0 0 0 92918350 5 0 2 2 89826124 2 0 0 0 0 0 0  9 0 0 0 0 0 0 0
+93 897937 1 0 0 9292897425 0 2 2 2 1 90867344 9 0 0 0 0 8350 3 0 0 0 929291887222 0 0 9190846628 3 0 0 0 0 0 6711 0 0 0 0 0 0
+93 91866412 0 0 9292908350 4 0 2 2 1 9087785417 1 0 0 0 876914 0 0 0 929291908141 1 0 9291867339 7 0 0 0 0 0 7826 1 0 0 0 0 1
+91 90887840 1 0 919190856717 0 0 1 0 9088806228 3 0 0 0 887940 1 0 0 919090898459 8 0 908986775216 1 0 0 0 0 8350 3 0 0 0 0 0
+89 8887826313 0 888887857433 0 0 0 0 8786806535 5 0 0 0 868053 4 0 0 88888887836616 0 888785775724 3 0 0 0 0 836612 0 0 0 0 0
+83 8382807139 2 838382817549 4 0 0 0 838178694816 1 0 0 81786420 0 0 83838382807133 1 83828176653911 1 0 0 0 807234 3 0 0 0 1
+84 838277664723 84848280694310 0 0 0 817873634827 8 1 0 82776229 6 1 84848483796636 8 8483817666493218 9 4 1 806622 2 0 0 0 1
+92 8148 4 0 0 0 91898042 3 3 5 5 3 1 89826327 2 0 0 0 0 5910 0 0 0 0 9291897937 1 2 3 90877442 8 0 0 0 0 0 0 38 1 0 0 0 0 0 0
+94 886713 0 0 0 93928762 8 0 3 3 2 1 91857035 4 0 0 0 0 7422 0 0 0 0 9393918655 4 0 1 9289805312 0 0 0 0 0 0 51 3 0 0 0 0 0 0
+93 908142 1 0 0 9392907832 1 3 3 2 1 9288795315 0 0 0 0 8555 4 0 0 0 939292897626 0 1 9290856930 3 0 0 0 0 0 6913 0 0 0 0 0 0
+92 90866613 0 0 9291908561 9 0 3 2 1 9189846833 4 0 0 0 887730 0 0 0 929291908558 6 0 919087785114 1 0 0 0 0 7932 1 0 0 0 0 0
+90 89877738 1 0 909089867533 0 0 1 0 898886775216 1 0 0 888460 7 0 0 90909089877525 0 908987826431 5 0 0 0 0 8255 5 0 0 0 0 0
+87 8685806011 0 878686858057 8 0 0 0 868684806736 5 0 0 85847637 1 0 86868686858156 6 86868583765824 3 0 0 0 826618 1 0 0 0 0
+80 7979776834 1 80808079776732 0 0 0 80797977735724 1 0 7979756214 0 7979807979776930 7979797876695123 4 0 0 777038 6 1 0 0 1
+73 737371664914 7373737371665015 0 0 7373727169624721 1 737270644714 7373737372726754 7373737271686150372516 72675123 6 2 2 3
+69 696867634933 696868686762503217 4 686868676558463424 686866614834 6969686868676452 6868686867645849403532 686452342111 6 7
+77 7674685530 7 77767574675424 3 0 0 7676747164503116 5 7674695216 1 7777767675726126 767676747164472711 4 2 736433 4 1 0 2 4
+93 8455 6 0 0 0 92908452 5 1 4 4 3 1 91887544 8 0 0 0 0 6817 0 0 0 0 9392918450 4 0 2 9189815515 1 0 0 0 0 0 41 2 0 0 0 0 0 0
+94 866213 0 0 0 9392856010 0 3 3 3 1 9290836328 3 0 0 0 7429 1 0 0 0 939391866211 0 1 9291877338 7 0 0 0 0 0 47 3 0 0 0 0 0 0
+93 7331 2 0 0 0 92877025 1 1 2 3 2 1 9290836631 3 0 0 0 5510 0 0 0 0 9392897635 2 0 1 9290846729 3 0 0 0 0 0 34 1 0 0 0 0 0 0
+94 5614 1 0 0 0 918248 8 0 0 1 2 2 1 9289836837 8 0 0 0 40 4 0 0 0 0 9291866419 1 0 1 918983694311 0 0 0 0 0 25 0 0 0 0 0 0 0
+94 4915 1 0 0 0 887440 8 0 0 1 2 2 1 908781704514 0 0 0 38 5 0 0 0 0 9291856120 1 0 0 9187775828 6 0 0 0 0 0 26 1 0 0 0 0 0 0
+93 5413 1 0 0 0 897843 7 0 0 0 1 2 1 9086796235 9 1 0 0 39 6 0 0 0 0 9290846119 1 0 0 908779633814 2 0 0 0 0 35 1 0 0 0 0 0 0
+92 6620 1 0 0 0 90825512 0 0 0 0 1 1 908782704515 1 0 0 44 9 0 0 0 0 9190846222 2 0 0 898677573010 2 0 0 0 0 46 3 0 0 0 0 0 0
+89 774812 1 0 0 88847139 8 0 0 0 1 0 888683745527 4 0 0 6734 7 1 0 0 898885785317 2 0 88868271522810 2 0 0 0 6319 1 0 0 0 0 0
+46 4647443720 2 45454646423416 2 0 0 4646464747474226 4 4849453925 3 4748484949484535 50525457575654463014 6 403423 8 1 0 0 1
+92 887531 1 0 0 9190866414 0 3 3 2 1 88816227 3 0 0 0 0 908350 2 0 0 91919190877017 0 919088826329 5 0 0 0 0 57 5 0 0 0 0 0 1
+91 887946 3 0 0 9089877430 1 1 2 2 1 88836838 7 0 0 0 0 90877628 0 0 90909090898456 5 90908987806130 5 0 0 0 6611 0 0 0 0 0 0
+89 87815910 0 0 8888867844 4 0 2 1 1 8783734813 1 0 0 0 88878363 5 0 8989898888867737 8988888785786332 5 0 0 7121 0 0 0 0 0 0
+86 84806522 1 0 858583785612 0 1 1 0 8481745623 2 0 0 0 8585837530 0 8686868585848063 868585858481735424 4 0 7233 1 0 0 0 0 0
+83 81797039 4 0 828281786427 1 0 0 0 8280756337 7 0 0 0 8282827961 3 8383838282828074 8383828282807769522811 7347 5 0 0 0 0 0
+80 79776944 6 0 797978756530 2 0 0 0 7978746238 9 0 0 0 797978777035 8080807979797773 8080807979787674696253 7251 8 0 0 0 0 0
+94 7423 0 0 0 0 92876311 0 2 2 2 2 1 867035 5 0 0 0 0 0 50 4 0 0 0 0 9393907525 0 1 1 91867136 4 0 0 0 0 0 0 14 0 0 0 0 0 0 1
+93 7730 0 0 0 0 92887018 0 2 3 3 2 0 867240 7 0 0 0 0 0 6915 0 0 0 0 9393918448 2 0 2 9188785111 0 0 0 0 0 0 21 0 0 0 0 0 0 1
+93 8658 7 0 0 0 93918142 2 1 2 2 2 1 88785215 0 0 0 0 0 8348 2 0 0 0 939392897422 0 1 9290856728 3 0 0 0 0 0 37 1 0 0 0 0 0 0
+93 887120 0 0 0 92918661 9 0 2 2 2 1 89826325 2 0 0 0 0 897627 0 0 0 939392918760 6 0 929189826022 2 0 0 0 0 53 2 0 0 0 0 0 1
+91 866921 0 0 0 9189856313 0 2 2 2 1 88826631 3 0 0 0 0 908562 7 0 0 92919191888039 1 91919087785417 1 0 0 0 58 5 0 0 0 0 0 0
+90 878051 5 0 0 8988867638 2 1 2 2 1 8784734611 0 0 0 0 89877944 1 0 9089898988857220 9089898885775519 1 0 0 6714 0 0 0 0 0 0
+88 86816115 0 0 8887857952 7 0 1 2 0 8684775622 2 0 0 0 8787847015 0 8888888887868156 888888878682734915 1 0 7126 0 0 0 0 0 0
+85 83806830 2 0 858483786219 0 0 1 0 8482776334 5 0 0 0 8584837848 0 8585858584848172 85858584838279694716 3 7340 2 0 0 0 0 0
+93 7937 1 0 0 0 92897426 1 1 3 3 2 1 87775013 0 0 0 0 0 7121 0 0 0 0 9393918658 6 0 1 9290856626 2 0 0 0 0 0 24 0 0 0 0 0 0 0
+93 856010 0 0 0 92908350 5 1 4 4 3 1 89826326 2 0 0 0 0 8352 5 0 0 0 939291897935 1 2 929189815717 1 0 0 0 0 43 2 0 0 0 0 0 0
+91 7844 4 0 0 0 90877740 2 0 2 2 2 1 87806021 1 0 0 0 0 887529 0 0 0 92929291866714 0 929190877645 9 0 0 0 0 43 1 0 0 0 0 0 0
+91 877534 1 0 0 9089867023 0 1 2 1 1 88857242 8 0 0 0 0 898359 9 0 0 91919090888047 2 91909088836937 5 0 0 0 60 8 0 0 0 0 0 0
+89 877947 4 0 0 8988867637 1 1 3 2 1 8885765114 0 0 0 0 88867534 0 0 8989898988846921 8989898886796022 1 0 0 6613 0 0 0 0 0 0
+88 857954 8 0 0 8787857746 4 0 2 1 1 8684775620 1 0 0 0 87858055 5 0 8888888787857743 888787878582714712 0 0 6818 0 0 0 0 0 0
+88 86816014 0 0 8787857953 7 0 2 2 1 8684786025 2 0 0 0 8786836716 0 8888888787858058 888887878683765927 3 0 7125 0 0 0 0 0 0
+86 84816420 0 0 868584795812 0 0 1 0 8583786330 3 0 0 0 8685827232 0 8686868685858166 86868685848379694615 2 7231 1 0 0 0 0 0
+85 84816727 1 0 858483796218 0 0 1 0 8483786534 5 0 0 0 8584827545 1 8585858585848170 8585858584838073593613 7238 2 0 0 0 0 0
+84 83807138 2 0 848382796728 0 0 0 0 8382786843 9 0 0 0 8483827756 4 8484848484838174 8484848483828076664926 7548 4 0 0 0 0 0
+82 81797140 3 0 828281786731 1 0 0 0 818077674411 0 0 0 8282817659 9 8282828282817973 8282828282817975695638 7450 6 0 0 0 0 0
+93 856013 0 0 0 92908250 8 0 2 2 2 1 89826432 6 0 0 0 0 6519 1 0 0 0 9291876924 2 0 0 88795723 3 0 0 0 0 0 0 8660 5 0 0 0 0 0
+91 846217 1 0 0 9088815412 0 0 0 0 0 8782673810 1 0 0 0 7029 2 0 0 0 9089867132 3 0 0 86795826 4 0 0 0 0 0 0 877833 0 0 0 0 0
+87 816525 2 0 0 8785795718 1 0 0 0 0 8479664215 2 0 0 0 7343 8 0 0 0 8786847445 9 0 0 8477613510 1 0 0 0 0 0 858162 8 0 0 0 0
+82 786736 6 0 0 8280765923 3 0 0 0 0 7770563615 3 0 0 0 735219 3 0 0 818180745420 2 0 7974644520 6 1 0 0 0 0 81797240 7 1 0 0
+81 75654215 1 0 8078704817 2 0 0 0 0 7059453118 9 3 1 0 684720 4 0 0 787877705020 3 0 777364472610 3 1 0 0 0 79767158371911 7
+76 71644519 2 0 7573664718 3 0 0 0 0 6354392515 8 3 0 0 644619 4 1 0 747473664921 4 0 726961462711 4 1 0 0 0 7472685845332310
+68 65594114 1 0 6866594217 3 0 0 0 0 5445332010 3 1 0 0 584116 3 0 0 686765594319 4 0 656254402411 4 1 0 0 0 6867635342342815
+61 58533813 1 0 6059533915 2 0 0 0 0 50413119 9 3 0 0 0 533714 2 0 0 605958533917 3 0 5855493721 8 2 1 0 0 0 6160584939292318
+0.00.20.40.60.81.0Adversarial accuracy
+Figure 8: Accuracy of adversarial attack (column) against adversarially trained model (row) on CIFAR-10.
+18
+L∞L2L1
+L∞-JPEG
+L1-JPEGElasticNormal Training
+L∞ε= 1
+L∞ε= 2
+L∞ε= 4
+L∞ε= 8
+L∞ε= 16
+L∞ε= 32
+L∞-JPEGε= 0.03125
+L∞-JPEGε= 0.0625
+L∞-JPEGε= 0.125
+L∞-JPEGε= 0.25
+L∞-JPEGε= 0.5
+L∞-JPEGε= 11716485253
+110110110110110110
+514969313721
+635973383928
+746776474036
+837277503943
+897578554051
+947276584845
+110110110110110110
+484361514217
+545066634921
+595569745825
+635971816429
+686473887934
+686471949935
+L∞L2L1
+L∞-JPEG
+L1-JPEGElasticNormal Training
+L2ε= 40
+L2ε= 80
+L2ε= 160
+L2ε= 320
+L2ε= 640
+L2ε= 2560
+L1-JPEGε= 2
+L1-JPEGε= 8
+L1-JPEGε= 64
+L1-JPEGε= 256
+L1-JPEGε= 512
+L1-JPEGε= 10241716485253
+110110110110110110
+535374323822
+646380444030
+737384544138
+808188644645
+848688705152
+878586787166
+110110110110110110
+393762324112
+494768545118
+605873766626
+656275848530
+686676879234
+686675889635
+L∞L2L1
+L∞-JPEG
+L1-JPEGElasticNormal Training
+L1ε= 195
+L1ε= 390
+L1ε= 780
+L1ε= 1560
+L1ε= 6240
+L1ε= 49920
+Elasticε= 0.125
+Elasticε= 0.25
+Elasticε= 0.5
+Elasticε= 1
+Elasticε= 2
+Elasticε= 81716485253
+110110110110110110
+363870193412
+404179243913
+26267915379
+18158010377
+171377103610
+494761475129
+110110110110110110
+403763192441
+413865232553
+434065282764
+474157332975
+493551322989
+453137272586Figure 9: UAR scores on CIFAR-10. Displayed UAR scores are multiplied by 100 for clarity.
+No attackL∞ε= 1
+L∞ε= 2
+L∞ε= 4
+L∞ε= 8
+L∞ε= 16
+L∞ε= 32
+L2ε= 150
+L2ε= 300
+L2ε= 600
+L2ε= 1200
+L2ε= 2400
+L2ε= 4800
+L1ε= 9562.44
+L1ε= 19125
+L1ε= 76500
+L1ε= 153000
+L1ε= 306000
+L1ε= 612000
+L∞-JPEGε= 0.03125
+L∞-JPEGε= 0.125
+L∞-JPEGε= 0.25
+L∞-JPEGε= 0.5
+L∞-JPEGε= 1
+L2-JPEGε= 2
+L2-JPEGε= 16
+L2-JPEGε= 32
+L2-JPEGε= 64
+L2-JPEGε= 128
+L2-JPEGε= 256
+Elasticε= 0.25
+Elasticε= 1
+Elasticε= 2
+Elasticε= 4
+Elasticε= 8
+Elasticε= 16
+Attack (evaluation)L∞ε= 1
+L∞ε= 2
+L∞ε= 4
+L∞ε= 8
+L∞ε= 16
+L∞ε= 32
+L2ε= 150
+L2ε= 300
+L2ε= 600
+L2ε= 1200
+L2ε= 2400
+L2ε= 4800
+L1ε= 9562.44
+L1ε= 19125
+L1ε= 38250.1
+L1ε= 76500
+L1ε= 153000
+L1ε= 306000
+L1ε= 612000Attack (adversarial training)87 847013000 858147200 80666000 8413000 86100000 85383000
+85 858150200 8583711800 817218100 8450100 85331000 84527000
+84 8382742300 8483784720 807429500 8367700 84493000 836216100
+80 8079775960 8078734650 726223600 7954800 79415000 796630300
+74 74747367341 7472643530 614810200 7341400 73294000 7467431010
+71 71706963408 696235600 40222000 659000 6981000 7064461510
+87 82543000 857933000 81685000 822000 8520000 84312000
+86 847421000 858265800 827619100 8420000 85140000 83444000
+85 848056300 8483784110 837944800 8459300 84512000 835710000
+82 8280732800 82817968150 8180653240 82753300 827324000 816521100
+77 7776745660 77777673482 77767156221 77756290 777557600 776837300
+69 69686761271 696969676020 696966614514 696863382 6968633420 6963481210
+87 70220000 826313000 847713100 660000 8410000 82180000
+86 77433000 847433100 848133300 762000 8430000 83291000
+85 806010000 847954500 8483531200 8113000 84170000 83402000
+84 817029100 8380662100 8383714150 8142300 83463000 82526000
+82 807547400 8179724020 81817663241 80632000 816420000 805913000
+78 7772511000 7876704560 78787567404 77653520 786735200 776222100
+74 7368521500 7372674690 737371664712 72624490 736345800 725926200
+0.00.20.40.60.81.0Adversarial accuracy
+Figure 10: Replica of the ﬁrst three block rows of Figure 6 with different random seeds. Deviations
+in results are minor.
+19
+No attackL =1
+L =2
+L =4
+L =8
+L =16
+L =32
+L2 =150
+L2 =300
+L2 =600
+L2 =1200
+L2 =2400
+L2 =4800
+L1 =9562.44
+L1 =19125
+L1 =38250.1
+L1 =76500
+L1 =153000
+L1 =306000
+L1 =612000
+L-JPEG =0.03125
+L-JPEG =0.0625
+L-JPEG =0.125
+L-JPEG =0.25
+L-JPEG =0.5
+L-JPEG =1
+L-JPEG =2
+L2-JPEG =2
+L2-JPEG =4
+L2-JPEG =8
+L2-JPEG =16
+L2-JPEG =32
+L2-JPEG =64
+L2-JPEG =128
+L2-JPEG =256
+L1-JPEG =128
+L1-JPEG =256
+L1-JPEG =512
+L1-JPEG =1024
+L1-JPEG =2048
+L1-JPEG =4096
+L1-JPEG =8192
+L1-JPEG =16384
+L1-JPEG =32768
+L1-JPEG =65536
+L1-JPEG =131072
+Elastic =0.25
+Elastic =0.5
+Elastic =1
+Elastic =2
+Elastic =4
+Elastic =8
+Elastic =16
+Fog =128
+Fog =256
+Fog =512
+Fog =1024
+Fog =2048
+Fog =4096
+Fog =8192
+Fog =16384
+Fog =32768
+Fog =65536
+Gabor =6.25
+Gabor =12.5
+Gabor =25
+Gabor =50
+Gabor =100
+Gabor =200
+Gabor =400
+Gabor =800
+Gabor =1600
+Gabor =3200
+Snow =0.03125
+Snow =0.0625
+Snow =0.125
+Snow =0.25
+Snow =0.5
+Snow =1
+Snow =2
+Snow =4
+Snow =8
+Snow =16
+Normal training
+L =1
+L =2
+L =4
+L =8
+L =16
+L =32
+L2 =150
+L2 =300
+L2 =600
+L2 =1200
+L2 =2400
+L2 =4800
+L1 =9562.44
+L1 =19125
+L1 =38250.1
+L1 =76500
+L1 =153000
+L1 =306000
+L1 =612000
+L-JPEG =0.03125
+L-JPEG =0.0625
+L-JPEG =0.125
+L-JPEG =0.25
+L-JPEG =0.5
+L-JPEG =1
+L-JPEG =2
+L2-JPEG =2
+L2-JPEG =4
+L2-JPEG =8
+L2-JPEG =16
+L2-JPEG =32
+L2-JPEG =64
+L2-JPEG =128
+L2-JPEG =256
+L1-JPEG =128
+L1-JPEG =256
+L1-JPEG =512
+L1-JPEG =1024
+L1-JPEG =2048
+L1-JPEG =4096
+L1-JPEG =8192
+L1-JPEG =16384
+L1-JPEG =32768
+L1-JPEG =65536
+L1-JPEG =131072
+Elastic =0.25
+Elastic =0.5
+Elastic =1
+Elastic =2
+Elastic =4
+Elastic =8
+Elastic =16
+Fog =128
+Fog =256
+Fog =512
+Fog =1024
+Fog =2048
+Fog =4096
+Fog =8192
+Fog =16384
+Fog =32768
+Fog =65536
+Gabor =6.25
+Gabor =12.5
+Gabor =25
+Gabor =50
+Gabor =100
+Gabor =200
+Gabor =400
+Gabor =800
+Gabor =1600
+Gabor =3200
+Snow =0.03125
+Snow =0.0625
+Snow =0.125
+Snow =0.25
+Snow =0.5
+Snow =1
+Snow =2
+Snow =4
+Snow =8
+Snow =16
+87 28 2 0 0 0 0 5813 0 0 0 0 704413 2 0 0 0 22 1 0 0 0 0 0 7228 2 0 0 0 0 0 5932 9 1 0 0 0 0 0 0 0 8050 9 0 0 0 0 7037 6 0 0 0 0 0 0 0 18 5 2 1 0 0 0 0 0 0 643710 1 0 0 0 0 0 0
+86 847015 0 0 0 858250 3 0 0 81704310 1 0 0 847216 0 0 0 0 86846813 0 0 0 0 77643610 1 0 0 0 0 0 0 847539 4 0 0 0 786023 3 0 0 0 0 0 0 7534 6 1 0 0 0 0 0 0 806733 7 1 0 0 0 0 0
+85 858051 3 0 0 85837121 0 0 81745724 3 0 0 848149 2 0 0 0 85847738 1 0 0 0 79715222 4 0 0 0 0 0 0 84795310 0 0 0 765619 2 1 1 0 1 0 0 816216 2 0 0 0 0 0 0 80734714 2 0 0 0 0 0
+84 84827424 0 0 84837950 3 0 81766439 9 1 0 83827013 0 0 0 84838056 6 0 0 0 7974623811 1 0 0 0 0 0 83796218 1 0 0 735015 2 1 1 1 1 1 0 827741 5 0 0 0 0 0 0 79765923 4 1 1 0 0 0
+80 79797659 7 0 79787352 9 0 73655331 9 1 0 80776015 0 0 0 79787146 8 0 0 0 7470593916 4 1 0 0 0 0 79776634 4 0 0 6640 9 1 1 1 1 1 1 1 79786518 1 0 0 0 0 0 7573653811 3 1 1 1 1
+75 7474736735 1 73716432 4 0 59462710 2 0 0 736839 5 0 0 0 74705829 4 0 0 0 6458463115 5 1 0 0 0 0 7371654412 1 0 5829 6 1 1 1 1 1 1 0 74736946 5 1 1 1 0 0 6866614421 8 2 1 0 0
+71 717069634314 686035 7 0 0 3924 9 3 0 0 0 654511 1 0 0 1 686035 9 2 0 1 1 5951412715 7 2 0 0 0 0 7068634616 2 0 5833 9 1 1 1 1 1 1 0 7069645218 3 3 2 1 1 6361564121 7 2 1 0 0
+87 8253 4 0 0 0 857836 1 0 0 80714310 1 0 0 8153 3 0 0 0 0 858151 3 0 0 0 0 755523 4 0 0 0 0 0 0 0 847232 2 0 0 0 775619 2 0 0 0 0 0 0 6521 4 1 0 0 0 0 0 0 786124 4 0 0 0 0 0 0
+85 847323 0 0 0 85826610 0 0 83776126 3 0 0 847625 0 0 0 0 85847320 0 0 0 0 79694211 1 0 0 0 0 0 0 847645 5 0 0 0 765520 2 0 0 0 0 0 0 7845 8 1 0 0 0 0 0 0 796935 7 1 0 0 0 0 0
+84 848158 4 0 0 84837841 1 0 8380735013 0 0 848161 4 0 0 0 84848052 3 0 0 0 81766130 6 0 0 0 0 0 0 83795812 0 0 0 755216 2 0 0 0 0 0 0 816720 2 0 0 0 0 0 0 79735014 2 0 0 0 0 0
+82 82817429 0 0 8282806817 0 8180776738 6 0 82817637 0 0 0 8282817428 0 0 0 8180745928 6 0 0 0 0 0 81786724 2 0 0 694512 1 0 1 1 1 0 1 817645 6 0 0 1 0 0 0 76726026 5 1 0 0 1 0
+77 77767357 7 0 7776767249 3 777675715826 3 7676756413 0 0 7777767458 8 0 0 777674695629 8 1 0 0 0 76746839 5 1 0 6134 8 1 1 0 0 1 0 1 76746119 1 0 1 1 0 0 6968613812 3 1 1 1 1
+68 6868676128 1 686868676020 68686866614616 6868676438 2 0 686868676336 2 0 6868686662513315 6 3 3 6867634912 1 0 5127 6 1 1 1 1 1 1 1 68676131 3 1 1 1 1 1 6059554219 6 2 1 1 1
+86 7126 1 0 0 0 826516 0 0 0 83796121 1 0 0 6920 1 0 0 0 0 847225 1 0 0 0 0 745320 3 0 0 0 0 0 0 0 826722 1 0 0 0 744810 1 0 0 0 0 0 0 4713 3 1 0 0 0 0 0 0 735318 2 0 0 0 0 0 0
+86 7843 3 0 0 0 847534 1 0 0 84817241 5 0 0 7743 3 0 0 0 0 847949 5 0 0 0 0 80684010 1 0 0 0 0 0 0 837132 2 0 0 0 744912 1 0 0 0 0 0 0 6122 4 1 0 0 0 0 0 0 755823 3 1 0 0 0 0 0
+85 816313 0 0 0 848057 7 0 0 8583785818 1 0 816619 1 0 0 0 84826923 1 0 0 0 82775926 5 0 0 0 0 0 0 837543 4 0 0 0 745113 1 0 0 0 0 0 0 7338 7 1 0 0 0 0 0 0 766532 6 1 0 0 0 0 0
+84 827131 1 0 0 83816923 0 0 8483817343 5 0 827548 5 0 0 0 84827751 5 0 0 0 8381745319 3 0 0 0 0 0 827853 8 0 0 0 724812 1 0 0 0 0 0 0 785516 2 0 0 0 0 0 0 766739 9 1 0 0 0 0 0
+81 797346 4 0 0 80797039 2 0 818079776424 1 79766320 1 0 0 8079776420 1 0 0 807978704413 1 0 0 0 0 79755814 0 0 0 694511 0 0 0 0 0 0 0 786327 4 0 0 0 0 0 0 72664615 2 0 0 0 1 1
+79 77735412 0 0 78777249 8 0 797978767149 8 77756947 4 0 0 7877756945 4 0 0 787877746638 9 1 0 0 0 77746223 1 0 0 6439 9 1 0 0 0 0 0 0 756739 8 1 0 0 0 0 0 69644921 5 1 1 0 1 1
+72 71696028 1 0 7271685722 1 72727170675724 7170665418 0 0 727170675617 0 0 71717069655025 7 1 1 0 70686135 4 0 0 5330 8 1 1 0 1 0 0 0 69624314 2 1 1 0 0 0 60564625 9 2 1 1 1 1
+87 7529 1 0 0 0 8360 9 0 0 0 775825 4 0 0 0 868357 3 0 0 0 86868257 4 0 0 0 8481714613 1 0 0 0 0 0 826618 1 0 0 0 754811 1 0 0 0 0 0 0 41 9 2 1 0 0 0 0 0 0 734713 2 0 0 0 0 0 0
+87 8148 3 0 0 0 847121 0 0 0 796533 6 0 0 0 86857620 0 0 0 8786847421 0 0 0 8583786230 5 0 0 0 0 0 837122 1 0 0 0 755113 1 0 0 0 0 0 0 5515 3 1 0 0 0 0 0 0 745118 3 0 0 0 0 0 0
+86 836816 0 0 0 847844 3 0 0 80714411 1 0 0 86858360 2 0 0 8686858155 2 0 0 858381745120 3 0 0 0 0 837331 2 0 0 0 755113 1 0 0 0 0 0 0 7133 6 1 0 0 0 0 0 0 765823 4 1 0 0 0 0 0
+84 837743 3 0 0 83816616 0 0 80745624 3 0 0 8484837720 0 0 848484827321 0 0 84838279704918 4 1 0 0 837543 4 0 0 0 734913 1 0 0 0 0 0 0 785618 3 0 0 0 0 0 0 766534 6 1 0 0 0 0 1
+81 80786619 1 0 80797442 3 0 7975653910 1 0 8181807966 1 0 818180807759 3 0 818080797671573513 3 2 79755310 0 0 0 704612 1 0 0 0 0 0 0 797241 8 1 0 0 0 0 0 74684815 2 1 0 0 0 0
+79 79776830 2 0 79787453 9 0 7775695424 4 0 807979777341 0 80808079766939 1 8079797877767469625348 79755914 1 0 0 674411 1 0 0 0 0 0 0 78735016 3 1 1 0 0 0 71685321 5 1 1 0 0 1
+78 77766420 1 0 78777350 8 0 7775695222 4 0 78787876706113 7878787877726553 7878787877767472696560 77745713 1 0 0 654210 1 0 0 0 0 0 0 77714918 4 1 1 1 0 0 70654920 6 2 1 0 1 1
+87 6414 0 0 0 0 8045 3 0 0 0 755319 2 0 0 0 847217 0 0 0 0 86857626 0 0 0 0 83786127 5 0 0 0 0 0 0 816114 1 0 0 0 755012 1 0 0 0 0 0 0 28 6 2 0 0 0 0 0 0 0 714413 2 0 0 0 0 0 0
+87 7528 1 0 0 0 8260 9 0 0 0 776025 4 0 0 0 868151 2 0 0 0 87868259 4 0 0 0 8482745015 1 0 0 0 0 0 826618 1 0 0 0 754811 0 0 0 0 0 0 0 38 9 2 1 0 0 0 0 0 0 744514 2 0 0 0 0 0 0
+86 8150 4 0 0 0 847426 1 0 0 806737 7 0 0 0 86847519 0 0 0 8686847727 0 0 0 8583806838 7 0 0 0 0 0 837023 1 0 0 0 755013 1 0 0 0 0 0 0 5415 3 1 0 0 0 0 0 0 755519 2 0 0 0 0 0 0
+85 837017 0 0 0 848152 4 0 0 81755216 1 0 0 85858257 1 0 0 8585858263 4 0 0 858482796330 5 0 0 0 0 837433 2 0 0 0 755114 1 0 0 0 0 0 0 7030 6 1 0 0 0 0 0 0 766025 4 0 0 0 0 0 1
+84 827846 3 0 0 83817020 0 0 81776430 4 0 0 8484837617 0 0 848484837733 0 0 84838381756028 6 1 0 0 827544 4 0 0 0 744813 1 0 0 0 0 0 0 785214 2 0 0 0 0 0 0 776636 7 1 0 0 0 0 0
+81 81796719 0 0 81807650 4 0 7978704915 1 0 8181817960 1 0 818181807966 6 0 818180807874624015 3 1 80765610 1 0 0 704411 1 0 0 0 0 0 0 806935 6 1 1 0 0 0 0 75704915 2 1 0 0 1 1
+77 77767140 3 0 7777766418 0 7675726030 5 0 787877767226 0 78777777767244 1 7777777776757268574133 77746221 2 0 0 6538 9 1 0 0 0 0 0 0 77735113 2 1 1 1 0 0 70685627 7 2 1 0 1 1
+77 77767138 2 0 7777756116 0 7775726034 7 0 787777767248 0 7878777776735514 7877777776757371645855 77756422 1 0 0 643810 1 0 1 0 1 0 0 76725015 2 1 0 0 0 0 70675730 9 2 1 0 1 1
+87 6717 1 0 0 0 8053 6 0 0 0 786327 3 0 0 0 847019 0 0 0 0 86857943 2 0 0 0 8684765618 2 0 0 0 0 0 816012 1 0 0 0 7344 8 0 0 0 0 0 0 0 31 7 2 0 0 0 0 0 0 0 704410 2 0 0 0 0 0 0
+86 7430 1 0 0 0 836413 0 0 0 816836 5 0 0 0 857841 2 0 0 0 86858363 8 0 0 0 8584816835 5 0 0 0 0 0 826316 0 0 0 0 744810 0 0 0 0 0 0 0 4110 2 0 0 0 0 0 0 0 734913 2 0 0 0 0 0 0
+86 7949 4 0 0 0 837429 1 0 0 817245 9 1 0 0 85826510 0 0 0 8685847631 0 0 0 858583755417 1 0 0 0 0 826822 1 0 0 0 754811 1 0 0 0 0 0 0 5416 3 1 0 0 0 0 0 0 745316 2 0 0 0 0 0 0
+86 826713 0 0 0 858050 4 0 0 83775719 1 0 0 86847839 1 0 0 8685858259 4 0 0 868584807040 7 1 0 0 0 827332 2 0 0 0 755014 1 0 0 0 0 0 0 6727 5 1 0 0 0 0 0 0 766223 4 1 0 0 0 0 0
+84 837534 1 0 0 84816714 0 0 82786633 4 0 0 84848166 8 0 0 858584827425 0 0 84848382766128 5 1 0 0 827541 4 0 0 0 744914 1 0 0 0 0 0 0 7543 9 1 0 0 0 0 0 0 776634 6 1 0 0 0 0 0
+83 827956 6 0 0 83827535 1 0 81787044 9 0 0 8383827636 0 0 838383827952 1 0 8383828279725322 4 1 0 817652 8 0 0 0 714513 1 0 0 0 0 0 0 796020 2 0 0 0 0 0 0 76694310 1 0 0 0 0 0
+81 80786615 0 0 80807549 3 0 7977725216 1 0 8181807858 1 0 818180807865 9 0 818080807976684922 6 3 79755511 0 0 0 694311 1 0 0 0 0 0 0 786832 5 1 0 0 0 0 0 75705016 3 1 0 0 0 1
+80 79787027 1 0 79797658 9 0 7877725523 2 0 8079797868 7 0 80797979787125 0 8079797978777364442318 78755914 1 0 0 6640 9 1 1 0 0 0 0 0 787243 9 1 0 0 0 0 0 74695221 4 1 1 0 1 1
+77 77767134 2 0 7777756113 0 7776715826 3 0 787878777012 0 78787877767132 0 7877777777757367543628 77746017 1 0 0 6437 7 1 0 1 0 0 0 1 77734812 1 0 0 0 0 0 70685325 6 2 1 1 0 1
+76 75746938 2 0 7574736015 0 7473685728 4 0 757575746922 0 75757575746940 1 7575757574747268615045 74715817 1 0 0 5831 6 1 1 1 0 1 1 0 75725619 2 1 1 0 0 0 67645224 7 2 1 1 1 1
+72 73716431 2 0 7372695411 0 7271665224 4 0 737373726617 0 73737373716636 1 7373737372716965574642 72695414 1 0 0 5225 5 1 1 1 0 1 1 1 72684915 2 1 1 0 0 0 64604721 5 1 1 0 1 1
+87 6315 0 0 0 0 7945 4 0 0 0 755826 5 0 0 0 6516 1 0 0 0 0 826013 0 0 0 0 0 684417 3 0 0 0 0 0 0 0 857847 4 0 0 0 775315 1 0 0 0 0 0 0 4515 4 1 0 0 0 0 0 0 745526 5 1 0 0 0 0 1
+87 7428 1 0 0 0 826012 0 0 0 78643711 1 0 0 7736 2 0 0 0 0 847228 2 0 0 0 0 705226 7 1 0 0 0 0 0 0 86836919 0 0 0 775722 2 0 0 0 0 0 0 6025 7 2 0 0 0 0 0 0 75623411 2 1 0 0 0 0
+85 7742 4 0 0 0 826824 1 0 0 77684619 3 0 0 805711 0 0 0 0 837644 6 0 0 0 0 71563210 2 0 0 0 0 0 0 84837852 4 0 0 765824 3 0 0 0 0 0 0 734818 4 1 0 0 0 0 0 76684921 6 2 1 0 0 0
+84 7851 9 0 0 0 827234 3 0 0 76664619 4 0 0 795814 0 0 0 0 82764910 1 0 0 0 71593817 3 0 0 0 0 0 0 8483817430 1 0 755925 4 0 0 0 0 0 0 765929 7 1 1 1 1 0 0 7669542910 4 1 1 1 1
+81 754910 0 0 0 786729 3 0 0 68543212 2 0 0 7039 5 0 0 0 0 786834 5 0 0 0 0 64503011 2 0 0 0 0 0 0 818079786714 1 725322 3 0 0 0 0 0 0 75633813 3 1 1 1 1 1 7268553515 6 2 1 1 1
+78 6942 6 0 0 0 735617 1 0 0 523516 5 1 0 0 5516 1 0 0 0 0 714813 1 0 0 0 0 513418 5 1 0 0 0 0 0 0 77777676755415 674921 4 0 0 0 0 0 0 72624217 4 1 1 1 1 1 6663543820 9 4 2 1 1
+74 5924 2 0 0 0 6435 6 0 0 0 3620 7 2 0 0 0 30 4 0 0 0 0 0 5624 3 0 0 0 0 0 3923 8 2 0 0 0 0 0 0 0 74737272706350 644419 4 1 0 0 0 0 0 69573718 6 2 1 1 1 1 636052382312 5 2 1 1
+87 42 2 0 0 0 0 7019 1 0 0 0 684011 2 0 0 0 25 1 0 0 0 0 0 7431 1 0 0 0 0 0 5829 7 1 0 0 0 0 0 0 0 815712 1 0 0 0 85785212 1 0 0 0 0 0 24 7 2 1 0 0 0 0 0 0 764917 2 0 0 0 0 0 0
+88 41 3 0 0 0 0 6919 1 0 0 0 6637 9 1 0 0 0 20 0 0 0 0 0 0 7225 1 0 0 0 0 0 5625 5 0 0 0 0 0 0 0 0 826116 1 0 0 0 87827140 6 0 0 0 1 0 32 8 2 1 0 0 0 0 0 0 795923 3 0 0 0 0 0 0
+87 31 2 0 0 0 0 6214 0 0 0 0 6433 7 1 0 0 0 10 0 0 0 0 0 0 5913 0 0 0 0 0 0 4213 2 0 0 0 0 0 0 0 0 826219 1 0 0 0 8684806632 6 1 1 1 1 37 9 2 0 0 0 0 0 0 0 816430 6 0 0 0 0 0 0
+86 25 1 0 0 0 0 5310 0 0 0 0 6131 7 0 0 0 0  7 0 0 0 0 0 0 48 9 0 0 0 0 0 0 4315 2 0 0 0 0 0 0 0 0 826421 2 0 0 0 868582766030 8 2 1 1 4814 4 1 0 0 0 0 0 0 816839 9 1 0 0 0 0 0
+85 19 1 0 0 0 0 44 8 0 0 0 0 5830 6 1 0 0 0  5 0 0 0 0 0 0 38 5 0 0 0 0 0 0 4114 2 0 0 0 0 0 0 0 0 816623 2 0 0 0 8484827870543012 3 1 6025 6 1 0 0 0 0 0 0 81724411 1 0 0 0 0 0
+78  9 0 0 0 0 0 26 3 0 0 0 0 3712 1 0 0 0 0  2 0 0 0 0 0 0 25 3 0 0 0 0 0 0 25 7 1 0 0 0 0 0 0 0 0 746023 2 0 0 0 797978767368583812 3 674618 4 1 0 0 0 0 0 75705020 4 0 0 0 0 0
+69  4 0 0 0 0 0 14 2 0 0 0 0 3616 4 1 0 0 0  5 0 0 0 0 0 0 14 2 0 0 0 0 0 0  9 2 0 0 0 0 0 0 0 0 0 645012 1 0 0 0 70707070696967614524 6867645323 6 8 6 4 1 6665584421 4 1 0 0 0
+62  3 0 0 0 0 0 10 1 0 0 0 0 2712 3 0 0 0 0  3 0 0 0 0 0 0  9 1 0 0 0 0 0 0  8 2 0 0 0 0 0 0 0 0 0 5638 7 0 0 0 0 65656666666666645535 62616055361844392915 616054442810 1 0 0 1
+51  3 1 0 0 0 0  9 1 0 0 0 0 2914 4 1 0 0 0  4 0 0 0 0 0 0  8 1 0 0 0 0 0 0  8 3 1 0 0 0 0 0 0 0 0 4627 3 0 0 0 0 57585958595957534324 54545347281235322414 5351463618 5 1 0 0 0
+42  6 1 0 0 0 0 10 2 0 0 0 0 2614 5 1 0 0 0  7 1 0 0 0 0 0 12 3 1 0 0 0 0 0 12 4 1 0 0 0 0 0 0 0 0 4126 5 0 0 0 0 51515251515149474029 47474641241235302212 4745403016 4 1 0 0 0
+86 5610 0 0 0 0 7535 3 0 0 0 705122 4 0 0 0 37 3 0 0 0 0 0 6520 1 0 0 0 0 0 4316 3 0 0 0 0 0 0 0 0 837337 3 0 0 0 786125 3 0 0 0 0 0 0 837132 7 1 0 0 0 0 0 80714412 2 0 0 0 0 0
+85 39 4 0 0 0 0 6419 1 0 0 0 664215 3 0 0 0 18 1 0 0 0 0 0 46 6 0 0 0 0 0 0 27 7 1 0 0 0 0 0 0 0 0 827441 4 0 0 0 786331 7 1 0 0 0 0 0 84816525 4 1 1 1 0 0 80755823 4 1 0 0 0 0
+85 26 2 0 0 0 0 5312 1 0 0 0 603512 2 0 0 0 10 0 0 0 0 0 0 34 4 0 0 0 0 0 0 21 6 1 0 0 0 0 0 0 0 0 827441 4 0 0 0 765823 3 0 0 0 0 0 0 8382795413 1 1 1 1 0 79756133 8 2 0 0 0 0
+84 23 2 0 0 0 0 5010 1 0 0 0 583411 2 0 0 0 10 1 0 0 0 0 0 34 4 0 0 0 0 0 0 22 6 1 0 0 0 0 0 0 0 0 827343 5 0 0 0 755721 2 0 0 0 0 0 0 8382817848 5 4 3 2 0 7874623915 4 1 0 0 0
+83 26 2 0 0 0 0 5210 1 0 0 0 5730 9 1 0 0 0 10 0 0 0 0 0 0 40 6 0 0 0 0 0 0 28 9 2 0 0 0 0 0 0 0 0 807341 5 0 0 0 755619 1 0 0 0 0 0 0 8180798078422820 8 2 7771573513 4 1 0 0 0
+83 34 4 0 0 0 0 5715 1 0 0 0 5329 9 1 0 0 0 17 1 0 0 0 0 0 5314 1 0 0 0 0 0 3916 4 1 0 0 0 0 0 0 0 807242 7 0 0 0 735317 1 0 0 0 0 0 0 8179787980786436 8 1 7771553110 2 0 0 0 0
+82 36 4 0 0 0 0 5816 1 0 0 0 5024 7 1 0 0 0 18 1 0 0 0 0 0 5918 1 0 0 0 0 0 3917 4 1 0 0 0 0 0 0 0 797144 8 0 0 0 725418 1 0 0 0 0 0 0 797776767678734511 1 76705632 9 3 1 0 0 1
+81 38 5 0 0 0 0 6017 1 0 0 0 4923 6 1 0 0 0 19 1 0 0 0 0 0 6018 1 0 0 0 0 0 4220 5 1 0 0 0 0 0 0 0 78714511 0 0 0 735521 2 0 0 0 0 0 0 797674737577776224 3 7571583010 3 1 0 0 0
+79 40 6 0 0 0 0 6018 1 0 0 0 4924 6 0 0 0 0 24 1 0 0 0 0 0 6323 2 0 0 0 0 0 4118 5 1 0 0 0 0 0 0 0 76704713 0 0 0 725525 5 1 0 0 0 0 0 77747170727679734912 7571623715 5 2 0 0 0
+77 36 6 0 0 0 0 5717 1 0 0 0 4419 4 1 0 0 0 23 1 0 0 0 0 0 6021 2 0 0 0 0 0 4019 5 1 0 0 0 0 0 0 0 74684816 1 0 0 71583110 2 1 1 1 0 0 75727069697578756536 747369522610 4 1 0 0
+82 47 6 0 0 0 0 6926 1 0 0 0 624114 3 0 0 0 29 2 0 0 0 0 0 6829 2 0 0 0 0 0 4824 5 1 0 0 0 0 0 0 0 745417 2 0 0 0 786532 5 0 0 0 0 0 0 3711 3 1 0 0 0 0 0 0 857537 6 1 0 0 0 0 0
+81 48 8 0 0 0 0 6829 2 0 0 0 633914 2 0 0 0 28 1 0 0 0 0 0 6527 2 0 0 0 0 0 5228 7 1 0 0 0 0 0 0 0 755520 3 0 0 0 796939 8 0 0 0 0 0 0 5620 5 1 0 0 0 0 0 0 86826518 2 0 0 0 0 0
+79 44 8 0 0 0 0 6325 2 0 0 0 583613 2 0 0 0 22 2 0 0 0 0 0 5618 1 0 0 0 0 0 4117 4 1 0 0 0 0 0 0 0 745828 4 0 0 0 78684212 2 0 0 0 0 0 673810 3 1 0 0 0 0 0 85848053 9 1 0 0 0 0
+78 33 5 0 0 0 0 5316 1 0 0 0 512910 2 0 0 0 15 1 0 0 0 0 0 4110 1 0 0 0 0 0 3012 3 0 0 0 0 0 0 0 0 746131 5 0 0 0 78694518 4 1 0 0 0 0 756025 7 1 0 1 0 0 0 8584837644 8 1 0 0 0
+76 27 5 0 0 0 0 4412 1 0 0 0 4323 7 2 0 0 0 16 2 0 0 0 0 0 38 9 1 0 0 0 0 0 2812 3 1 0 0 0 0 0 0 0 736336 6 0 0 0 76694822 6 1 1 1 0 0 74684414 3 1 1 1 0 0 82828179714410 1 0 0
+74 23 4 0 0 0 0 35 8 1 0 0 0 3414 4 1 0 0 0  8 1 0 0 0 0 0 27 5 0 0 0 0 0 0 2812 3 0 0 0 0 0 0 0 0 696033 6 0 0 0 74664518 4 1 0 0 0 0 70613914 4 2 2 1 1 0 80807769513014 2 0 0
+71 27 5 0 0 0 0 30 6 1 0 0 0 18 6 2 0 0 0 0  9 1 0 0 0 0 0 25 5 1 0 0 0 0 0 2511 3 1 0 0 0 0 0 0 0 68604011 1 0 0 72644521 6 1 1 1 0 0 70685935 9 3 3 2 2 1 7878787564503919 3 1
+67 26 6 1 0 0 0 27 6 1 0 0 0 17 6 2 0 0 0 0  9 1 0 0 0 0 0 21 5 1 0 0 0 0 0 2511 3 1 0 0 0 0 0 0 0 64584216 2 0 0 67604119 7 2 1 0 1 1 6562574118 8 8 5 3 2 757574726860513914 2
+66 3611 2 0 0 0 4116 3 0 0 0 3217 6 1 0 0 0 16 3 0 0 0 0 0 30 9 2 0 0 0 0 0 2915 6 2 0 0 0 0 0 0 0 64615429 4 1 0 66604322 9 3 1 1 1 1 65656358422523201611 727272717069675934 9
+61 3514 3 1 0 0 4320 5 1 0 0 362210 4 1 0 0 29 9 2 0 0 0 0 4118 4 1 0 0 0 0 3017 7 2 1 0 0 0 0 0 0 60585132 7 1 0 62563922 9 4 1 1 1 1 61615955463331282417 656564646362595134 8
+0.00.20.40.60.81.0Adversarial accuracy
+Figure 11: Replica of Figure 6 with 50 steps instead of 200 at evaluation time. Deviations in results are minor.
+20

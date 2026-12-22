@@ -1,0 +1,1146 @@
+La atención pasiva en las redes neuronales artificiales
+predice la selectividad visual humana
+Thomas A. Langlois1,b,c, H. Charles Zhao1,b, Erin Grantd, Ishita Dasguptae,
+Thomas L. Grifﬁths2,a,b y Nori Jacoby2,c
+1T.A.L. y H.C.Z. contribuyeron por igual a este trabajo.
+2T.L.G. y N.J. contribuyeron por igual a este trabajo.
+aDepartamento de Psicología, UC Berkeley
+bDepartamento de Ciencias de la Computación, Universidad de Princeton
+cGrupo de Investigación en Percepción Auditiva Computacional, Instituto Max Planck de Estética Empírica
+dDepartamento de Ingeniería Eléctrica y Ciencias de la Computación, UC Berkeley
+eDeepMind, Nueva York
+Resumen
+Los avances en las técnicas de interpretabilidad del aprendizaje automático durante la última década
+han proporcionado nuevas herramientas para observar las regiones de la imagen que son más informativas
+para la clasificación y localización en redes neuronales artificiales (RNA). ¿Son las
+mismas regiones igual de informativas para los observadores humanos? Utilizando datos de 79 nuevos
+experimentos y 7810 participantes, demostramos que las técnicas de atención pasiva
+revelan una superposición significativa con las estimaciones de selectividad visual humana derivadas de
+6 tareas conductuales distintas, incluyendo discriminación visual, localización espacial,
+reconocibilidad, visualización libre, búsqueda de objetos con señales y fijaciones de búsqueda de prominencia.
+Encontramos que las visualizaciones de entrada derivadas de arquitecturas de RNA relativamente simples
+analizadas mediante métodos de retropropagación guiada son los mejores predictores de un componente
+compartido en la variabilidad conjunta de las medidas humanas. Validamos estos
+resultados correlacionales con manipulaciones causales utilizando experimentos de reconocimiento. Demostramos
+que las imágenes enmascaradas con mapas de atención de RNA eran más fáciles de clasificar para los humanos
+que las máscaras de control en un experimento de reconocimiento acelerado. De manera similar, encontramos
+que el rendimiento de reconocimiento en los mismos modelos de RNA estaba influenciado de igual forma por
+el enmascaramiento de las imágenes de entrada utilizando mapas de selectividad visual humana. Este trabajo aporta
+un nuevo enfoque para evaluar la validez biológica y psicológica de las principales
+RNA como modelos de la visión humana: examinando sus similitudes y diferencias
+en términos de su selectividad visual ante la información contenida en las imágenes.
+1 Introducción
+La última década ha sido testigo del auge de las redes neuronales artificiales (RNA) que pueden igualar e
+incluso superar el rendimiento humano en una variedad de tareas perceptivas y cognitivas, que van desde el reconocimiento
+de imágenes [ 1] hasta el procesamiento del lenguaje natural y el aprendizaje por refuerzo [ 2]. Junto al rápido
+desarrollo de estas tecnologías, también ha crecido un cuerpo significativo de trabajo destinado a mejorar la interpretabilidad
+de estos sistemas y compararlos con los biológicos [ 3,4,5,6,7]. En visión artificial,
+se han desarrollado técnicas para investigar a qué regiones visuales "prestan atención" las RNA al clasificar imágenes
+para visualizar los campos receptivos de las capas convolucionales, así como las regiones
+de una entrada visual que más influyen en las activaciones de clase de los modelos [ 8,9,10,11,12]. En
+neurociencia, los investigadores comenzaron a cuantificar la fidelidad funcional de las principales RNA como modelos del
+sistema visual humano utilizando puntos de referencia tanto neuronales como conductuales [ 13]. Finalmente, los científicos
+cognitivos han desarrollado técnicas para comparar la estructura de las representaciones aprendidas por las RNA con
+35.ª Conferencia sobre Sistemas de Procesamiento de Información Neuronal (NeurIPS 2021) arXiv:2107.07013v2 [cs.CV] 31 de octubre de 2021
+las representaciones psicológicas humanas [ 14,15]. Todos estos esfuerzos han contribuido a nuestra comprensión
+de la validez biológica y psicológica de las principales RNA como modelos de la visión biológica, más allá
+de simplemente evaluar su rendimiento en puntos de referencia estándar de categorización de objetos.
+Muchos análisis previos de la correspondencia entre las RNA y la visión humana se han centrado en las
+representaciones utilizadas por los sistemas. Sin embargo, una pregunta natural es si las RNA seleccionan la información
+de la misma manera y, en particular, si prestan atención a las mismas regiones visuales que los humanos cuando
+extraen información para el reconocimiento y la localización de objetos visuales. Trabajos previos han desarrollado
+RNA entrenadas explícitamente para predecir la mirada visual humana [ 16], e incluso han incorporado sistemas
+foveados simulados en el diseño del modelo [ 17]. Además, el trabajo que compara la atención humana con la atención
+computacional [ 18,19,20,6,7] reveló que la atención computacional tiende a no parecerse a la atención humana.
+Sin embargo, este trabajo también proporciona evidencia de que utilizar la atención humana para supervisar el entrenamiento de
+arquitecturas de red diseñadas para emular las vías paralelas en el sistema visual humano puede
+mejorar el rendimiento y produce características visuales más similares a las humanas [ 6]. Aún así, relativamente poco trabajo ha
+intentado un examen más exhaustivo de cómo una amplia gama de RNA se comparan con múltiples
+medidas conductuales humanas utilizando una mayor variedad de técnicas de interpretabilidad que ahora están disponibles
+para investigar qué información visual utilizan las RNA.
+Los métodos para obtener información sobre lo que aprenden las RNA comenzaron con enfoques basados en gradientes de atención
+“pasiva”, diseñados para revelar qué entradas visuales influyen más en la puntuación de activación de clase
+[21]. Siguieron técnicas más avanzadas que utilizan métodos de deconvolución y retropropagación guiada
+[9,22], así como técnicas que introdujeron alteraciones de diseño novedosas, como capas de agrupación
+promedio global y mapeo de activación de clase (CAM) para localizar regiones visuales específicas de clase en las imágenes de entrada
+[10]. Finalmente, aparecieron enfoques más generales que podían aplicarse a arquitecturas sin agrupación promedio
+global [ 23], y algunas de las contribuciones más recientes proponen técnicas de mapeo de activación de clase
+que no dependen en absoluto de los gradientes [ 24]. Aparte de esta gama de técnicas “pasivas”,
+los científicos informáticos también han desarrollado modelos de CNN que incorporan módulos de atención
+entrenables de extremo a extremo [ 25,26], tanto como medio para mejorar la interpretabilidad como para aumentar el rendimiento. La gama completa
+de técnicas ahora disponibles para visualizar la información que es más relevante para las RNA ofrece
+una oportunidad única y sin precedentes para comparar sus resultados con análogos biológicos, tales como
+estimaciones de la atención humana, precisión de discriminación y reconocimiento visual sobre regiones de la imagen.
+Desde principios del siglo XIX [ 27], los científicos de la visión dedicados al estudio de la visión biológica también han
+desarrollado una variedad de técnicas experimentales para estimar la información visual utilizada por el
+sistema visual de los primates cuando participan en tareas perceptivas y cognitivas similares, como la búsqueda visual,
+la localización y el reconocimiento. Entre estas se encuentran medidas de sensibilidad al cambio visual (precisión de
+discriminación), memoria visuoespacial (estimación de localización espacial), así como informes explícitos de
+reconocibilidad visual. En este trabajo, obtuvimos estimaciones de seis tareas perceptivas diferentes, incluyendo
+estimaciones explícitas de reconocibilidad visual utilizando una tarea conductual reciente [ 28,29] (Fig. 1A y Fig. 2A),
+una tarea de sensibilidad al cambio de elección forzada de dos alternativas (2AFC) (Fig. 1B y Fig. 2A), fijaciones
+de seguimiento ocular (Fig. 1C y Fig. 2A) y una tarea de localización espacial (Fig. 1D y Fig. 2A).
+Luego las comparamos con estimaciones de selectividad visual de RNA utilizando una variedad de modelos preentrenados
+y técnicas de visualización, incluyendo la retropropagación guiada y técnicas basadas en el mapeo de
+activación de clase. Utilizamos una gama de tipos de modelos, incluyendo redes convolucionales tempranas como AlexNet
+[1], así como modelos recientes de vanguardia, como el Transformer Visual (ViT) [ 30] y modelos EfﬁcientNet
+[31].
+Encontramos que solo una clase selecta de modelos de RNA y técnicas de atención pasiva capturan la varianza
+compartida en todas las medidas de selectividad visual humana. Este trabajo contribuye a los esfuerzos actuales destinados
+a evaluar la validez biológica y psicológica de las RNA contemporáneas investigando la
+similitud entre los sistemas de visión artificial y biológica a nivel de las entradas visuales en lugar de
+las representaciones aprendidas o la correspondencia con patrones de activación neuronal en la corteza visual [ 13].
+Consideramos que nuestras contribuciones principales son dobles: (1) Apartándonos de trabajos anteriores, utilizamos una mayor
+rango de medidas conductuales humanas, modelos de RNA y técnicas de atención en nuestras comparaciones.
+Estos revelan un rango significativo en el grado en que diferentes modelos combinados con diferentes
+técnicas de atención producen resultados similares a los humanos. Además, muestran que una atención
+de RNA más similar a la humana captura un componente compartido de la variabilidad conjunta entre las diferentes medidas humanas,
+en lugar de cualquier medida humana en particular. (2) Proporcionamos evidencia causal de que una atención
+de RNA más similar a la humana influye directamente tanto en el rendimiento de la clasificación humana como en las predicciones realizadas
+por las RNA.
+2
+2 Medidas de selectividad visual humana
+Calculamos 6 medidas conductuales con 25 imágenes, realizando experimentos en los que participaron un total de
+4.050 participantes (véase la Tabla 1 en el Apéndice). Realizamos experimentos para 3 tareas conductuales
+humanas distintas para cada imagen (véanse la Fig. 1 y la Fig. 2 para ejemplos representativos). Un total de 1.575
+participantes tomaron parte en los experimentos de precisión de discriminación (un promedio de 63 participantes para
+cada una de las 25 imágenes), y un total de 225 participantes tomaron parte en cada una de las tareas de calificación
+de parches de imagen (9 participantes por imagen). Finalmente, los experimentos de cadena de reproducción serial de memoria espacial
+fueron completados por un total de 2.250 participantes (un promedio de 90 participantes para cada una de las imágenes).
+Los participantes fueron reclutados de forma anónima a través de Amazon Mechanical Turk (AMT) y proporcionaron
+consentimiento informado. A los participantes se les pagó aproximadamente $7 por hora. Los detalles de los procedimientos
+experimentales, el diseño y la estimación de mapas para cada tarea se pueden encontrar en la Fig. S1 del Apéndice.
+Figura 1: Tareas conductuales humanas y atención de RNA. A. Tarea de calificación de parches de informatividad. B.
+Tarea 2AFC de precisión de discriminación. C. Seguimiento ocular para búsqueda libre, búsqueda de objetos y búsqueda
+de prominencia. D. Tarea de reproducción serial de memoria espacial. E. Atención de RNA (ejemplo de atención pasiva).
+Los detalles de los procedimientos experimentales y la estimación de mapas se incluyen en la Fig. 1 del Apéndice.
+1. Reconocibilidad visual. Adoptamos una tarea conductual reciente [28,29] diseñada para medir la
+informatividad y la reconocibilidad de regiones locales de la imagen mediante el uso de autoinformes explícitos (véase la Fig. 1A).
+En la tarea, los participantes ven pequeños parches circulares de imágenes muestreados a partir de imágenes completas y califican qué tan
+“reconocible” o “informativo” es el contenido del parche en una escala Likert de seis puntos que va desde una
+calificación de “Muy baja reconocibilidad” a “Muy alta reconocibilidad”. Los parches fueron muestreados a partir de
+una cuadrícula regular de 12 x 12 sobre la imagen. La Fig. 2A muestra ejemplos representativos de los resultados tras
+promediar todas las calificaciones en diferentes áreas espaciales de las imágenes, suavizar e interpolar para
+producir mapas continuos para cada imagen. Realizamos 25 experimentos con un promedio de 9 participantes
+por imagen (véase el Apéndice para detalles del procedimiento de generación de mapas). Un total de 225 participantes
+tomaron parte en los experimentos de calificación de parches. A los participantes se les pagaron $2 por completar 144 ensayos
+experimentales.
+2. Sensibilidad al cambio (Discriminación). Medimos la sensibilidad al cambio utilizando una tarea de discriminación
+de elección forzada de dos alternativas (2AFC). En esta tarea, los participantes vieron una imagen con un pequeño
+punto rojo superpuesto durante 1000 milisegundos. Tras una demora de 1000 milisegundos, la misma
+imagen se presentó de nuevo con el punto en la misma ubicación exacta o en una ubicación ligeramente desplazada
+(véase la Fig. 1B). Luego se pidió a los participantes que indicaran si el punto estaba desplazado o sin cambios en
+la segunda presentación. Fundamentalmente, las ubicaciones iniciales de los puntos se muestrearon densamente
+a partir de todas las ubicaciones posibles en una cuadrícula regular que abarcaba las dimensiones de la imagen, con el fin de
+medir los cambios en la sensibilidad al cambio visual sobre toda la imagen (véase el Apéndice para más detalles). Esta
+tarea mide los cambios en la agudeza visual condicionados a diferentes áreas visuales en una imagen, y ha
+3
+sido utilizada como un indicador para medir la precisión de codificación variable de diferentes regiones de la imagen [32].
+Realizamos 25 experimentos (uno para cada imagen) con un promedio de 63 participantes por experimento. El
+número total de participantes para las tareas de discriminación fue de 1.575. A los participantes se les pagaron
+$1.50 por completar 120 ensayos en la tarea de discriminación.
+3. Localización visuoespacial. Utilizamos un paradigma conductual reciente basado en la reproducción serial
+que puede revelar intrincados antecedentes de memoria espacial que guían la estimación de la localización visual en humanos [32].
+En este paradigma, el primer participante ve un punto superpuesto en una imagen y luego reproduce
+su ubicación de memoria. El siguiente participante ve la misma imagen pero con el punto ubicado en
+la posición reconstruida por el participante anterior. Como en el “juego del teléfono”, el proceso se
+repite, formando una cadena de participantes. Para cada imagen, hubo un total de 20 iteraciones en las
+cadenas, para 250 posiciones iniciales de puntos de semilla aleatorios. Se sabe que este procedimiento experimental revela
+los puntos de referencia espaciales en escenas visuales que sesgan las representaciones visuoespaciales alocéntricas humanas (véase
+[32] y la Fig. 1D). Realizamos 25 experimentos (uno para cada imagen) con un promedio de 90 participantes
+cada uno. El número total de participantes fue de 2.250. A los participantes se les pagó una tarifa base de $1.00 por
+completar 105 ensayos en el experimento de memoria espacial, pero podían ganar hasta $1.50 dependiendo de
+la precisión en la tarea. Se proporcionan detalles adicionales en el Apéndice.
+4. Fijaciones. Finalmente, utilizamos un conjunto de datos existente de fijaciones humanas obtenido mediante seguimiento ocular cuando
+los participantes humanos estaban involucrados en una tarea de visualización libre, una tarea de búsqueda de objetos con señales y una tarea de búsqueda
+de prominencia [33] (Fig. 1C). Utilizamos los datos publicados de los 75 experimentos reportados en [33].
+3 Modelos de RNA, atención pasiva y activa
+Evaluamos tres arquitecturas estándar de redes neuronales convolucionales profundas (AlexNet [1], VGGNet
+[21], ResNet [34]), así como dos arquitecturas de vanguardia (Vision Transformer (ViT) [30] y
+EfficientNet [31]). Para cada uno de estos modelos, que no tienen módulos de atención activa, obtuvimos
+mapas de atención utilizando una variedad de métodos pasivos descritos a continuación. También evaluamos dos módulos de atención
+entrenables de extremo a extremo integrados, descritos a continuación. Todos los modelos fueron preentrenados en ImageNet
+2012 [35], CIFAR-100 [36] o Places365-Standard [37]. A diferencia de los conjuntos de datos ImageNet y CIFAR-100,
+que se componen de imágenes de objetos, Places365-Standard se compone de imágenes de
+escenas naturales complejas. Véase la Tabla 2 en el Apéndice para obtener una lista de todos los modelos.
+3.1 Atención pasiva
+Utilizamos técnicas basadas en gradientes, incluidos métodos de retropropagación guiada, así como técnicas más
+recientes basadas en el mapeo de activación de clases (véase la Fig. 1E para un ejemplo esquemático de atención
+pasiva). Los métodos basados en la retropropagación guiada intentan calcular eficazmente la sensibilidad
+de la salida del modelo con respecto a cada píxel en la imagen de entrada, utilizando varias técnicas para
+aumentar la señal en estos mapas y disminuir el ruido. Estos métodos incluyen la retropropagación
+guiada (GBP) [22], los gradientes guiados multiplicados por la imagen (GBPxIM) [38] y SmoothGrad con retropropagación
+guiada (SGBP) [39]. Los métodos basados en el mapeo de activación de clases calculan combinaciones lineales
+de los mapas de activación en la capa convolucional final del modelo para determinar
+las regiones discriminativas de la imagen utilizadas por el modelo. Estos métodos incluyen Grad-CAM [23],
+Score-CAM [24] y CAMERAS [40]. Véase el Apéndice para obtener detalles sobre estos métodos de atención
+pasiva.
+3.2 Atención activa
+Evaluamos dos módulos de atención activa diferentes. Estos módulos de atención activa son entrenables y
+aprenden a generar máscaras que se aplican a la imagen de entrada (o a capas convolucionales intermedias).
+Estas máscaras son efectivamente mapas de atención explícitos, por lo que no tenemos que utilizar métodos de atención pasiva
+para intentar discernir la atención de los modelos. Estos módulos de atención pueden incorporarse a
+esencialmente cualquier arquitectura de CNN estándar, por lo que elegimos algunas para las cuales pudimos obtener
+pesos preentrenados (véase el Apéndice para más detalles).
+Un módulo de atención se describe en el artículo Learn to Pay Attention [ 25], al que nos referiremos
+como LTPA. LTPA inserta atención en tres capas convolucionales intermedias dentro de una arquitectura
+VGGNet. El otro módulo de atención activo se utiliza en las redes de ramificación de atención (ABN, por sus siglas en inglés) [ 26].
+4
+ABN tiene una "rama de atención" separada que funciona en paralelo con una "rama de percepción", y se basa
+en el mapeo de activación de clase [10].
+4 La atención pasiva predice la varianza compartida entre las medidas humanas
+Experimentos humanos. La Fig. 2A muestra resultados representativos de cada uno de los experimentos
+conductuales humanos. Encontramos que los mapas humanos estaban correlacionados entre sí, aunque las correlaciones
+variaron de r= 0.14 a 0.86 (ver Fig. 2B) debido a las variaciones en las regiones visuales que estaban más
+implicadas de una tarea a otra. Obtuvimos un factor único que captura la cantidad máxima
+de varianza compartida entre todos los mapas conductuales ("PC humana"; ver Fig. 2C) calculando una combinación
+lineal de los resultados de los seis experimentos mediante el análisis de componentes principales (ver el apéndice SI
+para obtener detalles y una descripción formal). La PC humana se correlacionó con cada una de las seis medidas
+conductuales ( r= .75, .74, .42, .81, .81 y .73 para los mapas de informatividad, mapas de sensibilidad al cambio,
+mapas de localización espacial y cada uno de los mapas de fijación, respectivamente).
+Figura 2: Mapas de tareas conductuales humanas y mapas de ANN. A. Ejemplos representativos de los mapas
+humanos obtenidos para (1) la tarea de calificación de "informatividad" de parches, (2) la tarea de precisión de discriminación,
+(3) la tarea de memoria espacial de reproducción serial, (4) fijaciones libres, (5) fijaciones de búsqueda de prominencia y (6)
+fijaciones de búsqueda de objetos con señales. También se muestran ejemplos de mapas de ANN para las mismas imágenes. B. Correlaciones cruzadas
+de todos los mapas, incluida la combinación lineal de todos los mapas que predice la máxima
+varianza compartida (PC humana), se muestran. Si bien la mayoría de los métodos están relativamente altamente intercorrelacionados,
+existen diferencias claras. Las fijaciones fueron las más altamente intercorrelacionadas ( r= .72-.86), mientras que las estimaciones
+de densidad de kernel (KDE) de memoria espacial solo están débilmente correlacionadas ( r= .14-.17) con las fijaciones,
+en línea con hallazgos previos [ 32]. Las cargas factoriales de cada una de las seis medidas para la PC humana
+fueron uniformemente altas ( r= .42-.81). C. Ejemplos de mapas de PC humana.
+Mapas de ANN. Luego comparamos los mapas calculados por los métodos de atención de ANN (Fig. 3A; los mapas
+de ANN sin procesar se incluyen en la Fig. S3 del apéndice). Encontramos que los mapas de ANN variaban significativamente
+en términos de su nivel de "suavidad" dependiendo del método de atención. Debido a esto, y con el fin
+de comparar los mapas humanos y de ANN de una manera que sea agnóstica a la suavidad sin procesar de los mapas
+de ANN, introdujimos un parámetro de suavizado al comparar ambos. Optimizamos el parámetro de suavizado
+para cada uno de los mapas de ANN basándonos en la correlación del resultado con cada uno de los mapas
+conductuales humanos, incluida la PC humana. Hicimos esto aplicando el mismo suavizado a cada uno de
+los 25 mapas de ANN de imágenes individuales, y luego calculando la correlación de Pearson promedio de esos
+mapas con los mapas humanos correspondientes para cada una de las 25 imágenes. Repetimos este proceso para cada
+método de atención de ANN y para cada tarea humana.
+La relación entre los mapas de ANN y los humanos. A continuación, exploramos la relación entre cada una de las
+medidas humanas (incluida la PC humana) y los mapas de atención de ANN. La Fig. 3A muestra las correlaciones
+óptimas entre los mapas humanos y de ANN para cada tipo de mapa humano, incluida la PC humana. Las
+correlaciones máximas entre los mapas de PC humana y los mapas de ANN más altamente correlacionados superan las
+5
+Figura 3: Mapas conductuales humanos y atención de ANN. A. Correlaciones cruzadas entre cada uno de los
+mapas humanos (incluida la PC humana compartida) y los mapas de ANN. Los resultados se ordenan según
+las correlaciones máximas promedio en las seis medidas humanas y mapas de PC. Los bloques resaltados
+en rojo corresponden a los mapas de ANN obtenidos utilizando los métodos SGBP, GBP o GBPxIM. Los bloques resaltados
+en verde corresponden a los mapas obtenidos de los modelos de atención activa LTPA y ABN. Los bloques
+con resaltados azules corresponden a los mapas obtenidos utilizando métodos basados en CAM. Los resultados muestran que
+los mapas obtenidos utilizando métodos de atención basados en GBP están mejor alineados con los mapas conductuales humanos
+que los resultados basados en CAM y los resultados de atención activa ( p< 0.001, y p< 0.001). La convención de
+nombres para los mapas de atención pasiva es <arquitectura>-<método de atención pasiva>-<I/C/P para
+ImageNet/CIFAR-100/Places365>. La convención de nombres para los mapas de atención activa es <módulo de
+atención>-<arquitectura>-active-<I/C para ImageNet/CIFAR-100>. B. Correlaciones entre todos los mapas
+de ANN y la PC humana (eje x) y la correlación entre todos los mapas de ANN y las calificaciones de informatividad
+humana. Las barras de error se estimaron a partir de 100 muestras de arranque de los datos humanos. Las
+cajas rojas indican los mapas de ANN utilizados para la tarea de reconocimiento acelerado humano. El área sombreada en azul
+representa el escenario donde las correlaciones de la PC humana con los mapas de ANN (optimizados para los mapas de
+PC humana) son más altas que las correlaciones correspondientes entre los mapas de informatividad humana y los mapas de ANN
+(optimizados para los mapas de informatividad humana). C. Ejemplos representativos de los mapas de ANN
+que fueron altamente predictivos de los mapas de PC humana ( r= 0.71, p< 0.001), y no altamente predictivos de
+los mapas de PC humana ( r= 0) se muestran. También se muestran los mapas de PC humana para las mismas imágenes.
+correlaciones máximas de los mismos mapas de ANN con cada una de las seis medidas conductuales (Fig. 3B; r promedio de PC=
+0.71, en comparación con r= 0.36-0.65 para cada uno de los mapas humanos). Esto sugiere que los mapas de ANN
+máximos predicen el componente compartido de la varianza entre todas las medidas humanas en lugar de la
+varianza de cualquier tipo de mapa humano en particular (como las fijaciones humanas o la precisión de discriminación, por
+ejemplo). Esto es significativo porque indica que algunos aspectos intrínsecos de la información visual
+contenida en las imágenes capturadas por los modelos de ANN máximos son predictivos de la selectividad visual humana
+independientemente de la tarea conductual, y a pesar de las diferencias sistemáticas entre ellas [ 32]. La Fig.
+3B ilustra este hecho para los resultados de la tarea de calificación de parches humanos. Para la mayoría de los mapas de ANN, los valores de correlación
+debajo de la diagonal en el gráfico indican que las correlaciones máximas de los modelos de ANN con la
+PC humana fueron significativamente más altas que las correlaciones máximas de los mismos modelos de ANN con los
+resultados de las calificaciones de parches humanos. La Fig. S4 ilustra el mismo hallazgo para todas las medidas conductuales humanas individuales.
+Además, la Fig. 3B muestra las correlaciones superiores para todos los mapas de ANN alcanzando un máximo de r=
+0.71 para el método SGBP aplicado a la red AlexNet preentrenada en ImageNet (alexnet-SGBP-I).
+En un análisis separado, repetimos el ajuste del parámetro de suavizado utilizando validación cruzada de división por la mitad,
+y encontramos que el rendimiento de los mapas del conjunto de prueba de reserva suavizados utilizando parámetros de suavizado ajustados a
+mapas de conjuntos de entrenamiento aleatorios produjo rangos casi idénticos en las correlaciones máximas con la PC humana
+(entre r= 0.73 y r= -0.01 para el conjunto de entrenamiento, y entre r= 0.72 y r= -0.04 para el conjunto de prueba
+), así como un orden de clasificación casi idéntico en las correlaciones máximas con la PC humana. Los detalles de este
+análisis se incluyen en el apéndice SI (ver Fig. S8).
+Una pregunta natural se refiere a si las correlaciones máximas logradas por los principales mapas de ANN
+se deben a la arquitectura del modelo, al método de atención o al conjunto de entrenamiento. La Fig. 3A muestra las correlaciones de los
+6
+mapas de ANN con las medidas humanas por tipo de atención. Utilizamos las correlaciones promedio en las 6
+medidas e imágenes como variable dependiente y encontramos que la categoría del método de atención explica
+el 35.9% de la varianza, mientras que las categorías de arquitectura y conjunto de entrenamiento explican el 25.3% y el 1.5% de la
+varianza, respectivamente (ver Fig. 3A para el rendimiento promedio en todos los tipos de mapas, y para cada
+uno de los tipos de mapas humanos). Este resultado sugiere que el tipo de atención juega el papel más significativo en
+nuestros hallazgos. Sorprendentemente, SGBP aplicado a una de las arquitecturas más simples (la red AlexNet
+preentrenado en ImageNet) mostró la mayor correlación máxima con el PC humano (r= 0,71), y fue
+significativamente más predictivo del PC humano y de las clasificaciones de parches humanos que la mayoría de los otros
+mapas de ANN (p< 0,001 con correcciones de Bonferroni aplicadas).
+Los modelos de atención pasiva fueron consistentemente predictivos de los mapas humanos en todas las tareas conductuales (véase
+Apéndice Fig. S2, S3 y S4). Sin embargo, hubo una variación significativa en el rendimiento de estos
+métodos. Para los resultados del PC humano, los resultados de atención basados en retropropagación guiada (GBP, SGBP y
+GBPxIM; r promedio= 0,51) superaron consistentemente a los resultados de atención activa (r promedio= 0,38, p
+= 0,001), y estos a su vez superaron a los resultados de atención basados en el Mapeo de Activación de Clase (CAM)
+(Grad-CAM, Score-CAM y CAMERAS, r promedio= 0,27, p= 0,001). Además, encontramos que
+los modelos resnet (r promedio= 0,54) produjeron mapas más similares a los humanos que los modelos restantes
+(r promedio osciló entre 0,25 - 0,42, p< 0,001 en todos los casos; con la corrección de Bonferroni aplicada).
+Finalmente, comparar los resultados de los tipos de modelos para los cuales pudimos extraer tanto mapas de atención
+activa como pasiva revela que la atención basada en retropropagación guiada produce resultados más similares a los humanos
+que las arquitecturas de atención activa (véase el Apéndice SI para más detalles).
+5 Experimento de validación: la selectividad visual de la ANN potencia el reconocimiento humano
+Mostramos que el componente compartido de la variabilidad en las medidas conductuales humanas es
+mejor predicho por los mapas de atención calculados usando una clase particular de métodos de atención pasiva,
+lo que sugiere que el rendimiento de reconocimiento tanto en humanos como en máquinas se deriva de la misma
+información visual en las imágenes. Sin embargo, este hallazgo se basa en evidencia correlacional indirecta. Con el
+fin de proporcionar evidencia directa para esta afirmación, probamos si el rendimiento de reconocimiento humano
+mejora en tiempo real usando los principales mapas de ANN mediante un experimento de reconocimiento acelerado. Razonamos
+que el rendimiento de reconocimiento en humanos será mejor para las imágenes enmascaradas usando sus propios
+mapas de atención (“enmascaramiento correcto”) obtenidos de los mejores mapas de ANN (según lo definido por su correlación máxima
+con el PC humano) en comparación con las imágenes enmascaradas usando mapas obtenidos para diferentes
+imágenes (“enmascaramiento incorrecto”, véase la Fig. 4A para el procedimiento de enmascaramiento, y la Fig. 4B para el diseño de la tarea de
+reconocimiento acelerado). Además, predijimos que la diferencia en el rendimiento de reconocimiento
+en esta tarea entre estas dos condiciones (enmascaramiento correcto frente a enmascaramiento incorrecto) sería mayor
+si las máscaras se generan usando los principales mapas de ANN que si se generan usando mapas de ANN
+que son muy diferentes a los mapas del PC humano.
+Para probar estas hipótesis, realizamos tres experimentos conductuales adicionales con un total de 3.600
+participantes reclutados de AMT. Cada participante vio imágenes enmascaradas brevemente (durante 200
+milisegundos), y tuvo que seleccionar los mejores descriptores de un conjunto de pares de palabras obtenidos de un experimento
+de etiquetado separado en el que participaron un total de 160 participantes (véase el Apéndice). Las imágenes enmascaradas
+se generaron mediante un producto elemento a elemento de una imagen en escala de grises con el mapa producido por el modelo
+ANN, véase la Fig. 4A. El enmascaramiento correcto consistió en enmascarar una imagen con el mapa producido por
+la ANN para esa imagen. El enmascaramiento incorrecto consistió en enmascarar una imagen con el mapa de atención
+producido por la ANN para diferentes imágenes. Ejemplos representativos de las máscaras junto con las
+imágenes originales en color se muestran en la Fig. 4C.
+Basándonos en las clasificaciones de los mapas de ANN en términos de sus correlaciones máximas con el PC humano, predijimos
+que la precisión del reconocimiento humano debería ser significativamente más sensible a las regiones visuales
+reveladas por SGBP aplicado al modelo AlexNet que a las reveladas por los mapas máximos producidos
+por el mismo modelo usando los métodos de atención scorecam o Grad-CAM. Las pruebas t pareadas revelaron
+una diferencia significativamente mayor (p< 0,001) entre las puntuaciones d0 entre los tipos de mapas en la condición de enmascaramiento
+correcto (barras azules en la Fig. 4D) en relación con las diferencias en las puntuaciones d0 entre los tipos de mapas
+en la condición de enmascaramiento incorrecto (barras rojas en la Fig. 4D; véase el Apéndice para la definición de las puntuaciones d0).
+Esta interacción confirma la predicción de que la precisión del reconocimiento humano es, de hecho, significativamente más
+sensible a las regiones visuales reveladas por uno de los modelos y métodos de atención con las mayores
+correlaciones máximas con el PC humano, pero menos sensible a las reveladas por técnicas de atención pasiva
+aplicadas a un modelo que arrojó correlaciones máximas significativamente más bajas con el PC humano, aunque
+7
+Figura 4: Resultados del reconocimiento humano. A. Procedimiento de enmascaramiento. Enmascaramos las imágenes mediante un producto
+elemento a elemento de la imagen en escala de grises con el mapa de ANN. B. Diseño experimental. Los participantes vieron
+una imagen enmascarada durante 200 milisegundos. Luego seleccionaron los descriptores de palabras que mejor describían
+la imagen. C. Ejemplos de imágenes originales y las versiones enmascaradas correspondientes obtenidas de los
+mapas alexnet-SGBP preentrenados en ImageNet (alta correlación máxima con el PC humano), y del mismo
+modelo también preentrenado en ImageNet usando atención Grad-CAM (baja correlación máxima con el PC humano).
+D. Resultados generales de d0 para los experimentos usando mapas SGBP, Score-CAM y Grad-CAM. Los resultados
+revelan un d0 significativamente mayor para las imágenes enmascaradas correctamente (barra azul) en relación con las imágenes enmascaradas incorrectamente
+(barra roja) para los 3 tipos de mapas de ANN (p< 0,001, p< 0,001, p< 0,05 para mapas SGBP, Score-CAM y
+Grad-CAM, respectivamente). En la condición de enmascaramiento correcto (barras azules), hubo una diferencia significativa
+entre los resultados de d0 para los mapas SGBP en relación con los resultados de d0 para los mapas Score-CAM y
+Grad-CAM (p< 0,001). Las barras de error se calcularon a partir de 1000 muestras de arranque (bootstrapped) de las
+respuestas humanas.
+el enmascaramiento correcto produjo un aumento en la precisión del reconocimiento sobre el enmascaramiento incorrecto para los tres
+tipos de mapas (p< 0,001, Fig 4D). Las puntuaciones d0 desglosadas por imágenes individuales se pueden encontrar en el SI
+Apéndice, incluidos los mismos resultados mostrados en términos de precisión simple (% correcto) en lugar de d0
+(véase Fig. S6 del SI).
+6 Experimento de validación: la selectividad visual humana potencia el reconocimiento de la ANN
+Los resultados de los experimentos de reconocimiento acelerado humano sugirieron que evaluáramos la misma
+predicción en la dirección opuesta preguntando si el rendimiento de clasificación de la ANN es similarmente
+sensible a las regiones visuales reveladas por los mapas conductuales humanos. Para hacer esto, enmascaramos imágenes
+usando los seis mapas conductuales humanos diferentes, incluidos los mapas del PC humano (Fig. 3). Al igual que con
+los experimentos de reconocimiento humano, evaluamos si las ANN muestran un mejor rendimiento en la clasificación de
+imágenes enmascaradas correctamente en lugar de imágenes enmascaradas incorrectamente (es decir, imágenes emparejadas con la máscara
+de una imagen diferente). Además, probamos si las ANN muestran mejoras cuando las máscaras correctas
+se obtuvieron de las medidas conductuales que tenían las correlaciones máximas más altas con los mapas de la ANN
+(Fig. 3). Véase la Fig. 5A para una ilustración de todo el procedimiento.
+Medición del reconocimiento. En este experimento, evaluamos cómo el enmascaramiento afecta el reconocimiento de la ANN
+directamente. Por lo tanto, usamos la clasificación de la ANN de la imagen original sin enmascarar como línea base,
+y luego la comparamos con la clasificación en la imagen enmascarada correspondiente (correcta o incorrectamente).
+8
+Clasificaciones similares en ambos casos indicarían un buen rendimiento. Definimos la similitud entre
+clasificaciones de la siguiente manera. Para una ANN dada, tomamos la categoría top-1 (es decir, la categoría predicha
+con mayor confianza) para la imagen sin enmascarar, y calculamos su rango en las predicciones sobre la
+imagen enmascarada (r). Luego dividimos este rango por el número total de categorías (N) para normalizar las
+diferencias en el número de categorías entre los modelos entrenados en ImageNet, CIFAR-100 y Places365.
+Esta nueva cantidad, (r=N), rastrea inversamente la calidad del reconocimiento: es menor cuando el reconocimiento es bueno,
+y mayor cuando el reconocimiento es pobre. Para convertirlo en una medida que dé valores más altos para un mejor
+reconocimiento y valores más bajos para un reconocimiento más pobre (como con la métrica de precisión d0 humana), usamos
+N=(r+N) como nuestra medida final. Nos referimos a esta medida como rango inverso y la calculamos para todas
+las im%1%genes enmascaradas (correcta e incorrectamente).
+Resultados. Calculamos el rango inverso en todos los modelos, para todos los tipos de mapas humanos (Secci%1%n
+2), as%1% como para ambos tipos de enmascaramiento (correcto, incorrecto). Descubrimos que las im%1%genes
+enmascaradas correctamente son universalmente m%1%s reconocibles (tienen una media de rango inverso m%1%s alta) que las im%1%genes
+enmascaradas incorrectamente, en cada uno de los diferentes mapas humanos (Fig. 5B, p<0:001). Este hallazgo valida nuestra
+predicci%1%n central de que las RNA deber%1%an ser sensibles a las regiones visuales reveladas por las medidas humanas.
+Las im%1%genes enmascaradas tambi%1%n fueron m%1%s o menos f%1%ciles de reconocer seg%1%n el tipo de mapa humano, y encontramos
+un efecto principal significativo del tipo de mapa conductual sobre la media general del rango inverso (F(6,176) = 49.65,
+p< 0.001) en la direcci%1%n predicha: los mapas humanos que ten%1%an correlaciones pico m%1%s altas con los mapas de las RNA
+tambi%1%n produjeron puntuaciones de rango inverso generales m%1%s altas. Tambi%1%n encontramos una interacci%1%n significativa entre
+la condici%1%n de enmascaramiento (correcto frente a incorrecto) y el tipo de mapa, lo que indica que los diferentes mapas
+conductuales humanos tienen un impacto directo en la reconocibilidad (la diferencia en el rango inverso entre las condiciones de enmascaramiento
+correcta e incorrecta (F(6,176) = 6.54, p< 0.001). Este hallazgo es clave, porque confirma un
+cambio en el rendimiento de reconocimiento que se predice a partir de las diferencias en las correlaciones pico generales
+de los mapas de las RNA con los diferentes mapas humanos. Al igual que la interacci%1%n que observamos con el experimento
+de reconocimiento humano, muestra que las medidas conductuales que ten%1%an correlaciones pico m%1%s altas con los
+mapas de las RNA (como los mapas de calificaci%1%n de parches) tambi%1%n dieron mayores diferencias en las puntuaciones de rango inverso entre
+las condiciones de enmascaramiento, mientras que otros, como los mapas de fijaci%1%n, dieron diferencias de puntuaci%1%n de rango inverso menores
+entre las condiciones de enmascaramiento. Se pueden encontrar m%1%s detalles del an%1%lisis y los resultados en la Fig. del Ap%1%ndice
+S6.
+Figura 5: Resultados de reconocimiento de las RNA. A. Medici%1%n del reconocimiento. Como se describe en el texto, evaluamos directamente
+c%1%mo los m%1%scaras derivados de mapas humanos afectan el reconocimiento de las RNA examinando c%1%mo cambia el rango
+de la predicci%1%n de la categor%1%a de imagen superior al clasificar una imagen sin enmascarar cuando esa misma
+imagen se enmascara con el m%1%scara correcto o incorrecto. B. Rango inverso medio entre diferentes
+mapas humanos agrupados por enmascaramiento correcto frente a incorrecto, promediado entre todos los modelos de RNA e im%1%genes.
+Todos los mapas humanos dan un rango inverso m%1%s alto para el enmascaramiento correcto frente al incorrecto, validando la hip%1%tesis
+principal de que las RNA son sensibles a las regiones visuales resaltadas por los mapas humanos. Tambi%1%n encontramos una
+interacci%1%n en la direcci%1%n predicha: el efecto del enmascaramiento correcto tend%1%a a ser mayor cuando los mapas
+proven%1%an de los resultados conductuales que estaban m%1%s altamente correlacionados con los mapas de las RNA en general.
+9
+7 Discusi%1%n
+Utilizando una variedad de medidas conductuales humanas, modelos de RNA y t%1%cnicas de atenci%1%n (Fig. 2, Fig. 3),
+intentamos un examen exhaustivo de las similitudes y diferencias entre humanos y
+m%1%quinas con respecto a su selectividad visual a la informaci%1%n de la imagen. Alej%1%ndonos de trabajos anteriores,
+descubrimos que los mapas de las RNA son %1%ptimamente predictivos de una caracter%1%stica de selectividad visual humana latente que
+captura la variabilidad conjunta entre nuestras medidas conductuales humanas (PC humana; ver Fig. 3).
+Sorprendentemente, las arquitecturas simples y las t%1%cnicas de atenci%1%n basadas en retropropagaci%1%n guiada pasiva
+mostraron las correlaciones pico m%1%s altas con los datos humanos, y funcionaron significativamente mejor que
+los mapas producidos por t%1%cnicas basadas en atenci%1%n activa o mapeo de activaci%1%n de clase. Estos resultados
+sugieren que las mismas regiones visuales son informativas para humanos y m%1%quinas. Adem%1%s, comparar
+modelos para los cuales pudimos extraer mapas de atenci%1%n tanto activa como pasiva revel%1% que las arquitecturas de atenci%1%n
+activa producen consistentemente resultados menos similares a los humanos (ap%1%ndice SI secci%1%n D.2). Esto es
+digno de menci%1%n porque los modelos de atenci%1%n activa a menudo se han concebido con el objetivo de emular
+los mecanismos de atenci%1%n humana.
+En otro alejamiento de trabajos anteriores que comparan la atenci%1%n humana con la atenci%1%n de las RNA, validamos
+nuestros hallazgos correlacionales realizando dos experimentos causales. En el primero, tomamos los mapas de las RNA
+y los usamos para enmascarar im%1%genes presentadas a participantes humanos. Descubrimos que los humanos eran mejores
+clasificando im%1%genes que estaban enmascaradas con el mapa de RNA correcto en comparaci%1%n con mapas incorrectos,
+y que la diferencia en el rendimiento entre estas dos condiciones era mayor cuando los mapas de las RNA
+utilizados estaban m%1%s altamente correlacionados con los mapas de PC humana (Fig. 4). En el segundo experimento,
+usamos mapas humanos para enmascarar im%1%genes y medimos el efecto en el rendimiento de reconocimiento para los
+modelos de RNA. Nuevamente, descubrimos que el enmascaramiento incorrecto era m%1%s destructivo para el rendimiento de reconocimiento
+de las RNA que el enmascaramiento correcto (Fig. 1). Tambi%1%n descubrimos que el cambio en el rendimiento entre
+las dos condiciones tend%1%a a ser mayor cuando el enmascaramiento se realizaba utilizando mapas humanos que estaban
+m%1%s altamente correlacionados con los mapas de las RNA.
+Nuestros resultados sugieren que las regiones que son descubiertas por las t%1%cnicas de atenci%1%n tanto en humanos como en
+las RNA son, de hecho, mutuamente importantes para el reconocimiento. Adem%1%s, estos resultados muestran que podemos usar
+m%1%todos de aprendizaje autom%1%tico listos para usar (es decir, RNA y m%1%todos de interpretabilidad) para producir mapas de prominencia que pueden
+predecir la selectividad visual humana tan bien como los modelos personalizados (es decir, modelos de atenci%1%n visual
+que no son de aprendizaje profundo) dise%1%ados espec%1%ficamente para ese prop%1%sito. Incluimos predicciones realizadas por dos de esos modelos:
+Prominencia visual basada en grafos (GBVS) y Prominencia basada en mapas booleanos (BMS) [ 41,42] en el Ap%1%ndice
+SI (ver Fig. S3 y S4).
+Uno de los principales hallazgos de este art%1%culo es el hecho de que los mapas de las RNA m%1%s similares a los humanos tienden a ser m%1%s
+predictivos del componente compartido de la variabilidad conjunta entre las medidas humanas en lugar de cualquier
+medida humana individual. Aunque este hallazgo puede deberse en parte a una reducci%1%n del ruido de medici%1%n
+al sumar los mapas conductuales individuales, el hecho de que observamos variaciones sistem%1%ticas en las
+regiones visuales que est%1%n implicadas dependiendo de la tarea conductual (Fig. 3B), as%1% como una fiabilidad interna relativamente
+alta para cada una de las estimaciones (correlaciones de mitad dividida entre %1%= 0.63 - 0.92, ver
+Ap%1%ndice SI), sugiere lo contrario.
+La principal limitaci%1%n de este trabajo es la inclusi%1%n de un n%1%mero relativamente peque%1%o de im%1%genes. Esto se debe
+al gran n%1%mero de participantes necesarios para crear estimaciones detalladas para todos los mapas conductuales
+para cada una de las im%1%genes (requiriendo m%1%s de cien participantes para cada imagen). Adem%1%s,
+se requerir%1% trabajo adicional para explicar completamente los factores que contribuyen a una mayor similitud entre
+la atenci%1%n artificial y la selectividad visual humana, y las formas en que podemos idear sistemas que sean
+mejores modelos de visi%1%n biol%1%gica. Adem%1%s, si bien hacer que las redes artificiales sean m%1%s similares a los humanos
+tiene ventajas pr%1%cticas para mejorar su interpretabilidad, los escollos incluyen la introducci%1%n de sesgos indeseables
+[43, 44, 45]).
+En general, nuestros resultados allanan el camino para desarrollar nuevos puntos de referencia psicol%1%gicamente relevantes para evaluar
+los principales modelos de RNA, m%1%s all%1% de compararlos con la base neural de la visi%1%n biol%1%gica, o las
+distribuciones de sus representaciones aprendidas con la estructura de las representaciones psicol%1%gicas humanas.
+Estos resultados muestran nuevas formas de combinar las perspectivas del aprendizaje autom%1%tico y la ciencia cognitiva
+hacia el desarrollo de sistemas inteligentes m%1%s similares a los humanos.
+10
+Agradecimientos
+Este trabajo fue financiado por la Universidad de Princeton (n%1%mero de subvenci%1%n 1718550 de la Fundaci%1%n Nacional de
+Ciencias), as%1% como por la Sociedad Max Planck.
+Ap%1%ndice de "La atenci%1%n pasiva en redes neuronales artificiales
+predice la selectividad visual humana"
+A Modelos de RNA, atenci%1%n pasiva y atenci%1%n activa
+En el art%1%culo utilizamos la siguiente convenci%1%n de nomenclatura. La convenci%1%n de nomenclatura para mapas de atenci%1%n pasiva
+es <arquitectura>-<m%1%todo de atenci%1%n pasiva>-<I/C/P para ImageNet/CIFAR-100/Places365>.
+La convenci%1%n de nomenclatura para mapas de atenci%1%n activa es <m%1%dulo de atenci%1%n>-<arquitectura>-activa-<I/C
+para ImageNet/CIFAR-100>.
+Tabla 1: Experimentos con humanos
+Mapa de experimentos
+Nombre cortoAprox.
+participantes
+por imagen
+/experimentoTotal
+participantes (todas las imágenes
+/experimentos)Nuevo
+experimento
+Calificaciones de parches PATCH 9 225 Sí
+Precisión de discriminación D-PRIME 63 1.575 Sí
+Memoria espacial SPATIAL 90 2.250 Sí
+Fijaciones de visualización libre FREE (22) (22) No [33]1
+Fijaciones de bósqueda de prominencia SALIENCY (20) (20) No [33]1
+Fijaciones de bósqueda de objetos OBJECT (19) (38) No [33]1
+Validación de reconocimiento N/A 1.200 3.600 Sí
+Etiquetado N/A 5 1602Sí
+Tabla 2: Modelos de aprendizaje profundo evaluados
+Modelo N.º de parámetros Ref. del modelo Ref. de impl.
+CIFAR AlexNet 2,50 M [1] [46] (MIT)
+CIFAR VGG-19 (con BatchNorm) 20,09 M [47] [46] (MIT)
+CIFAR ResNet-110 1,73 M [34] [46] (MIT)
+ImageNet AlexNet 61,10 M [1] [48] (BSD-3)
+ImageNet VGG-16 (con BatchNorm) 138,37 M [47] [48] (BSD-3)
+ImageNet ResNet-101 44,55 M [34] [48] (BSD-3)
+ImageNet EfficientNet-B0 5,29 M [31] [49] (Apache 2.0)
+ImageNet ViT-S/16 22,05 M [30, 50] [49] (Apache 2.0)
+Places AlexNet 58,50 M [1] [37] (CC BY)
+Places ResNet-50 24,26 M [34] [37] (CC BY)
+CIFAR LTPA VGG 19,99 M [25, 47] [51] (GPLv3)
+CIFAR ABN ResNet-110 3,06 M [26, 34] [52] (MIT)
+CIFAR ABN DenseNet-BC ( L= 100 ,k= 12 ) 1,12 M [26, 53] [52] (MIT)
+ImageNet ABN ResNet-101 62,58 M [26, 34] [52] (MIT)
+1. Modelos ANN. Evaluamos varios modelos CNN diferentes, algunos con módulos de atención activa
+y otros sin ellos. Algunos de estos modelos fueron entrenados en CIFAR-100 [36], lo que significa que toman
+imágenes de 32x32 como entrada y las clasifican en 100 clases posibles; algunos fueron entrenados en ImageNet 2012
+1Los paréntesis indican datos disponibles póblicamente, véase [33] para más detalles. Las imágenes y los datos de fijación ocular se obtuvieron
+de https://data.mendeley.com/datasets/8rj98pp6km/1 .
+2Por razones técnicas, solo conservamos los datos de 125 participantes de los 160 totales que fueron reclutados
+para el experimento de etiquetado.
+11
+[35], lo que significa que toman imágenes de 224x224 como entrada y las clasifican en 1000 clases posibles; y
+algunos fueron entrenados en Places365-Standard [37], lo que significa que toman imágenes de 224x224 como entrada
+y las clasifican en 365 clases posibles. Los modelos particulares que evaluamos se enumeran en la Tabla 2. Los
+modelos en la parte superior de la tabla se evaluaron con métodos de atención pasiva, y los modelos en
+la parte inferior de la tabla tienen módulos de atención activa.
+2. Métodos de atención pasiva. Se han desarrollado métodos de atención pasiva para proporcionar información
+sobre a qué partes de una imagen de entrada está prestando atención un modelo. Además de las primeras
+técnicas basadas en gradientes [21, 22], utilizamos técnicas de mapeo de activación de clase [23, 24]. Adaptamos implementaciones
+de código abierto de PyTorch de estos métodos [54]3 (publicadas bajo la licencia MIT). Para cada método,
+calculamos mapas de atención con respecto a la predicción de clase superior realizada por el modelo. Para Grad-
+CAM, Score-CAM y CAMERAS, los mapas de activación se derivaron de la óltima capa convolucional.
+Describimos cada uno de los métodos a continuación:
+(a) Guided backpropagation (GBP) [22] – Esto calcula una versión imputada del gradiente. Es
+lo mismo que la retropropagación estándar, excepto que evita el flujo inverso de gradientes negativos
+poniéndolos a cero. Al hacerlo, utiliza capas superiores para "guiar" la retropropagación hacia las capas
+inferiores.
+(b) Guided gradientimage (GBPxIM) [38] – Es lo mismo que la salida de la retropropagación guiada,
+excepto que se multiplica por la imagen de entrada (normalizada). A grandes rasgos, esto proporciona una aproximación de primer orden
+del efecto de establecer cualquier píxel de entrada dado en 0.
+(c) SmoothGrad con retropropagación guiada (SGBP) [39] – Este método intenta abordar el
+ruido en las visualizaciones de gradiente sin procesar. Los autores postulan que este ruido se debe a que el
+gradiente puede fluctuar bruscamente a pequeñas escalas, lo cual parece plausible, especialmente dado que,
+debido a las funciones de activación ReLU, la salida generalmente ni siquiera es continuamente diferenciable.
+Para abordar esto, SmoothGrad añade ruido gaussiano a la entrada original y realiza una retropropagación
+guiada, repite esto para generar una muestra de mapas de sensibilidad y luego los promedia
+para producir el mapa de sensibilidad final. Utilizamos un tamaño de muestra de 30 y establecimos  de tal manera
+que el nivel de ruido fuera del 10%.
+Los siguientes tres métodos se basan en mapas de activación de clase (CAM) [10]. El método CAM original
+se basa en una capa de agrupación promedio global (GAP) entre la óltima capa convolucional y la capa
+totalmente conectada en una CNN de clasificación de imágenes. Una capa GAP simplemente calcula el valor promedio
+sobre cada mapa de activación en la óltima capa convolucional, y utiliza estos promedios como entradas en la
+capa totalmente conectada. El CAM se define entonces como la combinación lineal de estos mapas de activación finales,
+ponderados por los pesos de la clase objetivo en la capa totalmente conectada. Este CAM indica las
+regiones discriminativas de la imagen utilizadas por la CNN para identificar esa clase. Dado que no todas las arquitecturas
+CNN tienen una capa GAP, se han desarrollado varias técnicas estrechamente relacionadas que no
+dependen de una capa GAP. Describimos los tres métodos que utilizamos a continuación:
+(d) Grad-CAM [23] – Esto significa mapeo de activación de clase ponderado por gradiente. Es lo mismo
+que el CAM estándar, excepto que en lugar de depender de una capa GAP, Grad-CAM utiliza gradientes para
+ponderar cada mapa de activación.
+(e) Score-CAM [24] – Existen varios problemas con los enfoques basados en gradientes como Grad-CAM,
+como que los gradientes son ruidosos y tienden a desaparecer. Por lo tanto, Score-CAM evita los gradientes
+por completo. Score-CAM es lo mismo que el CAM estándar, excepto que en lugar de depender de una capa GAP,
+Score-CAM utiliza puntuaciones de paso hacia adelante para ponderar cada mapa de activación. La puntuación de paso hacia adelante
+de un mapa de activación para una clase determinada se define como la puntuación del modelo para esa clase cuando
+la imagen de entrada está enmascarada por el mapa de activación.
+(f) CAMERAS [40] – Los métodos CAM generalmente se basan en los mapas de activación de baja resolución de
+la óltima capa convolucional, lo que da como resultado mapas de prominencia que pueden ser imprecisos. CAMERAS
+aborda esto mediante el muestreo ascendente/descendente de la imagen de entrada a móltiples resoluciones (utilizamos resoluciones
+de 100x100, 224x224 y 1000x1000) y pasando cada una de ellas a través de la ANN. Los gradientes y activaciones resultantes
+se promedian y luego se utilizan para producir el mapa de activación de clase final y fusionado.
+mapa.
+3Tenga en cuenta que realizamos algunas modificaciones en este código, y estas modificaciones están presentes en nuestros materiales
+suplementarios. En particular, corregimos la implementación de SmoothGrad para que  se calcule correctamente, y
+generalizamos la implementación de la retropropagación guiada (y, por lo tanto, todos los demás métodos que dependen de la retropropagación
+guiada) para que funcione con arquitecturas distintas a AlexNet y VGGNet. Nuestro código está disponible en
+https://github.com/czhao39/neurips-attention .
+12
+Utilizamos cada uno de los métodos de atención pasiva anteriores para obtener mapas de atención de cada uno de los
+modelos en la parte superior de la Tabla 2.
+3. Métodos de atención activa. Relativamente hace poco tiempo en el área de la visión artificial, se han desarrollado
+algunos modelos que tienen módulos de atención activa integrados en sus arquitecturas, de modo que estos modelos
+prestan atención explícitamente a ciertas ubicaciones en la entrada. Evaluamos dos módulos de atención activa diferentes,
+que describimos a continuación:
+(a) Learn to Pay Attention (LTPA) [25] – Nos referimos a esta arquitectura por el título de su artículo, LTPA.
+En particular, utilizamos el modelo (VGG-att3)-concat-pc definido en el artículo, y aplicamos atención
+antes de las capas de agrupación máxima (max-pooling). El modelo se basa en una arquitectura VGGNet, con tres
+estimadores de atención en capas intermedias dentro de la CNN. De los tres estimadores de atención, utilizamos
+los mapas de atención producidos por el estimador central en nuestros análisis.
+(b) Attention Branch Network (ABN) [26] – ABN también utiliza un módulo de atención entrenable de extremo a extremo.
+ABN consta de tres módulos: extractor de características, rama de atención y rama de percepción.
+El extractor de características y la rama de percepción se construyen dividiendo una CNN de referencia
+en dos partes. La rama de atención se coloca después del extractor de características y se basa en el mapeo de
+activación de clase. Utilizamos el CAM resultante como mapa de atención en nuestros análisis.
+Evaluamos los modelos LTPA y ABN enumerados en la parte inferior de la Tabla 2.
+B Modelos no basados en ANN de la atención humana
+El objetivo de este trabajo es evaluar la selectividad visual de las ANN en relación con la selectividad visual humana.
+En particular, no afirmamos que la prominencia de las ANN represente el estado del arte en el modelado de humanos.
+No obstante, sigue siendo instructivo comparar la prominencia de las ANN con modelos no basados en ANN de la atención humana
+(es decir, modelos diseñados específicamente para predecir la atención humana). Examinamos dos modelos de
+estado del arte no basados en ANN de la atención humana:
+1. Prominencia visual basada en grafos (GBVS) [ 41] – GBVS primero calcula mapas de características
+estándar inspirados biológicamente (filtros de Gabor, mapas de contraste y mapas de luminancia), luego utiliza un
+enfoque basado en grafos para calcular mapas de activación sobre estos mapas de características que pretenden
+resaltar regiones localmente “inusuales”, luego utiliza un enfoque basado en grafos para normalizar estos
+mapas de activación de una manera que concentra la masa en estos mapas y, finalmente, los suma
+todos. Este enfoque es naturalmente paralelizable, lo que sugiere plausibilidad biológica.
+2. Prominencia basada en mapas booleanos (BMS) [ 42] – A diferencia de la mayoría de los modelos que se centran en
+las propiedades de los parches de imagen locales (por ejemplo, contraste y rareza), BMS intenta modelar un fenómeno
+perceptual global que se ha descubierto que es relevante para la atención visual humana: la segregación
+figura-fondo. En particular, BMS calcula un mapa de prominencia detectando regiones rodeadas
+en una imagen.
+C Estimación de la selectividad visual humana
+C.1 Diseño experimental y procedimiento
+Tarea de calificación de parches de “informatividad”. Utilizamos el procedimiento descrito por [ 28,29] para generar
+mapas densos de “significado” para las 25 imágenes (tomadas de la base de datos de imágenes utilizada por [ 33] para las cuales
+estaban disponibles patrones detallados de fijación de movimiento ocular). Para los parches, extrajimos regiones circulares
+de la imagen a partir de una cuadrícula regular de 12 por 12 sobre toda la imagen. Los parches se extrajeron de
+versiones de alta resolución de las imágenes, que eran imágenes a todo color de 2430 por 2430 píxeles. El diámetro
+de los parches era de 442 píxeles (véase la Fig. 1A del Apéndice SI). Durante el experimento, presentamos
+cada uno de los parches junto con una pequeña miniatura de la imagen completa que incluía un marcador circular
+verde sobre la imagen para indicar de dónde se extrajo el parche, para dar contexto. Los participantes
+calificaron la “informatividad o reconocibilidad” del contenido de la imagen revelado por cada uno de los parches
+usando una escala de Likert (1 = “Reconocibilidad muy baja”, 2 = “Reconocibilidad baja”, 3 = “Reconocibilidad
+algo baja”, 4 = “Reconocibilidad algo alta”, 5 = “Reconocibilidad alta”, 6 = “Reconocibilidad muy alta”),
+véase la Fig. 1A del Apéndice SI). En el experimento, los términos “informatividad” y
+“reconocibilidad” se utilizaron indistintamente. Los participantes calificaron los 144 parches para una imagen dada por
+experimento, y obtuvimos juicios de 9 participantes únicos para cada parche de imagen a través de AMT.
+A los participantes se les pagaron $2 por su participación. Las instrucciones exactas al inicio del experimento
+13
+fueron las siguientes: “En la tarea, verá un parche de imagen circular junto con una miniatura de la imagen
+completa de la cual se tomó el parche para proporcionar contexto. Un círculo sobre la miniatura completa de la imagen
+indicará la ubicación del parche. Su trabajo es simplemente calificar el contenido revelado dentro de cada
+parche de imagen circular (NO la imagen completa) en términos de qué tan RECONOCIBLE o INFORMATIVO
+es usando una escala de Likert de 6 puntos (‘muy baja’, ‘baja’, ‘algo baja’, ‘algo alta’, ‘alta’, ‘muy
+alta’). No hay respuesta correcta o incorrecta”. La Fig. 1D del Apéndice SI muestra los resultados finales del mapa para esta
+tarea, para las 25 imágenes.
+Tarea de discriminación de sensibilidad al cambio. Utilizamos el mismo diseño y procedimiento descrito en [ 32].
+Comenzamos produciendo una cuadrícula regular de posibles ubicaciones de puntos que abarcaba toda el área de cada
+una de las imágenes (véase la Fig. 1B del Apéndice SI). Los puntos de la cuadrícula estaban separados por 7 píxeles. Durante la tarea,
+los participantes vieron una imagen presentada durante 1000 ms con un punto rojo mostrado sobre ella (Fig. 1B
+del Apéndice SI). Tras una pausa en blanco de 1000 ms, la imagen reapareció con el punto ya sea en la misma
+ubicación exacta en relación con la imagen o en una posición desplazada. En la condición “desplazada”, el punto se
+desplazó 6 píxeles en algún lugar a lo largo de un radio circular alrededor de la ubicación original del punto, muestreado al
+azar. La segunda pantalla permaneció durante 1000 ms en la pantalla y fue seguida por una 2AFC (“punto
+rojo igual”, o “punto rojo desplazado”). Los participantes podían tomarse el tiempo que quisieran para elegir una respuesta,
+aunque tenían que completar el experimento dentro de una hora antes de que el experimento expirara en
+AMT. Obtuvimos respuestas de un total de 9 participantes para cada punto de la cuadrícula, y para cada condición
+(“igual” o “desplazado”). Las instrucciones completas al inicio del experimento fueron las siguientes: “En este
+experimento, verá dos imágenes presentadas una tras otra. Estas imágenes tendrán un punto rojo
+colocado sobre ellas. Su tarea es determinar si el punto rojo está en el mismo lugar en relación con la imagen para
+ambas imágenes en el par, o si el punto rojo aparece desplazado la segunda vez que se presenta. NOTA: Las
+pantallas se mostrarán en posiciones aleatorias en la pantalla, ¡incluso en casos en los que el punto rojo se coloque en
+el LUGAR EXACTAMENTE IGUAL sobre la imagen! Así que parte del desafío es ignorar el desplazamiento aleatorio
+de la pantalla general y centrarse en las posiciones RELATIVAS de los puntos en relación con las imágenes,
+ignorando los desplazamientos generales aleatorios”. Para el experimento de discriminación, la compensación fue
+de $1.5, e incluyó 120 ensayos. Los participantes podían participar en tantos experimentos de discriminación como
+desearan.
+Tarea de memoria espacial. Utilizamos el mismo diseño y procedimiento introducido por [ 32] para estimar los
+anteriores de memoria espacial. A los participantes se les presentó una imagen con un punto rojo inicializado en algún lugar
+sobre la imagen durante 1000 ms. La ubicación del punto se muestreó a partir de una distribución uniforme.
+Se instruyó a los participantes para que reprodujeran la ubicación exacta del punto en relación con la imagen de
+memoria con la mayor precisión posible. Las instrucciones exactas fueron: “En esta tarea, se mostrará una pantalla de imagen de fondo
+con un punto rojo sobre ella durante algún tiempo, y será seguida por una pantalla en blanco. La
+imagen de fondo reaparecerá pero sin el punto rojo dentro. ¡Su tarea será colocar el punto
+en la posición exacta donde lo vio anteriormente (en relación con el fondo)!”. Las posiciones generales
+de las pantallas, incluyendo el punto y la imagen, fueron desplazadas por un desplazamiento horizontal y vertical aleatorio
+entre 0 y 80 píxeles en el lienzo de la pantalla (para evitar una estrategia de marcar las
+posiciones absolutas de los puntos en la pantalla). La respuesta del participante se envió a otro
+participante en AMT que realizó la misma tarea, convirtiéndose su respuesta en el estímulo para el
+siguiente participante (y así sucesivamente). Se completó un total de veinte iteraciones (generaciones) del proceso
+para cada cadena (Hubo un total de 250 cadenas para cada imagen, comenzando como inicializaciones de ubicación de puntos aleatorias
+sobre la imagen). Terminamos cada experimento después de aproximadamente 12 horas. La participación típica
+incluyó 105 ensayos, y el tiempo promedio necesario para completar la tarea fue de aproximadamente 12-14
+minutos. Un experimento típico incluyó alrededor de 90 participantes. La compensación por participar en la
+tarea dependía del desempeño (entre $1.4 y $1.5). Los participantes podían participar solo una vez
+por experimento, pero podían participar en más de un experimento (para más de una imagen). Solo
+retuvimos las cadenas que alcanzaron las veinte iteraciones completas. Los participantes completaron 10 ensayos de práctica
+antes de pasar a los 95 ensayos experimentales.
+C.2 Fiabilidad entre participantes en las medidas conductuales
+Evaluamos la fiabilidad interna de nuestras estimaciones conductuales utilizando la fiabilidad de división por mitades. Calculamos
+100 divisiones aleatorias de los datos para cada tarea conductual humana y medimos el promedio de las
+correlaciones de división por mitades para los 100 pares de división por mitades con la corrección de Spearman-Brown. Los resultados
+fueron: =.85 para las estimaciones de calificación de parches, =.88 para fijaciones libres, =.92 para búsqueda de objetos con señales
+fijaciones, σ=.87 para las fijaciones de bósqueda de prominencia, σ=.63 para los KDE de memoria espacial, y σ=.75 para
+los mapas de precisión de discriminación d'.
+14
+C.3 Estimación de mapas
+Estimación del mapa de parches de “informatividad”. Para calcular los mapas completos a partir de las valoraciones de los parches, promediamos
+las valoraciones realizadas para todos los parches en una ubicación de píxel determinada y las valoraciones realizadas en las ubicaciones de píxeles
+vecinas ponderadas por un núcleo gaussiano isotrópico (como una interpolación ponderada de las valoraciones en un
+píxel determinado con las valoraciones en las ubicaciones de píxeles vecinas). Para aumentar el rango dinámico, luego
+exponenciamos el mapa resultante elevando al cuadrado cada uno de los valores individuales en el mapa para obtener los
+mapas finales. La Fig. 1D del Apéndice SI muestra los resultados finales para todas las imágenes.
+Estimación del mapa de sensibilidad al cambio. Obtuvimos valores de d' para cada uno de los puntos de la cuadrícula de discriminación
+utilizando las respuestas de 2AFC obtenidas para cada punto de la cuadrícula (véase la fórmula para calcular d' incluida
+en el Apéndice F.1). Luego convolucionamos la cuadrícula de valores d' brutos con un núcleo gaussiano fijo. A continuación,
+generamos estimaciones de mapas d' continuos completos interpolando entre los puntos de la cuadrícula mediante interpolación
+cóbica. Finalmente, para aumentar el rango dinámico, exponenciamos el resultado final elevando al cuadrado
+cada uno de los valores del mapa. La Fig. 1B del Apéndice SI muestra los resultados, incluidos los valores de los puntos de la cuadrícula d' brutos,
+los valores de los puntos de la cuadrícula d' suavizados antes de la interpolación y los mapas d' interpolados suavizados
+(mapas finales de precisión de discriminación) para una de las imágenes. La Fig. 1D del Apéndice SI muestra las
+estimaciones de sensibilidad al cambio interpoladas finales para todas las imágenes.
+Estimación de densidad de kernel (KDE) de memoria espacial. Calculamos los KDE utilizando los datos de la
+óltima iteración (vigésima) de las cadenas de reproducción en serie. Para cada punto en la vigésima iteración, calculamos
+un núcleo gaussiano centrado en ese punto con una matriz de covarianza diagonal. Luego sumamos todos los
+núcleos gaussianos y normalizamos para obtener el KDE final. Los KDE finales se muestran en la Fig. 1D
+del Apéndice SI.
+Fijaciones libres, fijaciones de bósqueda de objetos con pistas y fijaciones de bósqueda de prominencia. Para calcular los mapas de
+los datos de fijaciones, utilizamos los datos brutos de movimientos oculares en [33], que consistían en coordenadas (x,y)
+de las fijaciones sobre las imágenes, y utilizamos el mismo procedimiento de estimación de densidad de kernel utilizado para la
+tarea de memoria espacial (véase arriba) para obtener los mapas finales. Estos se muestran en la Fig. 1D del Apéndice SI.
+D Comparación de mapas humanos y de ANN
+D.1 Análisis de componentes principales (PCA) para estimar el PC humano
+Para estimar el componente compartido de la varianza entre todos los mapas conductuales humanos,
+realizamos un análisis de componentes principales (PCA) con los mapas humanos concatenados como entrada (una
+matriz de 250.000 x 6 que contiene 6 versiones vectorizadas de las concatenaciones de los mapas en las 25
+imágenes de 100 x 100, para cada tipo de mapa). Estandarizamos (z-scored) cada una de las 6 concatenaciones de mapas
+humanos de 2.500 x 100 antes de vectorizarlas, y luego las concatenamos en la matriz completa de 250.000 x 6
+para la entrada al PCA. Utilizamos la función spca de MATLAB para obtener los 6 coeficientes de PCA
+(cargas) para cada uno de los vectores de mapas humanos que explican la varianza compartida máxima entre ellos.
+Luego obtuvimos el PC humano como una combinación lineal de los 6 tipos de mapas humanos utilizando estas cargas
+factoriales. Debido a que no queríamos sobrerrepresentar los tres mapas de fijaciones humanas (que estaban
+altamente intercorrelacionados (r= 0,72-0,86), ponderamos cada uno a la baja multiplicándolos por un factor de √
+1
+3
+para obtener el mapa de PC final. Las imágenes del mapa de PC para las 25 imágenes se muestran en la Fig. 1E del Apéndice SI.
+El primer PC explica el 53,3% de la varianza en las medidas conductuales humanas (mientras que los siguientes
+tres componentes explican el 19,9%, 12,4% y 6,8% de la varianza).
+D.2 Predicción del PC humano y mapas conductuales utilizando la atención de ANN
+Para cada tipo de mapa humano (incluido el PC humano), calculamos la correlación promedio máxima
+entre los 25 mapas de imágenes (que se redimensionaron a imágenes de 100 x 100) y los mapas de atención correspondientes
+producidos por cada uno de los métodos de ANN. Para cada método de ANN, buscamos en un rango de parámetros de suavizado
+de σ = 0-30 y seleccionamos el que produjo la correlación promedio máxima
+(en todas las 25 imágenes) de los mapas del método de ANN con los mapas humanos correspondientes suavizando cada uno
+usando la función imgaussfilt de MATLAB (véase la Fig. 2A del Apéndice SI). Los gráficos de barras que muestran los métodos de ANN
+ordenados por la correlación promedio máxima con cada uno de los mapas conductuales humanos se muestran en la Fig. 2B-H del Apéndice SI.
+Las barras de error para cada uno de los métodos de ANN mostrados en cada gráfico de barras se obtuvieron
+remuestreando los datos humanos con reemplazo y estimando 100 nuevos mapas humanos, y luego tomando
+la desviación estándar de las correlaciones promediadas de cada una de las 100 estimaciones de mapas bootstrapped
+15
+Figura 1: Tareas conductuales humanas, procedimientos de generación de mapas y resultados para todas las imágenes. A.
+Tarea de valoraciones de parches de “informatividad” y estimación de mapas. Para cada píxel, los mapas se obtuvieron
+promediando las valoraciones dadas para los parches que se superponían con ese píxel, incluidas las valoraciones dadas para
+ubicaciones vecinas ponderadas por un gaussiano isotrópico centrado en el píxel. B. Tarea de discriminación
+y procedimiento de generación de mapas. Los participantes completaron tareas de 2AFC para cada punto de la cuadrícula muestreado de
+una cuadrícula regular de ubicaciones sobre la imagen. Para cada punto, calculamos d' utilizando las respuestas de 2AFC,
+suavizamos los valores d' de la cuadrícula e interpolamos entre ellos para obtener estimaciones continuas de sensibilidad al cambio
+sobre todas las imágenes. Para ambos experimentos, exponenciamos los valores finales del mapa elevando al cuadrado
+cada valor para aumentar el rango dinámico. C. Estimaciones de localización de memoria espacial y
+procedimiento de reproducción en serie. Se instruyó a los participantes para que recordaran ubicaciones precisas de puntos
+de memoria. Cada respuesta de una iteración determinada en la cadena se envió al siguiente participante
+en la iteración posterior. Se muestran las estimaciones de densidad de kernel (KDE) de los resultados en cada una de las iteraciones
+de la cadena, incluida la estimación final (vigésima). D. Resultados de mapas conductuales para todas las tareas,
+incluidas las 3 fijaciones (véase [33] para más detalles). E. Mapas de PC humanos para todas las imágenes.
+con los mapas del método de ANN suavizados de manera óptima en todas las 25 imágenes. Para el PC humano, las 100
+estimaciones de mapas bootstrapped se obtuvieron mediante una combinación lineal de las 100 estimaciones de mapas de muestra
+bootstrapped obtenidas para cada uno de los 6 mapas conductuales utilizando los pesos (cargas) del
+PCA (véase la sección anterior para los detalles del PCA). Las pruebas t pareadas que comparan los mapas máximos del método de ANN
+con todos los demás mapas de métodos de ANN revelaron correlaciones significativamente más altas para los mapas producidos por
+AlexNet preentrenada en ImageNet utilizando SGBP en relación con la mayoría de los métodos de ANN restantes para
+mapas humanos, excepto los mapas de fijación de bósqueda de objetos (p< 0,001; aplicamos la corrección de Bonferroni
+para correcciones móltiples; véase la Fig. 2 del Apéndice SI). Ejemplos cualitativos de los mapas de ANN, incluidos
+ejemplos suavizados y no suavizados (ajustados a los mapas de PC humanos), se muestran en la Fig. 3A del Apéndice SI.
+Los ejemplos mostrados incluyen mapas de ANN que estuvieron entre los principales predictores de los mapas de PC humanos, así
+como los predictores más bajos de los mapas de PC humanos (Fig. 3A del Apéndice SI).
+Las correlaciones máximas promedio generales logradas entre los mapas de ANN suavizados y los mapas de PC humanos
+fueron más altas que las correlaciones máximas logradas entre los mapas de ANN optimizados para cada
+mapa humano individual. Este hallazgo se ilustra en la Fig. F3B del texto principal para los resultados de las valoraciones de parches
+humanos, y para los 6 mapas conductuales humanos en la Fig. 4 del Apéndice SI. Esto indica que los
+mapas de ANN capturan un componente compartido de la variabilidad en todas las medidas conductuales humanas en lugar
+de la varianza ónica capturada por cualquiera de los mapas humanos individuales.
+16
+Figura 2: Atención de ANN y selectividad visual humana. A. Esquema del procedimiento de comparación
+de mapas de ANN y humanos. Ajustamos un parámetro de suavizado que maximizó la correlación promedio (en
+todas las 25 imágenes) de los mapas de ANN suavizados con los mapas humanos correspondientes. El esquema
+ilustra un ejemplo para una sola imagen, correlacionando un mapa de atención de ANN suavizado con el
+mapa de PC humano correspondiente. B. Correlaciones promedio máximas ordenadas en todas las 25 imágenes para todas las ANN
+se asignan a los mapas de PC humanos. Los mapas producidos por AlexNet preentrenada en ImageNet analizados usando
+la retropropagación guiada suavizada (SGBP, por sus siglas en inglés) mostraron una correlación significativamente mayor con los
+mapas humanos que la mayoría de los mapas de ANN restantes (p < 0.001; con la corrección de Bonferroni para comparaciones
+múltiples aplicada). C. Resultados para los mapas de calificaciones de parches de "informatividad". Al igual que con los resultados de PC
+humanos, los mismos mapas de ANN superaron a los mapas de ANN restantes (p < 0.001). Los paneles D-H muestran
+los resultados para todos los mapas humanos restantes. Muestran resultados similares, con los métodos de retropropagación
+guiada produciendo mapas de ANN que fueron más predictivos que otros en general (p < 0.001).
+17
+Figura 3: Mapas de PC humanos y mapas de ANN (ejemplos suavizados de forma óptima y ejemplos crudos sin suavizar).
+A. Mapas de PC humanos (primera fila de cada grupo de tres). La segunda fila en cada grupo de tres muestra
+los mapas de ANN suavizados de forma óptima, y la tercera fila en cada grupo muestra los mapas de ANN
+crudos sin suavizar, para todas las imágenes. Se muestran ejemplos de algunos de los mapas de ANN con mejor rendimiento, incluyendo
+ejemplos de rendimiento intermedio y peor. El pico de correlaciones promedio con los mapas de PC humanos
+logrado con el suavizado óptimo se muestra para cada tipo de mapa de ANN.
+Con respecto a la atención pasiva y activa, observamos resultados más similares a los humanos utilizando técnicas de atención
+pasiva aplicadas a los mismos modelos para los cuales pudimos extraer mapas de atención activa. En
+particular, encontramos que LTPA (que es un modelo VGGNet con un módulo de atención activa añadido,
+y está entrenado en CIFAR-100) logró una correlación máxima con el PC humano de r = 0.53, mientras que
+SGBP aplicado a VGG19 (también entrenado en CIFAR-100) logró una correlación máxima más alta de r =
+0.64 (p < 0.001). De manera similar, ABN ResNet-110 (que es un modelo ResNet-110 con un módulo de atención
+activa añadido entrenado en CIFAR-100) logró una correlación máxima de r = 0.31, mientras que SGBP aplicado
+a ResNet-110 "vainilla" produjo una correlación máxima mucho más alta de r = 0.68 (p < 0.001). Finalmente,
+ABN ResNet-101 (entrenado en ImageNet) logró una correlación máxima de r = 0.32, mientras que SGBP aplicado
+a ResNet-101 (también entrenado en ImageNet) tiene una correlación máxima más alta de r = 0.63 (p < 0.001). Estos
+resultados indican que comparar redes discriminadoras idénticas para las cuales pudimos obtener tanto
+mapas de atención pasiva como activa muestra que las redes de atención activa producen resultados mucho menos
+similares a los humanos.
+D.3 Comparación estadística de las correlaciones promediadas
+Al comparar las correlaciones promediadas entre diferentes métodos o conjuntos de entrenamiento, calculamos
+las correlaciones máximas promediadas para cada condición y para cada imagen. Para cada comparación, nosotros
+18
+Figura 4: Correlaciones máximas entre todos los mapas de ANN y el PC humano (eje x) y correlación máxima
+entre todos los mapas de ANN y cada uno de los mapas conductuales humanos (eje y). Las barras de error se estimaron
+a partir de 100 muestras de arranque (bootstrapped) de los datos humanos. A. Resultados para el experimento de calificaciones de parches mostrado
+en la Fig. F3B en el texto principal. Los puntos trazados debajo de la línea diagonal punteada dentro del área
+sombreada en azul corresponden a tipos de mapas de ANN que lograron correlaciones máximas con los mapas de PC humanos que fueron
+más altas que las correlaciones máximas correspondientes de los mismos mapas de ANN con los tipos de mapas
+humanos particulares mostrados. Los resultados para los mapas d0 de precisión de discriminación, los mapas KDE de memoria espacial y los
+tres mapas de fijación de movimiento ocular se muestran en los paneles B-F. El hecho de que las correlaciones promedio máximas
+logradas por los mapas de ANN de mayor rendimiento con los mapas de PC humanos sean en general más altas que aquellas
+logradas por los mismos mapas de ANN optimizados para cada mapa humano individual indica que los mapas de ANN más
+similares a los humanos capturan un componente compartido de la variabilidad en todas las medidas conductuales
+humanas en lugar de la varianza única capturada por cualquiera de los mapas conductuales individuales. Tenga en cuenta que,
+también incluimos las correlaciones máximas logradas por métodos de atención computacional que no son de aprendizaje profundo en
+cada subgráfico. Estas son las correlaciones máximas para los métodos de Saliencia Visual basada en Grafos (GBVS) y Saliencia basada en
+Mapas Booleanos (BMS). Estos resultados muestran que podemos usar ANN y métodos de interpretabilidad listos para usar
+para producir mapas de saliencia que pueden predecir la selectividad visual humana tan
+bien como los modelos personalizados (es decir, modelos de atención visual que no son de aprendizaje profundo) diseñados específicamente para ese
+propósito.
+luego realizamos una prueba t pareada en las 25 imágenes para los dos vectores promediados. Cuando se informaron múltiples
+comparaciones, utilizamos la corrección de Bonferroni.
+E Experimentos de reconocimiento humano: diseño
+E.1 Experimento de reconocimiento humano: diseño experimental
+Los participantes completaron una tarea de categorización acelerada para 10 imágenes (ensayos). Los 10 ensayos estaban
+compuestos por una permutación única de un multiconjunto de 5 casos de imágenes enmascaradas correctamente y 5 casos de imágenes incorrectamente
+enmascaradas. Las 10 imágenes fueron un conjunto de imágenes únicas muestreadas sin reemplazo del
+conjunto completo de 25 imágenes. Cada conjunto no contenía más de una imagen que contuviera la misma etiqueta de objeto
+(las etiquetas se obtuvieron mediante crowdsourcing, ver más abajo). Por ejemplo, un conjunto solo podría contener
+una imagen de un automóvil y una calle. Generamos 200 conjuntos de 10 imágenes con 5 casos enmascarados correctamente y 5
+casos enmascarados incorrectamente cada uno, asegurando que el número total de casos enmascarados correctamente e incorrectamente
+19
+Figura 5: Diseño y procedimiento del experimento de reconocimiento humano. A. Procedimiento de enmascaramiento. Versiones en escala de grises
+de las imágenes originales fueron enmascaradas mediante un producto elemento a elemento con mapas de ANN suavizados
+que fueron umbralizados para revelar el 50% del área total de la imagen. El enmascaramiento correcto consistió en
+usar el mapa de ANN suavizado obtenido para la misma imagen como máscara, mientras que el enmascaramiento incorrecto
+consistió en usar un mapa de ANN obtenido de una imagen diferente, con una rotación aleatoria aplicada.
+Solo se retuvieron para el enmascaramiento incorrecto los mapas incorrectos que estaban correlacionados de forma relativamente débil con la máscara correcta (menos de r = 0.4).
+B. Captura de pantalla de las instrucciones del experimento de Amazon Mechanical Turk (AMT).
+C. Todas las imágenes RGB originales y ejemplos representativos de imágenes enmascaradas correctamente e
+incorrectamente para cada experimento.
+casos enmascarados se igualó para cada imagen. Esto produjo un total de 2000 imágenes enmascaradas únicas
+(Ver la Fig. 5C del Apéndice SI para ejemplos representativos, para cada una de las 25 imágenes).
+El enmascaramiento se realizó de la siguiente manera. La imagen se convirtió a escala de grises (para evitar que los participantes
+usaran señales de color). La máscara era un mapa de ANN suavizado usando el parámetro de suavizado que produjo
+la correlación máxima con los datos humanos. Comenzamos umbralizando el mapa para asegurar que solo el 50%
+de sus valores estuvieran por encima de 0 (como una forma de igualar aproximadamente la cantidad de área de la imagen que se revela
+bajo la máscara entre imágenes y condiciones). Luego multiplicamos el mapa umbralizado y la imagen en escala de grises
+elemento a elemento para obtener la imagen enmascarada final (ver la Fig. 5A y C del Apéndice SI).
+Cada participante en Amazon Mechanical Turk (AMT) completó 10 ensayos experimentales. Sus
+instrucciones fueron las siguientes: "En la tarea, verá una imagen parpadear durante unos 200 milisegundos.
+Su trabajo es simplemente seleccionar el mejor título (conjunto de palabras de objetos) de una lista de palabras que se le
+presentará. Elija la lista de palabras que proporcione la mejor descripción de la imagen que vio.
+Las imágenes estarán parcialmente enmascaradas y pueden ser difíciles de ver. Si no está seguro, simplemente proporcione su
+mejor suposición". Ver la Fig. 5B del Apéndice SI para una captura de pantalla de las instrucciones del experimento de la tarea
+de AMT. Los participantes completaron 4 ensayos de práctica antes de completar los 10 ensayos experimentales completos del
+conjunto de imágenes que se les asignó.
+E.2 Crowdsourcing de títulos de imágenes para el experimento de reconocimiento humano
+Reclutamos a un total de 160 participantes, pero retuvimos respuestas utilizables para 125. Para cada imagen,
+se instruyó a 5 participantes para que hicieran lo siguiente: "Por favor, escriba tres palabras o frases cortas que
+resuman el contenido de la imagen. Si alguien viera estas tres palabras o frases, podría
+20
+Figura 6: Resultados del experimento de reconocimiento humano. A. Resultados d0 para imágenes enmascaradas obtenidas usando
+el método SGBP en AlexNet preentrenada en ImageNet (primera fila). También se muestran los resultados d0 para
+imagenes enmascaradas obtenidas mediante los metodos Score-CAM y Grad-CAM en AlexNet preentrenada
+en ImageNet (segunda y tercera filas, respectivamente). Los resultados muestran un efecto principal claro de enmascaramiento correcto frente a
+incorrecto para la mayoria de las imagenes individuales (p< 0,001; con la correccicn de Bonferroni para comparaciones
+multiples aplicada). Una interaccicn significativa (p< 0,001) confirma que las imagenes enmascaradas correctamente
+obtenidas mediante SGBP produjeron un d0 mas alto que las imagenes enmascaradas correctamente obtenidas mediante los metodos Score-CAM
+o Grad-CAM (p< 0,001; con la correccicn de Bonferroni para comparaciones multiples aplicada).
+Los resultados se muestran para los participantes que tuvieron una precisicn superior al 15% durante la tarea. B. Los mismos
+resultados se muestran en terminos de porcentaje de precisicn en lugar de d0.
+deben entender el sujeto y el contexto de la imagen’’. Se pagc a los participantes 0,2 dclares por etiquetar las 25
+imagenes. Para llegar a la lista final de etiquetas para los experimentos de reconocimiento humano, contabilizamos
+la frecuencia de todas las etiquetas proporcionadas por todos los participantes, y retuvimos la primera o las dos primeras
+etiquetas de palabras mas frecuentes como etiquetas finales.
+F Experimentos de reconocimiento humano: analisis
+F.1 Calculo de d0
+Las puntuaciones d0 se calcularon para cada imagen y para cada condicicn (enmascaramiento correcto frente a incorrecto) mediante
+el calculo de la tasa de Falsas Alarmas (FA) (el numero de veces que se seleccionc un conjunto de etiquetas determinado cuando la
+imagen mostrada no era una instancia de ese conjunto de etiquetas, sobre el numero de veces que las imagenes presentadas
+no eran instancias de ese conjunto de etiquetas), y la tasa de ACIERTOS (el numero de veces que un conjunto de etiquetas determinado fue
+21
+seleccionado cuando la imagen mostrada era una instancia de ese conjunto de etiquetas, sobre el numero de veces que todas
+las imagenes presentadas eran instancias de ese conjunto de etiquetas). d0 viene dado por: d0=Z(ACIERTOS) Z(FA) donde
+la funcicn Z(p); p2[0;1], es la inversa de la funcicn de distribucicn acumulativa de la distribucicn
+gaussiana.
+F.2 Prueba del efecto del enmascaramiento y del tipo de mapa de ANN
+Para cada imagen y para cada tipo de mapa de ANN (vease la Fig. 5C del Apendice SI), calculamos d0 utilizando la
+fcrmula descrita en la seccicn anterior. Para cada una de las 25 imagenes calculamos d0 utilizando las tasas de ACIERTOS y
+FA de las elecciones de los participantes en la tarea nAFC. Las Figs. 6A y 6B del Apendice SI muestran los resultados
+desglosados por imagen, para todos los experimentos de reconocimiento. La Fig. 6A muestra los resultados en terminos de d0.
+Aunque algunas imagenes eran intrinsecamente mas dificiles de reconocer que otras (con puntuaciones d0 mas bajas en las
+condiciones de enmascaramiento correcto), los resultados revelan efectos claros de enmascaramiento correcto frente a incorrecto para la mayoria de las
+imagenes individuales (p< 0,001; aplicamos la correccicn de Bonferroni para comparaciones multiples). La Fig.
+6B muestra los mismos resultados en terminos de porcentaje de precisicn. Con el fin de mitigar el problema de los valores de
+d0 negativos, excluimos los datos de los participantes que tuvieron una precisicn inferior al 15% en sus ensayos.
+Las pruebas t pareadas revelaron una diferencia significativa (p< 0,001) entre las puntuaciones d0 entre modelos para la
+condicicn de enmascaramiento correcto (barras azules en la Fig. F4D del texto principal y en el extremo derecho de cada grafico de barras
+en la Fig. 6A del Apendice SI). Este hallazgo confirma la prediccicn de que la precisicn del reconocimiento humano es, de
+hecho, significativamente mas sensible a las regiones visuales reveladas por uno de los modelos con las correlaciones mas altas
+con los mapas de PC humanos, pero menos sensible a las reveladas por tecnicas de atencicn pasiva
+en un modelo con una correlacicn maxima mucho menor con los mapas de PC humanos, a pesar de que
+el enmascaramiento correcto produjo un aumento en la precisicn de reconocimiento sobre el enmascaramiento incorrecto para ambos tipos de
+mapa (p< 0,001, Fig. F4D).
+Figura 7: Reconocimiento de ANN. A. Todas las imagenes RGB originales y ejemplos de imagenes RGB enmascaradas.
+Los ejemplos de imagenes enmascaradas mostrados se obtuvieron utilizando los mapas de clasificaciones de parches humanos. B. Procedimiento
+para calcular el cambio en el rango de la prediccicn principal. Para cada modelo, la prediccicn top-1 en
+la imagen original sin enmascarar se tomc como la etiqueta de verdad fundamental. Medimos la distancia de rango
+(cambio en el rango) de esta prediccicn para la misma imagen cuando estaba enmascarada correctamente e incorrectamente.
+Invertimos la distancia de rango para que fuera comparable a la metrica d0 utilizada para los experimentos humanos.
+Llamamos a esta cantidad invertida ‘rango inverso’. C. Resultados medios del rango inverso promediados en todos los
+modelos de ANN y mapas conductuales humanos. Los resultados muestran tendencias claras para la mayoria de las imagenes y efectos
+significativos (p< 0,05) para la imagen del faro, asi como para las imagenes del barco, la casa, el perro y la playa p<
+0,001. Aplicamos la correccicn de Bonferroni para comparaciones multiples. Para ayudar a comparar los
+resultados de reconocimiento de ANN y humanos, las etiquetas del eje x en el grafico de barras son las etiquetas proporcionadas por los participantes
+humanos, y no las predicciones hechas por los modelos de ANN. Estan ordenadas en el mismo orden que las
+imagenes RGB completas en A. D. Resultado medio del rango inverso para cada mapa conductual humano, incluido el
+factor de PC humano.
+22
+G Experimentos de reconocimiento de ANN: disefo
+G.1 Procedimiento de enmascaramiento
+Producimos imagenes enmascaradas utilizando el mismo procedimiento utilizado para los experimentos de reconocimiento humano
+como se describe en el texto principal (en la seccicn titulada ‘Experimento de validacicn: la selectividad visual de ANN
+impulsa el reconocimiento humano’), excepto que utilizamos imagenes RGB (en lugar de escala de grises) para
+minimizar el desplazamiento de la distribucicn para las ANN (vease la Fig. 7A del Apendice SI para ejemplos de imagenes
+RGB enmascaradas). Esperabamos una reduccicn en la precisicn de clasificacicn en las imagenes enmascaradas debido al
+significativo desplazamiento de la distribucicn causado por el enmascaramiento de las imagenes RGB, independientemente del tipo de mascara. Como
+consecuencia, simplemente examinamos la diferencia en la precisicn cuando una imagen se enmascara con una mascara correcta
+frente a una mascara incorrecta. Para cada imagen, produjimos una imagen enmascarada correctamente,
+y luego generamos 24 imagenes enmascaradas incorrectamente emparejando la imagen con mascaras del mismo tipo de mapa
+(como el uso de los mapas de clasificaciones de parches) de las otras 24 imagenes; esto nos dio un total de 2525
+imagenes enmascaradas para cada una de las 25 imagenes del conjunto de datos.
+G.2 Calculo del rango inverso
+Para cada modelo, la prediccicn top-1 en la imagen sin enmascarar se toma como la etiqueta de verdad fundamental. La
+distancia de rango (cambio en el rango) de esta prediccicn debido al enmascaramiento (correcto o incorrecto) captura ccmo una
+mascara afecta al reconocimiento de ANN en la imagen dada; por ejemplo, si la etiqueta predicha top-1 en la
+imagen sin enmascarar alcanza una posicicn de rango de 5 en una imagen enmascarada, la distancia de rango es 4. El Apendice SI
+Fig. 7B muestra un esquema del procedimiento de medicicn de la distancia de rango. Como se describe en el texto
+principal (seccicn ‘Experimento de validacicn: la selectividad visual humana impulsa el reconocimiento de ANN’ en el
+articulo), esta distancia de rango se invierte para alinearse con las tendencias en la metrica d0 descrita en el Apendice F.1,
+y llamamos a la cantidad invertida ‘rango inverso’. Calculamos el rango inverso como N=(r+N), donde
+N es el numero total de categorias, y r es el rango de la categoria top-1 predicha por el modelo para
+la imagen RGB completa (sin enmascarar).
+H Experimentos de reconocimiento de ANN: analisis
+Calculamos el rango inverso en todos los modelos, para todos los tipos de mapas humanos (seccicn ‘Validacicn
+Experimento: la selectividad visual de ANN impulsa el reconocimiento humano’), y en las 25 mascaras diferentes
+para cada una de las 25 imagenes (vease la Fig. 7C del Apendice SI para los resultados desglosados por imagen). Encontramos
+que las imagenes enmascaradas correctamente son mas reconocibles (tienen un rango inverso mas alto) que las incorrectamente
+enmascaradas para todos los tipos de mapas conductuales humanos (las barras de error representan intervalos de confianza del 95%
+en las 25 imagenes). Esto respalda la hipctesis de que las ANN son sensibles a las regiones visuales
+resaltadas por los mapas conductuales humanos. La Fig. 7D muestra los resultados para cada mapa conductual humano,
+incluido el mapa de PC humano.
+Realizamos un analisis ANOVA posterior utilizando la condicicn de enmascaramiento (2: correcto frente a incorrecto),
+la imagen especifica (25) y el tipo de mapa conductual (7) como medidas repetidas. Encontramos un efecto significativo
+de la condicicn de enmascaramiento (F(1,176)=184,85, p< 0,001) lo que indica que la condicicn de enmascaramiento correcto
+da un rango inverso medio mas alto. Esta tendencia se observa incluso en imagenes individuales (promediadas en
+los 7 mapas conductuales) en la Fig. 7. Tambien encontramos un efecto significativo del tipo de mapa conductual
+(F(6, 176)=49.65, p< 0.001); es decir, ciertos tipos de mapas de comportamiento producen más reconocibles
+máscaras en general. Por ejemplo, las imágenes enmascaradas mediante mapas de PC humana, valoraciones de parches y precisión de discriminación
+fueron más reconocibles en general que aquellas enmascaradas mediante mapas de localización espacial
+(KDE), tanto en condiciones de enmascaramiento correcto como incorrecto. Esto podría deberse a las estadísticas
+de las máscaras y su compatibilidad con la clasificación de redes neuronales artificiales (ANN). También observamos que estas diferencias
+son coherentes con los hallazgos correlacionales: en general, el promedio de las correlaciones máximas en todos los
+mapas de ANN fue mayor para los mapas de PC humana, valoraciones de parches y precisión de discriminación que
+para los mapas de localización espacial (KDE).
+Por último, examinamos si los diferentes mapas de comportamiento también capturan información diferente y
+si esto afecta la reconocibilidad por parte de las ANN. Esto se refleja en si los diferentes mapas de comportamiento
+varían en qué tan bien distinguen entre el enmascaramiento correcto e incorrecto para el reconocimiento de las ANN. De hecho,
+encontramos una interacción significativa entre la condición de enmascaramiento (correcto frente a incorrecto) y el tipo de
+mapa de comportamiento (F(6,176)=6.54, p< 0.001). Esto indica que la diferencia en el rango inverso entre
+el enmascaramiento correcto e incorrecto varía significativamente entre los diferentes mapas de comportamiento. Encontramos una tendencia
+23
+en la que los mapas de medidas conductuales que tienen una mayor correlación máxima general con los mapas de atención de las ANN
+(mapas de PC humana, valoraciones de parches y precisión de discriminación) también conducen a mayores diferencias en
+el rango inverso entre las condiciones de enmascaramiento, mientras que las medidas como los patrones de movimiento ocular (que
+tienen una correlación máxima general más baja con los mapas de atención de las ANN) dan menores diferencias medias en el rango inverso.
+Figura 8: Análisis de validación cruzada de mitades. A. Procedimiento. Para cada mapa bruto de ANN, permutamos de forma aleatoria
+todos los mapas y los dividimos en un conjunto de entrenamiento y un conjunto de prueba independiente. A continuación, optimizamos
+un parámetro de suavizado  que maximizó la correlación promedio de los mapas en el conjunto de entrenamiento con
+los mapas de PC humana correspondientes. Luego medimos la correlación promedio lograda entre los
+mapas de ANN en el conjunto de prueba y sus correspondientes mapas de PC humana cuando se suavizaron utilizando el parámetro 
+ajustado a los mapas del conjunto de entrenamiento. Repetimos este proceso 100 veces para cada tipo de mapa de ANN. B.
+Resultados. Los resultados son esencialmente idénticos en relación con los resultados informados en el texto principal, donde
+no se realizó ninguna validación cruzada y el parámetro de suavizado se ajustó a todos los datos. Las barras de error reflejan
+100 permutaciones y divisiones aleatorias de los mapas de ANN para cada tipo de mapa de ANN. Los resultados se ordenan
+en función de las correlaciones promedio máximas logradas para el conjunto de entrenamiento.
+I Análisis de validación cruzada de mitades del parámetro de suavizado
+Como análisis de apoyo, estimamos las correlaciones máximas entre los mapas de ANN y los mapas de
+PC humana utilizando la validación cruzada de mitades al estimar el parámetro de suavizado (un núcleo de suavizado
+gaussiano con desviación estándar ). La Fig. 8A del Apéndice SI ilustra el procedimiento. Para
+cada mapa de ANN, repetimos el siguiente proceso 100 veces: empezamos permutando aleatoriamente
+el orden de los mapas y dividiéndolos en conjuntos de entrenamiento y de prueba (el conjunto de entrenamiento contenía 12
+mapas y el conjunto de prueba contenía los 13 mapas restantes). A continuación, ajustamos el parámetro de suavizado 
+al conjunto de entrenamiento maximizando la correlación promedio entre los mapas de ANN del conjunto de entrenamiento y
+los mapas de PC humana correspondientes. Luego evaluamos la correlación alcanzada entre los 13 mapas de ANN del conjunto de prueba
+y los mapas de PC humana correspondientes al suavizarlos utilizando el mismo parámetro .
+Los resultados del análisis se muestran en la Fig. 8B del Apéndice SI. Muestran un solapamiento casi total entre
+las correlaciones máximas logradas para los mapas del conjunto de entrenamiento y las obtenidas para los mapas del conjunto de prueba.
+De hecho, los resultados son esencialmente idénticos en relación con los informados en el texto principal: el rendimiento
+de los mapas del conjunto de prueba suavizados mediante los parámetros de suavizado  ajustados a los mapas del conjunto de entrenamiento produjo rangos
+casi idénticos en las correlaciones máximas con la PC humana (entre r= 0.73 y r= -0.01 para el conjunto de entrenamiento,
+y entre r= 0.72 y r= -0.04 para el conjunto de prueba). Además, observamos un orden de rango casi idéntico
+en las correlaciones máximas con la PC humana (por ejemplo, a lo largo de 100 divisiones aleatorias de los
+datos, observamos una correlación promedio de r=.711 (DE =.028) para la correlación máxima de los mapas SGBP de AlexNet
+con los mapas de PC humana en el conjunto de entrenamiento, y un promedio de r=.710 (DE =.026) para la
+correlación máxima de los mapas SGBP de AlexNet con los mapas de PC humana en el conjunto de prueba al aplicar
+el parámetro de suavizado optimizado para el conjunto de entrenamiento). Téngase en cuenta que también hemos incluido
+en el análisis mapas de modelos basados en la atención que no son de ANN (GBVS [41] y BMS [42]), como referencia.
+Referencias
+[1]Alex Krizhevsky, Ilya Sutskever, y Geoffrey E Hinton. Imagenet classification with deep
+convolutional neural networks. Advances in Neural Information Processing Systems , 25:1097–
+1105, 2012.
+24
+[2]Yann LeCun, Yoshua Bengio, y Geoffrey Hinton. Deep learning. Nature , 521(7553):436–444,
+2015.
+[3]Daniel LK Yamins, Ha Hong, Charles F Cadieu, Ethan A Solomon, Darren Seibert, y James J
+DiCarlo. Performance-optimized hierarchical models predict neural responses in higher visual
+cortex. Proceedings of the National Academy of Sciences , 111(23):8619–8624, 2014.
+[4]Alexander JE Kell, Daniel LK Yamins, Erica N Shook, Sam V Norman-Haignere, y Josh H
+McDermott. A task-optimized neural network replicates human auditory behavior, predicts
+brain responses, and reveals a cortical processing hierarchy. Neuron , 98(3):630–644, 2018.
+[5]Daniel Yamins. An optimization-based approach to understanding sensory systems. The
+Cognitive Neurosciences , 4(V1):381, 2020.
+[6]Drew Linsley, Dan Shiebler, Sven Eberhardt, y Thomas Serre. Learning what and where to
+attend. arXiv preprint arXiv:1805.08819 , 2018.
+[7]Drew Linsley, Sven Eberhardt, Tarun Sharma, Pankaj Gupta, y Thomas Serre. What are
+the visual features underlying human versus machine vision? In Proceedings of the IEEE
+International Conference on Computer Vision Workshops , pages 2706–2714, 2017.
+[8]Kelvin Xu, Jimmy Ba, Ryan Kiros, Kyunghyun Cho, Aaron Courville, Ruslan Salakhudinov,
+Rich Zemel, y Yoshua Bengio. Show, attend and tell: Neural image caption generation with
+visual attention. In International Conference on Machine Learning , pages 2048–2057. PMLR,
+2015.
+[9]Matthew D Zeiler y Rob Fergus. Visualizing and understanding convolutional networks. In
+European Conference on Computer Vision , pages 818–833. Springer, 2014.
+[10] Bolei Zhou, Aditya Khosla, Agata Lapedriza, Aude Oliva, y Antonio Torralba. Learning deep
+features for discriminative localization. In Proceedings of the IEEE Conference on Computer
+Vision and Pattern Recognition , pages 2921–2929, 2016.
+[11] Volodymyr Mnih, Nicolas Heess, Alex Graves, y Koray Kavukcuoglu. Recurrent models of
+visual attention. In Proceedings of the 27th International Conference on Neural Information
+Processing Systems , volume 2, pages 2204–2212, 2014.
+[12] Chris Olah, Alexander Mordvintsev, y Ludwig Schubert. Feature visualization. Distill , 2017.
+https://distill.pub/2017/feature-visualization.
+[13] Jonas Kubilius, Martin Schrimpf, Kohitij Kar, Ha Hong, Najib J Majaj, Rishi Rajalingham,
+Elias B Issa, Pouya Bashivan, Jonathan Prescott-Roy, Kailyn Schmidt, et al. Brain-like object
+recognition with high-performing shallow recurrent ANNs. arXiv preprint arXiv:1909.06161 ,
+2019.
+[14] Ruairidh M Battleday, Joshua C Peterson, y Thomas L Griffiths. Capturing human cat-
+egorization of natural images by combining deep networks and cognitive models. Nature
+Communications , 11(1):1–14, 2020.
+[15] Joshua C Peterson, Paul Soulos, Aida Nematzadeh, y Thomas L Griffiths. Learning to
+generalize like humans using basic-level object labels. Journal of Vision , 19(10):60a–60a, 2019.
+[16] Andronicus A Akinyelu y Pieter Blignaut. Convolutional neural network-based methods for
+eye gaze estimation: A survey. IEEE Access , 8:142581–142605, 2020.
+[17] Arturo Deza y Talia Konkle. Emergent properties of foveated perceptual systems. arXiv
+preprint arXiv:2006.07991 , 2020.
+[18] Qiuxia Lai, Salman Khan, Yongwei Nie, Sun Hanqiu, Jianbing Shen y Ling Shao. Under-
+standing more about human and machine attention in deep neural networks. IEEE Transactions
+on Multimedia , 2020.
+[19] Abhishek Das, Harsh Agrawal, Larry Zitnick, Devi Parikh y Dhruv Batra. Human attention in
+visual question answering: Do humans and deep networks look at the same regions? Computer
+Vision and Image Understanding , 163:90–100, 2017.
+25
+[20] Mohammad K Ebrahimpour, J Ben Falandays, Samuel Spevack y David C Noelle. Do
+humans look where deep convolutional neural networks “attend”? En International Symposium
+on Visual Computing , páginas 53–65. Springer, 2019.
+[21] Karen Simonyan, Andrea Vedaldi y Andrew Zisserman. Deep inside convolutional networks:
+Visualising image classiﬁcation models and saliency maps. arXiv preprint arXiv:1312.6034 ,
+2013.
+[22] Jost Tobias Springenberg, Alexey Dosovitskiy, Thomas Brox y Martin Riedmiller. Striving
+for simplicity: The all convolutional net. arXiv preprint arXiv:1412.6806 , 2014.
+[23] Ramprasaath R Selvaraju, Michael Cogswell, Abhishek Das, Ramakrishna Vedantam, Devi
+Parikh y Dhruv Batra. Grad-CAM: Visual explanations from deep networks via gradient-
+based localization. En Proceedings of the IEEE International Conference on Computer Vision ,
+páginas 618–626, 2017.
+[24] Haofan Wang, Zifan Wang, Mengnan Du, Fan Yang, Zijian Zhang, Sirui Ding, Piotr Mardziel
+y Xia Hu. Score-CAM: Score-weighted visual explanations for convolutional neural networks.
+En Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+Workshops , páginas 24–25, 2020.
+[25] Saumya Jetley, Nicholas A Lord, Namhoon Lee y Philip HS Torr. Learn to pay attention.
+arXiv preprint arXiv:1804.02391 , 2018.
+[26] Hiroshi Fukui, Tsubasa Hirakawa, Takayoshi Yamashita y Hironobu Fujiyoshi. Attention
+branch network: Learning of attention mechanism for visual explanation. En Proceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern Recognition , páginas 10705–10714,
+2019.
+[27] Stanley Finger. Origins of neuroscience: A history of explorations into brain function . Oxford
+University Press, EE. UU., 2001.
+[28] John M Henderson, Taylor R Hayes, Gwendolyn Rehrig y Fernanda Ferreira. Meaning
+guides attention during real-world scene description. Scientiﬁc Reports , 8(1):1–9, 2018.
+[29] John M Henderson y Taylor R Hayes. Meaning-based guidance of attention in scenes as
+revealed by meaning maps. Nature Human Behaviour , 1(10):743–747, 2017.
+[30] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai,
+Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, et al.
+An image is worth 16x16 words: Transformers for image recognition at scale. arXiv preprint
+arXiv:2010.11929 , 2020.
+[31] Mingxing Tan y Quoc Le. Efﬁcientnet: Rethinking model scaling for convolutional neural
+networks. En International Conference on Machine Learning , páginas 6105–6114. PMLR, 2019.
+[32] Thomas A Langlois, Nori Jacoby, Jordan W Suchow y Thomas L Grifﬁths. Serial reproduc-
+tion reveals the geometry of visuospatial representations. Proceedings of the National Academy
+of Sciences , 118(13), 2021.
+[33] Kathryn Koehler, Fei Guo, Sheng Zhang y Miguel P Eckstein. What do saliency models
+predict? Journal of Vision , 14(3):14–14, 2014.
+[34] Kaiming He, Xiangyu Zhang, Shaoqing Ren y Jian Sun. Deep residual learning for im-
+age recognition. En Proceedings of the IEEE Conference on Computer Vision and Pattern
+Recognition , páginas 770–778, 2016.
+[35] Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li y Li Fei-Fei. Imagenet: A large-scale
+hierarchical image database. En IEEE Conference on Computer Vision and Pattern Recognition ,
+páginas 248–255. IEEE, 2009.
+[36] Alex Krizhevsky, Geoffrey Hinton, et al. Learning multiple layers of features from tiny images.
+2009.
+26
+[37] Bolei Zhou, Agata Lapedriza, Aditya Khosla, Aude Oliva y Antonio Torralba. Places: A
+10 million image database for scene recognition. IEEE Transactions on Pattern Analysis and
+Machine Intelligence , 2017.
+[38] Avanti Shrikumar, Peyton Greenside, Anna Shcherbina y Anshul Kundaje. Not just a black
+box: Learning important features through propagating activation differences. arXiv preprint
+arXiv:1605.01713 , 2016.
+[39] Daniel Smilkov, Nikhil Thorat, Been Kim, Fernanda Viégas y Martin Wattenberg. Smooth-
+grad: Removing noise by adding noise. arXiv preprint arXiv:1706.03825 , 2017.
+[40] Mohammad AAK Jalwana, Naveed Akhtar, Mohammed Bennamoun y Ajmal Mian. CAM-
+ERAS: Enhanced resolution and sanity preserving class activation mapping for image saliency.
+En Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ,
+páginas 16327–16336, 2021.
+[41] Jonathan Harel, Christof Koch y Pietro Perona. Graph-based visual saliency. 2007.
+[42] Jianming Zhang y Stan Sclaroff. Exploiting surroundedness for saliency detection: a boolean
+map approach. IEEE Transactions on Pattern Analysis and Machine Intelligence , 38(5):889–902,
+2015.
+[43] Morgan Klaus Scheuerman, Kandrea Wade, Caitlin Lustig y Jed R Brubaker. How we’ve
+taught algorithms to see identity: Constructing race and gender in image databases for facial
+analysis. Proceedings of the ACM on Human-Computer Interaction , 4(CSCW1):1–35, 2020.
+[44] Angelina Wang, Arvind Narayanan y Olga Russakovsky. Revise: A tool for measuring and
+mitigating bias in visual datasets. En European Conference on Computer Vision , páginas 733–751.
+Springer, 2020.
+[45] Zeyu Wang, Klint Qinami, Ioannis Christos Karakozis, Kyle Genova, Prem Nair, Kenji Hata
+y Olga Russakovsky. Towards fairness in visual recognition: Effective strategies for bias
+mitigation. En Proceedings of the IEEE/CVF conference on computer vision and pattern
+recognition , páginas 8919–8928, 2020.
+[46] Wei Yang. pytorch-classiﬁcation. https://github.com/bearpaw/
+pytorch-classification , 2019.
+[47] Karen Simonyan y Andrew Zisserman. Very deep convolutional networks for large-scale
+image recognition. arXiv preprint arXiv:1409.1556 , 2014.
+[48] Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan,
+Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, Alban Desmaison, Andreas
+Kopf, Edward Yang, Zachary DeVito, Martin Raison, Alykhan Tejani, Sasank Chilamkurthy,
+Benoit Steiner, Lu Fang, Junjie Bai y Soumith Chintala. PyTorch: An imperative style, high-
+performance deep learning library. En H. Wallach, H. Larochelle, A. Beygelzimer, F. d 'Alché-
+Buc, E. Fox y R. Garnett, editores, Advances in Neural Information Processing Systems 32 ,
+páginas 8024–8035. Curran Associates, Inc., 2019.
+[49] Ross Wightman. PyTorch image models. https://github.com/rwightman/
+pytorch-image-models , 2019.
+[50] Andreas Steiner, Alexander Kolesnikov, Xiaohua Zhai, Ross Wightman, Jakob Uszkoreit
+y Lucas Beyer. How to train your ViT? data, augmentation, and regularization in vision
+transformers. arXiv preprint arXiv:2106.10270 , 2021.
+[51] Yiqi Yan. LearnToPayAttention. https://github.com/SaoYan/LearnToPayAttention ,
+2020.
+[52] Hiroshi Fukui. Attention branch network. https://github.com/
+machine-perception-robotics-group/attention_branch_network , 2020.
+[53] Gao Huang, Zhuang Liu, Laurens Van Der Maaten y Kilian Q Weinberger. Densely connected
+convolutional networks. En Proceedings of the IEEE Conference on Computer Vision and Pattern
+Recognition , páginas 4700–4708, 2017.
+27
+[54] Utku Ozbulak. PyTorch CNN visualizations. https://github.com/utkuozbulak/
+pytorch-cnn-visualizations , 2019.
+28

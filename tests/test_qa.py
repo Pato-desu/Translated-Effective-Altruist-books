@@ -242,6 +242,7 @@ def test_mangled_accent_escapes_rejected():
     assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " Un mill%%%n.")), "mangled letters")
     assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " La reducci%%n.")), "mangled letters")
     assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " La interacci33n.")), "mangled into")
+    assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " La aproximaci%23n.")), "mangled letters")
     assert has(errors("es", out_of("es", a2=GOOD["es"]["a2"] + " Un mill%00f3n.")), "mangled letters")
     assert not has(errors("es", out_of("es")), "mangled letters")
 

@@ -1,0 +1,981 @@
+Annual Review of Control, Robotics, and Autonomous Systems
+La ciencia cognitiva como fuente de modelos directos e inversos de las decisiones humanas para la robótica y el control
+Mark K. Ho1 y Thomas L. Griffiths1,2
+1Departamento de Ciencias de la Computación, Universidad de Princeton, Princeton, Nueva Jersey, EE. UU.
+2Departamento de Psicología, Universidad de Princeton, Princeton, Nueva Jersey, EE. UU.;
+correo electrónico: tomg@princeton.edu
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33–53
+Publicado por primera vez como una revisión anticipada el
+16 de noviembre de 2021
+La Annual Review of Control, Robotics, and Autonomous Systems está disponible en línea en
+control.annualreviews.org
+https://doi.org/10.1146/annurev-control-042920-015547
+Copyright © 2022 por Annual Reviews.
+Todos los derechos reservados
+Palabras clave
+ciencia cognitiva, robótica, psicología, toma de decisiones, teoría de la mente
+Resumen
+Quienes diseñan sistemas autónomos que interactúan con humanos se enfrentarán invariablemente a preguntas sobre cómo piensan y toman decisiones los humanos. Afortunadamente, la ciencia cognitiva computacional ofrece una perspectiva sobre la toma de decisiones humana utilizando herramientas que resultarán familiares a quienes tienen experiencia en optimización y control (por ejemplo, teoría de la probabilidad, aprendizaje automático estadístico y aprendizaje por refuerzo). Aquí, revisamos parte de este trabajo, centrándonos en cómo la ciencia cognitiva puede proporcionar modelos directos de la toma de decisiones humana y modelos inversos de cómo los humanos piensan sobre la toma de decisiones de los demás. Destacamos desarrollos recientes relevantes, incluidos enfoques que sintetizan el modelado de caja negra y el basado en teorías, explicaciones que reformulan las heurísticas y los sesgos como formas de optimización acotada, y modelos que caracterizan la teoría de la mente y la comunicación humana en términos de teoría de la decisión. Al hacerlo, aspiramos a ofrecer a los lectores un vistazo a la gama de marcos, metodologías y conocimientos prácticos que se encuentran en la intersección de la ciencia cognitiva y la investigación en control.
+33
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+1. INTRODUCCIÓN
+A medida que los robots y otros sistemas automatizados comienzan a integrarse más en las
+vidas humanas, los ingenieros se enfrentan a un nuevo problema: diseñar estos sistemas para que interactúen de manera eficaz y segura con
+las personas. Parte del desafío es que los humanos son, en sí mismos, agentes autónomos que toman decisiones
+y actúan de formas que introducen dinámicas potencialmente impredecibles en el entorno. Aún
+más desafiante es que los humanos cambian su comportamiento en respuesta a las acciones del sistema con el que
+están interactuando, lo que significa que el ingeniero debe considerar no solo cómo predecir e inter-
+pretar el comportamiento humano, sino también cómo el comportamiento del sistema que están diseñando podría ser
+predicho e interpretado por los humanos a su vez.
+Como científicos cognitivos, hemos tenido muchas conversaciones agradables con ingenieros sobre cómo
+resolver estos problemas. Por lo general, estas conversaciones comienzan con un correo electrónico o un golpe en la
+puerta solicitando el modelo más actualizado de comportamiento humano en un formato que pueda integrarse fácilmente
+en un marco de teoría de control. Decepcionamos a nuestros colegas diciéndoles que
+desafortunadamente no existe tal modelo, pero luego los entusiasmamos con el progreso que se ha logrado
+hacia este objetivo y todas las posibilidades de investigación que esto conlleva. Nuestra intención en este artículo es
+ofrecer a nuestros lectores la oportunidad de seguir la misma trayectoria emocional, destacando las formas en
+las que creemos que la ciencia cognitiva contemporánea puede proporcionar herramientas que pueden ser útiles para los ingenieros
+que diseñan sistemas que interactúan con humanos e identificando algunas de las posibilidades interesantes para
+la investigación futura en esta área.
+En términos generales, los modelos computacionales desarrollados por científicos cognitivos ofrecen soluciones a al
+menos dos de los problemas que enfrentan los ingenieros (Figura 1). Primero, proporcionan modelos directos que
+pueden usarse para generar predicciones sobre el comportamiento humano basadas en suposiciones sobre las creencias,
+los objetivos y los deseos de los agentes humanos. Estos modelos pueden ser útiles para anticipar lo que una persona hará
+en una situación determinada y, por lo tanto, proporcionar una forma de enriquecer el modelado del entorno en
+el que opera un sistema automatizado. Estos modelos directos también pueden usarse como un ingrediente
+en modelos inversos, que infieren las creencias, los objetivos y los deseos de los humanos basándose en sus acciones—
+un paso necesario para cualquier agente que busque coordinar su comportamiento con los humanos, colaborar
+eficazmente, brindar asistencia o cooperar mientras persiguen objetivos comunes.
+Creencias
+Deseos
+Hábitos Heurísticas
+Emociones
+Valores Atención
+Planificación
+Sesgos Decisiones Modelos inversos
+(inferencia)
+Modelos directos
+(predicción)
+Figura 1
+Modelos directos e inversos de la ciencia cognitiva. En este artículo, revisamos el trabajo en ciencia cognitiva sobre
+modelos directos de cómo los humanos toman decisiones y modelos inversos que los humanos usan para razonar sobre otros
+agentes. Los científicos cognitivos utilizan cada vez más herramientas computacionales como la teoría de la probabilidad,
+el aprendizaje por refuerzo y el aprendizaje automático estadístico para caracterizar modelos directos e inversos de
+la toma de decisiones humana. Esto brinda oportunidades para el diálogo y la colaboración entre la ciencia
+cognitiva y la investigación en control.
+34 Ho · Griffiths
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+La ciencia cognitiva también ofrece una perspectiva sobre la forma en que los humanos resuelven exactamente este problema inverso.
+Las personas hacen inferencias habitualmente sobre las creencias, los objetivos y los deseos de otras personas, un
+proceso que ha sido ampliamente estudiado por psicólogos (1–3) y que se captura cada vez más en
+modelos computacionales (4–6). Estos modelos son útiles no solo como fuente de conocimiento para los ingenieros
+que buscan recrear esta capacidad de extraer inferencias de las acciones de los demás, sino también como una herramienta para anticipar cómo las acciones de un sistema automatizado serán interpretadas por un humano (7, 8).
+La investigación en interacción humano-robot ha comenzado a hacer uso de estas ideas, diseñando sistemas
+que actúan de una manera que es más legible para los humanos (9–11), una línea de trabajo que también revisamos.
+Al considerar estas dos formas en que los modelos computacionales de la cognición pueden ser utilizados por los inge-
+nieros que diseñan sistemas automatizados —tanto como modelos directos como inversos—, también destacamos las
+formas en que el trabajo reciente en ciencia cognitiva computacional ha enfatizado formalismos que resultarán muy familiares para los investigadores que provienen de un entorno de optimización y control. Los cien-
+tíficos cognitivos utilizan cada vez más ideas de la teoría de la probabilidad, el aprendizaje automático estadístico y
+el aprendizaje por refuerzo al especificar modelos de la cognición humana (12). Esto crea una oportunidad para desarrollar un lenguaje común para describir el comportamiento tanto de humanos como de máquinas,
+y respalda una integración más sencilla de los conocimientos de la ciencia cognitiva en el control.
+Dada la vasta extensión del comportamiento humano, es necesario limitar nuestra revisión a un sub-
+dominio específico de la actividad humana. Con ese fin, nos centramos en los modelos de toma de decisiones humana, interpretados
+en sentido amplio. Las decisiones que toman las personas revelan sus preferencias y determinan sus acciones, lo cual
+es clave para el diseño de sistemas interactivos. También proporcionan un territorio rico para los investigadores, con
+modelos formales de toma de decisiones humana que se remontan a casi 300 años (13). Nuestro objetivo es resumir
+el estado actual de la técnica en la predicción e interpretación de las decisiones humanas en una forma que sea inmediatamente aplicable por los diseñadores de sistemas automatizados.
+El resto del artículo se divide en dos partes. En la primera parte, nos centramos en los modelos directos,
+considerando los criterios para modelos computacionales útiles de toma de decisiones humana y resumiendo la investigación reciente que tiene como objetivo satisfacer estos criterios. Luego pasamos a los modelos inversos, describiendo
+el problema de la inferencia inversa, resumiendo las ideas clave de la literatura psicológica, ex-
+plicando cómo esto se ha traducido en modelos formales y destacando algunas de las formas en que estas ideas se han aplicado dentro de la robótica. Cerramos con una breve discusión sobre algunas de
+las preguntas abiertas restantes en estas áreas y las posibilidades para la investigación futura.
+2. MODELOS DIRECTOS DE LA TOMA DE DECISIONES HUMANA
+Para que una teor77a de la toma de decisiones humana sea 77til para un ingeniero que dise77a un sistema que tiene el comportamiento humano como componente, dicha teor77a deber77a tener dos propiedades: deber77a ser generaliz-
+able, lo que significa que puede aplicarse en cualquier contexto en el que el ingeniero necesite poder hacer predicciones sobre c77mo actuar77n las personas, y deber77a ser precisa, produciendo buenas predicciones
+sobre el comportamiento humano en ese contexto. El desarrollo de teor77as de la toma de decisiones humana
+hist77ricamente ha tendido a alternar entre estos criterios, avanzando en uno a costa del otro (Figura 2).
+Las primeras teor77as formales de la toma de decisiones humana part77an de la firme suposici77n de que los
+humanos son racionales, en el sentido de que persiguen acciones que redundan en su propio inter77s y que cumplen
+con axiomas que pueden ser ampliamente aceptados como caracter77sticos del comportamiento racional (19, 20). El impresionante
+resultado de esta investigaci77n es que las preferencias de un agente racional pueden caracterizarse mediante una funci77n de utilidad que asigna un valor num77rico a cada resultado posible, y cuando se enfrentan a decisiones
+que implican incertidumbre, ese agente deber77a optar por la opci77n que tenga la mayor utilidad esperada.
+Esta teor77a, a la que nos referimos como teor77a de la utilidad esperada, cumple el objetivo de la generalizabilidad.
+Para predecir las acciones que tomar77 un agente racional en un entorno nuevo, solo es necesario
+www.annualreviews.org Ciencia cognitiva como fuente de modelos 35
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+a* = arg
+amax E[u | a]
+̀̀* = arg
+̀̀max E[u | ̀̀] – cost(̀̀) Anclaje y
+ajuste Sesgo de disponibilidad Sesgo de confirmaci77n
+Efectos de marco Prospe
+ct teor77a Falacia de planificaci77n ab
+d c
+Figura 2
+Cuatro enfoques para estudiar la toma de decisiones humana. (a) Las primeras teor77as formales de la toma de decisiones asum77an
+que los humanos maximizaban la utilidad esperada. (b) El programa de investigaci77n sobre heur77sticos y sesgos iniciado en la
+d77cada de 1970 por Tversky y Kahneman (14) demostr77 que las personas violan sistem77ticamente las predicciones b77sicas de la
+teor77a de la utilidad esperada. Esto dio lugar a un enfoque en los heur77sticos que las personas tienden a utilizar en situaciones espec77ficas
+en lugar de teor77as generales. (c) Los modelos de toma de decisiones representados por redes neuronales, combinados con
+grandes conjuntos de datos sobre el comportamiento de elecci77n humano e informados por la teor77a psicol77gica (por ejemplo, 15, 16), proporcionan una forma
+de hacer predicciones sobre las decisiones humanas (v77ase la Secci77n 2.1). (d) El marco te77rico de la racionalidad
+de recursos (17, 18) tiene como objetivo proporcionar una teor77a formal general que explique los heur77sticos y sesgos de las personas.
+Espec77ficamente, la racionalidad de recursos propone que la toma de decisiones humana refleja la maximizaci77n de la utilidad esperada
+sujeta a costos computacionales y limitaciones cognitivas (v77ase la Secci77n 2.2). Emojis dise77ados por OpenMoji, el
+proyecto de iconos y emojis de c77digo abierto, y utilizados bajo una licencia CC BY-SA (https://creativecommons.org/
+licenses/by-sa/4.0).
+para identificar la utilidad asignada a diferentes resultados; las decisiones que tomar77 ese agente pueden entonces
+derivarse directamente de estas cantidades. Las herramientas que se utilizan para derivar este comportamiento son
+exactamente las herramientas que se utilizan en la optimizaci77n y el control, ya que normalmente buscamos definir agentes que
+son racionales. Como consecuencia, la racionalidad humana es una suposici77n com77n en los sistemas interactivos,
+aunque con cierta tolerancia a la estocasticidad (por ejemplo, 21). Tambi77n es una suposici77n com77n en el tipo
+de modelos de elecci77n que se utilizan ampliamente en econometr77a (por ejemplo, 22).
+El 77nico problema de asumir que los humanos son racionales es que esta suposici77n resulta
+ser falsa. A partir de la d77cada de 1970, los psic77logos (liderados por Daniel Kahneman y Amos Tversky)
+comenzaron a documentar las formas en que las decisiones de las personas violan los axiomas que se asumen en
+los modelos racionales (14). Esto llev77 a un giro hacia una psicolog77a m77s cualitativa de la toma de decisiones
+humana, que enfatizaba la identificaci77n de todos los atajos heur77sticos que las personas parecen usar al
+tomar decisiones, y los sesgos conductuales resultantes. El resultado de este proceso es una larga lista
+de las cosas que las personas hacen mal en situaciones espec77ficas. Esto es algo que podr77a potencialmente
+36 Ho Griffiths
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+aumentar la precisi77n de nuestros modelos, pero dado que estos comportamientos son espec77ficos de escenarios particulares
+y es dif77cil saber qu77 heur77stico podr77a dominar en un nuevo entorno, esta precisi77n tiene el
+coste de la generalizabilidad.
+Este enfoque cualitativo para comprender la toma de decisiones humana se complement77
+con esfuerzos para formalizar los procesos cognitivos que las personas realizan al tomar decisiones. Kahneman y Tversky desarrollaron la teor77a de las perspectivas, que ampl77a la teor77a de la utilidad esperada
+al permitir diferentes funciones que caracterizan el valor subjetivo de las ganancias y las p77rdidas y al reconocer
+que las probabilidades de los eventos tambi77n pueden transformarse subjetivamente (23). Trabajos posteriores han introducido m77s matices en esta teor77a (por ejemplo, 24), junto con hip77tesis sobre c77mo
+formalizar ideas sobre diferentes heur77sticos que las personas podr77an seguir (por ejemplo, 25), as77 como otros
+factores cognitivos, como la relevancia de diferentes opciones (por ejemplo, 26).
+Trabajos recientes en psicolog77a y neurociencia han profundizado a77n m77s en los procesos cognitivos
+que podr77an explicar estos comportamientos. Una l77nea de trabajo destacada se centra en la idea
+de que las personas toman decisiones acumulando evidencia de que una opci77n es mejor que las alternativas (27). Existe un debate continuo sobre los mecanismos precisos mediante los cuales podr77a operar dicho proceso
+(por ejemplo, 28), pero estos modelos de acumulador tambi77n han recibido apoyo de resultados en neurociencia
+que parec77an mostrar 77reas en el cerebro que participan en la acumulaci77n de evidencia (por ejemplo, 29, pero v77ase 30).
+Para el ingeniero, los mecanismos cognitivos y neuronales precisos que subyacen a las decisiones de las personas
+podr77an importar menos que cu77les son realmente esas decisiones y c77mo se pueden generar buenas predicciones sobre la
+toma de decisiones humana en otros contextos: nuestros dos criterios de precisi77n y generaliz-
+abilidad. Con este fin, nos centramos en dos desarrollos recientes que aumentan el potencial de los modelos
+de toma de decisiones humana para ser utilizados eficazmente como modelos directos en entornos de control. El primero es el potencial de utilizar ideas del aprendizaje autom77tico, combinado con la disponibilidad de grandes conjuntos de datos
+sobre el comportamiento humano, para desarrollar modelos m77s precisos de la toma de decisiones humana. El segundo
+es el de los esfuerzos recientes por revisar la noci77n de racionalidad, con el objetivo de obtener un marco te77rico que tenga la misma generalizabilidad que la teor77a de la utilidad esperada, al tiempo que incorpora lo que
+sabemos sobre las limitaciones cognitivas humanas de una manera que respalde una mayor precisi77n.
+2.1. Desarrollo de modelos m77s precisos de las decisiones humanas
+utilizando aprendizaje autom77tico
+El reciente 77xito del aprendizaje autom77tico en muchos dominios plantea la posibilidad de que dichos sistemas
+puedan predecir mejor las decisiones humanas que las teor77as de elecci77n desarrolladas por psic77logos y economistas. Para el ingeniero que busca un modelo directo de la toma de decisiones humana,
+puede ser tentador recopilar un conjunto de datos de decisiones humanas y entrenar un m77todo de aprendizaje autom77tico
+est77ndar para predecir el comportamiento de las personas. Esta posibilidad se ha explorado ampliamente durante la 77ltima d77cada, demostrando que el aprendizaje autom77tico tiene mucho potencial en esta 77rea, pero tambi77n
+que el rendimiento de estos sistemas puede mejorarse significativamente mediante la inyecci77n de algo de
+perspicacia psicol77gica.
+Una primera comparaci77n exhaustiva de modelos psicol77gicos frente a sistemas de aprendizaje autom77tico para
+predecir decisiones humanas ocurri77 en la Competencia de Predicci77n de Elecciones de 2015 (31). La
+competencia emple77 un paradigma est77ndar de elecci77n arriesgada que se ha utilizado ampliamente para estudiar
+las decisiones humanas, informando el desarrollo de muchos de los modelos resumidos anteriormente. En esta
+tarea, los participantes eligen entre dos apuestas. En cada apuesta, diferentes resultados (aqu77 correspondientes a ganancias y p77rdidas monetarias reales) ocurren con diferentes probabilidades. Los pares
+de apuestas pueden describirse mediante un vector de 11 dimensiones que resume los pagos y sus
+probabilidades. La tarea consiste en asignar este vector de 11 dimensiones a una probabilidad de elegir una apuesta sobre la otra, con el objetivo de que esta probabilidad se acerque lo más posible a la elección
+www.annualreviews.org  La ciencia cognitiva como fuente de modelos 37
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+probabilidades de un grupo de participantes humanos. En la competencia, se proporcionaron las
+probabilidades de elección para 90 pares de apuestas de este tipo, y el objetivo era predecir las
+probabilidades correspondientes para un conjunto de prueba reservado.
+Los resultados de la Competencia de Predicción de Elecciones de 2015 mostraron que los modelos psicológicos,
+es decir, aquellos desarrollados por psicólogos y economistas, tendían a superar a los métodos de aprendizaje automático estándar. El modelo con mejor rendimiento instanció un conjunto de heurísticas que habían
+sido identificadas en la literatura psicológica. Trabajos posteriores mostraron que los métodos de aprendizaje
+automático podían mejorar este rendimiento, pero solo cuando se les proporcionaban características motivadas por la teoría psicológica (32,33).
+Para los profesionales del aprendizaje automático, estos resultados pueden no ser una gran sorpresa. Este problema
+de predicción tiene un número relativamente grande de características en comparación con la cantidad de datos disponibles (90 pares de apuestas). El éxito de los modelos psicológicos puede interpretarse como un caso de
+la compensación entre sesgo y varianza (34), donde la pequeña cantidad de datos involucrados significa que los modelos
+con sesgos inductivos cuidadosamente elaborados tienen más probabilidades de ser exitosos. Sin embargo, la otra cara
+de esa compensación es la expectativa de que, a medida que aumenta la cantidad de datos, deberíamos esperar ver un mejor rendimiento de los modelos de aprendizaje automático con sesgos inductivos más débiles.
+En consonancia con esta hipótesis, las aplicaciones del aprendizaje automático para predecir otros tipos de
+decisiones humanas han mostrado un mayor éxito. Con más instancias de problemas más restringidos,
+los métodos de aprendizaje automático pueden superar a los modelos psicológicos, e incluso se ha sugerido
+que ofrecen un límite superior a la cantidad de varianza que podemos esperar explicar (35,36).
+De hecho, en una Competencia de Predicción de Elecciones posterior donde los modelos fueron entrenados con 210 pares
+de apuestas, los modelos de aprendizaje automático relativamente genéricos pudieron superar a las teorías psicológicas (37).
+Basándose en esta idea, trabajos recientes han recopilado y analizado un conjunto de datos de elección arriesgada que
+involucra órdenes de magnitud más problemas que la Competencia de Predicción de Elecciones original (15,38). En este conjunto de datos, los participantes humanos tomaron decisiones para más de 10,000 pares de apuestas.
+El tamaño del conjunto de datos hace posible evaluar sistemáticamente los modelos de elección existentes y
+utilizar el aprendizaje automático para explorar exhaustivamente el espacio de las teorías posibles. Los diferentes modelos de elección pueden expresarse en términos de restricciones sobre la forma funcional de un modelo predictivo.
+Por ejemplo, bajo la teoría de la utilidad esperada, podemos tomar la probabilidad de que las personas elijan
+una apuesta como proporcional a exp{/summationtext
+ipiu(xi)}, donde pi es la probabilidad del resultado xi y
+u(·) es una función de utilidad. Al tomar una forma diferenciable arbitraria para esta función de utilidad, como
+una red neuronal artificial, podemos emplear herramientas estándar de diferenciación automática para usar
+el descenso de gradiente con el fin de optimizar la forma de esta función frente a datos humanos. Este enfoque se generaliza a otras teorías psicológicas. Por ejemplo, la teoría de la perspectiva corresponde a asumir
+que la probabilidad de elección es proporcional a exp{/summationtext
+iπ(pi)u(xi)}, donde π(·) es una función de
+ponderación de probabilidad.
+Peterson et al. (15) utilizaron este enfoque para identificar la forma funcional óptima para varias teorías
+clásicas de elección, y también evaluaron redes neuronales artificiales sin restricciones para predecir las decisiones de las personas (véase la Figura 3). Los resultados mostraron que, al utilizar todo el conjunto de datos de diferentes
+pares de apuestas, una red neuronal sin restricciones superó sistemáticamente a todas las teorías
+psicológicas existentes. Sin embargo, también mostraron que se podía obtener un rendimiento equivalente definiendo un modelo basado en una mezcla de estas teorías clásicas, y que este modelo lograba un
+alto nivel de rendimiento predictivo mucho más rápido que una red neuronal sin restricciones. Los resultados
+de este análisis sugieren que, con suficientes datos, podemos obtener mejores modelos predictivos de las decisiones humanas utilizando el aprendizaje automático, pero también que es probable que estos modelos se vean mejorados al recurrir
+a la teoría psicológica cuando sea posible.
+38 Ho  Griffiths
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+Red neuronal con utilidad esperada
+Red neuronal con teoría de la perspectiva
+Red neuronal con teoría de la perspectiva acumulativa
+Red neuronal basada en valores
+Red neuronal dependiente del contexto
+BEAST
+Conjunto de datos más grande anterior 0.040
+0.035
+0.030
+0.025
+0.020
+0.015
+0.010 Error cuadrático medio del conjunto de prueba
+10 20 30 40 50 60 70 80 90 100
+Porcentaje de datos de entrenamiento utilizados
+Figura 3
+Rendimiento de los modelos de aprendizaje automático que predicen las decisiones de las personas en una tarea de elección arriesgada. Las redes
+neuronales restringidas a una forma funcional consistente con las teorías clásicas de la toma de decisiones, como
+la utilidad esperada, la teoría de la perspectiva y la teoría de la perspectiva acumulativa, se comparan con redes que
+estiman directamente el valor de una apuesta a partir de sus características (basadas en valores) o predicen directamente las elecciones de las personas
+basándose en las características de ambas apuestas (dependientes del contexto). El eje vertical muestra el error cuadrático medio
+al predecir la probabilidad con la que las personas eligen una apuesta en particular, y el eje horizontal muestra el
+porcentaje de los datos de entrenamiento (aproximadamente 10,000 pares de apuestas) que se utilizó. También se muestra el conjunto de datos
+más grande anterior para la elección arriesgada (37). Con suficientes datos, todos los modelos de redes neuronales superan a los
+mejores modelos en su clase propuestos por psicólogos y economistas humanos, pero esto requiere órdenes de
+magnitud más datos de los que se han recopilado anteriormente. Para comparar, la línea punteada muestra la
+rendimiento del modelo Best Estimate and Sampling Tools (BEAST) (31), que ganó la Competencia de
+Predicción de Elecciones de 2015. Los datos provienen de la Referencia 15.
+Un desafío adicional de utilizar métodos de aprendizaje automático estándar al desarrollar modelos
+predictivos de la toma de decisiones humana es que estos métodos a menudo dan como resultado modelos que son
+ininterpretables. Trabajos anteriores en esta área se han basado en el análisis post hoc de los modelos para identificar
+características que sean psicológicamente interpretables (p. ej., 36). Agrawal et al. (16) describieron recientemente
+un enfoque alternativo que utiliza un modelo de aprendizaje automático estándar para criticar un modelo más
+interpretable hasta que ese modelo interpretable produzca un rendimiento similar. Este enfoque
+se aplicó a un gran conjunto de datos de decisiones humanas que probablemente sea de interés para los investigadores
+que trabajan en sistemas autónomos: el proyecto Moral Machine (39). Este conjunto de datos consta de más
+de 10 millones de decisiones humanas sobre lo que debería hacer un vehículo autónomo cuando se enfrenta a
+una colisión inevitable, donde la única opción disponible es sobre qué grupo de peatones el
+vehículo colisionará: una versión del clásico dilema del tranvía (40). Tener un modelo
+ininterpretable que prediga estas elecciones no es particularmente útil para diseñar sistemas autónomos,
+pero Agrawal et al. (16) demostraron que su enfoque puede utilizarse para identificar las características que un
+modelo predictivo había descubierto, haciendo que esas características sean explícitas de una manera que probablemente sea útil
+al decidir cómo diseñar y regular los vehículos autónomos.
+2.2. Desarrollo de modelos más generalizables mediante la racionalidad de los recursos
+A pesar de la promesa del aprendizaje automático para mejorar la precisión de los modelos de decisiones humanas,
+la generalizabilidad sigue siendo un desafío. Los sistemas de aprendizaje automático suelen entrenarse en un
+dominio específico y pueden enfrentar dificultades cuando se aplican en otro dominio relacionado. Hacer este tipo
+de generalización requiere extraer los principios causales que subyacen a las decisiones de las personas. En esta
+sección, consideramos un enfoque que tiene el potencial de hacer precisamente eso.
+www.annualreviews.org  La ciencia cognitiva como fuente de modelos 39
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+La noción clásica de racionalidad fue nuestro principal ejemplo de una teoría que satisface el objetivo
+de generalizabilidad: para cualquier situación nueva, es posible derivar predicciones sobre el comportamiento.
+Sin embargo, esta teoría clásica se queda corta no solo porque no logra capturar empíricamente aspectos de
+cómo las personas toman decisiones, sino también porque representa un ideal poco realista para cualquier sistema inteligente
+con recursos computacionales finitos. Esta es una idea de larga data, que se remonta al trabajo clásico de Herbert Simon (41) sobre la racionalidad acotada. Sin embargo, esta idea recientemente
+ha comenzado a recibir un tratamiento matemático y empírico más exhaustivo.
+La teoría clásica de la acción racional mediante la maximización de la utilidad esperada no toma en cuenta
+el costo computacional de seleccionar dicha acción. Como consecuencia, es fácil imaginar a un
+agente que intenta seguir las prescripciones de esta teoría y termina paralizado mientras intenta
+calcular todos los resultados posibles y sus probabilidades. Para abordar esto, los investigadores en la literatura de la inteligencia artificial han buscado un criterio más realista para la acción racional en agentes
+con recursos computacionales finitos. El resultado de esta investigación es la teoría de la optimalidad
+acotada, que se centra no en la acción óptima que un agente debe tomar, sino más bien en el algoritmo óptimo que un agente debe seguir para seleccionar dicha acción (42, 43). Esta teoría compensa explícita-
+mente la utilidad esperada de tomar finalmente una acción con el costo computacional involucrado
+en llegar a ese punto.
+Para los científicos cognitivos, la optimalidad acotada ofrece una manera de teorizar sobre los procesos cognitivos
+óptimos en los que los agentes inteligentes deben participar al intentar tomar una decisión (44, 45).
+Debido a que enfatiza el uso racional de los recursos cognitivos que un agente es capaz de aplicar, este enfoque
+ha sido denominado análisis racional respecto a los recursos (17, 18). Al considerar cómo debe actuar un agente
+cional de sus recursos cognitivos ofrece una manera de explicar por qué las personas pueden optar por adoptar heurísticas particulares —incluso si esas heurísticas resultan en sesgos sistemáticos— y de hacer predicciones generaliza-
+bles sobre los tipos de estrategias cognitivas en las que esperamos que las personas participen.
+Investigaciones recientes han reexaminado algunas de las heurísticas clásicas descubiertas por los psicólogos desde la
+perspectiva del uso racional de los recursos cognitivos. Por ejemplo, centrarse en eventos extremos
+al considerar los resultados de una decisión es una estrategia que puede minimizar la varianza de las estimacio-
+nes de utilidad esperada basadas en muestras pequeñas, aunque introduce un sesgo en esas estimaciones (46). Pensar en estos términos nos permite potencialmente comenzar a conciliar las diversas heurísticas y
+sesgos identificados por los psicólogos dentro de una teoría matemática más amplia.
+Para el ingeniero, la racionalidad de los recursos ofrece el potencial de hacer mejores predicciones sobre el compor-
+tamiento humano de una manera que incorpora suposiciones realistas sobre las limitaciones cognitivas de
+los agentes humanos. La generalizabilidad surge del hecho de que deducir una estrategia óptima y racional respecto a los recursos
+puede formularse como un problema de decisión secuencial. Un agente que intenta tomar una decisión va a ejecutar la secuencia de cálculos que proporcionan información sobre los posibles resulta-
+dos de sus acciones, seleccionando en algún momento una acción a realizar basada en esta información. El
+problema de decisión secuencial aquí corresponde a la elección de esa secuencia de cálculos: podemos
+interpretar cada cálculo como un tipo de acción mental, concluyendo con la decisión de que hemos
+hecho suficiente cálculo y estamos listos para actuar al final de la secuencia.
+Expresado en estos términos, es posible ver que podemos utilizar herramientas familiares como los procesos de decisión
+de Markov (MDP, por sus siglas en inglés) para formalizar la toma de decisiones interna que realizamos sobre cómo desplegar
+nuestros recursos cognitivos. Resolver los MDP resultantes —conocidos como MDP de metanivel (47)— proporciona una manera de derivar predicciones sobre el comportamiento. De manera crucial, este enfoque conlleva
+la misma generalidad que la teoría clásica de la acción racional. Simplemente eleva la racionalidad al nivel
+de la elección de cómo desplegar los recursos cognitivos y exige que seamos explícitos sobre cuáles podrían ser esos recursos.
+Para proporcionar un ejemplo concreto, un artículo reciente (48) utilizó este enfoque para examinar cómo
+modelar la asignación de atención en una tarea simple de toma de decisiones. En esta tarea, se presentan a las personas
+40 Ho  Griffiths
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+tres objetos —en este caso, aperitivos— y se les pide que decidan cuál prefieren. Mientras lo
+hacen, su mirada se registra utilizando un sistema de seguimiento ocular. Las personas muestran un patrón de comportamiento consistente
+en esta tarea. Por ejemplo, pasan más tiempo mirando los elementos a los que asignan un valor subjetivo
+más alto. Estos patrones de comportamiento se pueden explicar asumiendo que las personas intentan estimar
+el valor subjetivo de cada elemento, y que cada momento que pasan mirando una opción proporciona una muestra de una distribución gaussiana centrada en ese valor. El problema de decidir si
+muestrear se puede formular entonces como un MDP, y la política resultante genera predicciones
+sobre qué objetos miran las personas y en qué secuencia. Pasamos más tiempo mirando los elementos con mayor valor subjetivo porque esos son los elementos más relevantes para nuestra decisión
+final.
+Describir los procesos cognitivos en términos de las soluciones a los MDP tiene la virtud de caracterizar
+la cognición humana utilizando herramientas formales que probablemente resulten familiares a quienes trabajan en
+teoría de control. Otro trabajo sobre la racionalidad de los recursos también ha empleado formalismos que serán
+familiares para los ingenieros. Por ejemplo, una línea de trabajo se centra en los costos de la teoría de la información de mantener representaciones mentales con un grado dado de precisión (49, 50). Este enfoque también tiene
+conexiones con trabajos en economía que explican aspectos aparentemente irracionales de la elección humana
+en términos de inatención racional, donde se asume que los costos basados en la teoría de la información se aplican a la precisión de la señal que un agente utiliza para informar una decisión (51, 52).
+La racionalidad de los recursos ofrece un nuevo conjunto de herramientas para capturar el comportamiento humano con mayor precisión-
+sión de una manera que sea compatible con las técnicas estándar de modelado utilizadas en robótica y control.
+Poder hacer predicciones generalizables sobre cuánto tiempo le tomará a la gente tomar una decisión,
+qué información buscarán al tomar esa decisión y qué tipos de información probablemente no incluirán al tomar una decisión puede facilitar el diseño de interfaces
+humano-máquina. Además, es posible utilizar este tipo de enfoque para abordar la cuestión
+de cómo mejorar la toma de decisiones humana: si asumimos que las personas son racionales pero con recursos limitados, podemos pensar en cómo los robots de asistencia podrían modificar los entornos en los que los humanos
+toman decisiones para permitirles hacer un mejor uso de dichos recursos.
+3. MODELOS INVERSOS DE LA TOMA DE DECISIONES HUMANA
+Si bien los modelos directos pueden ayudarnos a hacer predicciones sobre lo que la gente hará dadas sus preferencias, por lo general esto no es todo lo que necesitamos saber para diseñar sistemas que sean capaces de
+interactuar eficazmente con los humanos. En un mundo ideal, los sistemas autónomos cumplirían de manera útil las necesidades y los deseos de las personas, los cuales pueden cambiar de una persona a otra y de una situación
+a otra. Necesitamos una manera de inferir esas necesidades y deseos a partir del comportamiento de las personas: modelos inversos.
+Además, las personas son adaptables; a menudo cambian su comportamiento en respuesta a un sistema basándose en su mejor suposición sobre cómo funciona y pueden incluso esperar que el sistema haga lo mismo. Así que
+no basta con poder hacer inferencias sobre las necesidades y los deseos de las personas; también necesitamos
+anticipar las inferencias que las personas harán a su vez.
+Desarrollar sistemas que puedan resolver estos problemas es un desafío abrumador, pero afortunadamente,
+podemos inspirarnos en sistemas existentes que deben interactuar regularmente con humanos: otros
+humanos. Y aunque casi todo el mundo ha tenido que lidiar con otros humanos, la ciencia cognitiva ofrece
+una comprensión extensa y sistemática de cómo resolvemos eficazmente el problema de entender
+e interactuar con los demás en nuestra vida cotidiana.
+En esta sección, centramos nuestra atención en lo que la ciencia cognitiva tiene que decir sobre los modelos
+inversos de cognición y acción de las personas. Una de las capacidades más notables que poseen los seres humanos
+es la habilidad de comprender los estados mentales ocultos que dan lugar al comportamiento observable de otras personas (3, 53). A esta habilidad se le suele llamar teoría de la mente, y los científicos de la ciencia cognitiva la han
+www.annualreviews.org  CognitiveScienceasaSourceofModels 41
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+estudiado en adultos (3), niños (54), bebés (55) e incluso en otras especies (1). La teoría de la mente ha
+desempeñado un papel clave en nuestra evolución como especie social capaz de desarrollar cultura, coordinación
+y cooperación a gran escala, y su desarrollo durante el primer año de vida es un hito importante que nos
+permite comprender y participar en el mundo social (2).
+Un avance emocionante en el estudio reciente de la teoría de la mente ha sido la aplicación de
+ideas de la economía, la inteligencia artificial y la teoría de control para caracterizar la inferencia
+de estados mentales en términos computacionales. Estos enfoques recuerdan a métodos familiares para los
+ingenieros, como el aprendizaje por imitación, el aprendizaje por refuerzo inverso y el aprendizaje mediante tutoría (56–58). Sin embargo, al modelar las variedades de la inferencia y la interacción social humana, se alejan
+de estas ideas y las amplían de numerosas maneras. Esto presenta una oportunidad emocionante para la
+colaboración entre las ciencias cognitivas y la ingeniería al proporcionar nuevas perspectivas sobre la toma de decisiones inversa, pero dentro de un marco conceptual y técnico compartido.
+Aquí, nos centramos en dos líneas de investigación sobre modelos inversos en la intersección de la inteligencia
+artificial y la ciencia cognitiva. La primera es el trabajo sobre la catalogación y sistematización de las primitivas conceptuales involucradas en la inferencia de estados mentales; por ejemplo, cómo razonan las personas sobre entidades mentales
+como creencias, deseos, intenciones, emociones, etcétera. La segunda es el trabajo sobre modelos inversos
+en el contexto de la enseñanza y la comunicación, que se encuentran entre los tipos más básicos de interacciones sociales que también exponen la complejidad de cómo los humanos utilizan la teoría de la mente de manera productiva. A lo
+largo del camino, discutimos casos en los que las ideas de la ciencia cognitiva ya se han aplicado al
+diseño de sistemas automatizados, las limitaciones de los enfoques existentes y las posibilidades para futuras
+investigaciones y aplicaciones.
+3.1. Identificación de los componentes básicos de la teoría de la mente
+En términos computacionales simples, la teoría de la mente es un problema de inferencia. Es decir, dadas observaciones limitadas de un proceso (por ejemplo, el comportamiento de una persona), la tarea consiste en identificar las variables ocultas
+que produjeron esas observaciones (por ejemplo, los pensamientos, deseos o sentimientos de la persona). Por supuesto, esto requiere tener no solo conceptos como pensamientos y deseos, sino también una comprensión de cómo
+estos elementos se combinan para producir comportamiento. Esto puede entenderse por una analogía aproximada con otro
+problema de aprendizaje automático: el análisis del lenguaje natural. Por ejemplo, inferir el árbol de análisis sintáctico de una oración particular está limitado conjuntamente por el conocimiento de tipos primitivos de palabras (por ejemplo, sustantivos,
+verbos y preposiciones) y una gramática de cómo tienden a combinarse las palabras. Los modelos recientes de
+teoría de la mente pueden entenderse en términos de esta metáfora lingüística: para explicar cómo los humanos analizan el comportamiento de otros agentes, debemos comprender las primitivas de estados mentales y las gramáticas de estados
+mentales que dictan cómo se combinan.
+Incidentalmente, ya hemos cubierto una posible teoría de cómo las personas analizan el comportamiento: la
+teoría de la utilidad esperada (19, 20). Tomada como un modelo generativo de la acción intencional de las personas, la teoría de la utilidad
+esperada postula que los demás tienen creencias sobre el estado del mundo (por ejemplo, la creencia de que
+hay una hamburguesería al final de la calle) y deseos de que se realicen ciertos estados del mundo (por ejemplo, el deseo de comer una hamburguesa para el almuerzo) y que las personas actúan racionalmente para realizar sus deseos dadas sus
+creencias (por ejemplo, el acto de caminar por la calle hacia la hamburguesería). Como explicación de la teoría de la mente,
+la teoría de la utilidad esperada inversa hace varias predicciones generalizables que han sido confirmadas
+con experimentos humanos. Por ejemplo, los adultos, los niños y los bebés pueden razonar sobre cómo otros
+integran información sobre objetivos y costos de acción (4, 59, 60), características de diferentes opciones (61), las estadísticas del entorno (5) y la percepción limitada del entorno (62). Hallazgos como
+estos han llevado a la propuesta de que la psicología del sentido común humano consiste en un cálculo de utilidad
+ingenuo donde razonamos abstractamente sobre otros tomadores de decisiones como agentes que maximizan la utilidad (6).
+42 Ho  Griffiths
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+A un nivel general, las herramientas formales utilizadas para caracterizar la teoría de la utilidad inversa serán familiares para
+aquellos con experiencia en control, ya que se basan en formalismos estándar como los MDP, los MDP parcialmente
+observables (POMDP) y el aprendizaje por refuerzo inverso (63). Sin embargo, existen
+diferencias interesantes entre cómo se aplican como modelos de inferencia humana y sus
+aplicaciones de ingeniería típicas. Por ejemplo, los modelos cognitivos tienden a asumir que las personas tienen representaciones altamente estructuradas de los estados mentales de los demás (por ejemplo, objetos discretos), mientras que en
+las aplicaciones de ingeniería las representaciones de estado están menos estructuradas [por ejemplo, pesos en un vector de
+características continuas (58)]. Esto refleja el hecho de que los científicos de la ciencia cognitiva pretenden explicar cómo las personas pueden extraer inferencias rápidamente basándose solo en unas pocas observaciones y una gran base de conocimientos
+previos, mientras que los ingenieros a menudo intentan analizar grandes conjuntos de datos de trayectorias de expertos con
+una mínima puesta a punto. Como resultado, los científicos de la ciencia cognitiva tienden a utilizar métodos bayesianos, mientras que es probable que los ingenieros estén más familiarizados con métodos diseñados para escalar a grandes conjuntos de datos. Una dirección importante
+para el trabajo futuro es desarrollar métodos que atraviesen estas diferentes agendas de investigación
+y puedan replicar la sofisticación de la teoría de la mente humana con implementaciones tratables.
+La teoría de la utilidad esperada captura una dimensión importante de cómo los humanos analizan el comportamiento de los demás
+en términos de creencias, deseos e intenciones. Pero los psicólogos también han estudiado durante mucho tiempo otros tipos
+de estados mentales sobre los que razonan las personas, como emociones, hábitos, normas, reglas, valores y afinidades sociales, por nombrar solo algunos (3). Si bien los marcos tradicionales de la utilidad esperada y el aprendizaje por refuerzo
+inverso no se han centrado típicamente en estos tipos de estados mentales, los científicos de la ciencia
+cognitiva han hecho grandes avances en la extensión del formalismo para estudiar estos tipos de representaciones.
+Por ejemplo, los modelos de planificación inversa se han combinado con modelos de hábitos (64), emoción
+y evaluación (65–67), juicios de responsabilidad (68), valores y normas en dilemas morales (69) y grupos sociales (70, 71). Aunque no solemos pensar en los robots como poseedores de estos tipos de
+estados internos, los sistemas que se espera que interactúen con los humanos necesitan invariablemente una comprensión básica
+del repertorio completo de estados psicológicos que afectan nuestro comportamiento individual y colectivo.
+Los modelos descritos hasta ahora generalmente se basan en asumir la formulación estándar de la acción
+racional como la optimización de una función de utilidad definida sobre los estados de un MDP. Por ejemplo, pueden expresar la idea de alcanzar un estado objetivo mientras se intenta minimizar los costos a lo largo del camino, pero no pueden
+expresar generalmente restricciones dependientes de la historia o especificadas temporalmente, como ir a un estado
+objetivo solo después de lograr un subobjetivo. El trabajo reciente tanto en la ciencia cognitiva como en la informática ha intentado remediar esto introduciendo lógicas más flexibles para expresar las utilidades de un agente,
+incluyendo la lógica temporal lineal (72–74), las máquinas de estados finitos (75) y programas simples
+compuestos de subprocesos (76). Estos métodos son poderosos porque pueden expresar la cognición y la acción racionales de una manera rica y composicional que puede reflejar las intuiciones humanas sobre
+agencia. Al mismo tiempo, esta expresividad tiene el costo de una inferencia más compleja y costosa,
+y la identificación de restricciones y entornos adecuados en los que se puedan aplicar métodos
+de inferencia tratables es un área de investigación activa.
+Un método complementario para evitar suposiciones sólidas sobre la estructura de la acción
+racional consiste en intentar aprender una teoría de la mente directamente a partir de datos sin
+recurrir a prioris estructurales predefinidos (por ejemplo, mediante una red neuronal). Rabinowitz et al. (77) adoptaron este enfoque
+generando un gran conjunto de datos de comportamientos a partir de agentes sintéticos con diferentes objetivos, utilidades y capacidades perceptivas, y utilizando luego el metaaprendizaje para entrenar redes sin una concepción previa de
+teoría de la mente o racionalidad para predecir características del comportamiento futuro. Sus redes fueron capaces
+de adquirir una representación de baja dimensión de comportamientos y tipos de agentes capaz de recrear varios hallazgos cualitativos asociados con la teoría de la mente, como inferencias sobre objetivos, costos,
+percepciones y, hasta cierto punto, creencias falsas. Este trabajo es una demostración importante de
+cómo métodos de aprendizaje automático relativamente estándar pueden aprender representaciones similares a la teoría de la mente
+www.annualreviews.org  La ciencia cognitiva como fuente de modelos 43
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+si se dispone de suficientes datos y capacidad de cómputo. Sin embargo, estudios de Nematzadeh et al. (78) han indicado
+que las redes neuronales estándar tienen una capacidad limitada para representar explícitamente las creencias falsas
+porque no distinguen entre apariencia y realidad, lo cual los psicólogos consideran que es
+una característica definitoria de la teoría de la mente (54). Esto sugiere que probablemente se necesiten algunos prioris estructurales sobre la
+naturaleza de la acción racional para capturar las primitivas conceptuales y la gramática que constituyen la teoría de la mente humana.
+3.2. Identificación de principios generalizables de comunicación y enseñanza
+La sección anterior se centró en la teoría de la mente como un problema de inferencia pura, pero la teoría de la mente también influye en cómo actúan e interactúan las personas. Basándose en ideas exploradas originalmente por filósofos
+(79–81), los psicólogos del desarrollo y los lingüistas han estudiado extensamente los principios
+subyacentes a cómo las personas utilizan la teoría de la mente para aprender de los demás y comunicarse (2, 82, 83). Una idea clave es que cuando las personas se comunican (diciendo palabras, haciendo gestos, proporcionando ejemplos,
+etc.), lo hacen con objetivos comunicativos como modificar el estado mental o las acciones futuras del receptor.
+La persona que recibe estas señales comunicativas puede entonces razonar sobre estos objetivos para extraer inferencias de manera flexible y eficiente sobre lo que el emisor pretendía transmitir. Tenga en cuenta que este
+proceso requiere que tanto el receptor como el emisor tengan capacidad para la teoría de la mente y, más
+específicamente, capacidad para una teoría de la mente recursiva, en la que un agente razona sobre otro agente que razona sobre el agente original (y potencialmente hasta niveles superiores de recursión). La investigación computacional
+de los últimos años ha formalizado y ampliado muchos de estos hallazgos
+dentro del marco de la inferencia probabilística y la toma de decisiones (84, 85). Aquí, ofrecemos una visión general amplia de estos desarrollos.
+Un enfoque para estudiar la comunicación en términos computacionales es el marco de la pedagogía bayesiana
+y la comunicación cooperativa (84, 86, 87), que caracteriza cómo un profesor que
+presenta datos y un alumno que interpreta los datos deben coordinarse para comunicarse de manera eficiente y
+exitosa. Para ilustrar esta idea, suponga que usted quisiera enseñar a alguien el concepto de números pares dándole una serie de ejemplos. Algunos ejemplos serán mejores que otros; por ejemplo,
+{2, 2, 2} es técnicamente una secuencia de números pares, pero no es muy informativa, mientras que {2, 4, 6}
+es claramente más útil. Además, si la persona que recibe estos ejemplos sabe que usted está siendo útil, puede extraer inferencias aún más fuertes basadas en lo que se le muestra. Los modelos de pedagogía bayesiana
+formalizan esta intuición sobre ejemplos útiles e informativos en términos de ecuaciones de profesor-alumno
+definidas recursivamente, cuyos puntos fijos son protocolos óptimos de comunicación profesor-alumno. Este enfoque ha tenido éxito al caracterizar cómo tanto adultos como niños enseñan y
+aprenden conceptos durante las interacciones pedagógicas (88, 89). Además, trabajos teóricos recientes han
+establecido una correspondencia directa entre los problemas de transporte óptimo y las ecuaciones que caracterizan los puntos fijos profesor-alumno (90, 91). Esto abre la puerta a que los conocimientos algorítmicos
+se compartan entre disciplinas de ingeniería, como la investigación operativa y el estudio de la comunicación
+cooperativa óptima en humanos.
+Los modelos de comunicación cooperativa capturan situaciones en las que un profesor tiene el objetivo único y explícito
+de ser útil e informativo. Sin embargo, la comunicación no siempre es tan clara, y los científicos de la ciencia cognitiva
+están modelando situaciones comunicativas más complejas dentro del marco de los actos de habla racionales
+(RSA) (85). Por ejemplo, las personas pueden tener objetivos distintos a ser informativas, como
+ser sucintas u ofensivas, y pueden esperar que otros realicen una inferencia conjunta sobre estos objetivos no comunicativos. Este proceso puede dar lugar a fenómenos lingüísticos tan variados como la hipérbole
+[“¡Esta tetera costó 1000 dólares!” (92)] y la cortesía [“¡Tu poema no estuvo mal!” (93)]. Y aunque
+quizás sea extremo esperar que los sistemas automatizados entiendan el humor irónico, probablemente necesiten reconocer formas más mundanas de lenguaje indirecto.
+44 Ho Griffiths
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+En términos más generales, el RSA puede caracterizar cómo el contexto que rodea a los actos comunicativos moldea
+su significado. Por ejemplo, la afirmación “Hace calor hoy” tiene consecuencias diferentes si se dice
+durante la primavera en comparación con el invierno (por ejemplo, probablemente usaría pantalones cortos en el primer caso, pero no
+en el segundo) (94). Los modelos computacionales de ciencia cognitiva sobre cómo los humanos razonan de manera flexible sobre un
+contexto compartido son una parte clave para entender las declaraciones generales sobre el mundo (95). De manera similar, la capacidad de establecer contextos como comunicativos (por ejemplo, llamar intencionalmente la atención de alguien
+para transmitir alguna información) es un precursor esencial de los tipos de interacciones de comunicación cooperativa
+discutidos anteriormente (96, 97). Los modelos formales que combinan el RSA con la toma de decisiones secuencial y la inferencia sobre si los socios tienen objetivos informativos pueden proporcionar un punto de partida
+para implementar dicho razonamiento flexible sobre el contexto comunicativo en sistemas
+autónomos (98, 99).
+3.3. Aplicación de modelos inversos humanos al diseño de sistemas autónomos
+Las ideas de la ciencia cognitiva computacional sobre la inferencia de estados mentales y la comunicación ya han comenzado a informar la investigación en la interacción humano-robot y el aprendizaje por refuerzo. Esto muestra el potencial de escalar modelos probabilísticos de cognición a dominios complejos del mundo real,
+al tiempo que revela nuevos conocimientos sobre la comunicación y la enseñanza. Por ejemplo,
+el trabajo en planificación de movimiento ha llevado a robots capaces de realizar movimientos legibles (9, 11), en los que las secuencias de acción se modifican para permitir que los humanos comprendan más rápida y exitosamente los objetivos de un robot.
+Un trabajo relacionado de Ho et al. (10) mostró que, al aprender de demostraciones humanas, los algoritmos de aprendizaje por refuerzo inverso
+pueden beneficiarse de que se les muestren comportamientos expertos intencionalmente comunicativos (Figura 4). Estas modificaciones, tanto por parte de robots como de humanos, son directamente análogas
+al enfoque adoptado en el marco de la pedagogía bayesiana y demuestran cómo la consideración
+de los objetivos comunicativos puede facilitar la enseñanza, el aprendizaje y la cooperación entre humanos y máquinas.
+Los conocimientos de la ciencia cognitiva también pueden informar el diseño de los propios algoritmos de aprendizaje.
+Por ejemplo, los humanos utilizan fácilmente recompensas y castigos para modificar el comportamiento de otros animales e incluso de otros humanos, y hay buenas razones para creer que principios similares de inferencia de estados
+mentales y comunicación se aplican a estas interacciones (101). En una serie de experimentos
+con humanos interactuando con diferentes algoritmos de aprendizaje, Ho et al. (102, 103) demostraron precisamente esto. Específicamente, descubrieron que las personas no utilizan las recompensas de una manera consistente con
+la interpretación estándar como una cantidad para maximizar directamente, como se hace típicamente en el aprendizaje
+por refuerzo. Más bien, esperan que los estudiantes razonen sobre los objetivos pedagógicos de un maestro e interpreten las recompensas como una señal de información sobre si un agente se dirige en la dirección correcta durante
+el proceso de aprendizaje. Tales hallazgos ayudan a motivar el desarrollo de algoritmos de aprendizaje que
+interpretan las recompensas de maneras más sofisticadas e intentan inferir las estrategias y objetivos de enseñanza de las personas (104, 105).
+En una línea similar, MacGlashan et al. (106) descubrieron que la estructura de la retroalimentación de un maestro humano
+depende de la etapa actual de aprendizaje de un agente, una forma simple de contexto. En un estudio conductual, los autores hicieron que participantes humanos interactuaran con un agente completamente ingenuo o con un
+agente experto que conocía el camino óptimo hacia una meta. Cuando el agente ingenuo realizaba una acción subóptima pero
+moderadamente buena, los participantes proporcionaban una recompensa alta, mientras que le daban al agente experto que
+debería haberlo sabido mejor una recompensa baja o incluso negativa por realizar la misma acción. La lógica de
+esta estrategia se parece mucho a la de la función de ventaja, que refleja el valor relativo de cada acción en un estado bajo la política actual del agente (107). Esta idea motivó el diseño
+del algoritmo Actor-Crítico Convergente por Humanos (COACH, por sus siglas en inglés), que trata la retroalimentación humana
+como una señal de ventaja. Trabajos posteriores también han aplicado con éxito COACH al entrenamiento de agentes de aprendizaje profundo (108).
+www.annualreviews.org La ciencia cognitiva como fuente de modelos 45
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+–2.5 –2.0 –1.5 –1.0 –0.5 0.0 –3.0 Hacer
+Mostrar subyacente
+función de
+recompensa
+Hacer
+(MLIRL)
+Mostrar
+(MLIRL)
+Valores de recompensa
+Figura 4
+Aprendizaje de humanos con intención comunicativa. Ho et al. (10) reclutaron participantes humanos para realizar tareas de navegación en cuadrícula que
+requerían llegar a un estado objetivo sin perder puntos. Cada columna representa un ensayo. La fila 1 representa la verdadera función de recompensa
+subyacente, donde las celdas blancas son 0 puntos, las celdas rojas son –2 puntos y la celda objetivo amarilla es 10 puntos. Los participantes no podían ver directamente
+los valores de recompensa, pero se les mostraron colores en la cuadrícula (naranja, morado y azul) y se les dijo el valor de cada color (por ejemplo, que el naranja y
+el morado son seguros). La fila 2 muestra el diseño visible de cada cuadrícula, y cada línea negra representa la trayectoria de un participante en la tarea cuando
+se les dijo solo que hicieran la tarea. La fila 3 muestra la misma cuadrícula y trayectorias para los participantes a quienes se les dijo que hicieran la tarea y además mostraran la
+función de recompensa a un observador anónimo. Las filas 4 y 5 muestran los pesos de recompensa estimados por el aprendizaje por refuerzo inverso de máxima verosimilitud
+(MLIRL) (100) cuando se les dieron las demostraciones de hacer frente a mostrar. Los agentes entrenados con las demostraciones de mostrar
+obtuvieron mejores estimaciones de la función de recompensa subyacente que aquellos entrenados con las demostraciones de hacer. Figura
+adaptada de la Referencia 10.
+Además, los investigadores en control y robótica han desarrollado marcos unificadores para
+modelar interacciones cooperativas que probablemente se enfrentarán en aplicaciones humano-robot. Por ejemplo,
+el aprendizaje por refuerzo inverso cooperativo (109) define una clase general de juegos a partir de la cual
+se pueden derivar estrategias cooperativas específicas (movimiento legible, solicitudes de información, etc.)
+basadas en una configuración particular. De manera similar, se ha propuesto el aprendizaje racional de recompensas (110) como un
+marco para caracterizar diferentes tipos de problemas de interacción humano-robot (por ejemplo, aprendizaje
+a partir de demostraciones, retroalimentación o ejemplos) en términos de inferencia sobre las preferencias humanas
+que pueden ser implícitas. Combinar estos marcos computacionales generales con conocimientos de la
+ciencia cognitiva de la toma de decisiones humana será una dirección importante para la investigación futura.
+4. OPORTUNIDADES PARA INVESTIGACIONES ADICIONALES
+La investigación que hemos revisado es solo un punto de partida para explorar las posibles aplicaciones de la
+ciencia cognitiva a la ingeniería, la robótica y el control. Hay una serie de direcciones interesantes
+basadas en las ideas que hemos cubierto. Aquí, nos centramos en tres direcciones futuras generales.
+46 Ho Griffiths
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+4.1. Racionalidad de recursos inversa
+Como hemos señalado, los científicos cognitivos han propuesto que las personas razonan sobre los demás como maximizadores de utilidad
+esperada. Además, discutimos cómo la teoría de la utilidad esperada es inexacta y cómo la
+racionalidad de recursos es un marco alternativo prometedor. Esto plantea la posibilidad obvia de que las personas entiendan que otros tienen recursos cognitivos limitados y, por lo tanto, razonen sobre ellos
+no como maximizadores de utilidad pura, sino como maximizadores de utilidad racional de recursos. Es importante destacar que el progreso
+aquí dependerá del desarrollo continuo de modelos plausibles de racionalidad de recursos hacia adelante, especialmente modelos de planificación (por ejemplo, 111, 112). No obstante, varias líneas de investigación ya han
+comenzado a explorar la racionalidad de recursos inversa. Por ejemplo, la investigación sobre la toma de perspectiva y
+la comunicación ha demostrado que las personas pueden razonar de manera flexible sobre la división del trabajo cognitivo
+necesario para una comunicación eficiente (113). Además, trabajos recientes han demostrado cómo los humanos
+pueden inferir preferencias razonando conjuntamente sobre el tiempo que lleva tomar una decisión y la decisión misma (114), mientras que otros estudios han mostrado cómo las personas razonan sobre la planificación subóptima o
+inconsistente (115–117). Estas ideas han comenzado a incorporarse en entornos de aprendizaje por refuerzo
+inverso (118). Al igual que con los modelos basados en la teoría de la utilidad esperada inversa, comprender los modelos inversos de las personas sobre los procesos de racionalidad de recursos será esencial para cómo
+interpretan cómo las máquinas toman decisiones y también puede servir de inspiración para cómo las máquinas interpretan
+e interactúan con los humanos.
+4.2. Modelos de caja negra frente a modelos basados en teoría para inferir intenciones
+En nuestra discusión sobre modelos directos e inversos, encontramos tres ejemplos diferentes de cómo
+las herramientas de aprendizaje automático pueden complementar la construcción de teorías psicológicas tradicionales. Esto incluyó
+trabajos sobre cómo los humanos toman decisiones arriesgadas, trabajos sobre cómo los humanos toman decisiones morales y trabajos sobre el aprendizaje de conceptos de teoría de la mente sin codificar primitivas conceptuales o un principio de
+racionalidad. Estos enfoques han ilustrado cómo se pueden combinar grandes conjuntos de datos con herramientas de aprendizaje
+automático para buscar en el vasto espacio de modelos cognitivos de manera eficiente. Sin embargo, también ilustraron algunas de las limitaciones de un enfoque puramente de caja negra y los beneficios de también
+incorporar teorías explícitas e interpretables y conocimiento previo estructurado. Por lo tanto, una dirección importante
+para el trabajo futuro será desarrollar métodos que integren perfectamente los beneficios de cada enfoque: por un lado, la escalabilidad de los métodos de caja negra y, por otro lado, la
+eficiencia y la interpretabilidad de las teorías psicológicas explícitas.
+4.3. Esquemas y mecanismos para la interacción humano-robot
+A diferencia de los entornos que involucran a un solo agente, las interacciones entre dos o más agentes son desafiantes
+de diseñar porque están fundamentalmente mal definidas: cada agente podría tener sus propios objetivos
+y creencias, lo que significa que puede no existir una ónica medida con la cual evaluar si el
+problema de ingeniería se ha resuelto. Esto ha llevado ocasionalmente a los investigadores a preguntarse
+a sí mismos: «Si el aprendizaje multiagente es la respuesta, ¿cuál es la pregunta?» (119).
+Proponemos que la ciencia cognitiva está óptimamente posicionada para brindar orientación sobre la pregunta
+que responde el aprendizaje multiagente, en forma de esquemas y mecanismos basados en los tipos
+de interacciones para los que los humanos están adaptados. Ya hemos encontrado un ejemplo de esto:
+La interacción entre un profesor y un alumno dedicados a la comunicación cooperativa puede servir de modelo para desarrollar robots capaces de realizar acciones legibles y de alineación de valores (9, 109). Más allá de
+esto, existen muchos otros tipos de interacciones humanas y mecanismos sociocognitivos que
+no hemos analizado y que podrían inspirar investigaciones futuras. Por ejemplo, los humanos forman intenciones conjuntas
+www.annualreviews.org • La ciencia cognitiva como fuente de modelos 47
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+para alcanzar objetivos compartidos, y esto subyace a nuestra capacidad para resolver cooperativamente problemas novedosos (120).
+A mayor escala, las interacciones humanas suelen estar moldeadas por normas, que pueden entenderse como
+tendencias de comportamiento compartidas que se generalizan en las interacciones con diferentes agentes de una po-
+blación. Las normas y la cognición normativa se han estudiado ampliamente en las ciencias cognitivas y
+la psicología, y los investigadores han empezado a explorar estos procesos de forma computacional (121). Por último, un beneficio adicional de diseñar sistemas autónomos en función de cómo interactúan realmente los humanos es la
+posibilidad de obtener nuevos conocimientos sobre esas mismas interacciones, lo que fomenta una mayor colaboración entre
+las ciencias cognitivas y las disciplinas de ingeniería.
+5. CONCLUSIÓN
+Por el momento, no existe un modelo unificado de cognición humana y toma de decisiones del que los ingenieros puedan valerse al diseñar sus sistemas. No obstante, la ciencia cognitiva tiene mucho que ofrecer a quienes diseñan sistemas autónomos que interactúan con humanos. En concreto, la ciencia cognitiva cuenta con un
+rico repertorio de teorías y métodos para estudiar sistemáticamente cómo piensan, deciden e
+interactúan los humanos entre sí, y estos descubrimientos se expresan cada vez más en términos formales que resultan familiares a los investigadores en robótica y control. Aquí hemos analizado varios marcos
+y metodologías recientes, como la síntesis de métodos de caja negra y basados en teorías,
+la toma de decisiones racional respecto a los recursos, la cognición cooperativa y la teoría RSA. A continuación, examinamos cómo se han aplicado para obtener información sobre los mecanismos y principios subyacentes a los modelos
+directos e inversos de la toma de decisiones de las personas. A medida que los sistemas autónomos sigan siendo más
+cotidianos en la vida diaria de las personas, esperamos que los ingenieros también necesiten reflexionar sistemáticamente sobre cómo tomarán decisiones los humanos con los que se encuentren sus sistemas. Esperamos que esta revisión pueda
+aportar claridad sobre los tipos de conocimientos prácticos y preguntas abiertas que se sitúan en la intersección
+de la ciencia cognitiva y la investigación en control.
+DECLARACIÓN DE DIVULGACIÓN
+Los autores no tienen conocimiento de ninguna afiliación, membresía, financiación o participación financiera que pueda considerarse que afecta a la objetividad de esta revisión.
+AGRADECIMIENTOS
+Este trabajo ha sido financiado por la Fundación Nacional de Ciencia (subvención 1545126), la Fundación John Templeton (subvención 61454) y la Oficina de Investigación Científica de la Fuerza Aérea (subvención FA 9550-18-
+1-0077).
+REFERENCIAS CITADAS
+1. Premack D, Woodruff G. 1978. Does the chimpanzee have a theory of mind? Behav. Brain Sci. 1:515–26
+2. Tomasello M, Carpenter M, Call J, Behne T, Moll H. 2005. Understanding and sharing intentions: the
+origins of cultural cognition. Behav. Brain Sci. 28:675–90
+3. Malle BF. 2008. The fundamental tools, and possibly universals, of human social cognition. In Handbook
+of Motivation and Cognition Across Cultures, ed. R Sorrentino, S Yamaguchi, pp. 267–96. San Diego, CA:
+Academic
+4. Baker CL, Saxe R, Tenenbaum JB. 2009. Action understanding as inverse planning. Cognition 113:329–49
+5. Lucas CG, Griffiths TL, Xu F, Fawcett C, Gopnik A, et al. 2014. The child as econometrician: a rational
+model of preference understanding in children. PLOS ONE 9:e92160
+6. Jara-Ettinger J, Gweon H, Schulz LE, Tenenbaum JB. 2016. The naïve utility calculus: computational
+principles underlying commonsense psychology. Trends Cogn. Sci. 20:589–604
+7. Scassellati B. 2002. Theory of mind for a humanoid robot. Auton. Robots 12:13–24
+48 Ho · Griffiths
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+8. Breazeal C. 2003. Toward sociable robots. Robot. Auton. Syst. 42:167–75
+9. Dragan AD, Lee KC, Srinivasa SS. 2013. Legibility and predictability of robot motion. In 2013 8th
+ACM/IEEE International Conference on Human-Robot Interaction (HRI), pp. 301–8. Piscataway, NJ: IEEE
+10. Ho MK, Littman M, MacGlashan J, Cushman F, Austerweil JL. 2016. Showing versus doing: teaching
+by demonstration. In Advances in Neural Information Processing Systems 29, ed. DD Lee, M Sugiyama,
+UV Luxburg, I Guyon, R Garnett, pp. 3027–35. Red Hook, NY: Curran
+11. Fisac JF, Gates MA, Hamrick JB, Liu C, Hadfield-Menell D, et al. 2020. Pragmatic-pedagogic value
+alignment. In Robotics Research: The 18th International Symposium ISRR, ed. N Amato, G Hager, S Thomas,
+M Torres-Torriti, pp. 49–57. Cham, Switz.: Springer
+12. Sun R, ed. 2008. The Cambridge Handbook of Computational Psychology. Cambridge, UK: Cambridge Univ.
+Press
+13. Bernoulli D. 1738. Exposition of a new theory on the measurement of risk. Econometrica 22:22–36
+14. Tversky A, Kahneman D. 1974. Judgment under uncertainty: heuristics and biases. Science 185:1124–31
+15. Peterson JC, Bourgin D, Agrawal M, Reichman D, Griffiths TL. 2021. Using large-scale experiments
+and machine learning to discover theories of human decision-making. Science 372:1209–14
+16. Agrawal M, Peterson JC, Griffiths TL. 2020. Scaling up psychology via scientific regret minimization.
+PNAS 117:8825–35
+17. Griffiths TL, Lieder F, Goodman ND. 2015. Rational use of cognitive resources: levels of analysis be-
+tween the computational and the algorithmic. Top. Cogn. Sci. 7:217–29
+18. Lieder F, Griffiths TL. 2020. Resource-rational analysis: understanding human cognition as the optimal
+use of limited computational resources. Behav. Brain Sci. 43:e1
+19. Von Neumann J, Morgenstern O. 1944. Theory of Games and Economic Behavior. Princeton, NJ: Princeton
+Univ. Press
+20. Savage LJ. 1972. The Foundations of Statistics. New York: Courier
+21. Ziebart BD, Maas A, Bagnell JA, Dey AK. 2008. Maximum entropy inverse reinforcement learning. In
+Proceedings of the Twenty-Third AAAI Conference on Artificial Intelligence, Vol. 3, pp. 1433–38. Palo Alto,
+CA: AAAI Press
+22. McFadden D. 1973. Conditional logit analysis of qualitative choice behavior. In Frontiers in Econometrics,
+ed. P Zarembka, pp. 105–35. New York: Academic
+23. Kahneman D, Tversky A. 1979. Prospect theory: an analysis of decisions under risk. Econometrica 47:263–91
+92
+24. Tversky A, Kahneman D. 1992. Advances in prospect theory: cumulative representation of uncertainty.
+J. Risk Uncertain. 5:297–323
+25. Gigerenzer G, Todd PM. 1999. Simple Heuristics That Make Us Smart. Oxford, UK: Oxford Univ. Press
+26. Bordalo P, Gennaioli N, Shleifer A. 2012. Salience theory of choice under risk. Q. J. Econ. 127:1243–85
+27. Ratcliff R, Smith PL, Brown SD, McKoon G. 2016. Diffusion decision model: current issues and history.
+Trends Cogn. Sci. 20:260–81
+28. Tsetsos K, Gao J, McClelland JL, Usher M. 2012. Using time-varying evidence to test models of decision
+dynamics: bounded diffusion versus the leaky competing accumulator model. Front. Neurosci. 6:79
+29. Kiani R, Shadlen MN. 2009. Representation of confidence associated with a decision by neurons in the
+parietal cortex. Science 324:759–64
+30. Latimer KW, Yates JL, Meister ML, Huk AC, Pillow JW. 2015. Single-trial spike trains in parietal cortex
+reveal discrete steps during decision-making. Science 349:184–87
+31. Erev I, Ert E, Plonsky O, Cohen D, Cohen O. 2017. From anomalies to forecasts: toward a descriptive
+model of decisions under risk, under ambiguity, and from experience. Psychol. Rev. 124:369–409
+32. Noti G, Levi E, Kolumbus Y, Daniely A. 2016. Behavior-based machine-learning: a hybrid approach for
+predicting human decision making. arXiv:1611.10228 [cs.LG]
+33. Plonsky O, Erev I, Hazan T, Tennenholtz M. 2017. Psychological forest: predicting human behavior. In
+Proceedings of the Thirty-First AAAI Conference on Artificial Intelligence, pp. 656–62. Palo Alto, CA: AAAI
+Press
+34. Geman S, Bienenstock E, Doursat R. 1992. Neural networks and the bias/variance dilemma. Neural
+Comput. 4:1–58
+www.annualreviews.org • La ciencia cognitiva como fuente de modelos 49
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+35. Fudenberg D, Kleinberg J, Liang A, Mullainathan S. 2019. Measuring the completeness of theories.
+arXiv:1910.07022 [econ.TH]
+36. Peysakhovich A, Naecker J. 2017. Using methods from machine learning to evaluate behavioral models
+of choice under risk and ambiguity. J. Econ. Behav. Organ. 133:373–84
+37. Plonsky O, Apel R, Ert E, Tennenholtz M, Bourgin D, et al. 2019. Predicting human decisions with
+behavioral theories and machine learning. arXiv:1904.06866 [cs.AI]
+38. Bourgin DD, Peterson JC, Reichman D, Russell SJ, Griffiths TL. 2019. Cognitive model priors for
+predicting human decisions. En Proceedings of the 36th International Conference on Machine Learning, ed.
+K Chaudhuri, R Salakhutdinov, pp. 5133–41. Proc. Mach. Learn. Res. 97. N. p.: PMLR
+39. Awad E, Dsouza S, Kim R, Schulz J, Henrich J, et al. 2018. The moral machine experiment. Nature
+563:59–64
+40. Thomson JJ. 1976. Killing, letting die, and the trolley problem. Monist 59:204–17
+41. Simon HA. 1955. A behavioral model of rational choice. Q. J. Econ. 69:99–118
+42. Horvitz EJ. 1987. Reasoning about beliefs and actions under computational resource constraints. En
+Proceedings of the Third Conference on Uncertainty in Artificial Intelligence, pp. 429–47. Arlington, VA: AUAI
+Press
+43. Russell S, Wefald E. 1991. Principles of metareasoning. Artif. Intell. 49:361–95
+44. Gershman SJ, Horvitz EJ, Tenenbaum JB. 2015. Computational rationality: a converging paradigm for
+intelligence in brains, minds, and machines. Science 349:273–78
+45. Lewis RL, Howes A, Singh S. 2014. Computational rationality: linking mechanism and behavior through
+bounded utility maximization. Top. Cogn. Sci. 6:279–311
+46. Lieder F, Griffiths TL, Hsu M. 2018. Overrepresentation of extreme events in decision making reflects
+rational use of cognitive resources. Psychol. Rev. 125:1–32
+47. Hay N, Russell S, Tolpin D, Shimony S. 2012. Selecting computations: theory and applications. En
+Proceedings of the 28th Conference on Uncertainty in Artificial Intelligence, ed. N de Freitas, K Murphy,
+pp. 346–55. Arlington, VA: AUAI Press
+48. Callaway F, Rangel A, Griffiths TL. 2021. Fixation patterns in simple choice reflect optimal information
+sampling. PLOS Comput. Biol. 17:e1008863
+49. Ortega DA, Braun PA. 2011. Information, utility and bounded rationality. En Artificial General Intelligence:
+4th International Conference, AGI 2011, ed. J Schmidhuber, KR Thórisson, M Looks, pp. 269–74. Berlin:
+Springer
+50. Bhui R, Gershman SJ. 2018. Decision by sampling implements efficient coding of psychoeconomic func-
+tions. Psychol. Rev. 125:985–1001
+51. Sims CA. 2003. Implications of rational inattention. J. Monet. Econ. 50:665–90
+52. Gershman SJ, Bhui R. 2020. Rationally inattentive intertemporal choice. Nat. Commun. 11:3365
+53. Gergely G, Csibra G. 2003. Teleological reasoning in infancy: the naïve theory of rational action. Trends
+Cogn. Sci. 7:287–92
+54. Flavell JH. 2004. Theory-of-mind development: retrospect and prospect. Merrill-Palmer Q. 50:274–90
+55. Gergely G, Nádasdy Z, Csibra G, Bíró S. 1995. Taking the intentional stance at 12 months of age.
+Cognition 56:165–93
+56. Abbeel P, Ng AY. 2004. Apprenticeship learning via inverse reinforcement learning. En Proceedings of the
+Twenty-First International Conference on Machine Learning, pap. 1. New York: ACM
+57. Argall BD, Chernova S, Veloso M, Browning B. 2009. A survey of robot learning from demonstration.
+Robot. Auton. Syst. 57:469–83
+58. Arora S, Doshi P. 2021. A survey of inverse reinforcement learning: challenges, methods and progress.
+Artif. Intell. 297:103500
+59. Jara-Ettinger J, Gweon H, Tenenbaum JB, Schulz LE. 2015. Children’s understanding of the costs and
+rewards underlying rational action. Cognition 140:14–23
+60. Liu S, Ullman TD, Tenenbaum JB, Spelke ES. 2017. Ten-month-old infants infer the value of goals
+from the costs of actions. Science 358:1038–41
+61. Jern A, Lucas CG, Kemp C. 2017. People learn other people’s preferences through inverse decision-
+making. Cognition 168:46–64
+50 Ho Griffiths
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+62. Baker CL, Jara-Ettinger J, Saxe R, Tenenbaum JB. 2017. Rational quantitative attribution of beliefs,
+desires and percepts in human mentalizing. Nat. Hum. Behav. 1:0064
+63. Jara-Ettinger J. 2019. Theory of mind as inverse reinforcement learning. Curr. Opin. Behav. Sci. 29:105–
+10
+64. Gershman SJ, Gerstenberg T, Baker CL, Cushman FA. 2016. Plans, habits, and theory of mind. PLOS
+ONE 11:e0162246
+65. Ong DC, Zaki J, Goodman ND. 2015. Affective cognition: exploring lay theories of emotion. Cognition
+143:141–62
+66. Saxe R, Houlihan SD. 2017. Formalizing emotion concepts within a Bayesian model of theory of mind.
+Curr. Opin. Psychol. 17:15–21
+67. Ong DC, Zaki J, Goodman ND. 2019. Computational models of emotion inference in theory of mind:
+a review and roadmap. Top. Cogn. Sci. 11:338–57
+68. Gerstenberg T, Ullman TD, Nagel J, Kleiman-Weiner M, Lagnado DA, Tenenbaum JB. 2018. Lucky
+or clever? From expectations to responsibility judgments. Cognition 177:122–41
+69. Kleiman-Weiner M, Gerstenberg T, Levine S, Tenenbaum JB. 2015. Inference of intention and permis-
+sibility in moral decision making. En Proceedings of the 37th Annual Meeting of the Cognitive Science Society,
+ed. D Noelle, R Dale, AS Warlaumont, J Yoshimi, T Matlock, et al., pp. 1123–28. Red Hook, NY: Curran
+70. Lau T, Pouncy HT, Gershman SJ, Cikara M. 2018. Discovering social groups via latent structure learn-
+ing. J. Exp. Psychol. Gen. 147:1881–91
+71. Shum M, Kleiman-Weiner M, Littman ML, Tenenbaum JB. 2019. Theory of minds: understanding be-
+havior in groups through inverse planning. En Proceedings of the Thirty-Third AAAI Conference on Artificial
+Intelligence, pp. 6163–70. Palo Alto, CA: AAAI Press
+72. Littman ML, Topcu U, Fu J, Isbell C, Wen M, MacGlashan J. 2017. Environment-independent task
+specifications via GLTL. arXiv:1704.04341 [cs.AI]
+73. Velez-Ginorio J, Siegel MH, Tenenbaum JB, Jara-Ettinger J. 2017. Interpreting actions by attribut-
+ing compositional desires. En Proceedings of the 39th Annual Meeting of the Cognitive Science Society, ed.
+G Gunzelmann, A Howes, T Tenbrink, J Davelaar, pp. 1284–89. Red Hook, NY: Curran
+74. Vazquez-Chanlatte M, Jha S, Tiwari A, Ho MK, Seshia S. 2018. Learning task specifications from
+demonstrations. En Advances in Neural Information Processing Systems 31, ed. S Bengio, H Wallach,
+H Larochelle, K Grauman, N Cesa-Bianchi, R Garnett, pp. 5367–77. Red Hook, NY: Curran
+75. Icarte RT, Klassen T, Valenzano R, McIlraith S. 2018. Using reward machines for high-level task spec-
+ification and decomposition in reinforcement learning. En Proceedings of the 35th International Conference
+on Machine Learning, ed. J Dy, A Krause, pp. 2107–16. Proc. Mach. Learn. Res. 80. N. p.: PMLR
+76. Ho MK, Sanborn S, Callaway F, Bourgin D, Griffiths T. 2018. Human priors in hierarchical program
+induction. En 2018 Conference on Cognitive Computational Neuroscience, pap. PS-1A.38. College Station,
+TX: CCN
+77. Rabinowitz N, Perbet F, Song F, Zhang C, Eslami SA, Botvinick M. 2018. Machine theory of mind. En
+Proceedings of the 35th International Conference on Machine Learning, ed. J Dy, A Krause, pp. 4218–27. Proc.
+Mach. Learn. Res. 80. N. p.: PMLR
+78. Nematzadeh A, Burns K, Grant E, Gopnik A, Griffiths T. 2018. Evaluating theory of mind in ques-
+tion answering. En Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing,
+pp. 2392–400. Brussels: Assoc. Comput. Linguist.
+79. Wittgenstein L. 1953. Philosophical Investigations. New York: Macmillan
+80. Grice HP. 1957. Meaning. Philos. Rev. 66:377–88
+81. Sperber D, Wilson D. 1986. Relevance: Communication and Cognition. Cambridge, MA: Harvard Univ.
+Press
+82. Clark HH. 1996. Using Language. Cambridge, MA: Cambridge Univ. Press
+83. Csibra G, Gergely G. 2009. Natural pedagogy. Trends Cogn. Sci. 13:148–53
+84. Shafto P, Goodman ND, Griffiths TL. 2014. A rational account of pedagogical reasoning: teaching by,
+and learning from, examples. Cogn. Psychol. 71:55–89
+85. Goodman ND, Frank MC. 2016. Pragmatic language interpretation as probabilistic inference. Trends
+Cogn. Sci. 20:818–29
+www.annualreviews.org Cognitive Science as a Source of Models 51
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+86. Shafto P, Goodman ND. 2008. Teaching games: statistical sampling assumptions for learning in peda-
+gogical situations. In Proceedings of the 30th Annual Meeting of the Cognitive Science Society, ed. BC Love,
+K McRae, VM Sloutsky, pp. 1632–37. Red Hook, NY: Curran
+87. Landrum AR, Eaves BS Jr., Shafto P. 2015. Learning to trust and trusting to learn: a theoretical frame-
+work. Trends Cogn. Sci. 19:109–11
+88. Bonawitz E, Shafto P, Gweon H, Goodman ND, Spelke E, Schulz L. 2011. The double-edged sword of
+pedagogy: instruction limits spontaneous exploration and discovery. Cognition 120:322–30
+89. Bridgers S, Jara-Ettinger J, Gweon H. 2020. Young children consider the expected utility of others’
+learning to decide what to teach. Nat. Hum. Behav. 4:144–52
+90. Wang P, Wang J, Paranamana P, Shafto P. 2020. A mathematical theory of cooperative communica-
+tion. In Advances in Neural Information Processing Systems 33, ed. H Larochelle, M Ranzato, R Hadsell,
+MF Balcan, H Lin, pp. 17582–93. Red Hook, NY: Curran
+91. Shafto P, Wang J, Wang P. 2021. Cooperative communication as belief transport. Trends Cogn. Sci.
+25:826–28
+92. Kao JT, Wu JY, Bergen L, Goodman ND. 2014. Nonliteral understanding of number words. PNAS
+111:12002–7
+93. Yoon EJ, Tessler MH, Goodman ND, Frank MC. 2020. Polite speech emerges from competing social
+goals. Open Mind 4:71–87
+94. Tessler MH, Lopez-Brau M, Goodman ND. 2017. Warm (for winter): comparison class understanding
+in vague language. In Proceedings of ICCM 2017: 15th International Conference on Cognitive Modeling, ed.
+MK van Vugt, AP Banks, WG Kennedy, pp. 193–98. Coventry, UK: Univ. Warwick
+95. Tessler MH, Goodman ND. 2019. The language of generalization. Psychol. Rev. 126:395–436
+96. Csibra G. 2010. Recognizing communicative intentions in infancy. Mind Lang. 25:141–68
+97. Scott-Phillips T. 2014. Speaking Our Minds: Why Human Communication Is Different, and How Language
+Evolved to Make It Special. New York: Macmillan Int. High. Educ.
+98. Shafto P, Eaves B, Navarro DJ, Perfors A. 2012. Epistemic trust: modeling children’s reasoning about
+others’ knowledge and intent. Dev. Sci. 15:436–47
+99. Ho MK, Cushman F, Littman ML, Austerweil JL. 2021. Communication in action: planning and inter-
+preting communicative demonstrations. J. Exp. Psychol. Gen. 150:2246–72
+100. MacGlashan J, Littman ML. 2015. Between imitation and intention learning. In Proceedings of the Twenty-
+Fourth International Joint Conference on Artificial Intelligence, pp. 3692–98. Palo Alto, CA: AAAI Press
+101. Ho MK, MacGlashan J, Littman ML, Cushman F. 2017. Social is special: a normative framework for
+teaching with and learning from evaluative feedback. Cognition 167:91–106
+102. Ho MK, Littman ML, Cushman F, Austerweil JL. 2015. Teaching with rewards and punishments: re-
+inforcement or communication? In Proceedings of the 37th Annual Meeting of the Cognitive Science Society,
+ed. D Noelle, R Dale, AS Warlaumont, J Yoshimi, T Matlock, et al., pp. 920–25. Red Hook, NY: Curran
+103. Ho MK, Cushman F, Littman ML, Austerweil JL. 2019. People teach with rewards and punishments as
+communication, not reinforcements. J. Exp. Psychol. Gen. 148:520–49
+104. Loftin R, MacGlashan J, Peng B, Taylor M, Littman M, et al. 2014. A strategy-aware technique for
+learning behaviors from discrete human feedback. In Proceedings of the Twenty-Eighth AAAI Conference on
+Artificial Intelligence, pp. 937–43. Palo Alto, CA: AAAI Press
+105. Hadfield-Menell D, Milli S, Abbeel P, Russell S, Dragan AD. 2017. Inverse reward design. In Advances
+in Neural Information Processing Systems 30, ed. I Guyon, UV Luxburg, S Bengio, H Wallach, R Fergus,
+et al., pp. 6768–77. Red Hook, NY: Curran
+106. MacGlashan J, Ho MK, Loftin R, Peng B, Wang G, et al. 2017. Interactive learning from policy-
+dependent human feedback. In Proceedings of the 34th International Conference on Machine Learning, ed.
+D Precup, YW Teh, pp. 2285–94. Proc. Mach. Learn. Res. 70. N.p.: PMLR
+107. Baird L. 1995. Residual algorithms: reinforcement learning with function approximation. In Machine
+Learning: Proceedings of the Twelfth International Conference on Machine Learning, ed. A Prieditis, S Russell,
+pp. 30–37. San Francisco: Morgan Kaufmann
+108. Arumugam D, Lee JK, Saskin S, Littman ML. 2019. Deep reinforcement learning from policy-
+dependent human feedback. arXiv:1902.04257 [cs.LG]
+52 Ho · Griffiths
+Annu. Rev. Control Robot. Auton. Syst. 2022. 5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+109. Hadfield-Menell D, Dragan A, Abbeel P, Russell S. 2016. Cooperative inverse reinforcement learning.
+In Advances in Neural Information Processing Systems 29, ed. D Lee, M Sugiyama, U Luxburg, I Guyon,
+R Garnett, pp. 3916–24. Red Hook, NY: Curran
+110. Jeon HJ, Milli S, Dragan A. 2020. Reward-rational (implicit) choice: a unifying formalism for reward
+learning. In Advances in Neural Information Processing Systems 33, ed. H Larochelle, M Ranzato, R Hadsell,
+MF Balcan, H Lin, pp. 4415–26. Red Hook, NY: Curran
+111. Correa CG, Ho MK, Callaway F, Griffiths TL. 2020. Resource-rational task decomposition to minimize
+planning costs. In Proceedings of the 42nd Annual Meeting of the Cognitive Science Society, ed. S Denison,
+M Mack, Y Xu, B Armstrong, pp. 2974–80. Red Hook, NY: Curran
+112. Ho MK, Abel D, Correa CG, Littman ML, Cohen JD, Griffiths TL. 2021. Control of mental representa-
+tions in human planning. arXiv:2105.06948 [cs.AI]
+113. Hawkins RD, Gweon H, Goodman ND. 2021. The division of labor in communication: speakers help
+listeners account for asymmetries in visual perspective. Cogn. Sci. 45:e12926
+114. Gates V, Callaway F, Ho MK, Griffiths T. 2021. A rational model of people’s inferences about others’
+preferences based on response times. Cognition 217:104885
+115. Evans O, Stuhlmüller A, Goodman N. 2016. Learning the preferences of ignorant, inconsistent agents.
+In Proceedings of the Thirtieth AAAI Conference on Artificial Intelligence, pp. 323–29. Palo Alto, CA: AAAI
+Press
+116. Berke M, Jara-Ettinger J. 2021. Thinking about thinking through inverse reasoning. PsyArXiv. https://
+doi.org/10.31234/osf.io/r25qn
+117. Alanqary A, Lin GZ, Le J, Zhi-Xuan T, Masinghka V, Tenenbaum J. 2021. Modeling the mistakes of
+boundedly rational agents within a bayesian theory of mind. In Proceedings of the 43rd Annual Meeting of
+the Cognitive Science Society, p. 1013. Red Hook, NY: Curran (Abstr.)
+118. Zhi-Xuan T, Mann J, Silver T, Tenenbaum J, Masinghka V. 2020. Online Bayesian goal inference
+for boundedly rational planning agents. In Advances in Neural Information Processing Systems 33, ed.
+H Larochelle, M Ranzato, R Hadsell, MF Balcan, H Lin, pp. 19238–50. Red Hook, NY: Curran
+119. Shoham Y, Powers R, Grenager T. 2007. If multi-agent learning is the answer, what is the question?
+Artif. Intell. 171:365–77
+120. Kleiman-Weiner M, Ho MK, Austerweil JL, Littman ML, Tenenbaum JB. 2016. Coordinate to co-
+operate or compete: abstract goals and joint intentions in social interaction. In Proceedings of the 38th
+Annual Meeting of the Cognitive Science Society, ed. A Papafragou, D Grodner, D Mirman, JC Trueswell,
+pp. 1679–84. Red Hook, NY: Curran
+121. Hawkins RXD, Goodman ND, Goldstone RL. 2019. The emergence of social norms and conventions.
+Trends Cogn. Sci. 23:158–69
+www.annualreviews.org Cognitive Science as a Source of Models 53
+Annu. Rev. Control Robot. Auton. Syst. 2022. 5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+AS05_TOC ARjats.cls January 27, 2022 15:37
+Annual Review of
+Control, Robotics,
+and Autonomous
+Systems
+Volume 5, 2022 Contents
+An Historical Perspective on the Control of Robotic Manipulators
+Mark W. Spong pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp 1
+Cognitive Science as a Source of Forward and Inverse Models of
+Human Decisions for Robotics and Control
+Mark K. Ho and Thomas L. Griffiths pppppppppppppppppppppppppppppppppppppppppppppppppppp 33
+Internal Models in Control, Bioengineering, and Neuroscience
+Michelangelo Bin, Jie Huang, Alberto Isidori, Lorenzo Marconi, Matteo Mischiati,
+and Eduardo Sontag pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp 55
+Behavior Trees in Robot Control Systems
+Petter Ögren and Christopher I. Sprague pppppppppppppppppppppppppppppppppppppppppppppppp 81
+Métodos para la adaptación del comportamiento robótico para la
+neurorrehabilitación cognitiva
+AlyssaKubotaandLaurelD.Riek pppppppppppppppppppppppppppppppppppppppppppppppppppppppppp 109
+Aferramiento de naves espaciales
+CarlGlenHenshaw,SamanthaGlassner,BoNaasz,andBrianRoberts ppppppppppppppppp 137
+Diseño y control de drones
+MarkW.Mueller,SeungJaeLee,andRaffaelloD’Andrea ppppppppppppppppppppppppppppppp 161
+Contacto e interacción física
+NevilleHogan ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp 179
+Estrategias de control multirobot para el transporte colectivo
+HamedFarivarnejadandSpringBerman ppppppppppppppppppppppppppppppppppppppppppppppppp 205
+Diseño de observadores para sistemas no lineales con equivariancia
+RobertMahony,PietervanGoor,andTarekHamel ppppppppppppppppppppppppppppppppppppppp 221
+Procesos de decisión de Markov parcialmente observables y robótica
+HannaKurniawati pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp 253
+Micromáquinas cada vez más inteligentes
+Tian-YunHuang,HongriGu,andBradleyJ.Nelson ppppppppppppppppppppppppppppppppppppp 279
+Micro y nanoagentes magnéticos para el monitoreo de la actividad enzimática
+in vivo
+MichaelG.Christiansen,MatejVizovišek,andSimoneSchuerle ppppppppppppppppppppppppp 311
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+
+AS05_TOC ARjats.cls 27 de enero de 2022 15:37
+Del trabajo teórico a la traslación clínica: progreso en
+robots de tubo concéntrico
+ZisosMitros,S.M.HadiSadati,RossHenry,LyndonDaCruz,
+andChristosBergeles ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp 335
+Robótica médica: oportunidades en China
+YaoGuo,WeidongChen,JieZhao,andGuang-ZhongYang ppppppppppppppppppppppppppppp 361
+Verificación de modelos probabilísticos y autonomía
+MartaKwiatkowska,GethinNorman,andDavidParker pppppppppppppppppppppppppppppppp 385
+Aprendizaje seguro en robótica: del control basado en aprendizaje al
+aprendizaje por refuerzo seguro
+LukasBrunke,MelissaGreeff,AdamW.Hall,ZhaocongYuan,SiqiZhou,
+JacopoPanerati,andAngelaP.Schoellig pppppppppppppppppppppppppppppppppppppppppppppppp 411
+Sistemas de control en red seguros
+HenrikSandberg,VijayGupta,andKarlH.Johansson ppppppppppppppppppppppppppppppppppp 445
+Controlabilidad consciente de la energía de redes complejas
+GiacomoBaggio,FabioPasqualetti,andSandroZampieri pppppppppppppppppppppppppppppppp 465
+Control del ensamblaje de micropartículas
+XunTangandMarthaA.Grover pppppppppppppppppppppppppppppppppppppppppppppppppppppppppp 491
+Polímeros sensibles a estímulos para robótica blanda
+YusenZhao,MutianHua,YichenYan,ShuwangWu,YousifAlsaid,
+andXiminHe pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp 515
+Control del sistema de Stefan y aplicaciones: un tutorial
+ShumonKogaandMiroslavKrstic ppppppppppppppppppppppppppppppppppppppppppppppppppppppppp 547
+Turbulencia y control de parques eólicos
+CarlR.Shapiro,GenevieveM.Starke,andDenniceF.Gayme ppppppppppppppppppppppppppp 579
+Sistemas autónomos de energía eólica aerotransportada: logros
+y desafíos
+LorenzoFagiano,ManfredQuack,FlorianBauer,LodeCarnel,andEspenOland pppppp603
+Análisis y control de sistemas autónomos de movilidad bajo demanda
+GioeleZardini,NicolasLanzetti,MarcoPavone,andEmilioFrazzoli ppppppppppppppppppp 633
+El control como facilitador de la movilidad electrificada
+AndrewG.AlleyneandChristopherT.Aksland ppppppppppppppppppppppppppppppppppppppppppp 659
+Estabilidad y control de redes eléctricas
+TaoLiu,YueSong,LipengZhu,andDavidJ.Hill pppppppppppppppppppppppppppppppppppppppp 689
+Errata
+Un registro en línea de correcciones a los artículos de AnnualReviewofControl,Robotics,andAutonomous
+Systems se puede encontrar en http://www.annualreviews.org/errata/control
+Annu. Rev. Control Robot. Auton. Syst. 2022.5:33-53. Descargado de www.annualreviews.org
+ Acceso proporcionado por la Biblioteca de la Universidad de Princeton el 11/11/22. Solo para uso personal. 
+

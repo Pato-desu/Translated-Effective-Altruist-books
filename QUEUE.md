@@ -2501,13 +2501,13 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · chai / 2110.08058.txt · 14hOrQCS1-rg9K--0gxxdsUeJIxX6Nq_t · 72 KB · txt · es done 2026-12-22 (9/9 batches, `Español/posts/2110.08058.txt`)
 - [x] es · chai / callawayleveraging.txt · 1-Vqd4ZTV5nKtrE8FIbJsBgbQiD6kd6sE · 73 KB · txt · es done 2026-12-22 (9/9 batches, `Español/posts/callawayleveraging.txt`)
 - [x] es · chai / 2012.02096.txt · 19BxDHBAaN35pD6DirGjOQpt-EkMqMLyi · 80 KB · txt · es done 2026-12-22 (10/10 batches, `Español/posts/2012.02096.txt`)
-- [ ] es · chai / 2004.07450.txt · 18mg1J3SkCeCjcuNjh5h4t5mqmJfXjCIa · 80 KB · txt
-- [ ] es · chai / 2009.03300.txt · 1oYPmtp8kHHO20ovl8RVSrBuPtDl7hyxl · 84 KB · txt
-- [ ] es · chai / 2008.02275.txt · 1DT7zDKggFM0LIAWfUunitNaDUQd-cKmR · 84 KB · txt
-- [ ] es · chai / ho2022cognitive.txt · 1BJ92nDwfjtw7Gyd5L-NWoFNo4fUnjaEu · 85 KB · txt
-- [ ] es · chai / murthyshades.txt · 1nSVjEPRs7aMM2dBzLOGRTvfsm0Lnd2sx · 89 KB · txt
-- [ ] es · chai / 2107.07013.txt · 1Pwfnpn0WLz8Vw4nOlIfWIwEmx4uzGEAB · 97 KB · txt
-- [ ] es · chai / 1908.08016.txt · 1bT6_XH90sd94uS45Fbu0vD-EuYFemAgq · 97 KB · txt
+- [x] es · chai / 2004.07450.txt · 18mg1J3SkCeCjcuNjh5h4t5mqmJfXjCIa · 80 KB · txt · es done 2026-12-22 (11/11 batches, `Español/posts/2004.07450.txt`)
+- [x] es · chai / 2009.03300.txt · 1oYPmtp8kHHO20ovl8RVSrBuPtDl7hyxl · 84 KB · txt · es done 2026-12-22 (11/11 batches, `Español/posts/2009.03300.txt`)
+- [x] es · chai / 2008.02275.txt · 1DT7zDKggFM0LIAWfUunitNaDUQd-cKmR · 84 KB · txt · es done 2026-12-22 (11/11 batches, `Español/posts/2008.02275.txt`)
+- [x] es · chai / ho2022cognitive.txt · 1BJ92nDwfjtw7Gyd5L-NWoFNo4fUnjaEu · 85 KB · txt · es done 2026-12-22 (11/11 batches, `Español/posts/ho2022cognitive.txt`)
+- [x] es · chai / murthyshades.txt · 1nSVjEPRs7aMM2dBzLOGRTvfsm0Lnd2sx · 89 KB · txt · es done 2026-12-22 (11/11 batches, `Español/posts/murthyshades.txt`)
+- [x] es · chai / 2107.07013.txt · 1Pwfnpn0WLz8Vw4nOlIfWIwEmx4uzGEAB · 97 KB · txt · es done 2026-12-22 (12/12 batches, `Español/posts/2107.07013.txt`)
+- [x] es · chai / 1908.08016.txt · 1bT6_XH90sd94uS45Fbu0vD-EuYFemAgq · 97 KB · txt · es done 2026-12-22 (7/7 batches, `Español/posts/1908.08016.txt`)
 - [ ] es · chai / 2010.05899.txt · 1cdTTt1XXthE4HL-wBOXTYP4YIYU_LdqC · 98 KB · txt
 - [ ] es · chai / .html.txt · 1ftVxsvlshdHjQTVZbPPWtlpvbBOo9Q-z · 127 KB · txt
 - [ ] es · chai / meylanevaluating.txt · 1bcWE_rIDzwyAla5OgCCFTRdYVjf2pWMf · 161 KB · txt

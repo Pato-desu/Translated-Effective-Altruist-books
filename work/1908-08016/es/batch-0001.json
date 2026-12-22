@@ -1,0 +1,452 @@
+{
+ "book": "1908-08016",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 1,
+ "units": [
+  {
+   "id": "c000u0001",
+   "text": "Testing Robustness Against Unforeseen Adversaries"
+  },
+  {
+   "id": "c000u0002",
+   "text": "Daniel Kang\u0003"
+  },
+  {
+   "id": "c000u0003",
+   "text": "Stanford University"
+  },
+  {
+   "id": "c000u0004",
+   "text": "ddkang@cs.stanford.eduYi Sun\u0003"
+  },
+  {
+   "id": "c000u0005",
+   "text": "Columbia University"
+  },
+  {
+   "id": "c000u0006",
+   "text": "yisun@math.columbia.edu"
+  },
+  {
+   "id": "c000u0007",
+   "text": "Dan Hendrycks"
+  },
+  {
+   "id": "c000u0008",
+   "text": "UC Berkeley"
+  },
+  {
+   "id": "c000u0009",
+   "text": "hendrycks@berkeley.eduTom Brown"
+  },
+  {
+   "id": "c000u0010",
+   "text": "OpenAI"
+  },
+  {
+   "id": "c000u0011",
+   "text": "tom@openai.comJacob Steinhardt"
+  },
+  {
+   "id": "c000u0012",
+   "text": "OpenAI, UC Berkeley"
+  },
+  {
+   "id": "c000u0013",
+   "text": "jsteinhardt@berkeley.edu"
+  },
+  {
+   "id": "c000u0014",
+   "text": "Abstract"
+  },
+  {
+   "id": "c000u0015",
+   "text": "Most existing adversarial defenses only measure robustness to Lpadversarial"
+  },
+  {
+   "id": "c000u0016",
+   "text": "attacks. Not only are adversaries unlikely to exclusively create small Lp"
+  },
+  {
+   "id": "c000u0017",
+   "text": "perturbations, adversaries are unlikely to remain ﬁxed. Adversaries adapt and"
+  },
+  {
+   "id": "c000u0018",
+   "text": "evolve their attacks; hence adversarial defenses must be robust to a broad range"
+  },
+  {
+   "id": "c000u0019",
+   "text": "ofunforeseen attacks . We address this discrepancy between research and reality"
+  },
+  {
+   "id": "c000u0020",
+   "text": "by proposing a new evaluation framework called ImageNet -UA. Our framework"
+  },
+  {
+   "id": "c000u0021",
+   "text": "enables the research community to test ImageNet model robustness against attacks"
+  },
+  {
+   "id": "c000u0022",
+   "text": "not encountered during training. To create ImageNet -UA’s diverse attack suite,"
+  },
+  {
+   "id": "c000u0023",
+   "text": "we introduce a total of four novel adversarial attacks. We also demonstrate that,"
+  },
+  {
+   "id": "c000u0024",
+   "text": "in comparison to ImageNet -UA, prevailing L1robustness assessments give a"
+  },
+  {
+   "id": "c000u0025",
+   "text": "narrow account of adversarial robustness. By evaluating current defenses with"
+  },
+  {
+   "id": "c000u0026",
+   "text": "ImageNet -UA, we ﬁnd they provide little robustness to unforeseen attacks. We"
+  },
+  {
+   "id": "c000u0027",
+   "text": "hope the greater variety and realism of ImageNet -UAenables development of"
+  },
+  {
+   "id": "c000u0028",
+   "text": "more robust defenses which can generalize beyond attacks seen during training."
+  },
+  {
+   "id": "c000u0029",
+   "text": "1 Introduction"
+  },
+  {
+   "id": "c000u0030",
+   "text": "Neural networks perform well on many datasets [ 24] yet can be consistently fooled by minor"
+  },
+  {
+   "id": "c000u0031",
+   "text": "adversarial distortions [ 22]. The research community has responded by quantifying and developing"
+  },
+  {
+   "id": "c000u0032",
+   "text": "adversarial defenses against such attacks [ 33], yet these defenses and metrics have two key limitations."
+  },
+  {
+   "id": "c000u0033",
+   "text": "First, the vast majority of existing defenses exclusively defend against and quantify robustness"
+  },
+  {
+   "id": "c000u0034",
+   "text": "toLp-constrained attacks [ 33,11,43,58]. Though real-world adversaries are not Lpconstrained"
+  },
+  {
+   "id": "c000u0035",
+   "text": "[19] and can attack with diverse distortions [ 5,49], the literature largely ignores this and evaluates"
+  },
+  {
+   "id": "c000u0036",
+   "text": "against theLpadversaries already seen during training [ 33,58], resulting in optimistic robustness"
+  },
+  {
+   "id": "c000u0037",
+   "text": "assessments. The attacks outside the Lpthreat model that have been proposed [ 51,42,14,61,15,48]"
+  },
+  {
+   "id": "c000u0038",
+   "text": "are not intended for general defense evaluation and suffer from narrow dataset applicability, difﬁculty"
+  },
+  {
+   "id": "c000u0039",
+   "text": "of optimization, or fragility of auxiliary generative models."
+  },
+  {
+   "id": "c000u0040",
+   "text": "Second, existing defenses assume that attacks are known in advance [ 21] and use knowledge of their"
+  },
+  {
+   "id": "c000u0041",
+   "text": "explicit form during training [ 33]. In practice, adversaries can deploy unforeseen attacks not known"
+  },
+  {
+   "id": "c000u0042",
+   "text": "to the defense creator. For example, online advertisers use attacks such as perturbed pixels in ads to"
+  },
+  {
+   "id": "c000u0043",
+   "text": "defeat ad blockers trained only on the previous generation of ads in an ever-escalating arms race [ 54]."
+  },
+  {
+   "id": "c000u0044",
+   "text": "However, current evaluation setups implicitly assume that attacks encountered at test-time are the"
+  },
+  {
+   "id": "c000u0045",
+   "text": "same as those seen at train-time, which is unrealistic. The reality that future attacks are unlike those"
+  },
+  {
+   "id": "c000u0046",
+   "text": "encountered during training is akin to a train-test distribution mismatch—a problem studied outside"
+  },
+  {
+   "id": "c000u0047",
+   "text": "of adversarial robustness [45, 25]—but we now bring this idea to the adversarial setting."
+  },
+  {
+   "id": "c000u0048",
+   "text": "\u0003Equal contribution"
+  },
+  {
+   "id": "c000u0049",
+   "text": "Preprint. Under review.arXiv:1908.08016v2  [cs.LG]  9 Jun 2020"
+  },
+  {
+   "id": "c000u0050",
+   "text": "Previous Attacks"
+  },
+  {
+   "id": "c000u0051",
+   "text": "L1 L2 L1 ElasticOur New Attacks"
+  },
+  {
+   "id": "c000u0052",
+   "text": "JPEG Fog Snow Gabor"
+  },
+  {
+   "id": "c000u0053",
+   "text": "Figure 1: Adversarially distorted chow chow dog images created with old attacks and our new attacks."
+  },
+  {
+   "id": "c000u0054",
+   "text": "The JPEG, Fog, Snow, and Gabor adversarial attacks are visually distinct from previous attacks and"
+  },
+  {
+   "id": "c000u0055",
+   "text": "serve as unforeseen attacks in the ImageNet -UAattack suite."
+  },
+  {
+   "id": "c000u0056",
+   "text": "The present work addresses these limitations by proposing an evaluation framework ImageNet -UA"
+  },
+  {
+   "id": "c000u0057",
+   "text": "to measure robustness against unforeseen attacks. ImageNet -UAassesses a defense which may have"
+  },
+  {
+   "id": "c000u0058",
+   "text": "been created with knowledge of the commonly used L1orL2attacks with six diverse attacks (four"
+  },
+  {
+   "id": "c000u0059",
+   "text": "of which are novel) distinct from L1orL2. We intend these attacks to be used at test-time only"
+  },
+  {
+   "id": "c000u0060",
+   "text": "and not during training. Performing well on ImageNet -UAthus demonstrates generalization to a"
+  },
+  {
+   "id": "c000u0061",
+   "text": "diverse set of distortions not seen during defense creation. While ImageNet -UAdoes not provide"
+  },
+  {
+   "id": "c000u0062",
+   "text": "an exhaustive guarantee over all conceivable attacks, it evaluates over a diverse unforeseen test"
+  },
+  {
+   "id": "c000u0063",
+   "text": "distribution similar to those used successfully in other studies of distributional shift [ 44,25,45]."
+  },
+  {
+   "id": "c000u0064",
+   "text": "ImageNet -UAworks for ImageNet models and can be easily used with our code available at https:"
+  },
+  {
+   "id": "c000u0065",
+   "text": "//github.com/ddkang/advex-uar ."
+  },
+  {
+   "id": "c000u0066",
+   "text": "Designing ImageNet -UArequires new attacks that are strong and varied, since real-world attacks are"
+  },
+  {
+   "id": "c000u0067",
+   "text": "diverse in structure. To meet this challenge, we contribute four novel and diverse adversarial attacks,"
+  },
+  {
+   "id": "c000u0068",
+   "text": "in contrast to prior papers offering only one [ 4,1,14,57]. Our new attacks produce distortions with"
+  },
+  {
+   "id": "c000u0069",
+   "text": "occlusions, spatial similarity, and simulated weather, all of which are absent in previous attacks."
+  },
+  {
+   "id": "c000u0070",
+   "text": "Performing well on ImageNet -UAthus demonstrates that a defense generalizes to a diverse set of"
+  },
+  {
+   "id": "c000u0071",
+   "text": "distortions distinct from the commonly used L1orL2."
+  },
+  {
+   "id": "c000u0072",
+   "text": "With ImageNet -UA, we show marked weaknesses in existing evaluation practices and defenses"
+  },
+  {
+   "id": "c000u0073",
+   "text": "through a study of 8attacks against 48models adversarially trained on ImageNet-100, a 100-class"
+  },
+  {
+   "id": "c000u0074",
+   "text": "subset of ImageNet [ 46]. While most adversarial robustness evaluations use only L1attacks,"
+  },
+  {
+   "id": "c000u0075",
+   "text": "ImageNet -UAreveals that models with high L1attack robustness can remain susceptible to other"
+  },
+  {
+   "id": "c000u0076",
+   "text": "attacks. This implies that L1evaluations are a narrow measure of robustness, even though much of"
+  },
+  {
+   "id": "c000u0077",
+   "text": "the literature treats this evaluation as comprehensive [ 33,40,47,60]. We address this deﬁciency by"
+  },
+  {
+   "id": "c000u0078",
+   "text": "using the novel attacks in ImageNet -UAto evaluate robustness to a more diverse set of unforeseen"
+  },
+  {
+   "id": "c000u0079",
+   "text": "attacks. Moreover, our results demonstrate that L1adversarial training, the current state-of-the-art"
+  },
+  {
+   "id": "c000u0080",
+   "text": "defense, has limited generalization to unforeseen adversaries, and is not easily improved by training"
+  },
+  {
+   "id": "c000u0081",
+   "text": "against more attacks. This adds to the evidence that achieving robustness against a few train-time"
+  },
+  {
+   "id": "c000u0082",
+   "text": "attacks is insufﬁcient to impart robustness to unforeseen test-time attacks [29, 30, 53]."
+  },
+  {
+   "id": "c000u0083",
+   "text": "In summary, we propose the framework ImageNet -UAto measure robustness to a diverse set of"
+  },
+  {
+   "id": "c000u0084",
+   "text": "attacks, made possible by our four new adversarial attacks. Since existing defenses scale poorly to"
+  },
+  {
+   "id": "c000u0085",
+   "text": "multiple attacks [ 30,53], ﬁnding defense techniques which generalize to unforeseen attacks is crucial"
+  },
+  {
+   "id": "c000u0086",
+   "text": "to create robust models. We suggest ImageNet -UAas a way to measure progress towards this goal."
+  },
+  {
+   "id": "c000u0087",
+   "text": "2 Related Work"
+  },
+  {
+   "id": "c000u0088",
+   "text": "Adversarial robustness is notoriously difﬁcult to correctly evaluate [ 39,2]. To that end, Carlini"
+  },
+  {
+   "id": "c000u0089",
+   "text": "et al. [7]provide extensive guidance for sound adversarial robustness evaluation. By measuring"
+  },
+  {
+   "id": "c000u0090",
+   "text": "attack success rates across several distortion sizes and using a broader threat model with diverse"
+  },
+  {
+   "id": "c000u0091",
+   "text": "differentiable attacks, ImageNet -UAhas several of their recommendations built-in. Previous work on"
+  },
+  {
+   "id": "c000u0092",
+   "text": "Randomly Initialized"
+  },
+  {
+   "id": "c000u0093",
+   "text": "JPEGAdversarially"
+  },
+  {
+   "id": "c000u0094",
+   "text": "Optimized JPEGRandomly Initialized"
+  },
+  {
+   "id": "c000u0095",
+   "text": "FogAdversarially"
+  },
+  {
+   "id": "c000u0096",
+   "text": "Optimized Fog"
+  },
+  {
+   "id": "c000u0097",
+   "text": "Otter (100.0%) Basketball (100.0%) Otter (100.0%) Titi Monkey (100.0%)"
+  },
+  {
+   "id": "c000u0098",
+   "text": "Randomly Initialized"
+  },
+  {
+   "id": "c000u0099",
+   "text": "SnowAdversarially"
+  },
+  {
+   "id": "c000u0100",
+   "text": "Optimized SnowRandomly Initialized"
+  },
+  {
+   "id": "c000u0101",
+   "text": "GaborAdversarially"
+  },
+  {
+   "id": "c000u0102",
+   "text": "Optimized Gabor"
+  },
+  {
+   "id": "c000u0103",
+   "text": "Otter (100.0%) Loafer (98.0%) Otter (100.0%) Zebra (100.0%)"
+  },
+  {
+   "id": "c000u0104",
+   "text": "Figure 2: Randomly sampled distortions and adversarially optimized distortions from our new attacks."
+  },
+  {
+   "id": "c000u0105",
+   "text": "Attacks are targeted to the target class in red. Stochastic average-case versions of our attacks affect"
+  },
+  {
+   "id": "c000u0106",
+   "text": "classiﬁers minimally, while adversarial versions are optimized to reveal high-conﬁdence errors. The"
+  },
+  {
+   "id": "c000u0107",
+   "text": "snowﬂakes in Snow decrease in intensity after optimization, demonstrating that lighter adversarial"
+  },
+  {
+   "id": "c000u0108",
+   "text": "snowﬂakes are more effective than heavy random snowfall at uncovering model weaknesses."
+  },
+  {
+   "id": "c000u0109",
+   "text": "evaluation considers small sets of ﬁxed attacks. DeepFool [ 35] and CLEVER [ 55] estimate empirical"
+  },
+  {
+   "id": "c000u0110",
+   "text": "robustness, the expected minimum \"needed to successfully attack an image. They apply only to"
+  },
+  {
+   "id": "c000u0111",
+   "text": "attacks optimizing over an Lp-ball of radius \", and CLEVER is susceptible to gradient masking [ 20]."
+  }
+ ]
+}

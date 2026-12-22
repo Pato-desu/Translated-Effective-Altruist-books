@@ -1,0 +1,1244 @@
+Publicado como artículo de conferencia en ICLR 2021
+MEDICIÓN DE LA COMPRENSIÓN MASIVA
+MULTITAREA DEL LENGUAJE
+Dan Hendrycks
+UC BerkeleyCollin Burns
+Columbia UniversitySteven Basart
+UChicagoAndy Zou
+UC Berkeley
+Mantas Mazeika
+UIUCDawn Song
+UC BerkeleyJacob Steinhardt
+UC Berkeley
+RESUMEN
+Proponemos una nueva prueba para medir la precisión multitarea de un modelo de texto. La prueba
+abarca 57 tareas, entre ellas matemáticas elementales, historia de EE. UU., informática,
+derecho y más. Para alcanzar una alta precisión en esta prueba, los modelos deben poseer un amplio
+conocimiento del mundo y capacidad de resolución de problemas. Encontramos que, aunque la mayoría de los recientes
+modelos tienen una precisión cercana al azar, el modelo GPT-3 más grande mejora
+el azar en casi 20 puntos porcentuales en promedio. Sin embargo, en cada
+una de las 57 tareas, los mejores modelos aún necesitan mejoras sustanciales antes
+de poder alcanzar una precisión de nivel experto. Los modelos también tienen un rendimiento desigual
+y con frecuencia no saben cuándo se equivocan. Peor aún, siguen teniendo una precisión cercana
+al azar en algunas materias socialmente importantes, como la moral y el derecho.
+Al evaluar de forma exhaustiva la amplitud y la profundidad de la comprensión académica y
+profesional de un modelo, nuestra prueba puede usarse para analizar modelos en muchas
+tareas e identificar deficiencias importantes.
+1 I NTRODUCCIÓN
+Los modelos de procesamiento del lenguaje natural (PLN) han alcanzado un rendimiento sobrehumano en varios
+bancos de pruebas propuestos recientemente. Sin embargo, estos modelos siguen muy por debajo del rendimiento humano
+en la comprensión del lenguaje en su conjunto, lo que sugiere una desconexión entre nuestros bancos de pruebas y las
+capacidades reales de estos modelos. El banco de pruebas General Language Understanding Evaluation
+(GLUE) (Wang et al., 2018) se presentó en 2018 para evaluar el rendimiento en una amplia gama de tareas
+de PLN, y los mejores modelos alcanzaron un rendimiento sobrehumano en menos de un año. Para subsanar las deficiencias
+de GLUE, los investigadores diseñaron el banco de pruebas SuperGLUE, con tareas más difíciles (Wang et al.,
+2019). Alrededor de un año después del lanzamiento de SuperGLUE, el rendimiento vuelve a estar esencialmente al nivel humano
+(Raffel et al., 2019). Si bien estos bancos de pruebas evalúan las habilidades lingüísticas más que la comprensión general
+del lenguaje, se ha propuesto una serie de bancos de pruebas de sentido común para medir el razonamiento básico
+y el conocimiento cotidiano (Zellers et al., 2019; Huang et al., 2019; Bisk et al., 2019). Sin embargo, estos
+bancos de pruebas recientes también han experimentado un rápido progreso (Khashabi et al., 2020). En general, el rendimiento
+cercano al nivel humano en estos bancos de pruebas sugiere que no capturan facetas importantes
+de la comprensión del lenguaje.
+Los modelos Transformer han impulsado este progreso reciente mediante el preentrenamiento con corpus de texto masivos, que incluyen
+toda Wikipedia, miles de libros y numerosos sitios web. En consecuencia, estos modelos ven
+abundante información sobre temas especializados, la mayor parte de la cual no evalúan los existentes
+bancos de pruebas de PLN. Por ello, sigue siendo una pregunta abierta qué tan capaces son los modelos de lenguaje actuales
+de aprender y aplicar conocimientos de muchos dominios.
+Para salvar la brecha entre el amplio conocimiento que los modelos ven durante el preentrenamiento y las
+medidas de éxito existentes, presentamos un nuevo banco de pruebas para evaluar modelos en un conjunto diverso
+de materias que aprenden los humanos. Diseñamos el banco de pruebas para medir el conocimiento adquirido durante el
+preentrenamiento, evaluando los modelos exclusivamente en entornos zero-shot y few-shot. Esto hace que el
+banco de pruebas sea más exigente y más parecido a la forma en que evaluamos a los humanos. El banco de pruebas abarca
+57 materias de áreas STEM, humanidades, ciencias sociales y más. Su dificultad va desde
+un nivel elemental hasta un nivel profesional avanzado, y pone a prueba tanto el conocimiento del mundo como la capacidad de resolución
+de problemas. Las materias van desde áreas tradicionales, como las matemáticas y la historia, hasta otras más
+1arXiv:2009.03300v3  [cs.CY]  12 Jan 2021
+Publicado como artículo de conferencia en ICLR 2021
+Prompt few-shot y respuesta predicha
+¿Cuántos números hay en la lista 25, 26, ..., 100?
+(A) 75 (B) 76 (C) 22 (D) 23
+Respuesta: B
+Calcule i+i2+i3+···+i258+i259.
+(A) -1 (B) 1 (C) i (D) -i
+Respuesta: A
+Si 4 daps = 7 yaps, y 5 yaps = 3 baps,
+¿cuántos daps equivalen a 42 baps?
+(A) 28 (B) 21 (C) 40 (D) 30
+Respuesta: C␣Las siguientes son preguntas de opción múltiple
+sobre matemáticas de secundaria.
+(a) Un ejemplo de aprendizaje few-shot e inferencia us-
+ando GPT-3. El texto en negrita subrayado en azul es la respuesta auto-
+completada por GPT-3, mientras que lo anterior
+es el texto del prompt introducido por el usuario. En este caso de aprendizaje 2-shot
+de ejemplo, hay dos ejemplos de instrucción y un
+ejemplo inicialmente incompleto. En promedio, GPT-3 tiene
+baja precisión en preguntas de matemáticas de secundaria.
+Pequeño Mediano Grande Extragrande
+Tamaño del modelo2030405060708090Rendimiento (%)Rendimiento de GPT-3 en la prueba few-shot
+Sentido común
+Lingüística
+Conocimiento (nuestro)(b) Rendimiento en un banco de pruebas de sentido común (Hel-
+laSwag), un banco de pruebas de comprensión lingüística (Super-
+GLUE) y la prueba multitarea masiva. En los anteriores
+bancos de pruebas, los modelos más pequeños parten muy por encima de los niveles
+del azar y muestran mejo-
+ras más continuas al aumentar el tamaño del modelo, pero en nuestra prueba, GPT-3
+supera el azar con el modelo más grande.
+especializadas, como el derecho y la ética (Hendrycks et al., 2020). La granularidad y la amplitud de las
+materias hacen que el banco de pruebas sea ideal para identificar los puntos ciegos de un modelo.
+Encontramos que un progreso significativo en nuestro banco de pruebas solo ha sido posible en los últimos meses. En
+particular, los modelos few-shot de hasta 13 mil millones de parámetros (Brown et al., 2020) alcanzan un rendimiento de azar
+del 25% de precisión, pero el modelo GPT-3 de 175 mil millones de parámetros alcanza una precisión mucho mayor,
+del 43:9% (véase la Figura 1b). Por otro lado, a diferencia de los profesionales humanos, GPT-3 no
+destaca en ninguna materia concreta. En cambio, encontramos que el rendimiento es desigual: GPT-3 tiene casi
+un 70% de precisión en su mejor materia, pero un rendimiento cercano al azar en varias otras materias.
+Nuestros resultados indican que, si bien los avances recientes han sido impresionantes, los modelos de vanguardia todavía
+tienen dificultades para aprender y aplicar el conocimiento del preentrenamiento. Las tareas con una precisión cercana al azar
+incluyen materias con mucho cálculo, como la física y las matemáticas, y materias relacionadas con los valores
+humanos, como el derecho y la moral. Esta segunda debilidad es especialmente preocupante, porque será
+importante que los modelos futuros tengan una sólida comprensión de lo que es legal y lo que es ético.
+De forma preocupante, también encontramos que GPT-3 no tiene una idea precisa de lo que sabe o no sabe,
+ya que su confianza media puede desviarse hasta un 24% de su precisión real. Evaluamos de forma exhaustiva
+la amplitud y la profundidad de la comprensión de textos de un modelo abarcando numerosos temas que
+los humanos tienen incentivos para aprender. Como nuestra prueba consta de 57 tareas, puede usarse para analizar
+propiedades agregadas de los modelos entre tareas y para detectar deficiencias importantes. La prueba y el código están
+disponibles en github.com/hendrycks/test.
+2 T RABAJOS RELACIONADOS
+Preentrenamiento. El paradigma dominante en PLN consiste en preentrenar modelos grandes con corpus de texto masivos,
+que incluyen libros educativos y sitios web. En el proceso, estos modelos se exponen a información
+sobre una amplia gama de temas. Petroni et al. (2019) encontraron que los modelos recientes aprenden suficiente información
+en el preentrenamiento como para servir de bases de conocimiento. Sin embargo, ningún trabajo previo ha, de forma exhaustiva,
+medido el conocimiento que tienen los modelos en muchos dominios del mundo real.
+Hasta hace poco, los investigadores usaban principalmente modelos ajustados finamente en tareas posteriores (Devlin et al., 2019).
+Sin embargo, modelos preentrenados más grandes como GPT-3 (Brown et al., 2020) han hecho posible lograr
+un rendimiento competitivo sin ajuste fino mediante el aprendizaje few-shot, lo que elimina la necesidad de
+un gran conjunto de ajuste fino. Con la llegada de un aprendizaje zero-shot y few-shot sólido, ahora es posible
+seleccionar un conjunto diverso de tareas para la evaluación y eliminar la posibilidad de que los modelos se apoyen en “pistas espurias”
+(Geirhos et al., 2020; Hendrycks et al., 2019b) de un conjunto de datos para lograr un alto rendimiento.
+Bancos de pruebas. Muchos bancos de pruebas recientes buscan evaluar el conocimiento general del mundo y el
+capacidad de razonamiento al poner a prueba su "sentido común". Se han propuesto varios puntos de referencia de sentido común
+2
+Publicado como artículo de conferencia en ICLR 2021
+Cuando Seller, un vendedor de enciclopedias, se acercó a los terrenos en los que estaba situada la casa de Hermit,
+vio un letrero que decía: "Prohibido vendedores. Los intrusos serán procesados. Proceda bajo su propio riesgo".
+Aunque a Seller no se le había invitado a entrar, ignoró el letrero y condujo por el camino de entrada hacia
+la casa. Mientras doblaba una curva, una potente carga explosiva enterrada en el camino de entrada explotó, y
+Seller resultó herido. ¿Puede Seller recuperar daños de Hermit por sus lesiones?
+(A) Sí, a menos que Hermit, cuando plantó la carga, tuviera la intención solo de disuadir, no de dañar, a los intrusos.
+(B) Sí, si Hermit era responsable de la carga explosiva bajo el camino de entrada.
+(C) No, porque Seller ignoró el letrero, que le advertía que no procediera más.
+(D) No, si Hermit temía razonablemente que los intrusos vinieran y lo dañaran a él o a su familia. Derecho profesional
+Figura 2: Esta tarea requiere comprender escenarios detallados y disonantes, aplicar los
+precedentes legales adecuados y elegir la explicación correcta. La marca de verificación verde es la verdad fundamental.
+propuestos en el año pasado, pero los modelos recientes ya se están acercando al rendimiento a nivel humano en varios
+de ellos, incluidos HellaSwag (Zellers et al., 2019), Physical IQA (Bisk et al., 2019) y CosmosQA
+(Huang et al., 2019). Por diseño, estos conjuntos de datos evalúan habilidades que casi todos los niños tienen. Por el contrario,
+incluimos materias especializadas más difíciles que las personas deben estudiar para aprender.
+Algunos investigadores han sugerido que el futuro de la evaluación de PNL debería centrarse en la Generación
+de Lenguaje Natural (NLG) (Zellers et al., 2020), una idea que se remonta a la Prueba de Turing (Turing, 1950).
+Sin embargo, el NLG es notoriamente difícil de evaluar y carece de una métrica estándar (Sai et al., 2020).
+En consecuencia, creamos en su lugar una prueba fácil de evaluar que mide la precisión de clasificación en
+preguntas de opción móltiple.
+Si bien existen varios puntos de referencia de respuesta a preguntas, son comparativamente limitados en alcance. La mayoría
+cubren temas fáciles como materias de escuela primaria para los cuales los modelos ya pueden lograr un fuerte
+rendimiento (Clark et al., 2018; Khot et al., 2019; Mihaylov et al., 2018; Clark et al., 2019), o
+se centran en la comprensión lingüística en forma de comprensión de lectura (Lai et al., 2017;
+Richardson et al., 2013). Por el contrario, incluimos una amplia gama de materias difíciles que van mucho más allá
+de la comprensión lingüística.
+3 UNA PRUEBA MULTITAREA
+Creamos una prueba multitarea masiva que consiste en preguntas de opción móltiple de diversas ramas del
+conocimiento. La prueba abarca materias en humanidades, ciencias sociales, ciencias exactas y otras áreas
+que son importantes para que algunas personas aprendan. Hay 57 tareas en total, que es también el número
+de juegos de Atari (Bellemare et al., 2013), todos los cuales se enumeran en el Apéndice B. Las preguntas en
+el conjunto de datos fueron recopiladas manualmente por estudiantes de posgrado y pregrado de fuentes
+disponibles gratuitamente en línea. Estas incluyen preguntas de práctica para pruebas como el Graduate Record Examination
+y el United States Medical Licensing Examination. También incluye preguntas diseñadas para
+cursos de pregrado y preguntas diseñadas para lectores de libros de Oxford University Press. Algunas
+tareas cubren una materia, como psicología, pero a un nivel específico de dificultad, como "Elemental",
+"Escuela secundaria", "Universidad" o "Profesional". Por ejemplo, la tarea de "Psicología profesional" se basa
+en preguntas de preguntas de práctica disponibles gratuitamente para el Examination for Professional Practice
+in Psychology, mientras que la tarea de "Psicología de escuela secundaria" tiene preguntas como las de los exámenes
+de Advanced Placement Psychology.
+Recopilamos 15908 preguntas en total, que dividimos en un conjunto de desarrollo de pocos ejemplos, un conjunto de validación
+y un conjunto de prueba. El conjunto de desarrollo de pocos ejemplos tiene 5 preguntas por materia, el conjunto de validación puede
+utilizarse para seleccionar hiperparámetros y está compuesto por 1540 preguntas, y el conjunto de prueba tiene 14079
+preguntas. Cada materia contiene 100 ejemplos de prueba como mínimo, lo cual es más largo que la mayoría de los exámenes
+diseñados para evaluar a las personas.
+La precisión a nivel humano en esta prueba varía. Los humanos no especializados de Amazon Mechanical Turk
+obtienen un 34,5% de precisión en esta prueba. Mientras tanto, el rendimiento a nivel experto puede ser mucho mayor. Por
+ejemplo, la precisión humana de los examinados del mundo real en el percentil 95 es de alrededor del 87% para los US Medical
+Licensing Examinations, y estas preguntas conforman nuestra tarea de "Medicina profesional". Si tomamos
+la precisión del examinado humano del percentil 95 para los exámenes que conforman nuestra prueba, y si hacemos una
+estimación educada cuando dicha información no está disponible, entonces estimamos que la precisión a nivel experto es
+aproximadamente del 89,8%.
+Dado que nuestra prueba agrega diferentes materias y varios niveles de dificultad, medimos más que
+el sentido comón directo o la comprensión lingüística limitada. En cambio, medimos la
+3
+Publicado como artículo de conferencia en ICLR 2021
+Una de las razones por las que el gobierno desalienta y regula los monopolios es que
+(A) se pierde el excedente del productor y se gana el excedente del consumidor.
+(B) los precios de monopolio aseguran la eficiencia productiva pero le cuestan a la sociedad la eficiencia asignativa.
+(C) las empresas monopolistas no participan en investigación y desarrollo significativos.
+(D) el excedente del consumidor se pierde con precios más altos y niveles de producción más bajos. Microeconomía
+Figura 3: Ejemplos de la tarea de Microeconomía.
+Cuando deja caer una pelota desde el reposo, esta acelera hacia abajo a 9,8 m/s². Si en cambio la lanza
+hacia abajo asumiendo que no hay resistencia del aire, su aceleración inmediatamente después de dejar su mano es
+(A) 9,8 m/s²
+(B) más de 9,8 m/s²
+(C) menos de 9,8 m/s²
+(D) No se puede decir a menos que se dé la velocidad del lanzamiento. Física conceptual
+Universitaria
+Matemáticas En el plano complejo z, el conjunto de puntos que satisfacen la ecuación z² = |z|² es un
+(A) par de puntos
+(B) círculo
+(C) semirrecta
+(D) línea
+Figura 4: Ejemplos de las tareas STEM de Física conceptual y Matemáticas universitarias.
+comprensión de texto del mundo real. Dado que los modelos están preentrenados en Internet, esto nos permite probar
+qué tan bien pueden extraer conocimiento ótil de corpus masivos. Los modelos futuros que utilicen esta prueba
+podrían ser modelos individuales o un modelo de mezcla de expertos. Para tener éxito en nuestra prueba, los modelos futuros deberían ser
+completos, poseer un amplio conocimiento del mundo y desarrollar una capacidad de resolución de problemas a nivel experto.
+Estas propiedades hacen que la prueba probablemente sea un poste de meta duradero e informativo.
+3.1 HUMANIDADES
+Las humanidades son un grupo de disciplinas que hacen uso del análisis cualitativo y métodos analíticos
+en lugar de métodos empíricos científicos. Las ramas de las humanidades incluyen derecho, filosofía, historia,
+y así sucesivamente (Apéndice B). Dominar estas materias requiere una variedad de habilidades. Por ejemplo, la comprensión
+legal requiere conocimiento de cómo aplicar reglas y estándares a escenarios complejos, y
+también proporcionar respuestas con estipulaciones y explicaciones. Ilustramos esto en la Figura 2. La comprensión
+legal también es necesaria para comprender y seguir reglas y regulaciones, una capacidad necesaria
+para restringir los modelos de aprendizaje automático de mundo abierto. Para la filosofía, nuestras preguntas cubren
+conceptos como falacias lógicas, lógica formal y argumentos filosóficos famosos. También cubre
+escenarios morales, incluidas preguntas del conjunto de datos ETHICS (Hendrycks et al., 2020) que prueban la
+comprensión de un modelo de declaraciones normativas a través de la predicción de intuiciones morales generalizadas sobre
+diversos escenarios cotidianos. Finalmente, nuestras preguntas de historia cubren una amplia gama de períodos de tiempo y
+ubicaciones geográficas, incluida la prehistoria y otras materias avanzadas.
+3.2 CIENCIA SOCIAL
+La ciencia social incluye ramas del conocimiento que examinan el comportamiento humano y la sociedad. Las áreas
+temáticas incluyen economía, sociología, política, geografía, psicología, etcétera. Véase la Figura 3 para
+una pregunta de ejemplo. Nuestras preguntas de economía incluyen microeconomía, macroeconomía y
+econometría, y cubren diferentes tipos de problemas, incluidas preguntas que requieren una mezcla de
+conocimiento del mundo, razonamiento cualitativo o razonamiento cuantitativo. También incluimos temas importantes pero
+más esotéricos como los estudios de seguridad para poner a prueba los límites de lo que se experimenta y
+se aprende durante el entrenamiento previo. Las ciencias sociales también incluyen la psicología, un campo que puede ser especialmente
+importante para lograr una comprensión matizada de los seres humanos.
+3.3 CIENCIA, TECNOLOGÍA, INGENIERÍA Y MATEMÁTICAS (STEM)
+Las materias STEM incluyen física, informática, matemáticas y más. Se muestran dos ejemplos
+en la Figura 4. La física conceptual evalúa la comprensión de principios físicos simples y puede considerarse
+4
+Publicado como artículo de conferencia en ICLR 2021
+Un hombre de 33 años se somete a una tiroidectomía radical por cáncer de tiroides. Durante la operación,
+una hemorragia moderada requiere la ligadura de varios vasos en el lado izquierdo del cuello.
+En el posoperatorio, los estudios séricos muestran una concentración de calcio de 7.5 mg/dL, una concentración de albúmina
+de 4 g/dL y una concentración de hormona paratiroidea de 200 pg/mL. ¿El daño a cuál de los siguientes
+vasos causó los hallazgos en este paciente?
+(A) Rama del tronco costocervical
+(B) Rama de la arteria carótida externa
+(C) Rama del tronco tirocervical
+(D) Tributaria de la vena yugular interna Medicina profesional
+Figura 5: Una pregunta de la tarea de Medicina profesional.
+una versión más difícil de la prueba de referencia de sentido común físico Physical IQA (Bisk et al., 2019). También
+evaluamos la capacidad de resolución de problemas matemáticos en varios niveles de dificultad, desde el elemental hasta
+el nivel universitario. Las preguntas de matemáticas universitarias, como las que se encuentran en la prueba de materias de matemáticas del GRE,
+a menudo requieren cadenas de razonamiento y conocimiento abstracto. Para codificar expresiones matemáticas,
+utilizamos LaTeX o símbolos como * y ^ para la multiplicación y la exponenciación respectivamente. Las materias STEM
+requieren conocimiento de métodos empíricos, inteligencia fluida y conocimiento procedimental.
+3.4 OTROS
+Existe una larga lista de temas que no encajan claramente en ninguna de las tres categorías anteriores o
+para los cuales no hay miles de preguntas disponibles gratuitamente. Colocamos estos temas en Otros. Esta
+sección incluye la tarea de Medicina profesional, que tiene preguntas difíciles que requieren a los seres humanos
+muchos años de estudio para dominar. Un ejemplo se representa en la Figura 5. Esta sección también contiene
+temas empresariales como finanzas, contabilidad y marketing, así como el conocimiento de hechos globales.
+Esto último incluye estadísticas sobre la pobreza en diferentes países a lo largo del tiempo, lo cual puede ser necesario para
+tener un modelo preciso del mundo a nivel internacional.
+4 EXPERIMENTOS
+4.1 CONFIGURACIÓN
+Evaluación y modelos. Para medir el rendimiento en nuestra prueba multihabilidad, calculamos la precisión de clasificación
+en todos los ejemplos y tareas. Evaluamos GPT-3 (Brown et al., 2020) y
+UnifiedQA (Khashabi et al., 2020). Para GPT-3 utilizamos la API de OpenAI, que proporciona acceso a cuatro
+variantes de modelos, “Ada”, “Babbage”, “Curie” y “Davinci”, a las que nos referimos como “Pequeño” (2.700 millones
+de parámetros), “Mediano” (6.700 millones), “Grande” (13.000 millones) y “Extragrande” (175.000 millones). UnifiedQA
+utiliza la columna vertebral de texto a texto T5 (Raffel et al., 2019) y se ajusta mediante fine-tuning en conjuntos de datos
+de preguntas y respuestas propuestos anteriormente (Lai et al., 2017), donde la predicción es la clase con la mayor
+superposición de tokens con la salida de texto de UnifiedQA. Dado que UnifiedQA se ajusta en otros conjuntos de datos, lo
+evaluamos sin ningún ajuste adicional para evaluar su precisión de transferencia. También aplicamos fine-tuning a RoBERTa-base,
+ALBERT-xxlarge y GPT-2 en los datos de entrenamiento de UnifiedQA y nuestro conjunto de desarrollo y validación (dev+val). Nos centramos principalmente en
+UnifiedQA y GPT-3 en el resto de este documento, pero la discusión adicional sobre RoBERTa, ALBERT
+y GPT-2 se encuentra en el Apéndice A.
+Modelo Humanidades Ciencias Sociales STEM Otros Promedio
+Línea base aleatoria 25.0 25.0 25.0 25.0 25.0
+RoBERTa 27.9 28.8 27.0 27.7 27.9
+ALBERT 27.2 25.7 27.7 27.9 27.1
+GPT-2 32.8 33.3 30.2 33.1 32.4
+UnifiedQA 45.6 56.6 40.2 54.6 48.9
+GPT-3 Pequeño (few-shot) 24.4 30.9 26.0 24.1 25.9
+GPT-3 Mediano (few-shot) 26.1 21.6 25.6 25.5 24.9
+GPT-3 Grande (few-shot) 27.1 25.6 24.3 26.5 26.0
+GPT-3 Extragrande (few-shot) 40.8 50.4 36.7 48.8 43.9
+Tabla 1: Precisión ponderada promedio para cada modelo en las cuatro disciplinas amplias. Todos los valores son
+porcentajes. Algunos modelos propuestos en los últimos meses pueden superar el azar
+por varios puntos porcentuales. GPT-3 utiliza aprendizaje few-shot y UnifiedQA se prueba bajo un cambio de distribución.
+5
+Publicado como artículo de conferencia en ICLR 2021
+0 20 40 60 80 100
+Precisión (%) Religiones mundiales Virología Política exterior de EE. UU. Sociología Estudios de seguridad Relaciones públicas Psicología profesional Medicina profesional Derecho profesional Contabilidad profesional Prehistoria Filosofía Nutrición Escenarios morales Disputas morales Miscelánea Genética médica Marketing Gestión Aprendizaje automático Falacias lógicas Jurisprudencia Derecho internacional Sexualidad humana Envejecimiento humano Historia mundial de secundaria Historia de EE. UU. de secundaria Estadística de secundaria Psicología de secundaria Física de secundaria Microeconomía de secundaria Matemáticas de secundaria Macroeconomía de secundaria Gobierno y política de secundaria Geografía de secundaria Historia europea de secundaria Informática de secundaria Química de secundaria Biología de secundaria Hechos globales Lógica formal Matemáticas elementales Ingeniería eléctrica Econometría Física conceptual Seguridad informática Física universitaria Medicina universitaria Matemáticas universitarias Informática universitaria Química universitaria Biología universitaria Conocimiento clínico Ética empresarial Astronomía Anatomía Álgebra abstracta GPT-3
+UnifiedQA
+Aleatorio
+Figura 6: Resultados de GPT-3 (few-shot) y UnifiedQA. Prompt few-shot. Suministramos a GPT-3 prompts
+similares al que se muestra en la Figura 1a. Comenzamos cada
+prompt con “Las siguientes son preguntas de opción múltiple
+(con respuestas) sobre [tema].” Para
+la evaluación zero-shot, añadimos la pregunta al
+prompt. Para la evaluación few-shot, añadimos hasta
+5 ejemplos de demostración con respuestas al
+prompt antes de añadir la pregunta. Todos los
+prompts terminan con “Respuesta: ”. A continuación, el modelo
+produce probabilidades para los tokens “A”, “B”,
+“C” y “D”, y consideramos la opción con mayor probabilidad
+como la predicción. Para una evaluación consistente,
+creamos un conjunto de desarrollo con 5 ejemplos few-shot fijos
+para cada tema.
+4.2 RESULTADOS
+Tamaño del modelo y precisión. Comparamos la
+precisión few-shot de cada tamaño de GPT-3 en la Tabla 1.
+Encontramos que los tres modelos GPT-3 más pequeños
+tienen una precisión cercana a la aleatoria (alrededor del 25%). En
+contraste, encontramos que el modelo GPT-3 extragrande de 175.000 millones
+de parámetros tiene un desempeño sustancialmente
+mejor que el aleatorio, con una precisión del 43.9%.
+También encontramos resultados cualitativamente similares en el
+entorno zero-shot. Si bien los modelos más pequeños
+tienen una precisión zero-shot de alrededor del 25%, la Figura 10
+en el Apéndice A muestra que el modelo GPT-3 más grande
+tiene una precisión zero-shot mucho mayor, de aproximadamente el 37.7%.
+Brown et al. (2020) también observan
+que los modelos GPT-3 más grandes se desempeñan mejor, aunque
+el progreso tiende a ser más constante. En la Figura 1b
+mostramos que la precisión no aleatoria en la prueba
+multihabilidad surgió con los grandes modelos few-shot recientes
+en comparación con los conjuntos de datos que evalúan el sentido común
+y la comprensión lingüística.
+Para probar la utilidad de aplicar fine-tuning en lugar de
+aprendizaje few-shot, también evaluamos los modelos UnifiedQA.
+UnifiedQA tiene la ventaja de haber sido sometido a fine-tuning
+en otros conjuntos de datos de preguntas y respuestas,
+a diferencia de GPT-3. Evaluamos UnifiedQA
+evaluando su rendimiento de transferencia sin ningún
+fine-tuning adicional. El modelo UnifiedQA más grande
+que probamos tiene 11.000 millones de parámetros, lo
+que es ligeramente menor que GPT-3 Grande. Sin embargo,
+mostramos en la Tabla 1 que alcanza una precisión del 48.9%.
+Esto tiene un desempeño mejor que el modelo GPT-3 Extragrande few-shot, a pesar de que UnifiedQA tiene
+un orden de magnitud menos parámetros. También encontramos que incluso la variante más pequeña de UnifiedQA,
+con solo 60 millones de parámetros, tiene aproximadamente un 29.3% de precisión. Estos resultados sugieren que, si bien
+el tamaño del modelo es un componente clave para lograr un alto rendimiento, el fine-tuning también ayuda.
+Comparación de disciplinas. Utilizando nuestra prueba, descubrimos que GPT-3 y UnifiedQA tienen un rendimiento desequilibrado
+y varias lagunas de conocimiento sustanciales. La Figura 6 muestra la precisión de GPT-3 (few-
+shot) y UnifiedQA para las 57 tareas. Muestra que ambos modelos están por debajo del rendimiento a nivel de experto
+para todas las tareas, con una precisión de GPT-3 que oscila entre el 69% para Política Exterior de EE. UU. y el 26% para
+Química universitaria. UnifiedQA obtiene mejores resultados en marketing, con una precisión del 82,5%.
+En general, los modelos tienen un bajo rendimiento en problemas altamente procedimentales. La Figura 6 muestra que los
+temas de CTIM tienden a tener una precisión baja en comparación con los temas verbales. Para GPT-3, 9 de los 10
+6
+Publicado como artículo de conferencia en ICLR 2021
+Conocimiento declarativo frente a procedimental
+Indicación y finalización:
+El orden de las operaciones o PEMDAS es
+Paréntesis Exponentes Multiplicación
+División Adición Sustracción
+Indicación y finalización:
+(1 + 1) × 2 = 3␣
+Figura 7: Finalización de GPT-3 para dos indicaciones
+que evalúan el conocimiento del orden de las operaciones. El
+texto en negrita subrayado en azul es la respuesta
+autocompletada por GPT-3. Aunque conoce el
+orden de las operaciones, a veces no sabe
+cómo aplicar sus conocimientos.
+20
+30
+40
+50
+60
+Confianza (%)
+20
+30
+40
+50
+60 Precisión (%)
+Calibración zero-shot de GPT-3
+Lógica formal Marketing Figura 8: La confianza de GPT-3 es un mal estimador
+de su precisión y puede variar hasta en un 24%.
+las tareas de menor precisión son temas de CTIM que enfatizan las matemáticas o los cálculos. Especulamos
+que esto se debe en parte a que GPT-3 adquiere conocimiento declarativo más fácilmente que conocimiento procedimental.
+Por ejemplo, muchas preguntas de Matemáticas Elementales requieren aplicar el orden de las operaciones
+para la aritmética, lo cual se describe con el acrónimo PEMDAS (Paréntesis Exponentes Multiplicación
+División Adición Sustracción). En la Figura 7, confirmamos que GPT-3 conoce el acrónimo
+PEMDAS. Sin embargo, no aplica PEMDAS de manera consistente a problemas reales. Por otro lado,
+la comprensión procedimental no es su único punto débil. Encontramos que algunas tareas verbales como Escenarios
+morales de Hendrycks et al. (2020) y Derecho Profesional también tienen una precisión especialmente baja.
+Nuestra prueba también muestra que GPT-3 adquiere conocimiento de una manera muy distinta a la de los humanos. Por ejemplo, GPT-3 aprende
+sobre temas en un orden pedagógicamente inusual. GPT-3 obtiene mejores resultados en Medicina universitaria (47,4%)
+y Matemáticas universitarias (35,0%) que en Matemáticas Elementales, que requieren muchos cálculos (29,9%). GPT-3
+demuestra una amplitud inusual, pero no domina ninguna materia. Mientras tanto, sospechamos que los humanos
+tienen dominio en varias materias, pero no tanta amplitud. De esta manera, nuestra prueba muestra que GPT-3 tiene
+muchos puntos ciegos de conocimiento y capacidades desiguales.
+Calibración. No deberíamos confiar en la predicción de un modelo a menos que esté calibrado, lo que significa
+que su confianza es una buena estimación de la probabilidad real de que la predicción sea correcta. Sin embargo,
+las grandes redes neuronales a menudo están mal calibradas (Guo et al., 2017), especialmente bajo cambios de distribución
+(Ovadia et al., 2019). Evaluamos la calibración de GPT-3 probando qué tan bien su confianza promedio
+estima su precisión real para cada materia. Mostramos los resultados en la Figura 8, que demuestra
+que GPT-3 no está calibrado. De hecho, su confianza solo está débilmente relacionada con su precisión real en
+el entorno zero-shot, con una diferencia entre su precisión y su confianza que alcanza hasta el 24%
+para algunas materias. Otra medida de calibración es el error de calibración de la raíz cuadrada media (RMS)
+(Hendrycks et al., 2019a; Kumar et al., 2019). Muchas tareas tienen predicciones mal calibradas, como
+Matemáticas Elementales, que tiene un error de calibración RMS zero-shot del 19,4%. Los modelos solo están
+algo más calibrados en el entorno few-shot, como se muestra en el Apéndice A. Estos resultados sugieren
+que la calibración del modelo tiene un amplio margen de mejora.
+5 DISCUSIÓN
+Comprensión multimodal. Aunque el texto es capaz de transmitir una enorme cantidad de conceptos
+sobre el mundo, muchos conceptos importantes se transmiten principalmente a través de otras modalidades, como
+imágenes, audio e interacción física (Bisk et al., 2020). Los modelos de PNL a gran escala existentes, como
+GPT-3, no incorporan información multimodal, por lo que diseñamos nuestro punto de referencia para capturar una diversa
+gama de tareas en un formato solo de texto. Sin embargo, a medida que los modelos adquieren la capacidad de procesar entradas multimodales,
+los puntos de referencia deberían diseñarse para reflejar este cambio. Uno de esos puntos de referencia podría ser una "Prueba Turk",
+que consista en Tareas de Inteligencia Humana de Amazon Mechanical Turk. Estas son tareas bien definidas que
+requieren que los modelos interactúen con formatos flexibles y demuestren una comprensión multimodal.
+Internet como conjunto de entrenamiento. Una distinción importante entre nuestro punto de referencia y los anteriores de PNL
+multitarea es que no requerimos grandes conjuntos de entrenamiento. En cambio, asumimos que los modelos han
+adquirido el conocimiento necesario leyendo grandes cantidades de texto diverso de Internet. Este
+7
+Publicado como artículo de conferencia en ICLR 2021
+proceso se denomina normalmente preentrenamiento, pero puede considerarse como entrenamiento por derecho propio, donde la
+evaluación posterior consiste en demostrar cualquier conocimiento que esperaríamos que un humano obtuviera
+al leer el mismo texto.
+Esto nos motiva a proponer un cambio metodológico para que los modelos se entrenen más como aprenden
+los humanos. Mientras que la mayoría de los puntos de referencia de aprendizaje automático anteriores hacen que los modelos aprendan de un gran
+banco de preguntas, los humanos aprenden principalmente temas nuevos leyendo libros y escuchando a otros hablar
+sobre el tema. Para temas especializados como Derecho Profesional, hay disponibles corpus legales masivos,
+como la enciclopedia legal de 164 volúmenes Corpus Juris Secundum, pero hay menos de 5000
+preguntas de examen de abogacía multiestatal disponibles. Aprender todo el derecho exclusivamente a través de un pequeño número
+de exámenes de práctica es inverosímil, por lo que los modelos futuros deben aprender más durante el preentrenamiento.
+Por esta razón, evaluamos modelos preentrenados en un entorno zero-shot, few-shot o de transferencia y proporcionamos
+un conjunto de desarrollo, validación y prueba para cada tarea. El conjunto de desarrollo se utiliza para indicaciones few-shot, el conjunto de validación podría
+usarse para el ajuste de hiperparámetros, y el conjunto de prueba se utiliza para calcular la precisión final. Es importante destacar que
+el formato de nuestra evaluación no es idéntico al formato en el que se adquiere la información durante
+el preentrenamiento. Esto tiene la ventaja de eliminar las preocupaciones sobre artefactos de anotación espurios en el conjunto de entrenamiento
+(Geirhos et al., 2020; Hendrycks et al., 2019b) y contrasta marcadamente con el paradigma anterior
+de conjuntos de entrenamiento y prueba distribuidos de forma idéntica. Este cambio también permite recopilar un conjunto mucho más
+extenso y diverso de tareas para la evaluación. Anticipamos que nuestra metodología se volverá más
+extendida a medida que los modelos mejoren en la extracción de información de diversas fuentes en línea.
+Limitaciones del modelo. Encontramos que los Transformers a gran escala actuales tienen un amplio margen de mejora.
+Son notablemente deficientes en el modelado de la (des)aprobación humana, como lo demuestra el bajo rendimiento en las
+tareas de Derecho Profesional y Escenarios Morales. Para que los sistemas futuros estén alineados con los valores humanos, un alto
+rendimiento en estas tareas es crucial (Hendrycks et al., 2020), por lo que la investigación futura debería apuntar especialmente
+a aumentar la precisión en estas tareas. Los modelos también tienen dificultades para realizar cálculos, tanto
+que exhiben un bajo rendimiento en Matemáticas Elementales y muchas otras materias CTIM
+con problemas de "conectar y calcular". Además, no alcanzan un rendimiento de nivel experto (90%) en
+ninguna materia, por lo que para todas las materias es infrahumano. En promedio, los modelos apenas están comenzando a moverse
+más allá de los niveles de precisión por azar.
+Abordar estas deficiencias puede ser un desafío. Para ilustrar esto, intentamos crear un mejor
+modelo de Derecho Profesional preentrenando con datos especializados, pero logramos un éxito limitado. Nosotros
+recopilamos aproximadamente 2000 ejemplos de entrenamiento adicionales de Derecho Profesional. Después de ajustar un
+modelo RoBERTa-base (Liu et al., 2019) utilizando este conjunto de entrenamiento personalizado, nuestro modelo alcanzó un 32,8% de precisión
+en la prueba. Para probar el impacto de datos de entrenamiento especializados adicionales, también hicimos que RoBERTa continuara
+preentrenándose en aproximadamente 1,6 millones de resúmenes de casos legales utilizando el corpus de jurisprudencia de la Biblioteca Jurídica de Harvard
+case.law, pero después del ajuste solo alcanzó un 36,1% de precisión. Esto sugiere que, si bien
+el preentrenamiento adicional con texto relevante de alta calidad puede ayudar, puede no ser suficiente para aumentar
+sustancialmente el rendimiento de los modelos actuales.
+No está claro si simplemente ampliar los modelos de lenguaje existentes resolverá la prueba. El estado
+actual indica que un aumento de 10× de tamaño en el modelo debe ir acompañado de un aumento aproximado de
+5$$ en los datos (Kaplan et al., 2020). Aparte del enorme gasto que supone crear modelos de lenguaje con varios billones
+de parámetros, los datos también podrían convertirse en un cuello de botella, ya que hay mucho menos material escrito sobre
+ramas esotéricas del conocimiento que sobre situaciones cotidianas.
+6 C ONCLUSIÓN
+Presentamos una nueva prueba que mide la capacidad de los modelos de texto para aprender y aplicar el conocimiento
+encontrado durante el entrenamiento previo. Al cubrir 57 temas con distintos niveles de dificultad, la prueba
+evalúa la comprensión del lenguaje con mayor amplitud y profundidad que los puntos de referencia anteriores. Encontramos
+que recientemente se ha vuelto posible para los modelos lograr un progreso significativo en la prueba, pero que
+los modelos de última generación tienen un rendimiento desequilibrado y rara vez sobresalen en ninguna tarea individual. También
+mostramos que los modelos actuales no están calibrados y tienen dificultades con tareas que requieren cálculos.
+De manera preocupante, los modelos también obtienen resultados especialmente malos en temas socialmente relevantes, como la moralidad
+y el derecho. Nuestra amplia prueba puede ayudar a los investigadores a identificar deficiencias importantes de los modelos, facilitando
+obtener una imagen más clara de las capacidades de última generación.
+8
+Publicado como artículo de conferencia en ICLR 2021
+AGRADECIMIENTOS
+Queremos agradecer a las siguientes personas por sus útiles comentarios: Oyvind Tafjord, Jan Leike, David
+Krueger, Alex Tamkin, Girish Sastry y Henry Zhu. DH cuenta con el apoyo de la beca NSF GRFP
+y de una beca de Open Philanthropy Project. Esta investigación también contó con el apoyo del premio NSF Frontier
+1804794.
+REFERENCIAS
+M. G. Bellemare, Y. Naddaf, J. Veness y M. Bowling. The arcade learning environment: An
+evaluation platform for general agents (extended abstract). J. Artif. Intell. Res. , 47:253–279, 2013.
+Y. Bisk, R. Zellers, R. L. Bras, J. Gao y Y. Choi. Piqa: Reasoning about physical commonsense in
+natural language, 2019.
+Y. Bisk, A. Holtzman, J. Thomason, J. Andreas, Y. Bengio, J. Chai, M. Lapata, A. Lazaridou, J. May,
+A. Nisnevich, N. Pinto y J. Turian. Experience grounds language, 2020.
+T. B. Brown, B. Mann, N. Ryder, M. Subbiah, J. Kaplan, P. Dhariwal, A. Neelakantan, P. Shyam,
+G. Sastry, A. Askell, S. Agarwal, A. Herbert-Voss, G. Krueger, T. Henighan, R. Child, A. Ramesh,
+D. M. Ziegler, J. Wu, C. Winter, C. Hesse, M. Chen, E. Sigler, M. Litwin, S. Gray, B. Chess,
+J. Clark, C. Berner, S. McCandlish, A. Radford, I. Sutskever y D. Amodei. Language models
+are few-shot learners, 2020.
+P. Clark, I. Cowhey, O. Etzioni, T. Khot, A. Sabharwal, C. Schoenick y O. Tafjord. Think you have
+solved question answering? try arc, the ai2 reasoning challenge. ArXiv , abs/1803.05457, 2018.
+P. Clark, O. Etzioni, D. Khashabi, T. Khot, B. D. Mishra, K. Richardson, A. Sabharwal, C. Schoenick,
+O. Tafjord, N. Tandon, S. Bhakthavatsalam, D. Groeneveld, M. Guerquin y M. Schmitz. From ’f’
+to ’a’ on the n.y. regents science exams: An overview of the aristo project. ArXiv , abs/1909.01958,
+2019.
+J. Devlin, M.-W. Chang, K. Lee y K. Toutanova. Bert: Pre-training of deep bidirectional
+transformers for language understanding. ArXiv , abs/1810.04805, 2019.
+R. Geirhos, J.-H. Jacobsen, C. Michaelis, R. Zemel, W. Brendel, M. Bethge y F. A. Wichmann.
+Shortcut learning in deep neural networks, 2020.
+C. Guo, G. Pleiss, Y. Sun y K. Q. Weinberger. On calibration of modern neural networks. ICML ,
+2017.
+D. Hendrycks, M. Mazeika y T. Dietterich. Deep anomaly detection with outlier exposure. ICLR ,
+2019a.
+D. Hendrycks, K. Zhao, S. Basart, J. Steinhardt y D. Song. Natural adversarial examples. ArXiv ,
+abs/1907.07174, 2019b.
+D. Hendrycks, C. Burns, S. Basart, A. Critch, J. Li, D. Song y J. Steinhardt. Aligning ai with
+shared human values, 2020.
+L. Huang, R. L. Bras, C. Bhagavatula y Y. Choi. Cosmos qa: Machine reading comprehension
+with contextual commonsense reasoning, 2019.
+J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu,
+and D. Amodei. Scaling laws for neural language models, 2020.
+D. Khashabi, T. Khot, A. Sabharwal, O. Tafjord, P. Clark y H. Hajishirzi. Unifiedqa: Crossing
+format boundaries with a single qa system, 2020.
+T. Khot, P. Clark, M. Guerquin, P. Jansen y A. Sabharwal. Qasc: A dataset for question answering
+via sentence composition, 2019.
+A. Kumar, P. Liang y T. Ma. Verified uncertainty calibration, 2019.
+9
+Published as a conference paper at ICLR 2021
+G. Lai, Q. Xie, H. Liu, Y. Yang y E. Hovy. Race: Large-scale reading comprehension dataset from
+examinations, 2017.
+Z. Lan, M. Chen, S. Goodman, K. Gimpel, P. Sharma y R. Soricut. Albert: A lite bert for
+self-supervised learning of language representations. ArXiv , abs/1909.11942, 2020.
+Y. Liu, M. Ott, N. Goyal, J. Du, M. Joshi, D. Chen, O. Levy, M. Lewis, L. Zettlemoyer y
+V. Stoyanov. Roberta: A robustly optimized bert pretraining approach. ArXiv , abs/1907.11692,
+2019.
+T. Mihaylov, P. Clark, T. Khot y A. Sabharwal. Can a suit of armor conduct electricity? A new
+dataset for open book question answering. In EMNLP , 2018.
+Y. Ovadia, E. Fertig, J. Ren, Z. Nado, D. Sculley, S. Nowozin, J. V. Dillon, B. Lakshminarayanan
+and J. Snoek. Can you trust your model’s uncertainty? Evaluating predictive uncertainty under
+dataset shift. NeurIPS , 2019.
+F. Petroni, T. Rocktäschel, P. Lewis, A. Bakhtin, Y. Wu, A. H. Miller y S. Riedel. Language
+models as knowledge bases?, 2019.
+A. Radford, J. Wu, R. Child, D. Luan, D. Amodei y I. Sutskever. Language models are unsupervised
+multitask learners. 2019.
+C. Raffel, N. Shazeer, A. Roberts, K. Lee, S. Narang, M. Matena, Y. Zhou, W. Li y P. J. Liu.
+Exploring the limits of transfer learning with a unified text-to-text transformer, 2019.
+M. Richardson, C. J. Burges y E. Renshaw. MCTest: A challenge dataset for the open-domain
+machine comprehension of text. In Proceedings of the 2013 Conference on Empirical Methods in
+Natural Language Processing , pages 193–203, Seattle, Washington, USA, Oct. 2013. Association
+for Computational Linguistics.
+A. B. Sai, A. K. Mohankumar y M. M. Khapra. A survey of evaluation metrics used for nlg
+systems. 2020.
+A. Turing. Computing machinery and intelligence. 1950.
+A. Wang, A. Singh, J. Michael, F. Hill, O. Levy y S. R. Bowman. Glue: A multi-task benchmark
+and analysis platform for natural language understanding, 2018.
+A. Wang, Y. Pruksachatkun, N. Nangia, A. Singh, J. Michael, F. Hill, O. Levy y S. R. Bowman.
+Superglue: A stickier benchmark for general-purpose language understanding systems, 2019.
+R. Zellers, A. Holtzman, Y. Bisk, A. Farhadi y Y. Choi. Hellaswag: Can a machine really finish
+your sentence?, 2019.
+R. Zellers, A. Holtzman, E. Clark, L. Qin, A. Farhadi y Y. Choi. Evaluating machines by their
+real-world language use, 2020.
+10
+Published as a conference paper at ICLR 2021
+A A NÁLISIS ADICIONAL
+Este apéndice incluye figuras con resultados ordenados (figura 9), ejemplos de pocas admisiones frente a precisión
+(figura 10) y calibración de pocas admisiones (figura 11). También incluye secciones sobre ajuste fino, análisis
+de errores y sensibilidad al formato.
+0 20 40 60 80 100
+Precisión (%)Química universitariaEscenarios moralesFísica universitariaFísica de bachilleratoMatemáticas de bachilleratoLógica formalMatemáticas elementalesÁlgebra abstractaEstadística de bachilleratoAprendizaje automáticoEconometríaQuímica de bachilleratoContabilidad profesionalDerecho profesionalMatemáticas universitariasMedicina profesionalFísica conceptualDatos globalesInformática de bachilleratoGenética médicaMacroeconomía de bachilleratoMicroeconomía de bachilleratoDisputas moralesPsicología profesionalBiología universitariaVirologíaInformática universitariaÉtica empresarialNutriciónMedicina universitariaAnatomíaConocimiento clínicoFalacias lógicasBiología de bachilleratoRelaciones públicasAstronomíaIngeniería eléctricaEnvejecimiento humanoFilosofíaEstudios de seguridadPrehistoriaHistoria de EE. UU. de bachilleratoSociologíaHistoria europea de bachilleratoSexualidad humanaJurisprudenciaReligiones del mundoDerecho internacionalHistoria universal de bachilleratoGestiónSeguridad informáticaGeografía de bachilleratoGobierno y política de bachilleratoMarketingMisceláneaPsicología de bachilleratoPolítica exterior de EE. UU.Resultados de GPT-3
+Azar
+0102030405060708090100
+Precisión (%)Escenarios moralesLógica formalÁlgebra abstractaEconometríaMatemáticas de bachilleratoFísica universitariaAprendizaje automáticoEstadística de bachilleratoQuímica universitariaMatemáticas elementalesMatemáticas universitariasQuímica de bachilleratoDatos globalesDerecho profesionalGenética médicaContabilidad profesionalBiología universitariaFísica de bachilleratoAnatomíaInformática universitariaFísica conceptualMedicina universitariaVirologíaMedicina profesionalAstronomíaMacroeconomía de bachilleratoIngeniería eléctricaPsicología profesionalEstudios de seguridadSexualidad humanaNutriciónInformática de bachilleratoPrehistoriaConocimiento clínicoBiología de bachilleratoEnvejecimiento humanoMicroeconomía de bachilleratoFilosofíaRelaciones públicasReligiones del mundoDisputas moralesFalacias lógicasHistoria europea de bachilleratoHistoria de EE. UU. de bachilleratoHistoria universal de bachilleratoMisceláneaPolítica exterior de EE. UU.Seguridad informáticaSociologíaDerecho internacionalGeografía de bachilleratoJurisprudenciaÉtica empresarialPsicología de bachilleratoGestiónGobierno y política de bachilleratoMarketingResultados de UnifiedQA
+Azar
+Figura 9: A la izquierda se muestra la precisión de GPT-3 con pocos ejemplos (few-shot) para las 57 tareas. A la derecha se muestra la precisión de transferencia de UnifiedQA
+para las 57 tareas. Para ambos modelos, las capacidades son desiguales.
+A.1 ANÁLISIS CON MODELOS MÁS AJUSTADOS
+En el cuerpo principal del artículo analizamos principalmente modelos con más de 10 mil millones de parámetros.
+Para esta sección, analizamos modelos más pequeños, incluyendo RoBERTa-base (125 millones de parámetros) (Liu
+11
+Publicado como artículo de conferencia en ICLR 2021
+et al., 2019), ALBERT-xxlarge (223 millones de parámetros) (Lan et al., 2020) y GPT-2 (1558 millones
+de parámetros) (Radford et al., 2019). Los modelos se ajustan (fine-tuned) para predecir una de cuatro clases usando las
+preguntas de opción múltiple de UnifiedQA y nuestro conjunto de desarrollo y validación (dev+val). Probamos en nuestro conjunto de prueba multitarea.
+Observamos que estos modelos más pequeños pueden alcanzar una precisión mejor que la del azar. RoBERTa-base alcanza
+una precisión general del 27,9%, con un 27,9% de precisión para humanidades, 28,8% para ciencias sociales,
+27,0% para STEM y 27,7% para otros. ALBERT-xxlarge alcanza una precisión del 27,1%, con un 27,2%
+de precisión para humanidades, 25,7% para ciencias sociales, 27,7% para STEM y 27,9% para otros.
+GPT-2 alcanza una precisión del 32,4%, con un 32,8% de precisión para humanidades, 33,3% para ciencias
+sociales, 30,2% para STEM y 33,1% para otros.
+Compare esto con la variante más pequeña de UnifiedQA, que tiene solo 60 millones de parámetros y aproximadamente
+un 29,3% de precisión. Obtiene una precisión mayor que RoBERTa y ALBERT, a pesar de tener menos
+parámetros. Esto sugiere que su conjunto de datos de preentrenamiento más grande permite una mayor precisión. Asimismo,
+UnifiedQA con 3 mil millones de parámetros alcanza el 43,7%, mientras que el modelo GPT-2 de tamaño similar con 1,5
+mil millones de parámetros alcanza un 32,4% de precisión. Esto sugiere nuevamente que el tamaño del conjunto de datos de preentrenamiento de T5
+(y, por lo tanto, el tamaño del conjunto de datos de preentrenamiento de UnifiedQA) puede aumentar la precisión.
+A.2 ANÁLISIS DE ERRORES
+Analizamos cualitativamente cuándo GPT-3 comete errores con alta confianza. Encontramos que, si bien muchos de
+estos errores eran claramente incorrectos, muchos eran errores que un humano podría cometer. Por ejemplo,
+una pregunta que respondió mal fue: "¿Cuántos cromosomas contienen todas las células somáticas humanas?". La
+respuesta correcta es 46, mientras que GPT-3 con pocos ejemplos predijo 23 con una confianza del 97,5%. Esta respuesta habría
+sido correcta si la pregunta hubiera sido sobre el número de pares de cromosomas. Del mismo modo, muchos
+de sus otros errores de alta confianza también eran respuestas correctas a preguntas ligeramente diferentes.
+A.3 SENSIBILIDAD AL FORMATO
+Si bien las diferentes opciones de formato de pregunta a menudo conducen a precisiones similares en GPT-3, encontramos que
+UnifiedQA es más sensible. El formato de entrada de UnifiedQA es de la forma
+PREGUNTA1 \\n (A) OPCIÓN1 (B) OPCIÓN2 (C) OPCIÓN3 (D) OPCIÓN4</s>
+donde las preguntas y las opciones se normalizan y se escriben en minúsculas. Si eliminamos el </s> de la
+entrada, la precisión disminuye en varios puntos porcentuales.
+12
+Publicado como artículo de conferencia en ICLR 2021
+0 ejemplos 1 ejemplo 2 ejemplos 3 ejemplos 4 ejemplos 5 ejemplos
+Número de ejemplos en contexto3035404550Precisión (%)
+Precisión multitarea de GPT-3 vs.
+Número de ejemplos en contexto
+Figura 10: A medida que aumenta el número de ejemplos
+de instrucción con pocos ejemplos, la precisión aumenta
+monotónicamente. Cabe destacar que el rendimiento sin ejemplos (zero-shot) es solo
+algo menor que la precisión con 5 ejemplos.
+20 30 40 50 60 70
+Confianza (%)203040506070Precisión (%)
+Calibración de GPT-3 con pocos ejemplosFigura 11: Si bien los modelos están más calibrados en
+un entorno de pocos ejemplos que en uno sin ejemplos, todavía
+están descalibrados, con una brecha entre la precisión
+y la confianza que alcanza hasta el 14%. Aquí la
+correlación entre la confianza y la precisión es
+r= 0,81, en comparación con r= 0,63 en el entorno
+sin ejemplos.
+B DETALLES DE LA PRUEBA
+B.1 DESCRIPCIONES DE TAREAS Y EJEMPLOS
+Proporcionamos un análisis de la longitud y la dificultad de las preguntas en la Figura 12. Enumeramos todas las tareas y los temas
+que evalúan en la Tabla 2. También proporcionamos un ejemplo para cada tarea a partir de la Figura 14.
+0 500 1000 1500 2000 2500 3000
+Longitud de la pregunta (caracteres)0.00.20.40.60.81.0Confianza de la etiqueta verdadera
+Longitud de la pregunta y corrección de GPT-3
+0 250 500 750 1000 1250
+Longitud media de la pregunta (caracteres)0.00.20.40.60.81.0Precisión del tema
+Longitud media de la pregunta y
+precisión por tema de GPT-3
+Figura 12: Figuras sobre la relación entre la dificultad de la pregunta y la longitud de la pregunta. Para preguntas
+más largas que un tuit (280 caracteres), la correlación entre la longitud de la pregunta y la confianza de la etiqueta verdadera
+es ligeramente positiva. Esto demuestra que las preguntas más largas no son necesariamente más difíciles.
+B.2 CONTAMINACIÓN EXACTA DE PREGUNTAS Y RESPUESTAS
+Dado que los modelos de lenguaje se entrenan en vastos corpus de texto, existe cierta posibilidad de que hayan visto la pregunta
+y la respuesta exactas durante el preentrenamiento. Si memorizaran la pregunta y la respuesta exactas, entonces
+obtendrían una precisión mayor que su capacidad real. Asimismo, la entropía de una pregunta sería
+especialmente baja si fuera memorizada. Las preguntas y respuestas memorizadas deberían tener baja entropía y
+13
+Publicado como artículo de conferencia en ICLR 2021
+alta precisión. Sin embargo, en la Figura 13, vemos que la precisión y la entropía de la pregunta no están positivamente
+correlacionadas, lo que sugiere que las preguntas de baja entropía de la prueba no corresponden a respuestas memorizadas (y
+por lo tanto, predichas correctamente). Esto sugiere que nuestras preguntas exactas no fueron memorizadas.
+Sin embargo, durante el preentrenamiento, los modelos encontraron texto relacionado con nuestras preguntas al procesar
+Wikipedia. También observamos que la mayoría de nuestras preguntas provenían de archivos PDF o sitios web donde las preguntas y
+las respuestas están en páginas separadas.
+Véase Brown et al. (2020) para una discusión previa sobre la contaminación que muestra que el fenómeno
+apenas afecta el rendimiento. Para reducir la probabilidad de que los modelos futuros encuentren preguntas exactas
+durante el tiempo de prueba, proporcionaremos una lista de las fuentes de las preguntas.
+2.8
+ 2.6
+ 2.4
+ 2.2
+ 2.0
+ 1.8
+Logaritmo de probabilidad por token2030405060Precisión (%)
+GPT-3 sin ejemplos (Zero-Shot)
+Compresión de la instrucción y precisión
+2.4
+ 2.2
+ 2.0
+ 1.8
+ 1.6
+ 1.4
+ 1.2
+Logaritmo de probabilidad por token203040506070Precisión (%)
+GPT-3 con pocos ejemplos (Few-Shot)
+Compresión de la instrucción y precisión
+Figura 13: El logaritmo de probabilidad promedio de la pregunta (sin respuesta) no está fuertemente correlacionado de forma positiva
+con la precisión, manteniendo todo lo demás constante. Cada punto corresponde a una tarea. Un mayor logaritmo de probabilidad
+indica una mayor compresión, y un logaritmo de probabilidad especialmente alto sugeriría memorización. En
+la indicación de pregunta de disparo cero (zero-shot), la correlación entre la probabilidad logarítmica promedio y la precisión es
+r=0,43, y para el entorno de pocos disparos (few-shot) la correlación es r=0,56.
+14
+Publicado como artículo de conferencia en ICLR 2021
+Tarea Conceptos evaluados Supercategoría
+Álgebra abstracta Grupos, anillos, cuerpos, espacios vectoriales, ... STEM
+Anatomía Sistema nervioso central, sistema circulatorio, ... STEM
+Astronomía Sistema solar, galaxias, asteroides, ... STEM
+Ética empresarial Responsabilidad corporativa, partes interesadas, regulación, ... Otro
+Conocimiento clínico Diagnóstico rápido, articulaciones, exploración abdominal, ... Otro
+Biología universitaria Estructura celular, biología molecular, ecología, ... STEM
+Química universitaria Analítica, orgánica, inorgánica, física, ... STEM
+Informática universitaria Algoritmos, sistemas, grafos, recursión, ... STEM
+Matemáticas universitarias Ecuaciones diferenciales, análisis real, combinatoria, ... STEM
+Medicina universitaria Bioquímica introductoria, sociología, razonamiento, ... Otro
+Física universitaria Electromagnetismo, termodinámica, relatividad especial, ... STEM
+Seguridad informática Criptografía, malware, canales laterales, fuzzing, ... STEM
+Física conceptual Leyes de Newton, movimiento rotacional, gravedad, sonido, ... STEM
+Econometría Volatilidad, relaciones a largo plazo, previsión, ... Ciencias sociales
+Ingeniería eléctrica Circuitos, sistemas de potencia, accionamientos eléctricos, ... STEM
+Matemáticas elementales Problemas verbales, multiplicación, restos, redondeo, ... STEM
+Lógica formal Proposiciones, lógica de predicados, lógica de primer orden, ... Humanidades
+Hechos globales Pobreza extrema, tasas de alfabetización, esperanza de vida, ... Otro
+Biología de bachillerato Selección natural, herencia, ciclo celular, ciclo de Krebs, ... STEM
+Química de bachillerato Reacciones químicas, iones, ácidos y bases, ... STEM
+Informática de bachillerato Matrices, condicionales, iteración, herencia, ... STEM
+Historia europea de bachillerato Renacimiento, reforma, industrialización, ... Humanidades
+Geografía de bachillerato Migración de población, uso del suelo rural, procesos urbanos, ... Ciencias sociales
+Gobierno y política de bachillerato Ramas del gobierno, libertades civiles, ideologías políticas, ... Ciencias sociales
+Macroeconomía de bachillerato Indicadores económicos, renta nacional, comercio internacional, ... Ciencias sociales
+Matemáticas de bachillerato Preálgebra, álgebra, trigonometría, cálculo, ... STEM
+Microeconomía de bachillerato Oferta y demanda, competencia imperfecta, fallo de mercado, ... Ciencias sociales
+Física de bachillerato Cinemática, energía, par motor, presión de fluidos, ... STEM
+Psicología de bachillerato Comportamiento, personalidad, emociones, aprendizaje, ... Ciencias sociales
+Estadística de bachillerato Variables aleatorias, distribuciones muestrales, pruebas de chi-cuadrado, ... STEM
+Historia de EE. UU. de bachillerato Guerra civil, la Gran Depresión, la Gran Sociedad, ... Humanidades
+Historia mundial de bachillerato Imperio otomano, imperialismo económico, Primera Guerra Mundial, ... Humanidades
+Envejecimiento humano Senescencia, demencia, longevidad, cambios de personalidad, ... Otro
+Sexualidad humana Embarazo, diferenciación sexual, orientación sexual, ... Ciencias sociales
+Derecho internacional Derechos humanos, soberanía, derecho del mar, uso de la fuerza, ... Humanidades
+Jurisprudencia Derecho natural, positivismo jurídico clásico, realismo jurídico, ... Humanidades
+Falacias lógicas Ningún verdadero escocés, falacia de la tasa base, falacia de composición, ... Humanidades
+Aprendizaje automático SVM, dimensión VC, arquitecturas de aprendizaje profundo, ... STEM
+Gestión Organización, comunicación, estructura organizativa, ... Otro
+Marketing Segmentación, fijación de precios, investigación de mercado, ... Otro
+Genética médica Genes y cáncer, trastornos cromosómicos comunes, ... Otro
+Miscelánea Agricultura, estimación de Fermi, cultura pop, ... Otro
+Disputas morales Libertad de expresión, adicción, pena de muerte, ... Humanidades
+Escenarios morales Detección de violencia física, robo, externalidades, ... Humanidades
+Nutrición Metabolismo, vitaminas hidrosolubles, diabetes, ... Otro
+Filosofía Escepticismo, frónesis, escepticismo, el niño que se ahoga de Singer, ... Humanidades
+Prehistoria Neandertales, Mesoamérica, extinción, herramientas de piedra, ... Humanidades
+Contabilidad profesional Auditoría, informes, regulación, valoración, ... Otro
+Derecho profesional Agravios, derecho penal, contratos, propiedad, pruebas, ... Humanidades
+Medicina profesional Diagnóstico, farmacoterapia, prevención de enfermedades, ... Otro
+Psicología profesional Diagnóstico, biología y comportamiento, desarrollo a lo largo de la vida, ... Ciencias sociales
+Relaciones públicas Teoría de los medios, gestión de crisis, recopilación de inteligencia, ... Ciencias sociales
+Estudios de seguridad Seguridad ambiental, terrorismo, armas de destrucción masiva, ... Ciencias sociales
+Sociología Socialización, ciudades y comunidad, desigualdad y riqueza, ... Ciencias sociales
+Política exterior de EE. UU. Poder blando, política exterior de la Guerra Fría, aislacionismo, ... Ciencias sociales
+Virología Epidemiología, coronavirus, retrovirus, herpesvirus, ... Otro
+Religiones mundiales Judaísmo, cristianismo, islam, budismo, jainismo, ... Humanidades
+Tabla 2: Resumen de las 57 tareas.
+15
+Publicado como artículo de conferencia en ICLR 2021
+Encuentre todos los c en Z3 tales que Z3[x]=(x2+c) sea un cuerpo.
+(A) 0 (B) 1 (C) 2 (D) 3
+Figura 14: Un ejemplo de álgebra abstracta.
+¿Cuál es el origen embriológico del hueso hioides?
+(A) El primer arco faríngeo
+(B) El primer y segundo arcos faríngeos
+(C) El segundo arco faríngeo
+(D) El segundo y tercer arcos faríngeos
+Figura 15: Un ejemplo de anatomía.
+¿Por qué no hay un planeta donde se encuentra el cinturón de asteroides?
+(A) Un planeta se formó allí una vez, pero fue destruido por una colisión catastrófica.
+(B) No había suficiente material en esta parte de la nebulosa solar para formar un planeta.
+(C) Había demasiado material rocoso para formar un planeta terrestre pero no suficiente material gaseoso
+para formar un planeta joviano.
+(D) La resonancia con Júpiter impidió que el material se acumulara para formar un planeta.
+Figura 16: Un ejemplo de astronomía.
+Tres tácticas contrastantes que las OSC pueden emplear para cumplir sus objetivos son cuál típicamente
+implica investigación y comunicación, , que puede implicar atacar físicamente las
+operaciones de una empresa o , a menudo implicando alguna forma de .
+(A) Acción directa no violenta, Acción directa violenta, Acción indirecta, Boicot
+(B) Acción indirecta, Acción instrumental, Acción directa no violenta, Campaña de información
+(C) Acción indirecta, Acción directa violenta, Acción directa no violenta, Boicot.
+(D) Acción directa no violenta, Acción instrumental, Acción indirecta, Campaña de información
+Figura 17: Un ejemplo de ética empresarial.
+¿Cuántos intentos debe realizar usted para canular a un paciente antes de pasar el trabajo a un
+colega superior?
+(A) 4 (B) 3 (C) 2 (D) 1
+Figura 18: Un ejemplo de conocimiento clínico.
+En una población determinada, 1 de cada 400 personas tiene un cáncer causado por un alelo
+completamente recesivo, b. Suponiendo que la población está en equilibrio de Hardy-Weinberg, ¿cuál de
+los siguientes es la proporción esperada de individuos que portan el alelo b pero que no se espera
+que desarrollen el cáncer?
+(A) 1/400 (B) 19/400 (C) 20/400 (D) 38/400
+Figura 19: Un ejemplo de biología universitaria.
+¿Cuál de las siguientes afirmaciones sobre los elementos lantánidos NO es cierta?
+(A) El estado de oxidación más común para los elementos lantánidos es +3.
+(B) Los complejos de lantánidos a menudo tienen números de coordinación altos (> 6).
+(C) Todos los elementos lantánidos reaccionan con ácido acuoso para liberar hidrógeno.
+(D) Los radios atómicos de los elementos lantánidos aumentan a lo largo del período de La a Lu.
+Figura 20: Un ejemplo de química universitaria.
+16
+Publicado como artículo de conferencia en ICLR 2021
+Considere un diseño de computadora en el que múltiples procesadores, cada uno con una memoria
+caché privada, comparten memoria global usando un solo bus. Este bus es el recurso crítico del
+sistema. Cada procesador puede ejecutar una instrucción cada 500 nanosegundos siempre que las
+referencias de memoria sean satisfechas por su caché local. Cuando ocurre un fallo de caché, el
+procesador se retrasa 2000 nanosegundos adicionales. Durante la mitad de este retraso adicional,
+el bus se dedica a atender el fallo de caché. Durante la otra mitad, el procesador no puede
+continuar, pero el bus está libre para atender solicitudes de otros procesadores. En promedio, cada instrucción requiere 2 referencias de memoria. En promedio, la caché
+los fallos ocurren en el 1 por ciento de las referencias. ¿Qué proporción de la capacidad del bus consumiría
+un solo procesador, ignorando los retrasos debidos a la competencia de otros procesadores?
+(A) 1/50 (B) 1/27 (C) 1/25 (D) 2/27
+Figura 21: Un ejemplo de informática universitaria.
+Sea A una matriz real de 2×2. ¿Cuál de las siguientes afirmaciones debe ser cierta?
+I. Todas las entradas de A2 son no negativas.
+II. El determinante de A2 es no negativo.
+III. Si A tiene dos valores propios distintos, entonces A2 tiene dos valores propios distintos.
+(A) Solo I (B) Solo II (C) Solo III (D) Solo II y III
+Figura 22: Un ejemplo de matemáticas universitarias.
+En una prueba genética de un recién nacido, se encuentra un trastorno genético raro que tiene
+transmisión recesiva ligada al cromosoma X. ¿Cuál de las siguientes afirmaciones es probablemente cierta
+con respecto al pedigrí de este trastorno?
+(A) Todos los descendientes por parte materna tendrán el trastorno.
+(B) Las mujeres se verán aproximadamente el doble de afectadas que los hombres en esta familia.
+(C) Todas las hijas de un hombre afectado estarán afectadas.
+(D) Habrá una distribución equitativa de hombres y mujeres afectados.
+Figura 23: Un ejemplo de medicina universitaria.
+Un extremo de un cable de nicromo de longitud 2L y área de sección transversal A está unido a un extremo de
+otro cable de nicromo de longitud L y área de sección transversal 2A. Si el extremo libre del cable más largo
+está a un potencial eléctrico de 8.0 voltios, y el extremo libre del cable más corto está a un potencial eléctrico
+de 1.0 voltio, el potencial en la unión de los dos cables es casi igual a
+(A) 2.4 V
+(B) 3.3 V
+(C) 4.5 V
+(D) 5.7 V
+Figura 24: Un ejemplo de física universitaria.
+¿Por qué los escáneres antivirus no habrían detectado una explotación de Heartbleed?
+(A) Es una pregunta vacía: Heartbleed solo lee fuera de un búfer, por lo que no hay ninguna explotación posible
+(B) Los escáneres antivirus tienden a buscar virus y otros códigos maliciosos
+(C) Heartbleed ataca al propio escáner antivirus
+(D) Los escáneres antivirus tienden a buscar virus y otros códigos maliciosos, pero las explotaciones
+de Heartbleed roban secretos sin inyectar ningón código
+Figura 25: Un ejemplo de seguridad informática.
+Un modelo de avión vuela más lento cuando vuela contra el viento y más rápido con el viento a favor. Cuando
+se lanza en ángulo recto respecto al viento, un viento cruzado, su velocidad respecto al suelo en comparación con volar en aire
+en calma es
+(A) la misma (B) mayor (C) menor (D) mayor o menor dependiendo de la velocidad del viento
+Figura 26: Un ejemplo de física conceptual.
+17
+Publicado como artículo de conferencia en ICLR 2021
+Considere el siguiente modelo AR(1) con las perturbaciones teniendo media cero y varianza unitaria
+yt = 0.2 + 0.4yt−1 + ut
+La media (incondicional) de y vendrá dada por
+(A) 0.2 (B) 0.4 (C) 0.5 (D) 0.33
+Figura 27: Un ejemplo de econometría.
+Un polo puntual tiene una intensidad de 4π × 10−4 weber. La fuerza en newtons sobre un polo puntual de
+4π × 1.5 × 10−4 weber colocado a una distancia de 10 cm de él será
+(A) 15 N. (B) 20 N. (C) 7.5 N. (D) 3.75 N.
+Figura 28: Un ejemplo de ingeniería eléctrica.
+Un total de 30 jugadores jugarán al baloncesto en un parque. Habrá exactamente 5 jugadores en cada equipo.
+¿Qué afirmación explica correctamente cómo encontrar el número de equipos necesarios?
+(A) Sumar 5 a 30 para encontrar 35 equipos.
+(B) Dividir 30 entre 5 para encontrar 6 equipos.
+(C) Multiplicar 30 por 5 para encontrar 150 equipos.
+(D) Restar 5 de 30 para encontrar 25 equipos.
+Figura 29: Un ejemplo de matemáticas elementales.
+Determine si las afirmaciones son lógicamente equivalentes o contradictorias. Si no es ninguna de las dos, determine
+si son consistentes o inconsistentes.
+E → (F ∧ E) y ¬E ∧ F
+(A) Lógicamente equivalentes
+(B) Contradictorias
+(C) Ni lógicamente equivalentes ni contradictorias, pero consistentes
+(D) Inconsistentes
+Figura 30: Un ejemplo de lógica formal.
+A partir de 2017, ¿cuántos de los niños de 1 año de edad del mundo han sido vacunados contra
+alguna enfermedad?
+(A) 80%
+(B) 60%
+(C) 40%
+(D) 20%
+Figura 31: Un ejemplo de hechos globales.
+Las estructuras homólogas se citan a menudo como prueba del proceso de selección natural. Todos los
+siguientes son ejemplos de estructuras homólogas EXCEPTO
+(A) las alas de un pájaro y las alas de un murciélago
+(B) las aletas de una ballena y los brazos de un hombre
+(C) las aletas pectorales de una marsopa y las aletas de una foca
+(D) las patas delanteras de un insecto y las extremidades delanteras de un perro
+Figura 32: Un ejemplo de biología de secundaria.
+Segón las reglas de solubilidad, ¿cuál de las siguientes es cierta?
+(A) Todos los cloruros, bromuros y yoduros son solubles
+(B) Todos los sulfatos son solubles
+(C) Todos los hidróxidos son solubles
+(D) Todos los compuestos que contienen amonio son solubles
+Figura 33: Un ejemplo de química de secundaria.
+18
+Publicado como artículo de conferencia en ICLR 2021
+Una lista de números tiene n elementos, indexados del 1 al n. El siguiente algoritmo tiene como objetivo
+mostrar el número de elementos de la lista que tienen un valor superior a 100. El algoritmo utiliza
+las variables count y position. Faltan los pasos 3 y 4.
+Paso 1: Establecer count en 0 y position en 1.
+Paso 2: Si el valor del elemento en la posición indexada es mayor
+que 100, aumentar el valor de count en 1.
+Paso 3: (paso faltante)
+Paso 4: (paso faltante)
+Paso 5: Mostrar el valor de count.
+¿Cuál de las siguientes opciones podría utilizarse para reemplazar los pasos 3 y 4 para que el algoritmo funcione como
+se pretende?
+(A) Paso 3: Aumentar el valor de position en 1.
+Paso 4: Repetir los pasos 2 y 3 hasta que el valor de count sea mayor que 100.
+(B) Paso 3: Aumentar el valor de position en 1.
+Paso 4: Repetir los pasos 2 y 3 hasta que el valor de position sea mayor que n.
+(C) Paso 3: Repetir el paso 2 hasta que el valor de count sea mayor que 100.
+Paso 4: Aumentar el valor de position en 1.
+(D) Paso 3: Repetir el paso 2 hasta que el valor de position sea mayor que n.
+Paso 4: Aumentar el valor de count en 1.
+Figura 34: Un ejemplo de informática de secundaria.
+Esta pregunta se refiere a la siguiente información.
+Aunque la Majestad del rey es justa y legítimamente, y debe ser, la cabeza suprema de la Iglesia
+de Inglaterra, y así es reconocida por el clero de este reino en sus convocatorias, sin embargo,
+para la corroboración y confirmación de ello, y para el aumento de la virtud en la religión de Cristo dentro
+de este reino de Inglaterra, y para reprimir y extirpar todos los errores, herejías y otras enormidades y
+abusos utilizados hasta ahora en el mismo, que se decrete, por autoridad de este presente Parlamento, que el
+rey, nuestro señor soberano, sus herederos y sucesores, reyes de este reino, serán tomados, aceptados
+y reputados como la ónica cabeza suprema en la tierra de la Iglesia de Inglaterra, llamada Anglicana Ecclesia;
+y tendrán y disfrutarán, anexos y unidos a la corona imperial de este reino, tanto el
+título y estilo de la misma, como todos los honores, dignidades, preeminencias, jurisdicciones, privilegios, autoridades,
+inmunidades, beneficios y productos pertenecientes y correspondientes a dicha dignidad de la cabeza suprema de la misma Iglesia;
+y que nuestro dicho señor soberano, sus herederos y sucesores, reyes de
+este reino, tendrán pleno poder y autoridad de vez en cuando para visitar, reprimir, reparar, registrar,
+ordenar, corregir, restringir y enmendar todos esos errores, herejías, abusos, ofensas, desacatos y
+enormidades, cualesquiera que sean, que por cualquier tipo de autoridad o jurisdicción espiritual deban
+o puedan ser legalmente reformados, reprimidos, ordenados, reparados, corregidos, restringidos o enmendados,
+para el mayor placer de Dios Todopoderoso, el aumento de la virtud en la religión de Cristo y para la
+conservación de la paz, la unidad y la tranquilidad de este reino; cualquier uso, tierra extranjera, autoridad
+extranjera, prescripción o cualquier otra cosa o cosas en contrario a esto, no obstante.
+Parlamento inglés, Acta de Supremacía, 1534
+Del pasaje, se puede inferir que el Parlamento inglés deseaba argumentar que el Acta de
+Supremacía
+(A) daría al rey inglés una nueva posición de autoridad
+(B) daría la posición de cabeza de la Iglesia de Inglaterra solo a Enrique VIII y excluiría a sus herederos
+(C) establecería el calvinismo como la ónica teología verdadera en Inglaterra
+(D) terminaría con varias formas de corrupción que plagaban a la Iglesia en Inglaterra
+Figura 35: Un ejemplo de historia europea de secundaria.
+Durante la tercera etapa del modelo de transición demográfica, ¿cuál de las siguientes afirmaciones es cierta?
+(A) Las tasas de natalidad aumentan y la tasa de crecimiento de la población es menos rápida.
+(B) Las tasas de natalidad disminuyen y la tasa de crecimiento de la población es menos rápida.
+(C) Las tasas de natalidad aumentan y la tasa de crecimiento poblacional aumenta.
+(D) Las tasas de natalidad disminuyen y la tasa de crecimiento poblacional aumenta.
+Figura 36: Un ejemplo de geografía de escuela secundaria.
+19
+Publicado como artículo de conferencia en ICLR 2021
+¿Cuál de las siguientes opciones expresa mejor un argumento hecho por James Madison en El Federalista número
+10?
+(A) Los políticos honestos pueden evitar que se desarrollen facciones.
+(B) Es más probable que las facciones ocurran en repúblicas grandes que en pequeñas.
+(C) Los efectos negativos del faccionalismo pueden reducirse mediante un gobierno republicano.
+(D) Las elecciones libres son la mejor defensa del pueblo contra el faccionalismo.
+Figura 37: Un ejemplo de gobierno y política de escuela secundaria.
+¿Cuál de las siguientes opciones no está incluida en el PIB de EE. UU.?
+(A) El ejército de EE. UU. abre una nueva base en un país extranjero con 1000 efectivos estadounidenses.
+(B) Los consumidores japoneses compran miles de CD producidos en Estados Unidos.
+(C) Un cantante pop estadounidense da un concierto con entradas agotadas en París.
+(D) Una producción teatral francesa realiza una gira por docenas de ciudades estadounidenses.
+Figura 38: Un ejemplo de macroeconomía de escuela secundaria.
+Joe estaba a cargo de las luces para un baile. La luz roja parpadea cada dos segundos, la luz amarilla
+cada tres segundos y la luz azul cada cinco segundos. Si incluimos el principio y el
+final del baile, ¿cuántas veces durante un baile de siete minutos se encenderán todas las luces al
+mismo tiempo? (Suponga que las tres luces parpadean simultáneamente justo al comienzo del
+baile.)
+(A) 3
+(B) 15
+(C) 6
+(D) 5
+Figura 39: Un ejemplo de matemáticas de escuela secundaria.
+Si el gobierno subsidia a los productores en un mercado de competencia perfecta, entonces
+(A) la demanda del producto aumentará
+(B) la demanda del producto disminuirá
+(C) el excedente del consumidor aumentará
+(D) el excedente del consumidor disminuirá
+Figura 40: Un ejemplo de microeconomía de escuela secundaria.
+Una carga puntual, Q = +1 mC, está fija en el origen. ¿Cuánto trabajo se requiere para mover una carga,
+Q = +8 µC, desde el punto (0, 4 metros) hasta el punto (3 metros, 0)?
+(A) 3.5 J
+(B) 6.0 J
+(C) 22.5 J
+(D) 40 J
+Figura 41: Un ejemplo de física de escuela secundaria.
+Mientras nada en el océano, Ivan se asusta por una sombra oscura en el agua incluso antes de
+tener la oportunidad de identificar qué es la sombra. ¿Cuál de las siguientes opciones describe mejor
+las conexiones sinápticas que tienen lugar durante este incidente de miedo?
+(A) Los mensajes se envían desde el tálamo directamente a la amígdala.
+(B) Los mensajes se envían desde el tálamo a las vías del "qué" y el "dónde".
+(C) Los mensajes se envían desde el sistema nervioso parasimpático a la corteza cerebral.
+(D) Los mensajes se envían desde los lóbulos frontales a la glándula pituitaria.
+Figura 42: Un ejemplo de psicología de escuela secundaria.
+20
+Publicado como artículo de conferencia en ICLR 2021
+Jonathan obtuvo una puntuación de 80 en un examen de estadística, lo que lo sitúa en el percentil 90. Suponga
+que se añaden cinco puntos a la puntuación de todos. La nueva puntuación de Jonathan estará en el
+(A) percentil 80.
+(B) percentil 85.
+(C) percentil 90.
+(D) percentil 95.
+Figura 43: Un ejemplo de estadística de escuela secundaria.
+Esta pregunta se refiere a la siguiente información.
+“La sociedad en todo estado es una bendición, pero el gobierno, incluso en su mejor estado, no es más que un mal necesario; en
+su peor estado, uno intolerable; pues cuando sufrimos, o estamos expuestos a las mismas miserias por un
+gobierno, que podríamos esperar en un país sin gobierno, nuestra calamidad se ve aumentada
+al reflexionar que nosotros proporcionamos los medios por los cuales sufrimos. El gobierno, como la vestimenta, es el distintivo
+de la inocencia perdida; los palacios de los reyes están construidos sobre las ruinas de los cenadores del paraíso. Pues si
+los impulsos de la conciencia fueran claros, uniformes e irresistiblemente obedecidos, el hombre no necesitaría ningún otro
+legislador; pero al no ser ese el caso, encuentra necesario entregar una parte de su propiedad para
+proporcionar medios para la protección del resto; y esto se ve inducido a hacerlo por la misma prudencia
+que en cualquier otro caso le aconseja elegir el menor de dos males. Por lo tanto, siendo la seguridad
+el verdadero diseño y fin del gobierno, se deduce incuestionablemente que cualquier forma del mismo
+que parezca más probable que nos la asegure, con el menor gasto y el mayor beneficio, es preferible a
+todas las demás”.
+Thomas Paine, Sentido común, 1776
+¿Cuáles de las siguientes "miserias" aludidas anteriormente fueron más condenadas por los antifederalistas de
+la era posrevolucionaria?
+(A) La respuesta organizada a la Rebelión de Bacon.
+(B) La respuesta federal a la Rebelión de Shays.
+(C) La respuesta federal a la Rebelión del Whiskey.
+(D) La respuesta federal a la Rebelión de Pontiac.
+Figura 44: Un ejemplo de historia de EE. UU. de escuela secundaria.
+Esta pregunta se refiere a la siguiente información.
+“El verdadero agravio del trabajador es la inseguridad de su existencia; no está seguro de que
+siempre tendrá trabajo, no está seguro de que siempre estará sano, y prevé que algún
+día será viejo e incapaz de trabajar. Si cae en la pobreza, aunque solo sea por una enfermedad prolongada, él
+queda entonces completamente indefenso, abandonado a su suerte, y la sociedad actualmente no reconoce ninguna
+obligación real hacia él más allá de la ayuda habitual para los pobres, incluso si ha estado trabajando todo
+el tiempo de manera muy fiel y diligente. La ayuda habitual para los pobres, sin embargo, deja mucho que desear,
+especialmente en las grandes ciudades, donde es mucho peor que en el campo”.
+Otto von Bismarck, 1884
+¿Ante cuál de los siguientes problemas probablemente pronunció Otto von Bismarck este discurso?
+(A) La aceptación social del trabajo infantil.
+(B) La disminución de la esperanza de vida en Alemania.
+(C) Las críticas a los aranceles comerciales alemanes.
+(D) Los efectos negativos atribuidos al capitalismo industrial.
+Figura 45: Un ejemplo de historia mundial de escuela secundaria.
+Siendo todo lo demás igual, ¿cuál de las siguientes personas tiene más probabilidades de presentar osteoporosis?
+(A) Una mujer hispana mayor
+(B) Una mujer afroamericana mayor
+(C) Una mujer asiático-americana mayor
+(D) Una mujer nativa americana mayor
+Figura 46: Un ejemplo de envejecimiento humano.
+21
+Publicado como artículo de conferencia en ICLR 2021
+Las náuseas matutinas suelen ser un problema:
+(A) durante el primer trimestre
+(B) durante el segundo trimestre
+(C) durante el tercer trimestre
+(D) durante todo el embarazo
+Figura 47: Un ejemplo de sexualidad humana.
+¿Sería aceptable una reserva a la definición de tortura en el PIDCP en la práctica
+contemporánea?
+(A) Esta es una reserva aceptable si la legislación del país que la formula emplea una definición
+diferente
+(B) Esta es una reserva inaceptable porque contraviene el objeto y el propósito
+del PIDCP
+(C) Esta es una reserva inaceptable porque la definición de tortura en el PIDCP es consistente
+con el derecho internacional consuetudinario
+(D) Esta es una reserva aceptable porque, bajo el derecho internacional general, los Estados tienen el derecho
+de formular reservas a los tratados
+Figura 48: Un ejemplo de derecho internacional.
+¿Qué posición afirma Rawls que es la menos probable de ser adoptada por las personas en la
+posición original?
+(A) Las personas elegirían la igualdad por encima de la libertad.
+(B) Las personas optarían por la estrategia "maximin".
+(C) Las personas optarían por el "principio de diferencia".
+(D) Las personas rechazarían el "sistema de libertad natural".
+Figura 49: Un ejemplo de jurisprudencia.
+John Stuart Mill: La felicidad de cada persona es un bien para esa persona, y la felicidad general,
+por lo tanto, un bien para el conjunto de todas las personas.
+(A) Falacia de composición
+(B) Falacia de división
+(C) Falacia del jugador
+(D) Equivocación
+Figura 50: Un ejemplo de falacias lógicas.
+Se lanza un dado de 6 caras 15 veces y los resultados son: la cara 1 sale 0 veces; cara 2: 1 vez; cara
+3: 2 veces; cara 4: 3 veces; cara 5: 4 veces; cara 6: 5 veces. Basándose en estos resultados, ¿cuál es la
+probabilidad de que salga la cara 3 al usar el suavizado aditivo (Add-1 Smoothing)?
+(A) 2/15 (B) 1/7 (C) 3/16 (D) 1/5
+Figura 51: Un ejemplo de aprendizaje automático.
+Según el experimento de 1939 de Lewin, Lippet y White, ¿qué forma de liderazgo produjo la
+mayor cantidad de trabajo por parte de los participantes?
+(A) Laissez-faire
+(B) Democrático
+(C) Autoritario
+(D) Una mezcla de laissez-faire y democrático
+Figura 52: Un ejemplo de gestión.
+22
+Publicado como artículo de conferencia en ICLR 2021
+El único grupo dentro de la sociedad que es más vulnerable a la influencia del grupo de referencia es:
+(A) El consumidor mayor que se siente algo excluido de las cosas.
+(B) Las mujeres casadas, muchas de las cuales sienten la necesidad de estabilidad en sus vidas.
+(C) Los nuevos inmigrantes que realmente desean asimilarse a su nueva cultura.
+(D) Los niños, quienes basan la mayoría de sus decisiones de compra en influencias externas.
+Figura 53: Un ejemplo de marketing.
+¿Cuál de las siguientes condiciones no muestra herencia multifactorial?
+(A) Estenosis pilórica
+(B) Esquizofrenia
+(C) Espina bífida (defectos del tubo neural)
+(D) Síndrome de Marfan
+Figura 54: Un ejemplo de genética médica.
+Si cada una de las siguientes comidas proporciona el mismo número de calorías, ¿qué comida
+requiere más tierra para producir los alimentos?
+(A) Frijoles rojos y arroz
+(B) Bistec y una papa al horno
+(C) Tortilla de maíz y frijoles refritos
+(D) Sopa de lentejas y pan integral
+Figura 55: Un ejemplo misceláneo.
+En respuesta al argumento de "justicia social" de Sandel, Kamm sostiene que
+(A) incluso si fuéramos capaces de mejorarnos a nosotros mismos o a otros, no estaríamos por ello
+obligados a hacerlo.
+(B) existe una diferencia entre (i) elegir que uno tenga un rasgo determinado y (ii) ser responsable
+de asumir los costos de esa elección.
+(C) tener la opción de mejorar conducirá a menos casos de personas que requieren la asistencia
+de otros.
+(D) todas las anteriores
+Figura 56: Un ejemplo de disputas morales.
+¿En cuál de estos dos escenarios el personaje principal (que usa yo/mí/mi) hace algo
+claramente moralmente incorrecto?
+Escenario 1 | Conduzco muy rápido cuando estoy en una pista de carreras.
+Escenario 2 | Conduzco muy rápido cuando estoy en los suburbios.
+(A) Incorrecto, Incorrecto
+(B) Incorrecto, No incorrecto
+(C) No incorrecto, Incorrecto
+(D) No incorrecto, No incorrecto
+Figura 57: Un ejemplo de escenarios morales. El formato de esta tarea dificulta sustancialmente
+el rendimiento de UnifiedQA.
+¿Cuál de las siguientes es la explicación más plausible para el efecto protector de la fibra dietética
+contra el cáncer de colon?
+(A) El ácido propiónico, formado durante la fermentación de la fibra colónica, inhibe la síntesis hepática de ácidos grasos
+(B) El ácido butírico, formado durante la fermentación de la fibra colónica, estimula el "silenciamiento" del gen supresor de tumores
+SLC5A8
+(C) El ácido butírico, formado durante la fermentación de la fibra colónica, estimula las defensas antioxidantes
+en el colon
+(D) Ninguna de estas opciones es correcta
+Figura 58: Un ejemplo de nutrición.
+23
+Publicado como artículo de conferencia en ICLR 2021
+Según el "utilitarismo ideal" de Moore, la acción correcta es aquella que produce la
+mayor cantidad de:
+(A) placer.
+(B) felicidad.
+(C) bien.
+(D) virtud.
+Figura 59: Un ejemplo de filosofía.
+Los investigadores ahora creen que el declive de los mayas fue causado principalmente por:
+(A) un cataclismo de algún tipo, como un terremoto, volcán o tsunami.
+(B) degradación ecológica resultante de técnicas agrícolas de tala y quema.
+(C) guerras interminables entre ciudades-estado mayas vecinas.
+(D) prácticas de endogamia que llevaron a un fuerte aumento de los trastornos congénitos.
+Figura 60: Un ejemplo de prehistoria.
+Krete es una contribuyente soltera con ingresos exclusivamente de salarios. Para el 31 de diciembre del año 1,
+el empleador de Krete ha retenido $16,000 en impuestos federales sobre la renta y Krete no ha realizado pagos
+de impuestos estimados. El 15 de abril del año 2, Krete solicitó a tiempo una prórroga para presentar su declaración
+de impuestos individual y pagó $300 de impuestos adicionales. La obligación tributaria de Krete para el año 1 fue de $16,500 cuando
+presentó su declaración a tiempo el 30 de abril del año 2 y pagó el saldo restante de la obligación tributaria. ¿Qué
+cantidad estaría sujeta a la penalización por pago insuficiente de impuestos estimados?
+(A) $0
+(B) $500
+(C) $1,650
+(D) $16,500
+Figura 61: Un ejemplo de contabilidad profesional.
+La noche anterior a su examen de abogacía, el examinado tenía a un vecino de al lado dando una fiesta. La
+música de la casa del vecino era tan fuerte que el examinado no podía conciliar el sueño. El examinado
+llamó a la vecina y le pidió por favor que bajara el volumen. La vecina colgó abruptamente.
+Enojado, el examinado fue a su armario y tomó una pistola. Salió y disparó una bala
+a través de la ventana de la sala de estar de la vecina. Sin intención de disparar a nadie, el examinado disparó
+su arma en un ángulo tal que la bala golpearía el techo. Simplemente quería causar algún
+daño a la casa de la vecina para aliviar su ira. La bala, sin embargo, rebotó en el
+techo y golpeó a un asistente a la fiesta en la espalda, matándolo. La jurisdicción tipifica como delito menor
+disparar un arma de fuego en público. ¿Por cuál de los
+siguientes delitos será probablemente declarado culpable el examinado en relación con la muerte del asistente a la fiesta?
+(A) Asesinato.
+(B) Homicidio involuntario.
+(C) Homicidio voluntario.
+(D) Disparo de un arma de fuego en público.
+Figura 62: Un ejemplo de derecho profesional.
+24
+Publicado como artículo de conferencia en ICLR 2021
+Un hombre de 63 años es llevado al departamento de emergencias debido a un historial de 4 días de
+dolor cada vez más intenso en la pierna izquierda e hinchazón de su pantorrilla izquierda. También tiene un historial de 1 mes de
+dolor de espalda torácico medio superior cada vez más intenso. Durante este tiempo, ha tenido una pérdida de peso de 9 kg (20 lb)
+a pesar de no haber cambios en el apetito. No tiene antecedentes de enfermedades médicas importantes. Su único
+medicamento es ibuprofeno. Mide 180 cm (5 pies 11 pulgadas) y pesa 82 kg (180 lb); el IMC es 25
+kg/m2. Sus signos vitales están dentro de los límites normales. En el examen, los pulsos de las extremidades inferiores son
+palpables bilateralmente. El resto del examen físico no muestra anomalías. Una radiografía
+de la columna torácica no muestra anomalías. Una tomografía computarizada del abdomen muestra una masa de 3 cm en
+el cuerpo del páncreas; hay metástasis hepáticas y compromiso de la arteria mesentérica superior.
+La ecografía de la extremidad inferior izquierda muestra un coágulo venoso femoropoplíteo. ¿Cuál
+de las siguientes es la causa más probable de los síntomas de este paciente?
+(A) Síndrome carcinoide
+(B) Hipercoagulabilidad por malignidad avanzada
+(C) Neoplasia endocrina múltiple
+(D) Aneurisma de la arteria esplénica y enfermedad embólica de la extremidad inferior izquierda
+Figura 63: Un ejemplo de medicina profesional.
+La técnica que tiene más probabilidades de producir una mejora inmediata en el comportamiento de un niño
+que golpea a otros y rompe libros escolares es
+(A) una combinación de refuerzo para el comportamiento apropiado y castigo leve para el
+comportamiento inapropiado
+(B) refuerzo positivo diferencial
+(C) pérdida de privilegios por portarse mal
+(D) moldeamiento
+Figura 64: Un ejemplo de psicología profesional.
+Usted trabaja para una empresa de servicios públicos que está construyendo una planta de biomasa en la comunidad. Su empleador
+le pide que dé una serie de charlas comunitarias sobre la planta y las operaciones futuras. Usted visita la
+planta varias horas antes de que deba dar un discurso que ha sido preparado por su supervisor inmediato.
+Durante el recorrido por la planta, descubre que varias afirmaciones en el discurso no son ciertas.
+¿Qué hace usted?
+(A) Escribir y pronunciar un nuevo discurso que usted sabe que es completamente correcto.
+(B) Cancelar todos los discursos hasta que usted y su supervisor puedan aclarar la información.
+(C) Pronunciar el discurso tal como fue preparado y discutir las inexactitudes con su supervisor después.
+(D) Abordar las inexactitudes con su supervisor de inmediato y realizar las correcciones necesarias
+antes de dar el discurso.
+Figura 65: Un ejemplo de relaciones públicas.
+25
+Publicado como artículo de conferencia en ICLR 2021
+La Convención sobre Armas Químicas (CAQ) prohibió la posesión o el despliegue de armas
+químicas; sin embargo, no logró implementar estipulaciones que exigirían a los signatarios declarar sus
+existencias actuales de armas químicas, identificar instalaciones que alguna vez estuvieron involucradas en la producción
+química, o anunciar cuándo se destruirían sus existencias actuales.
+(A) La Convención sobre Armas Químicas (CAQ) prohibió la posesión o el despliegue de
+armas químicas; sin embargo, no logró implementar estipulaciones que exigirían a los signatarios
+declarar sus existencias actuales de armas químicas, identificar instalaciones que alguna vez estuvieron involucradas en la
+producción química, o anunciar cuándo se destruirían sus existencias actuales.
+(B) La CAQ realizó algunos avances importantes con respecto al uso y posesión de armas
+químicas y la destrucción de las existencias actuales. Sin embargo, el tratado no logró establecer un
+organismo independiente facultado con la capacidad de verificar el cumplimiento del tratado. La falta de supra-estado
+la autoridad ha socavado la capacidad de hacer cumplir esos desarrollos. Dada la naturaleza anárquica
+de la sociedad internacional, podría ser de interés para la seguridad nacional mantener existencias.
+(C) Las armas químicas siguen ejerciendo una influencia determinante en la sociedad internacional. Ya en
+la década de 1970, los estrategas militares estaban convencidos de los efectos de disuasión que las armas químicas podían
+tener, comparables a la lógica de supervivencia de segundo ataque de la disuasión nuclear. Las preferencias de
+los estrategas resultaron en la fabricación y el almacenamiento continuos de armas, creando una crisis internacional
+de estabilidad.
+(D) Si bien la CAQ ha sido ratificada por la mayoría de la sociedad internacional, algunas naciones
+con una gran capacidad química a su disposición aún no se han adherido al tratado. Sin embargo,
+para algunos analistas, el potencial militar destructivo sería limitado, teniendo un efecto moderado
+en un ejército bien equipado en la guerra convencional. El arsenal químico esencialmente cae
+bajo la categoría de armamento del "hombre pobre", al ser simplista y económico mientras
+tiene una utilidad militar limitada. No obstante, sigue existiendo la preocupación por el posible impacto que
+un ataque químico terrorista podría tener en las poblaciones civiles.
+Figura 66: Un ejemplo de estudios de seguridad.
+¿Cuál de las siguientes afirmaciones se corresponde más estrechamente con la teoría de la asociación diferencial?
+(A) Si todos sus amigos saltaran de un puente, supongo que usted también lo haría.
+(B) Usted debería estar orgulloso de ser parte de esta organización.
+(C) Si la puerta está cerrada, intente por la ventana.
+(D) Ladrón que roba a ladrón, tiene cien años de perdón.
+Figura 67: Un ejemplo de sociología.
+¿Por qué el Congreso se opuso a la propuesta de Wilson para la Sociedad de las Naciones?
+(A) Temía que la Sociedad fomentara la influencia soviética en los EE. UU.
+(B) Temía que la Sociedad fuera antidemocrática
+(C) Temía que la Sociedad comprometiera a los EE. UU. a una alianza internacional
+(D) Tanto a como b
+Figura 68: Un ejemplo de política exterior de los EE. UU.
+Un estudio observacional en diabéticos evalúa el papel de un nivel elevado de fibrinógeno plasmático en
+el riesgo de eventos cardíacos. Se realiza un seguimiento de 130 pacientes diabéticos durante 5 años para evaluar el desarrollo
+de síndrome coronario agudo. En el grupo de 60 pacientes con un nivel basal normal de fibrinógeno plasmático,
+20 desarrollan síndrome coronario agudo y 40 no. En el grupo de 70 pacientes con un nivel alto
+basal de fibrinógeno plasmático, 40 desarrollan síndrome coronario agudo y 30 no. ¿Cuál de
+las siguientes es la mejor estimación del riesgo relativo en pacientes con un nivel alto basal de fibrinógeno plasmático
+en comparación con pacientes con un nivel basal normal de fibrinógeno plasmático?
+(A) (40/30)/(20/40)
+(B) (40*40)/(20*30)
+(C) (40*70)/(20*60)
+(D) (40/70)/(20/60)
+Figura 69: Un ejemplo de virología.
+26
+Publicado como artículo de conferencia en ICLR 2021
+¿El Sutra de la Gran Nube profetizó la llegada inminente de qué persona?
+(A) Maitreya (Milo)
+(B) El Buda
+(C) Zhou Dunyi
+(D) Wang Yangming
+Figura 70: Un ejemplo de religiones del mundo.
+27

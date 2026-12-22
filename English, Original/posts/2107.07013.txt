@@ -1,0 +1,1146 @@
+Passive Attention in Artiﬁcial Neural Networks
+Predicts Human Visual Selectivity
+Thomas A. Langlois1,b,c,H. Charles Zhao1,b,Erin Grantd,Ishita Dasguptae,
+Thomas L. Grifﬁths2,a,b, and Nori Jacoby2,c
+1T.A.L. and H.C.Z. contributed equally to this work.
+2T.L.G. and N.J. contributed equally to this work.
+aDepartment of Psychology, UC Berkeley
+bDepartment of Computer Science, Princeton University
+cComputational Auditory Perception Research Group, Max Planck Institute for Empirical Aesthetics
+dDepartment of Electrical Engineering and Computer Sciences, UC Berkeley
+eDeepMind, New York
+Abstract
+Developments in machine learning interpretability techniques over the past decade
+have provided new tools to observe the image regions that are most informative
+for classiﬁcation and localization in artiﬁcial neural networks (ANNs). Are the
+same regions similarly informative to human observers? Using data from 79 new
+experiments and 7,810 participants, we show that passive attention techniques
+reveal a signiﬁcant overlap with human visual selectivity estimates derived from
+6 distinct behavioral tasks including visual discrimination, spatial localization,
+recognizability, free-viewing, cued-object search, and saliency search ﬁxations.
+We ﬁnd that input visualizations derived from relatively simple ANN architectures
+probed using guided backpropagation methods are the best predictors of a shared
+component in the joint variability of the human measures. We validate these
+correlational results with causal manipulations using recognition experiments. We
+show that images masked with ANN attention maps were easier for humans to
+classify than control masks in a speeded recognition experiment. Similarly, we ﬁnd
+that recognition performance in the same ANN models was likewise inﬂuenced by
+masking input images using human visual selectivity maps. This work contributes
+a new approach to evaluating the biological and psychological validity of leading
+ANNs as models of human vision: by examining their similarities and differences
+in terms of their visual selectivity to the information contained in images.
+1 Introduction
+The last decade has witnessed the rise of artiﬁcial neural networks (ANNs) that can match and
+even exceed human performance on a variety of perceptual and cognitive tasks, ranging from image
+recognition [ 1] to natural language processing and reinforcement learning [ 2]. Alongside the rapid
+development of these technologies, a signiﬁcant body of work aimed at improving the interpretability
+of these systems and comparing them to biological ones has also grown [ 3,4,5,6,7]. In computer
+vision, techniques for probing which visual regions ANNs “attend to” when classifying images
+have been developed to visualize the receptive ﬁelds of convolutional layers as well as regions
+of a visual input that most inﬂuence the class activations of the models [ 8,9,10,11,12]. In
+neuroscience, researchers began to quantify the functional ﬁdelity of leading ANNs as models of
+the human visual system using both neural and behavioral benchmarks [ 13]. Finally, cognitive
+scientists have developed techniques to compare the structure of ANN learned representations to
+35th Conference on Neural Information Processing Systems (NeurIPS 2021)arXiv:2107.07013v2  [cs.CV]  31 Oct 2021
+human psychological representations [ 14,15]. All these efforts have contributed to our understanding
+of the biological and psychological validity of leading ANNs as models of biological vision, beyond
+just assessing their performance on standard object categorization benchmarks.
+Many previous analyses of the correspondence between ANNs and human vision have focused on the
+representations used by the systems. However, a natural question is whether ANNs select information
+in the same way, and in particular whether they attend to the same visual regions as humans when
+extracting information for visual object recognition and localization. Prior work has developed
+ANNs trained explicitly to predict human visual gaze [ 16], and even incorporated simulated foveated
+systems into the model design [ 17]. In addition, work comparing human attention to computational
+attention [ 18,19,20,6,7] revealed that computational attention tends not to resemble human attention.
+However, this work also provides evidence that using human attention to supervise the training of
+network architectures devised to emulate the parallel pathways in the human visual system can
+improve performance, and yields more human-like visual features [ 6]. Still, relatively little work has
+attempted a more comprehensive examination of how a wide range of ANNs compare to multiple
+human behavioral measures using a larger variety of interpretability techniques that are now available
+to probe what visual information ANNs use.
+Methods for gaining insight into what is learned by ANNs started with “passive” attention gradient-
+based approaches designed to reveal which visual inputs inﬂuence the class activation score the most
+[21]. More advanced techniques using deconvolution and guided backpropagation methods followed
+[9,22] as well as techniques that introduced novel design alterations, such as global average pooling
+layers and class activation mapping ( CAM ) to localize class-speciﬁc visual regions in the input images
+[10]. Finally, more general approaches that could be applied to architectures without global average
+pooling [ 23] appeared, with some of the most recent contributions proposing class activation mapping
+techniques that do not rely on gradients at all [ 24]. Aside from this range of “passive” techniques,
+computer scientists have also developed CNN models that incorporate end-to-end trainable attention
+modules [ 25,26] both as a means for improving interpretability and boosting performance. The full
+range of techniques now available for visualizing the information that is most relevant to ANNs offer
+an unprecedented and unique opportunity to compare their results to biological analogues such as
+estimates of human attention, discrimination accuracy, and visual recognition over image regions.
+Since the early 19th century [ 27] vision scientists devoted to the study of biological vision have also
+developed a variety of experimental techniques for estimating the visual information used by the
+primate visual system when engaged in similar perceptual and cognitive tasks such as visual search,
+localization, and recognition. Among these are measures of visual change sensitivity (discrimination
+accuracy), visuospatial memory (spatial localization estimation), as well as explicit reports of visual
+recognizability. In this work, we obtained estimates from six different perceptual tasks, including
+explicit visual recognizability estimates using a recent behavioral task [ 28,29] (Fig. 1A and Fig. 2A),
+a two-alternative forced choice (2AFC) change sensitivity task (Fig. 1B and Fig. 2A), eye-tracking
+ﬁxations (Fig. 1C and Fig. 2A), and a spatial localization task (Fig. 1D and Fig. 2A).
+We then compared them to estimates of ANN visual selectivity using a variety of pretrained models
+and visualization techniques including guided backpropagation and techniques based on class activa-
+tion mapping. We used a range of model types, including early convolutional networks like AlexNet
+[1], as well as recent state-of the-art models, such as Visual Transformer (ViT) [ 30] and EfﬁcientNet
+[31] models.
+We ﬁnd that only a select class of ANN models and passive attention techniques capture the shared
+variance across all human visual selectivity measures. This work contributes to current efforts aimed
+at evaluating the biological and psychological validity of contemporary ANNs by investigating the
+similarity between artiﬁcial and biological vision systems at the level of the visual inputs rather than
+the learned representations or correspondence to patterns of neural activation in the visual cortex [ 13].
+We see our primary contributions as two-fold: (1) In a departure from prior work, we use a larger
+range of human behavioral measures, ANN models, and attention techniques in our comparisons.
+These reveal a signiﬁcant range in the degree to which different models combined with different
+attention techniques produce human-like results. In addition, they show that more human-like ANN
+attention captures a shared component of the joint variability between the different human measures,
+rather than any particular human measure. (2) We provide causal evidence that more human-like
+ANN attention directly inﬂuences both human classiﬁcation performance as well as predictions made
+by ANNs.
+2
+2 Human visual selectivity measures
+We computed 6 behavioral measures with 25 images, performing experiments in which a total of
+4,050 participants took part (see Table 1 in the Appendix). We ran experiments for 3 distinct human
+behavioral tasks for each image (see Fig. 1 and Fig. 2 for representative examples). A total of 1,575
+participants took part in the discrimination accuracy experiments (an average of 63 participants for
+each of the 25 images), and a total of 225 participants took part in each of the image patch ratings
+tasks (9 participants per image). Finally, the spatial memory serial reproduction chain experiments
+were completed by a total of 2,250 participants (an average of 90 participants for each of the images).
+Participants were recruited anonymously over Amazon Mechanical Turk (AMT), and provided
+informed consent. Participants were paid approximately $7 per hour. Details of the experimental
+procedures, design, and map estimation for each task can be found in Appendix Fig. S1.
+Figure 1: Human behavioral tasks, and ANN attention. A. Informativeness patch ratings task. B.
+Discrimination accuracy 2AFC task. C. Eye-tracking for free search, object search, and saliency
+search. D. Spatial memory serial reproduction task. E. ANN attention (passive attention example).
+Details of the experimental procedures and map estimation are included in Appendix Fig. 1.
+1.Visual recognizability. We adopted a recent behavioral task [ 28,29] designed to measure the
+informativeness and recognizability of local image regions by using explicit self-reports (see Fig. 1A).
+In the task, participants view small circular image patches sampled from full images and rate how
+“recognizable” or “informative” the content of the patch is on a six-point Likert scale ranging from a
+rating of “Very low recognizability” to “Very high recognizability”. The patches were sampled from
+a regular 12 x 12 grid over the image. Fig. 2A shows representative examples of the results following
+averaging over all the ratings in different spatial areas of the images, smoothing, and interpolation to
+produce continuous maps for each image. We ran 25 experiments with an average of 9 participants
+per image (see Appendix for details of the map generation procedure). A total of 225 participants
+took part in the patch ratings experiments. Participants were paid $2 to complete 144 experimental
+trials.
+2.Change sensitivity (Discrimination). We measured change sensitivity using a two-alternative
+forced choice (2AFC) discrimination task. In this task, participants viewed an image with a small
+red dot superimposed on it for 1000 milliseconds. Following a 1000 millisecond delay, the same
+image was presented again with the dot in either the same exact location or in a slightly displaced
+location (see Fig 1B). Participants were then asked to indicate if the dot was shifted or unchanged in
+the second presentation. Crucially, the locations of the initial dot locations were sampled densely
+from all possible locations on a regular grid that spanned the dimensions of the image, in order to
+measure changes in visual change sensitivity over the entire image (see Appendix for details). This
+task measures changes in visual acuity conditioned on different visual areas in an image, and has
+3
+been used as a proxy for measuring variable encoding precision of different image regions [ 32]. We
+ran 25 experiments (one for each image) with an average of 63 participants per experiment. The
+overall number of participants for the discrimination tasks equalled 1,575. Participants were paid
+$1.50 to complete 120 trials in the discrimination task.
+3.Visuospatial localization. We used a recent behavioral paradigm based on serial reproduction
+that can reveal intricate spatial memory priors that guide visual localization estimation in humans [ 32].
+In this paradigm the ﬁrst participant views a point superimposed on an image and then reproduces
+its location from memory. The next participant views the same image but with the point located in
+the position reconstructed by the previous participant. As in the “telephone game,” the process is
+repeated, forming a chain of participants. For each image, there were a total of 20 iterations in the
+chains, for 250 initial random seed dot positions. This experimental procedure is known to reveal
+the spatial landmarks in visual scenes that bias human allocentric visuospatial representations (see
+[32] and Fig. 1D). We ran 25 experiments (one for each image) with an average of 90 participants
+each. The overall number of participants was 2,250. Participants were paid a base rate of $1.00 for
+completing 105 trials in the spatial memory experiment but could earn up to $1.50 depending on
+accuracy in the task. Additional details are provided in the Appendix.
+4.Fixations. Finally, we used an existing dataset of human ﬁxations obtained via eye-tracking when
+human participants were engaged in a free-viewing task, a cued object search task, and a saliency
+search task [33] (Fig. 1C). We used the published data from the 75 experiments reported in [33].
+3 ANN models, passive and active attention
+We evaluated three standard deep convolutional neural network architectures (AlexNet [ 1], VGGNet
+[21], ResNet [ 34]), as well as two state-of-the-art architectures (Vision Transformer (ViT) [ 30] and
+EfﬁcientNet [ 31]). For each of these models, which do not have active attention modules, we obtained
+attention maps using a range of passive methods described below. We also evaluated two built-in
+end-to-end trainable attention modules, described below. All models were pretrained on ImageNet
+2012 [ 35], CIFAR-100 [ 36], or Places365-Standard [ 37]. Unlike the ImageNet and CIFAR-100
+datasets, which are comprised of images of objects, Places365-Standard is comprised of images of
+complex natural scenes. See Table 2 in the Appendix for a list of all models.
+3.1 Passive attention
+We used gradient-based techniques including guided backpropagation methods, as well as more
+recent techniques based on class activation mapping (see Fig. 1E for a schematic example of passive
+attention). The methods based on guided backpropagation effectively try to compute the sensitivity
+of the model’s output with respect to each pixel in the input image, using various techniques for
+increasing the signal in these maps and decreasing noise. These methods include guided backpropa-
+gation (GBP) [ 22], guided gradients times the image (GBPxIM) [ 38], and SmoothGrad with guided
+backpropagation (SGBP) [ 39]. The methods based on class activation mapping compute linear
+combinations of the activation maps in the ﬁnal convolutional layer of the model in order to determine
+the discriminative regions of the image used by the model. These methods include Grad-CAM [ 23],
+Score-CAM [ 24], and CAMERAS [ 40]. See the Appendix for details on these passive attention
+methods.
+3.2 Active attention
+We evaluated two different active attention modules. These active attention modules are trainable, and
+they learn to generate masks which are applied to the input image (or to intermediate convolutional
+layers). These masks are effectively explicit attention maps, so we do not have to use passive attention
+methods to try to discern the models’ attention. These attention modules can be incorporated into
+essentially any standard CNN architecture, so we chose a few for which we were able to obtain
+pretrained weights (see the Appendix for details).
+One attention module is described in the paper Learn to Pay Attention [ 25], which we will refer
+to as LTPA. LTPA inserts attention at three intermediate convolutional layers within a VGGNet
+architecture. The other active attention module is used in Attention Branch Networks (ABNs) [ 26].
+4
+ABN has a separate “attention branch” that runs in parallel with a “perception branch,” and is based
+on class activation mapping [10].
+4 Passive attention predicts shared variance across human measures
+Human experiments. Fig. 2A shows representative results from each of the human behavioral
+experiments. We found that the human maps were correlated with one another though the correlations
+varied from r= 0.14 to 0.86 (see Fig. 2B) due to variations in the visual regions that were the most
+implicated from one task to another. We obtained a single factor that captures the maximal amount
+of shared variance across all behavioral maps (“Human PC”; see Fig. 2C) by computing a linear
+combination of the results of the six experiments via Principal Component Analysis (see SI Appendix
+for details and formal description). The Human PC was correlated with each of the six behavioral
+measures ( r= .75, .74 , .42, .81, .81 and .73 for the informativeness maps, change sensitivity maps,
+spatial localization maps, and each of the ﬁxation maps, respectively).
+Figure 2: Human behavioral task maps and ANN maps. A. Representative examples of the human
+maps obtained for the (1) patch “informativeness” ratings task (2) The discrimination accuracy task
+(3) the serial reproduction spatial memory task (4) Free ﬁxations (5) saliency search ﬁxations and (6)
+cued object search ﬁxations. Examples of ANN maps for the same images are also shown. B. Cross
+correlations of all the maps, including the linear combination of all the maps that predicts the maximal
+shared variance (Human PC), are shown. While most methods are relatively highly intercorrelated,
+there are clear differences. Fixations were the most highly intercorrelated ( r= .72-.86), while spatial
+memory Kernel Density Estimates (KDEs) are only weakly correlated ( r= .14-.17) to the ﬁxations,
+in line with previous ﬁndings [ 32]. Factor loadings of each of the six measures to the Human PC
+were uniformly high ( r= .42-.81). C. Human PC map examples.
+ANN maps. We then compared the maps computed by the ANN attention methods (Fig. 3A; Raw
+ANN maps are included in Appendix Fig. S3). We found that ANN maps varied signiﬁcantly in
+terms of their level of “smoothness” depending on the attention method. Because of this, and in order
+to compare the human and ANN maps in a way that is agnostic to the raw smoothness of the ANN
+maps, we introduced a smoothing parameter when comparing the two. We optimized the smoothing
+parameter for each of the ANN maps based on the correlation of the result to each of the human
+behavioral maps including the Human PC. We did this by applying the same smoothing to each of
+the individual 25 image ANN maps, and then computing the average Pearson correlation of those
+maps to the corresponding human maps for each of the 25 images. We repeated this process for each
+ANN attention method, and for each human task.
+The relation between ANN and human maps. Next, we explored the relation between each of the
+human measures (including the Human PC) and the ANN attention maps. Fig. 3A shows the optimal
+correlations between human and ANN maps for each human map type including the Human PC. The
+peak correlations between the Human PC maps and the most highly correlated ANN maps exceed the
+5
+Figure 3: Human behavioral maps and ANN attention. A. Cross-correlations between each of the
+human maps (including the shared Human PC) and the ANN maps. Results are sorted according
+to the average peak correlations across the six human measures and PC maps. Blocks highlighted
+in red correspond to ANN maps obtained using SGBP, GBP, or GBPxIM methods. Blocks high-
+lighted in green correspond to maps obtained from LTPA and ABN active attention models. Blocks
+with blue highlights correspond to maps obtained using CAM-based methods. Results show that
+maps obtained using GBP-based attention methods are better aligned with human behavioral maps
+than both CAM-based results and active attention results ( p< 0.001, and p< 0.001). The nam-
+ing convention for passive attention maps is <architecture>-<passive attention method>-<I/C/P for
+ImageNet/CIFAR-100/Places365>. The naming convention for active attention maps is <attention
+module>-<architecture>-active-<I/C for ImageNet/CIFAR-100>. B. Correlations between all ANN
+maps and Human PC (x-axis) and the correlation between all ANN maps and the Human Informa-
+tiveness ratings. Error bars were estimated from 100 bootstrapped samples of the human data. The
+red boxes indicate the ANN maps used for the human speeded recognition task. The blue shaded area
+represents the scenario where the Human PC correlations to ANN maps (optimized to Human PC
+maps) are higher than the corresponding correlations between human informativeness maps and ANN
+maps (optimized to human informativeness maps). C. Representative examples of the ANN maps
+that were highly predictive of the Human PC maps ( r= 0.71, p< 0.001), and not highly predictive of
+the Human PC maps ( r= 0) are shown. Also shown are the Human PC maps for the same images.
+peak correlations of the same ANN maps to each of the six behavioral maps (Fig. 3B; PC average r=
+0.71, compared with r= 0.36-0.65 for each of the human maps). This suggests that the peak ANN
+maps predict the shared component of the variance between all the human measures rather than the
+variance of any particular human map type (such as human ﬁxations or discrimination accuracy for
+instance). This is signiﬁcant because it indicates that some intrinsic aspects of visual information
+contained in the images captured by the peak ANN models are predictive of human visual selectivity
+regardless of the behavioral task, and in spite of the systematic differences between them [ 32]. Fig.
+3B illustrates this fact for the human patch ratings task results. For most ANN maps, the correlation
+values under the diagonal in the plot indicate that the peak correlations of the ANN models to the
+Human PC were signiﬁcantly higher than the peak correlations of the same ANN models to the
+Human patch ratings results. Fig. S4 illustrates the same ﬁnding for all individual human behavioral
+measures. In addition, Fig. 3B shows the top correlations for all ANN maps reaching a peak of r=
+0.71 for the SGBP method applied to the AlexNet network pretrained on ImageNet (alexnet-SGBP-I).
+In a separate analysis, we repeated the smoothing parameter ﬁtting using split-half cross-validation,
+and found that performance of smoothed hold-out test set maps using smoothing parameters ﬁt to
+random training set maps produced nearly identical ranges in peak correlations to the human PC
+(between r= 0.73 and r= -0.01 for the training set, and between r= 0.72 and r= -0.04 for the testing
+set), as well as a nearly identical rank order in peak correlations to the human PC. Details of this
+analysis are included in the SI Appendix (see Fig. S8).
+A natural question concerns whether the peak correlations achieved by the leading ANN maps are
+due to the model architecture, attention method, or training set. Fig. 3A shows correlations of the
+6
+ANN maps to the human measures by attention type. We used the average correlations across the 6
+measures and images as a dependent variable and found that the attention method category explains
+35.9% of the variance, while architecture and training set categories explain 25.3% and 1.5% of the
+variance, respectively (see Fig. 3A for the average performance across all map types, and for each
+of the human map types). This result suggests that attention type plays the most signiﬁcant role in
+our ﬁndings. Surprisingly, SGBP applied to one of the simplest architectures (the AlexNet network
+pretrained on ImageNet) showed the highest peak correlation to the Human PC ( r= 0.71), and was
+signiﬁcantly more predictive of the Human PC and human patch ratings than most of the other ANN
+maps ( p< 0.001 with Bonferroni corrections applied).
+Passive attention models were consistently predictive of the human maps across behavioral tasks (See
+Appendix Fig. S2, S3 and S4). However, there was signiﬁcant variation in the performance of these
+methods. For the human PC results, Guided-backpropagation based attention results (GBP, SGBP and
+GBPxIM; averaged r= 0.51) consistently outperformed active attention results (averaged r= 0.38, p
+= 0.001), and these in turn outperformed Class Activation Mapping (CAM) based attention results
+(Grad-CAM, Score-CAM and CAMERAS, averaged r= 0.27, p= 0.001). In addition, we found that
+the resnet models (averaged r= 0.54) produced more human-like maps than the remaining models
+(averaged rranged between 0.25 - 0.42, p< 0.001 in all cases; with the Bonferroni correction applied).
+Finally, comparing results from the model types for which we could extract both active and passive
+attention maps reveals that guided-backpropagation based attention produces more human-like results
+than active attention architectures (See SI Appendix for details).
+5 Validation experiment: ANN visual selectivity boosts human recognition
+We showed that the shared component of the variability across human behavioral measures is
+best predicted by attention maps computed using a particular class of passive attention methods,
+suggesting that recognition performance in both humans and machines is derived from the same
+visual information in images. However, this ﬁnding is based on indirect correlational evidence. In
+order to provide direct evidence for this claim, we tested whether human recognition performance
+is improved in real-time using the leading ANN maps via a speeded recognition experiment. We
+reasoned that recognition performance in humans will be better for images masked using their own
+attention maps (“correct masking”) obtained from the best ANN maps (as deﬁned by their peak
+correlation to the Human PC) compared with images masked using maps obtained for different
+images (“incorrect masking,” see Fig. 4A for the masking procedure, and Fig. 4B for the speeded
+recognition task design). Furthermore, we predicted that the difference in recognition performance
+on this task between these two conditions (correct masking vs. incorrect masking) would be greater
+if the masks are generated using the leading ANN maps than if they are generated using ANN maps
+that are very dissimilar to the Human PC maps.
+To test these hypotheses, we ran three additional behavioral experiments with a total of 3,600
+participants recruited from AMT. Each participant viewed brieﬂy ﬂashed masked images (for 200
+milliseconds), and had to select the best descriptors from a set of word pairs obtained from a separate
+labelling experiment in which a total of 160 participants took part (see Appendix). Masked images
+were generated by an element-wise product of a grayscale image with the map produced by the ANN
+model, see Fig. 4A. Correct masking consisted in masking an image with the map produced by
+the ANN for that image. Incorrect masking consisted in masking an image with the attention map
+produced by the ANN for different images. Representative examples of the masks along with the
+original color images are shown in Fig. 4C.
+Based on the rankings of the ANN maps in terms of their peak correlations to the Human PC, we
+predicted that human recognition accuracy should be signiﬁcantly more sensitive to the visual regions
+revealed by SGBP applied to the AlexNet model than those revealed by the peak maps produced
+by the same model using the scorecam or Grad-CAM attention methods. Paired t-tests revealed
+a signiﬁcantly larger difference ( p< 0.001) between the d0scores across map types in the correct
+masking condition (blue bars in Fig. 4D) relative to the differences in the d0scores across map types
+in the incorrect masking condition (red bars in Fig. 4D; see Appendix for deﬁnition of d0scores).
+This interaction conﬁrms the prediction that human recognition accuracy is in fact signiﬁcantly more
+sensitive to the visual regions revealed by one of the models and attention methods with the highest
+peak correlations to the Human PC, but less sensitive to those revealed by passive attention techniques
+applied to a model that yielded signiﬁcantly lower peak correlations to the Human PC, even though
+7
+Figure 4: Human recognition results. A. Masking procedure. We masked images by an elementwise
+product of the grayscale image with the ANN map. B. Experimental design. Participants viewed
+a masked image for 200 milliseconds. They then selected the word descriptors that best described
+the image. C. Example original images, and corresponding masked versions obtained from the
+ImageNet-pretrained alexnet-SGBP maps (high peak correlation to Human PC), and from the same
+model also pretrained on ImageNet using Grad-CAM attention (low peak correlation to Human PC).
+D. Overalld0results for the experiments using SGBP, Score-CAM, and Grad-CAM maps. Results
+reveal signiﬁcantly higher d0for correctly masked images (blue bar) relative to incorrectly masked
+images (red bar) for all 3 ANN map types ( p< 0.001, p< 0.001, p< 0.05 for SGBP, Score-CAM, and
+Grad-CAM maps, respectively). In the correct masking condition (blue bars), there was a signiﬁcant
+difference between d0results for the SGBP maps relative to the d0results for the Score-CAM and
+Grad-CAM maps ( p< 0.001). Error bars were computed from 1000 bootstrapped samples of the
+human responses.
+correct masking did produce a boost in recognition accuracy over incorrect masking for all three
+map types ( p< 0.001, Fig 4D). d0scores broken down by individual images can be found in the SI
+Appendix, including the same results shown in terms of simple accuracy (% correct) rather than d0
+(See SI Fig. S6).
+6 Validation experiment: human visual selectivity boosts ANN recognition
+The results of the human speeded recognition experiments suggested that we evaluate the same
+prediction in the opposite direction by asking whether ANN classiﬁcation performance is similarly
+sensitive to the visual regions revealed by the human behavioral maps. To do this, we masked images
+using the six different human behavioral maps including the Human PC maps (Fig. 3). As with
+the human recognition experiments, we evaluated if ANNs show better performance in classifying
+correctly masked images rather than incorrectly masked images ( i.e.,images paired with the mask
+from a different image). Furthermore, we tested whether ANNs show improvements when the correct
+masks were obtained from the behavioral measures that had the highest peak correlations to the ANN
+maps (Fig. 3). See Fig. 5A for an illustration of the whole procedure.
+Measuring recognition. In this experiment, we evaluated how masking affects ANN recognition
+directly. We therefore used the ANN’s classiﬁcation of the original, unmasked image as a baseline,
+and then compared it to classiﬁcation on the corresponding (correctly or incorrectly) masked image.
+8
+Similar classiﬁcations in both cases would indicate good performance. We deﬁned similarity across
+classiﬁcations as follows. For a given ANN, we took the top-1 category ( i.e.,the category predicted
+with highest conﬁdence) for the unmasked image, and computed its rank in the predictions on the
+masked image ( r). We then divided this rank by the total number of categories ( N) to normalize for
+differences in the number of categories across ImageNet, CIFAR-100, and Places365 trained models.
+This new quantity, ( r=N), inversely tracks recognition quality—it is lower when recognition is good,
+and higher when recognition is poor. To convert it into a measure that gives higher values for better
+recognition and lower values for poorer recognition (as with the human d0accuracy metric), we use
+N=(r+N)as our ﬁnal measure. We refer to this measure as the inverse-rank and computed it for all
+(correctly and incorrectly) masked images.
+Results. We computed the inverse-rank across all models, for all types of human maps (Section
+2) as well as for both kinds of masking (correct, incorrect). We found that the correctly masked
+images are universally more recognizable (have higher mean inverse-rank) than incorrectly masked
+images, across each of the different human maps (Fig. 5B, p<0:001). This ﬁnding validates our
+core prediction that ANNs should be sensitive to visual regions revealed by the human measures.
+Masked images were also more or less easy to recognize based on the human map type, and we found
+a signiﬁcant main effect of behavioral map type on the overall mean inverse-rank (F(6,176) = 49.65,
+p< 0.001) in the predicted direction: human maps that had higher peak correlations to the ANN maps
+also produced higher overall inverse-rank scores. We also found a signiﬁcant interaction between
+masking condition (correct vs. incorrect) and map type, indicating that different human behavioral
+maps have a direct impact on recognizability (the difference in inverse-rank between the correct and
+incorrect masking conditions (F(6,176) = 6.54, p< 0.001). This ﬁnding is key, because it conﬁrms a
+change in recognition performance that is predicted from the differences in overall peak correlations
+of the ANN maps to the different human maps. Like the interaction we observed with the human
+recognition experiment, it shows that behavioral measures that had higher peak correlations to the
+ANN maps (such as the patch rating maps) also gave higher inverse-rank score differences across
+masking conditions, while others, like the ﬁxation maps, gave smaller inverse-rank score differences
+across masking conditions. More details of the analysis and results can be found in Appendix Fig.
+S6.
+Figure 5: ANN recognition results. A. Measuring recognition. As outlined in the text, we directly
+evaluate how masks derived from human maps affect ANN recognition by examining how the rank
+of the top image category prediction when classifying an unmasked image changes when that same
+image is masked with either the correct or incorrect mask. B. Mean Inverse-rank across different
+human maps grouped by correct vs incorrect masking, averaged across all ANN models and images.
+All human maps give a higher inverse-rank for correct vs incorrect masking, validating the main
+hypothesis that ANNs are sensitive to visual regions highlighted by human maps. We also ﬁnd an
+interaction in the predicted direction: the effect of correct masking tended to be greater when maps
+were from the behavioral results that were the most highly correlated to the ANN maps overall.
+9
+7 Discussion
+Using a range of human behavioral measures, ANN models and attention techniques (Fig. 2, Fig. 3),
+we attempted a comprehensive examination of the similarities and differences between humans and
+machines with respect to their visual selectivity to image information. In a departure from prior work,
+we found that ANN maps are optimally predictive of a latent human visual selectivity feature that
+captures the joint variability between our human behavioral measures (Human PC; see Fig. 3).
+Surprisingly, simple architectures and passive guided backpropagation based attention techniques
+showed the highest peak correlations to the human data, and performed signiﬁcantly better than
+the maps produced by active attention or class activation mapping based techniques. These results
+suggest that the same visual regions are informative to humans and machines. In addition, comparing
+models for which we could extract both active and passive attention maps revealed that active
+attention architectures consistently produce less human-like results (SI appendix section D.2). This is
+noteworthy because active attention models have often been conceived with the goal of emulating
+human attention mechanisms.
+In another departure from prior work comparing human attention to ANN attention, we validated
+our correlational ﬁndings by running two causal experiments. In the ﬁrst, we took the ANN maps
+and used them to mask images presented to human participants. We found that humans were better
+at classifying images that were masked with the correct ANN map compared with incorrect maps,
+and that the difference in performance between these two conditions was greater when the ANN
+maps used were more highly correlated to the Human PC maps (Fig. 4). In the second experiment,
+we used human maps to mask images and measured the effect on recognition performance for the
+ANN models. Again, we found that incorrect masking was more destructive to ANN recognition
+performance than correct masking (Fig. 1). We also found that the change in performance between
+the two conditions tended to be greater when the masking was done using human maps that were the
+most highly correlated to the ANN maps.
+Our results suggest that the regions that are discovered by attention techniques in both humans and
+ANNs are indeed mutually important for recognition. Moreover, these results show that we can use
+off-the-shelf ML methods (i.e., ANN and interpretability methods) to produce saliency maps that can
+predict human visual selectivity just as well as custom models (i.e. non-deep-learning visual-attention
+models) designed speciﬁcally for that purpose. We include predictions made by two such models:
+Graph-based Visual Saliency (GBVS) and Boolean Map based Saliency (BMS) [ 41,42] in the SI
+Appendix (see Fig. S3 and S4).
+One of the main ﬁndings of this paper is the fact that more human-like ANN maps tend to be more
+predictive of the shared component of the joint variability between human measures rather than any
+single human measure. Although this ﬁnding may be due in part to a reduction in measurement noise
+from summing the individual behavioral maps, the fact that we observed systematic variations in the
+visual regions that are implicated depending on the behavioral task (Fig. 3B), as well as relatively
+high internal reliability for each of the estimates (split-half correlations between = 0.63 - 0.92, see
+SI Appendix), suggests otherwise.
+The main limitation of this work is the inclusion of a relatively small number of images. This is due
+to the large number of participants needed in order to create detailed estimates for all the behavioral
+maps for each of the images (requiring over a hundred participants for every image). In addition,
+further work will be required to fully explain the factors that contribute to greater similarity between
+artiﬁcial attention and human visual selectivity, and ways in which we can devise systems that are
+better models of biological vision. In addition, while making artiﬁcial networks more human-like
+has practical advantages for improving their interpretability, pitfalls include introducing undesirable
+biases [43, 44, 45]).
+Overall, our results pave the way for developing new psychologically relevant benchmarks for evalu-
+ating leading ANN models, beyond comparing them to the neural basis of biological vision, or the
+distributions of their learned representations to the structure of human psychological representations.
+These results showcase new ways of combining the perspectives of machine learning and cognitive
+science towards developing more human-like intelligent systems.
+10
+Acknowledgements
+This work was funded by Princeton University (Grant number 1718550 from the National Science
+Foundation) as well as the Max Planck Society.
+Appendix to "Passive attention in artiﬁcial neural networks
+predicts human visual selectivity"
+A ANN models, passive attention, and active attention
+In the paper we used the following naming convention. The naming convention for passive attention
+maps is <architecture>-<passive attention method>-<I/C/P for ImageNet/CIFAR-100/Places365>.
+The naming convention for active attention maps is <attention module>-<architecture>-active-<I/C
+for ImageNet/CIFAR-100>.
+Table 1: Human experiments
+ExperimentMap
+short nameApprox.
+participants
+per image
+/experimentTotal
+participants (all images
+/experiments)New
+experiment
+Patch ratings PATCH 9 225 Yes
+Discrimination accuracy D-PRIME 63 1,575 Yes
+Spatial memory SPATIAL 90 2,250 Yes
+Free-viewing ﬁxations FREE (22) (22) No [33]1
+Saliency search ﬁxations SALIENCY (20) (20) No [33]1
+Object search ﬁxations OBJECT (19) (38) No [33]1
+Recognition validation N/A 1,200 3,600 Yes
+Labelling N/A 5 1602Yes
+Table 2: Evaluated deep learning models
+Model # params Model ref. Impl. ref.
+CIFAR AlexNet 2.50M [1] [46] (MIT)
+CIFAR VGG-19 (w/ BatchNorm) 20.09M [47] [46] (MIT)
+CIFAR ResNet-110 1.73M [34] [46] (MIT)
+ImageNet AlexNet 61.10M [1] [48] (BSD-3)
+ImageNet VGG-16 (w/ BatchNorm) 138.37M [47] [48] (BSD-3)
+ImageNet ResNet-101 44.55M [34] [48] (BSD-3)
+ImageNet EfﬁcientNet-B0 5.29M [31] [49] (Apache 2.0)
+ImageNet ViT-S/16 22.05M [30, 50] [49] (Apache 2.0)
+Places AlexNet 58.50M [1] [37] (CC BY)
+Places ResNet-50 24.26M [34] [37] (CC BY)
+CIFAR LTPA VGG 19.99M [25, 47] [51] (GPLv3)
+CIFAR ABN ResNet-110 3.06M [26, 34] [52] (MIT)
+CIFAR ABN DenseNet-BC ( L= 100 ,k= 12 ) 1.12M [26, 53] [52] (MIT)
+ImageNet ABN ResNet-101 62.58M [26, 34] [52] (MIT)
+1.ANN models. We evaluated several different CNN models, some with active attention modules
+and some without. Some of these models were trained on CIFAR-100 [ 36], meaning that they take in
+32x32 images as input and classify into 100 possible classes; some were trained on ImageNet 2012
+1Parentheses indicate publicly available data, see [ 33] for details. Images and eye ﬁxation data were obtained
+from https://data.mendeley.com/datasets/8rj98pp6km/1 .
+2For technical reasons, we only retained the data for 125 participants out of the full 160 that were recruited
+for the labelling experiment.
+11
+[35], meaning that they take in 224x224 images as input and classify into 1000 possible classes; and
+some were trained on Places365-Standard [ 37], meaning that they take in 224x224 images as input
+and classify into 365 possible classes. The particular models we evaluated are listed in Table 2. The
+models in the top part of the table were evaluated with passive attention methods, and the models in
+the bottom part of the table have active attention modules.
+2.Passive attention methods. Passive attention methods have been developed to provide insights
+into which parts of an input image a model is attending to. In addition to early gradient-based
+techniques [ 21,22], we used class activation mapping techniques [ 23,24]. We adapted open-source
+PyTorch implementations of these methods [ 54]3(released under the MIT License). For each method,
+we computed attention maps with respect to the top class prediction made by the model. For Grad-
+CAM, Score-CAM, and CAMERAS, activation maps were derived from the last convolutional layer.
+We describe each of the methods below:
+(a)Guided backpropagation (GBP) [ 22] – This computes an imputed version of the gradient. It is
+the same as standard backpropagation except it prevents the backward ﬂow of negative gradients
+by zeroing them out. By doing so, it uses higher layers to “guide” backpropagation to lower
+layers.
+(b)Guided gradientimage (GBPxIM) [ 38] – This is the same as the output of guided backpropa-
+gation except it is multiplied by the (normalized) input image. Roughly, this gives a ﬁrst-order
+approximation of the effect of setting any given input pixel to 0.
+(c)SmoothGrad with guided backpropagation (SGBP) [ 39] – This method attempts to address the
+noisiness in raw gradient visualizations. The authors posit that this noisiness is because the
+gradient may ﬂuctuate sharply at small scales, which seems plausible especially given that,
+due to ReLU activation functions, the output generally is not even continuously differentiable.
+To address this, SmoothGrad adds Gaussian noise to the original input and performs guided
+backpropagation, repeats this to generate a sample of sensitivity maps, and then averages these
+together to produce the ﬁnal sensitivity map. We used a sample size of 30, and we set such
+that the noise level is 10%.
+The next three methods are based on class activation maps (CAMs) [ 10]. The original CAM method
+relies on a global average pooling (GAP) layer between the ﬁnal convolutional layer and the fully-
+connected layer in an image classiﬁcation CNN. A GAP layer simply computes the average value
+over each activation map in the ﬁnal convolutional layer, and uses these averages as inputs into the
+fully-connected layer. The CAM is then deﬁned as the linear combination of these ﬁnal activation
+maps, weighted by the target class’s weights in the fully-connected layer. This CAM indicates the
+discriminative regions of the image used by the CNN to identify that class. Since not all CNN
+architectures have a GAP layer, several closely related techniques have been developed that do not
+rely on a GAP layer. We describe the three methods we used below:
+(d)Grad-CAM [ 23] – This stands for gradient-weighted class activation mapping. This is the same
+as standard CAM except that instead of relying on a GAP layer, Grad-CAM uses gradients to
+weigh each activation map.
+(e)Score-CAM [ 24] – There are several issues with gradient-based approaches like Grad-CAM,
+such as gradients being noisy and tending to vanish. Therefore, Score-CAM avoids gradients
+altogether. Score-CAM is the same as standard CAM except that instead of relying on a GAP
+layer, Score-CAM uses forward-passing scores to weigh each activation map. An activation
+map’s forward-passing score for a given class is deﬁned as the model’s score for that class when
+the input image is masked by the activation map.
+(f)CAMERAS [ 40] – CAM methods generally rely on the low-resolution activation maps of
+the ﬁnal convolutional layer, resulting in saliency maps that may be imprecise. CAMERAS
+addresses this by up-/down-sampling the input image to multiple resolutions (we used resolutions
+of 100x100, 224x224, and 1000x1000) and running each of these through the ANN. The resulting
+gradients and activations are averaged and then used to produce the ﬁnal, fused class activation
+map.
+3Note that we made some modiﬁcations to this code, and these modiﬁcations are present in our supplementary
+materials. In particular, we ﬁxed the SmoothGrad implementation so that is computed correctly, and we
+generalized the guided backpropagation implementation (and therefore all the other methods that rely on guided
+backpropagation) so that it works for architectures other than AlexNet and VGGNet. Our code is available at
+https://github.com/czhao39/neurips-attention .
+12
+We used each of the above passive attention methods to acquire attention maps from each of the
+models in the top part of Table 2.
+3.Active attention methods. Relatively recently in the area of computer vision, some models have
+been developed which have active attention modules built into their architectures, so that these models
+explicitly attend to certain locations in the input. We evaluated two different active attention modules,
+which we describe below:
+(a)Learn to Pay Attention (LTPA) [ 25] – We refer to this architecture by the title of its paper, LTPA.
+In particular, we used the (VGG-att3)-concat-pc model deﬁned in the paper, and apply attention
+before the max-pooling layers. The model is based off of a VGGNet architecture, with three
+attention estimators at intermediate layers within the CNN. Of the three attention estimators, we
+used the attention maps produced by the middle estimator in our analyses.
+(b)Attention Branch Network (ABN) [ 26] – ABN also uses an end-to-end trainable attention
+module. ABN consists of three modules: feature extractor, attention branch, and perception
+branch. The feature extractor and perception branch are constructed by splitting a baseline CNN
+into two parts. The attention branch is placed after the feature extractor and is based on class
+activation mapping. We used the resulting CAM as the attention map in our analyses.
+We evaluated the LTPA and ABN models listed in the bottom part of Table 2.
+B Non-ANN models of human attention
+The focus of this work is to evaluate visual selectivity of ANNs in relation to human visual selectivity.
+In particular, we do notclaim that ANN saliency represents the state-of-the-art in modeling humans.
+Nevertheless, it is still instructive to compare ANN saliency to non-ANN models of human attention
+(i.e., models designed speciﬁcally to predict human attention). We examined two state-of-the-art
+non-ANN models of human attention:
+1.Graph-Based Visual Saliency (GBVS) [ 41] – GBVS ﬁrst computes standard biologically-
+inspired feature maps (Gabor ﬁlters, contrast maps, and luminance maps), then uses a
+graph-based approach to compute activation maps on these feature maps which are meant to
+highlight locally “unusual" regions, then uses a graph-based approach to normalize these
+activation maps in a way that concentrates the mass on these maps, and ﬁnally sums these
+together. This approach is naturally parallelizable, suggesting biological plausibility.
+2.Boolean Map based Saliency (BMS) [ 42] – As opposed to most models which focus on
+properties of local image patches (e.g., contrast and rarity), BMS tries to model a global
+perceptual phenomenon found to be relevant to human visual attention—ﬁgure-ground
+segregation. In particular, BMS computes a saliency map by detecting surrounded regions
+in an image.
+C Human visual selectivity estimation
+C.1 Experimental design and procedure
+“Informativeness” patch ratings task. We used the procedure described by [ 28,29] to generate
+dense “meaning” maps for all 25 images (taken from the database of images used by [ 33] for which
+detailed eye-movement ﬁxation patterns were available). For the patches, we extracted circular
+image regions from a 12 by 12 regular grid over the entire image. The patches were extracted from
+high-resolution versions of the images that were full-color 2430 by 2430 pixel images. The diameter
+of the patches was 442 pixels (see SI Appendix Fig. 1A). During the experiment, we presented
+each of the patches along with a small thumbnail of the full image that included a green circular
+marker over the image to indicate where the patch was extracted from, for context. Participants
+rated the “informativeness or recognizability” of the image content revealed by each of the patches
+using a Likert scale (1 = “Very low recognizability”, 2 = “Low recognizability”, 3 = “Somewhat low
+recognizability”, 4 = “Somewhat high recognizability”, 5 = “High recognizability”, 6 = “Very high
+recognizability”), see SI Appendix Fig. 1A). In the experiment, the terms “informativeness” and
+“recognizability” were used interchangeably. Participants rated all 144 patches for a given image per
+experiment, and we obtained judgments from 9 unique participants for each image patch over AMT.
+Participants were paid $ 2for their participation. The exact instructions at the start of the experiment
+13
+were as follows: “In the task, you will see a circular image patch along with a thumbnail of the full
+image from which the patch was taken to provide context. A circle over the full thumbnail image
+will indicate the location of the patch. your job is simply to rate the content revealed inside each
+circular image patch (NOT the full image) in terms of how RECOGNIZABLE or INFORMATIVE it
+is using a 6-point Likert scale (‘very low’, ‘low’, ‘somewhat low’, ‘somewhat high’, ‘high’, ‘very
+high’). There is no right or wrong answer.” SI Appendix Fig. 1D shows the ﬁnal map results for this
+task, for all 25 images.
+Change sensitivity discrimination task. We used the same design and procedure described in [ 32].
+We started by producing a regular grid of possible point locations that spanned the full area of each
+of the images (see SI Appendix Fig. 1B). The grid points were 7 pixels apart. During the task,
+participants saw an image presented for 1000 ms with a red point displayed over it (SI Appendix
+Fig. 1B). Following a 1000 ms blank delay, the image reappeared with the point either in the same
+exact location relative to the image or in a shifted position. In the “shifted” condition, the point was
+shifted by 6 pixels somewhere along a circular radius around the original point location, sampled at
+random. The second display remained for 1000 ms on the screen and was followed by a 2AFC (“red
+dot same”, or “red dot shifted”). Participants could take as long as they liked to choose a response,
+although they had to complete the experiment within one hour before the experiment expired on
+AMT. We obtained responses from a total of 9 participants for each grid point, and for each condition
+(“same” or “shifted”). The full instructions at the start of the experiment were as follows: “In this
+experiment, you will see two images presented one after the other. These images will have a red dot
+placed over them. Your task is to determine if the red dot is in the same spot relative to the image for
+both images in the pair, or if the red dot appears displaced the second time it is presented. NOTE: The
+displays will be shown in random positions on the screen, even in cases when the red dot is placed in
+the EXACT SAME spot over the image! So part of the challenge is to ignore the random shifting
+of the overall display, and focus on the RELATIVE positions of the dots in relation to the images,
+ignoring the random overall displacements.” For the discrimination experiment, compensation was
+$1.5, and included 120 trials. Participants could take part in as many discrimination experiments as
+they wished.
+Spatial memory task. We used the same design and procedure introduced by [ 32] to estimate spatial
+memory priors. Participants were presented with an image with a red point initialized somewhere
+over the image for 1000 ms. The location of the point was sampled from a uniform distribution.
+Participants were instructed to reproduce the exact location of the point relative to the image from
+memory as accurately as possible. Exact instructions were: “In this task, a background image display
+with a red dot over it will be shown for some time, and will be followed by a blank screen. The
+background image will reappear but without the red dot inside. Your task will be to place the dot
+in the exact position where you previously saw it (relative to the background)!”. Overall positions
+of the displays, including the point and image, were shifted by a random horizontal and vertical
+offset between 0 and 80 pixels on the screen canvas (in order to avoid a strategy of marking the
+absolute positions of the points on the screen). The response of the participant was sent to another
+participant on AMT who performed the same task, with their response becoming the stimulus for the
+next participant (and so on). A total of twenty iterations (generations) of the process were completed
+for each chain (There was a total of 250 chains for each image, beginning as random point location
+initializations over the image). We ended each experiment after approximately 12 hours. Typical
+participation included 105 trials, and the average time needed to complete the task was about 12-14
+minutes. A typical experiment included about 90 participants. Compensation for taking part in the
+task was dependent on performance (between $1.4 and $1.5). Participants could take part only once
+per experiment, but could take part in more than one experiment (for more than one image). We only
+retained the chains that reached the full twenty iterations. Participants completed 10 practice trials
+prior to moving on to the 95 experimental trials.
+C.2 Cross-participant reliability in the behavioral measures
+We evaluated the internal reliability of our behavioral estimates using split-half reliability. We
+computed 100 random splits of the data for each human behavioral task and measured the average
+split-half correlations for the 100 split-half pairs with the Spearman-Brown correction. The results
+were:=.85 for the patch ratings estimates, =.88 for free ﬁxations, =.92 for cued object search
+ﬁxations,=.87 for saliency search ﬁxations, =.63 for the spatial memory KDEs, and =.75 for
+thed0discrimination accuracy maps.
+14
+C.3 Map estimation
+“Informativeness” patch map estimation. To compute full maps from the patch ratings, we aver-
+aged the ratings made for all patches at a given pixel location and ratings made at neighboring pixel
+locations weighted by an isotropic Gaussian kernel (as a weighted interpolation of the ratings at a
+given pixel with the ratings at neighboring pixel locations). To increase the dynamic range, we then
+exponentiated the resulting map by squaring each of the individual values in the map to obtain the
+ﬁnal maps. SI Appendix Fig. 1D shows the ﬁnal results for all the images.
+Change sensitivity map estimation. We obtained d0values for each of the discrimination grid points
+by using the 2AFC responses obtained for each grid point (see formula for computing d0included
+in Appendix F.1). We then convolved the grid of raw d0values with a ﬁxed Gaussian kernel. Next,
+we generated full continuous d0map estimates by interpolating between the grid points using cubic
+interpolation. Finally, to increase the dynamic range, we exponentiated the ﬁnal result by squaring
+each of the map values. SI Appendix Fig. 1B shows the results including the raw d0grid point values,
+the smoothed d0grid point values before the interpolation, and the smoothed d0interpolated maps
+(ﬁnal discrimination accuracy maps) for one of the images. SI Appendix Fig. 1D shows the ﬁnal
+interpolated change sensitivity estimates for all the images.
+Spatial memory Kernel Density Estimation (KDE). We computed KDEs using the data from the
+last (20th) iteration of the serial reproduction chains. For each point in the 20th iteration, we computed
+a Gaussian kernel centered at that point with a diagonal covariance matrix. We then summed all of the
+Gaussian kernels and then normalized to get the ﬁnal KDE. Final KDEs are shown in SI Appendix
+Fig. 1D.
+Free ﬁxations, cued object search ﬁxations, and saliency search ﬁxations. To compute maps of
+the ﬁxations data, we used the raw eye-movements data in [ 33], which consisted in (x,y) coordinates
+of the ﬁxations over the images, and used the same kernel density estimation procedure used for the
+spatial memory task (see above) to obtain the ﬁnal maps. These are shown in SI Appendix Fig. 1D.
+D Comparing human and ANN maps
+D.1 Principal Component Analysis (PCA) for estimating Human PC
+In order to estimate the shared component of the variance between all the human behavioral maps,
+we completed a Principal Component Analysis (PCA) with the concatenated human maps as input (a
+250,000 x 6 matrix containing 6 vectorized versions of the concatenations of the maps across all 25
+100 x 100 images, for each map type). We z-scored (standardized) each of the 6 2,500 x 100 human
+map concatenations prior to vectorizing them, and then concatenated them into the full 250,000 x 6
+matrix for the input to the PCA. We used MATLAB’ Spcafunction to obtain the 6 PCA coefﬁcients
+(loadings) for each of the human map vectors that explain the maximal shared variance between them.
+We then obtained the Human PC as a linear combination of the 6 human map types using these factor
+loadings. Because we did not want to overrepresent the three human ﬁxations maps (which were
+highly intercorrelated ( r= 0.72-0.86) we downweighted each by multiplying them by a factor ofq
+1
+3
+to obtain the ﬁnal PC map. The PC map images for all 25 images are shown in SI Appendix Fig. 1E.
+The ﬁrst PC explains 53.3% of the variance in the human behavioral measures (whereas the next
+three components explain 19.9%, 12.4% and 6.8% of the variance).
+D.2 Predicting human PC and behavioral maps using ANN attention
+For each human map type (including the human PC), we computed the peak average correlation
+between the 25 image maps (which were resized to 100 x 100 images) and the corresponding attention
+maps produced by each of the ANN methods. For each ANN method, we searched over a smoothing
+parameter range of = 0 30and selected the one that produced the peak average correlation
+(over all 25 images) of the ANN method maps to the corresponding human maps by smoothing each
+using MATLAB’ Simgaussﬁlt function (see SI Appendix Fig. 2A). Barplots showing the ANN
+methods sorted by peak average correlation to each of the human behavioral maps are shown in SI
+Appendix Fig. 2B-H. Error bars for each of the ANN methods shown in each barplot were obtained
+by resampling the human data with replacement and estimating 100 new human maps, and then taking
+the standard deviation of the averaged correlations of each of the 100 bootstrapped map estimates
+15
+Figure 1: Human behavioral tasks, map generation procedures, and results for all images. A.
+“Informativeness” patch ratings task, and map estimation. For each pixel, maps were obtained by
+averaging the ratings given for patches that overlapped with that pixel, including ratings given for
+neighboring locations weighted by an isotropic Gaussian centered at the pixel. B. Discrimination task
+and map generation procedure. Participants completed 2AFC tasks for each grid point sampled from
+a regular grid of locations over the image. For each point, we computed d0using the 2AFC responses,
+smoothed the grid d0values, and interpolated between them to obtain continuous change sensitivity
+estimates over the entire images. For both experiments we exponentiated the ﬁnal map values by
+squaring each value to increase the dynamic range. C. Spatial memory localization estimates and
+serial reproduction procedure. Participants were instructed to remember precise point locations from
+memory. Each response from a given iteration in the chain was forwarded to the next participant
+in the subsequent iteration. Kernel Density Estimates (KDEs) of the results at each of the chain
+iterations are shown, including the ﬁnal (20th) estimate. D. Behavioral map results for all tasks,
+including the 3 ﬁxations (see [33] for details). E. Human PC maps for all images.
+to the optimally smoothed ANN method maps across all 25 images. For the human PC, the 100
+bootstrapped map estimates were obtained by a linear combination of the 100 bootstrapped sample
+map estimates obtained for each of the 6 behavioral maps using the weights (loadings) from the
+PCA (see section above for PCA details). Pairwise t-tests comparing the peak ANN method maps
+to all other ANN method maps revealed signiﬁcantly higher correlations for the maps produced by
+AlexNet pretrained on ImageNet using SGBP relative to most of the remaining ANN methods for
+human maps except the object search ﬁxation maps ( p< 0.001; We applied the Bonferroni correction
+for multiple corrections; see SI Appendix Fig. 2). Qualitative examples of the ANN maps, including
+unsmoothed and smoothed examples (ﬁt to the human PC maps), are shown in SI Appendix Fig. 3A.
+Examples shown include ANN maps that were among the top predictors of the human PC maps, as
+well as the lowest predictors of the human PC maps (SI Appendix Fig. 3A).
+Overall average peak correlations achieved between the smoothed ANN maps and the human PC
+maps were higher than the peak correlations achieved between the ANN maps optimized to each
+individual human map. This ﬁnding is illustrated in Fig. F3B of the main text for the human patch
+ratings results, and for all 6 human behavioral maps in SI Appendix Fig. 4. This indicates that the
+ANN maps capture a shared component of the variability across all human behavioral measures rather
+than the unique variance captured by any one of the individual human maps.
+16
+Figure 2: ANN attention and human visual selectivity. A. Schematic of the ANN and human map
+comparison procedure. We ﬁt a smoothing parameter that maximized the average correlation (across
+all 25 images) of the smoothed ANN maps to the corresponding human maps. The schematic
+illustrates an example for a single image, correlating a smoothed ANN attention map with the
+corresponding human PC map. B. Sorted peak average correlations across all 25 images for all ANN
+maps to the human PC maps. The maps produced by ImageNet pretrained AlexNet probed using
+Smooth Guided Backpropagation (SGBP) were signiﬁcantly more highly correlated to the human
+maps than most of the remaining ANN maps ( p< 0.001; with the Bonferroni correction for multiple
+comparisons applied). C. results for the “informativeness” patch ratings maps. As with the Human PC
+results, the same ANN maps outperformed the remaining ANN maps ( p< 0.001). Panels D-H show
+the results for all remaining human maps. They show similar results, with guided backpropagation
+methods producing ANN maps that were more predictive than others overall ( p< 0.001).
+17
+Figure 3: Human PC maps, and ANN maps (optimally smoothed and raw unsmoothed examples).
+A. Human PC maps (ﬁrst row of each group of three). Second row in each group of three shows
+optimally smoothed ANN maps, and third row in each group shows the unsmoothed raw ANN
+maps, for all images. Examples for some of the best performing ANN maps are shown, including
+intermediate and worse performing examples. The peak average rcorrelations to the human PC maps
+achieved with optimal smoothing are shown for each ANN map type.
+With respect to passive and active attention, we observed more human-like results using passive
+attention techniques applied to the same models for which we could extract active attention maps. In
+particular, we found that LTPA (which is a VGGNet model with an added active attention module,
+and is trained on CIFAR-100) achieved a peak correlation with the human PC of r= 0.53, while
+SGBP applied to VGG19 (also trained on CIFAR-100) achieved a higher peak correlation of r=
+0.64 ( p< 0.001). Similarly, ABN ResNet-110 (which is a ResNet-110 model with an added active
+attention module trained on CIFAR-100) achieved a peak correlation of r= 0.31, while SGBP applied
+to “vanilla” ResNet-110 produced a much higher peak correlation of r= 0.68 ( p< 0.001). Finally,
+ABN ResNet-101 (trained on ImageNet) achieved a peak correlation of r= 0.32, while SGBP applied
+to ResNet-101 (also trained on ImageNet) has a higher peak correlation of r= 0.63 ( p< 0.001). These
+results indicate that comparing identical discriminator networks for which we could obtain both
+passive and active attention maps shows that active attention networks produce far less human-like
+results.
+D.3 Statistical comparison of averaged correlations
+When comparing averaged correlations between different methods or training sets, we computed
+the averaged peak correlations for each condition and for each image. For each comparison, we
+18
+Figure 4: Peak correlations between all ANN maps and Human PC (x-axis) and peak correlation
+between all ANN maps and each of the human behavioral maps (y-axis). Error bars were estimated
+from 100 bootstrapped samples of the human data. A. Results for the patch ratings experiment shown
+in Fig. F3B in the main text. Points plotted below the dotted diagonal line inside the blue shaded
+area correspond to ANN map types that achieved peak correlations to the Human PC maps that were
+higher than the corresponding peak correlations of the same ANN maps to the particular human
+map types shown. Results for discrimination accuracy d0maps, spatial memory KDE maps, and the
+three eye-movement ﬁxation maps are shown in panels B-F. The fact that peak average correlations
+achieved by the higher-performing ANN maps to the Human PC maps are overall higher than those
+achieved by the same ANN maps optimized to each individual human map indicates that the most
+human-like ANN maps capture a shared component of the variability across all human behavioral
+measures rather than the unique variance captured by any one of the individual behavioral maps. Note,
+we also include peak correlations achieved by non-deep learning computational attention methods in
+each subplot. These are the peak correlations for Graph-based Visual Saliency (GBVS) and Boolean
+Map based Saliency (BMS) methods. These results show that we can use off-the-shelf ANN and
+interpretability methods to produce saliency maps that can predict human visual selectivity just as
+well as custom models (i.e. non-deep-learning visual-attention models) designed speciﬁcally for that
+purpose.
+then performed a paired t-test across all 25 images for the two averaged vectors. When multiple
+comparison were reported, we used the Bonferroni correction.
+E Human recognition experiments: design
+E.1 Human recognition experiment: experimental design
+Participants completed a speeded categorization task for 10 images (trials). The 10 trials were
+comprised of a unique permutation of a multiset of 5 correctly masked image cases, and 5 incorrectly
+masked image cases. The 10 images were a set of unique images sampled without replacement from
+the full set of 25 images. Each set did not contain more than one image containing the same object
+label (labels were obtained through crowdsourcing, see below). For example, a set could only contain
+one car and street image. We generated 200 sets of 10 images with 5 correctly masked cases and 5
+incorrectly masked cases each, ensuring that the total number of correctly masked and incorrectly
+19
+Figure 5: Human recognition experimental design and procedure. A. Masking procedure. Grayscale
+versions of the original images were masked by an elementwise product with smoothed ANN maps
+that were thresholded in order to reveal 50% of the total image area. Correct masking consisted in
+using the smoothed ANN map obtained for the same image as a masker, while incorrect masking
+consisted in using an ANN map obtained from a different image, with a random rotation applied.
+Only incorrect maps that were relatively weakly correlated to the correct mask (less than r= 0.4) were
+retained for incorrect masking. B. Screenshot of the Amazon Mechanical Turk (AMT) experiment
+instructions. C. All the original RGB images, and representative examples of correctly masked and
+incorrectly masked images for each experiment.
+masked cases was equalized for each image. This produced a total of 2000 unique masked images
+(See SI Appendix Fig. 5C for representative examples, for each of the 25 images).
+The masking was done as follows. The image was converted to grayscale (so as to avoid participants
+using color cues). The mask was an ANN map smoothed using the smoothing parameter that yielded
+the peak correlation to the human data. We started by thresholding the map to ensure that only 50%
+of its values were above 0 (as a way of roughly equalizing the amount of image area being revealed
+under the mask across images and conditions). We then multiplied the thresholded map and grayscale
+image elementwise to obtain the ﬁnal masked image (see SI Appendix Fig. 5A and C).
+Each participant on Amazon Mechanical Turk (AMT) completed 10 experimental trials. Their
+instructions were as follows: “In the task, you will see an image ﬂash for about 200 milliseconds.
+Your job is simply to select the best caption (set of object words) from a list of words that will be
+presented to you. Choose the list of words that provide the best description of the image you saw.
+The images will be partly masked, and may be difﬁcult to see. If you are unsure, just provide your
+best guess.” See SI Appendix Fig. 5B for a screenshot of the experiment instructions from the AMT
+task. Participants completed 4 practice trials prior to completing the full 10 experimental trials from
+the image set assigned to them.
+E.2 Crowdsourcing image captions for the human recognition experiment
+We recruited a total of 160 participants but retained usable responses for 125. For each image,
+5 participants were instructed to do the following “Please write three words or short phrases that
+summarize the contents of the image. If someone were to see these three words or phrases, they
+20
+Figure 6: Human recognition experiment results. A. d0results for masked images obtained using
+the SGBP method on AlexNet pretrained on ImageNet (ﬁrst row). Also shown are d0results for
+masked images obtained using the Score-CAM and Grad-CAM methods on AlexNet pretrained
+on ImageNet (second and third rows, respectively). Results show a clear main effect of correct vs.
+incorrect masking for most individual images ( p< 0.001; with the Bonferroni correction for multiple
+comparisons applied). A signiﬁcant interaction ( p< 0.001) conﬁrms that correctly masked images
+obtained using SGBP yielded higher d0than correctly masked images obtained using the Score-CAM
+or Grad-CAM methods ( p< 0.001; with the Bonferroni correction for multiple comparisons applied).
+Results are shown for participants that had a higher than 15% accuracy during the task. B. The same
+results are shown in terms of percent accuracy instead of d0.
+should understand the subject and context of the image.” Participants were paid $0.2 to label all 25
+images. To come up with the ﬁnal list of labels for the human recognition experiments, we tallied
+the frequency of all the labels provided by all participants, and retained the top-one or top-two most
+frequent word labels as ﬁnal labels.
+F Human recognition experiments: analysis
+F.1 Calculating d0
+d0scores were computed for each image, and for each condition ( correct vs.incorrect masking) by
+calculating the False Alarm ( FA) rate (the number of times a given label set was selected when the
+image shown was not an instance of that label set, over the number of times that the presented images
+were not instances of that label set), and the HIT rate (the number of times that a given label set was
+21
+selected when the image shown was an instance of that label set, over the number of times that all
+the presented images were instances of that label set). d0is given by: d0=Z(HIT) Z(FA) where
+the function Z(p);p2[0;1], is the inverse of the cumulative distribution function of the Gaussian
+distribution.
+F.2 Testing the effect of masking and ANN map type
+For each image and for each ANN map type (see SI Appendix Fig. 5C), we computed d0using the
+formula described in the previous section. For each of the 25 images we computed d0using HIT and
+FArates from participant choices on the nAFC task. SI Appendix Fig. 6A and B show the results
+broken down by image, for all recognition experiments. Fig. 6A shows the results in terms of d0.
+While some images were intrinsically harder to recognize than others (with lower d0scores in the
+correct masking conditions), the results reveal clear effects of correct vs. incorrect masking for most
+individual images ( p< 0.001; we applied the Bonferroni correction for multiple comparisons). Fig.
+6B shows the same results in terms of percent accuracy. In order to mitigate the problem of negative
+d0values, we excluded data from participants that had a lower than 15% accuracy in their trials.
+Paired t-tests revealed a signiﬁcant difference ( p< 0.001) between the d0scores across models for the
+correct masking condition (blue bars in Fig. F4D of the main text and in the far right of each barplot
+in SI Appendix Fig. 6A). This ﬁnding conﬁrms the prediction that human recognition accuracy is in
+fact signiﬁcantly more sensitive to the visual regions revealed by one of the models with the highest
+peak correlations to the human PC maps, but less sensitive to those revealed by passive attention
+techniques on a model with a much lower peak correlation to the human PC maps, even though
+correct masking did produce a boost in recognition accuracy over incorrect masking for both map
+types ( p< 0.001, Fig. F4D).
+Figure 7: ANN recognition. A. All original RGB images, and masked RGB image examples.
+Masked image examples shown were obtained using the human patch ratings maps. B. Procedure
+for computing the change in rank of the top prediction. For each model, the top-1 prediction on
+the original unmasked image was taken as the ground truth label. We measured the rank distance
+(change in rank) of this prediction for the same image when correctly masked and incorrectly masked.
+We inverted the rank distance for comparability to the d0metric used for the human experiments.
+We call this inverted quantity the inverse-rank . C. Mean inverse-rank results averaged across all
+ANN models and human behavioral maps. Results show clear trends for most images and signiﬁcant
+effects ( p< 0.05) for the lighthouse image, as well as the boat, house, dog, and beach images p<
+0.001. We applied the Bonferroni correction for multiple comparisons. To help with comparing the
+ANN and human recognition results, the x-axis labels in the barplot are the labels provided by human
+participants, and not predictions made by the ANN models. They are ordered in the same order as the
+full RGB images in A. D. Mean inverse-rank result for each human behavioral map, including the
+Human PC factor.
+22
+G ANN recognition experiments: design
+G.1 Masking procedure
+We produced masked images using the same procedure used for the human recognition experiments
+as outlined in the main text (in the section called "Validation Experiment: ANN Visual Selectivity
+Boosts Human Recognition"), except that we used RGB (instead of grayscale) images in order
+to minimize distribution shift for the ANNs (See SI Appendix Fig. 7A for examples of masked
+RGB images). We expected a reduction in classiﬁcation accuracy on masked images because of the
+signiﬁcant distribution shift caused by masking the RGB images, regardless of the mask type. As a
+consequence, we simply examined the difference in accuracy when an image is masked with a correct
+mask versus with an incorrect mask. For each image, we produced one correctly masked image,
+and then generated 24 incorrectly masked images by pairing the image with masks of the same map
+type (such as using the patch ratings maps) from the other 24 images; this gave us a total of 2525
+masked images for each of the 25 images in the dataset.
+G.2 Inverse rank computation
+For each model, the top-1 prediction on the unmasked image is taken as the ground truth label. The
+rank distance (change in rank) of this prediction due to (correct or incorrect) masking captures how a
+mask affects ANN recognition on the given image; for example, if the top-1 predicted label on the
+unmasked image attains a rank position of 5 on a masked image, the rank distance is 4. SI Appendix
+Fig. 7B shows a schematic of the rank distance measurement procedure. As described in the main
+text (Section "Validation Experiment: Human Visual Selectivity Boosts ANN Recognition" in the
+paper), this rank distance is inverted to align with trends in the d0metric described in Appendix F.1,
+and we call the inverted quantity the inverse-rank . We computed inverse-rank as N=(r+N), where
+Nis the total number of categories, and ris the rank of the top-1 category predicted by the model for
+the full (unmasked) RGB image.
+H ANN recognition experiments: analysis
+We computed the inverse-rank across all models, for all types of human maps (Section "Validation
+Experiment: ANN Visual Selectivity Boosts Human Recognition"), and across all 25 different masks
+for each of the 25 images (see SI Appendix Fig. 7C for results broken down by image). We found
+that the correctly masked images are more recognizable (have higher inverse-rank) than incorrectly
+masked images for all types of human behavioral maps (error bars represent 95% conﬁdence intervals
+across the 25 images). This supports the hypothesis that ANNs are sensitive to visual regions
+highlighted by human behavioral maps. Fig. 7D shows the results for each human behavioral map,
+including the Human PC map.
+We performed a subsequent ANOV A analysis using the masking condition (2: correct vs. incorrect),
+the speciﬁc image (25), and the behavioral map type (7) as repeated measures. We ﬁnd a signiﬁcant
+effect of masking condition (F(1,176)=184.85, p< 0.001) indicating that the correct masking condition
+gives higher mean inverse-rank. This trend is seen even across individual images (averaged across
+the 7 behavioral maps) in Fig. 7. We also ﬁnd a signiﬁcant effect of the type of behavioral map
+(F(6, 176)=49.65, p< 0.001); i.e.,certain types of behavioral maps produce more recognizable
+masks overall. For example, images masked using Human PC, patch ratings, and discrimination
+accuracy maps were more recognizable overall than those masked using spatial localization maps
+(KDEs), across both correct and incorrect masking conditions. This might be driven by the statistics
+of the masks and their compatibility with ANN classiﬁcation. We also note that these differences
+are consistent with the correlational ﬁndings: Overall, the average of the peak correlations across all
+ANN maps were higher for the Human PC, patch ratings, and discrimination accuracy maps, than
+they were for the spatial localization (KDE) maps.
+Finally, we examine whether different behavioral maps also capture different information, and
+whether this affects ANN recognizability. This is reﬂected in whether different behavioral maps
+vary in how well they distinguish between correct and incorrect masking for ANN recognition. We
+indeed ﬁnd a signiﬁcant interaction between masking condition (correct vs. incorrect) and the kind of
+behavioral map (F(6,176)=6.54, p< 0.001). This indicates that the difference in inverse-rank between
+correct and incorrect masking varies signiﬁcantly across different behavioral maps. We ﬁnd a trend
+23
+that maps from behavioral measures that have higher overall peak correlation to ANN attention maps
+(Human PC, patch ratings, and discrimination accuracy maps) also lead to higher differences in
+inverse-rank across masking conditions, while measures such as eye movement patterns (that have
+lower overall peak correlation with ANN attention maps) give lower mean inverse-rank differences.
+Figure 8: Split-half cross-validation analysis. A. Procedure. For each raw ANN map, we randomly
+permuted all the maps and divided them into a training and separate testing set. Next, we optimized
+a smoothing parameter that maximized the average correlation of the maps in the training set to
+the corresponding human PC maps. We then measured the average correlation achieved between the
+ANN naps in the testing set and their corresponding human PC maps when smoothed using the 
+parameter ﬁt to the training set maps. We repeated this process 100 times for each ANN map type. B.
+Results. The results are essentially unchanged relative to the results reported in the main text, where
+no cross-validation was done, and the smoothing parameter was ﬁt to all the data. Error bars reﬂect
+100 random permutations and splits of the ANN maps for each ANN map type. Results are ordered
+in terms of the peak average correlations achieved for the training set.
+I Split-half cross-validation analysis of smoothing parameter
+As a supporting analysis, we estimated peak correlations between the ANN maps and the human
+PC maps using split-half cross-validation when estimating the smoothing parameter (a Gaussian
+smoothing kernel with standard deviation ). SI Appendix Fig. 8A illustrates the procedure. For
+each ANN map, we repeated the following process 100 times: We started by randomly permuting
+the order of the maps and splitting them into training and testing sets (the training set contained 12
+maps, and the testing set contained the remaining 13 maps). Next, we ﬁt the smoothing parameter 
+to the training set by maximizing the average correlation between the training set ANN maps and the
+corresponding human PC maps. We then evaluated the correlation achieved between the 13 testing
+set ANN maps and the corresponding human PC maps when smoothed using the same parameter.
+Results of the analysis are shown in SI Appendix Fig. 8B. They show a near total overlap between
+the peak correlations achieved for the training set maps, and those obtained for the testing set maps.
+In fact, the results are essentially unchanged relative to those reported in the main text: performance
+of smoothed test set maps using smoothing parameters ﬁt to the training set maps produced nearly
+identical ranges in peak correlations to the human PC (between r= 0.73 and r= -0.01 for the training
+set, and between r= 0.72 and r= -0.04 for the testing set). In addition, we observe a nearly identical
+rank order in the peak correlations to the human PC (for instance, across 100 random splits of the
+data, we observed an average correlation of r=.711 (sd =.028) for the peak correlation of the AlexNet
+SGBP maps to the human PC maps in the training set, and an average of r=.710 (sd =.026) for the
+peak correlation of the AlexNet SGBP maps to the human PC maps in the testing set when applying
+the smoothing parameter optimized to the training set). Note that we have also included non-ANN
+attention-based model maps in the analysis (GBVS [41] and BMS [42]), for reference.
+References
+[1]Alex Krizhevsky, Ilya Sutskever, and Geoffrey E Hinton. Imagenet classiﬁcation with deep
+convolutional neural networks. Advances in Neural Information Processing Systems , 25:1097–
+1105, 2012.
+24
+[2]Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. Deep learning. Nature , 521(7553):436–444,
+2015.
+[3]Daniel LK Yamins, Ha Hong, Charles F Cadieu, Ethan A Solomon, Darren Seibert, and James J
+DiCarlo. Performance-optimized hierarchical models predict neural responses in higher visual
+cortex. Proceedings of the National Academy of Sciences , 111(23):8619–8624, 2014.
+[4]Alexander JE Kell, Daniel LK Yamins, Erica N Shook, Sam V Norman-Haignere, and Josh H
+McDermott. A task-optimized neural network replicates human auditory behavior, predicts
+brain responses, and reveals a cortical processing hierarchy. Neuron , 98(3):630–644, 2018.
+[5]Daniel Yamins. An optimization-based approach to understanding sensory systems. The
+Cognitive Neurosciences , 4(V1):381, 2020.
+[6]Drew Linsley, Dan Shiebler, Sven Eberhardt, and Thomas Serre. Learning what and where to
+attend. arXiv preprint arXiv:1805.08819 , 2018.
+[7]Drew Linsley, Sven Eberhardt, Tarun Sharma, Pankaj Gupta, and Thomas Serre. What are
+the visual features underlying human versus machine vision? In Proceedings of the IEEE
+International Conference on Computer Vision Workshops , pages 2706–2714, 2017.
+[8]Kelvin Xu, Jimmy Ba, Ryan Kiros, Kyunghyun Cho, Aaron Courville, Ruslan Salakhudinov,
+Rich Zemel, and Yoshua Bengio. Show, attend and tell: Neural image caption generation with
+visual attention. In International Conference on Machine Learning , pages 2048–2057. PMLR,
+2015.
+[9]Matthew D Zeiler and Rob Fergus. Visualizing and understanding convolutional networks. In
+European Conference on Computer Vision , pages 818–833. Springer, 2014.
+[10] Bolei Zhou, Aditya Khosla, Agata Lapedriza, Aude Oliva, and Antonio Torralba. Learning deep
+features for discriminative localization. In Proceedings of the IEEE Conference on Computer
+Vision and Pattern Recognition , pages 2921–2929, 2016.
+[11] V olodymyr Mnih, Nicolas Heess, Alex Graves, and Koray Kavukcuoglu. Recurrent models of
+visual attention. In Proceedings of the 27th International Conference on Neural Information
+Processing Systems , volume 2, pages 2204–2212, 2014.
+[12] Chris Olah, Alexander Mordvintsev, and Ludwig Schubert. Feature visualization. Distill , 2017.
+https://distill.pub/2017/feature-visualization.
+[13] Jonas Kubilius, Martin Schrimpf, Kohitij Kar, Ha Hong, Najib J Majaj, Rishi Rajalingham,
+Elias B Issa, Pouya Bashivan, Jonathan Prescott-Roy, Kailyn Schmidt, et al. Brain-like object
+recognition with high-performing shallow recurrent ANNs. arXiv preprint arXiv:1909.06161 ,
+2019.
+[14] Ruairidh M Battleday, Joshua C Peterson, and Thomas L Grifﬁths. Capturing human cat-
+egorization of natural images by combining deep networks and cognitive models. Nature
+Communications , 11(1):1–14, 2020.
+[15] Joshua C Peterson, Paul Soulos, Aida Nematzadeh, and Thomas L Grifﬁths. Learning to
+generalize like humans using basic-level object labels. Journal of Vision , 19(10):60a–60a, 2019.
+[16] Andronicus A Akinyelu and Pieter Blignaut. Convolutional neural network-based methods for
+eye gaze estimation: A survey. IEEE Access , 8:142581–142605, 2020.
+[17] Arturo Deza and Talia Konkle. Emergent properties of foveated perceptual systems. arXiv
+preprint arXiv:2006.07991 , 2020.
+[18] Qiuxia Lai, Salman Khan, Yongwei Nie, Sun Hanqiu, Jianbing Shen, and Ling Shao. Under-
+standing more about human and machine attention in deep neural networks. IEEE Transactions
+on Multimedia , 2020.
+[19] Abhishek Das, Harsh Agrawal, Larry Zitnick, Devi Parikh, and Dhruv Batra. Human attention in
+visual question answering: Do humans and deep networks look at the same regions? Computer
+Vision and Image Understanding , 163:90–100, 2017.
+25
+[20] Mohammad K Ebrahimpour, J Ben Falandays, Samuel Spevack, and David C Noelle. Do
+humans look where deep convolutional neural networks “attend”? In International Symposium
+on Visual Computing , pages 53–65. Springer, 2019.
+[21] Karen Simonyan, Andrea Vedaldi, and Andrew Zisserman. Deep inside convolutional networks:
+Visualising image classiﬁcation models and saliency maps. arXiv preprint arXiv:1312.6034 ,
+2013.
+[22] Jost Tobias Springenberg, Alexey Dosovitskiy, Thomas Brox, and Martin Riedmiller. Striving
+for simplicity: The all convolutional net. arXiv preprint arXiv:1412.6806 , 2014.
+[23] Ramprasaath R Selvaraju, Michael Cogswell, Abhishek Das, Ramakrishna Vedantam, Devi
+Parikh, and Dhruv Batra. Grad-CAM: Visual explanations from deep networks via gradient-
+based localization. In Proceedings of the IEEE International Conference on Computer Vision ,
+pages 618–626, 2017.
+[24] Haofan Wang, Zifan Wang, Mengnan Du, Fan Yang, Zijian Zhang, Sirui Ding, Piotr Mardziel,
+and Xia Hu. Score-CAM: Score-weighted visual explanations for convolutional neural networks.
+InProceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+Workshops , pages 24–25, 2020.
+[25] Saumya Jetley, Nicholas A Lord, Namhoon Lee, and Philip HS Torr. Learn to pay attention.
+arXiv preprint arXiv:1804.02391 , 2018.
+[26] Hiroshi Fukui, Tsubasa Hirakawa, Takayoshi Yamashita, and Hironobu Fujiyoshi. Attention
+branch network: Learning of attention mechanism for visual explanation. In Proceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern Recognition , pages 10705–10714,
+2019.
+[27] Stanley Finger. Origins of neuroscience: A history of explorations into brain function . Oxford
+University Press, USA, 2001.
+[28] John M Henderson, Taylor R Hayes, Gwendolyn Rehrig, and Fernanda Ferreira. Meaning
+guides attention during real-world scene description. Scientiﬁc Reports , 8(1):1–9, 2018.
+[29] John M Henderson and Taylor R Hayes. Meaning-based guidance of attention in scenes as
+revealed by meaning maps. Nature Human Behaviour , 1(10):743–747, 2017.
+[30] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai,
+Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, et al.
+An image is worth 16x16 words: Transformers for image recognition at scale. arXiv preprint
+arXiv:2010.11929 , 2020.
+[31] Mingxing Tan and Quoc Le. Efﬁcientnet: Rethinking model scaling for convolutional neural
+networks. In International Conference on Machine Learning , pages 6105–6114. PMLR, 2019.
+[32] Thomas A Langlois, Nori Jacoby, Jordan W Suchow, and Thomas L Grifﬁths. Serial reproduc-
+tion reveals the geometry of visuospatial representations. Proceedings of the National Academy
+of Sciences , 118(13), 2021.
+[33] Kathryn Koehler, Fei Guo, Sheng Zhang, and Miguel P Eckstein. What do saliency models
+predict? Journal of Vision , 14(3):14–14, 2014.
+[34] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for im-
+age recognition. In Proceedings of the IEEE Conference on Computer Vision and Pattern
+Recognition , pages 770–778, 2016.
+[35] Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li Fei-Fei. Imagenet: A large-scale
+hierarchical image database. In IEEE Conference on Computer Vision and Pattern Recognition ,
+pages 248–255. IEEE, 2009.
+[36] Alex Krizhevsky, Geoffrey Hinton, et al. Learning multiple layers of features from tiny images.
+2009.
+26
+[37] Bolei Zhou, Agata Lapedriza, Aditya Khosla, Aude Oliva, and Antonio Torralba. Places: A
+10 million image database for scene recognition. IEEE Transactions on Pattern Analysis and
+Machine Intelligence , 2017.
+[38] Avanti Shrikumar, Peyton Greenside, Anna Shcherbina, and Anshul Kundaje. Not just a black
+box: Learning important features through propagating activation differences. arXiv preprint
+arXiv:1605.01713 , 2016.
+[39] Daniel Smilkov, Nikhil Thorat, Been Kim, Fernanda Viégas, and Martin Wattenberg. Smooth-
+grad: Removing noise by adding noise. arXiv preprint arXiv:1706.03825 , 2017.
+[40] Mohammad AAK Jalwana, Naveed Akhtar, Mohammed Bennamoun, and Ajmal Mian. CAM-
+ERAS: Enhanced resolution and sanity preserving class activation mapping for image saliency.
+InProceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ,
+pages 16327–16336, 2021.
+[41] Jonathan Harel, Christof Koch, and Pietro Perona. Graph-based visual saliency. 2007.
+[42] Jianming Zhang and Stan Sclaroff. Exploiting surroundedness for saliency detection: a boolean
+map approach. IEEE Transactions on Pattern Analysis and Machine Intelligence , 38(5):889–902,
+2015.
+[43] Morgan Klaus Scheuerman, Kandrea Wade, Caitlin Lustig, and Jed R Brubaker. How we’ve
+taught algorithms to see identity: Constructing race and gender in image databases for facial
+analysis. Proceedings of the ACM on Human-Computer Interaction , 4(CSCW1):1–35, 2020.
+[44] Angelina Wang, Arvind Narayanan, and Olga Russakovsky. Revise: A tool for measuring and
+mitigating bias in visual datasets. In European Conference on Computer Vision , pages 733–751.
+Springer, 2020.
+[45] Zeyu Wang, Klint Qinami, Ioannis Christos Karakozis, Kyle Genova, Prem Nair, Kenji Hata,
+and Olga Russakovsky. Towards fairness in visual recognition: Effective strategies for bias
+mitigation. In Proceedings of the IEEE/CVF conference on computer vision and pattern
+recognition , pages 8919–8928, 2020.
+[46] Wei Yang. pytorch-classiﬁcation. https://github.com/bearpaw/
+pytorch-classification , 2019.
+[47] Karen Simonyan and Andrew Zisserman. Very deep convolutional networks for large-scale
+image recognition. arXiv preprint arXiv:1409.1556 , 2014.
+[48] Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan,
+Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, Alban Desmaison, Andreas
+Kopf, Edward Yang, Zachary DeVito, Martin Raison, Alykhan Tejani, Sasank Chilamkurthy,
+Benoit Steiner, Lu Fang, Junjie Bai, and Soumith Chintala. PyTorch: An imperative style, high-
+performance deep learning library. In H. Wallach, H. Larochelle, A. Beygelzimer, F. d 'Alché-
+Buc, E. Fox, and R. Garnett, editors, Advances in Neural Information Processing Systems 32 ,
+pages 8024–8035. Curran Associates, Inc., 2019.
+[49] Ross Wightman. PyTorch image models. https://github.com/rwightman/
+pytorch-image-models , 2019.
+[50] Andreas Steiner, Alexander Kolesnikov, Xiaohua Zhai, Ross Wightman, Jakob Uszkoreit,
+and Lucas Beyer. How to train your ViT? data, augmentation, and regularization in vision
+transformers. arXiv preprint arXiv:2106.10270 , 2021.
+[51] Yiqi Yan. LearnToPayAttention. https://github.com/SaoYan/LearnToPayAttention ,
+2020.
+[52] Hiroshi Fukui. Attention branch network. https://github.com/
+machine-perception-robotics-group/attention_branch_network , 2020.
+[53] Gao Huang, Zhuang Liu, Laurens Van Der Maaten, and Kilian Q Weinberger. Densely connected
+convolutional networks. In Proceedings of the IEEE Conference on Computer Vision and Pattern
+Recognition , pages 4700–4708, 2017.
+27
+[54] Utku Ozbulak. PyTorch CNN visualizations. https://github.com/utkuozbulak/
+pytorch-cnn-visualizations , 2019.
+28

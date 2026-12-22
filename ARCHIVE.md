@@ -2673,3 +2673,10 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **2110.08058** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2110.08058.txt) · [English TXT](English%2C%20Original/posts/2110.08058.txt) |
 | **2012.02096** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2012.02096.txt) · [English TXT](English%2C%20Original/posts/2012.02096.txt) |
 | **callawayleveraging** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/callawayleveraging.txt) · [English TXT](English%2C%20Original/posts/callawayleveraging.txt) |
+| **2004.07450** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2004.07450.txt) · [English TXT](English%2C%20Original/posts/2004.07450.txt) |
+| **2009.03300** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2009.03300.txt) · [English TXT](English%2C%20Original/posts/2009.03300.txt) |
+| **2008.02275** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2008.02275.txt) · [English TXT](English%2C%20Original/posts/2008.02275.txt) |
+| **ho2022cognitive** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/ho2022cognitive.txt) · [English TXT](English%2C%20Original/posts/ho2022cognitive.txt) |
+| **murthyshades** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/murthyshades.txt) · [English TXT](English%2C%20Original/posts/murthyshades.txt) |
+| **2107.07013** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2107.07013.txt) · [English TXT](English%2C%20Original/posts/2107.07013.txt) |
+| **1908.08016** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1908.08016.txt) · [English TXT](English%2C%20Original/posts/1908.08016.txt) |

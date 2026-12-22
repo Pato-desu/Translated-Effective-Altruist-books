@@ -2672,3 +2672,10 @@
 | **2110.08058** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2110.08058.txt) · [英语 TXT](English%2C%20Original/posts/2110.08058.txt) |
 | **2012.02096** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2012.02096.txt) · [英语 TXT](English%2C%20Original/posts/2012.02096.txt) |
 | **callawayleveraging** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/callawayleveraging.txt) · [英语 TXT](English%2C%20Original/posts/callawayleveraging.txt) |
+| **2004.07450** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2004.07450.txt) · [英语 TXT](English%2C%20Original/posts/2004.07450.txt) |
+| **2009.03300** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2009.03300.txt) · [英语 TXT](English%2C%20Original/posts/2009.03300.txt) |
+| **2008.02275** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2008.02275.txt) · [英语 TXT](English%2C%20Original/posts/2008.02275.txt) |
+| **ho2022cognitive** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/ho2022cognitive.txt) · [英语 TXT](English%2C%20Original/posts/ho2022cognitive.txt) |
+| **murthyshades** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/murthyshades.txt) · [英语 TXT](English%2C%20Original/posts/murthyshades.txt) |
+| **2107.07013** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2107.07013.txt) · [英语 TXT](English%2C%20Original/posts/2107.07013.txt) |
+| **1908.08016** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1908.08016.txt) · [英语 TXT](English%2C%20Original/posts/1908.08016.txt) |
