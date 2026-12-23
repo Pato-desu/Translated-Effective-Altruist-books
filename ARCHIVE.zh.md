@@ -2706,3 +2706,5 @@
 | **foods-10-00600** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/foods-10-00600.txt) · [英语 TXT](English%2C%20Original/posts/foods-10-00600.txt) |
 | **Corrosion_20CLE_20YiaJang_20thesis.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Corrosion_20CLE_20YiaJang_20thesis.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Corrosion_20CLE_20YiaJang_20thesis.pdf.txt) |
 | **Crop_20yield_20loss_20without_20industry_20Jess_20thesis.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Crop_20yield_20loss_20without_20industry_20Jess_20thesis.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Crop_20yield_20loss_20without_20industry_20Jess_20thesis.pdf.txt) |
+| **1688272468_asianets** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688272468_asianets.txt) · [英语 TXT](English%2C%20Original/posts/1688272468_asianets.txt) |
+| **Long_term_cost_effectiveness_of_resilien.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Long_term_cost_effectiveness_of_resilien.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Long_term_cost_effectiveness_of_resilien.pdf.txt) |
