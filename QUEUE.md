@@ -2875,11 +2875,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / rationally speaking transcripts / rs155transcript.txt · 1oTFiRtKPBxodd79csiCmiNKlpPI6DmIM · 62 KB · txt · es done 2026-12-17 (7/7 batches, `Español/posts/rs155transcript.txt`)
 - [x] es · transcripts / Lunar Society selected transcripts / 21_ David Deutsch - AI, America, Fun, & Bayes.txt · 12PH0Li_UWL6727frGQPpb7s_3U6wOBZS · 63 KB · txt · es done 2026-12-23 (8/8 batches, `Español/posts/transcripts 21_ David Deutsch - AI, America, Fun, & Bayes.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs187transcript.txt · 11D4FokLj12zIXttkwGk3UtSzoCotZk63 · 64 KB · txt · es done 2026-12-23 (8/8 batches, `Español/posts/rs187transcript.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs143transcript.txt · 1fxJyZTo-G6XZJin6WV8MGt-W_aX3gyr0 · 66 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs139transcript.txt · 1_oPyd3EIaNqNLeMWP34sYwOuehJE8sq5 · 67 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs193transcript.txt · 1yR3cO9ymo5ENML7fjXgufWxl84yDmj2m · 67 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259770_karpur.txt · 1K_d9HvUpYvzFA9B8k06JSlJ7GqHzvkXv · 74 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688148044_.txt · 1T1SEDrWrpjSWOQgIAbPUbxJynl_95Lhj · 74 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs143transcript.txt · 1fxJyZTo-G6XZJin6WV8MGt-W_aX3gyr0 · 66 KB · txt · es done 2026-12-23 (5/5 batches, `Español/posts/rs143transcript.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs139transcript.txt · 1_oPyd3EIaNqNLeMWP34sYwOuehJE8sq5 · 67 KB · txt · es done 2026-12-23 (5/5 batches, `Español/posts/rs139transcript.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs193transcript.txt · 1yR3cO9ymo5ENML7fjXgufWxl84yDmj2m · 67 KB · txt · es done 2026-12-23 (9/9 batches, `Español/posts/rs193transcript.txt`)
+- [x] es · transcripts / hear this idea transcripts / 1688259770_karpur.txt · 1K_d9HvUpYvzFA9B8k06JSlJ7GqHzvkXv · 74 KB · txt · es done 2026-12-23 (10/10 batches, `Español/posts/1688259770_karpur.txt`)
+- [x] es · transcripts / hear this idea transcripts / 1688148044_.txt · 1T1SEDrWrpjSWOQgIAbPUbxJynl_95Lhj · 74 KB · txt · es done 2026-12-23 (10/10 batches, `Español/posts/transcripts 1688148044_.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs141transcript.txt · 1_EGUeeeHMJMPnQ9Mb2KHem95KcKkNyxi · 77 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs160transcript.txt · 181ziYDTRX-8v-wNrOy69sLzItDNW4xJ3 · 78 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs186transcript.txt · 1XWGrENvzcGwUxfFkC_qyuXAQwbCPCbn_ · 80 KB · txt
