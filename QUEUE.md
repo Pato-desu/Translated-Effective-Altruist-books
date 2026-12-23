@@ -2279,8 +2279,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · malaria consortium / 1688272488_pulseoximeterarticle.txt · 1TSowf9NXQfWB4-i12DhrVf0k482KEGkX · 51 KB · txt · es done 2026-10-31 (7/7 batches, `Español/posts/1688272488_pulseoximeterarticle.txt`)
 - [x] es · malaria consortium / 1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt · 1PG6SzRIcr7RaZPwJk6t5rKtEF_w3Puxp · 52 KB · txt · es done 2026-10-31 (7/7 batches, `Español/posts/1688272533_guidetodevelopingandmonitoringaresearchuptakeplan_fr.txt`)
 - [x] es · malaria consortium / 1688272484_inscalelearningdigitalportuguese.txt · 1Bs0qCRLYl4x_d52_H0pfFT3yNhGpRf5D · 82 KB · txt · es done 2026-12-19 (10/10 batches, `Español/posts/1688272484_inscalelearningdigitalportuguese.txt`)
-- [ ] es · malaria consortium / 1688272516_smcphilanthropyreport2020.txt · 1WpecO5nn5_QRO3_SJSib3O_7FeYZoeTx · 135 KB · txt
-- [ ] es · malaria consortium / 1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt · 1NtVIwtBUZLuuEjL14OlNAJ5Zs_iIWGVX · 135 KB · txt
+- [x] es · malaria consortium / 1688272516_smcphilanthropyreport2020.txt · 1WpecO5nn5_QRO3_SJSib3O_7FeYZoeTx · 135 KB · txt · es done 2026-12-23 (17/17 batches, `Español/posts/1688272516_smcphilanthropyreport2020.txt`)
+- [x] es · malaria consortium / 1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt · 1NtVIwtBUZLuuEjL14OlNAJ5Zs_iIWGVX · 135 KB · txt · es done 2026-12-23 (17/17 batches, `Español/posts/1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt`)
 - [ ] es · malaria consortium / 1688272468_asianets.txt · 1K8MDivRWY0NFv_cLpay92gPCqFHWh0xL · 175 KB · txt
 - [x] es · allfed / publications-and-reports#peer-reviewed.txt · 19WxtJKS4EqhS1wjG0HpjH6IP7GutKvuz · 8 KB · txt · es done 2026-10-31 (2/2 batches, `Español/posts/publications-and-reports#peer-reviewed.txt`)
 - [x] es · allfed / Feeding_Everyone_No_Matter_What.txt · 1gtq9HyKhXaMXdK4rNeDc-n-St_7dZS6f · 10 KB · txt · es done 2026-10-31 (2/2 batches, `Español/posts/Feeding_Everyone_No_Matter_What.txt`)

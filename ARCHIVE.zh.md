@@ -2701,3 +2701,5 @@
 | **rs160transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs160transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs160transcript.txt) |
 | **rs186transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs186transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs186transcript.txt) |
 | **1688259770_farmer** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259770_farmer.txt) · [英语 TXT](English%2C%20Original/posts/1688259770_farmer.txt) |
+| **1688272516_smcphilanthropyreport2020** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688272516_smcphilanthropyreport2020.txt) · [英语 TXT](English%2C%20Original/posts/1688272516_smcphilanthropyreport2020.txt) |
+| **1688272485_malariaconsortiumscmpsiendofprojectreportupdate** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt) · [英语 TXT](English%2C%20Original/posts/1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt) |

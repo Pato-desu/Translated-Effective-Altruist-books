@@ -2701,3 +2701,5 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **rs160transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs160transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs160transcript.txt) |
 | **rs186transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs186transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs186transcript.txt) |
 | **1688259770_farmer** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259770_farmer.txt) · [Inglés TXT](English%2C%20Original/posts/1688259770_farmer.txt) |
+| **1688272516_smcphilanthropyreport2020** | malaria consortium | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688272516_smcphilanthropyreport2020.txt) · [Inglés TXT](English%2C%20Original/posts/1688272516_smcphilanthropyreport2020.txt) |
+| **1688272485_malariaconsortiumscmpsiendofprojectreportupdate** | malaria consortium | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt) · [Inglés TXT](English%2C%20Original/posts/1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt) |
