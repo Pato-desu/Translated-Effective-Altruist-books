@@ -2695,3 +2695,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **rs141transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs141transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs141transcript.txt) |
 | **viewcontent.cgi_article=1689&context=jleg** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/viewcontent.cgi_article%3D1689%26context%3Djleg.txt) · [Inglés TXT](English%2C%20Original/posts/viewcontent.cgi_article%3D1689%26context%3Djleg.txt) |
 | **rapid_repurposing.pdf** | allfed | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rapid_repurposing.pdf.txt) · [Inglés TXT](English%2C%20Original/posts/rapid_repurposing.pdf.txt) |
+| **Methane_20SCP.pdf** | allfed | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Methane_20SCP.pdf.txt) · [Inglés TXT](English%2C%20Original/posts/Methane_20SCP.pdf.txt) |

@@ -2318,7 +2318,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · allfed / H2_20SCP_20ASRS.pdf.txt · 1C3WVNIgH1lOwESoNLg-qQuTLwjT8IrCg · 94 KB · txt · es done 2026-12-22 (12/12 batches, `Español/posts/H2_20SCP_20ASRS.pdf.txt`)
 - [x] synthetic.pdf.txt · 1dGAKyRQa9uJ-zo_YCCUlwx0U9EQFOvQh · 99 KB · txt · allfed · es done 2026-10-28 (13/13 batches, `Español/posts/synthetic.pdf.txt`; the file was a PDF dump with one word per line, reflowed into paragraphs before splitting; the connector cut the last ~0.9 KB of the references)
 - [x] es · allfed / rapid_repurposing.pdf.txt · 1fScUeNzq9zVptqKIZmX_1iABW4tSTkWA · 102 KB · txt · es done 2026-12-23 (13/13 batches, `Español/posts/rapid_repurposing.pdf.txt`)
-- [ ] es · allfed / Methane_20SCP.pdf.txt · 1Np9xEFyeZeiHV8b5kPerlE-JuFPNBJpO · 103 KB · txt
+- [x] es · allfed / Methane_20SCP.pdf.txt · 1Np9xEFyeZeiHV8b5kPerlE-JuFPNBJpO · 103 KB · txt · es done 2026-12-23 (13/13 batches, `Español/posts/Methane_20SCP.pdf.txt`)
 - [ ] es · allfed / Long-term_20cost-effectiveness_20of_20interventions_20for_20loss_20of_20electricity_20or_20industry.pdf.txt · 1VpwdkM5IlmuTRILIt_Pg5_L2G7tIKfQP · 113 KB · txt
 - [ ] es · allfed / Nutrition_20in_20ASRS.pdf.txt · 1ZMn96JaxbcyQz9KO0IvBqhnY-CMbjH4Y · 115 KB · txt
 - [ ] es · allfed / Corrosion_20CLE_20YiaJang_20thesis.pdf.txt · 1NfpDNqFCVRpglYEOy7XYT0_3nSi1wIxY · 123 KB · txt
