@@ -2683,9 +2683,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · Alignment Forum / A central AI alignment problem﹕ capabilities generalization, and the sharp left turn - AI Alignment Forum.txt · 16KvYlhATFvUo39iZWLFgayOMCjLV_o6C · 54 KB · txt · es done 2026-11-07 (8/8 batches, `Español/posts/A central AI alignment problem﹕ capabilities generalization, and the sharp left turn - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / Simulators, constraints, and goal agnosticism﹕ porbynotes vol. 1 - AI Alignment Forum.txt · 1UUC2IlhQqMHHa_qSrvY2wudD4qTDo_xB · 67 KB · txt · es done 2026-12-22 (9/9 batches, `Español/posts/Simulators, constraints, and goal agnosticism﹕ porbynotes vol. 1 - AI Alignment Forum.txt`)
 - [x] es · Alignment Forum / How to pursue a career in technical AI alignment - AI Alignment Forum.txt · 1J8ZaMRWZ0_0YPgOFkKz23FbvoYOwKS6C · 71 KB · txt · es done 2026-12-22 (10/10 batches, `Español/posts/How to pursue a career in technical AI alignment - AI Alignment Forum.txt`)
-- [ ] es · Alignment Forum / Another (outer) alignment failure story - AI Alignment Forum.txt · 1BSQl4qKDVOLAx5pH5Wz25GLeits78hzB · 83 KB · txt
-- [ ] es · Alignment Forum / Towards a New Impact Measure - AI Alignment Forum.txt · 1go3UeU9hHN-Zjc1mNxt_rc3OSZcti2U6 · 90 KB · txt
-- [ ] es · Alignment Forum / Infra-Bayesian physicalism﹕ a formal theory of naturalized induction - AI Alignment Forum.txt · 1QA28PPaGgxh5SiDqmi20AUWwsjhrxPG9 · 94 KB · txt
+- [x] es · Alignment Forum / Another (outer) alignment failure story - AI Alignment Forum.txt · 1BSQl4qKDVOLAx5pH5Wz25GLeits78hzB · 83 KB · txt · es done 2026-12-23 (12/12 batches, `Español/posts/Another (outer) alignment failure story - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Towards a New Impact Measure - AI Alignment Forum.txt · 1go3UeU9hHN-Zjc1mNxt_rc3OSZcti2U6 · 90 KB · txt · es done 2026-12-23 (13/13 batches, `Español/posts/Towards a New Impact Measure - AI Alignment Forum.txt`)
+- [x] es · Alignment Forum / Infra-Bayesian physicalism﹕ a formal theory of naturalized induction - AI Alignment Forum.txt · 1QA28PPaGgxh5SiDqmi20AUWwsjhrxPG9 · 94 KB · txt · es done 2026-12-23 (13/13 batches, `Español/posts/Infra-Bayesian physicalism﹕ a formal theory of naturalized induction - AI Alignment Forum.txt`)
 - [-] es · book pdfs / .DS_Store.txt · 1b3FW-JfV058ArZc6NsEhRPTefK5kxexm · 1 KB · txt · macOS metadata, not a text
 - [-] es · book pdfs / History / .DS_Store.txt · 1njh3h3edNWOGi54wcR-KBxmyREt0qeDL · 1 KB · txt · macOS metadata, not a text
 - [-] es · book pdfs / Math, engineering, hard science / .DS_Store.txt · 1G3SpRm4hJyL-hiZAhapQ9y27zgbnuLLn · 1 KB · txt · macOS metadata, not a text
@@ -2873,8 +2873,8 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688259788_simon.txt · 1NsFHXSfpLFvZtnrZ7_XkTbUDelzVxj2z · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/1688259788_simon.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259789_jaime.txt · 1n5FSLZgPg6fbM-mOvO5ho37ojKylinFU · 61 KB · txt · es done 2026-12-17 (8/8 batches, `Español/posts/1688259789_jaime.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs155transcript.txt · 1oTFiRtKPBxodd79csiCmiNKlpPI6DmIM · 62 KB · txt · es done 2026-12-17 (7/7 batches, `Español/posts/rs155transcript.txt`)
-- [ ] es · transcripts / Lunar Society selected transcripts / 21_ David Deutsch - AI, America, Fun, & Bayes.txt · 12PH0Li_UWL6727frGQPpb7s_3U6wOBZS · 63 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs187transcript.txt · 11D4FokLj12zIXttkwGk3UtSzoCotZk63 · 64 KB · txt
+- [x] es · transcripts / Lunar Society selected transcripts / 21_ David Deutsch - AI, America, Fun, & Bayes.txt · 12PH0Li_UWL6727frGQPpb7s_3U6wOBZS · 63 KB · txt · es done 2026-12-23 (8/8 batches, `Español/posts/transcripts 21_ David Deutsch - AI, America, Fun, & Bayes.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs187transcript.txt · 11D4FokLj12zIXttkwGk3UtSzoCotZk63 · 64 KB · txt · es done 2026-12-23 (8/8 batches, `Español/posts/rs187transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs143transcript.txt · 1fxJyZTo-G6XZJin6WV8MGt-W_aX3gyr0 · 66 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs139transcript.txt · 1_oPyd3EIaNqNLeMWP34sYwOuehJE8sq5 · 67 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs193transcript.txt · 1yR3cO9ymo5ENML7fjXgufWxl84yDmj2m · 67 KB · txt
