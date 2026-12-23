@@ -2323,7 +2323,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · allfed / Nutrition_20in_20ASRS.pdf.txt · 1ZMn96JaxbcyQz9KO0IvBqhnY-CMbjH4Y · 115 KB · txt · es done 2026-12-23 (15/15 batches, `Español/posts/Nutrition_20in_20ASRS.pdf.txt`)
 - [x] es · allfed / Corrosion_20CLE_20YiaJang_20thesis.pdf.txt · 1NfpDNqFCVRpglYEOy7XYT0_3nSi1wIxY · 123 KB · txt · es done 2026-12-23 (15/15 batches, `Español/posts/Corrosion_20CLE_20YiaJang_20thesis.pdf.txt`)
 - [ ] es · allfed / Long_term_cost_effectiveness_of_resilien.pdf.txt · 1NY4KvdWlztKuppNfamXn0XLMMMUACaSi · 125 KB · txt
-- [ ] es · allfed / Crop_20yield_20loss_20without_20industry_20Jess_20thesis.pdf.txt · 1KfB4qSCYKi48ed6XPN8GWWGujSs2Vpz3 · 125 KB · txt
+- [x] es · allfed / Crop_20yield_20loss_20without_20industry_20Jess_20thesis.pdf.txt · 1KfB4qSCYKi48ed6XPN8GWWGujSs2Vpz3 · 125 KB · txt · es done 2026-12-23 (16/16 batches, `Español/posts/Crop_20yield_20loss_20without_20industry_20Jess_20thesis.pdf.txt`)
 - [ ] es · allfed / the_potential.pdf.txt · 1utdX4swZK2seiEU33Kd6esGwjiLlMkch · 164 KB · txt
 - [-] es · chai / ail2.52.txt · 1UKroOn1kvtTENTKCJMk31IfDWiUvHQcN · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · chai / pnas.1620742114.txt · 1FpUvFps9-zMy3jB-UvU3o2unwFk4MP1m · 1 KB · txt · under 2 KB: empty page or stub
