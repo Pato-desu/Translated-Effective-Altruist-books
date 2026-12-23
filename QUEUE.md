@@ -2880,7 +2880,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / rationally speaking transcripts / rs193transcript.txt · 1yR3cO9ymo5ENML7fjXgufWxl84yDmj2m · 67 KB · txt · es done 2026-12-23 (9/9 batches, `Español/posts/rs193transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259770_karpur.txt · 1K_d9HvUpYvzFA9B8k06JSlJ7GqHzvkXv · 74 KB · txt · es done 2026-12-23 (10/10 batches, `Español/posts/1688259770_karpur.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688148044_.txt · 1T1SEDrWrpjSWOQgIAbPUbxJynl_95Lhj · 74 KB · txt · es done 2026-12-23 (10/10 batches, `Español/posts/transcripts 1688148044_.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs141transcript.txt · 1_EGUeeeHMJMPnQ9Mb2KHem95KcKkNyxi · 77 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs141transcript.txt · 1_EGUeeeHMJMPnQ9Mb2KHem95KcKkNyxi · 77 KB · txt · es done 2026-12-23 (6/6 batches, `Español/posts/rs141transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs160transcript.txt · 181ziYDTRX-8v-wNrOy69sLzItDNW4xJ3 · 78 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs186transcript.txt · 1XWGrENvzcGwUxfFkC_qyuXAQwbCPCbn_ · 80 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259770_farmer.txt · 12K-4P-8rJqsLH3Auao4QgHVQDhAeRpol · 80 KB · txt

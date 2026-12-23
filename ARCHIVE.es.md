@@ -2692,3 +2692,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **rs193transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs193transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs193transcript.txt) |
 | **1688259770_karpur** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259770_karpur.txt) · [Inglés TXT](English%2C%20Original/posts/1688259770_karpur.txt) |
 | **transcripts 1688148044_** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/transcripts%201688148044_.txt) · [Inglés TXT](English%2C%20Original/posts/transcripts%201688148044_.txt) |
+| **rs141transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs141transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs141transcript.txt) |
