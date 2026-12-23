@@ -2700,3 +2700,4 @@
 | **Nutrition_20in_20ASRS.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Nutrition_20in_20ASRS.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Nutrition_20in_20ASRS.pdf.txt) |
 | **rs160transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs160transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs160transcript.txt) |
 | **rs186transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs186transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs186transcript.txt) |
+| **1688259770_farmer** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259770_farmer.txt) · [英语 TXT](English%2C%20Original/posts/1688259770_farmer.txt) |

@@ -2701,3 +2701,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **Nutrition_20in_20ASRS.pdf** | allfed | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/Nutrition_20in_20ASRS.pdf.txt) · [English TXT](English%2C%20Original/posts/Nutrition_20in_20ASRS.pdf.txt) |
 | **rs160transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs160transcript.txt) · [English TXT](English%2C%20Original/posts/rs160transcript.txt) |
 | **rs186transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs186transcript.txt) · [English TXT](English%2C%20Original/posts/rs186transcript.txt) |
+| **1688259770_farmer** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259770_farmer.txt) · [English TXT](English%2C%20Original/posts/1688259770_farmer.txt) |
