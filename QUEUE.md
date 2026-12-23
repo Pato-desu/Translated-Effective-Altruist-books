@@ -2193,7 +2193,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · good food institute research library / fpls-12-630396.txt · 1pk9prxNdfSl4Gr9ycuPlvNaqEZDdEAEP · 112 KB · txt · es done 2026-12-20 (14/14 batches, `Español/posts/fpls-12-630396.txt`)
 - [x] es · good food institute research library / nihms-1570273.txt · 16XbppIIJMs0Fp2kAY4zhKGYDfyl5VcIr · 119 KB · txt · es done 2026-12-20 (15/15 batches, `Español/posts/nihms-1570273.txt`)
 - [x] es · good food institute research library / foods-10-00260.txt · 1-Nq_nueBhHNMjEcwzPQsM4B3Nezybf1r · 138 KB · txt · es done 2026-12-22 (17/17 batches, `Español/posts/foods-10-00260.txt`)
-- [ ] es · good food institute research library / foods-10-00600.txt · 156cZ789RBPOxMxxF2sl1oL6zn7Lds6ph · 144 KB · txt
+- [x] es · good food institute research library / foods-10-00600.txt · 156cZ789RBPOxMxxF2sl1oL6zn7Lds6ph · 144 KB · txt · es done 2026-12-23 (18/18 batches, `Español/posts/foods-10-00600.txt`)
 - [x] es · malaria consortium / 1688272541_sumrespeformanceinfographics.txt · 17B0ySrqKuN6WZVsjfjW_eA7xMQ5lmxqL · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/1688272541_sumrespeformanceinfographics.txt`)
 - [x] es · malaria consortium / 1688272538_mapdpresentationeffectivemalariaprevention.txt · 1bsXsKZSU-eeTt_VG-NrmknQoy-DAL5mi · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/1688272538_mapdpresentationeffectivemalariaprevention.txt`)
 - [x] es · malaria consortium / 1688272496_221028astmh_tedilahabtefinal.txt · 1p_om80WS5VQBUiNhC6QU3F_Sb5gNGCEp · 4 KB · txt · es done 2026-10-30 (1/1 batches, `Español/posts/1688272496_221028astmh_tedilahabtefinal.txt`)
@@ -2321,7 +2321,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · allfed / Methane_20SCP.pdf.txt · 1Np9xEFyeZeiHV8b5kPerlE-JuFPNBJpO · 103 KB · txt · es done 2026-12-23 (13/13 batches, `Español/posts/Methane_20SCP.pdf.txt`)
 - [x] es · allfed / Long-term_20cost-effectiveness_20of_20interventions_20for_20loss_20of_20electricity_20or_20industry.pdf.txt · 1VpwdkM5IlmuTRILIt_Pg5_L2G7tIKfQP · 113 KB · txt · es done 2026-12-23 (14/14 batches, `Español/posts/Long-term_20cost-effectiveness_20of_20interventions_20for_20loss_20of_20electricity_20or_20industry.pdf.txt`)
 - [x] es · allfed / Nutrition_20in_20ASRS.pdf.txt · 1ZMn96JaxbcyQz9KO0IvBqhnY-CMbjH4Y · 115 KB · txt · es done 2026-12-23 (15/15 batches, `Español/posts/Nutrition_20in_20ASRS.pdf.txt`)
-- [ ] es · allfed / Corrosion_20CLE_20YiaJang_20thesis.pdf.txt · 1NfpDNqFCVRpglYEOy7XYT0_3nSi1wIxY · 123 KB · txt
+- [x] es · allfed / Corrosion_20CLE_20YiaJang_20thesis.pdf.txt · 1NfpDNqFCVRpglYEOy7XYT0_3nSi1wIxY · 123 KB · txt · es done 2026-12-23 (15/15 batches, `Español/posts/Corrosion_20CLE_20YiaJang_20thesis.pdf.txt`)
 - [ ] es · allfed / Long_term_cost_effectiveness_of_resilien.pdf.txt · 1NY4KvdWlztKuppNfamXn0XLMMMUACaSi · 125 KB · txt
 - [ ] es · allfed / Crop_20yield_20loss_20without_20industry_20Jess_20thesis.pdf.txt · 1KfB4qSCYKi48ed6XPN8GWWGujSs2Vpz3 · 125 KB · txt
 - [ ] es · allfed / the_potential.pdf.txt · 1utdX4swZK2seiEU33Kd6esGwjiLlMkch · 164 KB · txt

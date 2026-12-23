@@ -2703,3 +2703,5 @@
 | **1688259770_farmer** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259770_farmer.txt) · [英语 TXT](English%2C%20Original/posts/1688259770_farmer.txt) |
 | **1688272516_smcphilanthropyreport2020** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688272516_smcphilanthropyreport2020.txt) · [英语 TXT](English%2C%20Original/posts/1688272516_smcphilanthropyreport2020.txt) |
 | **1688272485_malariaconsortiumscmpsiendofprojectreportupdate** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt) · [英语 TXT](English%2C%20Original/posts/1688272485_malariaconsortiumscmpsiendofprojectreportupdate.txt) |
+| **foods-10-00600** | good food institute research library | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/foods-10-00600.txt) · [英语 TXT](English%2C%20Original/posts/foods-10-00600.txt) |
+| **Corrosion_20CLE_20YiaJang_20thesis.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Corrosion_20CLE_20YiaJang_20thesis.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Corrosion_20CLE_20YiaJang_20thesis.pdf.txt) |
