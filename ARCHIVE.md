@@ -2695,3 +2695,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **transcripts 1688148044_** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/transcripts%201688148044_.txt) · [English TXT](English%2C%20Original/posts/transcripts%201688148044_.txt) |
 | **rs141transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs141transcript.txt) · [English TXT](English%2C%20Original/posts/rs141transcript.txt) |
 | **viewcontent.cgi_article=1689&context=jleg** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/viewcontent.cgi_article%3D1689%26context%3Djleg.txt) · [English TXT](English%2C%20Original/posts/viewcontent.cgi_article%3D1689%26context%3Djleg.txt) |
+| **rapid_repurposing.pdf** | allfed | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rapid_repurposing.pdf.txt) · [English TXT](English%2C%20Original/posts/rapid_repurposing.pdf.txt) |

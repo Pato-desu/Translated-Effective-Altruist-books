@@ -2694,3 +2694,4 @@
 | **transcripts 1688148044_** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/transcripts%201688148044_.txt) · [英语 TXT](English%2C%20Original/posts/transcripts%201688148044_.txt) |
 | **rs141transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs141transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs141transcript.txt) |
 | **viewcontent.cgi_article=1689&context=jleg** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/viewcontent.cgi_article%3D1689%26context%3Djleg.txt) · [英语 TXT](English%2C%20Original/posts/viewcontent.cgi_article%3D1689%26context%3Djleg.txt) |
+| **rapid_repurposing.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rapid_repurposing.pdf.txt) · [英语 TXT](English%2C%20Original/posts/rapid_repurposing.pdf.txt) |
