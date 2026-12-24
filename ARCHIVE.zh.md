@@ -2711,3 +2711,7 @@
 | **rs142transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs142transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs142transcript.txt) |
 | **transcripts 1688148027_** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/transcripts%201688148027_.txt) · [英语 TXT](English%2C%20Original/posts/transcripts%201688148027_.txt) |
 | **rs145transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs145transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs145transcript.txt) |
+| **rs140transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs140transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs140transcript.txt) |
+| **1688259765_sevilla** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259765_sevilla.txt) · [英语 TXT](English%2C%20Original/posts/1688259765_sevilla.txt) |
+| **rs138transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs138transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs138transcript.txt) |
+| **1688259772_bicchieri** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259772_bicchieri.txt) · [英语 TXT](English%2C%20Original/posts/1688259772_bicchieri.txt) |

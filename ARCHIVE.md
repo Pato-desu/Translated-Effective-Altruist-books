@@ -2712,3 +2712,7 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **rs142transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs142transcript.txt) · [English TXT](English%2C%20Original/posts/rs142transcript.txt) |
 | **transcripts 1688148027_** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/transcripts%201688148027_.txt) · [English TXT](English%2C%20Original/posts/transcripts%201688148027_.txt) |
 | **rs145transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs145transcript.txt) · [English TXT](English%2C%20Original/posts/rs145transcript.txt) |
+| **rs140transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs140transcript.txt) · [English TXT](English%2C%20Original/posts/rs140transcript.txt) |
+| **1688259765_sevilla** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259765_sevilla.txt) · [English TXT](English%2C%20Original/posts/1688259765_sevilla.txt) |
+| **rs138transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs138transcript.txt) · [English TXT](English%2C%20Original/posts/rs138transcript.txt) |
+| **1688259772_bicchieri** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259772_bicchieri.txt) · [English TXT](English%2C%20Original/posts/1688259772_bicchieri.txt) |
