@@ -2715,3 +2715,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **1688259765_sevilla** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259765_sevilla.txt) · [Inglés TXT](English%2C%20Original/posts/1688259765_sevilla.txt) |
 | **rs138transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs138transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs138transcript.txt) |
 | **1688259772_bicchieri** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259772_bicchieri.txt) · [Inglés TXT](English%2C%20Original/posts/1688259772_bicchieri.txt) |
+| **1688259787_peter** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259787_peter.txt) · [Inglés TXT](English%2C%20Original/posts/1688259787_peter.txt) |
