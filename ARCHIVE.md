@@ -2717,3 +2717,6 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **rs138transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs138transcript.txt) · [English TXT](English%2C%20Original/posts/rs138transcript.txt) |
 | **1688259772_bicchieri** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259772_bicchieri.txt) · [English TXT](English%2C%20Original/posts/1688259772_bicchieri.txt) |
 | **1688259787_peter** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259787_peter.txt) · [English TXT](English%2C%20Original/posts/1688259787_peter.txt) |
+| **1688259762_grace** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259762_grace.txt) · [English TXT](English%2C%20Original/posts/1688259762_grace.txt) |
+| **1688259774_glen** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259774_glen.txt) · [English TXT](English%2C%20Original/posts/1688259774_glen.txt) |
+| **1688259773_hilton** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259773_hilton.txt) · [English TXT](English%2C%20Original/posts/1688259773_hilton.txt) |

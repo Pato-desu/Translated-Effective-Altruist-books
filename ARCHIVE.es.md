@@ -2716,3 +2716,6 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **rs138transcript** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/rs138transcript.txt) · [Inglés TXT](English%2C%20Original/posts/rs138transcript.txt) |
 | **1688259772_bicchieri** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259772_bicchieri.txt) · [Inglés TXT](English%2C%20Original/posts/1688259772_bicchieri.txt) |
 | **1688259787_peter** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259787_peter.txt) · [Inglés TXT](English%2C%20Original/posts/1688259787_peter.txt) |
+| **1688259762_grace** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259762_grace.txt) · [Inglés TXT](English%2C%20Original/posts/1688259762_grace.txt) |
+| **1688259774_glen** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259774_glen.txt) · [Inglés TXT](English%2C%20Original/posts/1688259774_glen.txt) |
+| **1688259773_hilton** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259773_hilton.txt) · [Inglés TXT](English%2C%20Original/posts/1688259773_hilton.txt) |
