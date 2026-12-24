@@ -2884,9 +2884,9 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / rationally speaking transcripts / rs160transcript.txt · 181ziYDTRX-8v-wNrOy69sLzItDNW4xJ3 · 78 KB · txt · es done 2026-12-23 (9/9 batches, `Español/posts/rs160transcript.txt`)
 - [x] es · transcripts / rationally speaking transcripts / rs186transcript.txt · 1XWGrENvzcGwUxfFkC_qyuXAQwbCPCbn_ · 80 KB · txt · es done 2026-12-23 (10/10 batches, `Español/posts/rs186transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259770_farmer.txt · 12K-4P-8rJqsLH3Auao4QgHVQDhAeRpol · 80 KB · txt · es done 2026-12-23 (11/11 batches, `Español/posts/1688259770_farmer.txt`)
-- [ ] es · transcripts / rationally speaking transcripts / rs142transcript.txt · 1TkXvf7ljEAw0o6vpV9jzbrlkgNd-M6ww · 81 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688148027_.txt · 15Y6AoB3TjiMbO3DX-bdwtSedrC8nG3Y0 · 83 KB · txt
-- [ ] es · transcripts / rationally speaking transcripts / rs145transcript.txt · 1zxds_GxGUTB3CTyBg0tQKuSybDjGID_E · 86 KB · txt
+- [x] es · transcripts / rationally speaking transcripts / rs142transcript.txt · 1TkXvf7ljEAw0o6vpV9jzbrlkgNd-M6ww · 81 KB · txt · es done 2026-12-24 (6/6 batches, `Español/posts/rs142transcript.txt`)
+- [x] es · transcripts / hear this idea transcripts / 1688148027_.txt · 15Y6AoB3TjiMbO3DX-bdwtSedrC8nG3Y0 · 83 KB · txt · es done 2026-12-24 (11/11 batches, `Español/posts/transcripts 1688148027_.txt`)
+- [x] es · transcripts / rationally speaking transcripts / rs145transcript.txt · 1zxds_GxGUTB3CTyBg0tQKuSybDjGID_E · 86 KB · txt · es done 2026-12-24 (7/7 batches, `Español/posts/rs145transcript.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs140transcript.txt · 175AylXdoBVEcYhEhqJ8nxubc9tYIH0uk · 87 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259765_sevilla.txt · 1cAOlhDmKK25x9pKFyTkPDZ1hA7JTvfKI · 87 KB · txt
 - [ ] es · transcripts / rationally speaking transcripts / rs138transcript.txt · 1MYm2e1tA_U28uOh2PE_Q_fpq9vNdxN3l · 89 KB · txt

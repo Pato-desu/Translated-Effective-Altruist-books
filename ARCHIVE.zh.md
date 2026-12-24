@@ -2708,3 +2708,6 @@
 | **Crop_20yield_20loss_20without_20industry_20Jess_20thesis.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Crop_20yield_20loss_20without_20industry_20Jess_20thesis.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Crop_20yield_20loss_20without_20industry_20Jess_20thesis.pdf.txt) |
 | **1688272468_asianets** | malaria consortium | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688272468_asianets.txt) · [英语 TXT](English%2C%20Original/posts/1688272468_asianets.txt) |
 | **Long_term_cost_effectiveness_of_resilien.pdf** | allfed | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Long_term_cost_effectiveness_of_resilien.pdf.txt) · [英语 TXT](English%2C%20Original/posts/Long_term_cost_effectiveness_of_resilien.pdf.txt) |
+| **rs142transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs142transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs142transcript.txt) |
+| **transcripts 1688148027_** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/transcripts%201688148027_.txt) · [英语 TXT](English%2C%20Original/posts/transcripts%201688148027_.txt) |
+| **rs145transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs145transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs145transcript.txt) |
