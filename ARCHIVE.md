@@ -2721,3 +2721,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **1688259774_glen** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259774_glen.txt) · [English TXT](English%2C%20Original/posts/1688259774_glen.txt) |
 | **1688259773_hilton** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259773_hilton.txt) · [English TXT](English%2C%20Original/posts/1688259773_hilton.txt) |
 | **mi19book-hcai** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/mi19book-hcai.txt) · [English TXT](English%2C%20Original/posts/mi19book-hcai.txt) |
+| **eda-insight_ai_en** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/eda-insight_ai_en.txt) · [English TXT](English%2C%20Original/posts/eda-insight_ai_en.txt) |
