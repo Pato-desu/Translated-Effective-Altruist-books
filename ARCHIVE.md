@@ -2722,3 +2722,5 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **1688259773_hilton** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259773_hilton.txt) · [English TXT](English%2C%20Original/posts/1688259773_hilton.txt) |
 | **mi19book-hcai** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/mi19book-hcai.txt) · [English TXT](English%2C%20Original/posts/mi19book-hcai.txt) |
 | **eda-insight_ai_en** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/eda-insight_ai_en.txt) · [English TXT](English%2C%20Original/posts/eda-insight_ai_en.txt) |
+| **arxiv papers (rough) 333651752** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%20333651752.txt) · [English TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%20333651752.txt) |
+| **MLLEOA-5** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/MLLEOA-5.txt) · [English TXT](English%2C%20Original/posts/MLLEOA-5.txt) |
