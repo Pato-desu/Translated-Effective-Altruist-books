@@ -3003,7 +3003,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / hfm.20996.txt · 1p7uPVLDk6_UmJ7xVdoWa-FoG8wWccvOg · 69 KB · txt · es done 2026-12-25 (9/9 batches, `Español/posts/hfm.20996.txt`)
 - [x] es · arxiv papers (rough) / 32.txt · 1VSYAzHdRloz83RXZUI0xKilcE6iu7X_A · 70 KB · txt · es done 2026-12-25 (9/9 batches, `Español/posts/arxiv papers (rough) 32.txt`)
 - [x] es · arxiv papers (rough) / 88.txt · 1AkcI0L-AwkcZB24bU1H1GfUGNuvxz9KD · 70 KB · txt · es done 2026-12-25 (9/9 batches, `Español/posts/arxiv papers (rough) 88.txt`)
-- [ ] es · arxiv papers (rough) / Wildenburg_6263585_Thesis.pdf_sequence=1&isAllowed=y.txt · 1qAabTlpd_enJCZxl1DdbVGAKSBgh06pb · 73 KB · txt
+- [x] es · arxiv papers (rough) / Wildenburg_6263585_Thesis.pdf_sequence=1&isAllowed=y.txt · 1qAabTlpd_enJCZxl1DdbVGAKSBgh06pb · 73 KB · txt · es done 2026-12-25 (9/9 batches, `Español/posts/Wildenburg_6263585_Thesis.pdf_sequence=1&isAllowed=y.txt`)
 - [ ] es · arxiv papers (rough) / 2749.txt · 1YLhR8f4lPLMLDfMDX88SqJHCUXiyYraY · 74 KB · txt
 - [ ] es · arxiv papers (rough) / 2022-7_20-_20Ordinary_20Meaning_20of_20Existential_20Risk.txt · 1lmBi_ucX1xXkjtNFBpgj_031Hh9zuGpA · 74 KB · txt
 - [ ] es · arxiv papers (rough) / w26130.txt · 1JQqodLldAExTL5-pLD3othXPsFxHqoMZ · 75 KB · txt

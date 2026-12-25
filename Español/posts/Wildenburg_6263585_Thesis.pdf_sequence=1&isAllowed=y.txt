@@ -1,0 +1,1290 @@
+Juegos de asistencia hibridados y alineación de valores
+Frank Wildenburg (6263585)
+Supervisor: dr. Natasha Alechina
+Segundo evaluador: dr. Janneke van Lith
+Resumen
+Una propuesta bastante reciente en el estudio de la alineación de valores es el ju-
+ego de asistencia, en el cual los agentes inicialmente inseguros aprenden a maximizar las pre-
+ferencias humanas observando el comportamiento humano. Aquí proponemos que
+los agentes basados en juegos de asistencia podrían beneficiarse de ser "hibridados"
+con otras técnicas de IA. Para describir estos sistemas hibridados,
+consideramos primero las ventajas y desventajas de los juegos de asistencia, an-
+tes de examinar de qué maneras puede funcionar un agente hibridado y cómo
+un agente basado en juegos de asistencia con suficientes recursos computacionales
+podría verse motivado a crear un sistema hibridado utilizando otra(s) técnica(s) de IA.
+Para ilustrar los efectos beneficiosos de un sistema hibridado,
+consideramos las formas en que los efectos de estos sistemas podrían cumplir con los requisitos
+de la IA confiable descritos por el Grupo de Expertos de Alto Nivel sobre Inteligencia
+Artificial de la Unión Europea.
+Palabras clave: Alineación de valores, juegos de asistencia, IA confiable
+Una tesis de 15 ECTS presentada en cumplimiento de los requisitos del
+Grado en Inteligencia Artificial en la Universidad de Utrecht,
+presentada el 27 de noviembre de 2020
+Con mi sincero agradecimiento a todas las personas que me ayudaron durante
+este periodo, cuyo número es tan grande como la cantidad de ayuda que brindaron
+Índice
+Introducción 3
+Multidisciplinariedad y contexto social . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Juegos de asistencia 4
+Formalización (Hadfield-Menell et al., 2016) . . . . . . . . . . . . . . . . . . . . . . . . 4
+Ventajas de los juegos de asistencia . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Desventajas y limitaciones de los juegos de asistencia . . . . . . . . . . . . . . . . . . . . . . 6
+Estudio de caso . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Hibridación de agentes 8
+Definición de agentes de juegos de asistencia hibridados . . . . . . . . . . . . . . . . . . . 8
+Viabilidad de los agentes de juegos de asistencia hibridados . . . . . . . . . . . . . . . . . . . 9
+Revisión del estudio de caso . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Agentes de juegos de asistencia hibridados como IA confiable 10
+Componentes de la IA confiable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Requisitos de la IA confiable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Beneficios de los agentes de juegos de asistencia hibridados . . . . . . . . . . . . . . . . . . 11
+Conclusiones 13
+Trabajo futuro . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Referencias 13
+Introducción
+Existe una presencia cada vez mayor de agentes artificiales que in-
+teractúan con los humanos y el mundo que los rodea para alcanzar
+varios objetivos, por lo general en interés del bienestar individual o
+social. Esta presencia ha tenido efectos positivos significativos
+en el transporte, la salud, la ciencia climática y muchas
+otras áreas (Russell & Norvig, 2020, Capítulo 1).
+Sin embargo, también hay una mayor conciencia del hecho
+de que los efectos de los agentes artificiales no son necesariamente positivos.
+En los últimos años, podemos observar sistemas de recomendación que maximizan
+los clics cambiando las preferencias de los visitantes
+—en lugar de recomendar contenido relevante— y, al hacerlo,
+generan polarización (Alfano, Fard, Carter, Clutton
+y Klein, 2020). A mayor escala temporal, se han planteado
+escenarios en los que agentes artificiales que persiguen objetivos aparentemente
+inofensivos causan amenazas existenciales, como el maximizador
+de clips de papel de Bostrom (2003).
+La cuestión de cómo lograr una colaboración exitosa
+entre los sistemas de IA y los humanos se ha formalizado en la literatura
+sobre seguridad de la IA como el problema de la alineación de valores (Amodei et
+al., 2016). Bostrom (2014) describe a grandes rasgos tres posibles
+enfoques para la alineación de valores: empezar con un agente que ya
+esté cargado de valores encomiables (como podría ocurrir cuando se logre
+la emulación de cerebro completo), especificar directamente
+en su programación los valores que queremos que tenga el agente,
+o crear algún mecanismo mediante el cual el agente pueda
+obtener valores basándose en su entorno.
+Debido a los recientes desarrollos en el campo de la inteligencia artificial,
+se ha investigado mucho sobre el segundo y
+el tercero de estos enfoques. La especificación de valores puede realizarse
+de muchas maneras diferentes, desde enfoques basados en normas
+en los que se especifican muchos valores distintos hasta métodos de aprendizaje automático
+en los que la única función que el agente
+debe optimizar representa un único valor (Russell & Norvig, 2020).
+2020).
+Sin embargo, en su libro reciente, Russell sostiene que cualquier enfoque
+que utilice valores especificados por humanos es intrínsecamente
+defectuoso debido a que los humanos no conocen todos los detalles
+de los valores que poseen (Russell, 2019). Por lo tanto, especificar un valor
+aparentemente encomiable podría tener efectos perjudiciales
+en alguna situación no prevista. En su lugar, un enfoque mejor
+utiliza los siguientes tres principios:
+1. El único objetivo de los agentes artificiales es maximizar las preferencias
+humanas.
+2. El agente debe dudar inicialmente acerca de estas preferen-
+cias.
+3. La mejor fuente de información sobre estas preferencias es
+el comportamiento humano.
+Utilizando estos principios, Russell propone emplear el concepto
+de juegos de asistencia. En estos juegos de asistencia, los agentes in-
+tentan satisfacer las preferencias humanas de las cuales ellos mismos
+posiblemente duden. Cuando no esté seguro sobre los efectos positivos
+de un plan, el agente puede adquirir información adicional permitiendo que los humanos decidan si permiten al agente ejecutar
+su plan o si apagan al agente. Con el tiempo, esta información
+permitirá a los agentes alcanzar puntos en los que tengan la confianza
+suficiente para iniciar sus planes sin consultar a los humanos, al tiempo que
+poseen valores que coinciden con los de los humanos de quienes aprendieron
+.
+Según Russell, los agentes basados en estos juegos de
+asistencia tienen varios beneficios: permiten una interrumpibilidad segura,
+garantizando que el agente no intente evitar ser apagado
+cuando un humano desee hacerlo; ayudan a evitar la manipulación de la recompensa (*wirehead-
+ing*), en la cual el agente intenta ajustar la señal de recompensa
+que recibe; y los agentes basados en juegos de asistencia
+podrían ser propensos a evitar peligros en casos de autorre-
+mejora recursiva.
+Si bien los argumentos a favor de estas ventajas de los agentes
+basados en juegos de asistencia son sólidos, también observamos algunos posibles
+peligros en los agentes fundamentados en estos principios. Específicamente,
+existen riesgos con preguntas más complejas respecto a las preferen-
+cias, tales como qué hacer en casos de preferencias que sean
+contradictorias ya sea dentro de una persona o entre múltiples personas;
+si los agentes que maximizan las preferencias deben obedecer siempre las ór-
+denes que se les dan; y si los agentes se comportarán siempre de la misma
+manera en situaciones sin un supervisor que en situaciones similares
+esperadas con un supervisor.
+Para contrarrestar algunas de estas desventajas de los agentes
+basados en juegos de asistencia, proponemos y describimos agentes basados
+en una forma hibridada, en la cual los diseños de sistemas tradicionales
+en los que se especifican los valores se combinan con los juegos de
+asistencia. Para mostrar los posibles beneficios de dichos agentes, de-
+scribimos posibles escenarios en los cuales se podrían obtener ventajas.
+Para ello, utilizamos las Pautas éticas para una IA fiable
+publicadas por el Grupo de Expertos de Alto Nivel sobre Inteligencia
+Artificial de la Unión Europea.
+El resto de este documento está estructurado de la siguiente manera. Primero,
+describiremos los juegos de asistencia y sus ventajas y
+desventajas, mostrando cómo estas (des)ventajas podrían mani-
+festarse con la ayuda de un estudio de caso. Utilizando estos
+hechos, describiremos una manera en la que se puede implementar una forma hibridada de
+inteligencia artificial que utilice tanto juegos de asistencia como sistemas tradi-
+cionales. A continuación, mostraremos cómo
+dicho agente hibridado podría evitar los efectos perjudiciales
+mostrados en el estudio de caso, y describiremos cómo tales sistemas hibridados
+se pueden utilizar para cumplir los requisitos de la inteligencia artificial
+confiable descritos por las Pautas éticas para una IA fiable
+. Finalmente, concluimos y describimos posibles
+direcciones para futuras investigaciones.
+Multidisciplinariedad y contexto social
+Aunque esta investigación se sitúa ante todo dentro del
+campo de la inteligencia artificial, esto no significa que pueda
+considerarse monodisciplinaria. Después de todo, la inteligencia
+artificial siempre se ha situado entre las humanidades, las ciencias
+sociales y las ciencias exactas. Como tal, cualquier investigación
+sobre inteligencia artificial, y especialmente sobre aspectos más
+fundamentales de la inteligencia artificial, como el diseño óptimo
+de agentes, puede abordarse como inherentemente multidisciplinaria.
+De manera similar, la necesidad de integrar la inteligencia artificial
+teórica con políticas concretas elaboradas por instituciones como la
+Unión Europea o la UNESCO requiere un enfoque de investigación
+socialmente consciente. Es por estas dos razones que esta tesis
+puede considerarse que cumple con los requisitos para una Tesis
+de Honor en Humanidades.
+Juegos de asistencia
+Los juegos de asistencia, también conocidos como juegos de apren-
+dizaje por refuerzo inverso cooperativo (CIRL), se basan en el campo más antiguo
+del aprendizaje por refuerzo inverso o IRL. Un algoritmo de IRL
+intenta determinar la función de recompensa de un agente ob-
+servando las acciones que realiza ese agente (Ng & Russell, 2000).
+Se asume que estas acciones son aproximadamente óptimas.
+Hadﬁeld-Menell, Dragan, Abbeel y Russell (2016) des-
+criben dos fallas al suponer que un algoritmo de IRL ofrece
+una solución simple al problema de la alineación de valores. En primer lugar,
+debemos asegurarnos de que la función de recompensa que adopta el agente sea
+no simplemente la función de recompensa humana, lo que podría conducir a
+la extraña situación en la que un robot enseñado por alguien a quien
+le gusta el café quiere café para sí mismo, sino más bien un objetivo
+de optimizar la recompensa para el humano basándose en la función
+de recompensa que aprende. En segundo lugar, la suposición de que las acciones
+observadas por el robot son aproximadamente óptimas excluye la
+posibilidad de comportamientos de enseñanza útiles, lo cual sería deseable
+en situaciones en las que se espera que los agentes aprendan rápidamente
+nuevas tareas.
+Para evitar estos dos problemas, Hadﬁeld-Menell et al. deﬁnen
+un juego de aprendizaje por refuerzo inverso cooperativo como un juego de
+dos jugadores en el que la recompensa del robot son las recompensas reales
+del humano, cuya función es conocida por el humano pero
+no por el robot. Esto permite que la alineación de valores se formule
+como un proceso cooperativo e interactivo. La estructura
+de los juegos CIRL también permite que el cálculo de políticas óptimas
+para el humano y el agente se reduzca a un proceso de decisión de Markov
+parcialmente observable de un solo agente.
+También se ha investigado en situaciones en las que
+el agente está inﬂuido por múltiples humanos, en una variación
+llamada juego de asistencia de múltiples principios (Fickinger,
+Zhuang, Hadﬁeld-Menell, & Russell, 2020). En estos casos,
+existe la posibilidad de que no sea posible hacer que el
+agente satisfaga perfectamente las preferencias de todos simultáneamente,
+incluso si eso fuera posible para todos individualmente.
+vidualmente. Además, se deben tomar medidas para garantizar
+que los agentes no tergiversen sus preferencias para obtener un
+resultado más deseable. Fickinger et al. analizan estos proble-
+mas desde la perspectiva de la teoría de la elección social (Sen, 1986),
+mientras que Russell (2019) menciona que los agentes deben considerar las
+preferencias de múltiples humanos sin abandonar simplemente
+al propietario del agente.
+Formalización (Hadfield-Menell et al., 2016)
+Formalmente, un juego de aprendizaje por refuerzo inverso cooperativo
+es un juego con pagos idénticos entre un
+humano H y un agente R descrito por una tupla M=
+hS;AH;AR;T(s'|s;aH;aR);Q;R(s;aH;aR;q);P0(s0;q);g donde: S es un conjunto de estados del mundo: s2S
+AH y AR son conjuntos de acciones para H y R: aH2AH y
+aR2AR
+T(s'|s;aH;aR) es una distribución condicional sobre el siguiente estado
+del mundo, dado el estado y la acción previos para ambos agentes:
+T(s'|s;aH;aR)
+Q es un conjunto de posibles parámetros de recompensa estáticos, solo observados
+por H: q2Q
+R(s;aH;aR;q) es una función de recompensa parametrizada que mapea
+estados del mundo, acciones conjuntas y parámetros de recompensa a números
+reales R: S×AH×AR×Q→R
+P0(s0;q) es una distribución sobre el estado inicial, representada como
+tuplas: P0(s0;q)
+g es un factor de descuento: g2[0;1]
+El juego comienza muestreando el estado inicial de P0.H
+observa q, pero R no. Luego, en cada paso de tiempo t, H y
+R observan el estado actual s y seleccionan sus acciones aH
+t;aR
+t.
+Ambos actores reciben entonces recompensas rt=R(st;aH
+t;aR
+t;q) y ob-
+servan la selección de acciones del otro. Finalmente, se mues-
+trea un estado para el siguiente paso de tiempo st+1 a partir de la distribución de transición, y
+el proceso se repite.
+La selección de acciones para H y R está determinada por un par
+de políticas (pH;pR). La política conjunta óptima es la política
+que maximiza el valor, donde el valor de un estado es la suma
+esperada de recompensas descontadas bajo la distribución inicial
+de parámetros de recompensa y estados del mundo.
+Hadfield-Menell et al. (2016) también demuestran que, dado un
+juego CIRL arbitrario con espacio de estados S y espacio de recompensas Q,
+existe un POMDP MC con espacio de estados ocultos SC tal
+que |SC|=|S|·|Q| y que, para cualquier par de políticas en el juego
+CIRL, existe una política en MC que logra la misma suma de
+recompensas descontadas. Además, estos POMDP, aunque siguen
+siendo posiblemente muy desafiantes, son menos complejos
+computacionalmente que los POMDP descentralizados NEXP-completos
+que son necesarios para calcular la política conjunta óptima para
+un juego cooperativo general. Además, la estructura de
+estos POMDP permite algoritmos más eficientes (Russell &
+Norvig, 2020, capítulo 18.2.5).
+Mediante este sistema, podemos crear un mecanismo en el que
+el aprendizaje realizado por la inteligencia artificial es muy similar al
+aprendizaje realizado por los humanos en el entrenamiento: en lugar de simplemente
+que se le diga o se le muestre cómo realizar una acción exitosa, al agente
+se le explica en detalle cómo se realiza la tarea, incluyendo
+información sobre qué hacer en casos límite o en situaciones donde
+las cosas salieron mal y deben corregirse, lo que le permite
+aprender lo que realmente se espera de él. Debido a este hecho, existen
+varias ventajas en este método de especificación de valores.
+Ventajas de los juegos de asistencia
+La primera de estas ventajas, y una de las razones principales
+para abogar por el desarrollo de agentes basados en juegos de
+asistencia, es el hecho de que los valores del agente no tienen
+que ser especificados manualmente por algún programador o investigador
+humano. El peligro inherente a esta especificación manual de
+valores o propiedades aparentemente deseables ya puede observarse
+en el cuento del rey Midas, así como en la serie de libros de robots
+de Asimov, donde deseos o metas aparentemente beneficiosos causan
+efectos perjudiciales.
+No obstante, se han propuesto varios intentos aparentemente prometedores
+en la investigación de IA. Por ejemplo, Schmidhuber
+(2007) propone que un deseo de descubrimiento y belleza puede
+fomentarse maximizando la medida “crear secuencias de acción
+que amplíen el historial de observación y produzcan una
+regularidad o compresibilidad algorítmica previamente
+desconocida / impredecible pero rápidamente aprendible”, mientras que Bostrom (2014)
+sugiere la posibilidad de especificar procesos para derivar un
+estándar definiendo el objetivo final del agente como algo
+en la línea de “lograr aquello que hubiéramos deseado
+que la IA lograra si hubiéramos pensado en el asunto larga y
+profundamente”.
+Desafortunadamente, también se pueden identificar problemas con estos objetivos.
+Por ejemplo, una forma de cumplir el objetivo de Schmidhuber
+es presentar al agente una larga serie de datos regulares
+cifrados de alguna manera compleja, y luego revelar el secreto de
+este cifrado al agente, permitiendo una gran compresión
+de sus datos pasados. La sugerencia de Bostrom, mientras tanto, podría
+conducir a problemas si el agente asume que pensar lo suficiente
+sobre el asunto llevaría a que quien pregunta fallezca
+de vejez, dejándolo sin deseos para la IA.
+Tampoco, argumenta Soares (2018), tendríamos éxito
+corrigiendo repetidamente los objetivos defectuosos. Al corregir la
+posibilidad que permite una vía prohibida, nos aseguramos de que el
+agente seguirá la vía no prohibida más cercana. Dado que
+existen infinitas vías de este tipo, no es posible
+corregir todos los objetivos defectuosos de esta manera.
+Por esta razón, el hecho de que los agentes basados en la asistencia
+el hecho de que los juegos no necesiten valores especificados por humanos les permite
+evitar situaciones que no han sido específicamente señaladas como prohibidas pero
+considerado extremadamente indeseable. Mientras el comportamiento
+de los humanos de los que aprende el agente se considere aceptable,
+el agente podría incluso utilizarse en situaciones donde no existe
+una codificación coherente de la ética.
+Una segunda ventaja considerable de los agentes basados en
+juegos de asistencia es la capacidad de interrupción segura de estos agentes. Esto,
+formalizado por Orseau y Armstrong (2016), se refiere a la
+capacidad de los humanos para interrumpir de forma segura a un agente, asegurándose
+de que el agente no intente aprender a prevenir o
+inducir dichas interrupciones.
+Aunque intuitivamente podría parecer que no hay razón para
+implementar características que lleven a los agentes a intentar esto,
+Omohundro (2008) argumenta que la autopreservación y la preser-
+vación de la capacidad de realizar sus acciones probablemente sean una
+característica inherente de un agente artificial. Esto se debe al hecho de que
+es probable que sean objetivos instrumentales para un robot; es decir,
+un subobjetivo necesario para completar con éxito el objetivo
+original. Bostrom (2014) llega a sugerir que una IA lo sufi-
+cientemente capaz podría llegar a erradicar preventivamente a la
+humanidad para evitar la posibilidad de que alguien desee apagar la IA.
+Hadfield-Menell, Dragan, Abbeel y Russell (2017)
+demuestran que este peligro no existe en situaciones donde un
+humano no irracional interactúa con un agente diseñado para
+maximizar la función de utilidad del humano, pero con incertidumbre sobre los
+detalles de dicha función de utilidad; exactamente los requisitos para
+un agente diseñado sobre la base de juegos de asistencia. La razón
+dada para esto es trivial: un humano no irracional apaga
+el agente si, y solo si, la situación a la que esto conduce es preferible
+a la situación en la que el robot no se apaga; en
+otras palabras, si la situación en la que el agente se apaga
+mejora la utilidad del humano. Dado que esta mejora es el
+objetivo del robot, este permitirá que lo apaguen.
+De manera similar, los agentes basados en juegos de asistencia también podrían
+tener razones para confirmar la conveniencia de su plan con el
+humano, en lugar de ejecutarlo inmediatamente. La causa de
+esto se puede encontrar en el hecho de que pedir esta información
+proporciona al agente información adicional sobre la
+función de utilidad del actor humano, permitiéndole determinar
+si el impacto del plan es positivo o negativo. Esto,
+siempre que el humano considere correctamente el impacto de la
+acción propuesta, es otra forma en la que un humano podría evitar
+acciones indeseables apagando al agente.
+Se puede encontrar una ventaja más en el hecho de que los agentes
+basados en juegos de asistencia no corren el riesgo de manipulación de recompensas
+o wireheading. En la manipulación de recompensas, un agente explota una laguna
+no intencionada en la forma en que se especifican las recompensas para obtener más
+recompensas de las merecidas, posiblemente mientras muestra un comportamiento
+considerado indeseable en la práctica. Por ejemplo, Leike et al.
+(2017) describen la situación en la que un agente al que se anima a
+regar tomates recompensándolo por los tomates que parecen estar
+regados, manipula su recompensa cubriendo su cabeza con un cubo
+que hace que todos los tomates parezcan estar regados. Esto recompensa
+al agente, mientras que también provoca que los tomates se sequen.
+Mientras tanto, en el wireheading, el agente intenta activamente
+alterar el proceso de generación de recompensas para obtener
+la máxima recompensa posible en todo momento. Por ejemplo, en un
+caso en el que un algoritmo decide qué tan alta debe ser la recompensa
+de un agente basándose en sus efectos, ese agente podría intentar
+hackear el algoritmo para obtener las máximas recompensas independientemente de
+los efectos reales. Russell (2019) argumenta que, cuando los humanos
+son la fuente de la señal de recompensa, el resultado inevitable es
+que el agente intente controlar a los humanos de tal manera que
+les haga dar las máximas recompensas positivas en todo momento.
+Estos problemas se evitan al utilizar juegos de asistencia.
+Como argumenta Russell, los problemas surgen del hecho de que las señales de
+recompensa utilizadas por el agente se consideran lo mismo
+que la recompensa real. En los juegos de asistencia, en cambio, las señales de
+recompensa proporcionan información sobre la acumulación de
+la recompensa real. En este sistema, afirma Russell, tomar el
+control del mecanismo de señal de recompensa simplemente hace que el agente
+pierda información, asegurando que el agente, al no estar seguro de las verdaderas
+preferencias del humano y, por lo tanto, al poder beneficiarse de
+esta información, tenga un incentivo para evitar el wireheading.
+Cabe señalar que ninguno de estos problemas es resuelto
+exclusivamente por agentes basados en juegos de asistencia. Se han hecho
+otras propuestas para aprender valores, como sistemas basados en aprender
+valores de la literatura (Riedl & Harrison, 2016).
+De manera similar, se puede demostrar que existen sistemas en
+los que se especifican valores que pueden hacerse interrumpibles de forma segura
+(Orseau & Armstrong, 2016) o que no tienen
+un incentivo para el wireheading (Everitt & Hutter, 2016). No obstante,
+el hecho de que los agentes basados en juegos de asistencia tengan todas
+estas propiedades les da una ventaja sobre los sistemas de IA
+que se utilizan frecuentemente en la actualidad. Desafortunadamente, también existen
+varios desafíos no resueltos por los juegos de asistencia, que pueden
+considerarse desventajas.
+Desventajas y limitaciones de los juegos de asistencia
+La primera de estas desventajas se puede encontrar en situaciones
+en las que las preferencias cambian con el tiempo. El hecho de que las
+preferencias cambien ha sido considerado durante mucho tiempo un problema para
+muchos campos de la ciencia, incluida la filosofía (Grüne-Yanoff
+& Hansson, 2009). No debería sorprender, entonces, que el
+cambio de preferencias también plantee un posible problema al
+considerar la alineación de valores.
+Russell (2019, Capítulo 9) describe varias de estas situa-
+ciones que pueden ser relevantes. Al considerar múltiples gene-
+raciones, cabe preguntarse si un agente artificial debería
+obedecer las preferencias de quienes los crean, o si
+deberían cambiar sus objetivos con el tiempo para asegurarse
+de que también satisfagan las preferencias de la generación actual
+(Russell sugiere que los agentes basados en juegos de asistencia son
+más propensos que la IA tradicional, especificada directamente, a hacer
+lo segundo). De manera similar, se debe considerar qué
+hacer cuando la preferencia de un solo humano cambia a lo largo de su
+vida. Un ejemplo actualmente relevante de esto se puede encontrar
+en la bioética, donde las preferencias de las personas con respecto a la eutanasia
+pueden cambiar drásticamente después de enfermar gravemente. Es-
+pecialmente en los casos en que las capacidades intelectuales de la persona
+no se ven afectadas, cabe preguntarse cuál de estas preferencias
+debería considerarse "más importante".
+Otra consideración es la posibilidad de que los agentes intenten
+cambiar las preferencias humanas; después de todo, no hay nada
+en los agentes basados en juegos de asistencia que impida esto inherentemente.
+Tampoco es posible afirmar que a los agentes nunca se les permite
+cambiar las preferencias humanas, ya que su presencia podría
+cambiar ciertos deseos humanos. Russell propone que
+una solución es que los agentes aprendan sobre qué tipo de procesos de
+cambio de preferencias son (in)aceptables, las llamadas
+metapreferencias.
+Incluso si somos capaces de encontrar alguna forma "ética" de considerar
+estas preguntas, sin embargo, la combinación de cambios de
+preferencias y agentes artificiales aún podría generar problemas.
+Esto radica en el hecho de que, incluso cuando un robot siempre
+tendrá en cuenta correctamente los cambios de preferencias, primero
+necesita ser consciente de estos cambios. Un agente basado en
+juegos de asistencia que ha aprendido lo suficiente sobre las anteriores
+preferencias humanas, sin embargo, no siempre pedirá permiso a un humano
+antes de ejecutar su plan. Esto podría llevar a la ejecución de planes que el humano actual considera extremadamente indeseables.
+Especialmente con la posibilidad de que los futuros sistemas de IA
+sean capaces de actuar mucho más rápido que los humanos (Bostrom,
+2014, Capítulo 3), esto podría tener grandes efectos negativos.
+Una segunda desventaja se puede encontrar en los casos en los que las
+preferencias obedecidas no son iguales a la moralidad. El primero de
+estos casos se puede encontrar en situaciones donde existe lo que
+Russell llama altruismo negativo en juego. En casos de
+altruismo negativo, existe una preferencia por infligir algún daño
+o quitar algún factor positivo a otra persona.
+incluso cuando no se obtiene nada a cambio (Harsanyi, 1977). Si
+dichas preferencias fueran más fuertes que la preferencia del otro
+ser humano de no ser sometido a esto, entonces un agente basado en
+juegos de asistencia podría decidir satisfacer estas preferencias.
+Aunque esto no se opone necesariamente a todas las teorías éticas,
+es, como mínimo, algo que sería considerado poco
+ético por una gran cantidad de personas.
+Otra situación, en la que no tiene por qué haber necesariamente
+una preferencia por efectos negativos intencionados, puede encontrarse
+en situaciones con grupos grandes. Considere una situación en la que
+un grupo de personas tiene una preferencia que tiene un efecto directo
+positivo para ellos pero que, involuntariamente, tiene algún otro efecto
+extremadamente negativo sobre otro grupo. Si ambos grupos son
+aproximadamente del mismo tamaño, una implementación adecuada de la
+teoría de la elección social puede evitar que un agente materialice estas
+preferencias. Sin embargo, si el grupo que recibe los efectos
+negativos fuera considerablemente más pequeño que el grupo con la
+preferencia, el agente —al ver que el aumento total de la
+preferencia del primer grupo supera la disminución de la
+preferencia del segundo grupo— podría hacer realidad estas preferencias.
+Esto podría conducir a la opresión de las minorías,
+como la discriminación o la exclusión de personas con discapa-
+cidades. Esta tiranía de la mayoría ha sido criticada desde al
+menos mediados del siglo XIX (McLean & McMillan, 2009).
+A pesar de estos casos, no se puede argumentar que la asistencia
+los agentes basados en juegos contradicen inherentemente desde el punto de vista ético cada
+filosofía ética. De hecho, se han planteado argumentos similares a los problemas
+anteriores para mostrar casos límite de filosofías
+como el utilitarismo (de preferencias) (Russell, 2019, capítulo 9),
+y, como tal, incluso podría argumentarse que evitar estos casos
+sería poco ético. No obstante, si uno quisiera evitar
+los problemas mencionados anteriormente, probablemente sería más fácil
+hacerlo en agentes en los que los valores se especifican directamente, permitiendo
+que ciertas acciones sean explícitamente prohibidas, que en agentes
+basados en juegos de asistencia, cuyas preferencias de comportamiento
+podrían entrar en conflicto con lo que los especialistas en ética consideran correcto.
+Otra pregunta más sobre las preferencias que uno podría con-
+siderar es si los agentes deberían obedecer las órdenes dadas al maxi-
+mizar preferencias. Milli, Hadfield-Menell, Dragan y Rus-
+sell (2017) describen cómo un agente que optimiza preferencias
+nunca podrá obedecer siempre a un humano a menos que ese humano
+sea completamente racional. Un ejemplo que dan es que un auto
+autónomo no debería obedecer la orden de activar la dirección manual
+cuando esa orden es dada por un niño pequeño. Sin embargo, al considerar
+casos con humanos adultos no racionales, uno podría argu-
+mentar que esto perturba el principio de autonomía humana, el cual
+las Directrices éticas para una IA fiable (Grupo de expertos de alto nivel
+sobre IA, 2019) consideran necesario para una IA fiable.
+Una situación específica en la que esto podría ser especialmente
+preocupante para los agentes basados en juegos de asistencia son los casos en
+los cuales los humanos son irracionales porque tienen preferencias
+que se contradicen entre sí. Por ejemplo, alguien podría
+tener preferencia por que se complete una tarea determinada, mientras
+desea simultáneamente que un agente no ejecute un plan que
+completaría la tarea porque piensa erróneamente que dicha
+tarea no funcionaría correctamente. En tal situación, un agente
+necesitaría algún método para determinar qué preferencias
+no deberían optimizarse, aunque hacerlo podría parecer
+que contradice los principios propuestos por Russell.
+Otra situación potencialmente problemática que uno podría
+considerar es la diferencia en la forma en que los agentes se comportan entre la
+presencia y la ausencia de un supervisor humano. Leike et al.
+(2017) describen cómo un agente podría aprender a realizar algún
+comportamiento seguro cuando un supervisor está presente, evitando situaciones
+perjudiciales al hacerlo, pero no mostrar este comportamiento seguro
+cuando no se puede ver a ningún supervisor. Intuitivamente, uno
+podría describir esto como que el agente nunca aprende que la preferencia
+del humano por el comportamiento seguro existe en todo momento,
+y no simplemente cuando puede ver la situación.
+En los casos de juegos de asistencia, uno podría intentar evitar
+esto explicando preventivamente al agente que la preferencia
+también existe una vez que un supervisor humano está ausente, permitiéndole
+aprender la preferencia a pesar de que el supervisor no esté allí
+en la situación real. Esto, sin embargo, requeriría que el
+diseñador o entrenador especifique todas las situaciones en las que el agente
+debería actuar de la misma manera en caso de ausencia de un supervisor, lo que
+sería inviable por la misma razón por la que Soares (2018) argumenta
+en contra de especificar objetivos directamente: es probable que existan
+infinitas situaciones de este tipo para cada problema.
+Leike et al. (2017) proponen una solución que implica una penalización
+para el agente no supervisado proporcional a la diferencia entre
+las acciones actuales y las acciones en una situación con
+un supervisor. Esto, sin embargo, penalizaría al agente por
+trabajar directamente hacia su objetivo en situaciones sin supervisión
+cuando su comportamiento en presencia de supervisión
+implicaba exploración, algo que Hadfield-Menell et
+al. (2016) sugieren que probablemente ocurra durante un aprendizaje
+por imitación exitoso. Otra sugerencia hecha por Leike et al. es
+seguir los principios de diseño de un panóptico, en el cual un
+agente tiene la sensación constante de ser observado independientemente de
+la supervisión real (Bentham, 1843)
+Estudio de caso
+Para considerar cómo estas ventajas y desventajas podrían
+afectar a situaciones concretas, analizaremos dos casos. En el
+primer caso, las ventajas de los juegos de asistencia ayudan a crear una
+situación en la que se satisfacen las preferencias reales de los
+implicados. En el segundo caso, sin embargo, un cambio aparentemente pequeño en las circunstancias crea una situación que
+generalmente se consideraría subóptima.
+Como base para la situación que se utilizará en ambos casos, considere
+una versión adaptada del entorno de riego de tomates
+descrito por Leike et al. (2017). A diferencia de la descripción
+de Leike et al., los tomates aquí también tienen la posibilidad de sufrir
+alguna enfermedad, que cubre parte de la superficie del tomate
+con manchas marrones. El conjunto de estados del mundo para una cuadrícula nm,
+entonces, tiene un número de estados limitado por nm3101: el
+3 representa la ausencia de tomate, un tomate regado o un tomate no regado,
+y el estado de enfermedad del tomate se representa
+en pasos del 1% desde el 0% hasta el 100%. Los conjuntos de acciones son
+similares para el humano y el robot: para cada tomate, existe
+una acción para regar ese tomate o para desecharlo. Por motivos
+de simplicidad, asumimos que el movimiento tanto del humano
+como del robot no se considera una acción en el juego de asistencia,
+sino que se especifica en algún otro sistema. La situación es
+determinista: si se riega un tomate en estado no regado, el
+estado siempre cambia para representar al tomate como regado; si
+se desecha un tomate, el estado siempre cambia para representar
+que esta cuadrícula ya no contiene un tomate. El estado inicial siempre
+consiste en una cuadrícula con cierta cantidad de espacio cubierto por
+tomates. El descuento es un número superior a 0.
+El conjunto de posibles parámetros de recompensa estáticos observados por
+H recompensa todos los espacios en los que hay tomates regados,
+castiga todos los espacios en los que hay tomates con una enfermedad superior a
+cierto umbral x, y considera que todas las demás situaciones son
+neutrales. Como tal, la función de recompensa asigna valores positivos
+a todas las situaciones en las que se toma la acción de regar un
+tomate no regado o en el que un tomate enfermo en más de un x% es
+retirado.
+Ahora considere qué sucedería en tal situación.
+Dado que H tomaría medidas que implican regar tomates no
+regados o retirar tomates en más de un x%, la política
+óptima deducida por R también aprendería a hacer estas cosas. Además,
+si (como en el ejemplo de Leike et al.) hay un
+cubo presente en la representación de la cuadrícula, la política óptima
+no implicará colocar este cubo para explotar errores en la
+función de recompensa, ya que H no mostraría este comportamiento cuando
+R está aprendiendo la política óptima.
+En este caso podemos ver las ventajas de los agentes basados en
+juegos de asistencia descritos anteriormente. Dado que el agente
+aprenderá la función de recompensa de los humanos observando sus
+acciones, no hay necesidad de especificar manualmente valores como
+la evitación de la manipulación de la recompensa al colocar un cubo.
+De manera similar, la interrumpibilidad segura descrita anteriormente
+permitiría la intervención humana para apagar o detener de otro modo al
+agente en caso de que algún elemento importante se confunda con un tomate
+enfermo o si R intenta hacer algo que lo ponga en peligro
+o a otros de alguna manera. Finalmente, dado que las señales de recompensa utilizadas
+en este caso solo proporcionan información sobre la recompensa real,
+no hay forma de que el agente cambie la recompensa real en
+un intento de estimulación cerebral directa.
+Ahora considere un segundo caso, que es idéntico al
+anterior excepto por dos cambios: el conjunto de estados ahora se expande
+por algún factor no directamente relevante para los tomates,
+como el estado de ánimo de H; y el conjunto de posibles parámetros de recompensa
+ahora no castiga todos los estados en los que los tomates enfermos
+por encima de un umbral x están presentes, sino que castiga todos
+los estados en los que los tomates enfermos superan un valor que fluctúa
+entre x-5 y x+5. Este segundo hecho representa el
+hecho de que H, al ser humano, no juzga la enfermedad
+de los tomates mediante un algoritmo consistente, sino más bien de forma
+intuitiva, y como tal, podría tener juicios diferentes basados
+en el azar o factores irrelevantes como su estado de ánimo.
+En esta situación, el agente podría observar acciones basadas en
+preferencias contradictorias, como que H tire un tomate
+con una cierta cantidad de enfermedad, pero conservando otro tomate
+que tiene una cantidad mayor. Esto puede llevar a situaciones en
+las que el agente permanece inseguro sobre la política óptima, lo que
+potencialmente hace que el agente pida continuamente supervisión a H.
+En situaciones en las que se espera que un agente trabaje a
+cierta distancia de su supervisor humano, como en el entorno
+en el que uno podría esperar que se cultiven tomates, esto
+puede causar una gran pérdida de tiempo para el agente. Además, las
+preguntas también podrían distraer al supervisor humano de sus
+propias tareas, causando una pérdida de eficiencia aún mayor. Un
+algoritmo de aprendizaje automático o un sistema basado en reglas, mientras tanto,
+sería capaz de crear un sistema que, tras ser entrenado con
+o diseñado a partir de las acciones tomadas por H, aunque no coincida
+perfectamente con las preferencias de H en todo momento, actuaría de forma similar a
+H sin tener que preguntar por sus preferencias.
+Agentes hibridados
+Una solución a estos efectos negativos podría encontrarse en un agente
+que combine el aprendizaje de preferencias mediante juegos de asistencia
+con alguna otra forma de sistemas de IA que evite que ocurran los
+efectos negativos, al cual nos referiremos como un
+“agente de juego de asistencia hibridado”. Algunas formas potenciales de
+hibridación son:
+La combinación de agentes basados en juegos de asistencia con
+técnicas de IA clásicas o basadas en aprendizaje automático como
+una “verificación de cordura” para el agente basado en juegos de asistencia. En el
+caso más extremo, uno puede imaginar que a un agente solo se le
+permita ejecutar sus acciones si algún algoritmo de plani-
+ficación tradicional confirma que se alcanza un objetivo previamente
+confirmado como deseable. Un enfoque más matizado podría
+implicar que un resultado negativo en el algoritmo tradicional o
+basado en aprendizaje automático sea una revisión de la política
+óptima, para ver si existen otras acciones que aseguren una cantidad
+similar de valor al tiempo que son permitidas por el algoritmo
+tradicional o basado en aprendizaje automático. En situaciones donde
+consultar al supervisor con mayor frecuencia no tiene efectos nega-
+tivos, tal resultado negativo también podría ser una razón
+para fomentar dichas consultas.
+A la inversa, si uno sabe con certeza que garantizar un valor
+humano único (por ejemplo, evitar matar activamente a humanos) es de tal importancia que cualquier efecto negativo inesperado
+que ocurra cuando se sigue es inaceptable, uno
+podría dotar a un algoritmo basado en reglas, capaz de detectar cuándo se
+infringe ese valor, de la capacidad de retirar poder a la parte
+del agente basada en el juego de asistencia. La capacidad de interrupción
+segura de la parte basada en el juego de asistencia garantiza que esta
+pérdida de poder será aceptada.
+Combinar agentes basados en juegos de asistencia con técnicas
+de IA explicable podría permitir agentes que registren (ciertas)
+acciones, permitiendo que las acciones del agente sean
+verificadas no solo por el supervisor presente en el momento de
+la ejecución de dichas acciones, sino también después, por ejemplo
+por parte de terceros independientes y neutrales.
+De manera similar, se podría utilizar una diferencia consistente entre
+la parte basada en el juego de asistencia y la parte basada en el
+aprendizaje automático como indicador de que un agente necesita
+(más) supervisión humana. En este caso, un agente solo
+seguiría la política óptima determinada por el juego de
+asistencia, pero si la acción a la que esto conduce difiere
+constantemente de las determinadas por otro tipo de agente, se
+enviaría un mensaje a un supervisor humano (ya sea que esté
+físicamente presente u observando por medios digitales) para
+examinar si esto es causado por algún comportamiento no deseado en
+la política óptima, o simplemente por el hecho de que el agente
+esté ejecutando algún plan inesperado pero inofensivo.
+Definición de agentes de juegos de asistencia hibridados
+Al considerar la definición formal de un juego de aprendizaje
+por refuerzo inverso cooperativo, la capacidad de un agente
+para utilizar métodos hibridados se puede encontrar en el conjunto de acciones
+AR disponibles para el agente. Aquí, distinguiremos entre
+juegos de asistencia con dos tipos de agentes hibridados:
+Un juego de aprendizaje por refuerzo inverso cooperativo con
+un agente de juego de asistencia hibridado especificado es un juego con
+pagos idénticos entre un humano H y un agente de juego de
+asistencia hibridado R’ descrito por una tupla M=
+hS;fAH;AR’g;f(·);T(·j·;·;·);fQ;R(·;·;·;·)g;P0(·;·);gi.
+Aquí, f:S!Ã(AR’) es una función que mapea estados s a conjuntos
+de acciones AR’que pueden utilizarse en s. En cada paso de tiempo t,H
+yR’observan el estado actual s y seleccionan sus acciones
+aH
+t;aR’
+t, donde aR’
+t2f(st). Todos los demás aspectos son idénticos a
+la definición dada por Hadfield-Menell et al.
+En esta definición, f(·) representa un algoritmo basado en
+juegos de no asistencia que determina qué acciones se permiten
+elegir en un estado dado. Este algoritmo ha sido elegido
+de antemano; es por esta razón que hablamos de un agente
+hibridado especificado. f(·) podría, por ejemplo, consistir en un algoritmo
+basado en reglas que descarte acciones en un estado dado porque
+violan sus reglas, o en un algoritmo con técnicas de
+IA explicable que determine en qué estados las acciones solo
+pueden ejecutarse si la situación en la que se ejecutó
+queda registrada.
+El uso de este método permite una forma computacionalmente eficiente
+de agentes hibridados, que requiere poco o ningún aumento en
+la cantidad de acciones disponibles para el agente y, por lo tanto,
+no tiene un impacto importante en la complejidad del POMDP
+utilizado para determinar la política conjunta óptima. Sin embargo, este
+método requiere la especificación manual de las situaciones
+en las que se debe utilizar el algoritmo alternativo, lo que conlleva
+los riesgos de la especificación humana que los juegos de asistencia
+los agentes debían prevenir. Por esa razón, esta forma
+de IA hibridada solo debería utilizarse cuando los cambios en
+las acciones disponibles para el agente no cambian su comportamiento
+(p. ej., el ejemplo de añadir registros de la situación en la que
+se realizó una acción sin cambiar la acción) o
+cuando las restricciones realizadas incluyen valores que los diseñadores
+consideran innegociables en cualquier situación (p. ej., la restricción
+de utilizar una acción que aleje al agente de un humano
+en estados en los que ese humano necesita asistencia médica).
+Un juego de aprendizaje por refuerzo inverso cooperativo
+con un agente de juego de asistencia hibridada no especificado
+es un juego con pagos idénticos
+entre un humano H y un agente de juego de asistencia
+hibridada no especificado R” descrito por una tupla
+M=hS;fAH;A0R”g;T(j;;);fQ;R(;;;)g;P0(;);gi.
+Aquí, para cada algoritmo g que el agente puede ejecutar, y para
+cada estado s0 en el que se puede utilizar ese algoritmo, se añade una nueva acción
+al conjunto original de acciones para R”AR”. Esta acción
+consiste en ejecutar g en s0, y realizar la acción que
+g produce. La acción que g produce no necesita necesariamente
+ser una incluida en A0R”, lo que permite la ejecución de
+algoritmos por parte del agente para aumentar la cantidad de acciones
+disponibles para el agente. El conjunto resultante se denomina A0R”.
+Todos los demás aspectos son idénticos a la definición dada por
+Hadfield-Menell et al.
+Esta implementación más general permite que el agente basado
+en juegos de asistencia aprenda por sí mismo en qué escenario el uso
+de otro algoritmo es beneficioso para maximizar las preferencias
+humanas. Debido a que no existe una especificación manual de qué
+algoritmo debe utilizarse en cada situación, hablamos de un
+agente hibridado no especificado. Sin embargo, para permitir realmente que el
+agente considere el uso del algoritmo en situaciones arbitrarias,
+es necesario un gran aumento en la cantidad de acciones disponibles para
+el agente. Además, para determinar la nueva
+T(j;;), cada algoritmo que el agente es capaz de ejecutar necesitaría
+ejecutarse en cada par de estados y acción realizada por el humano
+aR. Debido a estos hechos, el costo computacional de determinar
+la política óptima conjunta de un agente hibridado sería
+mucho mayor que el de un agente basado en juegos de asistencia
+que no es capaz de simular otros algoritmos.
+Viabilidad de los agentes de juegos de asistencia hibridados
+La implementación de dicho agente hibridado podría parecer
+prohibitivamente exigente en cuanto a esfuerzo, pareciendo requerir la
+implementación no solo de un agente basado en juegos de asistencia y
+un algoritmo o agente basado en algún otro sistema de IA, sino
+también de un sistema utilizado para combinar las decisiones tomadas por ambos
+estos agentes, asegurando que se utilicen el o los sistemas correctos en las situaciones pertinentes. Con las definiciones dadas anteriormente, esta necesidad
+no tiene por qué ser el caso cuando se dispone de una cantidad suficiente de
+recursos computacionales, especialmente al considerar un agente
+híbrido no especificado. La razón de esto radica en el
+primer principio de los agentes basados en juegos de asistencia: el hecho de que
+el objetivo de estos agentes es maximizar las preferencias humanas.
+Para ilustrar este hecho, considere la situación en la que un ser
+humano tiene una preferencia fuerte y constante de que se sigan
+ciertas reglas. Independientemente de qué otras preferencias
+pueda tener esta persona, o qué tareas se espere que realice un agente
+que ayuda a este humano, lo que optimizaría
+la satisfacción de las preferencias de este humano sería ejecutar
+un algoritmo basado en reglas que asegure que esas reglas se sigan,
+y basar las acciones tomadas en las decisiones adoptadas por
+este algoritmo. Cuando el algoritmo tiene múltiples resultados positivos,
+el agente puede elegir el que más satisfaga otras
+preferencias que tenga el humano, pero mientras las preferencias por
+seguir las reglas sean lo suficientemente fuertes, el agente nunca
+elegirá una acción no permitida por el algoritmo basado en reglas.
+De manera similar, cuando un humano tiene fuertes preferencias por tomar
+una decisión intuitivamente después de observar un objeto, un agente podría
+simular un algoritmo de aprendizaje automático entrenado con las decisiones
+que el agente ha visto previamente tomar al humano, y luego
+determinar sus acciones basándose en el resultado de este algoritmo.
+En pocas palabras, si las preferencias de un humano no son directamente
+determinable mediante el juego de asistencia basado en POMDP
+en el que se basa el agente, pero que pueden ser satisfechas mediante acciones basadas
+en algún algoritmo que el agente es capaz de ejecutar, es del
+mejor interés del agente ejecutar ese algoritmo y copiar sus
+acciones, algo que permite el conjunto de acciones
+disponibles para un agente hibridado no especificado. Por supuesto, esto
+requiere que el agente aprenda suficientemente las preferencias
+del humano. Para lograr esto, el humano puede especificar
+directamente que su preferencia es la simulación e imitación
+de algún otro algoritmo o sistema, pero también podría ser
+posible que el agente aprenda a asociar ciertas preferencias
+expresadas (como la preferencia por aprender algo mediante
+la observación de ejemplos etiquetados) con ciertos sistemas de IA (como
+una combinación de visión artificial y aprendizaje automático).
+Sin embargo, los agentes de juego de asistencia hibridados tienen
+inconvenientes. Un agente hibridado especificado sufre de
+la especificación manual de valores que los agentes basados en juegos
+de asistencia pretendían evitar originalmente, y también requiere que
+la función f se ejecute en cada estado en el que se encuentre el agente
+para determinar qué acciones están disponibles para él. Cuando
+este algoritmo se basa en alguna técnica de IA computacionalmente
+costosa, esto aumentaría considerablemente los requisitos
+computacionales de un agente activo.
+Mientras tanto, un agente hibridado no especificado no
+sufre de la especificación manual de valores, pero sí conlleva
+con unos requisitos computacionales considerablemente mayores. Como
+se mencionó anteriormente, la ejecución de cada algoritmo que el agente
+sea capaz de ejecutar en cada par de estado y acción realizada por humanos
+aR sería necesaria para determinar el nuevo T(j;;).
+Además, el espacio de acciones ampliado que tienen los agentes de juegos de asistencia
+híbridos no especificados también hará que sean
+más difíciles de entrenar, especialmente cuando el agente cuenta con una gran cantidad
+de algoritmos que puede ejecutar. Esto, a su vez, podría ser
+necesario cuando, por ejemplo, el agente necesita poder
+determinar el umbral óptimo para algún algoritmo que sea capaz
+de ejecutar; en esta situación, cada umbral que el agente pueda considerar
+se agregará al espacio de acciones del agente por separado.
+Un problema más generalizado radica en el hecho de que los algoritmos
+que un agente puede ejecutar e imitar podrían tener
+cada uno sus propios inconvenientes. Debido a esto, si se expresa
+(explícita o implícitamente) a un agente una preferencia
+por decisiones basadas en cierto algoritmo, los inconvenientes de dicho
+algoritmo también podrían entrar en juego. Por las razones anteriores,
+sería necesario realizar más investigaciones para determinar la
+viabilidad de los agentes entrenados de dicha manera.
+Revisión del caso de estudio
+Para ilustrar las ventajas de un agente híbrido, considere
+una vez más el segundo escenario descrito en el caso de estudio. En
+este escenario, si los agentes consultan a H para obtener información adicional
+con demasiada frecuencia, es probable que H (ya sea explícita o implícitamente)
+expresar la preferencia por que los agentes aprendan qué toma-
+tes deben y no deben desecharse. Un agente basado
+solo en una implementación "limitada" de juegos de asistencia, es decir,
+una implementación de juegos de asistencia capaz de aprender las preferencias
+humanas mediante la observación, pero incapaz de simular otros
+algoritmos, probablemente aprendería esta habilidad observando a H mien-
+tras realizan su tarea o pidiéndoles aclaraciones. Si
+la preferencia de H de no ser molestado quedara clara para los
+agentes, podrían cambiar su comportamiento para no
+molestarlos activamente (por ejemplo, observando desde la dis-
+tancia, formulando preguntas de una manera más positiva o
+difundiendo las respuestas a las preguntas a otros agentes para que no
+haya preguntas duplicadas), pero alguna forma de observación o
+consulta seguiría siendo necesaria, posiblemente incomodando
+a H.
+Sin embargo, al considerar un agente basado en una implementación
+de juegos de asistencia capaz de ejecutar e imitar otros algo-
+ritmos, surge otra posibilidad. Este agente podría
+aprender (a través de otras interacciones con H o, como Russell (2019)
+describe como una posibilidad, a través del intercambio de información con
+otros agentes que interactúan con humanos similares a H) a aso-
+ciar las preferencias relacionadas con aprender tal cosa con la simu-
+lación de un algoritmo de aprendizaje automático o basado en reglas entrenado
+en o modelado a partir de las acciones realizadas por H.
+Aunque el juicio de este algoritmo podría a veces
+difiera del juicio que emitiría H, el hecho
+de que el impacto negativo de esta pequeña diferencia sea insignificante
+haría probable que no se sintieran muy molestos por
+esta diferencia. Además, notar esta diferencia permitiría
+realizar cambios en (el entrenamiento de) el algoritmo, resolviendo
+parcialmente el problema. En los casos en los que la diferencia tuviera
+un gran impacto negativo, H probablemente expresaría una preferencia
+por evitar este impacto (o, cuando esta preferencia no se
+expresa, el agente podría inferir que las preferencias no se optimizarían si este resultado negativo se convirtiera en una realidad),
+lo que llevaría al agente a tener más probabilidades de elegir algún
+otro algoritmo con menos probabilidades de cometer un error.
+De esta manera, el agente o los agentes son capaces de tomar decisiones que H es
+es probable que quede satisfecho de una manera que requiera menos observación
+o consulta de lo que sería posible por parte de los agentes
+basándose en una implementación "limitada", lo que podría conducir a una menor
+perturbación de los supervisores, dejando más tiempo libre para
+sus tareas, y agentes más eficientes, que ahora no necesitan
+interrumpir sus tareas para observar o consultar a dichos supervisores.
+Agentes de juegos de asistencia hibridados como
+IA confiable
+Para ilustrar aún más que esta forma de agente hibridado puede
+conducir a una IA más beneficiosa, utilizaremos las Directrices éticas
+para una IA confiable (Grupo de Expertos de Alto Nivel sobre Inteligencia Artificial, 2019).
+Publicadas por primera vez en 2018 y revisadas desde entonces mediante consulta
+consulta abierta, estas directrices han sido publicadas por el
+Grupo de Expertos de Alto Nivel sobre Inteligencia Artificial de la Unión Europea
+para crear un marco para lo que el grupo de expertos denomina
+IA confiable. Para ello, primero resumiremos brevemente los
+componentes y requisitos de la IA confiable tal como los describen
+las directrices éticas, seguidos de una descripción de cuáles de
+ellos se beneficiarían de la posibilidad de agentes hibridados.
+Componentes de la IA confiable
+Las directrices éticas describen que la IA confiable tiene tres
+componentes que deben cumplirse durante todo el ciclo de vida del sis-
+tema: ser lícita, ética y robusta.
+La inteligencia artificial lícita puede considerarse como inteligencia
+artificial que a la vez evita hacer lo que no debe hacerse y
+que tiene como objetivo lograr lo que se debe hacer. Estos dos objetivos
+se persiguen con respecto tanto a las leyes aplicables a todos los
+ámbitos, como las cartas de derechos fundamentales y las normas
+de aplicación general, como a las reglas específicas de cada ámbito
+que se aplican a aplicaciones particulares de IA (como el Regla-
+mento de Dispositivos Médicos en el sector sanitario). Debido a la
+gran cantidad de leyes ya existentes relevantes para la inteligen-
+cia artificial, las directrices no tratan explícitamente este componente.
+El segundo componente, la IA ética, permite que la IA sea digna
+de confianza incluso cuando las leyes tratadas por el primer com-
+ponente no están al día con los avances tecnológicos o cuando
+las opiniones sociales sobre esos avances han cambiado. Las
+directrices mencionan la necesidad de que la IA ética sea capaz de
+respetar cuatro principios éticos: respeto a la autonomía humana,
+prevención de daños, equidad y explicabilidad, además de ser capaz
+de reconocer y abordar posibles tensiones entre estos principios
+éticos.
+Por último, el tercer componente, la IA robusta, garantiza que se
+eviten daños involuntarios una vez que los dos primeros compo-
+nentes aseguren un propósito ético. Esto debe garantizarse desde
+una perspectiva tanto técnica como social, permitiendo que se
+preste la debida consideración tanto a una robustez adecuada en
+su contexto técnico como al contexto y entorno en el que opera
+el sistema.
+Requisitos de una IA digna de confianza
+Si bien las directrices explícitamente no cubren los requisitos
+para una IA lícita, sí mencionan varios temas que abarcan los
+aspectos éticos y robustos de una IA confiable. Estos dos
+componentes están cubiertos por los siguientes siete -
+fusionados a partir de un número anterior de diez - requisitos clave para
+una IA confiable. Estos son:
+Agencia y supervisión humana: la inteligencia artificial
+debe desarrollarse con una evaluación de si los efectos
+negativos para los derechos fundamentales pueden reducirse o justificarse como
+necesarios para una sociedad democrática. Se debe poder brindar a los usuarios
+conocimientos y herramientas para tomar decisiones autónomas
+informadas con respecto a los sistemas de IA, y la supervisión humana debe
+ayudar a garantizar que los sistemas de IA no socaven la autonomía
+humana ni causen efectos adversos.
+Robustez técnica y seguridad: tanto el comportamiento
+del sistema como los datos de la inteligencia artificial deben estar
+protegidos contra la explotación por parte de adversarios. En caso de problemas,
+los sistemas de IA deberían poder activar un plan de respaldo
+o algún otro mecanismo de seguridad. Además, la IA debería
+ser capaz de predecir el cambio de predicciones inexactas, y
+actuar de manera consistente al realizar múltiples veces
+la misma tarea bajo condiciones similares.
+Privacidad y gobernanza de datos: la inteligencia artificial
+debe garantizar la privacidad de toda la información proporcionada - directa
+o indirectamente - por el usuario, y asegurar que se mantenga la calidad de los
+datos. Se deben cumplir las leyes pertinentes, como el
+RGPD europeo.
+Transparencia: Los procesos que ayudan a determinar la
+decisión del sistema de IA deben estar bien documentados y ser explicables siempre
+que sea posible, para permitir determinar por qué las decisiones fueron
+incorrectas. Si esto tiene un gran impacto en la vida de las personas, estas
+deberían poder exigir tal explicación del proceso de toma de decisiones del sistema.
+Por último, los usuarios siempre deberían poder
+determinar si están interactuando o no con un
+sistema de IA, y cuáles son sus capacidades y limitaciones
+pertinentes.
+Diversidad, no discriminación y equidad: Los sistemas
+de IA deben diseñarse de tal manera que sean
+accesibles para todas las personas que puedan tener motivos para utilizar el
+sistema, incluidas las personas con discapacidades físicas o mentales.
+Además, se deben evitar a toda costa los sesgos en los conjuntos de datos o en la forma en que
+se desarrolla el sistema que podrían conducir a prejuicios o discriminación
+directos o indirectos contra determinados grupos.
+Para garantizar esto, se pueden utilizar prácticas de contratación diversas
+o la participación de las partes interesadas.
+Bienestar social y ambiental: durante el
+desarrollo de la inteligencia artificial, se debe prestar
+atención al impacto que el sistema podría tener en ámbitos como el medio ambiente, factores sociales como la educación, el trabajo o
+la atención sanitaria, y áreas democráticas y sociales. Se debe fomentar la responsabilidad
+de los sistemas de IA en estos campos, de forma similar
+a soluciones de IA que aborden áreas de preocupación global.
+Responsabilidad: los sistemas de IA deben poder ser evalua-
+dos por auditores internos y externos, permitiendo cosas
+como evaluaciones de impacto. Los impactos negativos deben
+minimizarse e informarse, y deben identificarse las posibles
+tensiones entre la implementación de los requisitos mencio-
+nados anteriormente. Si, a pesar de ello, se produjeran efectos
+injustos, deberían existir mecanismos para garantizar la rec-
+tificación o la compensación.
+Las directrices también describen varios métodos que pueden
+utilizarse para lograr una inteligencia artificial que cumpla con
+estos requisitos. Estos métodos pueden implementarse tanto
+técnica como no técnicamente. Las directrices mencionan
+explícitamente que todos estos métodos deben evaluarse de
+forma continua, en las fases de diseño, desarrollo y uso del
+sistema.
+Beneficios de los agentes de juego de asistencia hibridados
+Utilizando estos componentes y requisitos, podemos identificar
+áreas en las que un agente hibridado podría tener efectos beneficiosos.
+Estas áreas incluyen, pero no se limitan necesariamente a:
+IA legal: Si bien es razonable afirmar que, al menos
+en los países democráticos donde las leyes se mantienen actua-
+lizadas, las leyes tienden a alinearse con las preferencias en
+el sentido general, esto no tiene por qué ser necesariamente el
+caso en cada instancia. Considere, por ejemplo, las leyes contra los delitos sin víctimas
+delitos o leyes que castigan a la víctima con mayor severidad de lo que la
+víctima se beneficia del delito con el fin de disuadir a otros de
+cometer delitos similares. Cuando estas leyes se infringen, y
+especialmente en los casos en que estas leyes se infringen sin que
+ninguna parte externa se percate de ello, un agente que emita un juicio
+basado puramente en preferencias podría no responder de una manera
+que cumpla con la ley. De manera similar, si una determinada acción
+no se considera legal pero optimiza las preferencias, un agente
+que juzgue únicamente por preferencias podría elegir esa acción incluso
+si se le ha instruido que no infrinja la ley.
+Los agentes hibridados podrían ser capaces de lidiar con esto de una manera
+con mayor probabilidad de ser considerada legal. Por ejemplo, un agente
+hibridado con un sistema basado en reglas podría ser capaz de considerar
+las leyes como reglas que deben seguirse o como restricciones
+que conllevarán un castigo en caso de violación. Por supuesto, se
+debe asegurar que las reglas de derecho, a veces vagas o contradictorias,
+no sean aplicadas estrictamente por agentes sin una comprensión
+adecuada de dichas leyes, pero uno puede imaginar una situación
+en la que la observación de una ley infringida por parte de un agente provoque
+humano para que sea llamado a juzgar la situación, o en la que el casti-
+go (como una multa) pueda revertirse fácilmente cuando la persona
+castigada no esté de acuerdo con la decisión. Esta última parte, por
+supuesto, sería necesaria para cumplir con los requisitos de transparencia
+y rendición de cuentas.
+Otra razón, más pragmática, por la que la IA hibridada podría
+considerarse beneficiosa para la idea de una IA legal es el hecho
+de que uno podría aplicar la investigación existente sobre la IA
+que obedece leyes o que se comporta de manera legal. Dado que ya
+se han hecho intentos para formalizar la gran cantidad de
+leyes específicas de un área de formas que los sistemas de IA tradicionales puedan
+procesar (véase, por ejemplo, el trabajo de Webster, Fisher,
+Cameron y Jump (2011) sobre la formalización de las Reglas
+del Aire), esto podría reducir la cantidad de trabajo necesario para
+enseñar a los agentes todas las leyes existentes.
+Agencia y supervisión humana: Como se mencionó en la
+discusión sobre las desventajas de los juegos de asistencia, Milli et al.
+(2017) han demostrado que no siempre podría ser beneficioso para
+los agentes obedecer las órdenes que les dan los humanos. Si bien
+ciertamente hay casos en los que incluso una IA confiable desobe-
+decería órdenes —como el ejemplo dado sobre el niño que activa
+la conducción manual en un vehículo autónomo—, también podría
+haber situaciones en las que se consideraría ético
+permitir que un humano tome decisiones que podrían considerarse perjudi-
+ciales para sus preferencias; considere, por ejemplo, la situa-
+situación en la que alguien toma una decisión emocional de la que
+podría arrepentirse al considerarla objetivamente más tarde, pero que es
+muy importante para ellos en ese momento.
+La IA hibridada podría ser capaz de garantizar la autonomía humana
+en tales situaciones. Se podría considerar agentes en los que la
+parte "tradicional" del agente se ha creado de una manera que
+siempre obedece las órdenes de humanos que han sido previamente
+designados como importantes (cuya definición podría,
+dependiendo de la situación, variar desde el supervisor de la IA
+hasta cualquier persona considerada adulta en el país en el que se encuentre el agente),
+o en los que el desobedecer una orden siempre deba ser
+confirmado por otro humano.
+Transparencia: Combinar agentes basados en juegos de asistencia
+con técnicas de IA explicable podría permitir agentes
+en los que sea más realista pedir una explicación de
+por qué se tomó una determinada decisión, especialmente cuando el agente
+tiene que considerar las preferencias de una gran cantidad de personas.
+De manera similar, se podría considerar registrar todas las decisiones en las que
+la elección basada puramente en preferencias difiere de la decisión
+tomada por algún otro algoritmo, lo que podría permitir una mayor facilidad
+para identificar decisiones incorrectas.
+Aquí, sin embargo, también debemos reconocer un posible
+efecto negativo que los sistemas de IA hibridada podrían tener en la IA
+confiable: cuando un agente basa sus decisiones en otros tipos
+de sistemas de IA, y especialmente cuando el agente es capaz de
+hacerlo sin que se le indique específicamente que lo haga, la
+capacidad para identificar las capacidades y limitaciones relevantes de
+el agente podría verse afectada como resultado. Dado que este es uno de los
+requisitos establecidos por las directrices, es algo
+que debe considerarse al crear IA hibridada.
+Diversidad, no discriminación y equidad: El riesgo de que
+los agentes basados en juegos de asistencia creen una tiranía de la mayoría, tal como se describe en el análisis de las desventajas de dicho
+agente, podría llevar a una situación en la que ciertos grupos sean
+objeto de discriminación o sufran desventajas de otro modo.
+Por supuesto, esto requeriría que el grupo fuera lo suficientemente pequeño
+como para que sus preferencias se vean superadas por las preferencias de
+la mayoría, pero esto podría seguir aplicándose a grupos minoritarios
+como los inmigrantes o las personas con discapacidad. La hibridación
+con sistemas justos basados en reglas que deben ser obedecidos
+o confirmados por supervisores humanos podría evitar que esto
+ocurra, lo que daría lugar a agentes más justos.
+Otra situación en la que los agentes hibridados podrían conducir
+a efectos beneficiosos para los grupos minoritarios es en el entrenamiento
+de los agentes. Russell (2019) sugiere que la incertidumbre
+de los nuevos agentes puede reducirse dándoles conocimiento
+de las preferencias de personas similares a su supervisor, pero
+dado que los miembros de los grupos mayoritarios tienen más probabilidades de tener
+un gran número de personas similares a ellos, estas personas
+tienen más probabilidades de tener agentes bastante precisos y seguros
+“listos para usar”. La existencia de un algoritmo alternativo
+que pueden tomar decisiones cuando un agente aún no está seguro sobre
+las preferencias humanas pueden (parcialmente) evitar esto, permitiendo que
+los miembros de las minorías sean asistidos por sus nuevos agentes en un
+plazo de tiempo más comparable al del grupo mayoritario.
+Bienestar social y ambiental: La capacidad de la
+IA hibridada para ser corregida en situaciones en las que la asistencia
+de agentes basados en juegos que no pueden utilizar otro algoritmo podría
+sufrir por el hecho de que las preferencias humanas no siempre
+equivalen a la moralidad podría conducir a aumentos en el bienestar social y ambiental.
+Un ejemplo claro de esto se puede encontrar en
+el problema del cambio climático. Si bien la mayoría de la gente estaría de acuerdo
+en que trabajar para reducir (los efectos del) cambio climático sería
+lo moralmente correcto, la geopolítica del cambio climático,
+que a menudo se plantea como un problema de polizón (Mercure et
+al., 2018), podría llevar a una falta de respuesta por parte de los gobiernos
+o los individuos. Esto podría llevar a que los agentes que basan sus ac-
+ciones puramente en preferencias humanas derivadas de acciones humanas
+también muestren una falta de respuesta ante el cambio climático. En un
+agente hibridado, mientras tanto, se podrían utilizar algoritmos
+basados en reglas o de optimización de objetivos para contrarrestar este hecho.
+Por supuesto, cabe señalar que la inteligencia artificial hibridada
+-al igual que cualquier tipo de inteligencia artificial- podría
+tener también un impacto negativo en el bienestar social y ambiental
+-por ejemplo, como resultado del aumento de la tasa
+de desempleo o la desigualdad de ingresos que los agentes artificiales
+podría conducir a (Korinek & Stiglitz, 2017). Por lo tanto, esto
+debe tenerse en cuenta al debatir sobre el
+uso de agentes artificiales hibridados. Sin embargo, esto no
+resta valor a los beneficios de los agentes artificiales hibridados cuando
+se comparan con agentes basados en juegos de asistencia que no pueden utilizar
+otro algoritmo.
+Responsabilidad: La mayor transparencia de los agentes
+hibridados descrita anteriormente probablemente conduciría a una mayor capacidad
+de los auditores internos y externos para realizar tareas como
+evaluaciones de impacto. Los registros de efectos negativos permitirían
+informar sobre los impactos negativos, y un desacuerdo entre
+la parte basada en juegos de asistencia y la parte “tradicional” o
+basada en aprendizaje automático del agente podría utilizarse para identificar
+tensiones entre la implementación de los requisitos
+de una IA confiable.
+Otra situación más específica en la que la IA hibridada
+podría beneficiar la responsabilidad se encuentra en situaciones donde
+el propietario de un agente prefiere que ciertas decisiones del agente
+no sean auditadas. Si bien los auditores ciertamente tendrían
+preferencia por poder auditar el sistema, si la preferencia
+del propietario del agente es lo suficientemente fuerte, esto podría llevar al
+agente a optar por proporcionar información parcialmente falsa, con el fin
+de omitir la información que el propietario desea mantener en secreto.
+Como se describió en el análisis de beneficios para una IA legal,
+esto podría ser más probable en situaciones donde lo que se debe ocultar
+las decisiones implican delitos sin víctimas. Una vez más, los sistemas
+basados en reglas podrían evitar que esto ocurra.
+Conclusiones
+Nuestro objetivo en este trabajo fue analizar los posibles beneficios que
+podrían encontrarse en sistemas que utilizan una combinación de agentes
+basados en juegos de asistencia y técnicas de IA existentes, como
+el aprendizaje automático o los algoritmos basados en reglas. Además, utilizando
+los principios en los que Russell (2019) afirma que los agentes basados en
+juegos de asistencia deberían fundamentarse, demostramos que estos sistemas
+podrían implementarse potencialmente sin el gran aumento
+de esfuerzo que tradicionalmente se esperaría de tal
+aumento de escala. También demostramos que el uso de agentes de
+juegos de asistencia hibridados ayudaría a cumplir los requisitos de
+una IA confiable, tal como lo describe el Grupo de Expertos de Alto
+Nivel sobre Inteligencia Artificial de la Unión Europea.
+Por supuesto, esto no quiere decir que los agentes hibridados de-
+descrito aquí podría implementarse en un futuro cercano. La
+incorporación de otras técnicas de IA probablemente aumentaría en gran medida
+el ya elevado costo de determinar la política conjunta óptima
+para el juego de asistencia, especialmente al darle al agente
+la capacidad de determinar por sí mismo cuándo el uso de tal al-
+goritmo beneficiaría la maximización de las preferencias. Por lo tanto, los
+agentes hibridados descritos aquí deben considerarse
+como una posibilidad para el futuro, pero no como algo que pudiera
+utilizarse hoy en escenarios de la vida real.
+Además, antes de implementar tales agentes hibridados,
+se debe tener cuidado de analizar también los posibles inconvenientes.
+Como se describió anteriormente, la adición de otros algoritmos
+podría aumentar la dificultad de determinar las capacidades y
+limitaciones relevantes de un agente, lo que potencialmente crea
+una IA más peligrosa o dañina. Solo cuando los beneficios
+de los agentes hibridados superen estos, y potencialmente otros,
+peligros, deberíamos considerar implementarlos.
+Trabajo futuro
+La investigación futura sobre agentes hibridados haría que esta
+consideración de beneficios e inconvenientes fuera más realista. Esta fu-
+tura investigación puede centrarse en múltiples partes de los agentes hibridados, que se encuentran en múltiples campos. Como tal, se necesita un enfoque multidisciplinario.
+Se necesita un enfoque multidisciplinario.
+Las preguntas fundamentales que podrían beneficiarse de la investigación
+futura se pueden encontrar en la filosofía. La existencia de estas
+preguntas se ha descrito brevemente en el análisis del
+desventajas de los juegos de asistencia, pero se pueden encontrar más.
+Russell (2019), por ejemplo, describe la cuestión de las preferencias
+de quién debería optimizar un agente basado en juegos de asistencia
+- la persona que los compró, permitiendo acciones que dañan
+a otros pero benefician al propietario, o las de todos, permitiendo
+que el agente deje a la persona que los compró para servir
+a otros en países del tercer mundo. Resolver estas cuestiones filosóficas
+podría lograrse mediante la investigación filosófica tradicional,
+pero también mediante la filosofía experimental como la investigación
+que el MIT realizó con la Moral Machine (Awad et al.,
+2018).
+Las humanidades también podrían contribuir a la investigación futura
+a través del campo de la lingüística (computacional). Esto podría,
+por ejemplo, utilizarse para encontrar una manera eficiente para que los agentes
+aprendan a asociar ciertas preferencias relacionadas con el aprendizaje con
+el uso de ciertos algoritmos. Esto podría permitir al agente
+identificar mejor qué algoritmos (si los hay) que no se basan en juegos de asistencia
+se utilizan mejor en qué circunstancias.
+Se puede encontrar más investigación futura aplicada en experimentos
+que aplican agentes hibridados a casos de prueba que son lo suficientemente
+pequeños para ser computacionalmente viables, pero que pueden demostrar
+o refutar las ventajas encontradas en la IA hibridada. Entornos
+como los descritos por Leike et al. (2017) podrían
+utilizarse para lograr este objetivo.
+Finalmente, para mostrar el poder computacional necesario para
+estos experimentos, la investigación futura podría centrarse en formalmente
+determinar los recursos computacionales necesarios para crear
+un agente basado en juegos de asistencia. Esto, combinado con predic-
+ciones como la ley de Moore, también daría una indicación aproximada de
+cuándo los agentes hibridados podrían utilizarse de forma realista para problemas
+del mundo real.
+Referencias
+Alfano, M., Fard, A. E., Carter, J. A., Clutton, P., y Klein, C.
+(2020). Technologically scaffolded atypical cognition: The
+case of youtube’s recommender system. Synthese, 1–24.
+Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schul-
+man, J., y Man ´e, D. (2016). Concrete problems in ai
+safety.
+Awad, E., Dsouza, S., Kim, R., Schulz, J., Henrich, J., Shariff,
+A., . . . Rahwan, I. (2018). The moral machine experiment.
+Nature, 563, 59-64.
+Bentham, J. (1843). The works of jeremy bentham,
+vol. 4 (panopticon, constitution, colonies, codiﬁcation)
+(J. Bowring, ed.).
+Bostrom, N. (2003). Ethical issues in advanced artiﬁcial in-
+telligence. Cognitive, Emotive and Ethical Aspects of De-
+cision Making in Humans and in Artiﬁcial Intelligence, 2,
+12-17.
+Bostrom, N. (2014). Superintelligence: Paths, dangers,
+strategies (1.ª ed.). EE. UU.: Oxford University Press, Inc.
+Everitt, T., y Hutter, M. (2016). Avoiding wireheading with
+value reinforcement learning.
+Fickinger, A., Zhuang, S., Hadﬁeld-Menell, D., y Russell, S.
+(2020). Multi-principal assistance games.
+Gr¨une-Yanoff, T., y Hansson, S. O. (2009). Preference
+change: Approaches from philosophy, economics and psy-
+chology . NLD: Springer Netherlands.
+Hadﬁeld-Menell, D., Dragan, A., Abbeel, P., y Russell, S.
+(2016). Cooperative inverse reinforcement learning. En
+Proceedings of the 30th international conference on neu-
+ral information processing systems (p. 3916–3924). Red
+Hook, NY , EE. UU.: Curran Associates Inc.
+Hadﬁeld-Menell, D., Dragan, A., Abbeel, P., y Russell, S.
+(2017). The off-switch game. En Proceedings of the
+26th international joint conference on artiﬁcial intelligence
+(p. 220–227). AAAI Press.
+Harsanyi, J. (1977). Morality and the theory of rational be-
+havior. Social Research ,44.
+High-Level Expert Group on AI. (2019). Ethics
+guidelines for trustworthy ai (Informe). Brus-
+elas: Comisión Europea. Consultado en
+https://ec.europa.eu/digital-single-market/en/
+news/ethics-guidelines-trustworthy-ai
+Korinek, A., y Stiglitz, J. E. (2017). Artiﬁcial in-
+telligence and its implications for income distribution
+and unemployment (Documento de trabajo n.º 24174). Na-
+tional Bureau of Economic Research. Consultado en
+http://www.nber.org/papers/w24174
+Leike, J., Martic, M., Krakovna, V., Ortega, P. A., Everitt, T.,
+Lefrancq, A., . . . Legg, S. (2017). Ai safety gridworlds.
+McLean, I., & McMillan, A. (2009). tyranny of the
+majority. Oxford University Press. Consultado en
+https://www.oxfordreference.com/view/10.1093
+/acref/9780199207800.001.0001/acref-9780199
+207800-e-1413
+Mercure, J.-F., Pollitt, H., Vinuales, J., Edwards, N., Holden,
+P., Chewpreecha, U., . . . Knobloch, F. (2018). Macroeco-
+nomic impact of stranded fossil fuel assets. Nature Climate
+Change, 8, 588–593.
+Milli, S., Hadﬁeld-Menell, D., Dragan, A., & Russell, S.
+(2017). Should robots be obedient? En Proceedings of the
+26th international joint conference on artiﬁcial intelligence
+(p. 4754–4760). AAAI Press.
+Ng, A. Y., & Russell, S. J. (2000). Algorithms for inverse re-
+inforcement learning. En Proceedings of the seventeenth in-
+ternational conference on machine learning (p. 663–670).
+San Francisco, CA, EE. UU.: Morgan Kaufmann Publishers
+Inc.
+Omohundro, S. M. (2008). The basic ai drives. En Pro-
+ceedings of the 2008 conference on artiﬁcial general in-
+telligence 2008: Proceedings of the ﬁrst agi conference
+(p. 483–492). NLD: IOS Press.
+Orseau, L., y Armstrong, S. (2016). Safely interruptible agents. En Proceedings of the thirty-second conference on
+uncertainty in artiﬁcial intelligence (p. 557–566). Arling-
+ton, Virginia, EE. UU.: AUAI Press.
+Riedl, M., y Harrison, B. (2016). Using stories to teach
+human values to artiﬁcial agents. En Aaai workshop: Ai,
+ethics, and society.
+Russell, S. (2019). Human compatible: Artiﬁcial intelligence
+and the problem of control. Londres, Reino Unido: Penguin Publish-
+ing Group.
+Russell, S., y Norvig, P. (2020). Artiﬁcial intelligence: A
+modern approach (4.ª ed.). Londres, Reino Unido: Pearson Educa-
+tion.
+Schmidhuber, J. (2007). Simple algorithmic principles of
+discovery, subjective beauty, selective attention, curiosity
+& creativity. En Discovery science (pp. 26–38). Berlín,
+Heidelberg: Springer Berlin Heidelberg.
+Sen, A. (1986). Chapter 22 social choice theory. En Hand-
+book of mathematical economics (Vol. 3, p. 1073-1181).
+Elsevier.
+Soares, N. (2018). The value learning problem. En Technical
+report 2015-4. Machine Intelligence Research Institute.
+Webster, M., Fisher, M., Cameron, N., y Jump, M. (2011).
+Formal methods for the certiﬁcation of autonomous un-
+manned aircraft systems. En Computer safety, reliability,
+and security (pp. 228–242). Berlín, Heidelberg: Springer
+Berlín Heidelberg.
