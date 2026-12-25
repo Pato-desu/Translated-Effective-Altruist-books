@@ -3001,7 +3001,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / mi19book-hcai.txt · 1Lbk3khifEJgFoYbdIkLmvFySvMrRK-VD · 66 KB · txt · es done 2026-12-25 (8/8 batches, `Español/posts/mi19book-hcai.txt`)
 - [x] es · arxiv papers (rough) / MLLEOA-5.txt · 1M_IsDxLzIFYp4qWcD3BiOxjdegt9hYGf · 66 KB · txt · es done 2026-12-25 (10/10 batches, `Español/posts/MLLEOA-5.txt`)
 - [x] es · arxiv papers (rough) / hfm.20996.txt · 1p7uPVLDk6_UmJ7xVdoWa-FoG8wWccvOg · 69 KB · txt · es done 2026-12-25 (9/9 batches, `Español/posts/hfm.20996.txt`)
-- [ ] es · arxiv papers (rough) / 32.txt · 1VSYAzHdRloz83RXZUI0xKilcE6iu7X_A · 70 KB · txt
+- [x] es · arxiv papers (rough) / 32.txt · 1VSYAzHdRloz83RXZUI0xKilcE6iu7X_A · 70 KB · txt · es done 2026-12-25 (9/9 batches, `Español/posts/arxiv papers (rough) 32.txt`)
 - [x] es · arxiv papers (rough) / 88.txt · 1AkcI0L-AwkcZB24bU1H1GfUGNuvxz9KD · 70 KB · txt · es done 2026-12-25 (9/9 batches, `Español/posts/arxiv papers (rough) 88.txt`)
 - [ ] es · arxiv papers (rough) / Wildenburg_6263585_Thesis.pdf_sequence=1&isAllowed=y.txt · 1qAabTlpd_enJCZxl1DdbVGAKSBgh06pb · 73 KB · txt
 - [ ] es · arxiv papers (rough) / 2749.txt · 1YLhR8f4lPLMLDfMDX88SqJHCUXiyYraY · 74 KB · txt
