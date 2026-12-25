@@ -2719,3 +2719,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **1688259762_grace** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259762_grace.txt) · [Inglés TXT](English%2C%20Original/posts/1688259762_grace.txt) |
 | **1688259774_glen** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259774_glen.txt) · [Inglés TXT](English%2C%20Original/posts/1688259774_glen.txt) |
 | **1688259773_hilton** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259773_hilton.txt) · [Inglés TXT](English%2C%20Original/posts/1688259773_hilton.txt) |
+| **mi19book-hcai** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/mi19book-hcai.txt) · [Inglés TXT](English%2C%20Original/posts/mi19book-hcai.txt) |

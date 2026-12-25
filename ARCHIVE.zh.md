@@ -2719,3 +2719,4 @@
 | **1688259762_grace** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259762_grace.txt) · [英语 TXT](English%2C%20Original/posts/1688259762_grace.txt) |
 | **1688259774_glen** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259774_glen.txt) · [英语 TXT](English%2C%20Original/posts/1688259774_glen.txt) |
 | **1688259773_hilton** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259773_hilton.txt) · [英语 TXT](English%2C%20Original/posts/1688259773_hilton.txt) |
+| **mi19book-hcai** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/mi19book-hcai.txt) · [英语 TXT](English%2C%20Original/posts/mi19book-hcai.txt) |

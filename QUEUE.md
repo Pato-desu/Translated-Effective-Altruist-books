@@ -2998,7 +2998,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / viewcontent.cgi_article=1689&context=jleg.txt · 1y-EetbmcRYeZ_Lr7clmu0-ZZ0ib00Xp3 · 65 KB · txt · es done 2026-12-23 (9/9 batches, `Español/posts/viewcontent.cgi_article=1689&context=jleg.txt`)
 - [ ] es · arxiv papers (rough) / 333651752.txt · 1yIq-p1gIwZGA0O9tXI9RTeJ82VfQv9ez · 65 KB · txt
 - [ ] es · arxiv papers (rough) / eda-insight_ai_en.txt · 125D-62BBwPkBzd9V8OMfbkwaiY88LQoQ · 65 KB · txt
-- [ ] es · arxiv papers (rough) / mi19book-hcai.txt · 1Lbk3khifEJgFoYbdIkLmvFySvMrRK-VD · 66 KB · txt
+- [x] es · arxiv papers (rough) / mi19book-hcai.txt · 1Lbk3khifEJgFoYbdIkLmvFySvMrRK-VD · 66 KB · txt · es done 2026-12-25 (8/8 batches, `Español/posts/mi19book-hcai.txt`)
 - [ ] es · arxiv papers (rough) / MLLEOA-5.txt · 1M_IsDxLzIFYp4qWcD3BiOxjdegt9hYGf · 66 KB · txt
 - [ ] es · arxiv papers (rough) / hfm.20996.txt · 1p7uPVLDk6_UmJ7xVdoWa-FoG8wWccvOg · 69 KB · txt
 - [ ] es · arxiv papers (rough) / 32.txt · 1VSYAzHdRloz83RXZUI0xKilcE6iu7X_A · 70 KB · txt
