@@ -2725,3 +2725,4 @@
 | **MLLEOA-5** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/MLLEOA-5.txt) · [英语 TXT](English%2C%20Original/posts/MLLEOA-5.txt) |
 | **Byrne Hobart - FTX, Drugs, Twitter, Taiwan, & Monasticism** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Byrne%20Hobart%20-%20FTX%2C%20Drugs%2C%20Twitter%2C%20Taiwan%2C%20%26%20Monasticism.txt) · [英语 TXT](English%2C%20Original/posts/Byrne%20Hobart%20-%20FTX%2C%20Drugs%2C%20Twitter%2C%20Taiwan%2C%20%26%20Monasticism.txt) |
 | **arxiv papers (rough) 88** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%2088.txt) · [英语 TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%2088.txt) |
+| **hfm.20996** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/hfm.20996.txt) · [英语 TXT](English%2C%20Original/posts/hfm.20996.txt) |
