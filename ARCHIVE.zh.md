@@ -2732,3 +2732,5 @@
 | **w26130** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/w26130.txt) · [英语 TXT](English%2C%20Original/posts/w26130.txt) |
 | **0k225c33b** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/0k225c33b.txt) · [英语 TXT](English%2C%20Original/posts/0k225c33b.txt) |
 | **arxiv papers (rough) 2749** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%202749.txt) · [英语 TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%202749.txt) |
+| **MI_2021_1_033_Simo** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/MI_2021_1_033_Simo.txt) · [英语 TXT](English%2C%20Original/posts/MI_2021_1_033_Simo.txt) |
+| **Accepted_Version** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Accepted_Version.txt) · [英语 TXT](English%2C%20Original/posts/Accepted_Version.txt) |
