@@ -2749,3 +2749,4 @@
 | **russell-mi19-main.dvi** | misc | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/russell-mi19-main.dvi.txt) · [英语 TXT](English%2C%20Original/posts/russell-mi19-main.dvi.txt) |
 | **david-deutsch-fa5db993** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/david-deutsch-fa5db993.txt) · [英语 TXT](English%2C%20Original/posts/david-deutsch-fa5db993.txt) |
 | **ai-for-human-wildlife-conflict-mitigations-8011f758** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/ai-for-human-wildlife-conflict-mitigations-8011f758.txt) · [英语 TXT](English%2C%20Original/posts/ai-for-human-wildlife-conflict-mitigations-8011f758.txt) |
+| **demis-hassabis-9b847a06** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/demis-hassabis-9b847a06.txt) · [英语 TXT](English%2C%20Original/posts/demis-hassabis-9b847a06.txt) |
