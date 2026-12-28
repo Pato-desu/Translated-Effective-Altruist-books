@@ -3009,7 +3009,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / w26130.txt · 1JQqodLldAExTL5-pLD3othXPsFxHqoMZ · 75 KB · txt · es done 2026-12-27 (10/10 batches, `Español/posts/w26130.txt`)
 - [ ] es · arxiv papers (rough) / MI_2021_1_033_Simo.txt · 1hLosdxa9cvkvFpbKlwHdPd75_rg4PeAK · 77 KB · txt
 - [ ] es · arxiv papers (rough) / Accepted_Version.txt · 1wYQFUswdCu6l3ETxwdPNOL9C2ZtDc7qx · 77 KB · txt
-- [ ] es · arxiv papers (rough) / 0k225c33b.txt · 1Ro7yjKk3FY5xKpo82eatN2Tgs2o5X02v · 79 KB · txt
+- [x] es · arxiv papers (rough) / 0k225c33b.txt · 1Ro7yjKk3FY5xKpo82eatN2Tgs2o5X02v · 79 KB · txt · es done 2026-12-28 (10/10 batches, `Español/posts/0k225c33b.txt`)
 - [ ] es · arxiv papers (rough) / COGNITIVE+AGILITY+FOR+IMPROVED+UNDERSTANDING+AND+SELF.pdf_sequence=4.txt · 1vE_F8lKt3tIWm1aniRNclD0njL2DB36M · 80 KB · txt
 - [ ] es · arxiv papers (rough) / 10175492.txt · 14xPiMF2Q6NerxUAd7kLJnJErLClICxt4 · 80 KB · txt
 - [ ] es · arxiv papers (rough) / Cyber_20resiliency_20for_20digital_20enterprises_20-_202020_20-_20Loonam_20Zwiegelaar_20Kumar_20Booth.txt · 1RlW2UwaavyTchmtmbQ78HOtqdtHNVbmJ · 81 KB · txt

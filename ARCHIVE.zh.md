@@ -2730,3 +2730,4 @@
 | **Wildenburg_6263585_Thesis.pdf_sequence=1&isAllowed=y** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Wildenburg_6263585_Thesis.pdf_sequence%3D1%26isAllowed%3Dy.txt) · [英语 TXT](English%2C%20Original/posts/Wildenburg_6263585_Thesis.pdf_sequence%3D1%26isAllowed%3Dy.txt) |
 | **2022-7_20-_20Ordinary_20Meaning_20of_20Existential_20Risk** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2022-7_20-_20Ordinary_20Meaning_20of_20Existential_20Risk.txt) · [英语 TXT](English%2C%20Original/posts/2022-7_20-_20Ordinary_20Meaning_20of_20Existential_20Risk.txt) |
 | **w26130** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/w26130.txt) · [英语 TXT](English%2C%20Original/posts/w26130.txt) |
+| **0k225c33b** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/0k225c33b.txt) · [英语 TXT](English%2C%20Original/posts/0k225c33b.txt) |
