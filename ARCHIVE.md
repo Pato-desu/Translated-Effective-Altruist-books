@@ -2748,3 +2748,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **YAMARD** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/YAMARD.txt) · [English TXT](English%2C%20Original/posts/YAMARD.txt) |
 | **arxiv papers (rough) 1104** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%201104.txt) · [English TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%201104.txt) |
 | **russell-mi19-main.dvi** | misc | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/russell-mi19-main.dvi.txt) · [English TXT](English%2C%20Original/posts/russell-mi19-main.dvi.txt) |
+| **david-deutsch-fa5db993** | 2024 additions (may be redundant or disorganized) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/david-deutsch-fa5db993.txt) · [English TXT](English%2C%20Original/posts/david-deutsch-fa5db993.txt) |
