@@ -2759,3 +2759,4 @@
 | **climate-research-in-effective-altruism-62b82436** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/climate-research-in-effective-altruism-62b82436.txt) · [英语 TXT](English%2C%20Original/posts/climate-research-in-effective-altruism-62b82436.txt) |
 | **garett-jones-832a4a40** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/garett-jones-832a4a40.txt) · [英语 TXT](English%2C%20Original/posts/garett-jones-832a4a40.txt) |
 | **nadia-asparouhova-a0f6ecd9** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/nadia-asparouhova-a0f6ecd9.txt) · [英语 TXT](English%2C%20Original/posts/nadia-asparouhova-a0f6ecd9.txt) |
+| **daniel-yergin-4cae003d** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/daniel-yergin-4cae003d.txt) · [英语 TXT](English%2C%20Original/posts/daniel-yergin-4cae003d.txt) |
