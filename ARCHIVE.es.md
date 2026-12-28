@@ -2743,3 +2743,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **arxiv papers (rough) 1893769** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%201893769.txt) · [Inglés TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%201893769.txt) |
 | **download_format=pdf** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/download_format%3Dpdf.txt) · [Inglés TXT](English%2C%20Original/posts/download_format%3Dpdf.txt) |
 | **viewcontent.cgi_article=1645&context=chtlj** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/viewcontent.cgi_article%3D1645%26context%3Dchtlj.txt) · [Inglés TXT](English%2C%20Original/posts/viewcontent.cgi_article%3D1645%26context%3Dchtlj.txt) |
+| **dp14021** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/dp14021.txt) · [Inglés TXT](English%2C%20Original/posts/dp14021.txt) |
