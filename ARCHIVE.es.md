@@ -2746,3 +2746,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **dp14021** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/dp14021.txt) · [Inglés TXT](English%2C%20Original/posts/dp14021.txt) |
 | **YAMARD** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/YAMARD.txt) · [Inglés TXT](English%2C%20Original/posts/YAMARD.txt) |
 | **arxiv papers (rough) 1104** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%201104.txt) · [Inglés TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%201104.txt) |
+| **russell-mi19-main.dvi** | misc | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/russell-mi19-main.dvi.txt) · [Inglés TXT](English%2C%20Original/posts/russell-mi19-main.dvi.txt) |

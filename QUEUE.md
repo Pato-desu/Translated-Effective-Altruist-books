@@ -3060,7 +3060,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · arxiv papers (rough) / 11957417.txt · 1eEQfaRzmsWP3fMDI9ERPnKNnID5i__I- · 731 KB · txt
 - [ ] es · arxiv papers (rough) / ethically-aligned-design.txt · 1R6NLqlrriOFodm7gI_jiuz1uNzWZ5jZH · 796 KB · txt
 - [x] es · misc / opisinterview.txt · 1URIorzb3IV-Zm1J36oSY2SDrUUsatYJq · 19 KB · txt · es done 2026-11-10 (3/3 batches, `Español/posts/opisinterview.txt`)
-- [ ] es · misc / russell-mi19-main.dvi.txt · 1F8cWi1HP6WbN4w8ZbdTykirfz8DebB7p · 66 KB · txt
+- [x] es · misc / russell-mi19-main.dvi.txt · 1F8cWi1HP6WbN4w8ZbdTykirfz8DebB7p · 66 KB · txt · es done 2026-12-28 (8/8 batches, `Español/posts/russell-mi19-main.dvi.txt`)
 - [-] es · .DS_Store.txt · 1xaNQqJJIZnA1pspPIY-7E18rczOnQm-O · 1 KB · txt · macOS metadata, not a text
 - [-] es · all OWID data 6.16.23 / datasets / A Century of Work and Leisure - Ramey and Francis (2009) / README.txt · 1dicGYCCR1d0X_yk8daC82UyCEpXu6iNt · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · all OWID data 6.16.23 / datasets / Child Labor Italy (historic) - Toniolo, G., & Vecchi, G. (2007) / README.txt · 1Ry1_QezYt2-z81QsI2ptvsQDLLeB-4w9 · 1 KB · txt · under 2 KB: empty page or stub
