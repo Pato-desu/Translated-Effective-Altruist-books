@@ -3276,7 +3276,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / climate-research-in-effective-altruism-62b82436.txt · 1U1Zasba-z-DdE4e82RCJarkz7iK2eDuy · 74 KB · txt · es done 2026-12-28 (10/10 batches, `Español/posts/climate-research-in-effective-altruism-62b82436.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / garett-jones-832a4a40.txt · 13WEL6f7zOrSQn_UDWfu4bo8hiqFwdX3D · 75 KB · txt · es done 2026-12-28 (10/10 batches, `Español/posts/garett-jones-832a4a40.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / daniel-yergin-4cae003d.txt · 1wScX7euimiSgsvRWJlBuIxTZO6O0945R · 78 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / nadia-asparouhova-a0f6ecd9.txt · 1B-irF9pjgnoI4aZVDNKYkbUPBc8jbr7Q · 78 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / nadia-asparouhova-a0f6ecd9.txt · 1B-irF9pjgnoI4aZVDNKYkbUPBc8jbr7Q · 78 KB · txt · es done 2026-12-28 (10/10 batches, `Español/posts/nadia-asparouhova-a0f6ecd9.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / an-overview-of-who-prequalification-process-usage-and-potential-improvements-50d9d220.txt · 1nGhzQkviy5OrDMDwhDkZrReyzbP1fd1O · 79 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / kenneth-jackson-7041604f.txt · 1GOi5Qbyol78X2W9VfrBd0dCAds13_zNA · 79 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / the-replication-and-emulation-of-gpt-3-6cf8e075.txt · 1CAQqEtedaoZ59zEUQkgboYnfrTyQCK6f · 80 KB · txt
