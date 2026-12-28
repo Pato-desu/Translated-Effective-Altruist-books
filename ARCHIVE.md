@@ -2741,3 +2741,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **arxiv papers (rough) 401115** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%20401115.txt) · [English TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%20401115.txt) |
 | **12_Putnik_Machine_JME_2020_4** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/12_Putnik_Machine_JME_2020_4.txt) · [English TXT](English%2C%20Original/posts/12_Putnik_Machine_JME_2020_4.txt) |
 | **w0892h53f** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/w0892h53f.txt) · [English TXT](English%2C%20Original/posts/w0892h53f.txt) |
+| **arxiv papers (rough) 1893769** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%201893769.txt) · [English TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%201893769.txt) |

@@ -3017,7 +3017,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / 12_Putnik_Machine_JME_2020_4.txt · 1E9I7iAYFuM56w41MX6N9z-qCAhT-i7q5 · 82 KB · txt · es done 2026-12-28 (10/10 batches, `Español/posts/12_Putnik_Machine_JME_2020_4.txt`)
 - [x] es · arxiv papers (rough) / w0892h53f.txt · 17NEb9r6i6lcFGOqRcNYwzMwI7OKmDAWc · 84 KB · txt · es done 2026-12-28 (12/12 batches, `Español/posts/w0892h53f.txt`)
 - [ ] es · arxiv papers (rough) / TNSRVol3Iss4Goldman.pdf_sequence=2.txt · 1809dE5BC_whzQKlEnbhME1HDz5pxejQK · 86 KB · txt
-- [ ] es · arxiv papers (rough) / 1893769.txt · 1gu74Xthu1ENQ8qfPv2e_wte7Gno_hMmy · 86 KB · txt
+- [x] es · arxiv papers (rough) / 1893769.txt · 1gu74Xthu1ENQ8qfPv2e_wte7Gno_hMmy · 86 KB · txt · es done 2026-12-28 (3/3 batches, `Español/posts/arxiv papers (rough) 1893769.txt`)
 - [ ] es · arxiv papers (rough) / viewcontent.cgi_article=1645&context=chtlj.txt · 1KToWtNpZaGZqPN3dhJQ0xDb2-Q-37RlI · 87 KB · txt
 - [ ] es · arxiv papers (rough) / dp14021.txt · 198gRNNbceocQToybJ4hoFwQ-qhS9GHEL · 88 KB · txt
 - [ ] es · arxiv papers (rough) / download_format=pdf.txt · 1Kt4JrWLUPYyxQASpyilnT8YEDluAzQjH · 91 KB · txt
