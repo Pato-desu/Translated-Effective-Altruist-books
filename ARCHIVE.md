@@ -2732,3 +2732,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **2022-7_20-_20Ordinary_20Meaning_20of_20Existential_20Risk** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/2022-7_20-_20Ordinary_20Meaning_20of_20Existential_20Risk.txt) · [English TXT](English%2C%20Original/posts/2022-7_20-_20Ordinary_20Meaning_20of_20Existential_20Risk.txt) |
 | **w26130** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/w26130.txt) · [English TXT](English%2C%20Original/posts/w26130.txt) |
 | **0k225c33b** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/0k225c33b.txt) · [English TXT](English%2C%20Original/posts/0k225c33b.txt) |
+| **arxiv papers (rough) 2749** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%202749.txt) · [English TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%202749.txt) |
