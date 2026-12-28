@@ -2748,3 +2748,4 @@
 | **arxiv papers (rough) 1104** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%201104.txt) · [英语 TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%201104.txt) |
 | **russell-mi19-main.dvi** | misc | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/russell-mi19-main.dvi.txt) · [英语 TXT](English%2C%20Original/posts/russell-mi19-main.dvi.txt) |
 | **david-deutsch-fa5db993** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/david-deutsch-fa5db993.txt) · [英语 TXT](English%2C%20Original/posts/david-deutsch-fa5db993.txt) |
+| **ai-for-human-wildlife-conflict-mitigations-8011f758** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/ai-for-human-wildlife-conflict-mitigations-8011f758.txt) · [英语 TXT](English%2C%20Original/posts/ai-for-human-wildlife-conflict-mitigations-8011f758.txt) |
