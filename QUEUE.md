@@ -3021,7 +3021,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / viewcontent.cgi_article=1645&context=chtlj.txt · 1KToWtNpZaGZqPN3dhJQ0xDb2-Q-37RlI · 87 KB · txt · es done 2026-12-28 (11/11 batches, `Español/posts/viewcontent.cgi_article=1645&context=chtlj.txt`)
 - [x] es · arxiv papers (rough) / dp14021.txt · 198gRNNbceocQToybJ4hoFwQ-qhS9GHEL · 88 KB · txt · es done 2026-12-28 (11/11 batches, `Español/posts/dp14021.txt`)
 - [x] es · arxiv papers (rough) / download_format=pdf.txt · 1Kt4JrWLUPYyxQASpyilnT8YEDluAzQjH · 91 KB · txt · es done 2026-12-28 (12/12 batches, `Español/posts/download_format=pdf.txt`)
-- [ ] es · arxiv papers (rough) / YAMARD.txt · 1Xi9hyPtHIQVYKLS1L3k2OR6u2WAeR9h8 · 92 KB · txt
+- [x] es · arxiv papers (rough) / YAMARD.txt · 1Xi9hyPtHIQVYKLS1L3k2OR6u2WAeR9h8 · 92 KB · txt · es done 2026-12-28 (12/12 batches, `Español/posts/YAMARD.txt`)
 - [ ] es · arxiv papers (rough) / 1104.txt · 1BFmPIEBbXWNXG9TSk7r0mezTtO-o6tMp · 94 KB · txt
 - [ ] es · arxiv papers (rough) / NASA-TM-20210012886.txt · 1tYDWVvLMskXjzmHxY6OkLkro8EjhlUpi · 94 KB · txt
 - [ ] es · arxiv papers (rough) / Fawaz_et_al._2023_What_do_we_know_about_consumers_ontological_security_in_disaster_scenarios.txt · 1CjO7rPeC5ZECMwLqe3PO7tGotYfgLDac · 100 KB · txt
