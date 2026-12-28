@@ -122,8 +122,8 @@ _ENTITY = re.compile(r"&(?!(?:lt|gt|amp|quot|apos);)(?:[A-Za-z]+|#\d+|#x[0-9A-Fa
 _MANGLED = re.compile(r"%%%|%00[0-9A-Fa-f]{2}|(?<=[A-Za-záéíóúñ])%%(?=[A-Za-záéíóúñ])|(?<=[A-Za-záéíóúñ])%[0-9A-Fa-f]{2}(?=[A-Za-záéíóúñ])"
                       r"|(?<=[a-z])%[a-z]|(?<![\w%])%[a-z]{2,}"  # also "reducci%%n" (2026-12-22), "b%asicamente", "%verdad" (2026-12-25)
                       r"|%#\d{2,5};")  # numeric entity with '%' for '&': "poblaci%#243;n" (2026-12-27)
-# accents mangled into the digit 3 or a bare escape (Gemini 2026-12: "investigaci3n", "m3s", "f3n", "u00f3n")
-_DIGIT_ACCENT = re.compile(r"[a-záéíóúñ]3+[a-záéíóúñ]|(?<![\\\w])u00[ef][0-9a-f]")
+# accents mangled into the digit 3 (or 1) or a bare escape (Gemini 2026-12: "investigaci3n", "m3s", "f3n", "u00f3n", "gustar1a")
+_DIGIT_ACCENT = re.compile(r"[a-záéíóúñ](?:3+|1)[a-záéíóúñ]|(?<![\\\w])u00[ef][0-9a-f]")
 # scripts that never belong in Spanish output (a Gemini slip once put Arabic words into a sentence)
 _FOREIGN_ES = re.compile(r"[\u0400-\u04ff\u0590-\u06ff\u0900-\u097f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
 
