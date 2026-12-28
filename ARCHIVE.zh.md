@@ -2745,3 +2745,4 @@
 | **viewcontent.cgi_article=1645&context=chtlj** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/viewcontent.cgi_article%3D1645%26context%3Dchtlj.txt) · [英语 TXT](English%2C%20Original/posts/viewcontent.cgi_article%3D1645%26context%3Dchtlj.txt) |
 | **dp14021** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/dp14021.txt) · [英语 TXT](English%2C%20Original/posts/dp14021.txt) |
 | **YAMARD** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/YAMARD.txt) · [英语 TXT](English%2C%20Original/posts/YAMARD.txt) |
+| **arxiv papers (rough) 1104** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%201104.txt) · [英语 TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%201104.txt) |

@@ -2745,3 +2745,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **viewcontent.cgi_article=1645&context=chtlj** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/viewcontent.cgi_article%3D1645%26context%3Dchtlj.txt) · [Inglés TXT](English%2C%20Original/posts/viewcontent.cgi_article%3D1645%26context%3Dchtlj.txt) |
 | **dp14021** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/dp14021.txt) · [Inglés TXT](English%2C%20Original/posts/dp14021.txt) |
 | **YAMARD** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/YAMARD.txt) · [Inglés TXT](English%2C%20Original/posts/YAMARD.txt) |
+| **arxiv papers (rough) 1104** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/arxiv%20papers%20%28rough%29%201104.txt) · [Inglés TXT](English%2C%20Original/posts/arxiv%20papers%20%28rough%29%201104.txt) |
