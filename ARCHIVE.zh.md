@@ -2800,3 +2800,4 @@
 | **pdf** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/pdf.txt) · [英语 TXT](English%2C%20Original/posts/pdf.txt) |
 | **lars-doucet-1af8de9e** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/lars-doucet-1af8de9e.txt) · [英语 TXT](English%2C%20Original/posts/lars-doucet-1af8de9e.txt) |
 | **who-essential-medicines-list-239261b9** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/who-essential-medicines-list-239261b9.txt) · [英语 TXT](English%2C%20Original/posts/who-essential-medicines-list-239261b9.txt) |
+| **better-weather-forecasting-c823b650** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/better-weather-forecasting-c823b650.txt) · [英语 TXT](English%2C%20Original/posts/better-weather-forecasting-c823b650.txt) |
