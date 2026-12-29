@@ -2795,3 +2795,4 @@
 | **rs144transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs144transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs144transcript.txt) |
 | **1688259761_cohen** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259761_cohen.txt) · [英语 TXT](English%2C%20Original/posts/1688259761_cohen.txt) |
 | **(2) Lars Doucet - Georgism, Progress, Poverty, & Why Rent is Too High** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/%282%29%20Lars%20Doucet%20-%20Georgism%2C%20Progress%2C%20Poverty%2C%20%26%20Why%20Rent%20is%20Too%20High.txt) · [英语 TXT](English%2C%20Original/posts/%282%29%20Lars%20Doucet%20-%20Georgism%2C%20Progress%2C%20Poverty%2C%20%26%20Why%20Rent%20is%20Too%20High.txt) |
+| **qt3tk0m3v9** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/qt3tk0m3v9.txt) · [英语 TXT](English%2C%20Original/posts/qt3tk0m3v9.txt) |
