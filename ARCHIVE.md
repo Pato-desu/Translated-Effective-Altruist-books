@@ -2808,3 +2808,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **1688259771_crawford** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259771_crawford.txt) · [English TXT](English%2C%20Original/posts/1688259771_crawford.txt) |
 | **1688259781_isabelle** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259781_isabelle.txt) · [English TXT](English%2C%20Original/posts/1688259781_isabelle.txt) |
 | **Miailhe_20Reading** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/Miailhe_20Reading.txt) · [English TXT](English%2C%20Original/posts/Miailhe_20Reading.txt) |
+| **farmed-fish-corporate-commitments-1e8cdc5f** | 2024 additions (may be redundant or disorganized) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/farmed-fish-corporate-commitments-1e8cdc5f.txt) · [English TXT](English%2C%20Original/posts/farmed-fish-corporate-commitments-1e8cdc5f.txt) |
