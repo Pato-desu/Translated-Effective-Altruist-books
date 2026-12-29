@@ -2900,7 +2900,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688259775_habiba.txt · 1pkZxCmN_RqEAv5NhCU4WBzGGu73z7PPW · 102 KB · txt · es done 2026-12-29 (14/14 batches, `Español/posts/1688259775_habiba.txt`)
 - [ ] es · transcripts / hear this idea transcripts / 1688148064_.txt · 1mQDpWv5wpWr3CZg-svV0BJ2ZFu6_FqIi · 111 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259769_esvelt-sandbrink.txt · 1RoDTJ19VIbmlvNF_CAT0Dh-UY5tDW4XY · 112 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259782_phil.txt · 1GtnJNG0AQ64volE4r21i9UbeKDulCCOR · 112 KB · txt
+- [x] es · transcripts / hear this idea transcripts / 1688259782_phil.txt · 1GtnJNG0AQ64volE4r21i9UbeKDulCCOR · 112 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/1688259782_phil.txt`)
 - [ ] es · transcripts / rationally speaking transcripts / rs144transcript.txt · 1RjDsbUCtkPzFzct-24Jh1LttXUJx6pRK · 115 KB · txt
 - [x] es · transcripts / hear this idea transcripts / 1688259766_nemet.txt · 1LgzWb4fhyCvUlGHXRQcNkCPPrZS4IZWQ · 115 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/1688259766_nemet.txt`)
 - [ ] es · transcripts / Lunar Society selected transcripts / (2) Lars Doucet - Georgism, Progress, Poverty, & Why Rent is Too High.txt · 1-xxhkNKf29Vv2UoJ9jkWOQs51-zNJnIV · 116 KB · txt

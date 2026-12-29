@@ -2789,3 +2789,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **Bryson_BBVA_Sep2018** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Bryson_BBVA_Sep2018.txt) · [Inglés TXT](English%2C%20Original/posts/Bryson_BBVA_Sep2018.txt) |
 | **WasilEzellRichardsonSiegmann-10** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/WasilEzellRichardsonSiegmann-10.txt) · [Inglés TXT](English%2C%20Original/posts/WasilEzellRichardsonSiegmann-10.txt) |
 | **1688259766_nemet** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259766_nemet.txt) · [Inglés TXT](English%2C%20Original/posts/1688259766_nemet.txt) |
+| **1688259782_phil** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259782_phil.txt) · [Inglés TXT](English%2C%20Original/posts/1688259782_phil.txt) |
