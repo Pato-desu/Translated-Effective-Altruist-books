@@ -3030,7 +3030,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / WasilEzellRichardsonSiegmann-10.txt · 1TC8ruPMywrsz2gLMTYHwGOHOfN2RddqN · 112 KB · txt · es done 2026-12-29 (14/14 batches, `Español/posts/WasilEzellRichardsonSiegmann-10.txt`)
 - [x] es · arxiv papers (rough) / qt3tk0m3v9.txt · 15_XUg3DH0llsOm9F7XqqYVht4VhGnY6s · 113 KB · txt · es done 2026-12-29 (17/17 batches, `Español/posts/qt3tk0m3v9.txt`)
 - [ ] es · arxiv papers (rough) / How_to_Escape_From_the_Simulation.txt · 1wh8wirHY3FpsE2621odST9HmHA35QpTu · 117 KB · txt
-- [ ] es · arxiv papers (rough) / YAMHTS-2.txt · 1M5pdRWqSUqZwZy4FuxYmFJvPZ-3CfBg7 · 120 KB · txt
+- [x] es · arxiv papers (rough) / YAMHTS-2.txt · 1M5pdRWqSUqZwZy4FuxYmFJvPZ-3CfBg7 · 120 KB · txt · es done 2026-12-29 (16/16 batches, `Español/posts/YAMHTS-2.txt`)
 - [ ] es · arxiv papers (rough) / pdf.txt · 1yYZRXzR-mlp0gtfDNfsu13hPTu4Lk83A · 120 KB · txt
 - [ ] es · arxiv papers (rough) / Miailhe_20Reading.txt · 1_GMcF_QyZSeY6XwByALCNvpLncGZ2HZt · 124 KB · txt
 - [ ] es · arxiv papers (rough) / Value_20Lock-in_20Notes_202021_20(Public_20version).txt · 1t9K9xxFGTOKs6X2tBDXeEzF0FnIfvpLQ · 126 KB · txt
