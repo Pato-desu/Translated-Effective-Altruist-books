@@ -2791,3 +2791,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **WasilEzellRichardsonSiegmann-10** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/WasilEzellRichardsonSiegmann-10.txt) · [English TXT](English%2C%20Original/posts/WasilEzellRichardsonSiegmann-10.txt) |
 | **1688259766_nemet** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259766_nemet.txt) · [English TXT](English%2C%20Original/posts/1688259766_nemet.txt) |
 | **1688259782_phil** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259782_phil.txt) · [English TXT](English%2C%20Original/posts/1688259782_phil.txt) |
+| **1688259769_esvelt-sandbrink** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259769_esvelt-sandbrink.txt) · [English TXT](English%2C%20Original/posts/1688259769_esvelt-sandbrink.txt) |
