@@ -2806,3 +2806,4 @@
 | **Famine, Affluence, and Morality (PDFDrive)** | book pdfs | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Famine%2C%20Affluence%2C%20and%20Morality%20%28PDFDrive%29.txt) · [英语 TXT](English%2C%20Original/posts/Famine%2C%20Affluence%2C%20and%20Morality%20%28PDFDrive%29.txt) |
 | **1688259771_crawford** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259771_crawford.txt) · [英语 TXT](English%2C%20Original/posts/1688259771_crawford.txt) |
 | **1688259781_isabelle** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259781_isabelle.txt) · [英语 TXT](English%2C%20Original/posts/1688259781_isabelle.txt) |
+| **Miailhe_20Reading** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Miailhe_20Reading.txt) · [英语 TXT](English%2C%20Original/posts/Miailhe_20Reading.txt) |
