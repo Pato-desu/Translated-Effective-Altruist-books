@@ -3027,7 +3027,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / Fawaz_et_al._2023_What_do_we_know_about_consumers_ontological_security_in_disaster_scenarios.txt · 1CjO7rPeC5ZECMwLqe3PO7tGotYfgLDac · 100 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/Fawaz_et_al._2023_What_do_we_know_about_consumers_ontological_security_in_disaster_scenarios.txt`)
 - [x] es · arxiv papers (rough) / dp12218.txt · 1cL9HDxu39s0Uc1VKFLuLJo8wvVKQkgE2 · 107 KB · txt · es done 2026-12-29 (14/14 batches, `Español/posts/dp12218.txt`)
 - [x] es · arxiv papers (rough) / Bryson_BBVA_Sep2018.txt · 1iWol4-o6omkL53e5mn1OA6TwZ7BnJnuz · 107 KB · txt · es done 2026-12-29 (14/14 batches, `Español/posts/Bryson_BBVA_Sep2018.txt`)
-- [ ] es · arxiv papers (rough) / WasilEzellRichardsonSiegmann-10.txt · 1TC8ruPMywrsz2gLMTYHwGOHOfN2RddqN · 112 KB · txt
+- [x] es · arxiv papers (rough) / WasilEzellRichardsonSiegmann-10.txt · 1TC8ruPMywrsz2gLMTYHwGOHOfN2RddqN · 112 KB · txt · es done 2026-12-29 (14/14 batches, `Español/posts/WasilEzellRichardsonSiegmann-10.txt`)
 - [ ] es · arxiv papers (rough) / qt3tk0m3v9.txt · 15_XUg3DH0llsOm9F7XqqYVht4VhGnY6s · 113 KB · txt
 - [ ] es · arxiv papers (rough) / How_to_Escape_From_the_Simulation.txt · 1wh8wirHY3FpsE2621odST9HmHA35QpTu · 117 KB · txt
 - [ ] es · arxiv papers (rough) / YAMHTS-2.txt · 1M5pdRWqSUqZwZy4FuxYmFJvPZ-3CfBg7 · 120 KB · txt
