@@ -3298,7 +3298,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / grant-sanderson-0bca322a.txt · 1kssF2isdlchieti-0lomC3HkPbCfCYT8 · 98 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/grant-sanderson-0bca322a.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / nat-friedman-4e19ce35.txt · 17pMYmxvrW7URYpKJH-ezGvbiwApomd22 · 98 KB · txt · es done 2026-12-29 (14/14 batches, `Español/posts/nat-friedman-4e19ce35.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / openphil / what-a-compute-centric-framework-says-about-takeoff-speeds-6eb53905.txt · 1cfo7UE-V99btgpB2wKKH6n99hi7C3ssw · 100 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/what-a-compute-centric-framework-says-about-takeoff-speeds-6eb53905.txt`)
-- [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / lars-doucet-1af8de9e.txt · 1pZGop56TLJARca1pvhlRRK1U8ZjCIl67 · 102 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / lars-doucet-1af8de9e.txt · 1pZGop56TLJARca1pvhlRRK1U8ZjCIl67 · 102 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/lars-doucet-1af8de9e.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / who-essential-medicines-list-239261b9.txt · 1aIrcjpDo2puMopjjWZWMkXKradCurdw5 · 102 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / better-weather-forecasting-c823b650.txt · 1bwiVfasdHU6fTxLzRmBE7D--Q-F7nCPT · 103 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / tyler-cowen-2-b75c942d.txt · 13vLJkbsa20oIUl10aB1g5MLrcorBFg5q · 106 KB · txt

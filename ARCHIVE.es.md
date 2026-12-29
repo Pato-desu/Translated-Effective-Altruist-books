@@ -2798,3 +2798,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **qt3tk0m3v9** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/qt3tk0m3v9.txt) · [Inglés TXT](English%2C%20Original/posts/qt3tk0m3v9.txt) |
 | **YAMHTS-2** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/YAMHTS-2.txt) · [Inglés TXT](English%2C%20Original/posts/YAMHTS-2.txt) |
 | **pdf** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/pdf.txt) · [Inglés TXT](English%2C%20Original/posts/pdf.txt) |
+| **lars-doucet-1af8de9e** | 2024 additions (may be redundant or disorganized) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/lars-doucet-1af8de9e.txt) · [Inglés TXT](English%2C%20Original/posts/lars-doucet-1af8de9e.txt) |

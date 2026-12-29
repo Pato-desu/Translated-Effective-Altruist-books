@@ -2798,3 +2798,4 @@
 | **qt3tk0m3v9** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/qt3tk0m3v9.txt) · [英语 TXT](English%2C%20Original/posts/qt3tk0m3v9.txt) |
 | **YAMHTS-2** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/YAMHTS-2.txt) · [英语 TXT](English%2C%20Original/posts/YAMHTS-2.txt) |
 | **pdf** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/pdf.txt) · [英语 TXT](English%2C%20Original/posts/pdf.txt) |
+| **lars-doucet-1af8de9e** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/lars-doucet-1af8de9e.txt) · [英语 TXT](English%2C%20Original/posts/lars-doucet-1af8de9e.txt) |
