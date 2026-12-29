@@ -2797,3 +2797,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **(2) Lars Doucet - Georgism, Progress, Poverty, & Why Rent is Too High** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/%282%29%20Lars%20Doucet%20-%20Georgism%2C%20Progress%2C%20Poverty%2C%20%26%20Why%20Rent%20is%20Too%20High.txt) · [Inglés TXT](English%2C%20Original/posts/%282%29%20Lars%20Doucet%20-%20Georgism%2C%20Progress%2C%20Poverty%2C%20%26%20Why%20Rent%20is%20Too%20High.txt) |
 | **qt3tk0m3v9** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/qt3tk0m3v9.txt) · [Inglés TXT](English%2C%20Original/posts/qt3tk0m3v9.txt) |
 | **YAMHTS-2** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/YAMHTS-2.txt) · [Inglés TXT](English%2C%20Original/posts/YAMHTS-2.txt) |
+| **pdf** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/pdf.txt) · [Inglés TXT](English%2C%20Original/posts/pdf.txt) |
