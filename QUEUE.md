@@ -2693,7 +2693,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · book pdfs / Philosophy (incl. ethics and epistemology) / .DS_Store.txt · 1OpNfdkFPJgstwM2uunI1Kr8Uk1abiTte · 1 KB · txt · macOS metadata, not a text
 - [-] es · book pdfs / Nonfiction written for gen audience / Lean Startup copy.txt · 1Zk-B8XIUvIXyAEEQC9XZKpKUxbIBFfcS · 1 KB · txt · under 2 KB: empty page or stub
 - [-] es · book pdfs / Nonfiction written for gen audience / The Lean Marketplace.epub.txt · 1k13NeEQR2dn2Ht176dj_RGx0dq1-AjkV · 1 KB · txt · under 2 KB: empty page or stub
-- [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Famine, Affluence, and Morality (PDFDrive).txt · 1pftWJAU0pwBzKBXmV3CH0UxxF5Qwh3aI · 123 KB · txt
+- [x] es · book pdfs / Philosophy (incl. ethics and epistemology) / Famine, Affluence, and Morality (PDFDrive).txt · 1pftWJAU0pwBzKBXmV3CH0UxxF5Qwh3aI · 123 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/Famine, Affluence, and Morality (PDFDrive).txt`)
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Utilitarianism.txt · 1uK06GtmGNhYz2Uu6h2PC8hoOucNUk3ns · 224 KB · txt
 - [ ] es · book pdfs / Core EA / Baumann - Avoiding Worst final.txt · 1EyGt9EUJUz4dw3J0lK4Oe1m8qlPNNkxz · 285 KB · txt
 - [ ] es · book pdfs / Core EA / Singer - Most Good You Can Do.txt · 1ogtt3SM415Z5fE7kru0AkMAARpcHswUC · 370 KB · txt
