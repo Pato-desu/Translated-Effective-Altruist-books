@@ -2780,3 +2780,4 @@
 | **1688259775_michael** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259775_michael.txt) · [英语 TXT](English%2C%20Original/posts/1688259775_michael.txt) |
 | **1688259775_habiba** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259775_habiba.txt) · [英语 TXT](English%2C%20Original/posts/1688259775_habiba.txt) |
 | **Fawaz_et_al._2023_What_do_we_know_about_consumers_ontological_security_in_disaster_scenarios** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Fawaz_et_al._2023_What_do_we_know_about_consumers_ontological_security_in_disaster_scenarios.txt) · [英语 TXT](English%2C%20Original/posts/Fawaz_et_al._2023_What_do_we_know_about_consumers_ontological_security_in_disaster_scenarios.txt) |
+| **bethany-mclean-824c1056** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/bethany-mclean-824c1056.txt) · [英语 TXT](English%2C%20Original/posts/bethany-mclean-824c1056.txt) |
