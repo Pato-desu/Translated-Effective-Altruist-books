@@ -2904,7 +2904,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / rationally speaking transcripts / rs144transcript.txt · 1RjDsbUCtkPzFzct-24Jh1LttXUJx6pRK · 115 KB · txt · es done 2026-12-29 (9/9 batches, `Español/posts/rs144transcript.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259766_nemet.txt · 1LgzWb4fhyCvUlGHXRQcNkCPPrZS4IZWQ · 115 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/1688259766_nemet.txt`)
 - [ ] es · transcripts / Lunar Society selected transcripts / (2) Lars Doucet - Georgism, Progress, Poverty, & Why Rent is Too High.txt · 1-xxhkNKf29Vv2UoJ9jkWOQs51-zNJnIV · 116 KB · txt
-- [ ] es · transcripts / hear this idea transcripts / 1688259761_cohen.txt · 1pMBUEIVjWnikODRfKsuQouK0JJ8qvqnB · 118 KB · txt
+- [x] es · transcripts / hear this idea transcripts / 1688259761_cohen.txt · 1pMBUEIVjWnikODRfKsuQouK0JJ8qvqnB · 118 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/1688259761_cohen.txt`)
 - [ ] es · transcripts / hear this idea transcripts / 1688259771_crawford.txt · 1IWJMZ54HWYye1X8oLdReaXqOCpZRbr8Y · 122 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259781_isabelle.txt · 1ADEH-7NQ73m1RDxG_oXXz5rBqytTnaP2 · 123 KB · txt
 - [ ] es · transcripts / Lunar Society selected transcripts / Richard Rhodes - Making of Atomic Bomb, WW2, Oppenheimer, & Abolishing Nukes.txt · 1e-3in0lCI00YydRnShmVdKOQ2V9ub-j0 · 131 KB · txt

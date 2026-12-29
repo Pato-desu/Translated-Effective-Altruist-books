@@ -2794,3 +2794,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **1688259769_esvelt-sandbrink** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259769_esvelt-sandbrink.txt) · [English TXT](English%2C%20Original/posts/1688259769_esvelt-sandbrink.txt) |
 | **transcripts 1688148064_** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/transcripts%201688148064_.txt) · [English TXT](English%2C%20Original/posts/transcripts%201688148064_.txt) |
 | **rs144transcript** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/rs144transcript.txt) · [English TXT](English%2C%20Original/posts/rs144transcript.txt) |
+| **1688259761_cohen** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259761_cohen.txt) · [English TXT](English%2C%20Original/posts/1688259761_cohen.txt) |
