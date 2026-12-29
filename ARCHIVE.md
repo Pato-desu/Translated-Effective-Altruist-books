@@ -2789,3 +2789,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **dp12218** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/dp12218.txt) · [English TXT](English%2C%20Original/posts/dp12218.txt) |
 | **Bryson_BBVA_Sep2018** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/Bryson_BBVA_Sep2018.txt) · [English TXT](English%2C%20Original/posts/Bryson_BBVA_Sep2018.txt) |
 | **WasilEzellRichardsonSiegmann-10** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/WasilEzellRichardsonSiegmann-10.txt) · [English TXT](English%2C%20Original/posts/WasilEzellRichardsonSiegmann-10.txt) |
+| **1688259766_nemet** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259766_nemet.txt) · [English TXT](English%2C%20Original/posts/1688259766_nemet.txt) |
