@@ -2897,7 +2897,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688259773_hilton.txt · 1NhK6EZjZ3nVnt0uYBK4OWUGqKOCRApxi · 96 KB · txt · es done 2026-12-24 (13/13 batches, `Español/posts/1688259773_hilton.txt`)
 - [x] es · transcripts / Lunar Society selected transcripts / Byrne Hobart - FTX, Drugs, Twitter, Taiwan, & Monasticism.txt · 1TWNVAWMIRYexo9TAwrFSJNLcEm1xI7WQ · 98 KB · txt · es done 2026-12-25 (13/13 batches, `Español/posts/Byrne Hobart - FTX, Drugs, Twitter, Taiwan, & Monasticism.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259775_michael.txt · 17hFvExsUCc55Ar0sdf7JTKmZHQHriEWp · 102 KB · txt · es done 2026-12-29 (14/14 batches, `Español/posts/1688259775_michael.txt`)
-- [ ] es · transcripts / hear this idea transcripts / 1688259775_habiba.txt · 1pkZxCmN_RqEAv5NhCU4WBzGGu73z7PPW · 102 KB · txt
+- [x] es · transcripts / hear this idea transcripts / 1688259775_habiba.txt · 1pkZxCmN_RqEAv5NhCU4WBzGGu73z7PPW · 102 KB · txt · es done 2026-12-29 (14/14 batches, `Español/posts/1688259775_habiba.txt`)
 - [ ] es · transcripts / hear this idea transcripts / 1688148064_.txt · 1mQDpWv5wpWr3CZg-svV0BJ2ZFu6_FqIi · 111 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259769_esvelt-sandbrink.txt · 1RoDTJ19VIbmlvNF_CAT0Dh-UY5tDW4XY · 112 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259782_phil.txt · 1GtnJNG0AQ64volE4r21i9UbeKDulCCOR · 112 KB · txt
