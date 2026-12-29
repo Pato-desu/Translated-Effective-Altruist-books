@@ -3295,7 +3295,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / openphil / new-roles-on-our-gcr-team-182992ed.txt · 1HmUjpclYN5rlU-2R9VDTu4kZ6YyCAjpx · 95 KB · txt · es done 2026-12-29 (12/12 batches, `Español/posts/new-roles-on-our-gcr-team-182992ed.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / bethany-mclean-824c1056.txt · 1Ycn4Myq_3zZ25Kcdvr36bFmYCouU2viH · 97 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/bethany-mclean-824c1056.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / patrick-collison-7bfeb6a7.txt · 1LUfAtJxMMJUo9A0uNqEpf6gaDFban4TW · 98 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/patrick-collison-7bfeb6a7.txt`)
-- [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / grant-sanderson-0bca322a.txt · 1kssF2isdlchieti-0lomC3HkPbCfCYT8 · 98 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / grant-sanderson-0bca322a.txt · 1kssF2isdlchieti-0lomC3HkPbCfCYT8 · 98 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/grant-sanderson-0bca322a.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / nat-friedman-4e19ce35.txt · 17pMYmxvrW7URYpKJH-ezGvbiwApomd22 · 98 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / openphil / what-a-compute-centric-framework-says-about-takeoff-speeds-6eb53905.txt · 1cfo7UE-V99btgpB2wKKH6n99hi7C3ssw · 100 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / lars-doucet-1af8de9e.txt · 1pZGop56TLJARca1pvhlRRK1U8ZjCIl67 · 102 KB · txt
