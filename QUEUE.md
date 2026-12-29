@@ -3301,7 +3301,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / lars-doucet-1af8de9e.txt · 1pZGop56TLJARca1pvhlRRK1U8ZjCIl67 · 102 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/lars-doucet-1af8de9e.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / who-essential-medicines-list-239261b9.txt · 1aIrcjpDo2puMopjjWZWMkXKradCurdw5 · 102 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/who-essential-medicines-list-239261b9.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / better-weather-forecasting-c823b650.txt · 1bwiVfasdHU6fTxLzRmBE7D--Q-F7nCPT · 103 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/better-weather-forecasting-c823b650.txt`)
-- [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / tyler-cowen-2-b75c942d.txt · 13vLJkbsa20oIUl10aB1g5MLrcorBFg5q · 106 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / tyler-cowen-2-b75c942d.txt · 13vLJkbsa20oIUl10aB1g5MLrcorBFg5q · 106 KB · txt · es done 2026-12-29 (14/14 batches, `Español/posts/tyler-cowen-2-b75c942d.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / farmed-fish-corporate-commitments-1e8cdc5f.txt · 1HyOlF3JYkTAMg_xzZUQYBFVQUvZElYOA · 108 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / david-reich-4f2510c8.txt · 1AyaOpgyl7XAtf0GupbOvkQGGA0QWCRpF · 115 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / road-safety-e2e5745a.txt · 1w1q2TSnDZMNa-dskjU6qqACLvXQCLI78 · 117 KB · txt
