@@ -2792,3 +2792,4 @@
 | **1688259782_phil** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259782_phil.txt) · [英语 TXT](English%2C%20Original/posts/1688259782_phil.txt) |
 | **1688259769_esvelt-sandbrink** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259769_esvelt-sandbrink.txt) · [英语 TXT](English%2C%20Original/posts/1688259769_esvelt-sandbrink.txt) |
 | **transcripts 1688148064_** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/transcripts%201688148064_.txt) · [英语 TXT](English%2C%20Original/posts/transcripts%201688148064_.txt) |
+| **rs144transcript** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/rs144transcript.txt) · [英语 TXT](English%2C%20Original/posts/rs144transcript.txt) |
