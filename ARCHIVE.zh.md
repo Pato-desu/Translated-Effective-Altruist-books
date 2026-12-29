@@ -2786,3 +2786,4 @@
 | **nat-friedman-4e19ce35** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/nat-friedman-4e19ce35.txt) · [英语 TXT](English%2C%20Original/posts/nat-friedman-4e19ce35.txt) |
 | **what-a-compute-centric-framework-says-about-takeoff-speeds-6eb53905** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/what-a-compute-centric-framework-says-about-takeoff-speeds-6eb53905.txt) · [英语 TXT](English%2C%20Original/posts/what-a-compute-centric-framework-says-about-takeoff-speeds-6eb53905.txt) |
 | **dp12218** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/dp12218.txt) · [英语 TXT](English%2C%20Original/posts/dp12218.txt) |
+| **Bryson_BBVA_Sep2018** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Bryson_BBVA_Sep2018.txt) · [英语 TXT](English%2C%20Original/posts/Bryson_BBVA_Sep2018.txt) |
