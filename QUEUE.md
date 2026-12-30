@@ -2916,7 +2916,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688259767_pannu-monrad.txt · 11MfpbrrUQPIyqvgLwlYltV5LjPWgMFZd · 152 KB · txt · es done 2026-12-30 (22/22 batches, `Español/posts/1688259767_pannu-monrad.txt`)
 - [x] es · transcripts / Lunar Society selected transcripts / Brett Harrison - FTX US Former President & HFT Finance Veteran Speaks Out.txt · 1ORG13qH22-14paFOeJRY6LmN1keIdg6n · 154 KB · txt · es done 2026-12-30 (20/20 batches, `Español/posts/Brett Harrison - FTX US Former President & HFT Finance Veteran Speaks Out.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259771_weart.txt · 1iHtzfA2u7vMtbC8sYIRSj0Yv0RMop2_n · 155 KB · txt · es done 2026-12-30 (22/22 batches, `Español/posts/1688259771_weart.txt`)
-- [ ] es · transcripts / hear this idea transcripts / 1688259763_garfinkel.txt · 19iUvPE848nTdl-HlgJWGo90uGIL3Br7j · 194 KB · txt
+- [x] es · transcripts / hear this idea transcripts / 1688259763_garfinkel.txt · 19iUvPE848nTdl-HlgJWGo90uGIL3Br7j · 194 KB · txt · es done 2026-12-30 (25/25 batches, `Español/posts/1688259763_garfinkel.txt`)
 - [ ] es · transcripts / hear this idea transcripts / 1688259768_mathieu.txt · 1OxtXweXQhxdxJjJNhiV4r8zzVTkWPvjK · 211 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259763_aird-ai.txt · 1gUGfbsa3llKsbucwo5LKy95UGwcTThry · 214 KB · txt
 - [ ] es · transcripts / Lunar Society selected transcripts / Eliezer Yudkowsky - Why AI Will Kill Us, Aligning LLMs, Nature of Intelligence, SciFi, & Rationality.txt · 1w1Q3k0hurqRoPZWLU_yiB2jwer9nrXG0 · 234 KB · txt

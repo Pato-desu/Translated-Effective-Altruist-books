@@ -2843,3 +2843,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **chai 62889** | chai | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/chai%2062889.txt) · [English TXT](English%2C%20Original/posts/chai%2062889.txt) |
 | **120427261.pdf_sequence=1** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/120427261.pdf_sequence%3D1.txt) · [English TXT](English%2C%20Original/posts/120427261.pdf_sequence%3D1.txt) |
 | **TranshumanPhilosophy_formatted** | arxiv papers (rough) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/TranshumanPhilosophy_formatted.txt) · [English TXT](English%2C%20Original/posts/TranshumanPhilosophy_formatted.txt) |
+| **1688259763_garfinkel** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259763_garfinkel.txt) · [English TXT](English%2C%20Original/posts/1688259763_garfinkel.txt) |
