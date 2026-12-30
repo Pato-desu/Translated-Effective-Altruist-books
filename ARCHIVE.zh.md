@@ -2825,3 +2825,4 @@
 | **joe-carlsmith-9d2b66fe** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/joe-carlsmith-9d2b66fe.txt) · [英语 TXT](English%2C%20Original/posts/joe-carlsmith-9d2b66fe.txt) |
 | **Klug_BSc__20BMS** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Klug_BSc__20BMS.txt) · [英语 TXT](English%2C%20Original/posts/Klug_BSc__20BMS.txt) |
 | **an-overview-of-market-shaping-in-global-health-8224707f** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/an-overview-of-market-shaping-in-global-health-8224707f.txt) · [英语 TXT](English%2C%20Original/posts/an-overview-of-market-shaping-in-global-health-8224707f.txt) |
+| **Standards_-FHI-Technical-Report** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Standards_-FHI-Technical-Report.txt) · [英语 TXT](English%2C%20Original/posts/Standards_-FHI-Technical-Report.txt) |
