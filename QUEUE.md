@@ -3036,7 +3036,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · arxiv papers (rough) / Value_20Lock-in_20Notes_202021_20(Public_20version).txt · 1t9K9xxFGTOKs6X2tBDXeEzF0FnIfvpLQ · 126 KB · txt
 - [x] es · arxiv papers (rough) / Klug_BSc__20BMS.txt · 1-LCvxZVzow0w54YzcOq_GmtaKqJYeShS · 137 KB · txt · es done 2026-12-30 (17/17 batches, `Español/posts/Klug_BSc__20BMS.txt`)
 - [x] es · arxiv papers (rough) / Standards_-FHI-Technical-Report.txt · 1pg7suPPyP4aAzDaZjqZGIhmAifbHTGUX · 139 KB · txt · es done 2026-12-30 (17/17 batches, `Español/posts/Standards_-FHI-Technical-Report.txt`)
-- [ ] es · arxiv papers (rough) / 120427261.pdf_sequence=1.txt · 1nybLrH2kpaDMEujlu0U1hnffhIDnCaqQ · 146 KB · txt
+- [x] es · arxiv papers (rough) / 120427261.pdf_sequence=1.txt · 1nybLrH2kpaDMEujlu0U1hnffhIDnCaqQ · 146 KB · txt · es done 2026-12-30 (19/19 batches, `Español/posts/120427261.pdf_sequence=1.txt`)
 - [ ] es · arxiv papers (rough) / TranshumanPhilosophy_formatted.txt · 1HnqmOssiEAu4479mlnrkRaDFdzfSmVzx · 149 KB · txt
 - [ ] es · arxiv papers (rough) / HumansandSocietiesintheAgeofAI.txt · 1WITRsILsp7jb-xJ4CaMQmkZPMqGpJdG_ · 158 KB · txt
 - [ ] es · arxiv papers (rough) / Assessing-the-Drivers-of-Global-Catastrophic-Risk-Final.txt · 16nWR5-9IOw4tPQ9w48TKJjIIL1olnesO · 158 KB · txt

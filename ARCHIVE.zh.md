@@ -2840,3 +2840,4 @@
 | **Brett Harrison - FTX US Former President & HFT Finance Veteran Speaks Out** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Brett%20Harrison%20-%20FTX%20US%20Former%20President%20%26%20HFT%20Finance%20Veteran%20Speaks%20Out.txt) · [英语 TXT](English%2C%20Original/posts/Brett%20Harrison%20-%20FTX%20US%20Former%20President%20%26%20HFT%20Finance%20Veteran%20Speaks%20Out.txt) |
 | **1688259771_weart** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259771_weart.txt) · [英语 TXT](English%2C%20Original/posts/1688259771_weart.txt) |
 | **chai 62889** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/chai%2062889.txt) · [英语 TXT](English%2C%20Original/posts/chai%2062889.txt) |
+| **120427261.pdf_sequence=1** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/120427261.pdf_sequence%3D1.txt) · [英语 TXT](English%2C%20Original/posts/120427261.pdf_sequence%3D1.txt) |
