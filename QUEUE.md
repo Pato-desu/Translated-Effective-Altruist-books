@@ -3034,7 +3034,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / pdf.txt · 1yYZRXzR-mlp0gtfDNfsu13hPTu4Lk83A · 120 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/pdf.txt`)
 - [x] es · arxiv papers (rough) / Miailhe_20Reading.txt · 1_GMcF_QyZSeY6XwByALCNvpLncGZ2HZt · 124 KB · txt · es done 2026-12-29 (16/16 batches, `Español/posts/Miailhe_20Reading.txt`)
 - [ ] es · arxiv papers (rough) / Value_20Lock-in_20Notes_202021_20(Public_20version).txt · 1t9K9xxFGTOKs6X2tBDXeEzF0FnIfvpLQ · 126 KB · txt
-- [ ] es · arxiv papers (rough) / Klug_BSc__20BMS.txt · 1-LCvxZVzow0w54YzcOq_GmtaKqJYeShS · 137 KB · txt
+- [x] es · arxiv papers (rough) / Klug_BSc__20BMS.txt · 1-LCvxZVzow0w54YzcOq_GmtaKqJYeShS · 137 KB · txt · es done 2026-12-30 (17/17 batches, `Español/posts/Klug_BSc__20BMS.txt`)
 - [ ] es · arxiv papers (rough) / Standards_-FHI-Technical-Report.txt · 1pg7suPPyP4aAzDaZjqZGIhmAifbHTGUX · 139 KB · txt
 - [ ] es · arxiv papers (rough) / 120427261.pdf_sequence=1.txt · 1nybLrH2kpaDMEujlu0U1hnffhIDnCaqQ · 146 KB · txt
 - [ ] es · arxiv papers (rough) / TranshumanPhilosophy_formatted.txt · 1HnqmOssiEAu4479mlnrkRaDFdzfSmVzx · 149 KB · txt

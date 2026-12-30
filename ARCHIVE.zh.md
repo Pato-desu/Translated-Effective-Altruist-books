@@ -2823,3 +2823,4 @@
 | **fungal-diseases-7f946126** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/fungal-diseases-7f946126.txt) · [英语 TXT](English%2C%20Original/posts/fungal-diseases-7f946126.txt) |
 | **dylan-jon-81995234** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/dylan-jon-81995234.txt) · [英语 TXT](English%2C%20Original/posts/dylan-jon-81995234.txt) |
 | **joe-carlsmith-9d2b66fe** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/joe-carlsmith-9d2b66fe.txt) · [英语 TXT](English%2C%20Original/posts/joe-carlsmith-9d2b66fe.txt) |
+| **Klug_BSc__20BMS** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Klug_BSc__20BMS.txt) · [英语 TXT](English%2C%20Original/posts/Klug_BSc__20BMS.txt) |

@@ -2823,3 +2823,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **fungal-diseases-7f946126** | 2024 additions (may be redundant or disorganized) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/fungal-diseases-7f946126.txt) · [Inglés TXT](English%2C%20Original/posts/fungal-diseases-7f946126.txt) |
 | **dylan-jon-81995234** | 2024 additions (may be redundant or disorganized) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/dylan-jon-81995234.txt) · [Inglés TXT](English%2C%20Original/posts/dylan-jon-81995234.txt) |
 | **joe-carlsmith-9d2b66fe** | 2024 additions (may be redundant or disorganized) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/joe-carlsmith-9d2b66fe.txt) · [Inglés TXT](English%2C%20Original/posts/joe-carlsmith-9d2b66fe.txt) |
+| **Klug_BSc__20BMS** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Klug_BSc__20BMS.txt) · [Inglés TXT](English%2C%20Original/posts/Klug_BSc__20BMS.txt) |
