@@ -3313,7 +3313,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / vaccine-delivery-cac96022.txt · 1B6kl9zYGCFQRMv-RbxaVhCCkyz90lIYg · 126 KB · txt · es done 2026-12-30 (16/16 batches, `Español/posts/vaccine-delivery-cac96022.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / steve-hsu-590cdb6a.txt · 1qvyn4r0lQX7TaAKsgNSnFr261AWgOs0M · 126 KB · txt · es done 2026-12-30 (17/17 batches, `Español/posts/steve-hsu-590cdb6a.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / joe-carlsmith-9d2b66fe.txt · 198BfjsC1_pWinYNtO-Cd9nmubsAtOVfA · 127 KB · txt
-- [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / dylan-jon-81995234.txt · 1fbRkUQpPOr0QyglDV_QtPl_F5HXJh-wR · 129 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / dylan-jon-81995234.txt · 1fbRkUQpPOr0QyglDV_QtPl_F5HXJh-wR · 129 KB · txt · es done 2026-12-30 (17/17 batches, `Español/posts/dylan-jon-81995234.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / an-overview-of-market-shaping-in-global-health-8224707f.txt · 1UljpFQ3Kud3Gr4C7bWvSEUB44AgLrnKx · 129 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / brian-potter-750d4e7b.txt · 1UYPktyT7Pf84df9_wGR8XJxEFLRsSHcc · 130 KB · txt
 - [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / fungal-diseases-7f946126.txt · 18DGwNYl79SosaGlCtDq3j7yJX5IesgCF · 131 KB · txt · es done 2026-12-30 (16/16 batches, `Español/posts/fungal-diseases-7f946126.txt`)
