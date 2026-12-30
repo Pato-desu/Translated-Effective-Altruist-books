@@ -2907,7 +2907,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688259761_cohen.txt · 1pMBUEIVjWnikODRfKsuQouK0JJ8qvqnB · 118 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/1688259761_cohen.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259771_crawford.txt · 1IWJMZ54HWYye1X8oLdReaXqOCpZRbr8Y · 122 KB · txt · es done 2026-12-29 (19/19 batches, `Español/posts/1688259771_crawford.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259781_isabelle.txt · 1ADEH-7NQ73m1RDxG_oXXz5rBqytTnaP2 · 123 KB · txt · es done 2026-12-29 (16/16 batches, `Español/posts/1688259781_isabelle.txt`)
-- [ ] es · transcripts / Lunar Society selected transcripts / Richard Rhodes - Making of Atomic Bomb, WW2, Oppenheimer, & Abolishing Nukes.txt · 1e-3in0lCI00YydRnShmVdKOQ2V9ub-j0 · 131 KB · txt
+- [x] es · transcripts / Lunar Society selected transcripts / Richard Rhodes - Making of Atomic Bomb, WW2, Oppenheimer, & Abolishing Nukes.txt · 1e-3in0lCI00YydRnShmVdKOQ2V9ub-j0 · 131 KB · txt · es done 2026-12-30 (17/17 batches, `Español/posts/Richard Rhodes - Making of Atomic Bomb, WW2, Oppenheimer, & Abolishing Nukes.txt`)
 - [ ] es · transcripts / Lunar Society selected transcripts / Carl Shulman (Pt 1) - Intelligence Explosion, Primate Evolution, Robot Doublings, & Alignment.txt · 1urPHUCq2qa_7OWa36bevO2JsosyRoZUr · 133 KB · txt
 - [ ] es · transcripts / Lunar Society selected transcripts / Holden Karnofsky - Transformative AI & Most Important Century.txt · 14u3fW0Rmw9htU2TolcYN5Y7t5b3qMQGK · 135 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259776_keith.txt · 1NrUkmSc2OhIsiggLixEjMS346jaSyM8V · 143 KB · txt
