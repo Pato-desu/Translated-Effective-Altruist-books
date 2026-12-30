@@ -3309,7 +3309,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / exposure-to-lead-paint-in-low-and-middle-income-countries-fd67ee3f.txt · 1OW6NqSerKulEUjogvr6_-uPPElsU37gd · 119 KB · txt · es done 2026-12-30 (15/15 batches, `Español/posts/exposure-to-lead-paint-in-low-and-middle-income-countries-fd67ee3f.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / dario-amodei-c0d2389f.txt · 19-3qaojEXZGfDABukBE-K_r_VIa4MMId · 119 KB · txt · es done 2026-12-30 (15/15 batches, `Español/posts/dario-amodei-c0d2389f.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / patrick-mckenzie-5661f399.txt · 19_r4QbXOg9_1d1ov2GwYIM4-MMWWMNhg · 119 KB · txt · es done 2026-12-30 (15/15 batches, `Español/posts/patrick-mckenzie-5661f399.txt`)
-- [ ] es · 2024 additions (may be redundant or disorganized) / openphil / carlsmith-f1e576af.txt · 1dWGtz6a9ARZgMXRwQA7NXBS_zODlIz6v · 123 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / openphil / carlsmith-f1e576af.txt · 1dWGtz6a9ARZgMXRwQA7NXBS_zODlIz6v · 123 KB · txt · es done 2026-12-30 (18/18 batches, `Español/posts/carlsmith-f1e576af.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / vaccine-delivery-cac96022.txt · 1B6kl9zYGCFQRMv-RbxaVhCCkyz90lIYg · 126 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / steve-hsu-590cdb6a.txt · 1qvyn4r0lQX7TaAKsgNSnFr261AWgOs0M · 126 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / joe-carlsmith-9d2b66fe.txt · 198BfjsC1_pWinYNtO-Cd9nmubsAtOVfA · 127 KB · txt
