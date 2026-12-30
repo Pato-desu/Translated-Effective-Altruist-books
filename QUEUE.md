@@ -3310,7 +3310,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / dario-amodei-c0d2389f.txt · 19-3qaojEXZGfDABukBE-K_r_VIa4MMId · 119 KB · txt · es done 2026-12-30 (15/15 batches, `Español/posts/dario-amodei-c0d2389f.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / patrick-mckenzie-5661f399.txt · 19_r4QbXOg9_1d1ov2GwYIM4-MMWWMNhg · 119 KB · txt · es done 2026-12-30 (15/15 batches, `Español/posts/patrick-mckenzie-5661f399.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / openphil / carlsmith-f1e576af.txt · 1dWGtz6a9ARZgMXRwQA7NXBS_zODlIz6v · 123 KB · txt · es done 2026-12-30 (18/18 batches, `Español/posts/carlsmith-f1e576af.txt`)
-- [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / vaccine-delivery-cac96022.txt · 1B6kl9zYGCFQRMv-RbxaVhCCkyz90lIYg · 126 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / vaccine-delivery-cac96022.txt · 1B6kl9zYGCFQRMv-RbxaVhCCkyz90lIYg · 126 KB · txt · es done 2026-12-30 (16/16 batches, `Español/posts/vaccine-delivery-cac96022.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / steve-hsu-590cdb6a.txt · 1qvyn4r0lQX7TaAKsgNSnFr261AWgOs0M · 126 KB · txt · es done 2026-12-30 (17/17 batches, `Español/posts/steve-hsu-590cdb6a.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / joe-carlsmith-9d2b66fe.txt · 198BfjsC1_pWinYNtO-Cd9nmubsAtOVfA · 127 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / dylan-jon-81995234.txt · 1fbRkUQpPOr0QyglDV_QtPl_F5HXJh-wR · 129 KB · txt
