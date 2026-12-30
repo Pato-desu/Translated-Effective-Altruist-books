@@ -3317,7 +3317,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / an-overview-of-market-shaping-in-global-health-8224707f.txt · 1UljpFQ3Kud3Gr4C7bWvSEUB44AgLrnKx · 129 KB · txt · es done 2026-12-30 (16/16 batches, `Español/posts/an-overview-of-market-shaping-in-global-health-8224707f.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / brian-potter-750d4e7b.txt · 1UYPktyT7Pf84df9_wGR8XJxEFLRsSHcc · 130 KB · txt · es done 2026-12-30 (17/17 batches, `Español/posts/brian-potter-750d4e7b.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / fungal-diseases-7f946126.txt · 18DGwNYl79SosaGlCtDq3j7yJX5IesgCF · 131 KB · txt · es done 2026-12-30 (16/16 batches, `Español/posts/fungal-diseases-7f946126.txt`)
-- [ ] es · 2024 additions (may be redundant or disorganized) / openphil / trefethen-a0ddd26f.txt · 12np4E8jP6YUqRxntCHLoTQ5NWmN_qG4S · 133 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / openphil / trefethen-a0ddd26f.txt · 12np4E8jP6YUqRxntCHLoTQ5NWmN_qG4S · 133 KB · txt · es done 2026-12-30 (17/17 batches, `Español/posts/trefethen-a0ddd26f.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / richard-rhodes-5dcf8347.txt · 1wuUmNG9hUyf-UDSmb8TnR7XaVjQJymin · 133 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / bryan-caplan-3-81ab5778.txt · 1cEd5defTABfNY0wQDvTDd65ijRR4nPvh · 133 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / carl-shulman-1a6808b3.txt · 1xCsxvfpY-bCSOHyrkOadtIoaevSYIm2B · 135 KB · txt
