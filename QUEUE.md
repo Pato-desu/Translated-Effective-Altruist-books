@@ -2913,7 +2913,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688259776_keith.txt · 1NrUkmSc2OhIsiggLixEjMS346jaSyM8V · 143 KB · txt · es done 2026-12-30 (18/18 batches, `Español/posts/1688259776_keith.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259768_alexanian-ahuja.txt · 1tTpVyxLM7RgWjRkB9_PH9jOvIRm9ojM9 · 143 KB · txt · es done 2026-12-30 (20/20 batches, `Español/posts/1688259768_alexanian-ahuja.txt`)
 - [x] es · transcripts / Lunar Society selected transcripts / Carl Shulman (Pt 2) - AI Takeover, Bio & Cyber Attacks, Detecting Deception, & Humanity_s Far Future.txt · 1FgItebD2VXJx3QeC-hItLoknPgo83t1G · 150 KB · txt · es done 2026-12-30 (19/19 batches, `Español/posts/Carl Shulman (Pt 2) - AI Takeover, Bio & Cyber Attacks, Detecting Deception, & Humanity_s Far Future.txt`)
-- [ ] es · transcripts / hear this idea transcripts / 1688259767_pannu-monrad.txt · 11MfpbrrUQPIyqvgLwlYltV5LjPWgMFZd · 152 KB · txt
+- [x] es · transcripts / hear this idea transcripts / 1688259767_pannu-monrad.txt · 11MfpbrrUQPIyqvgLwlYltV5LjPWgMFZd · 152 KB · txt · es done 2026-12-30 (22/22 batches, `Español/posts/1688259767_pannu-monrad.txt`)
 - [ ] es · transcripts / Lunar Society selected transcripts / Brett Harrison - FTX US Former President & HFT Finance Veteran Speaks Out.txt · 1ORG13qH22-14paFOeJRY6LmN1keIdg6n · 154 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259771_weart.txt · 1iHtzfA2u7vMtbC8sYIRSj0Yv0RMop2_n · 155 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / 1688259763_garfinkel.txt · 19iUvPE848nTdl-HlgJWGo90uGIL3Br7j · 194 KB · txt
