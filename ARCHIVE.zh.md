@@ -2838,3 +2838,4 @@
 | **meylanevaluating** | chai | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/meylanevaluating.txt) · [英语 TXT](English%2C%20Original/posts/meylanevaluating.txt) |
 | **1688259767_pannu-monrad** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259767_pannu-monrad.txt) · [英语 TXT](English%2C%20Original/posts/1688259767_pannu-monrad.txt) |
 | **Brett Harrison - FTX US Former President & HFT Finance Veteran Speaks Out** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Brett%20Harrison%20-%20FTX%20US%20Former%20President%20%26%20HFT%20Finance%20Veteran%20Speaks%20Out.txt) · [英语 TXT](English%2C%20Original/posts/Brett%20Harrison%20-%20FTX%20US%20Former%20President%20%26%20HFT%20Finance%20Veteran%20Speaks%20Out.txt) |
+| **1688259771_weart** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259771_weart.txt) · [英语 TXT](English%2C%20Original/posts/1688259771_weart.txt) |
