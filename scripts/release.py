@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from config import LANGS, ROOT, SOURCE_DIR
@@ -123,7 +124,16 @@ def sync_releases(root: Path = ROOT, dry_run: bool = False, log=print) -> int:
         if dry_run:
             log(f"release {t}: would {'update' if exists else 'create'} with {len(files)} files")
             continue
-        paths = [str(p) for p in files]
+        stage = Path(tempfile.mkdtemp())
+
+        def upload_path(p: Path) -> str:  # gh reads "path#label": stage a copy of names containing "#" under GitHub's asset name
+            if "#" not in p.name:
+                return str(p)
+            q = stage / re.sub(r"\.{2,}", ".", re.sub(r"[^A-Za-z0-9._+-]+", ".", p.name)).strip(".")
+            shutil.copy(p, q)
+            return str(q)
+
+        paths = [upload_path(p) for p in files]
         if exists:
             r = gh("release", "upload", t, *paths, "--clobber", "--repo", REPO)
             if r.returncode == 0:
