@@ -2844,3 +2844,4 @@
 | **TranshumanPhilosophy_formatted** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/TranshumanPhilosophy_formatted.txt) · [英语 TXT](English%2C%20Original/posts/TranshumanPhilosophy_formatted.txt) |
 | **1688259763_garfinkel** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259763_garfinkel.txt) · [英语 TXT](English%2C%20Original/posts/1688259763_garfinkel.txt) |
 | **HumansandSocietiesintheAgeofAI** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/HumansandSocietiesintheAgeofAI.txt) · [英语 TXT](English%2C%20Original/posts/HumansandSocietiesintheAgeofAI.txt) |
+| **Assessing-the-Drivers-of-Global-Catastrophic-Risk-Final** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Assessing-the-Drivers-of-Global-Catastrophic-Risk-Final.txt) · [英语 TXT](English%2C%20Original/posts/Assessing-the-Drivers-of-Global-Catastrophic-Risk-Final.txt) |

@@ -3039,7 +3039,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / 120427261.pdf_sequence=1.txt · 1nybLrH2kpaDMEujlu0U1hnffhIDnCaqQ · 146 KB · txt · es done 2026-12-30 (19/19 batches, `Español/posts/120427261.pdf_sequence=1.txt`)
 - [x] es · arxiv papers (rough) / TranshumanPhilosophy_formatted.txt · 1HnqmOssiEAu4479mlnrkRaDFdzfSmVzx · 149 KB · txt · es done 2026-12-30 (22/22 batches, `Español/posts/TranshumanPhilosophy_formatted.txt`)
 - [x] es · arxiv papers (rough) / HumansandSocietiesintheAgeofAI.txt · 1WITRsILsp7jb-xJ4CaMQmkZPMqGpJdG_ · 158 KB · txt · es done 2026-12-30 (20/20 batches, `Español/posts/HumansandSocietiesintheAgeofAI.txt`)
-- [ ] es · arxiv papers (rough) / Assessing-the-Drivers-of-Global-Catastrophic-Risk-Final.txt · 16nWR5-9IOw4tPQ9w48TKJjIIL1olnesO · 158 KB · txt
+- [x] es · arxiv papers (rough) / Assessing-the-Drivers-of-Global-Catastrophic-Risk-Final.txt · 16nWR5-9IOw4tPQ9w48TKJjIIL1olnesO · 158 KB · txt · es done 2026-12-30 (19/19 batches, `Español/posts/Assessing-the-Drivers-of-Global-Catastrophic-Risk-Final.txt`)
 - [ ] es · arxiv papers (rough) / Evjen-master-thesis-ESST-2018.pdf_sequence=5.txt · 1RzpolqSeTtgRkgBgKjL5m56N46gfo136 · 176 KB · txt
 - [ ] es · arxiv papers (rough) / send_accession=miami1587746024509493&disposition=inline.txt · 1KpXdMp16OOTpRZCmrZItt8Dbmwplpz5L · 184 KB · txt
 - [ ] es · arxiv papers (rough) / SSMR_Mittelsteadt_AIIntroduction_v1.txt · 18KwsCdOQxhnj1uG2-5lBY234vwWx5qKP · 184 KB · txt
