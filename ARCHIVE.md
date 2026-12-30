@@ -2834,3 +2834,4 @@ Articles, forum and blog posts, web pages and papers from the [EA Archive](https
 | **carl-shulman-1a6808b3** | 2024 additions (may be redundant or disorganized) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/carl-shulman-1a6808b3.txt) · [English TXT](English%2C%20Original/posts/carl-shulman-1a6808b3.txt) |
 | **holden-karnofsky-7037b2a0** | 2024 additions (may be redundant or disorganized) | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/holden-karnofsky-7037b2a0.txt) · [English TXT](English%2C%20Original/posts/holden-karnofsky-7037b2a0.txt) |
 | **1688259776_keith** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259776_keith.txt) · [English TXT](English%2C%20Original/posts/1688259776_keith.txt) |
+| **1688259768_alexanian-ahuja** | transcripts | Spanish, English | [Spanish TXT](Espa%C3%B1ol/posts/1688259768_alexanian-ahuja.txt) · [English TXT](English%2C%20Original/posts/1688259768_alexanian-ahuja.txt) |
