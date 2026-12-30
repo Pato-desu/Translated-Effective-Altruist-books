@@ -2832,3 +2832,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **bryan-caplan-3-81ab5778** | 2024 additions (may be redundant or disorganized) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/bryan-caplan-3-81ab5778.txt) · [Inglés TXT](English%2C%20Original/posts/bryan-caplan-3-81ab5778.txt) |
 | **carl-shulman-1a6808b3** | 2024 additions (may be redundant or disorganized) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/carl-shulman-1a6808b3.txt) · [Inglés TXT](English%2C%20Original/posts/carl-shulman-1a6808b3.txt) |
 | **holden-karnofsky-7037b2a0** | 2024 additions (may be redundant or disorganized) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/holden-karnofsky-7037b2a0.txt) · [Inglés TXT](English%2C%20Original/posts/holden-karnofsky-7037b2a0.txt) |
+| **1688259776_keith** | transcripts | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/1688259776_keith.txt) · [Inglés TXT](English%2C%20Original/posts/1688259776_keith.txt) |
