@@ -3305,7 +3305,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / farmed-fish-corporate-commitments-1e8cdc5f.txt · 1HyOlF3JYkTAMg_xzZUQYBFVQUvZElYOA · 108 KB · txt · es done 2026-12-29 (13/13 batches, `Español/posts/farmed-fish-corporate-commitments-1e8cdc5f.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / david-reich-4f2510c8.txt · 1AyaOpgyl7XAtf0GupbOvkQGGA0QWCRpF · 115 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/david-reich-4f2510c8.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / rethink priorities / road-safety-e2e5745a.txt · 1w1q2TSnDZMNa-dskjU6qqACLvXQCLI78 · 117 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/road-safety-e2e5745a.txt`)
-- [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / tyler-cowen-3-3b6e4d15.txt · 1P0ApG_8t4Ot1iWR8TVRQflCLnKVSPbLF · 117 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / tyler-cowen-3-3b6e4d15.txt · 1P0ApG_8t4Ot1iWR8TVRQflCLnKVSPbLF · 117 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/tyler-cowen-3-3b6e4d15.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / exposure-to-lead-paint-in-low-and-middle-income-countries-fd67ee3f.txt · 1OW6NqSerKulEUjogvr6_-uPPElsU37gd · 119 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / dario-amodei-c0d2389f.txt · 19-3qaojEXZGfDABukBE-K_r_VIa4MMId · 119 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / patrick-mckenzie-5661f399.txt · 19_r4QbXOg9_1d1ov2GwYIM4-MMWWMNhg · 119 KB · txt
