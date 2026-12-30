@@ -39,7 +39,7 @@ jobs:
           def norm(name):  # GitHub's asset name: other characters become one dot, e.g. "危崖 The (x).epub" -> "The.x.epub"
               return re.sub(r"\.{2,}", ".", re.sub(r"[^A-Za-z0-9._+-]+", ".", name)).strip(".")
 
-          import shutil, tempfile
+          import shutil, tempfile, zipfile
           STAGE = Path(tempfile.mkdtemp())
 
           def upload_path(p):  # gh reads "path#label", so a "#" in a file name breaks the upload: stage a copy under GitHub's own asset name
@@ -65,13 +65,26 @@ jobs:
               info = json.loads(view.stdout) if exists else {}
               if exists and f"content-hash: {digest}" in info.get("body", ""):
                   print(f"{tag}: up to date"); continue
+              # A release holds at most 1000 assets: past 900 files, the shorter texts in posts/ go in one zip.
+              books, posts = files, []
+              if len(files) > 900:
+                  posts = [p for p in files if "posts" in p.parts]
+                  books = [p for p in files if "posts" not in p.parts]
+              listing = [f"- {p.name}" for p in books]
+              paths = [upload_path(p) for p in books]
+              if posts:
+                  zp = STAGE / (tag.replace("-latest", "") + "-posts.zip")
+                  with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+                      for p in posts:
+                          z.write(p, p.relative_to(d).as_posix())
+                  paths.append(str(zp))
+                  listing.append(f"- {zp.name} ({len(posts)} shorter texts from posts/)")
               notes = (f"All {name} book files of this repository, {len(files)} file(s). Replaced with the newest "
-                       f"versions whenever a book changes.\n\n" + "\n".join(f"- {p.name}" for p in files)
+                       f"versions whenever a book changes.\n\n" + "\n".join(listing)
                        + f"\n\ncontent-hash: {digest}")
-              paths = [upload_path(p) for p in files]
               if exists:
                   # drop assets whose file left the folder, then upload (replacing same-name assets)
-                  keep = {norm(p.name) for p in files}
+                  keep = {norm(Path(x).name) for x in paths}
                   for a in info.get("assets", []):
                       if norm(a["name"]) not in keep:
                           gh("release", "delete-asset", tag, a["name"], "--yes")
@@ -83,5 +96,5 @@ jobs:
               if r.returncode:
                   print(f"{tag}: failed: {r.stderr.strip()}"); failed = True
               else:
-                  print(f"{tag}: {'updated' if exists else 'created'} ({len(files)} files)")
+                  print(f"{tag}: {'updated' if exists else 'created'} ({len(files)} files, {len(paths)} assets)")
           sys.exit(1 if failed else 0)

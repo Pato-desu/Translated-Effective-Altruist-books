@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 from config import LANGS, ROOT, SOURCE_DIR
@@ -133,7 +134,17 @@ def sync_releases(root: Path = ROOT, dry_run: bool = False, log=print) -> int:
             shutil.copy(p, q)
             return str(q)
 
-        paths = [upload_path(p) for p in files]
+        books, posts = files, []
+        if len(files) > 900:  # a release holds at most 1000 assets: the shorter texts in posts/ go in one zip
+            posts = [p for p in files if "posts" in p.parts]
+            books = [p for p in files if "posts" not in p.parts]
+        paths = [upload_path(p) for p in books]
+        if posts:
+            zp = stage / f"{lang}-posts.zip"
+            with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+                for p in posts:
+                    z.write(p, p.relative_to(root / cfg["folder"]).as_posix())
+            paths.append(str(zp))
         if exists:
             r = gh("release", "upload", t, *paths, "--clobber", "--repo", REPO)
             if r.returncode == 0:
