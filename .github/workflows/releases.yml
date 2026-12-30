@@ -39,6 +39,16 @@ jobs:
           def norm(name):  # GitHub's asset name: other characters become one dot, e.g. "危崖 The (x).epub" -> "The.x.epub"
               return re.sub(r"\.{2,}", ".", re.sub(r"[^A-Za-z0-9._+-]+", ".", name)).strip(".")
 
+          import shutil, tempfile
+          STAGE = Path(tempfile.mkdtemp())
+
+          def upload_path(p):  # gh reads "path#label", so a "#" in a file name breaks the upload: stage a copy under GitHub's own asset name
+              if "#" not in p.name:
+                  return str(p)
+              q = STAGE / norm(p.name)
+              shutil.copy(p, q)
+              return str(q)
+
           failed = False
           for tag, folder, suffixes, title, name in LIBS:
               d = Path(folder)
@@ -58,7 +68,7 @@ jobs:
               notes = (f"All {name} book files of this repository, {len(files)} file(s). Replaced with the newest "
                        f"versions whenever a book changes.\n\n" + "\n".join(f"- {p.name}" for p in files)
                        + f"\n\ncontent-hash: {digest}")
-              paths = [str(p) for p in files]
+              paths = [upload_path(p) for p in files]
               if exists:
                   # drop assets whose file left the folder, then upload (replacing same-name assets)
                   keep = {norm(p.name) for p in files}
