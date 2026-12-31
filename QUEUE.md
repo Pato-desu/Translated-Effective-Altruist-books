@@ -2695,30 +2695,30 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · book pdfs / Nonfiction written for gen audience / The Lean Marketplace.epub.txt · 1k13NeEQR2dn2Ht176dj_RGx0dq1-AjkV · 1 KB · txt · under 2 KB: empty page or stub
 - [x] es · book pdfs / Philosophy (incl. ethics and epistemology) / Famine, Affluence, and Morality (PDFDrive).txt · 1pftWJAU0pwBzKBXmV3CH0UxxF5Qwh3aI · 123 KB · txt · es done 2026-12-29 (15/15 batches, `Español/posts/Famine, Affluence, and Morality (PDFDrive).txt`)
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Utilitarianism.txt · 1uK06GtmGNhYz2Uu6h2PC8hoOucNUk3ns · 224 KB · txt
-- [ ] es · book pdfs / Core EA / Baumann - Avoiding Worst final.txt · 1EyGt9EUJUz4dw3J0lK4Oe1m8qlPNNkxz · 285 KB · txt
-- [ ] es · book pdfs / Core EA / Singer - Most Good You Can Do.txt · 1ogtt3SM415Z5fE7kru0AkMAARpcHswUC · 370 KB · txt
-- [ ] es · book pdfs / Core EA / hedonistic imperative.txt · 1qm_XNrRcIGq_M5iMSuD1_PGfjVsM-hwL · 373 KB · txt
+- [x] es · book pdfs / Core EA / Baumann - Avoiding Worst final.txt · 1EyGt9EUJUz4dw3J0lK4Oe1m8qlPNNkxz · 285 KB · txt · duplicate of the finished book `Español/baumann-avoiding-the-worst.epub` (another copy of the same book), not translated again
+- [x] es · book pdfs / Core EA / Singer - Most Good You Can Do.txt · 1ogtt3SM415Z5fE7kru0AkMAARpcHswUC · 370 KB · txt · duplicate of the finished book `Español/Singer - Most Good You Can Do.epub` (another copy of the same book), not translated again
+- [x] es · book pdfs / Core EA / hedonistic imperative.txt · 1qm_XNrRcIGq_M5iMSuD1_PGfjVsM-hwL · 373 KB · txt · duplicate of the finished book `Español/hedonistic imperative.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Core EA / Singer - Life You Can Save.txt · 1swjs3UE0SaGmMjFBN6mJ9IlgxSq9Qxfd · 381 KB · txt
-- [ ] es · book pdfs / Core EA / Most important century.txt · 14qDxpMyk-kUgAfQSZI29CAO_fCSpdfLq · 390 KB · txt
+- [x] es · book pdfs / Core EA / Most important century.txt · 14qDxpMyk-kUgAfQSZI29CAO_fCSpdfLq · 390 KB · txt · duplicate of the finished book `Español/Most important century.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Applied Critical Thinking Handbook (PDFDrive).txt · 1uZ8xZS09jFoD939JUcI0yYtOHbENwT1x · 392 KB · txt
-- [ ] es · book pdfs / Core EA / CFAR_Handbook_2021.txt · 1i8PvrJ1SLIt0SgBF9LDecz0ww47Q-KqQ · 429 KB · txt
+- [x] es · book pdfs / Core EA / CFAR_Handbook_2021.txt · 1i8PvrJ1SLIt0SgBF9LDecz0ww47Q-KqQ · 429 KB · txt · duplicate of the finished book `Español/CFAR_Handbook_2021.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Nonfiction written for gen audience / Newport - Deep Work Rules for focused success in a distracted world (PDFDrive).txt · 1r_tuv61xjTQiPmt6de263Fgl5AKrlL4A · 454 KB · txt
-- [ ] es · book pdfs / Core EA / Galef - The Scout Mindset.txt · 1UzTtqJBiTQ0J4dSNb0R_HRNPiE2PPgf_ · 469 KB · txt
+- [x] es · book pdfs / Core EA / Galef - The Scout Mindset.txt · 1UzTtqJBiTQ0J4dSNb0R_HRNPiE2PPgf_ · 469 KB · txt · duplicate of the finished book `Español/Galef - The Scout Mindset.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Math, engineering, hard science / Graph Theory textbook.txt · 1TIe8iX1hriZQcaZrCjL1kJA-957Iv4d1 · 474 KB · txt
 - [ ] es · book pdfs / Math, engineering, hard science / machining fundamentals.txt · 1UMy5hP54lHJrRCQ0tUiqPQK6VdaDnttA · 504 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Factfulness Ten Reasons We’re Wrong About World—and Why Things Are Better Than You Think (PDFDrive).txt · 1hCRFAtwtHs-OxtqvbX29Zj3nXroORpH3 · 513 KB · txt
-- [ ] es · book pdfs / Core EA / Doing Good Better Effective Altruism and a Radical New Way to Make a Difference (PDFDrive).txt · 1yM7ym1wQz-O1H95UqLhuyoyv-_lGMK1B · 514 KB · txt
+- [x] es · book pdfs / Core EA / Doing Good Better Effective Altruism and a Radical New Way to Make a Difference (PDFDrive).txt · 1yM7ym1wQz-O1H95UqLhuyoyv-_lGMK1B · 514 KB · txt · duplicate of the finished book `Español/Hacer el bien mejor_ Como el Altruismo Eficaz puede hacer la diferencia - William MacAskill.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Math, engineering, hard science / Science Knowledge Encyclopedia (PDFDrive).txt · 1Z2pleMIVs8a296rwKLTzQjPnoTVbR848 · 536 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / AI Superpowers China, Silicon Valley, and New World Order (PDFDrive).txt · 1YG8TKDl74bXaZLWOI1SC1RQbxRvuPFCW · 571 KB · txt
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Possible Minds 25 Ways of Looking at AI (PDFDrive).txt · 1Un_1Ziy0GzG7osDHYw-unCOBZHEFCbDi · 603 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / The Knowledge.txt · 15otetVDhusUsDmS4q_YAqZZX8wAO1POK · 642 KB · txt
 - [ ] es · book pdfs / Math, engineering, hard science / All of Statistics A Concise Course in Statistical Inference (PDFDrive).txt · 1Op1JeRp86EqPERb4YGDO-qVqdtJKMiKd · 644 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / This Explains Everything Deep, Beautiful, and Elegant Theories of How World Works (PDFDrive).txt · 1Y19lJM8gOlUbBh_dqkXmgBmF7CIOvVe7 · 656 KB · txt
-- [ ] es · book pdfs / Core EA / reasoned-politics.txt · 1eYE1Rljb8PaFz9a2lyp1l1FOjTroJONQ · 680 KB · txt
+- [x] es · book pdfs / Core EA / reasoned-politics.txt · 1eYE1Rljb8PaFz9a2lyp1l1FOjTroJONQ · 680 KB · txt · duplicate of the finished book `Español/reasoned-politics.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Nonfiction written for gen audience / 4th Industrial Revolution Responding to Impact of Artificial Intelligence on Business (PDFDrive).txt · 1eqeM97WegV1xMGl3JbIy0crkUX5sBRvm · 690 KB · txt
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Actual Causality.txt · 1uMs2AKLK1ke27AUaQ47BDCmNDRtHAUpS · 703 KB · txt
-- [ ] es · book pdfs / Core EA / suffering-focused-ethics.txt · 1fez7mFIoKLSpi1cIPt_aumZ7dyTa1HDK · 714 KB · txt
-- [ ] es · book pdfs / Core EA / Animal Liberation (PDFDrive).txt · 1Dtdhwi_c2Mp6A_NHUfmxyYnmuC4M27eZ · 727 KB · txt
+- [x] es · book pdfs / Core EA / suffering-focused-ethics.txt · 1fez7mFIoKLSpi1cIPt_aumZ7dyTa1HDK · 714 KB · txt · duplicate of the finished book `Español/suffering-focused-ethics.epub` (another copy of the same book), not translated again
+- [x] es · book pdfs / Core EA / Animal Liberation (PDFDrive).txt · 1Dtdhwi_c2Mp6A_NHUfmxyYnmuC4M27eZ · 727 KB · txt · duplicate of the finished book `Español/Animal Liberation (PDFDrive).epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Core EA / What We Owe Future Macaskill.txt · 1I5aS19YY8oK_oKZMsYl5CTmA7qSMIGPF · 737 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Life 3.0 Being Human in Age of Artificial Intelligence (PDFDrive).txt · 1axg7bxGXrRXa1KJ4lVyzv2wK3KCRIiTG · 745 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Thinking New Science of Decision-Making, Problem-Solving, and Prediction (PDFDrive).txt · 10uniL4ehhetn4DU4J_QRxBU1u8QVG0f5 · 772 KB · txt
@@ -2729,7 +2729,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · book pdfs / Core EA / Ord - Precipice.txt · 1YB41KEMYKx23OLM5vKXmFlefAbag2qeR · 939 KB · txt
 - [ ] es · book pdfs / History / Oxford Illustrated History of Third Reich (PDFDrive).txt · 1jR5f9rXxsM0IeAGomth053hOE4gzOC8J · 966 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Army of None Autonomous Weapons and Future of War (PDFDrive).txt · 1iMwGoHRg-mV_bSc7fbq3YVkR2tjyhBWV · 991 KB · txt
-- [ ] es · book pdfs / Core EA / Bostrom - Superintelligence Paths, Dangers, Strategies (PDFDrive).txt · 1lyofcllrApSn4IF49ZviVA3OPqYyISFo · 1.1 MB · txt
+- [x] es · book pdfs / Core EA / Bostrom - Superintelligence Paths, Dangers, Strategies (PDFDrive).txt · 1lyofcllrApSn4IF49ZviVA3OPqYyISFo · 1.1 MB · txt · duplicate of the finished book `Español/Bostrom - Superintelligence Paths, Dangers, Strategies (PDFDrive).epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Nonfiction written for gen audience / Thinking, Fast and Slow (PDFDrive).txt · 1qKcbGeCFUGg2xW2BEQgkTWDzMIKHY-zw · 1.2 MB · txt
 - [ ] es · book pdfs / History / Oxford Illustrated History of WWII (PDFDrive).txt · 13kFeHOWWx32RaRDRfBdsRg9rMSTiXTng · 1.2 MB · txt
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Philosophy-of-Science Tibetan translation Samir Okasha 2015.txt · 1FWYlqT_Rkur9N1jHJCGPPfF-k9CwI3LJ · 1.3 MB · txt
@@ -3425,7 +3425,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [-] es · book pdfs / Nonfiction written for gen audience / .DS_Store · 1hNldr9Wd8nreQpNsjfLWOF8E_6gytnxM · 6 KB · octet-stream · macOS metadata, not a text
 - [-] es · book pdfs / Philosophy (incl. ethics and epistemology) / .DS_Store · 1fvXoUwjkdOUg7abuPu1zlMRGSyMXcAd4 · 6 KB · octet-stream · macOS metadata, not a text
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Famine, Affluence, and Morality (PDFDrive).pdf · 1Syp-vrRHuXxOtCM2hzcIVn4fqVeen6gc · 731 KB · pdf
-- [ ] es · book pdfs / Core EA / Singer - Most Good You Can Do.pdf · 1yccL0ZCJ6iXxm4CtBCJh1UXHsDA_yTSZ · 806 KB · pdf
+- [x] es · book pdfs / Core EA / Singer - Most Good You Can Do.pdf · 1yccL0ZCJ6iXxm4CtBCJh1UXHsDA_yTSZ · 806 KB · pdf · duplicate of the finished book `Español/Singer - Most Good You Can Do.epub` (another copy of the same book), not translated again
 - [x] hedonistic imperative.pdf · 1hYBUZGxhmKrrY7RMw6pfE6ri7t8DzVbg · 0.9 MB · pdf · es done 2026-10-24 (45/45 batches, `Español/hedonistic imperative.epub`)
 - [x] suffering-focused-ethics.pdf · 1-Iywc29LrFv6ml1eSsIaeuRqrgxEMV3y · 1.0 MB · pdf · es done 2026-10-24 (91/91 batches, `Español/suffering-focused-ethics.epub`; bibliography titles kept in English via qa-accept.txt)
 - [ ] es · book pdfs / Nonfiction written for gen audience / Newport - Deep Work Rules for focused success in a distracted world (PDFDrive).pdf · 1WHAJF5jPH4AvLoYlK1r5rPqJh8_Gn6OS · 1.6 MB · pdf
@@ -3435,16 +3435,16 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Practical Ethics (PDFDrive).pdf · 1Nr_UBvwOlpdjqXZPQHObEehzjmqZ6IJf · 2.1 MB · pdf
 - [ ] es · book pdfs / Nonfiction written for gen audience / Know This Today’s Most Interesting and Important Scientific Ideas, Discoveries, and Developments (PDFDrive).pdf · 1G_roTZskJ8H_a9w8OAj3wFrzOvpUlWGU · 2.1 MB · pdf
 - [ ] es · book pdfs / History / Holocaust History and Memory (PDFDrive).pdf · 16dWaAXsTJDSCP7vVVzWncxAseY36--GL · 2.1 MB · pdf
-- [ ] es · book pdfs / Core EA / reasoned-politics.pdf · 1H8n3TzKBXfhaFzslu6BjACg3vliWPBnr · 2.2 MB · pdf
-- [ ] es · book pdfs / Core EA / Baumann - Avoiding Worst final.pdf · 1awLWtga88X2fxZua3bQpPRchmAh-2g1a · 2.2 MB · pdf
-- [ ] es · book pdfs / Core EA / Animal Liberation (PDFDrive).pdf · 1zMKioBuOWDLk_tTVVBsHiKt7rihOdTQu · 2.3 MB · pdf
+- [x] es · book pdfs / Core EA / reasoned-politics.pdf · 1H8n3TzKBXfhaFzslu6BjACg3vliWPBnr · 2.2 MB · pdf · duplicate of the finished book `Español/reasoned-politics.epub` (another copy of the same book), not translated again
+- [x] es · book pdfs / Core EA / Baumann - Avoiding Worst final.pdf · 1awLWtga88X2fxZua3bQpPRchmAh-2g1a · 2.2 MB · pdf · duplicate of the finished book `Español/baumann-avoiding-the-worst.epub` (another copy of the same book), not translated again
+- [x] es · book pdfs / Core EA / Animal Liberation (PDFDrive).pdf · 1zMKioBuOWDLk_tTVVBsHiKt7rihOdTQu · 2.3 MB · pdf · duplicate of the finished book `Español/Animal Liberation (PDFDrive).epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Applied Critical Thinking Handbook (PDFDrive).pdf · 1XXEb096jv_2J62qxleTDku3a2bIgd7XL · 2.4 MB · pdf
-- [ ] es · book pdfs / Core EA / Doing Good Better Effective Altruism and a Radical New Way to Make a Difference (PDFDrive).pdf · 1Bz0_e7oUix85KkgdAc-rIA2qGjhFxuXY · 2.4 MB · pdf
+- [x] es · book pdfs / Core EA / Doing Good Better Effective Altruism and a Radical New Way to Make a Difference (PDFDrive).pdf · 1Bz0_e7oUix85KkgdAc-rIA2qGjhFxuXY · 2.4 MB · pdf · duplicate of the finished book `Español/Hacer el bien mejor_ Como el Altruismo Eficaz puede hacer la diferencia - William MacAskill.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Oxford Handbook of Value Theory (PDFDrive).pdf · 14aasEEbsgDqy8XGxJegkqEAUmHllQJW6 · 2.5 MB · pdf
 - [ ] es · book pdfs / Nonfiction written for gen audience / Algorithms to Live By Computer Science of Human Decisions (PDFDrive).pdf · 1WiQ6pOK5UL5SbMiz6gRGOHiT1Ukz67LR · 2.8 MB · pdf
 - [ ] es · book pdfs / Nonfiction written for gen audience / Thinking, Fast and Slow (PDFDrive).pdf · 1pJuyqvzZJLoxdWhhAQh6GCqMp3gVV4t1 · 3.0 MB · pdf
 - [ ] es · book pdfs / Nonfiction written for gen audience / AI Superpowers China, Silicon Valley, and New World Order (PDFDrive).pdf · 1d0TWSJMtXQoypc4A3QOMmL1CUKeJTq-t · 3.2 MB · pdf
-- [ ] es · book pdfs / Core EA / Bostrom - Superintelligence Paths, Dangers, Strategies (PDFDrive).pdf · 10Dr7H0dFCaRAGtnN6e9NUQl1WIUyT59o · 3.5 MB · pdf
+- [x] es · book pdfs / Core EA / Bostrom - Superintelligence Paths, Dangers, Strategies (PDFDrive).pdf · 10Dr7H0dFCaRAGtnN6e9NUQl1WIUyT59o · 3.5 MB · pdf · duplicate of the finished book `Español/Bostrom - Superintelligence Paths, Dangers, Strategies (PDFDrive).epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Nonfiction social science / Political science and law / Oxford Handbook Of Political Institutions (PDFDrive).pdf · 1fjo2XJF6EFGJEJQDk0Tr_1ewlGf5t5UY · 3.6 MB · pdf
 - [ ] es · book pdfs / Nonfiction social science / Political science and law / Oxford Handbook of Political Theory (Oxford Handbooks of Political Science) (PDFDrive).pdf · 1f275XBRACbfUhtY25KTAMytAtvY8s9hU · 3.6 MB · pdf
 - [-] es · book pdfs / Nonfiction written for gen audience / Lean Startup copy.epub · 1XgCv7ayr0PahFi2juy3MO0HX5xAUk5w4 · 3.7 MB · epub · format not translated ([D12])
@@ -3470,10 +3470,10 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · book pdfs / Nonfiction social science / Other social science / Oxford Handbook of Reading (PDFDrive).pdf · 15NOWgjf00pjWlHEVnBUufYcYVcrXInms · 6.6 MB · pdf
 - [x] zh · Main content / book pdfs / Core EA / Ord - Precipice.pdf · 1jgKOSq7XW1vgsvpKOcdS93NmZ7PynG17 · 7 MB · pdf · The Precipice
 - [ ] es · book pdfs / History / Oxford Handbook of Postwar European History (PDFDrive).pdf · 15zXPJclOdac9rQMObV5YGRMUrqA3TDnu · 7.3 MB · pdf
-- [ ] es · book pdfs / Core EA / Galef - The Scout Mindset.pdf · 1UtyYO_Ys5lf24B3KfuNbDgYkIGScY2_L · 7.4 MB · pdf
+- [x] es · book pdfs / Core EA / Galef - The Scout Mindset.pdf · 1UtyYO_Ys5lf24B3KfuNbDgYkIGScY2_L · 7.4 MB · pdf · duplicate of the finished book `Español/Galef - The Scout Mindset.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Nonfiction social science / Political science and law / Oxford Handbook of Radical Right (Oxford Handbooks) (PDFDrive).pdf · 1PGkoxodg7iE6qrDXwJLoakI84H_OCyIR · 7.5 MB · pdf
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Oxford Dictionary of Philosophy - 3rd Edition - Simon Blackburn (PDFDrive).pdf · 16IW9PT9ImvDFyAne799B0O9V5gr0Ss2S · 7.5 MB · pdf
-- [ ] es · book pdfs / Core EA / Most important century.pdf · 1advYVM5_jzKAutkE2D8U0H8U36KgzkOA · 7.7 MB · pdf
+- [x] es · book pdfs / Core EA / Most important century.pdf · 1advYVM5_jzKAutkE2D8U0H8U36KgzkOA · 7.7 MB · pdf · duplicate of the finished book `Español/Most important century.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Nonfiction social science / Econ and finance / Handbook of Applied Economics.pdf · 1FDnWKAtLwQr2MVSF8_q_lwFUQmxWViW_ · 8.1 MB · pdf
 - [ ] es · book pdfs / Nonfiction written for gen audience / Better Angels of Our Nature (PDFDrive).pdf · 1H01Z9uYATp8Z8qUeDAvVqoC_GOM1dxne · 8.1 MB · pdf
 - [ ] es · book pdfs / Nonfiction social science / Other social science / Medical Sociology Textbook.pdf · 1IOIJRavPSWaEGSnhGs3LxnCls9YQ06dl · 8.5 MB · pdf
