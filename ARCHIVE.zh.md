@@ -2857,3 +2857,5 @@
 | **120348672.pdf_sequence=1** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/120348672.pdf_sequence%3D1.txt) · [英语 TXT](English%2C%20Original/posts/120348672.pdf_sequence%3D1.txt) |
 | **2303.16200.pdf_trk=public_post_comment-text** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/2303.16200.pdf_trk%3Dpublic_post_comment-text.txt) · [英语 TXT](English%2C%20Original/posts/2303.16200.pdf_trk%3Dpublic_post_comment-text.txt) |
 | **1688259768_mathieu** | transcripts | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/1688259768_mathieu.txt) · [英语 TXT](English%2C%20Original/posts/1688259768_mathieu.txt) |
+| **brett-harrison-b033974e** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/brett-harrison-b033974e.txt) · [英语 TXT](English%2C%20Original/posts/brett-harrison-b033974e.txt) |
+| **welfare-considerations-for-farmed-shrimp-8654caa1** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/welfare-considerations-for-farmed-shrimp-8654caa1.txt) · [英语 TXT](English%2C%20Original/posts/welfare-considerations-for-farmed-shrimp-8654caa1.txt) |
