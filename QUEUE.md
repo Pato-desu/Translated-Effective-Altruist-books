@@ -3045,7 +3045,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / SSMR_Mittelsteadt_AIIntroduction_v1.txt · 18KwsCdOQxhnj1uG2-5lBY234vwWx5qKP · 184 KB · txt · es done 2026-12-31 (22/22 batches, `Español/posts/SSMR_Mittelsteadt_AIIntroduction_v1.txt`)
 - [x] es · arxiv papers (rough) / 120348672.pdf_sequence=1.txt · 12_OXgTpQqCCjasaWIcFHNcgNL9Kpi4Vn · 184 KB · txt · es done 2026-12-31 (24/24 batches, `Español/posts/120348672.pdf_sequence=1.txt`)
 - [x] es · arxiv papers (rough) / 2303.16200.pdf_trk=public_post_comment-text.txt · 1UuC8jHuBIiRMMzmtJ8fvpJNuP_cnf-_i · 185 KB · txt · es done 2026-12-31 (23/23 batches, `Español/posts/2303.16200.pdf_trk=public_post_comment-text.txt`)
-- [ ] es · arxiv papers (rough) / dunn-howard_dissertation_2016.pdf_sequence=1&isAllowed=y.txt · 1O5A5E9q756O89dOqVvpIc4ihR4zGlPwE · 200 KB · txt
+- [x] es · arxiv papers (rough) / dunn-howard_dissertation_2016.pdf_sequence=1&isAllowed=y.txt · 1O5A5E9q756O89dOqVvpIc4ihR4zGlPwE · 200 KB · txt · es done 2026-12-31 (27/27 batches, `Español/posts/dunn-howard_dissertation_2016.pdf_sequence=1&isAllowed=y.txt`)
 - [ ] es · arxiv papers (rough) / Kerigan_Kyrou_TacklingThreads_Published_2020.txt · 1_Kxb6Wds1y7QrtBEL07yFkIq2_SdVCuL · 222 KB · txt
 - [ ] es · arxiv papers (rough) / mckinsey-jun17.txt · 1KGUwg-Z-2w-kbWVouMEgdyh3iY-WNL01 · 251 KB · txt
 - [ ] es · arxiv papers (rough) / AI_20GOV_20FINAL_Ren_20Bin_Apr23.pdf_sequence=5.txt · 1HBcrUAm8eYXNuyCBeofcn7t0OAazkuzu · 261 KB · txt
