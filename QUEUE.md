@@ -3048,7 +3048,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / dunn-howard_dissertation_2016.pdf_sequence=1&isAllowed=y.txt · 1O5A5E9q756O89dOqVvpIc4ihR4zGlPwE · 200 KB · txt · es done 2026-12-31 (27/27 batches, `Español/posts/dunn-howard_dissertation_2016.pdf_sequence=1&isAllowed=y.txt`)
 - [x] es · arxiv papers (rough) / Kerigan_Kyrou_TacklingThreads_Published_2020.txt · 1_Kxb6Wds1y7QrtBEL07yFkIq2_SdVCuL · 222 KB · txt · es done 2026-12-31 (29/29 batches, `Español/posts/Kerigan_Kyrou_TacklingThreads_Published_2020.txt`)
 - [ ] es · arxiv papers (rough) / mckinsey-jun17.txt · 1KGUwg-Z-2w-kbWVouMEgdyh3iY-WNL01 · 251 KB · txt
-- [ ] es · arxiv papers (rough) / AI_20GOV_20FINAL_Ren_20Bin_Apr23.pdf_sequence=5.txt · 1HBcrUAm8eYXNuyCBeofcn7t0OAazkuzu · 261 KB · txt
+- [x] es · arxiv papers (rough) / AI_20GOV_20FINAL_Ren_20Bin_Apr23.pdf_sequence=5.txt · 1HBcrUAm8eYXNuyCBeofcn7t0OAazkuzu · 261 KB · txt · es done 2026-12-31 (34/34 batches, `Español/posts/AI_20GOV_20FINAL_Ren_20Bin_Apr23.pdf_sequence=5.txt`)
 - [ ] es · arxiv papers (rough) / MI_2021_1.pdf#page=33.txt · 1YQctZDO73RUwuuinkVkUAwNUlNCJ4jMS · 264 KB · txt
 - [ ] es · arxiv papers (rough) / Attachment_20F.3_20-_20The_20New_20Politics_20of_20Artificial_20Intelligence_20-_203.1.txt · 1udsXAVR3b8Tj4RgH27pmyXC0O32ikunT · 319 KB · txt
 - [ ] es · arxiv papers (rough) / 25488.txt · 1mGuG12s-lNagXO772_sgYHvvVOVODVfy · 348 KB · txt
