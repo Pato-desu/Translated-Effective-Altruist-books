@@ -3324,7 +3324,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / holden-karnofsky-7037b2a0.txt · 1Abnrfke9vqhCON_PX9jdS0q-Mlxoy3NQ · 136 KB · txt · es done 2026-12-30 (18/18 batches, `Español/posts/holden-karnofsky-7037b2a0.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / sarah-paine-a969cb02.txt · 1XbUna6YawR-l9DYKFCsg5vZFDsRiqHV4 · 138 KB · txt · es done 2026-12-30 (18/18 batches, `Español/posts/sarah-paine-a969cb02.txt`)
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / austin-vernon-3601b395.txt · 1gH_OQ47OrjZzkpA_LpqFtX9NBd0NG8Zn · 139 KB · txt · es done 2026-12-31 (18/18 batches, `Español/posts/austin-vernon-3601b395.txt`)
-- [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / andy-matuschak-d27c93f9.txt · 1suV-kXxAsx_tfNpLSOPZCIo75ax-3VsJ · 139 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / andy-matuschak-d27c93f9.txt · 1suV-kXxAsx_tfNpLSOPZCIo75ax-3VsJ · 139 KB · txt · es done 2026-12-31 (19/19 batches, `Español/posts/andy-matuschak-d27c93f9.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / rethink priorities / determinants-of-adopting-international-voluntary-certification-schemes-d2308897.txt · 1dpVpz6zmL7sElnr6Bzb8P-KCY3rdP90H · 144 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / dominic-cummings-60b7f34d.txt · 1uZA54vzRjxecbGSm523S5Ykm0vIf6l3K · 150 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / carl-shulman-2-48173673.txt · 1mgwBRd0kew3kgRNRgu4viXNDdXsnpZUV · 151 KB · txt
