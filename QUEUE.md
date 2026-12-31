@@ -2698,7 +2698,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · book pdfs / Core EA / Baumann - Avoiding Worst final.txt · 1EyGt9EUJUz4dw3J0lK4Oe1m8qlPNNkxz · 285 KB · txt · duplicate of the finished book `Español/baumann-avoiding-the-worst.epub` (another copy of the same book), not translated again
 - [x] es · book pdfs / Core EA / Singer - Most Good You Can Do.txt · 1ogtt3SM415Z5fE7kru0AkMAARpcHswUC · 370 KB · txt · duplicate of the finished book `Español/Singer - Most Good You Can Do.epub` (another copy of the same book), not translated again
 - [x] es · book pdfs / Core EA / hedonistic imperative.txt · 1qm_XNrRcIGq_M5iMSuD1_PGfjVsM-hwL · 373 KB · txt · duplicate of the finished book `Español/hedonistic imperative.epub` (another copy of the same book), not translated again
-- [ ] es · book pdfs / Core EA / Singer - Life You Can Save.txt · 1swjs3UE0SaGmMjFBN6mJ9IlgxSq9Qxfd · 381 KB · txt
+- [x] es · book pdfs / Core EA / Singer - Life You Can Save.txt · 1swjs3UE0SaGmMjFBN6mJ9IlgxSq9Qxfd · 381 KB · txt · es done 2026-12-31 (50/50 batches, `Español/posts/book pdfs Singer - Life You Can Save.txt`)
 - [x] es · book pdfs / Core EA / Most important century.txt · 14qDxpMyk-kUgAfQSZI29CAO_fCSpdfLq · 390 KB · txt · duplicate of the finished book `Español/Most important century.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Applied Critical Thinking Handbook (PDFDrive).txt · 1uZ8xZS09jFoD939JUcI0yYtOHbENwT1x · 392 KB · txt
 - [x] es · book pdfs / Core EA / CFAR_Handbook_2021.txt · 1i8PvrJ1SLIt0SgBF9LDecz0ww47Q-KqQ · 429 KB · txt · duplicate of the finished book `Español/CFAR_Handbook_2021.epub` (another copy of the same book), not translated again
@@ -3051,7 +3051,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / AI_20GOV_20FINAL_Ren_20Bin_Apr23.pdf_sequence=5.txt · 1HBcrUAm8eYXNuyCBeofcn7t0OAazkuzu · 261 KB · txt · es done 2026-12-31 (34/34 batches, `Español/posts/AI_20GOV_20FINAL_Ren_20Bin_Apr23.pdf_sequence=5.txt`)
 - [ ] es · arxiv papers (rough) / MI_2021_1.pdf#page=33.txt · 1YQctZDO73RUwuuinkVkUAwNUlNCJ4jMS · 264 KB · txt
 - [x] es · arxiv papers (rough) / Attachment_20F.3_20-_20The_20New_20Politics_20of_20Artificial_20Intelligence_20-_203.1.txt · 1udsXAVR3b8Tj4RgH27pmyXC0O32ikunT · 319 KB · txt · es done 2026-12-31 (40/40 batches, `Español/posts/Attachment_20F.3_20-_20The_20New_20Politics_20of_20Artificial_20Intelligence_20-_203.1.txt`)
-- [ ] es · arxiv papers (rough) / 25488.txt · 1mGuG12s-lNagXO772_sgYHvvVOVODVfy · 348 KB · txt
+- [x] es · arxiv papers (rough) / 25488.txt · 1mGuG12s-lNagXO772_sgYHvvVOVODVfy · 348 KB · txt · es done 2026-12-31 (45/45 batches, `Español/posts/arxiv papers (rough) 25488.txt`)
 - [ ] es · arxiv papers (rough) / download.txt · 1lWUJ0mZQItIBeRj3WdQLwOI-f5pX19Tv · 399 KB · txt
 - [ ] es · arxiv papers (rough) / viewcontent.cgi_article=2808&context=dissertation.txt · 1HIiZzUXH1PXO6f4_-DVHSDKUI85aod25 · 448 KB · txt
 - [ ] es · arxiv papers (rough) / Dale_John_F_2014_PhD.pdf_sequence=2.txt · 1lexfzmHIgFR2r_rAEQK02BwFnMoqWyQT · 473 KB · txt
