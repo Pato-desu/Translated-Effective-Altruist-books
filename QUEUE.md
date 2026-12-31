@@ -3338,7 +3338,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · 2024 additions (may be redundant or disorganized) / openphil / ajeya-cotra-accidentally-teaching-ai-to-deceive-us-14da2138.txt · 13xq06h7N9zyIIwSJKmpPOM49RfDn8Lj7 · 226 KB · txt · es done 2026-12-31 (29/29 batches, `Español/posts/ajeya-cotra-accidentally-teaching-ai-to-deceive-us-14da2138.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / eliezer-yudkowsky-e3afe4a7.txt · 1VLvl9MCIUoHSaHvlTPRjYU9Ov0Vdh0jt · 236 KB · txt
 - [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / paul-christiano-7b8e61f4.txt · 1Air4Nry3cs8UWiLOVkbjJvAOru3K-Gkz · 238 KB · txt · es done 2026-12-31 (32/32 batches, `Español/posts/paul-christiano-7b8e61f4.txt`)
-- [ ] es · 2024 additions (may be redundant or disorganized) / dwarkesh / leopold-aschenbrenner-651c9d55.txt · 1sSi1Pnv-QoVURE7UFxLP3uQ3jl9y91Dm · 257 KB · txt
+- [x] es · 2024 additions (may be redundant or disorganized) / dwarkesh / leopold-aschenbrenner-651c9d55.txt · 1sSi1Pnv-QoVURE7UFxLP3uQ3jl9y91Dm · 257 KB · txt · es done 2026-12-31 (32/32 batches, `Español/posts/leopold-aschenbrenner-651c9d55.txt`)
 - [ ] es · 2024 additions (may be redundant or disorganized) / openphil / joe-carlsmith-navigating-serious-philosophical-confusion-3268e7a8.txt · 1vUI48FBIQ4I8GDAS6dGk-ai9DJM-T9N4 · 257 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / openphil / holden-karnofsky-how-ai-could-take-over-the-world-08455e9d.txt · 1wlsSvqc6673dC9ZPWGfjvBT7-xlyX3Ry · 282 KB · txt
 - [ ] es · 2024 additions (may be redundant or disorganized) / situationalawareness.txt · 1LQn-6dnfEeJ06ogUFtxqiCX86-ndA48q · 313 KB · txt
