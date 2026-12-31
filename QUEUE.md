@@ -2919,7 +2919,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · transcripts / hear this idea transcripts / 1688259763_garfinkel.txt · 19iUvPE848nTdl-HlgJWGo90uGIL3Br7j · 194 KB · txt · es done 2026-12-30 (25/25 batches, `Español/posts/1688259763_garfinkel.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259768_mathieu.txt · 1OxtXweXQhxdxJjJNhiV4r8zzVTkWPvjK · 211 KB · txt · es done 2026-12-31 (28/28 batches, `Español/posts/1688259768_mathieu.txt`)
 - [x] es · transcripts / hear this idea transcripts / 1688259763_aird-ai.txt · 1gUGfbsa3llKsbucwo5LKy95UGwcTThry · 214 KB · txt · es done 2026-12-31 (27/27 batches, `Español/posts/1688259763_aird-ai.txt`)
-- [ ] es · transcripts / Lunar Society selected transcripts / Eliezer Yudkowsky - Why AI Will Kill Us, Aligning LLMs, Nature of Intelligence, SciFi, & Rationality.txt · 1w1Q3k0hurqRoPZWLU_yiB2jwer9nrXG0 · 234 KB · txt
+- [x] es · transcripts / Lunar Society selected transcripts / Eliezer Yudkowsky - Why AI Will Kill Us, Aligning LLMs, Nature of Intelligence, SciFi, & Rationality.txt · 1w1Q3k0hurqRoPZWLU_yiB2jwer9nrXG0 · 234 KB · txt · es done 2026-12-31 (29/29 batches, `Español/posts/Eliezer Yudkowsky - Why AI Will Kill Us, Aligning LLMs, Nature of Intelligence, SciFi, & Rationality.txt`)
 - [ ] es · transcripts / hear this idea transcripts / 1688259769_aird.txt · 1vPowMZ8DIr9qb95C1yPFfLoI6gn2M_Le · 265 KB · txt
 - [ ] es · transcripts / hear this idea transcripts / .html.txt · 1SXrQ3EYeIPU_lMI2F7Es2IBdSTpA1I5t · 698 KB · txt
 - [ ] es · transcripts / ai xrisk podcast full transcripts.txt · 1KlXFEuEiCqqJvYFjxX_EMvaxrc037IuS · 944 KB · txt
