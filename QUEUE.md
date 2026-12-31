@@ -3042,7 +3042,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / Assessing-the-Drivers-of-Global-Catastrophic-Risk-Final.txt · 16nWR5-9IOw4tPQ9w48TKJjIIL1olnesO · 158 KB · txt · es done 2026-12-30 (19/19 batches, `Español/posts/Assessing-the-Drivers-of-Global-Catastrophic-Risk-Final.txt`)
 - [x] es · arxiv papers (rough) / Evjen-master-thesis-ESST-2018.pdf_sequence=5.txt · 1RzpolqSeTtgRkgBgKjL5m56N46gfo136 · 176 KB · txt · es done 2026-12-31 (22/22 batches, `Español/posts/Evjen-master-thesis-ESST-2018.pdf_sequence=5.txt`)
 - [x] es · arxiv papers (rough) / send_accession=miami1587746024509493&disposition=inline.txt · 1KpXdMp16OOTpRZCmrZItt8Dbmwplpz5L · 184 KB · txt · es done 2026-12-31 (23/23 batches, `Español/posts/send_accession=miami1587746024509493&disposition=inline.txt`)
-- [ ] es · arxiv papers (rough) / SSMR_Mittelsteadt_AIIntroduction_v1.txt · 18KwsCdOQxhnj1uG2-5lBY234vwWx5qKP · 184 KB · txt
+- [x] es · arxiv papers (rough) / SSMR_Mittelsteadt_AIIntroduction_v1.txt · 18KwsCdOQxhnj1uG2-5lBY234vwWx5qKP · 184 KB · txt · es done 2026-12-31 (22/22 batches, `Español/posts/SSMR_Mittelsteadt_AIIntroduction_v1.txt`)
 - [ ] es · arxiv papers (rough) / 120348672.pdf_sequence=1.txt · 12_OXgTpQqCCjasaWIcFHNcgNL9Kpi4Vn · 184 KB · txt
 - [ ] es · arxiv papers (rough) / 2303.16200.pdf_trk=public_post_comment-text.txt · 1UuC8jHuBIiRMMzmtJ8fvpJNuP_cnf-_i · 185 KB · txt
 - [ ] es · arxiv papers (rough) / dunn-howard_dissertation_2016.pdf_sequence=1&isAllowed=y.txt · 1O5A5E9q756O89dOqVvpIc4ihR4zGlPwE · 200 KB · txt
