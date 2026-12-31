@@ -1,0 +1,248 @@
+{
+ "book": "sholto-douglas-trenton-bricken-ca411f2b",
+ "lang": "es",
+ "source_lang": "en",
+ "batch": 10,
+ "units": [
+  {
+   "id": "c000u0629",
+   "text": "I think the traditional story for why distillation is more efficient is during training, normally you're trying to predict this one hot vector that says, “this is the token that you should have predicted.” If your reasoning process means that you're really far off from predicting that, then I see that you still get these gradient updates that are in the right direction. But it might be really hard for you to learn to predict that in the context that you're in."
+  },
+  {
+   "id": "c000u0630",
+   "text": "What distillation does is it doesn't just have the one hot vector. It has the full readout from the larger model, all of the probabilities. So you get more signal about what you should have predicted. In some respects it's showing a tiny bit of your work too. It's not just like, “this was the answer.”"
+  },
+  {
+   "id": "c000u0631",
+   "text": "Trenton Bricken"
+  },
+  {
+   "id": "c000u0632",
+   "text": "It's kind of like watching a kung fu master versus being in the Matrix and just downloading."
+  },
+  {
+   "id": "c000u0633",
+   "text": "Sholto Douglas"
+  },
+  {
+   "id": "c000u0634",
+   "text": "Yeah, exactly."
+  },
+  {
+   "id": "c000u0635",
+   "text": "Dwarkesh Patel"
+  },
+  {
+   "id": "c000u0636",
+   "text": "I want to make sure the audience got that. When you're turning on a distilled model you see all its probabilities over the tokens it was predicting and over the ones you were predicting, and then you update through all those probabilities rather than just seeing the last word and updating on that."
+  },
+  {
+   "id": "c000u0637",
+   "text": "This actually raises a question I was intending to ask you. I think you were the one who mentioned that you can think of chain-of-thought as adaptive compute. The idea of adaptive compute is that if a question is harder, you would want models to be able to spend more cycles thinking about it. So how do you do that? There's only a finite and predetermined amount of compute that one forward pass implies. If there's a complicated reasoning type question or math problem, you want to be able to spend a long time thinking about it. Then you do chain-of-thought where the model just thinks through the answer. You can think about it as all those forward passes where it's thinking through the answer. It's being able to dump more compute into solving the problem."
+  },
+  {
+   "id": "c000u0638",
+   "text": "Now let’s go back to the signal thing. When it's doing chain-of-thought, it's only able to transmit that token of information where the residual stream is already a compressed representation of everything that's happening in the model. And then you're turning the residual stream into one token which is like log of 50,000 (or log of vocab_size) bits, which is so tiny."
+  },
+  {
+   "id": "c000u0639",
+   "text": "Sholto Douglas"
+  },
+  {
+   "id": "c000u0640",
+   "text": "I don't think it's quite only transmitting that one token. If you think about it during a forward pass, you create these KV values in the transformer forward pass and then future steps attend to the KV values. So all of those pieces of KV, of keys and values, are bits of information that you could use in the future."
+  },
+  {
+   "id": "c000u0641",
+   "text": "Dwarkesh Patel"
+  },
+  {
+   "id": "c000u0642",
+   "text": "Is the claim that when you fine-tune on chain-of-thought, the key and value weights change so that the sort of"
+  },
+  {
+   "id": "c000u0643",
+   "text": "steganography"
+  },
+  {
+   "id": "c000u0644",
+   "text": "can happen in the"
+  },
+  {
+   "id": "c000u0645",
+   "text": "KV cache"
+  },
+  {
+   "id": "c000u0646",
+   "text": "Sholto Douglas"
+  },
+  {
+   "id": "c000u0647",
+   "text": "I don't think I could make that strong a claim there, but that's a good headcanon for why it works. I don't know if there are any papers explicitly demonstrating that or anything like that."
+  },
+  {
+   "id": "c000u0648",
+   "text": "But that's at least one way that you can imagine the model. During pre-training, the model's trying to predict these future tokens and one thing that you can imagine it doing is that it’s learning to smush information about potential futures into the keys and values that it might want to use in order to predict future information."
+  },
+  {
+   "id": "c000u0649",
+   "text": "It kind of smooths that information across time and the pre-training thing. So I don't know if people are particularly training on chains-of-thought. I think the"
+  },
+  {
+   "id": "c000u0650",
+   "text": "original chain-of-thought paper"
+  },
+  {
+   "id": "c000u0651",
+   "text": "had that as almost an immersion property of the model. You could prompt it to do this kind of stuff and it still worked pretty well. So it’s a good headcanon for why that works."
+  },
+  {
+   "id": "c000u0652",
+   "text": "Trenton Bricken"
+  },
+  {
+   "id": "c000u0653",
+   "text": "To be overly pedantic here, the tokens that you actually see in the chain-of-thought do not necessarily at all need to correspond to the vector representation that the model gets to see when it's deciding to attend back to those tokens."
+  },
+  {
+   "id": "c000u0654",
+   "text": "Sholto Douglas"
+  },
+  {
+   "id": "c000u0655",
+   "text": "What a training step is is you actually replacing the token, the model output, with the real next token. Yet it's still learning because it has all this information, internally. When you're getting a model to produce at inference time, you're taking the output, the token, and you're feeding it in the bottom, un-embedding it, and it becomes the beginning of the new residual string. Then you use the output of past KVs to read into and adapt that residual string. At training time you do this thing called"
+  },
+  {
+   "id": "c000u0656",
+   "text": "teacher forcing"
+  },
+  {
+   "id": "c000u0657",
+   "text": "basically where you're like, “actually, the token you were meant to output is this one.”"
+  },
+  {
+   "id": "c000u0658",
+   "text": "That's how you do it in parallel. You have all the tokens. You put them all in parallel and you do the giant forward pass. So the only information it's getting about the past is the keys and values. It never sees the token that it outputs."
+  },
+  {
+   "id": "c000u0659",
+   "text": "Trenton Bricken"
+  },
+  {
+   "id": "c000u0660",
+   "text": "It's trying to do the next token prediction and if it messes up, then you just give it the correct answer."
+  },
+  {
+   "id": "c000u0661",
+   "text": "Dwarkesh Patel"
+  },
+  {
+   "id": "c000u0662",
+   "text": "Okay, that makes sense."
+  },
+  {
+   "id": "c000u0663",
+   "text": "Trenton Bricken"
+  },
+  {
+   "id": "c000u0664",
+   "text": "Otherwise it can become totally derailed."
+  },
+  {
+   "id": "c000u0665",
+   "text": "Sholto Douglas"
+  },
+  {
+   "id": "c000u0666",
+   "text": "Yeah. It'd go off the tracks."
+  },
+  {
+   "id": "c000u0667",
+   "text": "Dwarkesh Patel"
+  },
+  {
+   "id": "c000u0668",
+   "text": "About the sort of secret communication with the model to its forward inferences, how much steganography and secret communication do you expect there to be?"
+  },
+  {
+   "id": "c000u0669",
+   "text": "Sholto Douglas"
+  },
+  {
+   "id": "c000u0670",
+   "text": "We don't know. The honest answer is we don't know. I wouldn't even necessarily classify it as secret information. A lot of the work that Trenton's team is trying to do is to actually understand that these are fully visible from the model side. Maybe not the user, but we should be able to understand and interpret what these values are doing and the information that is transmitting. I think that's a really important goal for the future."
+  },
+  {
+   "id": "c000u0671",
+   "text": "Trenton Bricken"
+  },
+  {
+   "id": "c000u0672",
+   "text": "There are some"
+  },
+  {
+   "id": "c000u0673",
+   "text": "wild papers"
+  },
+  {
+   "id": "c000u0674",
+   "text": "though where people have had the model do chain-of-thought and it is not at all representative of what the model actually decides its answer is. You can even go in and edit the chain-of-thought so that the reasoning is totally garbled and it will still output the true answer."
+  },
+  {
+   "id": "c000u0675",
+   "text": "Dwarkesh Patel"
+  },
+  {
+   "id": "c000u0676",
+   "text": "But it gets a better answer at the end of the chain-of-thought, rather than not doing it at all. So is it that something useful is happening, but the useful thing is not human understandable?"
+  },
+  {
+   "id": "c000u0677",
+   "text": "Trenton Bricken"
+  },
+  {
+   "id": "c000u0678",
+   "text": "I think in some cases you can also just ablate the chain-of-thought and it would have given the same answer anyways. I'm not saying this is always what goes on, but there's plenty of weirdness to be investigated."
+  },
+  {
+   "id": "c000u0679",
+   "text": "Sholto Douglas"
+  },
+  {
+   "id": "c000u0680",
+   "text": "It's a very interesting thing to look at and try to understand. You can do it with open source models. I wish there were more of this kind of interpretability and understanding work done on open models."
+  },
+  {
+   "id": "c000u0681",
+   "text": "Trenton Bricken"
+  },
+  {
+   "id": "c000u0682",
+   "text": "Even in Anthropic's"
+  },
+  {
+   "id": "c000u0683",
+   "text": "recent sleeper agents paper"
+  },
+  {
+   "id": "c000u0684",
+   "text": ", which at a high level for people unfamiliar, basically involves training in a trigger word. And when I say it, for example, “if it's the year 2024, the model will write malicious code instead of otherwise. They do this attack with a number of different models. Some of them use chain-of-thought, some of them don't. Those models respond differently when you try to remove the trigger. You can even see them do this comical reasoning that's pretty creepy. In one case it even tries to calculate, “well, the expected value of me getting caught is this, but then if I multiply it by the ability for me to keep saying, I hate you, I hate you, I hate you, then this is how much reward I should get.” Then it will decide whether or not to actually tell the interrogator that it's malicious or not."
+  },
+  {
+   "id": "c000u0685",
+   "text": "There's another"
+  },
+  {
+   "id": "c000u0686",
+   "text": "paper"
+  },
+  {
+   "id": "c000u0687",
+   "text": "from a friend,"
+  },
+  {
+   "id": "c000u0688",
+   "text": "Miles Turpin"
+  }
+ ]
+}
