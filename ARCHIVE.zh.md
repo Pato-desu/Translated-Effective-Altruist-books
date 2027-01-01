@@ -2885,3 +2885,4 @@
 | **Effective Altruism and the Human Mind** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Effective%20Altruism%20and%20the%20Human%20Mind.txt) · [英语 TXT](English%2C%20Original/posts/Effective%20Altruism%20and%20the%20Human%20Mind.txt) |
 | **What We Owe Future Macaskill** | book pdfs | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/What%20We%20Owe%20Future%20Macaskill.txt) · [英语 TXT](English%2C%20Original/posts/What%20We%20Owe%20Future%20Macaskill.txt) |
 | **Ord - Precipice** | book pdfs | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Ord%20-%20Precipice.txt) · [英语 TXT](English%2C%20Original/posts/Ord%20-%20Precipice.txt) |
+| **Federate_to_survive_v1A** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Federate_to_survive_v1A.txt) · [英语 TXT](English%2C%20Original/posts/Federate_to_survive_v1A.txt) |

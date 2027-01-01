@@ -3055,7 +3055,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · arxiv papers (rough) / download.txt · 1lWUJ0mZQItIBeRj3WdQLwOI-f5pX19Tv · 399 KB · txt · es done 2027-01-01 (49/49 batches, `Español/posts/download.txt`)
 - [ ] es · arxiv papers (rough) / viewcontent.cgi_article=2808&context=dissertation.txt · 1HIiZzUXH1PXO6f4_-DVHSDKUI85aod25 · 448 KB · txt
 - [ ] es · arxiv papers (rough) / Dale_John_F_2014_PhD.pdf_sequence=2.txt · 1lexfzmHIgFR2r_rAEQK02BwFnMoqWyQT · 473 KB · txt
-- [ ] es · arxiv papers (rough) / Federate_to_survive_v1A.txt · 1-TjpCWWju_5OsOdESSzoizaH9pn-6zaT · 483 KB · txt
+- [x] es · arxiv papers (rough) / Federate_to_survive_v1A.txt · 1-TjpCWWju_5OsOdESSzoizaH9pn-6zaT · 483 KB · txt · es done 2027-01-01 (62/62 batches, `Español/posts/Federate_to_survive_v1A.txt`)
 - [ ] es · arxiv papers (rough) / 2.pdf.txt · 1feYppFVVu_ACO1odroTtys_oK5YjgVQB · 570 KB · txt
 - [ ] es · arxiv papers (rough) / 11957417.txt · 1eEQfaRzmsWP3fMDI9ERPnKNnID5i__I- · 731 KB · txt
 - [ ] es · arxiv papers (rough) / ethically-aligned-design.txt · 1R6NLqlrriOFodm7gI_jiuz1uNzWZ5jZH · 796 KB · txt
