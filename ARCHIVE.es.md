@@ -2886,3 +2886,4 @@ Artículos, publicaciones de foros y blogs, páginas web y papers del [EA Archiv
 | **What We Owe Future Macaskill** | book pdfs | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/What%20We%20Owe%20Future%20Macaskill.txt) · [Inglés TXT](English%2C%20Original/posts/What%20We%20Owe%20Future%20Macaskill.txt) |
 | **Ord - Precipice** | book pdfs | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Ord%20-%20Precipice.txt) · [Inglés TXT](English%2C%20Original/posts/Ord%20-%20Precipice.txt) |
 | **Federate_to_survive_v1A** | arxiv papers (rough) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/Federate_to_survive_v1A.txt) · [Inglés TXT](English%2C%20Original/posts/Federate_to_survive_v1A.txt) |
+| **The Edge of Sentience Birch** | 2024 additions (may be redundant or disorganized) | Español, Inglés | [Español TXT](Espa%C3%B1ol/posts/The%20Edge%20of%20Sentience%20Birch.txt) · [Inglés TXT](English%2C%20Original/posts/The%20Edge%20of%20Sentience%20Birch.txt) |
