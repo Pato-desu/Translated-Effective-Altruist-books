@@ -2719,14 +2719,14 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Actual Causality.txt · 1uMs2AKLK1ke27AUaQ47BDCmNDRtHAUpS · 703 KB · txt
 - [x] es · book pdfs / Core EA / suffering-focused-ethics.txt · 1fez7mFIoKLSpi1cIPt_aumZ7dyTa1HDK · 714 KB · txt · duplicate of the finished book `Español/suffering-focused-ethics.epub` (another copy of the same book), not translated again
 - [x] es · book pdfs / Core EA / Animal Liberation (PDFDrive).txt · 1Dtdhwi_c2Mp6A_NHUfmxyYnmuC4M27eZ · 727 KB · txt · duplicate of the finished book `Español/Animal Liberation (PDFDrive).epub` (another copy of the same book), not translated again
-- [ ] es · book pdfs / Core EA / What We Owe Future Macaskill.txt · 1I5aS19YY8oK_oKZMsYl5CTmA7qSMIGPF · 737 KB · txt
+- [x] es · book pdfs / Core EA / What We Owe Future Macaskill.txt · 1I5aS19YY8oK_oKZMsYl5CTmA7qSMIGPF · 737 KB · txt · es done 2027-01-01 (90/90 batches, `Español/posts/What We Owe Future Macaskill.txt`)
 - [ ] es · book pdfs / Nonfiction written for gen audience / Life 3.0 Being Human in Age of Artificial Intelligence (PDFDrive).txt · 1axg7bxGXrRXa1KJ4lVyzv2wK3KCRIiTG · 745 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Thinking New Science of Decision-Making, Problem-Solving, and Prediction (PDFDrive).txt · 10uniL4ehhetn4DU4J_QRxBU1u8QVG0f5 · 772 KB · txt
 - [ ] es · book pdfs / History / Philosophy in Modern World A New History of Western Philosophy, vol 4 (PDFDrive).txt · 1NnGKWp4aHqXeHtH3_1JUbU9iPdigBGPC · 779 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Know This Today’s Most Interesting and Important Scientific Ideas, Discoveries, and Developments (PDFDrive).txt · 1RaIqfY3IDCudvRVFZHo2rbLfsx4cYdYG · 846 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Algorithms to Live By Computer Science of Human Decisions (PDFDrive).txt · 1qgB5Sl9n-LpKfQVN_tWMYoHmt06YBIuE · 900 KB · txt
 - [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Practical Ethics (PDFDrive).txt · 19RCSoOBkyjBlNsgNhS4zU9wEukzzcmSy · 905 KB · txt
-- [ ] es · book pdfs / Core EA / Ord - Precipice.txt · 1YB41KEMYKx23OLM5vKXmFlefAbag2qeR · 939 KB · txt
+- [x] es · book pdfs / Core EA / Ord - Precipice.txt · 1YB41KEMYKx23OLM5vKXmFlefAbag2qeR · 939 KB · txt · es done 2027-01-01 (116/116 batches, `Español/posts/Ord - Precipice.txt`)
 - [ ] es · book pdfs / History / Oxford Illustrated History of Third Reich (PDFDrive).txt · 1jR5f9rXxsM0IeAGomth053hOE4gzOC8J · 966 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Army of None Autonomous Weapons and Future of War (PDFDrive).txt · 1iMwGoHRg-mV_bSc7fbq3YVkR2tjyhBWV · 991 KB · txt
 - [x] es · book pdfs / Core EA / Bostrom - Superintelligence Paths, Dangers, Strategies (PDFDrive).txt · 1lyofcllrApSn4IF49ZviVA3OPqYyISFo · 1.1 MB · txt · duplicate of the finished book `Español/Bostrom - Superintelligence Paths, Dangers, Strategies (PDFDrive).epub` (another copy of the same book), not translated again
