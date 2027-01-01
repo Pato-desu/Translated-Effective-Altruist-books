@@ -2887,3 +2887,4 @@
 | **Ord - Precipice** | book pdfs | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Ord%20-%20Precipice.txt) · [英语 TXT](English%2C%20Original/posts/Ord%20-%20Precipice.txt) |
 | **Federate_to_survive_v1A** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/Federate_to_survive_v1A.txt) · [英语 TXT](English%2C%20Original/posts/Federate_to_survive_v1A.txt) |
 | **The Edge of Sentience Birch** | 2024 additions (may be redundant or disorganized) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/The%20Edge%20of%20Sentience%20Birch.txt) · [英语 TXT](English%2C%20Original/posts/The%20Edge%20of%20Sentience%20Birch.txt) |
+| **viewcontent.cgi_article=2808&context=dissertation** | arxiv papers (rough) | 西班牙语, 英语 | [西班牙语 TXT](Espa%C3%B1ol/posts/viewcontent.cgi_article%3D2808%26context%3Ddissertation.txt) · [英语 TXT](English%2C%20Original/posts/viewcontent.cgi_article%3D2808%26context%3Ddissertation.txt) |
