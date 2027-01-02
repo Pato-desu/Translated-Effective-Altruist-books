@@ -2706,11 +2706,11 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [x] es · book pdfs / Core EA / Galef - The Scout Mindset.txt · 1UzTtqJBiTQ0J4dSNb0R_HRNPiE2PPgf_ · 469 KB · txt · duplicate of the finished book `Español/Galef - The Scout Mindset.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Math, engineering, hard science / Graph Theory textbook.txt · 1TIe8iX1hriZQcaZrCjL1kJA-957Iv4d1 · 474 KB · txt
 - [ ] es · book pdfs / Math, engineering, hard science / machining fundamentals.txt · 1UMy5hP54lHJrRCQ0tUiqPQK6VdaDnttA · 504 KB · txt
-- [ ] es · book pdfs / Nonfiction written for gen audience / Factfulness Ten Reasons We’re Wrong About World—and Why Things Are Better Than You Think (PDFDrive).txt · 1hCRFAtwtHs-OxtqvbX29Zj3nXroORpH3 · 513 KB · txt
+- [x] es · book pdfs / Nonfiction written for gen audience / Factfulness Ten Reasons We’re Wrong About World—and Why Things Are Better Than You Think (PDFDrive).txt · 1hCRFAtwtHs-OxtqvbX29Zj3nXroORpH3 · 513 KB · txt · es done 2027-01-02 (63/63 batches, `Español/posts/Factfulness Ten Reasons We’re Wrong About World—and Why Things Are Better Than You Think (PDFDrive).txt`)
 - [x] es · book pdfs / Core EA / Doing Good Better Effective Altruism and a Radical New Way to Make a Difference (PDFDrive).txt · 1yM7ym1wQz-O1H95UqLhuyoyv-_lGMK1B · 514 KB · txt · duplicate of the finished book `Español/Hacer el bien mejor_ Como el Altruismo Eficaz puede hacer la diferencia - William MacAskill.epub` (another copy of the same book), not translated again
 - [ ] es · book pdfs / Math, engineering, hard science / Science Knowledge Encyclopedia (PDFDrive).txt · 1Z2pleMIVs8a296rwKLTzQjPnoTVbR848 · 536 KB · txt
-- [ ] es · book pdfs / Nonfiction written for gen audience / AI Superpowers China, Silicon Valley, and New World Order (PDFDrive).txt · 1YG8TKDl74bXaZLWOI1SC1RQbxRvuPFCW · 571 KB · txt
-- [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Possible Minds 25 Ways of Looking at AI (PDFDrive).txt · 1Un_1Ziy0GzG7osDHYw-unCOBZHEFCbDi · 603 KB · txt
+- [x] es · book pdfs / Nonfiction written for gen audience / AI Superpowers China, Silicon Valley, and New World Order (PDFDrive).txt · 1YG8TKDl74bXaZLWOI1SC1RQbxRvuPFCW · 571 KB · txt · es done 2027-01-02 (70/70 batches, `Español/posts/AI Superpowers China, Silicon Valley, and New World Order (PDFDrive).txt`)
+- [x] es · book pdfs / Philosophy (incl. ethics and epistemology) / Possible Minds 25 Ways of Looking at AI (PDFDrive).txt · 1Un_1Ziy0GzG7osDHYw-unCOBZHEFCbDi · 603 KB · txt · es done 2027-01-02 (73/73 batches, `Español/posts/Possible Minds 25 Ways of Looking at AI (PDFDrive).txt`)
 - [ ] es · book pdfs / Nonfiction written for gen audience / The Knowledge.txt · 15otetVDhusUsDmS4q_YAqZZX8wAO1POK · 642 KB · txt
 - [ ] es · book pdfs / Math, engineering, hard science / All of Statistics A Concise Course in Statistical Inference (PDFDrive).txt · 1Op1JeRp86EqPERb4YGDO-qVqdtJKMiKd · 644 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / This Explains Everything Deep, Beautiful, and Elegant Theories of How World Works (PDFDrive).txt · 1Y19lJM8gOlUbBh_dqkXmgBmF7CIOvVe7 · 656 KB · txt
@@ -2725,7 +2725,7 @@ Four subfolders: chai `12GrAPrQ_gQ_EHfSQYFI0cB8--RBhrGDW`, wild animal initiativ
 - [ ] es · book pdfs / History / Philosophy in Modern World A New History of Western Philosophy, vol 4 (PDFDrive).txt · 1NnGKWp4aHqXeHtH3_1JUbU9iPdigBGPC · 779 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Know This Today’s Most Interesting and Important Scientific Ideas, Discoveries, and Developments (PDFDrive).txt · 1RaIqfY3IDCudvRVFZHo2rbLfsx4cYdYG · 846 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Algorithms to Live By Computer Science of Human Decisions (PDFDrive).txt · 1qgB5Sl9n-LpKfQVN_tWMYoHmt06YBIuE · 900 KB · txt
-- [ ] es · book pdfs / Philosophy (incl. ethics and epistemology) / Practical Ethics (PDFDrive).txt · 19RCSoOBkyjBlNsgNhS4zU9wEukzzcmSy · 905 KB · txt
+- [x] es · book pdfs / Philosophy (incl. ethics and epistemology) / Practical Ethics (PDFDrive).txt · 19RCSoOBkyjBlNsgNhS4zU9wEukzzcmSy · 905 KB · txt · es done 2027-01-02 (111/111 batches, `Español/posts/Practical Ethics (PDFDrive).txt`)
 - [x] es · book pdfs / Core EA / Ord - Precipice.txt · 1YB41KEMYKx23OLM5vKXmFlefAbag2qeR · 939 KB · txt · es done 2027-01-01 (116/116 batches, `Español/posts/Ord - Precipice.txt`)
 - [ ] es · book pdfs / History / Oxford Illustrated History of Third Reich (PDFDrive).txt · 1jR5f9rXxsM0IeAGomth053hOE4gzOC8J · 966 KB · txt
 - [ ] es · book pdfs / Nonfiction written for gen audience / Army of None Autonomous Weapons and Future of War (PDFDrive).txt · 1iMwGoHRg-mV_bSc7fbq3YVkR2tjyhBWV · 991 KB · txt
